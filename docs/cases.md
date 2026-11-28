@@ -177,7 +177,9 @@ No AWS. They are queue stages 7 to 9 (`docs/mac_queue.md`), after the search and
 
 **Disk and RAM.** Each project needs more than the 13 GB now free on the Mac: RH about 15-20 GB
 (toolchain, Mathlib and Tau Ceti caches, the project's prebuilt files), Navier–Stokes and Euler
-about 15-20 GB with their own build. Stage 6 gives it back. RH sets `maxHeartbeats 4000000` and
+about 15-20 GB with their own build. Stage 6 gives it back. The queue starts RH with 15 GB free,
+since its files are prebuilt (his yes, Nov 28), and Navier–Stokes and Euler with 20 GB; a stage that
+runs out of disk fails, frees its build files and can be rerun, keeping the steps it extracted. RH sets `maxHeartbeats 4000000` and
 `--tstack=400000`, so run it with `JOBS=1` on 16 GB.
 
 **Hours (rough; the first chunk will measure it).** PNT+ extracted 26.8k steps in under an hour.
