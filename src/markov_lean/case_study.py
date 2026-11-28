@@ -73,10 +73,22 @@ def build_failures(log: str) -> list[str]:
 _IMPORT = re.compile(r"^\s*(?:public\s+|private\s+)?(?:meta\s+)?import\s+([\w.']+)", re.M)
 
 
-def without(files: list[str], checkout: str | Path, skip: set[str]) -> list[str]:
+def module_name(file: str, src_dir: str | None = None) -> str:
+    """``P/A.lean`` -> ``P.A``; with Lake's ``srcDir`` (``src``), ``src/Lib/A.lean`` -> ``Lib.A``."""
+    f = file[:-len(".lean")] if file.endswith(".lean") else file
+    sd = (src_dir or "").strip("/")
+    if sd and f.startswith(sd + "/"):
+        f = f[len(sd) + 1:]
+    return f.replace("/", ".")
+
+
+def without(files: list[str], checkout: str | Path, skip: set[str], src_dir: str | None = None) -> list[str]:
     """``files`` less the modules in ``skip`` and every module of the checkout that imports one,
     directly or through other modules of the checkout (they cannot build either)."""
     root = Path(checkout).expanduser()
+    sd = (src_dir or "").strip("/")
+    if sd:
+        root = root / sd
     cache: dict[str, list[str]] = {}
 
     def imports(mod: str) -> list[str]:
@@ -99,7 +111,7 @@ def without(files: list[str], checkout: str | Path, skip: set[str]) -> list[str]
                         if (root / (m.replace(".", "/") + ".lean")).exists())
         return memo[mod]
 
-    return [f for f in files if not broken(f[:-len(".lean")].replace("/", "."))]
+    return [f for f in files if not broken(module_name(f, sd))]
 
 
 def case_files(cfg: dict, checkout: str | Path) -> list[str]:
@@ -120,7 +132,8 @@ def convert(config: str | Path, raw: str | Path, out: str | Path, map_path: str 
     if not records:
         raise SystemExit(f"no step records in {raw}/*.jsonl; run scripts/case_extract.sh {config} first")
     steps, prem = build_tables(records, source=cfg["name"])
-    cmap = CaseMap(cfg["root"], cfg.get("areas") or {}, cfg.get("default"), cfg.get("mirrors") or ())
+    cmap = CaseMap(cfg["root"], cfg.get("areas") or {}, cfg.get("default"), cfg.get("mirrors") or (),
+                   cfg.get("src_dir"))
     lab = free_labels(steps, prem, AreaMap.load(map_path), cmap)
     o = Path(out)
     o.mkdir(parents=True, exist_ok=True)
@@ -261,9 +274,10 @@ def main(argv: list[str] | None = None) -> int:
         skip = set()
         if args.skip and Path(args.skip).exists():
             skip = {m.strip() for m in Path(args.skip).read_text().splitlines() if m.strip()}
-        files = case_files(load_case(args.config), args.checkout)
+        cfg = load_case(args.config)
+        files = case_files(cfg, args.checkout)
         if skip:
-            files = without(files, args.checkout, skip)
+            files = without(files, args.checkout, skip, cfg.get("src_dir"))
         print("\n".join(files))
         return 0
     if args.cmd == "build-failures":

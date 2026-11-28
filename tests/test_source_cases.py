@@ -106,3 +106,23 @@ error: build failed
     files = ["P/Fine.lean", "P/Mathlib/NumberTheory/Chebyshev.lean", "P/Mid.lean", "P/Uses.lean"]
     assert without(files, tmp_path, {"P.Mathlib.NumberTheory.Chebyshev"}) == ["P/Fine.lean"]
     assert without(files, tmp_path, set()) == files
+
+
+def test_src_dir_module_names_and_areas(tmp_path):
+    """RH keeps its modules under src/ (Lake srcDir): module names drop it, areas still resolve."""
+    from markov_lean.case_study import module_name, without
+    assert module_name("src/Lib/Adelic/A.lean", "src") == "Lib.Adelic.A"
+    assert module_name("PFR/A.lean") == "PFR.A" and module_name("PFR/A.lean", None) == "PFR.A"
+    cm = sc.CaseMap("src", {"Lib/Adelic": "11", "New": "11", "Lib/Weil": "14"}, src_dir="src")
+    assert cm.area("src/Lib/Weil/X.lean") == "14"          # the proof's own file
+    assert cm.area("Lib/Adelic/B.lean") == "11"            # a premise's module path, without src/
+    assert cm.area("Mathlib/NumberTheory/X.lean") is None  # Mathlib is never the project's
+    assert sc.CaseMap("PFR", {"Entropy": "94"}).area("PFR/Entropy/Basic.lean") == "94"
+    (tmp_path / "src/Lib").mkdir(parents=True)
+    (tmp_path / "src/Lib/Bad.lean").write_text("import Mathlib\n")
+    (tmp_path / "src/Lib/Uses.lean").write_text("import Lib.Bad\n")
+    (tmp_path / "src/Lib/Fine.lean").write_text("import Mathlib\n")
+    files = ["src/Lib/Bad.lean", "src/Lib/Fine.lean", "src/Lib/Uses.lean"]
+    assert without(files, tmp_path, {"Lib.Bad"}, "src") == ["src/Lib/Fine.lean"]
+    cfg = sc.load_case(Path(__file__).parents[1] / "configs" / "cases" / "rh.yaml")
+    assert cfg["src_dir"] == "src" and cfg["root"] == "src"

@@ -166,11 +166,14 @@ The original RH release (17M lines, "~100 GB and hours") now lives on the `origi
 `alpoge` branches; `main` is the condensed edition above and is the one to use.
 
 **Setup.** No new pipeline: `case_extract.sh` already installs each project's own toolchain and
-Mathlib (PFR and sphere packing ran on 4.37-rc1, Carleson on 4.36-rc1). Two things are new:
-RH keeps its modules under `src/` (Lake `srcDir`), so the script must drop that prefix from
-module names before it can run (`configs/cases/rh.yaml` says so); and `ExtractSteps.lean` has
-not been run on Lean 4.34 yet (it ran on 4.36-4.37), so Navier–Stokes starts with a one-module
-test.
+Mathlib (PFR and sphere packing ran on 4.37-rc1, Carleson on 4.36-rc1). RH keeps its modules
+under `src/` (Lake `srcDir`), so its config sets `src_dir: src` and the script drops that prefix
+from module names. RH's cache script needs python3 3.11 or newer; the script uses the repo's
+venv Python when the system one is older. `ExtractSteps.lean` has not run on Lean 4.34 yet
+(it ran on 4.36 and 4.37), so Navier–Stokes is the first test of it there.
+
+**Decision (Nov 28, his words):** "Let's run both of these on the Mac. We need to be consistent."
+No AWS. They are queue stages 7 to 9 (`docs/mac_queue.md`), after the search and the Qwen control.
 
 **Disk and RAM.** Each project needs more than the 13 GB now free on the Mac: RH about 15-20 GB
 (toolchain, Mathlib and Tau Ceti caches, the project's prebuilt files), Navier–Stokes and Euler
