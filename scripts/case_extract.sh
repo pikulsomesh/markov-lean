@@ -35,6 +35,7 @@ CONFIG=$(cd "$(dirname "$CONFIG")" && pwd)/$(basename "$CONFIG")
 PY=${PY:-$ROOT/.venv/bin/python}
 field() { "$PY" -m markov_lean.case_study field "$CONFIG" "$1"; }
 NAME=$(field name); REPO=$(field repo); REV=$(field rev)
+SRC_DIR=$(field src_dir)   # Lake's srcDir, if the project keeps its modules under one (RH: src)
 CASE_DIR=${CASE_DIR:-$HOME/cases/$NAME}
 OUT=${OUT:-$ROOT/results/cases/$NAME}
 JOBS=${JOBS:-2}
@@ -47,6 +48,8 @@ done_mark() { mkdir -p "$STATE"; date '+%Y-%m-%d %H:%M' > "$STATE/stage$1.done";
 is_done() { [ -f "$STATE/stage$1.done" ]; }
 # the included files, less any module that failed to build (stage 2 lists them in build_failed.txt)
 files() { "$PY" -m markov_lean.case_study files "$CONFIG" "$CASE_DIR" --skip "$STATE/build_failed.txt"; }
+# src/Lib/A.lean -> Lib.A when SRC_DIR=src; P/A.lean -> P.A otherwise
+modules() { sed -e 's#\.lean$##' ${SRC_DIR:+-e "s#^$SRC_DIR/##"} -e 's#/#.#g'; }
 toolchain_dir() { sed -e 's#/#--#' -e 's#:#---#' "$CASE_DIR/lean-toolchain" | tr -d '[:space:]'; }
 MATHLIB_CACHE=${XDG_CACHE_HOME:-$HOME/.cache}/mathlib
 free_gb() { local d=$1; while [ ! -d "$d" ]; do d=$(dirname "$d"); done; df -Pk "$d" | awk 'NR==2 {print int($4 / 1048576)}'; }
@@ -100,19 +103,19 @@ if [ "${2:-}" = "--inner" ]; then
       # A module that does not compile at the pinned commit (an orphan file the project's own
       # build never imports, say) is left out rather than failing the project: Lake builds the
       # rest anyway, so record what it names and go on. Any other failure is retried by the guard.
-      if files | sed -e 's#\.lean$##' -e 's#/#.#g' | xargs lake build 2>&1 | tee "$STATE/build_last.log"; then exit 0; fi
+      if files | modules | xargs lake build 2>&1 | tee "$STATE/build_last.log"; then exit 0; fi
       bad=$("$PY" -m markov_lean.case_study build-failures "$STATE/build_last.log")
       [ -n "$bad" ] || exit 1
       printf '%s\n' "$bad" >> "$STATE/build_failed.txt"
       echo "[$NAME] $(printf '%s\n' "$bad" | wc -l | tr -d ' ') module(s) failed to build and are left out (state/build_failed.txt):"
       printf '  %s\n' $bad
       # build again without them, so the guard only reports "done" once everything left has built
-      files | sed -e 's#\.lean$##' -e 's#/#.#g' | xargs lake build ;;
+      files | modules | xargs lake build ;;
     extract)
       mkdir -p "$OUT/raw"
       one() {  # file -> $OUT/raw/<module>.jsonl, written via .tmp so a stop leaves no partial file
         local f=$1 mod
-        mod=$(printf '%s' "${f%.lean}" | tr '/' '.')
+        mod=$(printf '%s\n' "$f" | modules)
         [ -f "$OUT/raw/$mod.jsonl" ] && return 0
         if lake env lean --run "$EXTRACT" "$f" "$mod" "$OUT/raw/$mod.jsonl.tmp"; then
           mv "$OUT/raw/$mod.jsonl.tmp" "$OUT/raw/$mod.jsonl"
@@ -122,7 +125,7 @@ if [ "${2:-}" = "--inner" ]; then
         return 0
       }
       rm -f "$OUT/raw/failed.txt"
-      export -f one; export OUT EXTRACT
+      export -f one modules; export OUT EXTRACT SRC_DIR
       files | xargs -P "$JOBS" -I{} bash -c 'one "$@"' _ {} ;;
   esac
   exit 0
@@ -154,7 +157,12 @@ if ! is_done 1 && ! is_done 3; then   # once the steps are extracted, no build i
   [ -d "$HOME/.elan/toolchains/$TC" ] && echo keep > "$STATE/toolchain_before" || echo new > "$STATE/toolchain_before"
   echo "$TC" > "$STATE/toolchain"
   mkdir -p "$MATHLIB_CACHE"; ls "$MATHLIB_CACHE" > "$STATE/mathlib_cache_before.txt"
-  (cd "$CASE_DIR" && lake exe cache get)
+  # some projects' own cache scripts (RH's) need python3 >= 3.11; macOS's python3 is older,
+  # so put this repo's venv first on PATH when the system one is too old and the venv is new enough
+  CACHE_PATH=$PATH
+  py311() { "$1" -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>/dev/null; }
+  if ! py311 python3 && py311 "$PY"; then CACHE_PATH="$(dirname "$PY"):$PATH"; fi
+  (cd "$CASE_DIR" && PATH="$CACHE_PATH" lake exe cache get)
   done_mark 1
 fi
 is_done 2 || is_done 3 || need_disk 2 "$CASE_DIR" "stage 2 (building $NAME)"

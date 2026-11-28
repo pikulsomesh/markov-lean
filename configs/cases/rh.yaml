@@ -1,0 +1,53 @@
+# Riemann hypothesis and GRH for Dirichlet L-functions: the readable edition of Levent Alpöge's
+# Lean proof (Nov 2026; NOTICE: "a rewriting of Levent Alpöge's Lean proof", copyright Anthropic;
+# the original was written by Alpöge with Claude), as kept by leanprover-community. About 479k
+# lines in src/Lib (background theories Mathlib lacks) and src/New (the argument). Depends on
+# Mathlib and Tau Ceti. Its own cache (`lake exe cache get`) brings prebuilt files for Mathlib,
+# Tau Ceti and the project, so stage 2 should compile nothing. Sorry-free; Comparator-checked.
+# Lean modules live under src/ (Lake srcDir), so src_dir tells case_extract.sh to drop it from
+# module names (src/Lib/A.lean is module Lib.A). Its cache script needs python3 >= 3.11.
+name: rh
+repo: https://github.com/leanprover-community/riemann-hypothesis
+rev: 88806fabff74f8356ff3fd98dfa76211087ee8dd
+toolchain: leanprover/lean4:v4.37.0-rc1
+mathlib: 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+root: src
+src_dir: src
+target: Main
+include: ["src/Lib/**/*.lean", "src/New/**/*.lean"]
+exclude: []
+areas:
+  Lib/General/Algebra: "13"
+  Lib/General/Analysis: "46"
+  Lib/General/Measure: "28"
+  Lib/General/Geometry: "51"
+  Lib/General/Groups: "20"
+  Lib/General/LinearAlgebra: "15"
+  Lib/General/NumberTheory: "11"
+  Lib/General/Topology: "54"
+  Lib/General/Combinatorics: "05"
+  Lib/Weil: "14"
+  Lib/Cohomology: "14"
+  Lib/PadicHodge: "14"
+  Lib/PadicComparison: "14"
+  Lib/Shimura: "11"
+  Lib/Adelic: "11"
+  Lib/ClassField: "11"
+  Lib/GaloisRep: "11"
+  Lib/SiegelWeil: "11"
+  Lib/CM: "11"
+  Lib/Analytic: "11"
+  Lib/Cyclotomic: "11"
+  Lib/DiscreteSeries: "22"
+  Lib/LocalGL: "22"
+  Lib/GLn: "22"
+  New/Spanning: "11"
+  New/UpperBound: "11"
+  New/Congruences: "11"
+  New/Determinant: "11"
+  New/OneLift: "11"
+  New/Derivatives: "11"
+  New/Reduction: "11"
+  New/Appendix: "11"
+  Lib/Base: null
+  Lib/Speed: null

@@ -158,11 +158,16 @@ def test_repo_queue_config_loads():
     q = mq.Queue.load(Path(__file__).resolve().parents[1] / "configs/mac_queue.yaml",
                       root=Path(__file__).resolve().parents[1])
     names = [s.name for s in q.stages]
-    assert names == ["putnam_wait", "sphere_packing", "pnt", "carleson", "minif2f_b64", "qwen_context_control"]
+    assert names == ["putnam_wait", "sphere_packing", "pnt", "carleson", "minif2f_b64", "qwen_context_control",
+                     "rh", "navier_stokes", "euler"]
     assert all(s.after == ["putnam_wait"] for s in q.stages[1:])
     root = Path(__file__).resolve().parents[1]
     for s in q.stages[1:4]:
         cfg = s.run.split()[-1]
         assert (root / cfg).exists() and s.on_fail and s.min_disk_gb >= 15
     assert (root / q.stages[4].env["CONFIG"]).exists()
+    for s in q.stages[6:9]:  # the Nov 28 cases: same extraction, more disk
+        cfg = s.run.split()[-1]
+        assert (root / cfg).exists() and s.on_fail and s.min_disk_gb >= 20
+    assert q.stages[6].env == {"JOBS": "1"}
     assert subprocess.run(["bash", "-n", str(root / "scripts/mac_queue.sh")]).returncode == 0

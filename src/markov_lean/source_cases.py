@@ -206,8 +206,11 @@ class CaseMap:
     """Module table of a case config: longest whole-folder prefix under ``root`` -> MSC code."""
 
     def __init__(self, root: str, areas: dict[str, str | None], default: str | None = None,
-                 mirrors: Iterable[str] = ()):
+                 mirrors: Iterable[str] = (), src_dir: str | None = None):
         self.root = root.strip("/")
+        # Lake's srcDir (``src`` in ``src/Lib/X.lean``): module names drop it, so a premise's
+        # module path ``Lib/X.lean`` is read as ``src/Lib/X.lean``
+        self.src_dir = (src_dir or "").strip("/") or None
         self.areas = {k.strip("/"): (None if v is None else str(v).zfill(2)) for k, v in areas.items()}
         self.default = None if default is None else str(default).zfill(2)
         self.mirrors = tuple(mirrors)
@@ -226,6 +229,8 @@ class CaseMap:
         if not isinstance(path, str):
             return None
         parts = [p for p in path.replace("\\", "/").split("/") if p]
+        if self.src_dir and parts and parts[0] != self.src_dir and "Mathlib" not in parts:
+            parts = [self.src_dir] + parts
         if self.root not in parts or "Mathlib" in parts:
             return None
         rest = parts[parts.index(self.root) + 1:]
@@ -390,7 +395,8 @@ def main(argv: list[str] | None = None) -> int:
         nm = cfg["name"]
         idx = name_index(ml, files)
         st = steps_table(files, nm)
-        cmap = CaseMap(cfg["root"], cfg.get("areas") or {}, cfg.get("default"), cfg.get("mirrors") or ())
+        cmap = CaseMap(cfg["root"], cfg.get("areas") or {}, cfg.get("default"), cfg.get("mirrors") or (),
+                       cfg.get("src_dir"))
         print(f"{nm}: {st['proof_id'].nunique()} proofs, {len(st)} steps from {len(files)} files")
         summary[nm] = run_case(nm, st, Resolver(idx, MirrorAreaMap(amap, cmap)), Resolver(idx, OwnAreaMap(amap, cmap)),
                                n_perm=args.n_perm, n_boot=args.n_boot, seed=args.seed, out=out / nm)

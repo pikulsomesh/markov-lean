@@ -150,12 +150,15 @@ def test_cli_compare_refuses_an_unfinished_run(tmp_path, cfg):
     assert cc.main(["compare", "--out", str(tmp_path), "--run", str(tmp_path), "--partial", "--n-boot", "50"]) == 0
 
 
-def test_queue_runs_the_control_last():
+def test_queue_runs_the_control_right_after_the_search():
     from markov_lean import mac_queue as mq
 
     q = mq.Queue.load(ROOT / "configs/mac_queue.yaml", root=ROOT)
-    s = q.stages[-1]
-    assert s.name == "qwen_context_control" and q.stages[-2].name == "minif2f_b64"
+    names = [st.name for st in q.stages]
+    i = names.index("qwen_context_control")
+    s = q.stages[i]
+    # after the search; only the Nov 28 case extractions (rh, navier_stokes, euler) follow it
+    assert names[i - 1] == "minif2f_b64" and names[i + 1:] == ["rh", "navier_stokes", "euler"]
     assert "scripts/mac_context_control.sh" in s.run and s.done_when
     assert subprocess.run(["bash", "-n", str(ROOT / "scripts/mac_context_control.sh")]).returncode == 0
     out = cc.default_out(oj.DEFAULT_MODEL, s.env.get("PROMPT", "v1"))

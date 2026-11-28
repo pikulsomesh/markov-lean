@@ -140,3 +140,93 @@ Rerun the source proxy (here or on the Mac; needs a mathlib4 checkout and the pr
 python -m markov_lean.source_cases run --mathlib ~/mathlib4 \
   --case configs/cases/pfr.yaml=~/pfr --case configs/cases/pnt.yaml=~/PrimeNumberTheoremAnd --out results/cases/source
 ```
+
+## Scoping: Riemann hypothesis and Navier–Stokes (Nov 28, nothing run or spent)
+
+Sizes are from the repositories themselves (read Nov 28). Proofs and steps come from the
+layout proxy (`source_cases` step splitter); the exact extraction has given about 1.27 times the
+proxy's steps on the three cases done so far (PNT+ 1.23, Carleson 1.27, sphere packing 1.31), so
+"exact" below is proxy × 1.27.
+
+| | RH (readable edition) | Navier–Stokes | Euler |
+|---|---|---|---|
+| repo, commit | leanprover-community/riemann-hypothesis `88806fa` | openai/NavierStokesAndEuler `f9e8bc5` | same repo |
+| Lean, Mathlib | v4.37.0-rc1, Mathlib `31ce06e`, plus Tau Ceti | v4.34.0-rc2, Mathlib v4.34.0-rc2 | same |
+| files, lines | 800, 479k (Lib 495 / 287k, New 305 / 193k) | 816, 429k | 1,839, 212k |
+| theorems (grep) | ~17,500 | ~26,600 | ~10,700 |
+| tactic proofs, proxy steps | 14,766, 129,702 | 20,776, 130,729 | 8,334, 54,223 |
+| exact steps (×1.27) | ~165k | ~166k | ~69k |
+| sorry / axioms | none in `src`; Comparator: only propext, choice, Quot.sound | none in the main results (formalization.yaml; the `sorry`s are in the Comparator challenge files) | same |
+| prebuilt cache | yes: Mathlib, Tau Ceti and the project (`lake exe cache get`) | Mathlib only; the project's 2,655 files must be built | same build |
+| written by | the original by Levent Alpöge "with Claude" (README); this edition is a rewriting, copyright Anthropic (NOTICE), cleaned by ~196 community contributors; the human share is not stated | OpenAI's model: "Lean formalization and verification took an additional 17 hours via GPT-6 Astra" (OpenAI blog); no human split given | same |
+| areas | own folders: 11 number theory 69% of steps, 14 algebraic geometry (étale, p-adic Hodge) 16%, 22 representation theory 10% | one field, 35 PDE (project metadata 35Q30) | 35 (35Q31) |
+| role | cross-area case | within-area, AI-written | within-area, AI-written |
+
+The original RH release (17M lines, "~100 GB and hours") now lives on the `original` and
+`alpoge` branches; `main` is the condensed edition above and is the one to use.
+
+**Setup.** No new pipeline: `case_extract.sh` already installs each project's own toolchain and
+Mathlib (PFR and sphere packing ran on 4.37-rc1, Carleson on 4.36-rc1). RH keeps its modules
+under `src/` (Lake `srcDir`), so its config sets `src_dir: src` and the script drops that prefix
+from module names. RH's cache script needs python3 3.11 or newer; the script uses the repo's
+venv Python when the system one is older. `ExtractSteps.lean` has not run on Lean 4.34 yet
+(it ran on 4.36 and 4.37), so Navier–Stokes is the first test of it there.
+
+**Decision (Nov 28, his words):** "Let's run both of these on the Mac. We need to be consistent."
+No AWS. They are queue stages 7 to 9 (`docs/mac_queue.md`), after the search and the Qwen control.
+
+**Disk and RAM.** Each project needs more than the 13 GB now free on the Mac: RH about 15-20 GB
+(toolchain, Mathlib and Tau Ceti caches, the project's prebuilt files), Navier–Stokes and Euler
+about 15-20 GB with their own build. Stage 6 gives it back. RH sets `maxHeartbeats 4000000` and
+`--tstack=400000`, so run it with `JOBS=1` on 16 GB.
+
+**Hours (rough; the first chunk will measure it).** PNT+ extracted 26.8k steps in under an hour.
+RH has six times the steps and heavier files: about 10-20 h of Mac time with `JOBS=1`, so 1-2 days
+with runner pauses. Navier–Stokes and Euler also need a full build of 641k lines first: about
+2-4 days in all.
+
+**Chunks over days.** Stage 3 already writes one file per module and skips finished modules, and
+the memory guard pauses around runner jobs, so `scripts/mac_queue.sh --stop` and a rerun lose at
+most the module in flight. Each project can run as its own queue stage after `minif2f_b64` and
+`qwen_context_control`, in sequence: RH (prebuilt, so it starts extracting at once), then
+Navier–Stokes, then Euler.
+
+**AWS alternative.** Extraction is CPU and memory work; the g6.xlarge (4 vCPU) does not help.
+A c7i.8xlarge (32 vCPU, 64 GiB; $1.428 an hour on demand in Ohio, aws-pricing.com, Nov 28) with
+`JOBS=8` would plausibly do RH in 3-6 h and Navier–Stokes plus Euler in 6-12 h: roughly $15-30
+of the $100 credit with its disk. It needs a 32-vCPU standard-instance quota and a check that the
+credit covers non-GPU instances. The output is the same either way (same Lean, same extractor),
+so a split (RH on the Mac, Navier–Stokes on AWS) keeps one method.
+
+**Judge cost**, scaled from Carleson ($0.86 Haiku + $17.12 Sonnet for 32.5k steps):
+
+| | full, Haiku + Sonnet | full, Haiku only | 30k-step sample, Haiku + Sonnet |
+|---|---|---|---|
+| RH | ~$91 | ~$4.4 | ~$17 |
+| Navier–Stokes | ~$91 | ~$4.4 | ~$17 |
+| Euler | ~$38 | ~$1.8 | (pool with Navier–Stokes) |
+
+The judge config caps a submit at $85, so a full two-judge run cannot go in one submit anyway.
+Keeping the same two judges as the other cases on a sample is the like-for-like choice.
+
+**Sampling design (RH; the same for Navier–Stokes and Euler pooled).** Sample whole proofs with
+2+ steps (switches are within a proof), stratified by top folder (24 `Lib` areas and 8 `New`
+folders, in proportion to their steps) and by length bin (2-3, 4-7, 8-15, 16+), with the bin shares
+set to Carleson's and PNT+'s so lengths match the other cases. Target about 30k exact steps
+(about 2,300 proofs), fixed seed, the list written before any submit. Run the same switch test
+(shuffle and Markov nulls, `--markov-group none --pooled-within all`).
+
+**AI angle (a hypothesis to test).** Compare AI-written projects (Navier–Stokes, Euler, Math Inc's
+sphere packing, and RH as AI-assisted with unclear share) with human-written ones (Mathlib pilot,
+PFR, PNT+, Carleson, human-led sphere packing) on judge-label switches per move, its ratio to the
+project's own shuffle, and the share of proofs that switch, within length bins and weighted to
+one length mix. The cleanest single contrast is the same mathematics by different authors:
+extract `sphere_packing_gauss` too (Lean 4.28, ~24k exact steps, about $13 to judge).
+- Supports the angle: AI-written proofs switch more per move than human ones at matched length
+  and stay as far below their shuffle (ratio about 0.7). Then "AI crosses areas more often, and
+  as coherently", which extends the area-coherence headline.
+- Refutes it: no difference at matched length, or more switching but at the shuffle's level
+  (mixing without order). The first says coherence comes from Lean and Mathlib, not the author,
+  which also fits the headline; the second would be a finding about AI proofs in its own right.
+- Limits: authorship is coarse (RH's human share is unknown), Navier–Stokes is one field so it
+  tests coherence more than crossing, and each project is one sample of its authors.
