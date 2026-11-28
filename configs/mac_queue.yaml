@@ -8,7 +8,7 @@
 #   6  the judge-context control: the local Qwen judge labels 300 proofs with their steps in order
 #      and shuffled, then compares switching (about 4 to 7 h, about 7 GB of memory, no API call)
 #   7  Riemann hypothesis (readable edition): prebuilt from its own cache, extract steps with
-#      JOBS=1 (about 1 to 2 days with pauses; about 15 to 20 GB while it runs, freed after)
+#      JOBS=1 (about 1 to 2 days with pauses; about 15 GB while it runs, freed after; starts with 15 GB free)
 #   8  Navier-Stokes: build and extract steps (with Euler, about 2 to 4 days; 15 to 20 GB, freed)
 #   9  Euler (same repository): build and extract steps
 # Stages 2 to 6 each wait for stage 1, so nothing starts next to the Putnam run; they do not
@@ -83,7 +83,7 @@ stages:
     done_when: [results/cases/rh/state/stage4.done, results/cases/rh/summary.json]
     on_fail: bash scripts/case_extract.sh configs/cases/rh.yaml --clean
     after: [putnam_wait]
-    min_disk_gb: 20
+    min_disk_gb: 15  # prebuilt, so it needs less than stages 8 and 9
 
   - name: navier_stokes
     title: Navier-Stokes finite-time blowup, build and extract steps

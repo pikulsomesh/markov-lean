@@ -166,8 +166,8 @@ def test_repo_queue_config_loads():
         cfg = s.run.split()[-1]
         assert (root / cfg).exists() and s.on_fail and s.min_disk_gb >= 15
     assert (root / q.stages[4].env["CONFIG"]).exists()
-    for s in q.stages[6:9]:  # the Nov 28 cases: same extraction, more disk
+    for s, disk in zip(q.stages[6:9], [15, 20, 20]):  # the Nov 28 cases; RH is prebuilt, so it needs less
         cfg = s.run.split()[-1]
-        assert (root / cfg).exists() and s.on_fail and s.min_disk_gb >= 20
+        assert (root / cfg).exists() and s.on_fail and s.min_disk_gb == disk
     assert q.stages[6].env == {"JOBS": "1"}
     assert subprocess.run(["bash", "-n", str(root / "scripts/mac_queue.sh")]).returncode == 0
