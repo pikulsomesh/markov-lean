@@ -159,15 +159,24 @@ def test_repo_queue_config_loads():
                       root=Path(__file__).resolve().parents[1])
     names = [s.name for s in q.stages]
     assert names == ["putnam_wait", "sphere_packing", "pnt", "carleson", "minif2f_b64", "qwen_context_control",
-                     "rh", "navier_stokes", "euler"]
+                     "classifier_search", "rh", "navier_stokes", "euler"]
     assert all(s.after == ["putnam_wait"] for s in q.stages[1:])
     root = Path(__file__).resolve().parents[1]
     for s in q.stages[1:4]:
         cfg = s.run.split()[-1]
         assert (root / cfg).exists() and s.on_fail and s.min_disk_gb >= 15
     assert (root / q.stages[4].env["CONFIG"]).exists()
-    for s, disk in zip(q.stages[6:9], [15, 20, 20]):  # the Nov 28 cases; RH is prebuilt, so it needs less
+    # the classifier search writes into the b64 folder with its own config and condition
+    clf = q.stages[6]
+    assert clf.env["OUT"] == q.stages[4].env["OUT"] and (root / clf.env["CONFIG"]).exists()
+    assert clf.env["CONDITIONS"] == "classifier_l0.3" and clf.min_disk_gb == 3
+    assert "classifier_prior train --if-missing" in clf.run and "scripts/mac_overnight.sh" in clf.run
+    assert [d["glob"].split("/")[3] for d in clf.done_when] == ["classifier_l0.3"]
+    assert all(d["rows"] == 244 for d in clf.done_when)
+    # minif2f_b64 checks its own three folders, so the fourth one does not count against it
+    assert [d["glob"].split("/")[3] for d in q.stages[4].done_when] == ["lm", "area_l0.3", "random_l0.3"]
+    for s, disk in zip(q.stages[7:10], [15, 20, 20]):  # the Nov 28 cases; RH is prebuilt, so it needs less
         cfg = s.run.split()[-1]
         assert (root / cfg).exists() and s.on_fail and s.min_disk_gb == disk
-    assert q.stages[6].env == {"JOBS": "1"}
+    assert q.stages[7].env == {"JOBS": "1"}
     assert subprocess.run(["bash", "-n", str(root / "scripts/mac_queue.sh")]).returncode == 0

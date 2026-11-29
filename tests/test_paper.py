@@ -565,6 +565,32 @@ def test_mac_search_run_draws_figure_5(tmp_path, paper_dir):
     assert v["resSearchGainPutnam"] == r"\tbd"  # no Putnam run
     rows = (paper_dir / "figures" / "table_search.tex").read_text()
     assert "dynamics term only ($\\lambda = 0.3$) & 40.0" in rows and "Random scores" in rows
+    assert v["resSearchClassifierGainMiniF"] == r"\tbd"  # no classifier run: the macros wait, nothing breaks
+
+
+def test_classifier_condition_is_compared_with_lm_and_random(tmp_path, paper_dir):
+    """A classifier_l0.3 run in the same folder (configs/search_eval_mac_classifier.yaml) gets its own macros,
+    paired against lm and against random_l0.3, while the area prior stays area_l0.3."""
+    runs = tmp_path / "results"
+    _write_mac_search(runs / "mac_overnight")
+    d = runs / "mac_overnight" / "minif2f" / "classifier_l0.3" / "seed0"
+    d.mkdir(parents=True)
+    ok = set(range(8)) | {9, 10}  # lm's eight plus two: +10 points over lm, +15 over random (which drops 6)
+    d.joinpath("summary.jsonl").write_text("".join(json.dumps({
+        "proof_id": f"minif2f:p{i}", "theorem": f"p{i}", "solved": i in ok,
+        "stop_reason": "solved" if i in ok else "budget", "expansions": 2, "elapsed": 9.0,
+        "max_expansions": 12, "wall_time": 180.0}) + "\n" for i in range(20)))
+    items = {(i.kind, i.name): i for i in P.run(runs, paper_dir, verbose=False)}
+    assert items[("figure", "search_ablation")].status == "real"
+    v = macros(paper_dir / "figures" / "results_macros.tex")
+    assert v["resSearchCondition"] == r"\texttt{area\_l0.3}"
+    assert v["resSearchClassifierSharedMiniF"] == "20" and v["resSearchClassifierMiniF"] == "50.0"
+    assert v["resSearchClassifierGainMiniF"] == "$+10.0$~points"
+    assert v["resSearchClassifierVsRandomMiniF"] == "$+15.0$~points"
+    assert v["resSearchClassifierGainPMiniF"] == "0.500"  # exact McNemar, 2 discordant pairs both ways one side
+    assert v["resSearchClassifierVsRandomLoMiniF"] and v["resSearchClassifierVsRandomHiMiniF"].startswith("$+")
+    assert v["resSearchClassifierGainPutnam"] == r"\tbd"
+    assert "Classifier areas" in (paper_dir / "figures" / "table_search.tex").read_text()
 
 
 def test_statement_errors_split_every_condition_from_some(tmp_path, paper_dir):

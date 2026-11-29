@@ -12,11 +12,12 @@ watches it.
 | 4 | `carleson` | the same for Carleson's theorem (the within-area control) | hours | about 12 GB, freed at its end |
 | 5 | `minif2f_b64` | the 64-expansion miniF2F search, 244 problems under 3 conditions (`configs/search_eval_mac_b64.yaml`, results in `results/mac_overnight_b64`) | about 90 h plus pauses | about 1 GB |
 | 6 | `qwen_context_control` | the judge-context control: the local Qwen judge labels 300 pilot proofs twice, steps in order and steps shuffled, then compares switching (`scripts/mac_context_control.sh`, results in `results/context_control/qwen2.5_7b-instruct`, see `docs/context_control.md`) | about 4 to 7 h plus pauses | under 1 GB (plus 4.7 GB if the model must be pulled) |
-| 7 | `rh` | the Riemann hypothesis readable edition: fetches its prebuilt files and extracts steps with `JOBS=1` (`configs/cases/rh.yaml`) | about 1 to 2 days with pauses | about 15 GB (starts with 15 GB free), freed at its end |
-| 8 | `navier_stokes` | OpenAI's Navier–Stokes blowup formalization: builds it and extracts steps | with Euler, about 2 to 4 days | about 15 to 20 GB (starts with 20 GB free), freed at its end |
-| 9 | `euler` | the Euler part of the same repository: the same | (with 8) | about 15 to 20 GB (starts with 20 GB free), freed at its end |
+| 7 | `classifier_search` | the classifier-prior search: trains the judge-label area classifier if `results/pilot3/classifier_prior/classifier_prior.pkl` is missing (`python -m markov_lean.classifier_prior train`, minutes), then runs the 64-expansion miniF2F search under `classifier_l0.3` alone (`configs/search_eval_mac_classifier.yaml`) into `results/mac_overnight_b64`, so its problems pair with stage 5's `lm` and `random_l0.3` | about 40 h plus pauses (244 problems at about 6 an hour) | under 1 GB |
+| 8 | `rh` | the Riemann hypothesis readable edition: fetches its prebuilt files and extracts steps with `JOBS=1` (`configs/cases/rh.yaml`) | about 1 to 2 days with pauses | about 15 GB (starts with 15 GB free), freed at its end |
+| 9 | `navier_stokes` | OpenAI's Navier–Stokes blowup formalization: builds it and extracts steps | with Euler, about 2 to 4 days | about 15 to 20 GB (starts with 20 GB free), freed at its end |
+| 10 | `euler` | the Euler part of the same repository: the same | (with 9) | about 15 to 20 GB (starts with 20 GB free), freed at its end |
 
-The extraction times are a guess: these builds have not run on the Mac yet. Stages 2 to 9 each
+The extraction times are a guess: these builds have not run on the Mac yet. Stages 2 to 10 each
 need stage 1 to finish; they do not depend on each other.
 
 ## Commands

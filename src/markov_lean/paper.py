@@ -87,10 +87,14 @@ CONDITION_LABELS = {
     "diversity": (r"\quad visit term only", "visit term"),
     "stuck_escape": (r"\quad stall term only", "stall term"),
     "random_l0.3": (r"Random scores ($\lambda = 0.3$)", r"random, $\lambda$ = 0.3"),
+    "classifier_l0.3": (r"Classifier areas ($\lambda = 0.3$)", r"classifier, $\lambda$ = 0.3"),
 }
+# The area prior with areas from a classifier of the judges' labels (configs/search_eval_mac_classifier.yaml),
+# compared with the LM prior and with the random control at its weight when it ran.
+CLASSIFIER_CONDITION = "classifier_l0.3"
 # The `full` condition mixes at this weight (configs/search_eval.yaml), so its random control is random_l0.3.
 FULL_LAMBDA = 0.3
-_LAMBDA_COND = re.compile(r"(area|random)_l(\d+(?:\.\d+)?)")
+_LAMBDA_COND = re.compile(r"(area|random|classifier)_l(\d+(?:\.\d+)?)")
 
 
 def _cond_lambda(cond: str) -> float | None:
@@ -200,6 +204,21 @@ def search_macro_names(bench: str, sfx: str) -> dict[str, str]:
                                    "statement error under either",
         f"resSearchGainElabLo{sfx}": f"{bench}: lower end of the paired 95% bootstrap interval of that change",
         f"resSearchGainElabHi{sfx}": f"{bench}: upper end of that interval",
+        f"resSearchClassifierShared{sfx}": f"{bench}: problems both the LM prior and the classifier-area prior "
+                                           f"({CLASSIFIER_CONDITION}) ran",
+        f"resSearchClassifier{sfx}": f"{bench}: problems solved (%) with the classifier-area prior, on those",
+        f"resSearchClassifierGain{sfx}": f"{bench}: classifier-area prior minus LM prior, in points",
+        f"resSearchClassifierGainLo{sfx}": f"{bench}: lower end of the paired 95% bootstrap interval of that change",
+        f"resSearchClassifierGainHi{sfx}": f"{bench}: upper end of that interval",
+        f"resSearchClassifierGainP{sfx}": f"{bench}: exact McNemar p of classifier-area prior against LM prior "
+                                      "(unadjusted)",
+        f"resSearchClassifierVsRandom{sfx}": f"{bench}: classifier-area prior minus random scores at the same "
+                                             "weight, in points, on the problems both ran",
+        f"resSearchClassifierVsRandomLo{sfx}": f"{bench}: lower end of the paired 95% bootstrap interval of that "
+                                               "change",
+        f"resSearchClassifierVsRandomHi{sfx}": f"{bench}: upper end of that interval",
+        f"resSearchClassifierVsRandomP{sfx}": f"{bench}: exact McNemar p of classifier-area prior against random "
+                                              "scores (unadjusted)",
     }
 
 
@@ -1133,6 +1152,40 @@ def _statement_error_split(sub: pd.DataFrame) -> tuple[list[str], list[str]]:
     return every, some
 
 
+def _classifier_macros(b: Build, sub: pd.DataFrame, pair: pd.DataFrame, bench: str, sfx: str, baseline: str,
+                       n_boot: int, rel: str) -> None:
+    """``resSearchClassifier*``: the classifier-area prior against the LM prior and against the random
+    control at its weight, each paired on the problems both ran. Nothing when it did not run."""
+    from .search_report import paired_compare
+
+    cond = CLASSIFIER_CONDITION
+    conds = set(sub["condition"])
+    if cond not in conds:
+        return
+
+    def put(name: str, r) -> None:
+        if not (r["n_common"] > 0 and _finite(r["diff"])):
+            return
+        b.macros[f"resSearch{name}{sfx}"] = (tex_signed(100 * r["diff"]), rel)
+        if _finite(r["diff_lo"]) and _finite(r["diff_hi"]):
+            b.macros[f"resSearch{name}Lo{sfx}"] = (tex_signed(100 * r["diff_lo"], unit="").rstrip("~"), rel)
+            b.macros[f"resSearch{name}Hi{sfx}"] = (tex_signed(100 * r["diff_hi"], unit="").rstrip("~"), rel)
+        if _finite(r["p_mcnemar"]):
+            b.macros[f"resSearch{name}P{sfx}"] = (tex_num(r["p_mcnemar"], 3), rel)
+
+    if (bench, cond) in pair.index:
+        r = pair.loc[(bench, cond)]
+        if r["n_common"] > 0:
+            b.macros[f"resSearchClassifierShared{sfx}"] = (tex_int(r["n_common"]), rel)
+            b.macros[f"resSearchClassifier{sfx}"] = (tex_num(100 * r["rate_cond"], 1), rel)
+        put("ClassifierGain", r)
+    control = random_control(conds, cond)
+    if control:
+        vs = paired_compare(sub[sub["condition"].isin([control, cond])], baseline=control, n_boot=n_boot, seed=0)
+        if len(vs):
+            put("ClassifierVsRandom", vs.iloc[0])
+
+
 def _build_search(src: Sources, b: Build, data_rows: dict, main_condition: str, baseline: str,
                   n_boot: int) -> bool:
     if src.search is None:
@@ -1204,6 +1257,7 @@ def _build_search(src: Sources, b: Build, data_rows: dict, main_condition: str, 
                     b.macros[f"resSearchGainElabHi{sfx}"] = (tex_signed(100 * r["diff_hi"], unit="").rstrip("~"), rel)
         if control and (bench, control) in pair.index and _finite(pair.loc[(bench, control), "diff"]):
             b.macros[f"resSearchRandomGain{sfx}"] = (tex_signed(100 * pair.loc[(bench, control), "diff"]), rel)
+        _classifier_macros(b, sub, pair, bench, sfx, baseline, n_boot, rel)
     if "putnam" not in data_rows and "putnam" in set(df["benchmark"]):
         data_rows["putnam"] = (tex_int(df.loc[df["benchmark"] == "putnam", "proof_id"].nunique()), "--")
 

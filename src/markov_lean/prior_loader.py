@@ -94,3 +94,21 @@ def build_area_prior(msm_dir: str | Path, lam: float = 0.3, use_coarse_T: bool =
     art = load_msm_artifacts(msm_dir)
     coarse_T = art.coarse_T if use_coarse_T else None
     return make_prior(art.featurizer, art.centers, art.memberships, lam=lam, coarse_T=coarse_T, **kwargs)
+
+
+def build_classifier_prior(model_dir: str | Path = "results/pilot3/classifier_prior", lam: float = 0.3,
+                           use_T: bool = True, diversity_alpha: float = 0.0, escape_strength: float = 0.0,
+                           **kwargs: Any) -> AreaPrior:
+    """The same ``prior(state_text, candidates)`` as :func:`build_area_prior`, with areas from the judges.
+
+    ``area_of`` is the class distribution of the classifier that ``python -m markov_lean.classifier_prior
+    train`` fitted on the judges' consensus step labels, and the target moves one step by the transition
+    matrix counted from consecutive labelled steps (``use_T``; without it the target is flat). The
+    defaults match the ``area_l0.3`` condition (``lam`` 0.3, no visit or stall term), so the only change
+    is where the areas come from. ``model_dir`` is the training output folder (or the ``.pkl`` itself);
+    it is a pickle, so load only one you trained. Other keyword arguments go to ``AreaPrior``.
+    """
+    from .classifier_prior import load_artifact, make_classifier_prior
+
+    return make_classifier_prior(load_artifact(model_dir), lam=lam, use_T=use_T,
+                                 diversity_alpha=diversity_alpha, escape_strength=escape_strength, **kwargs)

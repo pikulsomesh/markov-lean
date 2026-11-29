@@ -7,11 +7,14 @@
 #   5  the 64-expansion miniF2F search (about 90 h plus pauses for runner jobs, about 1 GB)
 #   6  the judge-context control: the local Qwen judge labels 300 proofs with their steps in order
 #      and shuffled, then compares switching (about 4 to 7 h, about 7 GB of memory, no API call)
-#   7  Riemann hypothesis (readable edition): prebuilt from its own cache, extract steps with
+#   7  the classifier-prior search: trains the judge-label area classifier if it is missing (minutes),
+#      then runs miniF2F at 64 expansions under classifier_l0.3 alone into the b64 folder, so it pairs
+#      with stage 5's lm and random_l0.3 (about 40 h plus pauses, under 1 GB)
+#   8  Riemann hypothesis (readable edition): prebuilt from its own cache, extract steps with
 #      JOBS=1 (about 1 to 2 days with pauses; about 15 GB while it runs, freed after; starts with 15 GB free)
-#   8  Navier-Stokes: build and extract steps (with Euler, about 2 to 4 days; 15 to 20 GB, freed)
-#   9  Euler (same repository): build and extract steps
-# Stages 2 to 6 each wait for stage 1, so nothing starts next to the Putnam run; they do not
+#   9  Navier-Stokes: build and extract steps (with Euler, about 2 to 4 days; 15 to 20 GB, freed)
+#  10  Euler (same repository): build and extract steps
+# Stages 2 to 10 each wait for stage 1, so nothing starts next to the Putnam run; they do not
 # depend on each other, so one failing does not stop the next. Every stage keeps its own memory
 # guard (it stops while a GitHub runner job is active or memory is short, then resumes), and
 # none can spend money: API and AWS credentials are removed from each stage's environment.
@@ -61,8 +64,10 @@ stages:
     run: bash scripts/mac_overnight.sh
     env: {CONFIG: configs/search_eval_mac_b64.yaml, OUT: results/mac_overnight_b64, HOURS: "168"}
     status: bash scripts/mac_overnight.sh --status
-    done_when:
-      - {glob: "results/mac_overnight_b64/minif2f/*/seed0/summary.jsonl", files: 3, rows: 244}
+    done_when:  # one item per condition: stage classifier_search adds a fourth folder next to these
+      - {glob: "results/mac_overnight_b64/minif2f/lm/seed0/summary.jsonl", rows: 244}
+      - {glob: "results/mac_overnight_b64/minif2f/area_l0.3/seed0/summary.jsonl", rows: 244}
+      - {glob: "results/mac_overnight_b64/minif2f/random_l0.3/seed0/summary.jsonl", rows: 244}
     after: [putnam_wait]
     min_disk_gb: 3
 
@@ -75,6 +80,21 @@ stages:
     after: [putnam_wait]
     min_disk_gb: 6
 
+  - name: classifier_search
+    title: miniF2F search at 64 expansions, classifier area prior (pairs with minif2f_b64)
+    run: >-
+      ${PY:-.venv/bin/python} -m markov_lean.classifier_prior train --if-missing
+      --labels results/pilot3/judge/labels.parquet --steps results/pilot3/judge/sample_steps.parquet
+      --out results/pilot3/classifier_prior
+      && bash scripts/mac_overnight.sh
+    env: {CONFIG: configs/search_eval_mac_classifier.yaml, OUT: results/mac_overnight_b64,
+          CONDITIONS: classifier_l0.3, HOURS: "96"}
+    status: bash scripts/mac_overnight.sh --status
+    done_when:
+      - {glob: "results/mac_overnight_b64/minif2f/classifier_l0.3/seed0/summary.jsonl", rows: 244}
+    after: [putnam_wait]
+    min_disk_gb: 3
+
   - name: rh
     title: Riemann hypothesis (readable edition), fetch prebuilt files and extract steps
     run: bash scripts/case_extract.sh configs/cases/rh.yaml
@@ -83,7 +103,7 @@ stages:
     done_when: [results/cases/rh/state/stage4.done, results/cases/rh/summary.json]
     on_fail: bash scripts/case_extract.sh configs/cases/rh.yaml --clean
     after: [putnam_wait]
-    min_disk_gb: 15  # prebuilt, so it needs less than stages 8 and 9
+    min_disk_gb: 15  # prebuilt, so it needs less than stages 9 and 10
 
   - name: navier_stokes
     title: Navier-Stokes finite-time blowup, build and extract steps
