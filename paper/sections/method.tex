@@ -107,3 +107,25 @@ $c = 1 - (1-\varepsilon)^2 - \varepsilon^2/(K-1)$, so such noise pulls $\rho$
 toward 1 and cannot create runs (Proposition~\ref{prop:noise}). It also
 sets a floor: a proof that never leaves its area would show $c$ switches
 per move from noise alone.
+
+Consecutive goals are near copies of each other, so a labeller that reads
+one goal at a time also forms runs, and $\rho$ mixes order with content.
+The content-matched ratio compares neighbouring steps only with distant steps
+whose goals differ by as much. Take the pairs $(t,u)$ of labelled steps of
+one proof with $|t-u|\le 10$, place each in a cell $c$ of a grid of goal
+distances (20 quantiles of the TF-IDF cosine distance between the two full
+goal states by 10 of the distance between their targets), and let $A_c$ be
+the adjacent pairs ($|t-u|=1$) and $F_c$ the far pairs ($|t-u|\ge 3$) in
+cell $c$, over cells that hold both. Then
+\begin{equation}
+  \rho_{\mathrm{cm}} =
+  \frac{\sum_c \sum_{(t,u)\in A_c}\mathbf{1}[y_t\ne y_u]}
+       {\sum_c |A_c|\,\frac{1}{|F_c|}\sum_{(t,u)\in F_c}\mathbf{1}[y_t\ne y_u]},
+  \label{eq:content-matched}
+\end{equation}
+the switch rate of adjacent pairs over that of far pairs reweighted to the
+adjacent pairs' goal distances. It is 1 when whether two steps share an area
+depends only on how different their goals are, and below 1 when neighbours
+share an area more often than equally different steps further apart.
+% DRAFT (Claude, Nov 29): content-matched definition; code in
+% markov_lean.context_free.order_excess (matched_ratio).

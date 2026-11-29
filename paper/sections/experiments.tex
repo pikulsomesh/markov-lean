@@ -148,10 +148,27 @@ they switch \resSwitchPremiseRate{} times per move against
 \resSwitchPremiseRateShuffle{} for a shuffle, nearly random order. A step
 cites lemmas from several areas while its goal stays in one.
 
+% DRAFT (Claude, Nov 29): content-matched headline, numbers typed from
+% results/review2/context_free/summary.json (20 x 10 cells); awaits the
+% author's rewrite.
+Part of these runs is content, not order: consecutive goals share most of
+their text, and a classifier that reads one goal at a time forms runs too
+(Appendix~\ref{app:context-free}). Our headline is therefore the
+content-matched ratio of Equation~\ref{eq:content-matched}. Adjacent steps
+switch area at $\rho_{\mathrm{cm}}=0.78$ [0.75, 0.81] of the rate of steps
+three or more apart in the same proof whose goals differ as much, while two
+context-free classifiers, trained on judge labels or on file areas and
+reading the full goal alone, give 1.06 [1.01, 1.12] and 1.03 [0.99, 1.08]
+on the same 0.5 million pairs. The raw ratio of 0.71 overstates coherence,
+since it also counts runs that goal similarity makes by itself.
+
 Two readings remain open. A judge sees the whole proof at once, so it may
-smooth its own labels into runs; Section~\ref{sec:discussion} describes the
-control. And premise labels are noisy, which pushes any switch ratio toward
-that of a shuffle.
+smooth its own labels into runs. If all of the content-matched order effect
+came from that, the raw ratio would rise to 0.91 [0.87, 0.95]: weaker
+coherence, still below 1. Labelling each proof again with its steps shown in
+shuffled order and their positions hidden separates the two
+(Section~\ref{sec:discussion}). And premise labels are noisy, which pushes
+any switch ratio toward that of a shuffle.
 
 \begin{table*}[t]
   \caption{Within-proof area switching, each proof weighted equally.

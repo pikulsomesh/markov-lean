@@ -32,7 +32,8 @@ top-level MSC 2020 code \citep{msc2020}, and we score the judges on benchmark
 statements whose area the benchmark authors recorded. With these labels the
 answer to the title question is: mostly not. A typical proof stays in one
 area, and when it leaves, its off-area steps come in runs rather than single
-steps. The lemmas a step cites tell a different story, mixing areas almost as
+steps, even against distant steps of the same proof whose goals differ as
+much. The lemmas a step cites tell a different story, mixing areas almost as
 often as a random order would. Our reading is that Mathlib packs cross-area
 moves into bridge lemmas, so the goal stays in one area while the library
 does the crossing. A prover that wants cross-area knowledge will find it in
@@ -46,8 +47,10 @@ premise retrieval more than in the shape of the goal.
   \citep{zheng2022minif2f,tsoukalas2024putnambench}.
   \item A within-proof switch test against four nulls (a shuffle of each
   proof's own areas, a Markov chain per Mathlib folder, a folder pool and a
-  judge-noise floor), which shows that proofs are area-coherent and that the
-  steps they cite are not.
+  judge-noise floor), and a content-matched ratio that compares neighbouring
+  steps with distant steps whose goals differ as much, which show that proofs
+  are area-coherent and that the steps they cite are not.
+  % DRAFT (Claude, Nov 29): content-matched ratio added; awaits the author's rewrite.
   \item A negative result with its gate fixed in advance: a Markov state model
   over goal-state embeddings \citep{yang2023leandojo} does not recover areas,
   across microstate counts, lags and reversible, non-reversible and absorbing
