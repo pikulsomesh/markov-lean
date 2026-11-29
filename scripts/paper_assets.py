@@ -17,6 +17,7 @@ to paste in place of the ``\\tbd`` rows, or ``\\input``).
 | figures/transition_matrix.pdf | ``<msm>/coarse_T.npy`` |
 | figures/judge_confusion.pdf | ``<pilot>/msm/assignments.parquet`` + ``<pilot>/judge/labels.parquet`` |
 | figures/area_flow.pdf | ``<pilot>/judge/labels.parquet`` (consensus step labels) |
+| figures/area_chord.pdf, figures/area_network.pdf | the same moves as a chord diagram and a radial network |
 | figures/search_ablation.pdf | ``<search>/fig_pass_at_1.pdf`` from ``markov-lean search-report`` |
 | tables/data.tex | ``<pilot>/pilot_report.json``, ``data/processed/*.parquet``, ``<synthetic>/pilot_report.json`` |
 | tables/areas.tex | pilot assignments and labels (+ the synthetic run) |
@@ -131,7 +132,10 @@ def figure_judges(pilot: Path, out: Path, F) -> dict[str, str]:
         tr = F.area_transitions(cons, area_col="msc")
         if len(tr):
             F.save_pdf(F.area_flow(tr, top=10), out / "area_flow.pdf")
-            done["area_flow"] = _rel(lab)
+            F.save_pdf(F.area_chord(tr), out / "area_chord.pdf")
+            F.save_pdf(F.area_network(tr, steps=cons["msc"].value_counts()), out / "area_network.pdf")
+            for name in ("area_flow", "area_chord", "area_network"):
+                done[name] = _rel(lab)
     return done
 
 
@@ -233,7 +237,8 @@ def build(pilot: Path, msm: Path | None, synthetic: Path, search: Path, processe
         shutil.copyfile(search / "pass_at_k.tex", tab_dir / "search.tex")
         built["tables/search.tex"] = _rel(search / "pass_at_k.tex")
     wanted = [f"figures/{n}.pdf" for n in ("implied_timescales", "chapman_kolmogorov", "transition_matrix",
-                                          "judge_confusion", "area_flow", "search_ablation")]
+                                          "judge_confusion", "area_flow", "area_chord", "area_network",
+                                          "search_ablation")]
     wanted += [f"tables/{n}.tex" for n in ("data", "areas", "search")]
     skipped = [w for w in wanted if w not in built and (figures or not w.startswith("figures/"))]
     return built, skipped

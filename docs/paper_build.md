@@ -16,7 +16,7 @@ Every input is optional. A `--<name> PATH` flag picks a folder instead of search
 
 | input | written by | used for |
 |---|---|---|
-| `--pilot` | `markov-lean pilot` (real data); the labelled `results/*/pilot_report.json` with the highest number wins | data counts, NMI/ARI of the macrostates and the folder baseline, gate 1, judge kappa, `judge_confusion`, `area_flow` |
+| `--pilot` | `markov-lean pilot` (real data); the labelled `results/*/pilot_report.json` with the highest number wins | data counts, NMI/ARI of the macrostates and the folder baseline, gate 1, judge kappa, `judge_confusion`, `area_flow`, `area_chord`, `area_network` |
 | `--synthetic` | `markov-lean pilot` with `data.source: synthetic` | the synthetic rows of tables 1 and 2 |
 | `--full` | `markov-lean full` | LeanDojo counts of the full fit (replacing the pilot's), Workbook and PutnamBench counts from `project/summary.parquet` |
 | `--msm` | `<full>/msm`, else `<pilot>/msm` | `implied_timescales`, `transition_matrix`, `chapman_kolmogorov`, lag, m, slowest timescale |
@@ -29,7 +29,7 @@ Every input is optional. A `--<name> PATH` flag picks a folder instead of search
 | `--premise` | `markov-lean premise-labels` (`results/premise-switches/proofs_8plus/switches/train`, else `.../all_proofs/switches/train`) | the premise MSC rows of the switching table and figure (the `premise` source only), the `\resSwitchPremise...` numbers, and the label coverage from the run's `coverage.json`. With a premise run the switching table is rebuilt from both runs' `switches.json` and the figure is redrawn; a source with no run stays red dashes |
 | `--accuracy` | `markov-lean judge-accuracy --out` (`<pilot>/judge_accuracy`, else `results/judge_accuracy`, needing `judge_accuracy.json`) | the `\resGold...` numbers: gold-set sizes and each API judge's strict and family accuracy |
 
-`area_flow` uses the judges' MSC codes once labels exist and the macrostates before that (`--flow-areas` fixes one). Flows count only steps `t` and `t + 1` of the same proof.
+`area_flow` uses the judges' MSC codes once labels exist and the macrostates before that (`--flow-areas` fixes one). Flows count only steps `t` and `t + 1` of the same proof. The same flows are also drawn as `area_chord` (a directed chord diagram: the 8 busiest areas get their own arc and the rest are pooled as Other) and `area_network` (the 8 busiest areas on a circle, with the 16 largest directed flows as arrows). The paper shows `area_network`; swap the name in `sections/experiments.tex`, together with the caption sentence kept next to it, to show another.
 
 ## What it writes
 
@@ -60,6 +60,8 @@ Each is a macro that prints a red dash until its run is in. The full list, with 
 | `\resJudgeKappa`, `\resJudgeAgreement` (%), `\resJudgeCeilingNMI`, `\resNumLabelledSteps` | the judges |
 | `\resSyntheticNMI` | macrostates against the planted areas |
 | `\resFlowsShown`, `\resFlowCoverage` (%) | the flow figure's caption |
+| `\resChordAreas`, `\resChordCoverage` (%) | the chord figure's caption |
+| `\resNetAreas`, `\resNetFlows`, `\resNetCoverage` (%) | the network figure's caption (the one the paper shows) |
 | `\resSearchSeeds` | seeds per problem |
 | `\resSearchBase<B>`, `\resSearchArea<B>`, `\resSearchGain<B>` | pass@1 (%) with the LM prior, with the area prior, and the difference in points, for `<B>` = `MiniF`, `Putnam` (any other benchmark that runs gets its own, named from it) |
 

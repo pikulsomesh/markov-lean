@@ -164,6 +164,10 @@ def test_every_input_fills_figures_tables_and_numbers(tmp_path, paper_dir):
     assert v["resSearchGainMiniF"] == "$+25.0$~points"
     assert "resSearchGainProofNet" not in v  # the paper uses PutnamBench, so no ProofNet macros unless it runs
     assert int(v["resFlowsShown"]) >= 1 and 0 < int(v["resFlowCoverage"]) <= 100
+    assert int(v["resChordAreas"]) >= 1 and 0 < int(v["resChordCoverage"]) <= 100
+    assert int(v["resNetAreas"]) >= 1 and int(v["resNetFlows"]) >= 1 and 0 < int(v["resNetCoverage"]) <= 100
+    assert items[("figure", "area_chord")].status == "real" and (figs / "area_chord.pdf").exists()
+    assert items[("figure", "area_network")].status == "real" and (figs / "area_network.pdf").exists()
     head = json.loads((results / "pilot3" / "switches" / "switches.json").read_text())["headline"]
     assert v["resSwitchJudgeProofs"] == "30" and v["resSwitchMacroProofs"] == "30"
     assert v["resSwitchJudgeHas"] == f"{100 * head['judge']['has_switch']:.1f}"

@@ -111,6 +111,7 @@ writes the table bodies below to `paper/tables/`, which `main.tex` does not read
 | Figure `chapman_kolmogorov` | `paper/figures/chapman_kolmogorov.pdf` | `<msm>/ck_test.csv` | `full` (else `pilot`) |
 | Figure `judge_confusion` | `paper/figures/judge_confusion.pdf` | pilot3 assignments and consensus labels | `score` |
 | Figure `area_flow` | `paper/figures/area_flow.pdf` | consensus step labels | `judge` |
+| Figure `area_chord`, `area_network` | `paper/figures/area_chord.pdf`, `area_network.pdf` | consensus step labels | `judge` |
 | Figure `search_ablation` | `paper/figures/search_ablation.pdf` | `results/search_eval/report/fig_pass_at_1.pdf` | `search`, `report` |
 | Algorithm 1 | `paper/sections/search.tex` | written by hand | |
 

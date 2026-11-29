@@ -76,11 +76,22 @@ are most of a state's characters, binder names are specific to a proof, and
 \begin{figure*}[t]
   \centering
   \maybefigure{judge_confusion}{\columnwidth}\hfill
-  \maybefigure{area_flow}{\columnwidth}
+  % Right panel: area_network (radial network). The build also draws the same
+  % moves as area_chord (chord diagram) and area_flow (two-column flow); to swap,
+  % change the name here and use the matching caption sentence kept below.
+  \maybefigure{area_network}{\columnwidth}
   \caption{Left: macrostates (rows) against the judges' consensus MSC code
-  (columns), row-normalized; NMI $=$ \resMacroNMI. Right: the \resFlowsShown{}
-  largest flows between areas within proofs, covering \resFlowCoverage\% of
-  area changes.}
+  (columns), row-normalized; NMI $=$ \resMacroNMI. Right: the \resNetFlows{}
+  largest flows between the \resNetAreas{} areas with the most area changes
+  within proofs, covering \resNetCoverage\% of area changes. Arrow width is
+  proportional to the number of moves and node area to the number of steps.}
+  % area_chord: Right: moves between areas within proofs; the
+  % \resChordAreas{} busiest areas have their own arc and the rest are pooled
+  % as Other, covering \resChordCoverage\% of area changes. Arc length is an
+  % area's moves out plus in; each ribbon leaves its source flat, in the
+  % source's color, and ends in a point at its target.
+  % area_flow: Right: the \resFlowsShown{} largest flows between areas within
+  % proofs, covering \resFlowCoverage\% of area changes.
   \label{fig:areas}
 \end{figure*}
 

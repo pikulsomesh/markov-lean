@@ -61,6 +61,8 @@ Each figure is a function in `src/markov_lean/figures.py` that takes arrays or D
 | `transition_matrix.pdf` | `transition_heatmap(T, labels)` | macrostate transition matrix |
 | `judge_confusion.pdf` | `judge_cluster_confusion(macrostate, msc)` | `assignments.macrostate` and `labels.msc` merged on `proof_id, step`; NMI is `fig.nmi`, for the caption |
 | `area_flow.pdf` | `area_flow(area_transitions(assignments))` | consecutive steps' areas within each proof |
+| `area_chord.pdf` | `area_chord(area_transitions(assignments))` | the same moves as a chord diagram |
+| `area_network.pdf` | `area_network(area_transitions(assignments), steps=...)` | the same moves as a radial network (shown in Figure 3) |
 | `search_ablation.pdf` | `search_ablation(results, group_col="benchmark")` | long-form: one row per method, benchmark and seed |
 | `switches.pdf`, `table_switches.tex` | `markov-lean switches` (`markov_lean.switches.draw`), copied in by `markov-lean paper` | a switches run's `switches.json`, `switches.pdf` and `table_switches.tex`; see `docs/switches.md` |
 | `case_studies.pdf`, `case_studies_table.tex` | `markov-lean cases --run results/pilot3 --out paper/figures` (`markov_lean.cases`) | a pilot run's `judge/sample_steps.parquet` and `judge/labels.parquet`; the table is a `tabular` the appendix reads with `\maybetable{}` |
