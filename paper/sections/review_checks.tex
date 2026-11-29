@@ -1,0 +1,170 @@
+\section{Checks on area coherence}
+\label{app:review-checks}
+% DRAFT (Claude, Nov 29): awaits the author's rewrite. Three analyses run on
+% the pilot judge labels (data/pilot3): markov_lean.coherence_checks,
+% markov_lean.bridge_lemmas and markov_lean.context_free. Outputs and full
+% reports are in results/review2/<name>/; numbers below are copied from their
+% summary.json files and are not yet results macros. Intervals are 95%
+% bootstraps over proofs; seed 0.
+
+\subsection{Robustness of the coherence ratio}
+\label{app:coherence-robustness}
+For a proof with $L$ labelled steps and area counts $n_i$, the expected switch
+rate under a within-proof shuffle is $e = 1 - \sum_i n_i(n_i-1)/(L(L-1))$; we
+summarise coherence by $\rho = \overline{r}/\overline{e}$, the mean observed
+switch rate over the mean shuffle expectation (proofs weighted equally).
+The headline $\rho = 0.71$ [0.70, 0.72] barely moves with the label source
+(Haiku alone 0.72, Sonnet alone 0.71, a full-coverage tie-break consensus
+0.69), with the MSC granularity (merging the ten most-confused code pairs 0.69;
+six coarse groups 0.70), or when the 0.85\% of steps with several open goals
+are dropped (0.71). It is below 1 in all 17 Mathlib folders with at least 100
+proofs (0.62--0.75, Holm-adjusted $p<0.05$ in each) and falls with proof length
+(0.56 for 32 or more labelled steps).
+
+Coherence is short-ranged and tied to how much the goal changes. The excess of
+$P(a_t=a_{t+k})$ over the shuffle halves within 1.96 [1.89, 2.08] labelled
+steps (1.92 tactics for Sonnet labels on fully labelled proofs;
+Figure~\ref{fig:coherence-robustness}B). Binned by the token Jaccard similarity
+of consecutive goal targets, $\rho$ is 0.32 [0.28, 0.35] for the most similar
+moves ($\ge 0.75$) and 1.07 [1.04, 1.10] for the least similar ($<0.25$), the
+fifth of moves where the goal changes most. Keeping a step only when its goal
+target differs from the last kept one (Jaccard $<0.5$) raises $\rho$ to 0.88
+[0.87, 0.89]. Stricter confidence filters also move $\rho$ toward 1 (0.79 and
+0.88 when both judges report confidence $\ge 0.7$ and $\ge 0.8$), where
+switches become rare. For scale, the two judges agree at step level with NMI
+0.62 and $\kappa = 0.71$, the Mathlib folder reaches NMI 0.45--0.49 against a
+single judge, and the gate's macrostates reach 0.05. Two other facts bound the
+claim: 79.5\% of agreed step labels equal the judge's own label for the whole
+proof, and the folder-pool null gives 0.545 switches per move against 0.115
+observed, so a proof's mix of areas matters far more than their order.
+
+\begin{figure*}[t]\centering
+\IfFileExists{figures/coherence_checks.pdf}%
+  {\includegraphics[width=\textwidth]{figures/coherence_checks.pdf}}%
+  {\fbox{\scriptsize coherence\_checks not rendered yet}}
+\caption{Robustness of area coherence. (A) $\rho$ with 95\% bootstrap
+intervals across label sources, confidence filters, MSC granularities,
+labelled lengths, goal counts and goal-similarity thinning (dashed: $\rho=1$;
+dotted: headline). (B) Excess of $P(a_t=a_{t+k})$ over the within-proof
+shuffle; the pair-weighted excess sums to zero in each proof, so it must turn
+negative at long lags. (C) $\rho$ per Mathlib folder ($\geq$100 proofs).}
+\label{fig:coherence-robustness}
+\end{figure*}
+
+\subsection{Is coherence made by the judge's context?}
+\label{app:context-free}
+Each judge reads a whole proof and is told to give bookkeeping goals the area
+of the surrounding argument, so runs of one area could come from the judge's
+context rather than from the goals. Four checks use no judge at prediction
+time.
+
+\emph{(i) Context-free labellers.} A linear classifier on TF-IDF over Lean
+identifiers predicts each step's area from that step's goal alone,
+cross-fitted over Mathlib files so that no proof is labelled by a model that
+saw its file. Trained on judge labels it reaches 0.75 accuracy against them
+(0.52 from the target alone); trained on the theorem's file area, with no
+judge involved, 0.63. On the judges' steps its sequences are as coherent as
+the judges' (ratio 0.69 [0.68, 0.70]; file-area classifier 0.67 [0.66, 0.68];
+judges 0.71 [0.70, 0.72]). This does not show that areas cohere: the same
+classifier trained on the next tactic, whose true sequence has ratio 0.98,
+gives 0.69, and one trained on file areas permuted among files gives 0.68.
+Consecutive goals share most of their text (cosine similarity 0.89), so any
+per-step text function forms runs. What it does show is that the judges' level
+of coherence needs no context beyond the goals.
+
+\emph{(ii) Switches follow goal changes.} Within a proof, the cosine distance
+between consecutive goals separates judge switches from non-switches with
+AUROC 0.64 [0.63, 0.65]; the switch probability doubles from the smallest to
+the largest decile of goal change.
+
+\emph{(iii) Order beyond content.} Adjacent labelled steps agree more often
+than steps three or more apart (0.89 against 0.82). Reweighting far pairs to
+the adjacent pairs' content distance leaves an excess of 0.030 [0.025, 0.036]
+for the judges, against at most 0.021 for context-free labellers. If all of
+this excess were context smoothing, the judges' ratio would rise to 0.91
+[0.87, 0.95]: weaker coherence, but still below 1. The excess may also reflect
+meaning that TF-IDF distance misses; judging each proof with its steps in
+shuffled order separates the two.
+
+\emph{(iv) Premise labels.} On the same steps the judges' ratio is 0.90 and
+the premise labels' 0.98. Premise labels agree with the judges on 60\% of
+steps, and passing the judges' sequences through that confusion gives 0.99,
+so premise-label noise is enough to explain why they sit near 1. Premise
+errors are themselves correlated along a proof, which weakens this argument.
+
+\begin{figure*}[t]
+\centering
+\IfFileExists{figures/context_free.pdf}%
+  {\includegraphics[width=\textwidth]{figures/context_free.pdf}}%
+  {\fbox{\scriptsize context\_free not rendered yet}}
+\caption{Context-free controls. (a) Switch rate over the within-proof shuffle
+expectation, with 95\% bootstrap intervals over proofs; hollow markers:
+target-only input, judges on premise-labelled steps, true tactic sequence;
+grey: negative controls. (b) Full-state cosine distance between consecutive
+goals at judge switch and non-switch moves. (c) Share of pairs with the same
+area against the pair's goal distance, for adjacent (lag 1) and far
+(lag $\geq 3$) pairs.}
+\label{fig:context-free}
+\end{figure*}
+
+\subsection{Bridge lemmas and premise retrieval}
+\label{app:bridge}
+For a step $t$ of a proof let $g_t$ be the judges' consensus area of the goal
+before $t$, $L_t$ the lemmas the tactic at $t$ cites that resolve to a Mathlib
+file, and $a(\ell)$ the area of lemma $\ell$'s folder. A move $t\to t+1$
+between adjacent tactics \emph{stays} if $g_{t+1}=g_t$. Over the set $S$ of
+stay steps with $L_t\neq\emptyset$ the cross-area share is
+\begin{equation}
+  X=\frac{1}{|S|}\sum_{t\in S}\mathbf{1}\!\left[\exists\,\ell\in L_t:\
+  a(\ell)\neq g_t\right].
+\end{equation}
+At a switch $a\to b$ the destination lift compares the share of switch steps
+citing a lemma from $b$ with the rate
+$r_{ab}=\Pr[b\in a(L_t)\mid g_t=g_{t+1}=a]$ at stay steps:
+$\lambda=\sum_{t\in W}\mathbf{1}[b_t\in a(L_t)]/\sum_{t\in W}r_{a_t b_t}$ over
+switch steps $W$. A retriever restricted to area $g$ and its $k$ most
+co-cited areas $N_k(g)$, with co-citation counted on the other half of the
+proofs, loses a premise on
+\begin{equation}
+  \mathrm{Loss}_k=\frac{1}{|T|}\sum_{t\in T}\mathbf{1}\!\left[\exists\,\ell\in
+  L_t:\ a(\ell)\notin N_k(g_t)\right]
+\end{equation}
+of steps $T$. Names are resolved exactly or inside the theorem's own
+namespaces (\emph{strict}); the looser resolver behind
+Appendix~\ref{app:projects}, which also matches bare names by suffix,
+misplaces root lemmas (for example \texttt{le\_refl} as
+\texttt{ManyOneDegree.le\_refl}) and inflates every cross-area count, so we
+report it only as a variant.
+
+On steps whose resolved premises all sit in one area, the judges' step label
+equals that area 78.4\% of the time ($\kappa=0.76$), rising to 92.8\% at
+consensus confidence $\geq0.8$: a step-level check the statement-level gold
+set cannot give. Of stay steps, $X=30.8\%$ [29.5, 32.2] (19.7\% when the
+lemma's area also differs from the file area and the proof label). A
+goal-area retriever loses a premise on 33.1\% of steps ($k=0$) and 13.6\% at
+$k=3$ (Figure~\ref{fig:bridge}b); anchoring on the theorem file's area
+instead of the judge label gives 33.2\% and 14.9\%. Judge switches and
+premise-area changes are coupled (odds ratio 7.3 [6.4, 8.6]) and the
+destination lift is $\lambda=2.7$ [2.3, 3.2], but only 17.8\% of switches
+cite a lemma from the destination area. On the same pairs, premise areas
+switch at 0.98 [0.97, 1.00] of the shuffle rate and judge areas at 0.91
+[0.89, 0.93]. Cross-area citations sit on fewer lemmas than their popularity
+predicts (Gini 0.83 against 0.67 when every lemma has the same cross-area
+rate; Figure~\ref{fig:bridge}a), yet half of them still spread over 421
+lemmas, and the most frequent are casts, scalar actions and algebra maps
+(\texttt{Nat.cast\_one}, \texttt{smul\_sub}, \texttt{IsScalarTower.algebraMap\_eq})
+rather than theorems joining two fields.
+
+\begin{figure}[t]
+  \centering
+  \IfFileExists{figures/bridge_lemmas.pdf}%
+    {\includegraphics[width=0.6\textwidth]{figures/bridge_lemmas.pdf}}%
+    {\fbox{\scriptsize bridge\_lemmas not rendered yet}}
+  \caption{(a)~Share of citations carried by the most-cited lemmas, for
+  cross-area citations (lemma area differs from the goal's), same-area
+  citations, and cross-area citations under a null with one cross-area rate
+  for every lemma (strict resolver). (b)~Share of steps that lose a cited
+  premise when retrieval is restricted to the goal's area plus its $k$ most
+  co-cited areas; 95\% bootstrap intervals over proofs.}
+  \label{fig:bridge}
+\end{figure}
