@@ -35,8 +35,8 @@ so a change in the mix of areas does not pass for a change in order.
 | shuffled ratio rises toward 1 | the judge smooths along what it reads, so part of the API judges' 0.71 may be the same effect |
 
 The local judge agrees only weakly with the API judges (Cohen's kappa about 0.3 on the pilot
-sample), so a null here is weaker evidence than the same control with Claude, which would cost
-about $3 on the same proofs once API credit is back. The report also gives each condition's
+sample), so a null here is weaker evidence than the same control with Claude (next section,
+about $3.19 on the same proofs). The report also gives each condition's
 agreement with the API judges' labels and the API judges' own switching on the same proofs.
 
 ## Commands
@@ -65,3 +65,49 @@ Outputs in `results/context_control/qwen2.5_7b-instruct/`: `labels.parquet` (jud
 600 requests. At the local judge's 20 to 40 seconds per pilot proof on the M2, about 3.5 to 7
 hours, plus any pauses for GitHub runner jobs. Memory: about 7 GB while Qwen is loaded; the
 guard unloads it at each pause.
+
+## With the Claude API judges (`markov_lean.claude_context_control`)
+
+The same 300 proofs (`context_control.plan`, seed 0), in the same shuffled view (same permutation
+and step ids as the Qwen run), sent to the production judges of `configs/judge.yaml` (Claude Haiku
+5.5 and Sonnet 5.5) with the production system prompt, user prompt, schema, effort and max_tokens
+(`judge.build_requests`), through Message Batches (`judge.submit`, `judge.wait`, `judge.collect`).
+Answers are mapped back to the true step numbers, so the shuffled labels pair step for step with the
+ordered production labels in `results/pilot3/judge/labels.parquet`. Two options:
+
+| option | ordered condition | requests | estimate |
+|---|---|---|---|
+| A (default) | the existing production labels | 600 (300 per judge) | $3.19: Haiku $0.15, Sonnet $3.04 |
+| B (`--with-ordered`) | a fresh ordered rerun, same week as the shuffled run; production vs rerun gives run-to-run noise | 1,200 | $6.37: plus Haiku $0.15, Sonnet $3.03 |
+
+Estimates are `judge.estimate_cost` at batch price (about 1.57M input and 0.29M output tokens per
+judge and condition; the 3 characters per token heuristic errs high). `submit` refuses unless
+`--confirm-usd` is at least the estimate, keeps the $85 cap per submit, and never submits a folder
+that already holds batch ids, so a stopped `collect` is resumed by running it again.
+
+`compare` gives, for each judge and for their consensus, rho (mean switch rate over the mean exact
+within-proof shuffle rate) for ordered and shuffled labels on the steps labelled in both, with
+proof-bootstrap CIs and the paired difference, and the content-matched ratio of
+`context_free.order_excess`, (1 - adjacent agreement) / (1 - far agreement) with far pairs reweighted
+to the adjacent pairs' goal-state distance cells (TF-IDF over every step of the steps table, as in
+`docs/context_free.md`). On these 300 proofs the production consensus labels give rho 0.72 [0.67,
+0.77] and a matched ratio of 0.75. A judge that smooths along the order it reads shows a higher
+shuffled rho and a higher shuffled matched ratio. `--no-content` skips the distances (rho only).
+
+On the Mac, on or after Dec 1, with `ANTHROPIC_API_KEY` set for `submit` and `collect` only:
+
+```
+scripts/claude_context_control.sh                                  # estimate: no key, no network
+scripts/claude_context_control.sh submit --confirm-usd 3.19        # option A, about $3.19
+scripts/claude_context_control.sh submit --with-ordered --confirm-usd 6.38   # option B, about $6.37
+scripts/claude_context_control.sh collect                          # waits (batches take up to 24 h); rerun to resume
+scripts/claude_context_control.sh compare                          # REPORT.md, comparison.json; no key
+scripts/claude_context_control.sh --status                         # local state; no key
+```
+
+`submit --dry-run` writes the requests without any API call. Outputs in
+`results/context_control/claude/`: `sample.json`, `requests.jsonl`, `manifest.json`, `batches.json`,
+`labels.parquet` (judges `<model>#shuffled`, and `#ordered` with option B), `issues.json`,
+`comparison.json`, `proofs.csv`, `REPORT.md`. Elsewhere, point it at the data with `--steps` and
+`--labels` (for example `data/pilot3/sample_steps.parquet` and `data/pilot3/judge_labels.parquet`).
+It is not a stage of the queue, because it spends money.
