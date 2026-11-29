@@ -598,7 +598,10 @@ def order_excess(same: np.ndarray, lag: np.ndarray, cell: np.ndarray, proof: np.
             "matched_excess": float(matched), "matched_excess_ci": interval(bmat),
             "share_left_after_matching": float(matched / raw) if raw > 0 else float("nan"),
             "share_left_ci": interval(np.divide(bmat, braw, out=np.full_like(bmat, np.nan), where=braw > 0)),
-            "switch_factor": float(factor), "switch_factor_ci": interval(bfactor)}
+            "switch_factor": float(factor), "switch_factor_ci": interval(bfactor),
+            # content-matched coherence ratio: adjacent switch rate over the far switch rate at the same
+            # content distance (1 when order adds nothing beyond content, below 1 for runs beyond content)
+            "matched_ratio": float(1 / factor), "matched_ratio_ci": interval(1 / bfactor)}
 
 
 def agreement_by_distance(same: np.ndarray, lag: np.ndarray, d_full: np.ndarray, far_min: int = 3,
@@ -836,7 +839,7 @@ def markdown(S: dict) -> str:
           f"distance ({S['order_content']['cells']}). A purely content-driven labeller keeps only the excess "
           "the cells fail to capture; the context-free classifiers measure that residual.", "",
           "| cells | labeller | agree adj. | agree far | raw excess | matched excess [95% CI] | share left | ratio | "
-          "ratio without the excess |", "|---|---|---|---|---|---|---|---|---|"]
+          "ratio without the excess | content-matched ratio [95% CI] |", "|---|---|---|---|---|---|---|---|---|---|"]
     for cells, key in (("coarse", "by_labeller"), ("fine", "by_labeller_fine")):
         for k, r in S["order_content"][key].items():
             sl = r["share_left_after_matching"]
@@ -844,7 +847,8 @@ def markdown(S: dict) -> str:
                      f"{r['matched_excess']:+.3f} [{r['matched_excess_ci'][0]:+.3f}, {r['matched_excess_ci'][1]:+.3f}] | "
                      f"{sl if sl is not None else float('nan'):.2f} | {r['ratio']:.3f} | "
                      f"{r['ratio_if_order_excess_removed']:.3f} [{r['ratio_if_order_excess_removed_ci'][0]:.3f}, "
-                     f"{r['ratio_if_order_excess_removed_ci'][1]:.3f}] |")
+                     f"{r['ratio_if_order_excess_removed_ci'][1]:.3f}] | {r['matched_ratio']:.3f} "
+                     f"[{r['matched_ratio_ci'][0]:.3f}, {r['matched_ratio_ci'][1]:.3f}] |")
     L += ["", "Agreement by lag (judge, classifier, mean distance): " +
           "; ".join(f"{r['lag']}: {r['judge']:.3f}/{r['classifier']:.3f}/{r['distance']:.3f}"
                     for r in S["order_content"]["by_lag"]), "",

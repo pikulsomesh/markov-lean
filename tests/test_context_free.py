@@ -231,3 +231,6 @@ def test_order_excess_separates_content_from_order():
     order = cf.order_excess(smoothed.ravel()[I] == smoothed.ravel()[J], lag, cell, pidx[I], P, n_boot=100)
     assert abs(content["matched_excess"]) < 1e-9
     assert order["matched_excess_ci"][0] > 0.1
+    assert abs(content["matched_ratio"] - 1) < 1e-9          # content alone: adjacent and matched far pairs switch alike
+    assert order["matched_ratio_ci"][1] < 0.8                # smoothing along the order: fewer adjacent switches
+    assert order["matched_ratio_ci"][0] <= order["matched_ratio"] <= order["matched_ratio_ci"][1]

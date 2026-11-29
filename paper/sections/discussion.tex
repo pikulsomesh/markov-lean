@@ -5,7 +5,8 @@
 % is in, point to it with \ref{app:projects}.
 
 Lean proofs in Mathlib mostly stay in one area of mathematics. When a proof
-does leave its main area, the off-area steps come in runs, and the share of
+does leave its main area, the off-area steps come in runs, also against
+distant steps whose goals differ as much, and the share of
 steps that move is no larger than judge disagreement alone would give. The
 lemmas those steps cite, by contrast, mix areas almost at random. We read
 this as a property of the library: Mathlib states cross-area facts as lemmas,
@@ -14,8 +15,10 @@ it was. For provers, cross-area knowledge then sits in premise retrieval
 rather than in the shape of the goal state. A research formalization known
 for joining fields points the same way. In the polynomial Freiman--Ruzsa
 proof, judge areas switch more often than in Mathlib, 0.242 times per move,
-but against a shuffle of 0.352, a ratio of 0.69 close to Mathlib's 0.71: the
-proof mixes more areas and orders them in the same runs.
+but against a shuffle of 0.352, a raw ratio of 0.69 close to Mathlib's 0.71:
+the proof mixes more areas and orders them in the same runs.
+% DRAFT (Claude, Nov 29): raw ratios here; a content-matched ratio for PFR
+% needs its goal states (markov_lean.context_free on the PFR steps).
 
 The label-free model fails for a reason that matters beyond Lean. Goal-state
 text differs more between proofs than within one, so any geometry on goal
@@ -33,7 +36,12 @@ reflect Mathlib's proof style as much as the mathematics itself.
 A judge labels all steps of a proof in one call and gives bookkeeping goals
 the surrounding area, so some of the run structure could come from the
 judge. A control that shows each proof's steps in shuffled order, with their
-positions hidden, separates the two \todo{local and API controls}. The gold
+positions hidden, separates the two: if the judges' coherence came from
+reading in order, the shuffled labels would give $\rho_{\mathrm{cm}}$ near 1.
+% DRAFT (Claude, Nov 29): the control runs with the local Qwen judge on the
+% Mac (queue stage 6) and with both Claude judges on the same 300 proofs
+% after Dec 1 (scripts/claude_context_control.sh); fill in its numbers then.
+\todo{local and API control results} The gold
 set checks whole statements, not single steps inside a library proof, and
 the two main judges come from one family; the local judge from another
 family agrees with them only weakly. Premise areas measure what a step uses,

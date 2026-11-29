@@ -7,10 +7,14 @@ Two LLM judges label the goal before each step of \resSwitchJudgeProofs{}
 Mathlib proofs with a top-level MSC 2020 code; on benchmark statements whose
 area is known from metadata they reach \resGoldAccHaiku\% and
 \resGoldAccSonnet\% accuracy, against \resGoldMajority\% for the majority
-class. Proofs are area-coherent: \resSwitchJudgeHas\% change area at all, and
-their steps switch \resSwitchJudgeRate{} times per move against
-\resSwitchJudgeRateShuffle{} when each proof's own areas are shuffled, while
-the areas of the lemmas that steps cite switch almost as often as a shuffle.
+class. Proofs are area-coherent: \resSwitchJudgeHas\% change area at all,
+and adjacent steps switch area at 0.78 [0.75, 0.81] of the rate of steps
+further apart in the same proof whose goals differ as much (0.71 against a
+plain shuffle of each proof's areas), while the areas of the lemmas that
+steps cite switch almost as often as a shuffle.
+% DRAFT (Claude, Nov 29): content-matched headline, typed from
+% results/review2/context_free/summary.json (order_content.by_labeller_fine);
+% not yet a results macro.
 A label-free Markov state model over goal-state embeddings, with a gate fixed
 before any label was seen, does not recover these areas (NMI \resMacroNMI{}
 against \resFolderNMI{} for the Mathlib folder), and an area prior built from
