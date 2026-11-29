@@ -112,6 +112,7 @@ writes the table bodies below to `paper/tables/`, which `main.tex` does not read
 | Figure `judge_confusion` | `paper/figures/judge_confusion.pdf` | pilot3 assignments and consensus labels | `score` |
 | Figure `area_flow` | `paper/figures/area_flow.pdf` | consensus step labels | `judge` |
 | Figure `search_ablation` | `paper/figures/search_ablation.pdf` | `results/search_eval/report/fig_pass_at_1.pdf` | `search`, `report` |
+| Figures `step_embedding`, `step_embedding_subfields` (appendix) | `paper/figures/step_embedding*.pdf` | LeanDojo train steps, `premise-labels` labels, full-fit MSM assignments: `python -m markov_lean.step_embed` (see `results/step-embed/README.md`) | own command, any machine |
 | Algorithm 1 | `paper/sections/search.tex` | written by hand | |
 
 `<msm>` is `results/full/msm` when the full fit exists, else `results/pilot3/msm`. The full run
