@@ -80,7 +80,10 @@ def make_all(rng) -> list[tuple[str, object]]:
             rows.append((pid, step, AREAS[a]))
             a = rng.choice(len(AREAS), p=T6[a])
     assign = pd.DataFrame(rows, columns=["proof_id", "step", "macrostate"])
-    out.append(("area_flow", F.area_flow(F.area_transitions(assign), top=10)))
+    flows = F.area_transitions(assign)
+    out.append(("area_flow", F.area_flow(flows, top=10)))
+    out.append(("area_chord", F.area_chord(flows)))
+    out.append(("area_network", F.area_network(flows, steps=assign["macrostate"].value_counts())))
 
     # search: problems solved per seed, two benchmarks, three priors
     base = {"miniF2F": 48.0, "PutnamBench": 4.0}

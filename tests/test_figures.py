@@ -228,6 +228,73 @@ def test_msc_codes_get_short_names(plt):
     assert "11 Number theory" in [t.get_text() for t in ax.get_xticklabels()]
 
 
+def _many_area_flows(seed=3, n_areas=12):
+    rng = np.random.default_rng(seed)
+    areas = [f"{c:02d}" for c in (3, 5, 11, 12, 13, 15, 26, 28, 46, 54, 60, 68)][:n_areas]
+    a = pd.DataFrame({
+        "proof_id": np.repeat([f"p{i}" for i in range(60)], 8),
+        "step": np.tile(range(8), 60),
+        "msc": rng.choice(areas, 480, p=np.linspace(2, 1, len(areas)) / np.linspace(2, 1, len(areas)).sum()),
+    })
+    return a, figures.area_transitions(a, "msc")
+
+
+def test_area_chord(plt, tmp_path):
+    a, flows = _many_area_flows()
+    fig = figures.area_chord(flows, top=8)
+    assert fig.areas_shown == 8
+    assert fig.moves_total == int(flows["count"].sum())
+    assert 0 < fig.moves_shown < fig.moves_total  # moves within Other are not drawn
+    labels = {t.get_text() for t in fig.axes[0].texts}
+    assert "Other" in {t.split("\n")[0] for t in labels}
+    assert any(t.startswith("28\nMeasure,\nintegration\n") and t.endswith("%") for t in labels)
+    shares = [int(t.rsplit("\n", 1)[1].rstrip("%")) for t in labels]
+    assert abs(sum(shares) - 100) <= len(shares)  # shares of move ends, rounded
+    assert "Other" in {t for t in {x.get_text() for x in figures.area_chord(flows, show_share=False).axes[0].texts}}
+    assert fig.axes[0].get_title(loc="left") == ""
+    # with every area kept, every move is drawn and there is no Other
+    full = figures.area_chord(flows, top=None)
+    assert full.moves_shown == full.moves_total and full.areas_shown == 12
+    assert not any(t.get_text().startswith("Other") for t in full.axes[0].texts)
+    figures.save_pdf(fig, tmp_path / "chord.pdf")
+
+
+def test_area_network(plt, tmp_path):
+    a, flows = _many_area_flows()
+    fig = figures.area_network(flows, top=6, edges=10, steps=a["msc"].value_counts())
+    assert fig.areas_shown == 6 and fig.flows_shown == 10
+    vol = flows.groupby("from_area")["count"].sum().add(flows.groupby("to_area")["count"].sum(), fill_value=0)
+    keep = set(vol.sort_values(ascending=False, kind="stable").index[:6])
+    inside = flows[flows.from_area.isin(keep) & flows.to_area.isin(keep)]
+    assert fig.moves_shown == int(inside.head(10)["count"].sum())
+    assert fig.moves_total == int(flows["count"].sum())
+    texts = [t.get_text() for t in fig.axes[0].texts]
+    assert "Other" not in texts
+    # one probability label per arrow: the flow's count over every change out of its source
+    leaving = flows.groupby("from_area")["count"].sum()
+    top = inside.head(10)
+    want = sorted(f"{c / leaving[f]:.2f}".lstrip("0") for f, c in zip(top.from_area, top["count"]))
+    assert sorted(t for t in texts if t.startswith(".")) == want
+    lo, hi = fig.prob_range
+    assert 0 < lo <= hi <= 1
+    bare = figures.area_network(flows, top=6, edges=10, labels=False, weight="count")
+    assert not any(t.get_text().startswith(".") for t in bare.axes[0].texts)
+    with pytest.raises(ValueError):
+        figures.area_network(flows, weight="lift")
+    pooled = figures.area_network(flows, top=6, other="Other")
+    assert "Other" in {t.get_text() for t in pooled.axes[0].texts}
+    figures.save_pdf(fig, tmp_path / "network.pdf")
+
+
+def test_circle_figures_reject_empty(plt):
+    empty = pd.DataFrame({"from_area": ["11", "26"], "to_area": ["11", "28"], "count": [4, 0]})
+    for draw in (figures.area_chord, figures.area_network):
+        with pytest.raises(ValueError):
+            draw(empty)
+    with pytest.raises(KeyError):
+        figures.area_chord(pd.DataFrame({"from_area": ["11"], "count": [1]}))
+
+
 def test_area_flow_rejects_empty(plt):
     with pytest.raises(ValueError):
         figures.area_flow(pd.DataFrame({"from_area": [0], "to_area": [1], "count": [0]}))

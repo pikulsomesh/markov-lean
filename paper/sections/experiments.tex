@@ -76,11 +76,19 @@ are most of a state's characters, binder names are specific to a proof, and
 \begin{figure*}[t]
   \centering
   \maybefigure{judge_confusion}{\columnwidth}\hfill
-  \maybefigure{area_flow}{\columnwidth}
+  % Right panel: area_network (radial network). The build also draws the same
+  % moves as area_flow (two-column flow); area_chord is in the appendix
+  % (fig:area-chord). To swap, change the name here and the caption sentence.
+  \maybefigure{area_network}{\columnwidth}
   \caption{Left: macrostates (rows) against the judges' consensus MSC code
-  (columns), row-normalized; NMI $=$ \resMacroNMI. Right: the \resFlowsShown{}
-  largest flows between areas within proofs, covering \resFlowCoverage\% of
-  area changes.}
+  (columns), row-normalized; NMI $=$ \resMacroNMI. Right: the \resNetFlows{}
+  largest flows between the \resNetAreas{} areas with the most area changes
+  within proofs, covering \resNetCoverage\% of area changes. The number on
+  each arrow, and its width and opacity, give the probability that a proof
+  leaving the source area moves next to the target; node area is proportional
+  to the number of steps.}
+  % area_flow: Right: the \resFlowsShown{} largest flows between areas within
+  % proofs, covering \resFlowCoverage\% of area changes.
   \label{fig:areas}
 \end{figure*}
 

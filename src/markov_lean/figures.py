@@ -78,6 +78,8 @@ __all__ = [
     "transition_heatmap",
     "judge_cluster_confusion",
     "area_flow",
+    "area_chord",
+    "area_network",
     "search_ablation",
     "search_paired",
     "save_pdf",
@@ -648,6 +650,294 @@ def area_flow(
         ax.set_title(f"top {len(df)} flows, {shown / total:.0%} of {int(total)} moves", loc="left",
                      fontsize=SMALL_PT, color=TEXT_SECONDARY)
     fig.flows_shown, fig.moves_shown, fig.moves_total = len(df), int(shown), int(total)
+    return fig
+
+
+def _area_groups(transitions: pd.DataFrame, top: int | None, other: str | None) -> tuple[pd.DataFrame, list, float]:
+    """Keep the ``top`` areas with the most moves in or out and fold the rest into ``other``.
+
+    With ``other=None`` the rest are dropped instead, with every move that touches them.
+
+    Returns the folded table (moves within ``other`` dropped, since they are
+    not drawn), the area order around the circle (MSC order, so neighbouring
+    fields sit together, ``other`` last) and the total number of moves.
+    """
+    for col in ("from_area", "to_area", "count"):
+        if col not in transitions.columns:
+            raise KeyError(f"transitions is missing column {col!r}")
+    df = transitions[(transitions["count"] > 0) & (transitions["from_area"] != transitions["to_area"])]
+    if df.empty:
+        raise ValueError("no flows to draw")
+    total = float(df["count"].sum())
+    vol = df.groupby("from_area")["count"].sum().add(df.groupby("to_area")["count"].sum(), fill_value=0)
+    vol = vol.sort_values(ascending=False, kind="stable")
+    keep = list(vol.index if top is None else vol.index[:top])
+    if len(keep) < len(vol) and other is None:
+        df = df[df["from_area"].isin(keep) & df["to_area"].isin(keep)]
+    elif len(keep) < len(vol):
+        fold = lambda a: a if a in keep else other  # noqa: E731
+        df = df.assign(from_area=df["from_area"].map(fold), to_area=df["to_area"].map(fold))
+        df = df[df["from_area"] != df["to_area"]]
+        df = df.groupby(["from_area", "to_area"], as_index=False)["count"].sum()
+    order = sorted(keep, key=_natural_key)
+    if other is not None and (df["from_area"] == other).any() or (df["to_area"] == other).any():
+        order.append(other)
+    return df.reset_index(drop=True), order, total
+
+
+def _wrap_label(text: str, width: int = 14) -> str:
+    """Break "13 Commutative algebra" after the code, and long names once more, for labels around a circle."""
+    import textwrap
+
+    code, _, name = text.partition(" ")
+    if not name or not code.isdigit():
+        return "\n".join(textwrap.wrap(text, width)) or text
+    return code + "\n" + "\n".join(textwrap.wrap(name, width))
+
+
+def _ring_label(ax, angle: float, r: float, text: str) -> None:
+    """Horizontal label just outside a circle at ``angle`` (radians), aligned away from the centre."""
+    x, y = r * np.cos(angle), r * np.sin(angle)
+    c, s = np.cos(angle), np.sin(angle)
+    ha = "center" if abs(c) < 0.25 else ("left" if c > 0 else "right")
+    va = "center" if abs(s) < 0.5 else ("bottom" if s > 0 else "top")
+    ax.text(x, y, text, ha=ha, va=va, fontsize=SMALL_PT, linespacing=1.0)
+
+
+@_themed
+def area_chord(
+    transitions: pd.DataFrame,
+    *,
+    top: int | None = 8,
+    area_names: dict | None = None,
+    other: str = "Other",
+    gap_deg: float = 2.5,
+    tick: float | None = 0.01,
+    show_share: bool = True,
+    wrap: int = 14,
+    ax=None,
+    figsize=(COLUMN_WIDTH, 2.9),
+):
+    """Directed chord diagram of moves between areas within proofs.
+
+    ``transitions`` has columns ``from_area``, ``to_area``, ``count`` (see
+    :func:`area_transitions`). The ``top`` areas with the most moves in or out
+    get their own arc and color; the rest are folded into ``other`` (gray) and
+    moves inside ``other`` are dropped. Each arc's length is the area's moves
+    out plus moves in. A ribbon is one directed flow: it leaves its source
+    flat at the ring, in the source's color, and ends in a point at its
+    target. A ribbon's opacity also grows with its size. Areas go round
+    clockwise from the top in MSC order, so related fields sit side by side.
+    For scale, a tick marks every ``tick`` of the circle (1% by default; every
+    fifth tick is longer) and, with ``show_share``, each label gives the area's
+    share of the circle, i.e. of all move ends (each move drawn has a start and
+    an end, so the shares add to 100%). For the caption, ``fig.areas_shown``,
+    ``fig.moves_shown`` and ``fig.moves_total`` say how much is drawn.
+    seaborn has no chord plot, so this is drawn with matplotlib patches.
+    """
+    from matplotlib.patches import PathPatch, Wedge
+    from matplotlib.path import Path as MPath
+
+    df, order, total = _area_groups(transitions, top, other)
+    shown = float(df["count"].sum())
+    idx = {a: i for i, a in enumerate(order)}
+    color = {a: (OTHER if a == other else color_for(i)) for i, a in enumerate(order)}
+    n = len(order)
+    out = df.groupby("from_area")["count"].sum()
+    inn = df.groupby("to_area")["count"].sum()
+    vol = np.array([out.get(a, 0) + inn.get(a, 0) for a in order], dtype=float)
+    gap = np.deg2rad(gap_deg)
+    span = 2 * np.pi - gap * n
+    unit = span / vol.sum()
+    # clockwise from 12 o'clock: area k covers angles [start_k - vol_k * unit, start_k]
+    starts, ang = {}, np.pi / 2
+    for a, v in zip(order, vol):
+        starts[a] = (ang - v * unit, ang)
+        ang -= v * unit + gap
+    # within an area, ends are ordered by the partner's position clockwise, out before in,
+    # which keeps ribbons from crossing near the ring
+    ends: dict = {}
+    for a in order:
+        k = idx[a]
+        items = []
+        for _, row in df[(df["from_area"] == a) | (df["to_area"] == a)].iterrows():
+            is_out = row["from_area"] == a
+            partner = row["to_area"] if is_out else row["from_area"]
+            items.append(((idx[partner] - k) % n, 0 if is_out else 1, partner, is_out, float(row["count"])))
+        items.sort(key=lambda t: (-t[0], t[1]))  # counter-clockwise partners first: they sit at the arc's start
+        cur = starts[a][1]
+        for _, _, partner, is_out, c in items:
+            ends[(a, partner, is_out)] = (cur - c * unit, cur)
+            cur -= c * unit
+
+    fig, ax = _new_ax(ax, figsize)
+    R, ring = 1.0, 0.07
+
+    def pt(t, r=R):
+        return (r * np.cos(t), r * np.sin(t))
+
+    def arc(t0, t1, r=R):
+        # cubic Bezier pieces for an arc from t0 to t1 (any direction), at most 90 degrees each
+        k = max(1, int(np.ceil(abs(t1 - t0) / (np.pi / 2))))
+        ts = np.linspace(t0, t1, k + 1)
+        verts = []
+        for a0, a1 in zip(ts[:-1], ts[1:]):
+            h = 4 / 3 * np.tan((a1 - a0) / 4) * r
+            p0, p3 = np.array(pt(a0, r)), np.array(pt(a1, r))
+            p1 = p0 + h * np.array([-np.sin(a0), np.cos(a0)])
+            p2 = p3 - h * np.array([-np.sin(a1), np.cos(a1)])
+            verts += [tuple(p1), tuple(p2), tuple(p3)]
+        return verts
+
+    # ribbons, largest last so they are drawn on top; opacity grows with the flow too
+    cmax = float(df["count"].max())
+    for _, row in df.sort_values("count", kind="stable").iterrows():
+        s, t = row["from_area"], row["to_area"]
+        s0, s1 = ends[(s, t, True)]
+        t0, t1 = ends[(t, s, False)]
+        tip = R - 0.03
+        tm = (t0 + t1) / 2
+        verts = [pt(s0)]
+        codes = [MPath.MOVETO]
+        a = arc(s0, s1)
+        verts += a
+        codes += [MPath.CURVE4] * len(a)
+        verts += [(0.0, 0.0), pt(t0, tip)]
+        codes += [MPath.CURVE3, MPath.CURVE3]
+        verts += [pt(tm)]
+        codes += [MPath.LINETO]
+        verts += [pt(t1, tip)]
+        codes += [MPath.LINETO]
+        verts += [(0.0, 0.0), pt(s0)]
+        codes += [MPath.CURVE3, MPath.CURVE3]
+        verts.append(pt(s0))
+        codes.append(MPath.CLOSEPOLY)
+        ax.add_patch(PathPatch(MPath(verts, codes), facecolor=color[s], lw=0.25, edgecolor="white",
+                               alpha=0.15 + 0.7 * float(row["count"]) / cmax))
+    for a in order:
+        t0, t1 = starts[a]
+        ax.add_patch(Wedge((0, 0), R + ring, np.rad2deg(t0), np.rad2deg(t1), width=ring,
+                           facecolor=color[a], lw=0))
+        label = _wrap_label(other if a == other else _area_label(a, area_names), wrap)
+        if show_share:
+            label += f"\n{vol[idx[a]] / vol.sum():.0%}"
+        _ring_label(ax, (t0 + t1) / 2, R + ring + 0.07, label)
+        if tick:
+            step = tick * vol.sum()
+            for k in range(int(np.floor(vol[idx[a]] / step + 1e-9)) + 1):
+                ang = t1 - k * step * unit
+                ln = 0.045 if k % 5 == 0 else 0.022
+                (xa, ya), (xb, yb) = pt(ang, R + ring + 0.005), pt(ang, R + ring + 0.005 + ln)
+                ax.plot([xa, xb], [ya, yb], color=TEXT_SECONDARY, lw=0.4, solid_capstyle="butt")
+    lim = R + ring
+    ax.set_xlim(-lim * 1.02, lim * 1.02)
+    ax.set_ylim(-lim * 1.02, lim * 1.02)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    fig.areas_shown = sum(a != other for a in order)
+    fig.moves_shown, fig.moves_total = int(shown), int(total)
+    return fig
+
+
+@_themed
+def area_network(
+    transitions: pd.DataFrame,
+    *,
+    top: int | None = 8,
+    edges: int | None = 16,
+    steps: pd.Series | None = None,
+    area_names: dict | None = None,
+    other: str | None = None,
+    weight: str = "prob",
+    labels: bool = True,
+    label_min: float = 0.0,
+    wrap: int = 14,
+    ax=None,
+    figsize=(COLUMN_WIDTH, 2.9),
+):
+    """Radial network of moves between areas: areas on a circle, curved arrows between them.
+
+    The ``top`` areas with the most moves in or out are placed clockwise from
+    the top in MSC order; moves touching any other area are left out, unless
+    ``other`` names a node to fold them into as in :func:`area_chord`. Node area is
+    proportional to ``steps`` (area -> number of steps) when given, else to
+    moves in and out. The ``edges`` largest directed flows (by count) are drawn
+    as arrows in the source's color; a flow and its reverse bend to opposite
+    sides. Each arrow's width and opacity grow with its ``weight``: ``"prob"``
+    (default) is the transition probability P(next area = target | the proof
+    leaves the source area), i.e. the flow's count over every area change out of
+    the source in the full table, and ``"count"`` is the raw number of moves.
+    With ``labels`` the probability is printed on every drawn arrow whose
+    probability is at least ``label_min``. For the caption, ``fig.areas_shown``,
+    ``fig.flows_shown``, ``fig.moves_shown``, ``fig.moves_total`` and
+    ``fig.prob_range`` (smallest and largest probability drawn).
+    """
+    from matplotlib.patches import Circle, FancyArrowPatch
+
+    if weight not in ("prob", "count"):
+        raise ValueError("weight must be 'prob' or 'count'")
+    df, order, total = _area_groups(transitions, top, other)
+    df = df.sort_values("count", ascending=False, kind="stable")
+    # leaving an area counts every change out of it in the full table, not only those drawn
+    raw = transitions[(transitions["count"] > 0) & (transitions["from_area"] != transitions["to_area"])]
+    leaving = raw.groupby("from_area")["count"].sum()
+    folded_out = df.groupby("from_area")["count"].sum()
+    out_total = {a: float(folded_out.get(a, 0) if a == other else leaving.get(a, 0)) for a in order}
+    df = df.assign(prob=[c / max(out_total[f], 1.0) for f, c in zip(df["from_area"], df["count"])])
+    drawn = df if edges is None else df.head(edges)
+    color = {a: (OTHER if a == other else color_for(i)) for i, a in enumerate(order)}
+    n = len(order)
+    theta = {a: np.pi / 2 - 2 * np.pi * i / n for i, a in enumerate(order)}
+    R = 1.0
+    pos = {a: (R * np.cos(t), R * np.sin(t)) for a, t in theta.items()}
+    if steps is not None:
+        st = pd.Series(steps)
+        size = {a: float(st[~st.index.isin([x for x in order if x != other])].sum()) if a == other
+                else float(st.get(a, 0)) for a in order}
+    else:
+        out = df.groupby("from_area")["count"].sum()
+        inn = df.groupby("to_area")["count"].sum()
+        size = {a: float(out.get(a, 0) + inn.get(a, 0)) for a in order}
+    smax = max(max(size.values()), 1.0)
+    rad = {a: 0.05 + 0.11 * np.sqrt(size[a] / smax) for a in order}  # node radius, data units
+
+    fig, ax = _new_ax(ax, figsize)
+    nodes = {}
+    for a in order:
+        nodes[a] = Circle(pos[a], rad[a], facecolor=color[a], edgecolor="white", lw=0.8, zorder=2)
+        ax.add_patch(nodes[a])
+        label = other if a == other else _area_label(a, area_names)
+        _ring_label(ax, theta[a], R + rad[a] + 0.05, _wrap_label(label, wrap))
+    val = drawn["prob"] if weight == "prob" else drawn["count"].astype(float)
+    vmax = float(val.max())
+    bend = 0.22
+    for (_, row), v in zip(drawn.iloc[::-1].iterrows(), val.iloc[::-1]):  # strongest drawn last, on top
+        s, t = row["from_area"], row["to_area"]
+        frac = float(v) / vmax
+        w = 0.3 + 3.4 * frac
+        # clipped to the two nodes' rims, so the head sits on the target's edge
+        ax.add_patch(FancyArrowPatch(
+            pos[s], pos[t], connectionstyle=f"arc3,rad={bend}", arrowstyle="-|>",
+            mutation_scale=5 + 1.5 * w, lw=w, color=color[s], alpha=0.25 + 0.65 * frac,
+            patchA=nodes[s], patchB=nodes[t], shrinkA=0.5, shrinkB=1.0, zorder=1,
+        ))
+        if labels and row["prob"] >= label_min:
+            # the midpoint of matplotlib's arc3 curve (a quadratic Bezier)
+            (x1, y1), (x2, y2) = pos[s], pos[t]
+            mx, my = (x1 + x2) / 2 + bend / 2 * (y2 - y1), (y1 + y2) / 2 - bend / 2 * (x2 - x1)
+            ax.text(mx, my, f"{row['prob']:.2f}".lstrip("0") if row["prob"] < 1 else "1",
+                    ha="center", va="center", fontsize=SMALL_PT, color=TEXT, zorder=3,
+                    bbox={"boxstyle": "round,pad=0.12", "facecolor": "white", "edgecolor": "none",
+                          "alpha": 0.85})
+    lim = R + 0.17
+    ax.set_xlim(-lim * 1.05, lim * 1.05)
+    ax.set_ylim(-lim, lim)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    fig.areas_shown = sum(a != other for a in order)
+    fig.flows_shown = len(drawn)
+    fig.moves_shown, fig.moves_total = int(drawn["count"].sum()), int(total)
+    fig.prob_range = (float(drawn["prob"].min()), float(drawn["prob"].max()))
     return fig
 
 
