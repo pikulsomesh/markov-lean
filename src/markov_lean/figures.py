@@ -712,6 +712,8 @@ def area_chord(
     area_names: dict | None = None,
     other: str = "Other",
     gap_deg: float = 2.5,
+    tick: float | None = 0.01,
+    show_share: bool = True,
     wrap: int = 14,
     ax=None,
     figsize=(COLUMN_WIDTH, 2.9),
@@ -724,8 +726,12 @@ def area_chord(
     moves inside ``other`` are dropped. Each arc's length is the area's moves
     out plus moves in. A ribbon is one directed flow: it leaves its source
     flat at the ring, in the source's color, and ends in a point at its
-    target. Areas go round clockwise from the top in MSC order, so related
-    fields sit side by side. For the caption, ``fig.areas_shown``,
+    target. A ribbon's opacity also grows with its size. Areas go round
+    clockwise from the top in MSC order, so related fields sit side by side.
+    For scale, a tick marks every ``tick`` of the circle (1% by default; every
+    fifth tick is longer) and, with ``show_share``, each label gives the area's
+    share of the circle, i.e. of all move ends (each move drawn has a start and
+    an end, so the shares add to 100%). For the caption, ``fig.areas_shown``,
     ``fig.moves_shown`` and ``fig.moves_total`` say how much is drawn.
     seaborn has no chord plot, so this is drawn with matplotlib patches.
     """
@@ -783,7 +789,8 @@ def area_chord(
             verts += [tuple(p1), tuple(p2), tuple(p3)]
         return verts
 
-    # ribbons, largest last so they are drawn on top
+    # ribbons, largest last so they are drawn on top; opacity grows with the flow too
+    cmax = float(df["count"].max())
     for _, row in df.sort_values("count", kind="stable").iterrows():
         s, t = row["from_area"], row["to_area"]
         s0, s1 = ends[(s, t, True)]
@@ -805,14 +812,23 @@ def area_chord(
         codes += [MPath.CURVE3, MPath.CURVE3]
         verts.append(pt(s0))
         codes.append(MPath.CLOSEPOLY)
-        ax.add_patch(PathPatch(MPath(verts, codes), facecolor=color[s], alpha=0.6, lw=0.25,
-                               edgecolor="white"))
+        ax.add_patch(PathPatch(MPath(verts, codes), facecolor=color[s], lw=0.25, edgecolor="white",
+                               alpha=0.15 + 0.7 * float(row["count"]) / cmax))
     for a in order:
         t0, t1 = starts[a]
         ax.add_patch(Wedge((0, 0), R + ring, np.rad2deg(t0), np.rad2deg(t1), width=ring,
                            facecolor=color[a], lw=0))
-        label = other if a == other else _area_label(a, area_names)
-        _ring_label(ax, (t0 + t1) / 2, R + ring + 0.06, _wrap_label(label, wrap))
+        label = _wrap_label(other if a == other else _area_label(a, area_names), wrap)
+        if show_share:
+            label += f"\n{vol[idx[a]] / vol.sum():.0%}"
+        _ring_label(ax, (t0 + t1) / 2, R + ring + 0.07, label)
+        if tick:
+            step = tick * vol.sum()
+            for k in range(int(np.floor(vol[idx[a]] / step + 1e-9)) + 1):
+                ang = t1 - k * step * unit
+                ln = 0.045 if k % 5 == 0 else 0.022
+                (xa, ya), (xb, yb) = pt(ang, R + ring + 0.005), pt(ang, R + ring + 0.005 + ln)
+                ax.plot([xa, xb], [ya, yb], color=TEXT_SECONDARY, lw=0.4, solid_capstyle="butt")
     lim = R + ring
     ax.set_xlim(-lim * 1.02, lim * 1.02)
     ax.set_ylim(-lim * 1.02, lim * 1.02)
@@ -832,6 +848,9 @@ def area_network(
     steps: pd.Series | None = None,
     area_names: dict | None = None,
     other: str | None = None,
+    weight: str = "prob",
+    labels: bool = True,
+    label_min: float = 0.0,
     wrap: int = 14,
     ax=None,
     figsize=(COLUMN_WIDTH, 2.9),
@@ -842,15 +861,29 @@ def area_network(
     the top in MSC order; moves touching any other area are left out, unless
     ``other`` names a node to fold them into as in :func:`area_chord`. Node area is
     proportional to ``steps`` (area -> number of steps) when given, else to
-    moves in and out. The ``edges`` largest directed flows are drawn as arrows
-    whose width is proportional to the count, in the source's color; a flow and
-    its reverse bend to opposite sides. For the caption, ``fig.areas_shown``,
-    ``fig.flows_shown``, ``fig.moves_shown`` and ``fig.moves_total``.
+    moves in and out. The ``edges`` largest directed flows (by count) are drawn
+    as arrows in the source's color; a flow and its reverse bend to opposite
+    sides. Each arrow's width and opacity grow with its ``weight``: ``"prob"``
+    (default) is the transition probability P(next area = target | the proof
+    leaves the source area), i.e. the flow's count over every area change out of
+    the source in the full table, and ``"count"`` is the raw number of moves.
+    With ``labels`` the probability is printed on every drawn arrow whose
+    probability is at least ``label_min``. For the caption, ``fig.areas_shown``,
+    ``fig.flows_shown``, ``fig.moves_shown``, ``fig.moves_total`` and
+    ``fig.prob_range`` (smallest and largest probability drawn).
     """
     from matplotlib.patches import Circle, FancyArrowPatch
 
+    if weight not in ("prob", "count"):
+        raise ValueError("weight must be 'prob' or 'count'")
     df, order, total = _area_groups(transitions, top, other)
     df = df.sort_values("count", ascending=False, kind="stable")
+    # leaving an area counts every change out of it in the full table, not only those drawn
+    raw = transitions[(transitions["count"] > 0) & (transitions["from_area"] != transitions["to_area"])]
+    leaving = raw.groupby("from_area")["count"].sum()
+    folded_out = df.groupby("from_area")["count"].sum()
+    out_total = {a: float(folded_out.get(a, 0) if a == other else leaving.get(a, 0)) for a in order}
+    df = df.assign(prob=[c / max(out_total[f], 1.0) for f, c in zip(df["from_area"], df["count"])])
     drawn = df if edges is None else df.head(edges)
     color = {a: (OTHER if a == other else color_for(i)) for i, a in enumerate(order)}
     n = len(order)
@@ -875,16 +908,27 @@ def area_network(
         ax.add_patch(nodes[a])
         label = other if a == other else _area_label(a, area_names)
         _ring_label(ax, theta[a], R + rad[a] + 0.05, _wrap_label(label, wrap))
-    cmax = float(drawn["count"].max())
-    for _, row in drawn.iloc[::-1].iterrows():  # largest drawn last, on top
+    val = drawn["prob"] if weight == "prob" else drawn["count"].astype(float)
+    vmax = float(val.max())
+    bend = 0.22
+    for (_, row), v in zip(drawn.iloc[::-1].iterrows(), val.iloc[::-1]):  # strongest drawn last, on top
         s, t = row["from_area"], row["to_area"]
-        w = 0.4 + 3.2 * float(row["count"]) / cmax
+        frac = float(v) / vmax
+        w = 0.3 + 3.4 * frac
         # clipped to the two nodes' rims, so the head sits on the target's edge
         ax.add_patch(FancyArrowPatch(
-            pos[s], pos[t], connectionstyle="arc3,rad=0.22", arrowstyle="-|>",
-            mutation_scale=5 + 1.5 * w, lw=w, color=color[s], alpha=0.75,
+            pos[s], pos[t], connectionstyle=f"arc3,rad={bend}", arrowstyle="-|>",
+            mutation_scale=5 + 1.5 * w, lw=w, color=color[s], alpha=0.25 + 0.65 * frac,
             patchA=nodes[s], patchB=nodes[t], shrinkA=0.5, shrinkB=1.0, zorder=1,
         ))
+        if labels and row["prob"] >= label_min:
+            # the midpoint of matplotlib's arc3 curve (a quadratic Bezier)
+            (x1, y1), (x2, y2) = pos[s], pos[t]
+            mx, my = (x1 + x2) / 2 + bend / 2 * (y2 - y1), (y1 + y2) / 2 - bend / 2 * (x2 - x1)
+            ax.text(mx, my, f"{row['prob']:.2f}".lstrip("0") if row["prob"] < 1 else "1",
+                    ha="center", va="center", fontsize=SMALL_PT, color=TEXT, zorder=3,
+                    bbox={"boxstyle": "round,pad=0.12", "facecolor": "white", "edgecolor": "none",
+                          "alpha": 0.85})
     lim = R + 0.17
     ax.set_xlim(-lim * 1.05, lim * 1.05)
     ax.set_ylim(-lim, lim)
@@ -893,6 +937,7 @@ def area_network(
     fig.areas_shown = sum(a != other for a in order)
     fig.flows_shown = len(drawn)
     fig.moves_shown, fig.moves_total = int(drawn["count"].sum()), int(total)
+    fig.prob_range = (float(drawn["prob"].min()), float(drawn["prob"].max()))
     return fig
 
 
