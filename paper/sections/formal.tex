@@ -1,0 +1,267 @@
+\section{Formal definitions}
+\label{app:formal}
+% DRAFT (Claude, Nov 29): awaits the author's rewrite. Every definition below
+% matches the code named in its paragraph at commit 0dfe7e8 (main after PR 71);
+% recheck before submission. Notation is shared with Section~\ref{sec:method}.
+
+\paragraph{Notation.}
+A proof $p \in \{1,\dots,P\}$ is a sequence of goal states
+$\state_{p,0},\dots,\state_{p,n_p}$, where $\state_{p,t}$ is the pretty-printed
+goal before tactic $t$. A \emph{labelling source} $\ell$ (a judge, the judges'
+consensus, premise folders, macrostates) assigns an area
+$y_{p,t} = \ell(p,t) \in \mathcal{A}$ to some of the steps, where
+$\mathcal{A}$ is the set of two-digit MSC 2020 classes (for macrostates, the
+set of macrostates), $K = |\mathcal{A}|$. We re-index the labelled steps of $p$
+as $t = 1,\dots,L_p$ in order and drop proofs with $L_p < 2$. Counts are
+$n_{p,a} = \sum_t \mathbf{1}[y_{p,t} = a]$. Averages over proofs weight every
+proof equally.
+
+\subsection{Label-free Markov state model}
+\label{app:formal-msm}
+\paragraph{Features and microstates.} (\texttt{featurize.py}, \texttt{msm.py})
+Each state is mapped to $x = \phi(\state) \in \mathbb{R}^{d}$, $d = 128$, by
+TF-IDF over Lean identifier tokens (sublinear term frequency), a truncated SVD
+and $\ell_2$ normalization. Mini-batch $k$-means with centres
+$c_1,\dots,c_n$ gives the microstate $z_{p,t} = \arg\min_i \|x_{p,t} - c_i\|$.
+At lag $\lag$ the count matrix is
+\begin{equation}
+  C_{ij}(\lag) = \sum_{p=1}^{P} \sum_{t=0}^{n_p - \lag}
+  \mathbf{1}[z_{p,t} = i,\; z_{p,t+\lag} = j],
+  \label{eq:counts}
+\end{equation}
+so no transition crosses from one proof to the next. On the largest strongly
+connected set, the reversible maximum-likelihood estimate solves
+\begin{equation}
+  \hat\T(\lag) = \arg\max_{\T}\; \sum_{i,j} C_{ij}(\lag) \log T_{ij}
+  \quad\text{s.t.}\quad \textstyle\sum_j T_{ij} = 1,\;
+  \pi_i T_{ij} = \pi_j T_{ji},
+  \label{eq:mle}
+\end{equation}
+with $\pi$ the stationary distribution of $\T$. The number of microstates
+$n$ maximizes the VAMP-2 score on held-out proofs, the sum of the squared
+leading singular values of the whitened transition operator
+$\bar C_{00}^{-1/2} \bar C_{01} \bar C_{11}^{-1/2}$ estimated on those proofs.
+
+\paragraph{Metastable sets.}
+With $\lambda_1 = 1 > |\lambda_2| \ge \dots$ the eigenvalues of $\hat\T(\lag)$,
+the implied timescales are $t_i(\lag) = -\lag / \ln|\lambda_i(\lag)|$ and the
+gap check for $m$ sets requires $t_{m-1}/t_m \ge 1.5$. PCCA+ returns
+memberships $\chi \in [0,1]^{n \times m}$, $\chi \mathbf{1} = \mathbf{1}$,
+as a linear transform of the $m$ leading right eigenvectors, and the
+macrostate of a step is $M_{p,t} = \arg\max_k \chi_{z_{p,t},k}$. The
+coarse-grained matrix is
+\begin{equation}
+  \T_{\mathrm{c}} = \bigl(\chi^{\top} D_\pi \chi\bigr)^{-1}
+  \chi^{\top} D_\pi \hat\T(\lag)\, \chi,
+  \qquad D_\pi = \operatorname{diag}(\pi),
+  \label{eq:coarse}
+\end{equation}
+and the Chapman--Kolmogorov test compares $\T_{\mathrm{c}}(\lag)^k$ with
+$\T_{\mathrm{c}}(k\lag)$ estimated directly, macrostate by macrostate, with
+bootstrap intervals over proofs.
+
+\paragraph{Gate 1.}
+For two partitions $U, V$ of the same steps, with entropies $H$ and mutual
+information $I$ in nats,
+\begin{equation}
+  \mathrm{NMI}(U,V) = \frac{I(U;V)}{\tfrac12\bigl(H(U) + H(V)\bigr)},
+  \label{eq:nmi}
+\end{equation}
+and AMI subtracts the expected $I$ under random partitions with the same
+sizes. With $J$ the judges' consensus and $F$ the Mathlib top-level folder,
+the area hypothesis passes gate 1 iff
+$\mathrm{NMI}(M, J) \ge 0.15$ and $\mathrm{NMI}(M, J) > \mathrm{NMI}(F, J)$.
+Both thresholds were fixed before any label was collected.
+
+\subsection{Switch statistics and their nulls}
+\label{app:formal-switch}
+(\texttt{switches.py}) For proof $p$ define
+\begin{align}
+  S_p &= \textstyle\sum_{t=1}^{L_p-1} \mathbf{1}[y_{p,t} \ne y_{p,t+1}],
+  & s_p &= \frac{S_p}{L_p - 1}, \label{eq:switch}\\
+  h_p &= \mathbf{1}[S_p > 0],
+  & m_p &= 1 - \frac{\max_a n_{p,a}}{L_p}, \label{eq:offmode}
+\end{align}
+the number of switches, the switch rate, whether the proof switches at all and
+its off-mode share, and the mean dwell $d_p = L_p / (S_p + 1)$. The reported
+statistic is the average over proofs, for example $\bar s = P^{-1}\sum_p s_p$.
+Each null $\mathcal{N}$ draws $R$ sequences $y^{(r)}$ per proof with the same
+lengths:
+\begin{itemize}
+  \item \emph{Shuffle:} $y^{(r)}_{p,t} = y_{p,\sigma(t)}$ with $\sigma$ a
+  uniform permutation of $\{1,\dots,L_p\}$. It fixes $n_{p,\cdot}$, hence
+  $h_p$ and $m_p$, and its expected switch rate is exact:
+  \begin{equation}
+    \mathbb{E}_{\mathrm{shuf}}[s_p] = 1 - \sum_{a \in \mathcal{A}}
+    \frac{n_{p,a}(n_{p,a} - 1)}{L_p (L_p - 1)}.
+    \label{eq:shuffle}
+  \end{equation}
+  \item \emph{Markov:} $y^{(r)}_{p,1} = y_{p,1}$ and
+  $y^{(r)}_{p,t+1} \sim T^{(g_p)}_{y^{(r)}_{p,t},\,\cdot}$, where
+  $g_p$ is the folder of $p$ and
+  $T^{(g)} = \operatorname{rownorm}\bigl(C^{(g)} + \kappa\, T^{(0)}\bigr)$
+  shrinks the folder's area transition counts toward the pooled chain
+  $T^{(0)}$ with $\kappa = 1$.
+  \item \emph{Folder pool:} all labelled steps of proofs in one folder are
+  permuted together and dealt back to those proofs.
+  \item \emph{Noise floor:} $y^{(r)}_{p,t} = \hat a_p$, the proof's mode,
+  except that with probability $\varepsilon$ independently per step it is
+  replaced by an area drawn from the overall area frequencies with
+  $\hat a_p$ excluded.
+\end{itemize}
+For a statistic $\bar u$ and draws $\bar u^{(1)},\dots,\bar u^{(R)}$, the
+one-sided permutation $p$-value is
+$p_{<} = \bigl(1 + \#\{r: \bar u^{(r)} \le \bar u\}\bigr) / (R + 1)$, and the
+two-sided value is $\min(1, 2\min(p_<, p_>))$. Intervals are percentile
+bootstraps that resample proofs with multinomial weights. The coherence ratio
+\begin{equation}
+  \rho = \frac{\bar s}{\bar s_{\mathrm{shuf}}},
+  \qquad \bar s_{\mathrm{shuf}} = \frac1P \sum_p \mathbb{E}_{\mathrm{shuf}}[s_p],
+  \label{eq:rho}
+\end{equation}
+is 1 when a proof's areas come in random order and below 1 when its steps in
+one area come in runs.
+
+\paragraph{Lag-$k$ coherence.}
+For $k \ge 1$ let $c(k)$ be the share of labelled step pairs
+$(t, t+k)$ in one proof that share an area. A shuffle is exchangeable, so its
+expectation does not depend on $k$:
+$\mathbb{E}_{\mathrm{shuf}}[\mathbf{1}[y_{p,t} = y_{p,t+k}]] =
+\sum_a n_{p,a}(n_{p,a}-1) / (L_p(L_p-1))$ for every $k$. The excess
+$c(k) - c_{\mathrm{shuf}}$ therefore measures how far coherence reaches; for
+a stationary first-order chain with stay probability $\theta$ over $K$
+equally likely areas it decays as
+$\bigl(\theta - \tfrac{1-\theta}{K-1}\bigr)^{k}$.
+
+\subsection{Label noise and the coherence ratio}
+\label{app:formal-noise}
+Suppose an observed label $\tilde y_{p,t}$ equals the true area $y_{p,t}$
+with probability $1-\varepsilon$ and is otherwise uniform over the $K-1$
+other areas, independently across steps. Two neighbours that truly share an
+area then agree with probability
+$q_{=} = (1-\varepsilon)^2 + \varepsilon^2/(K-1)$, and two that truly differ
+agree with probability
+$q_{\ne} = 2\varepsilon(1-\varepsilon)/(K-1) +
+\varepsilon^2 (K-2)/(K-1)^2$. Hence, for any true sequence,
+\begin{equation}
+  \mathbb{E}[\tilde s_p] = c + \gamma\, s_p,
+  \qquad c = 1 - q_{=},\quad \gamma = q_{=} - q_{\ne},
+  \label{eq:affine}
+\end{equation}
+and because the noise does not depend on position, the same map sends a
+proof's shuffle rate to the observed shuffle rate.
+
+\ifdefined\proposition\else\newtheorem{proposition}{Proposition}\fi
+\begin{proposition}\label{prop:noise}
+Under this model,
+\begin{equation}
+  \rho_{\mathrm{true}} =
+  \frac{\bar{\tilde s} - c}{\bar{\tilde s}_{\mathrm{shuf}} - c},
+  \qquad
+  \tilde\rho - 1 = \frac{\gamma\,(\bar s - \bar s_{\mathrm{shuf}})}
+  {c + \gamma\,\bar s_{\mathrm{shuf}}},
+  \label{eq:deatten}
+\end{equation}
+so independent label noise pulls the observed ratio $\tilde\rho$ toward 1
+and never creates runs.
+\end{proposition}
+\emph{Proof.} Average \eqref{eq:affine} over proofs
+for the observed sequence and for its shuffle, and divide. $\square$
+
+Two consequences matter for the paper. First, with two judges each wrong
+with probability $\varepsilon$, their agreement is
+$a \approx (1-\varepsilon)^2$, which gives the noise floor's
+$\varepsilon = 1 - \sqrt{a}$. Second, $c$ is the switch rate that noise alone
+gives a proof that never moves. For the judges, $\varepsilon =$ 0.147 gives
+$c \approx 2\varepsilon - \varepsilon^2 \approx 0.27$, above the observed
+$\bar{\tilde s} = \resSwitchJudgeRate$: the judges' disagreements are not
+independent from step to step but shared by neighbouring steps of a proof.
+The noise floor of Table~\ref{tab:switches} assumes independence, so it
+bounds how much a proof moves only under that assumption, and
+Proposition~\ref{prop:noise} cannot be used to de-attenuate the judges' ratio. Errors shared
+along a run, whether from the judge's context or from a run of goals that are
+genuinely ambiguous, are what the context control of
+Section~\ref{sec:discussion} separates.
+
+\subsection{Premise areas and bridge lemmas}
+\label{app:formal-premise}
+(\texttt{premise\_areas.py}) Let $R_{p,t}$ be the lemmas cited by tactic $t$
+that resolve to a Mathlib file, $\alpha(r) \in \mathcal{A} \cup \{\varnothing\}$
+the MSC class of lemma $r$'s folder (glue folders map to $\varnothing$), and
+$R^{+}_{p,t} = \{r \in R_{p,t} : \alpha(r) \ne \varnothing\}$. The premise
+label is the majority class,
+\begin{equation}
+  y^{\mathrm{prem}}_{p,t} = \arg\max_{a}\; \sum_{r \in R^{+}_{p,t}}
+  \mathbf{1}[\alpha(r) = a],
+  \label{eq:premise}
+\end{equation}
+ties broken by the first cited lemma, and undefined when $R^{+}_{p,t}$ is
+empty. Its noise rate is the mean minority share
+$\varepsilon_{\mathrm{prem}} = \mathbb{E}\bigl[1 - \max_a
+|\{r \in R^{+}: \alpha(r) = a\}| / |R^{+}|\bigr]$ over steps with
+$|R^{+}| \ge 2$. With $y_{p,t}$ the judges' goal area, a step makes a
+cross-area citation when some $r \in R^{+}_{p,t}$ has $\alpha(r) \ne y_{p,t}$,
+and a lemma $r$ is a bridge to the degree that its citations come from goals
+outside its own area:
+\begin{equation}
+  \beta(r) = \frac{\#\{(p,t): r \in R^{+}_{p,t},\; y_{p,t} \ne \alpha(r)\}}
+  {\#\{(p,t): r \in R^{+}_{p,t}\}}.
+  \label{eq:bridge}
+\end{equation}
+An area-restricted retriever that may return only lemmas of the goal's area
+and its $k$ most co-cited areas $\mathcal{N}_k(y)$ loses step $(p,t)$ when
+$R^{+}_{p,t} \not\subseteq \{r: \alpha(r) \in \{y_{p,t}\} \cup
+\mathcal{N}_k(y_{p,t})\}$; the share of steps lost, as a function of $k$,
+measures how much cross-area knowledge sits in the premises.
+
+\subsection{Area prior for search}
+\label{app:formal-prior}
+(\texttt{area\_prior.py}) A goal state $\state$ is soft-assigned to
+microstates and pushed through the memberships,
+\begin{equation}
+  a(\state) = w(\state)^{\top} \chi,
+  \qquad
+  w_i(\state) \propto \exp\!\bigl(-\|\phi(\state) - c_i\|^2 / T\bigr),
+  \label{eq:astate}
+\end{equation}
+with temperature $T = 0.1$ ($a$ is uniform for an empty feature vector). The
+target $g(\state)$ and the mixture with the language model are as in
+Section~\ref{sec:search}; with $\alpha = \beta = 0$ the target is
+$g(\state) \propto a(\state)\T_{\mathrm{c}}$, and a candidate leading to
+$\state'$ scores $a(\state')^{\top} g(\state)$. When one macrostate $k^\star$
+holds most of the mass of $\chi$, $a(\state') \approx e_{k^\star}$ for almost
+every candidate, every candidate gets nearly the same score, and
+$\pi \approx (1-\lambda) p_{\mathrm{LM}} + \lambda/|\mathcal{C}|$ over the
+candidate set $\mathcal{C}$: the same mixture the random-scores control
+produces in expectation.
+
+\paragraph{Paired comparison.}
+On $n$ problems, let $b$ and $c'$ count the problems solved only by the prior
+under test and only by the language model. The exact McNemar test treats $b$
+as $\mathrm{Binomial}(b + c', \tfrac12)$ under the null, and the paired
+change is $(b - c')/n$ with a bootstrap interval over problems. With a
+discordance rate $\delta = (b + c')/n$, the smallest change detected with
+power $1-\beta$ at level $\alpha$ is approximately
+\begin{equation}
+  \Delta_{\min} \approx \bigl(z_{1-\alpha/2} + z_{1-\beta}\bigr)
+  \sqrt{\delta / n},
+  \label{eq:mde}
+\end{equation}
+about 5.7 points for $n = 244$ and $\delta = 0.10$ at
+$\alpha = 0.05$, $1-\beta = 0.8$.
+
+\subsection{Step embeddings}
+\label{app:formal-embed}
+(\texttt{step\_embed.py}) Each step gets
+$e_{p,t} \propto [\psi_1(\state_{p,t}); \psi_2(\mathrm{target}(\state_{p,t}))]$,
+two TF-IDF and truncated-SVD embeddings, fitted on the sample, of the goal
+state (first 1,500 characters) and of its first goal's target, concatenated
+and renormalized. With
+$\mathcal{K}_{10}(p,t)$ the ten cosine-nearest steps from other Mathlib files
+and $f(\cdot)$ the MSC class of a step's file, the separation score is
+\begin{equation}
+  \mathrm{sep} = \frac{1}{N} \sum_{(p,t)} \frac{1}{10}
+  \sum_{(q,u) \in \mathcal{K}_{10}(p,t)} \mathbf{1}[f(q) = f(p)],
+  \label{eq:sep}
+\end{equation}
+reported against the same score with $f$ permuted over steps.
