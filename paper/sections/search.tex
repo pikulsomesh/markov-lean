@@ -55,7 +55,7 @@ that model as a search signal, not whether knowing a goal's area helps.
     \WHILE{$Q \neq \emptyset$ and budget remains}
       \STATE pop the highest-scoring $(s, c)$ from $Q$
       \STATE $g \gets$ target for $s$ from $a(s)$, $\T_{\mathrm{c}}$, $v$ and the stall term
-      \FORALL{tactic $t$ among 16 samples from $p_{\mathrm{LM}}(\cdot \mid s)$}
+      \FORALL{tactic $t$ among 8 samples from $p_{\mathrm{LM}}(\cdot \mid s)$}
         \STATE run $t$ in Lean; skip it on error or a repeated state
         \IF{$t$ closes the goal}
           \STATE \textbf{return} the proof
