@@ -157,8 +157,9 @@ def test_queue_runs_the_control_right_after_the_search():
     names = [st.name for st in q.stages]
     i = names.index("qwen_context_control")
     s = q.stages[i]
-    # after the search; only the Nov 28 case extractions (rh, navier_stokes, euler) follow it
-    assert names[i - 1] == "minif2f_b64" and names[i + 1:] == ["rh", "navier_stokes", "euler"]
+    # after the search; the classifier-prior search and the Nov 28 case extractions follow it
+    assert names[i - 1] == "minif2f_b64"
+    assert names[i + 1:] == ["classifier_search", "rh", "navier_stokes", "euler"]
     assert "scripts/mac_context_control.sh" in s.run and s.done_when
     assert subprocess.run(["bash", "-n", str(ROOT / "scripts/mac_context_control.sh")]).returncode == 0
     out = cc.default_out(oj.DEFAULT_MODEL, s.env.get("PROMPT", "v1"))
