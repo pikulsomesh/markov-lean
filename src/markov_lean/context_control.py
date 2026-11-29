@@ -22,7 +22,7 @@ the steps themselves, the ratio stays where the ordered labels put it.
 
 The local judge agrees only weakly with the API judges (Cohen's kappa about 0.3), so this tests
 the effect for a 7B judge, not for Claude itself; the same control with the API judges, about $3
-on the same proofs, is the stronger version.
+on the same proofs, is the stronger version (``markov_lean.claude_context_control``).
 
 Output folder (default ``results/context_control/<model>``): ``sample.json``, ``progress.jsonl``
 (one line per proof with both answers and the permutation; this makes the run resumable),
@@ -305,18 +305,13 @@ def _kappa(a: pd.DataFrame, b: pd.DataFrame) -> dict:
     return {"n": int(len(m)), "kappa": k, "raw_agreement": float((x == y).mean())}
 
 
-def compare(out: str | Path, api_labels: str | Path | None = None, n_boot: int = 2000, seed: int = 0,
-            echo: Callable[[str], None] = print) -> dict:
-    """Switching in true step order, ordered vs shuffled presentation, on steps labelled in both."""
-    out = Path(out)
-    labels = pd.read_parquet(out / "labels.parquet")
-    sample = json.loads((out / oj.SAMPLE).read_text())
-    model, prompt = sample["model"], sample.get("prompt", P.DEFAULT_VERSION)
-    done = read_progress(out / oj.PROGRESS)
-    ok = {p for p, rec in done.items() if all(rec.get(c, {}).get("status") == "ok" for c in CONDITIONS)}
-
-    a = {c: _cond_areas(labels, condition_judge(model, prompt, c)) for c in CONDITIONS}
-    a = {c: v[v["proof_id"].isin(ok)] for c, v in a.items()}
+def paired_switching(ordered: pd.DataFrame, shuffled: pd.DataFrame, n_boot: int = 2000, seed: int = 0) -> dict:
+    """Switching in true step order for two labellings of the same proofs (areas frames with ``KEY`` and
+    ``area``), on the steps labelled in both: per condition the switch rate, its exact shuffle
+    expectation and their ratio with a proof-bootstrap CI, the paired shuffled-minus-ordered ratio
+    difference and step agreement. ``_merged`` (per-proof table) and ``_areas`` (both labellings on the
+    common steps) are returned for the caller to pop."""
+    a = {"ordered": ordered, "shuffled": shuffled}
     common = a["ordered"][KEY].merge(a["shuffled"][KEY], on=KEY)
     a = {c: v.merge(common, on=KEY) for c, v in a.items()}
     stats = {c: proof_stats(v) for c, v in a.items()}
@@ -329,8 +324,7 @@ def compare(out: str | Path, api_labels: str | Path | None = None, n_boot: int =
 
     ro, rs = ratio("ordered"), ratio("shuffled")
     gap = {c: (merged[f"shuffle_rate_{c}"] - merged[f"switch_rate_{c}"]).to_numpy() for c in CONDITIONS}
-    res: dict = {"judge": oj.judge_name(model, prompt), "proofs_ok_in_both": len(ok), "proofs_compared": n,
-                 "steps_compared": int(len(common)), "conditions": {}}
+    res: dict = {"proofs_compared": n, "steps_compared": int(len(common)), "conditions": {}}
     for c in CONDITIONS:
         s = _summ(stats[c][stats[c]["proof_id"].isin(merged["proof_id"])])
         s["ratio_ci"] = _boot(ro if c == "ordered" else rs, n, n_boot, seed) if n else [float("nan")] * 2
@@ -343,6 +337,25 @@ def compare(out: str | Path, api_labels: str | Path | None = None, n_boot: int =
         res["gap_difference_ci"] = _boot(lambda i: float((gap["ordered"][i] - gap["shuffled"][i]).mean()),
                                          n, n_boot, seed + 2)
     res["step_agreement_ordered_vs_shuffled"] = _kappa(a["ordered"], a["shuffled"])
+    res["_merged"], res["_areas"] = merged, a
+    return res
+
+
+def compare(out: str | Path, api_labels: str | Path | None = None, n_boot: int = 2000, seed: int = 0,
+            echo: Callable[[str], None] = print) -> dict:
+    """Switching in true step order, ordered vs shuffled presentation, on steps labelled in both."""
+    out = Path(out)
+    labels = pd.read_parquet(out / "labels.parquet")
+    sample = json.loads((out / oj.SAMPLE).read_text())
+    model, prompt = sample["model"], sample.get("prompt", P.DEFAULT_VERSION)
+    done = read_progress(out / oj.PROGRESS)
+    ok = {p for p, rec in done.items() if all(rec.get(c, {}).get("status") == "ok" for c in CONDITIONS)}
+
+    a = {c: _cond_areas(labels, condition_judge(model, prompt, c)) for c in CONDITIONS}
+    a = {c: v[v["proof_id"].isin(ok)] for c, v in a.items()}
+    pair = paired_switching(a["ordered"], a["shuffled"], n_boot=n_boot, seed=seed)
+    merged, a = pair.pop("_merged"), pair.pop("_areas")
+    res: dict = {"judge": oj.judge_name(model, prompt), "proofs_ok_in_both": len(ok), **pair}
     po = labels[labels["step"] == J.PROOF_LEVEL_STEP]
     pa = {c: po[po["judge"].astype(str) == condition_judge(model, prompt, c)][["proof_id", "msc"]]
           .rename(columns={"msc": "area"}).assign(step=J.PROOF_LEVEL_STEP) for c in CONDITIONS}
