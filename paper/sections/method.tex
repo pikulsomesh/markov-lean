@@ -78,3 +78,32 @@ exists for a single step inside a library proof. We score macrostates against th
 judges' consensus with normalized mutual information (NMI), its adjusted
 variant (AMI) and the adjusted Rand index. The baseline partition labels every
 step of a proof with the top-level Mathlib folder of its source file.
+
+\subsection{Area coherence}
+\label{sec:coherence-def}
+% DRAFT (Claude, Nov 29): awaits the author's rewrite. Full definitions,
+% the nulls and the noise model are in Appendix~\ref{app:formal}.
+Let $y_{p,1},\dots,y_{p,L_p}$ be the areas of the labelled steps of proof
+$p$, in order, and $n_{p,a}$ the number of them in area $a$. The switch rate
+of $p$ and its expectation when the proof's own labels are put in random order
+are
+\begin{align}
+  s_p &= \frac{1}{L_p - 1}\sum_{t=1}^{L_p - 1}
+  \mathbf{1}\bigl[y_{p,t} \ne y_{p,t+1}\bigr],
+  \label{eq:switch-main}\\
+  \mathbb{E}_{\mathrm{shuf}}[s_p] &= 1 - \sum_{a}
+  \frac{n_{p,a}(n_{p,a}-1)}{L_p(L_p-1)}.
+  \label{eq:shuffle-main}
+\end{align}
+The shuffle keeps each proof's mix of areas and removes only their order, so
+the coherence ratio
+$\rho = \bar s / \bar s_{\mathrm{shuf}}$, with bars averaging over proofs,
+is 1 when a proof's areas come in random order and falls below 1 when steps
+in one area come in runs. If labels were wrong independently at each step,
+with probability $\varepsilon$ and uniformly over the other $K-1$ areas,
+the observed rates would be affine in the true ones,
+$\mathbb{E}[\tilde s_p] = c + \gamma s_p$ with
+$c = 1 - (1-\varepsilon)^2 - \varepsilon^2/(K-1)$, so such noise pulls $\rho$
+toward 1 and cannot create runs (Proposition~\ref{prop:noise}). It also
+sets a floor: a proof that never leaves its area would show $c$ switches
+per move from noise alone.
