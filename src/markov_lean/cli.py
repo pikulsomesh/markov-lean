@@ -119,6 +119,12 @@ def _local_judge(rest: list[str]) -> int:
     return ollama_judge.main(rest)
 
 
+def _nim_judge(rest: list[str]) -> int:
+    from markov_lean import nim_judge
+
+    return nim_judge.main(rest)
+
+
 def _judge_agreement(rest: list[str]) -> int:
     from markov_lean import agreement
 
@@ -176,6 +182,7 @@ PASSTHROUGH = {
     "bridges": (_bridges, "tactics and lemmas at the steps where a proof switches area, with lift and CIs"),
     "significance": (_significance, "proof-level significance tests for gate 1 on a finished pilot run"),
     "local-judge": (_local_judge, "label proofs with a local Ollama model as a third MSC judge (no API calls)"),
+    "nim-judge": (_nim_judge, "MSC judges on NVIDIA's hosted API (build.nvidia.com), in parallel under its rate limit"),
     "judge-agreement": (_judge_agreement, "pairwise and Fleiss' kappa across judges, and each judge's NMI"),
     "gold-set": (_gold_set, "benchmark problems with MSC codes known from their metadata: build, summary, steps, eval-split"),
     "judge-accuracy": (_judge_accuracy, "accuracy, macro-F1 and confusion of MSC judges on the gold set"),
