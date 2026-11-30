@@ -56,11 +56,13 @@ PROGRESS = "progress.jsonl"
 SAMPLE = "sample.json"
 
 
-def judge_name(model: str, prompt: str = P.DEFAULT_VERSION) -> str:
+def judge_name(model: str, prompt: str = P.DEFAULT_VERSION, prefix: str = JUDGE_PREFIX) -> str:
     """The ``judge`` value written to the labels table, e.g. ``ollama/qwen2.5:7b-instruct``.
     A prompt other than the default ``v1`` is part of the name (``ollama/qwen2.5:7b-instruct@v2``),
-    so labels from two prompt versions never look like one judge."""
-    name = model if model.startswith(JUDGE_PREFIX) else JUDGE_PREFIX + model
+    so labels from two prompt versions never look like one judge. ``prefix`` names where the model
+    ran (``ollama/`` here, ``nim/`` for ``markov_lean.nim_judge``), so the same open model served
+    two ways never looks like one judge either."""
+    name = model if model.startswith(prefix) else prefix + model
     return name if prompt == P.DEFAULT_VERSION else f"{name}@{prompt}"
 
 
@@ -226,6 +228,7 @@ class LocalSettings:
     chars_per_token: float = 3.0  # same heuristic as the API estimate; errs high for Lean
     schema: bool = True           # False on Ollama < 0.5: plain JSON mode plus repair
     prompt: str = P.DEFAULT_VERSION  # judge prompt version (markov_lean.prompts); v1 is the API judges'
+    judge_prefix: str = JUDGE_PREFIX  # where the model runs; part of the judge name (see judge_name)
 
     def num_predict(self, n_steps: int) -> int:
         return min(4096, 128 + 48 * max(1, n_steps) + P.get(self.prompt).extra_output_tokens)
@@ -281,7 +284,7 @@ def estimated_prompt_tokens(proof: J.Proof, s: LocalSettings) -> int:
 def label_proof(client: OllamaClient, proof: J.Proof, s: LocalSettings,
                 sleep: Callable[[float], None] = time.sleep) -> ProofResult:
     """Label one proof, retrying server errors, unparseable answers and answers cut off by length."""
-    name = judge_name(s.model, s.prompt)
+    name = judge_name(s.model, s.prompt, s.judge_prefix)
     entry = {"proof_id": proof.proof_id, "judge": name, "steps": [st.step for st in proof.steps]}
     base = {"proof_id": proof.proof_id, "judge": name}
     t0 = time.monotonic()
@@ -455,12 +458,13 @@ def export(out: str | Path, model: str | None = None, echo: Callable[[str], None
     (paths.out / "issues.json").write_text(json.dumps(issues, indent=1))
     sample = json.loads(paths.sample.read_text()) if paths.sample.exists() else {}
     prompt = (sample.get("settings") or {}).get("prompt", P.DEFAULT_VERSION)
+    prefix = (sample.get("settings") or {}).get("judge_prefix", JUDGE_PREFIX)
     counts: dict[str, int] = {}
     for rec in done.values():
         counts[rec["status"]] = counts.get(rec["status"], 0) + 1
     secs = [rec["seconds"] for rec in done.values() if rec.get("seconds")]
     summary = {
-        "judge": judge_name(model or sample.get("model", DEFAULT_MODEL), prompt),
+        "judge": judge_name(model or sample.get("model", DEFAULT_MODEL), prompt, prefix),
         "prompt": prompt,
         "proofs_in_sample": len(sample.get("proof_ids", [])),
         "proofs_done": len(done),
