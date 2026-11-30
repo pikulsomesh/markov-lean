@@ -229,9 +229,11 @@ class LocalSettings:
     schema: bool = True           # False on Ollama < 0.5: plain JSON mode plus repair
     prompt: str = P.DEFAULT_VERSION  # judge prompt version (markov_lean.prompts); v1 is the API judges'
     judge_prefix: str = JUDGE_PREFIX  # where the model runs; part of the judge name (see judge_name)
+    min_predict: int = 0          # answer budget floor; hosted models that write more than the 7B get a higher one
 
     def num_predict(self, n_steps: int) -> int:
-        return min(4096, 128 + 48 * max(1, n_steps) + P.get(self.prompt).extra_output_tokens)
+        tight = min(4096, 128 + 48 * max(1, n_steps) + P.get(self.prompt).extra_output_tokens)
+        return max(self.min_predict, tight)
 
 
 @dataclass
@@ -243,6 +245,7 @@ class ProofResult:
     seconds: float
     prompt_tokens: int = 0
     output_tokens: int = 0
+    attempt_issues: list[dict] = field(default_factory=list)  # why each rejected attempt was rejected
 
     @property
     def status(self) -> str:
@@ -251,9 +254,12 @@ class ProofResult:
         return "partial" if self.issue["issue"] == "partial" else self.issue["issue"]
 
     def to_json(self) -> dict:
-        return {"proof_id": self.proof_id, "status": self.status, "rows": self.rows, "issue": self.issue,
-                "attempts": self.attempts, "seconds": round(self.seconds, 2),
-                "prompt_tokens": self.prompt_tokens, "output_tokens": self.output_tokens}
+        out = {"proof_id": self.proof_id, "status": self.status, "rows": self.rows, "issue": self.issue,
+               "attempts": self.attempts, "seconds": round(self.seconds, 2),
+               "prompt_tokens": self.prompt_tokens, "output_tokens": self.output_tokens}
+        if self.attempt_issues:
+            out["attempt_issues"] = self.attempt_issues
+        return out
 
 
 def chat_body(proof: J.Proof, s: LocalSettings, attempt: int = 0, num_predict: int | None = None) -> dict:
@@ -299,12 +305,19 @@ def label_proof(client: OllamaClient, proof: J.Proof, s: LocalSettings,
     best: tuple[list[dict], dict | None] | None = None
     ptok = otok = 0
     attempts = 0
+    tried: list[dict] = []
+
+    def note(issue: dict | None) -> None:
+        if issue:
+            tried.append({"attempt": attempts, "issue": issue.get("issue"),
+                          "detail": str(issue.get("detail", ""))[:160]})
     for attempt in range(s.retries + 1):
         attempts = attempt + 1
         try:
             resp = client.chat(chat_body(proof, s, attempt, num_predict))
         except RetryableError as e:
             last_issue = {**base, "issue": "server_error", "detail": str(e)[:300]}
+            note(last_issue)
             sleep(s.backoff_seconds * 2 ** attempt)
             continue
         ptok += int(resp.get("prompt_eval_count") or 0)
@@ -320,18 +333,21 @@ def label_proof(client: OllamaClient, proof: J.Proof, s: LocalSettings,
         if data is None:
             cut = resp.get("done_reason") == "length"
             last_issue = {**base, "issue": "max_tokens" if cut else "bad_json", "detail": (text or "")[:200]}
+            note({**last_issue, "detail": f"budget {num_predict} tokens: " + (text or "")[:120] if cut
+                  else last_issue["detail"]})
             if cut:
                 num_predict = min(8192, num_predict * 2)
             continue
         rows, issue = J.rows_from_output(data, entry, base)
         if issue is None:
-            return ProofResult(proof.proof_id, rows, None, attempts, time.monotonic() - t0, ptok, otok)
+            return ProofResult(proof.proof_id, rows, None, attempts, time.monotonic() - t0, ptok, otok, tried)
         if best is None or len(rows) > len(best[0]):
             best = (rows, issue)
         last_issue = issue
+        note(issue)
     if best is not None:  # keep the most complete partial answer
-        return ProofResult(proof.proof_id, best[0], best[1], attempts, time.monotonic() - t0, ptok, otok)
-    return ProofResult(proof.proof_id, [], last_issue, attempts, time.monotonic() - t0, ptok, otok)
+        return ProofResult(proof.proof_id, best[0], best[1], attempts, time.monotonic() - t0, ptok, otok, tried)
+    return ProofResult(proof.proof_id, [], last_issue, attempts, time.monotonic() - t0, ptok, otok, tried)
 
 
 # --------------------------------------------------------------------------- stratified sample

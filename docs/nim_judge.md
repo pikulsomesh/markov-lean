@@ -31,12 +31,13 @@ no network).
 export NVIDIA_API_KEY=nvapi-...      # from build.nvidia.com; keep it in ~/.zshrc, never in the repo
 cd ~/markov-lean && git pull && source .venv/bin/activate && pip install -e ".[dev,judge]"
 
-markov-lean nim-judge models --grep qwen                 # which model ids the endpoint serves
-markov-lean nim-judge check --run results/pilot3         # key, model, and one timed proof
+markov-lean nim-judge models                                      # which model ids your key can use
+markov-lean nim-judge check --model <id> --steps tests/fixtures/judge/steps.jsonl   # one real proof, timed
 ```
 
-The default model is `qwen/qwen3-coder-480b-a35b-instruct`. Pass `--model` for any other id that
-`models` lists.
+There is no default model: the free catalog changes (the Qwen chat models left it in late 2026), so
+`--model` is required and takes an id exactly as `models` prints it. Only chat models can judge; skip
+embedding, safety, reranking, translation and vision-only ids.
 
 ## Step 1: benchmark before switching
 
@@ -44,7 +45,7 @@ Label the same small sample with a few models and compare them with the local ju
 
 ```bash
 markov-lean nim-judge bench --run results/pilot3 \
-  --models qwen/qwen3-coder-480b-a35b-instruct qwen/qwen3.5-122b-a10b meta/llama-3.3-70b-instruct \
+  --models nvidia/nemotron-3.5-lightning-30b-a3b google/gemma-3-12b-it z-ai/glm-5.3-flash minimaxai/minimax-m3.1-flash \
   --sample-steps 300 --limit-proofs 40 \
   --reference results/pilot3/judge/labels.parquet \
               results/pilot3/judge/local/qwen2.5_7b-instruct/labels.parquet \
@@ -74,8 +75,8 @@ for exploration.
 ## Step 2: label
 
 ```bash
-markov-lean nim-judge label --run results/pilot3 --model qwen/qwen3.5-122b-a10b --sample-steps 2000
-markov-lean nim-judge label --run results/pilot3 --model qwen/qwen3.5-122b-a10b --all     # every proof
+markov-lean nim-judge label --run results/pilot3 --model <chosen id> --sample-steps 2000
+markov-lean nim-judge label --run results/pilot3 --model <chosen id> --all     # every proof
 ```
 
 Output: `results/pilot3/judge/nim/<model>/` with `labels.parquet`, `progress.jsonl`, `sample.json`,
@@ -86,6 +87,15 @@ limiter ended at, the schema mode). Ctrl-C and re-run the same command to resume
 Options: `--workers` (requests in flight, default 8), `--rpm` (default 35, a little under the free limit),
 `--structured auto|json_schema|json_object|none`, `--prompt v2`, `--base-url` for any other
 OpenAI-compatible endpoint (an EC2 vLLM server, for example) with `--api-key-env` naming its key variable.
+
+## Answer budget
+
+The local judge's answer budget (about 128 + 48 tokens a step) was sized for a 7B model under
+schema-constrained decoding. Hosted models write more, so an answer was cut off, retried with double
+the budget, and only fitted on the third or fourth try: 3-4x the requests and minutes per proof.
+`nim-judge` therefore asks for at least `--max-tokens` (default 2048) on every request. Every rejected
+attempt is logged in `progress.jsonl` under `attempt_issues` (`max_tokens`, `bad_json`, `partial`,
+`server_error`), and `bench.md` reports attempts per proof, so a model that needs retries shows up.
 
 ## How it behaves under the rate limit
 
@@ -105,10 +115,10 @@ OpenAI-compatible endpoint (an EC2 vLLM server, for example) with `--api-key-env
 
 ```bash
 markov-lean judge-agreement --run results/pilot3 \
-  --labels results/pilot3/judge/labels.parquet results/pilot3/judge/nim/qwen_qwen3.5-122b-a10b/labels.parquet
+  --labels results/pilot3/judge/labels.parquet results/pilot3/judge/nim/<chosen_id>/labels.parquet
 
 markov-lean significance --run results/pilot3 \
-  --extra-labels results/pilot3/judge/nim/qwen_qwen3.5-122b-a10b/labels.parquet
+  --extra-labels results/pilot3/judge/nim/<chosen_id>/labels.parquet
 ```
 
 As with the local judge, these labels never enter the Haiku and Sonnet consensus that gate 1 scores.
