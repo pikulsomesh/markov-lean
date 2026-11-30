@@ -192,7 +192,7 @@ def test_auto_schema_steps_down_when_refused(proofs):
 
 
 def test_a_refused_request_ends_only_that_proof(proofs):
-    fake = FakeNim(structured="none")
+    fake = FakeNim(structured="none", thinking=True)  # nothing left to step down, so the 400 stands
     fake.script = [(400, {"error": "prompt too long"})]
     res = nj.label_one(fake, proofs[0], nj.settings_for(MODEL))
     assert res.status == "bad_request" and res.rows == [] and "prompt too long" in res.issue["detail"]
@@ -327,3 +327,27 @@ def test_check_and_label_need_a_model(capsys):
     with pytest.raises(SystemExit):
         nj.main(["check"], client_factory=FakeNim)
     assert "--model" in capsys.readouterr().err
+
+
+# --------------------------------------------------------------------------- reasoning models
+
+
+def test_thinking_is_switched_off_by_default(proofs):
+    body = oj.chat_body(proofs[0], nj.settings_for(MODEL))
+    assert FakeNim().request_body(body)["chat_template_kwargs"] == {"enable_thinking": False}
+    assert "chat_template_kwargs" not in FakeNim(thinking=True).request_body(body)
+
+
+def test_an_endpoint_that_refuses_the_switch_runs_without_it(proofs):
+    fake = FakeNim()
+    fake.script = [(400, {"error": "unexpected field chat_template_kwargs"})]
+    res = nj.label_one(fake, proofs[0], nj.settings_for(MODEL))
+    assert res.status == "ok" and fake.mode == "json_schema"  # the schema mode was not touched
+    assert "chat_template_kwargs" in fake.bodies[0] and "chat_template_kwargs" not in fake.bodies[1]
+
+
+def test_listed_but_unserved_model_says_so(proofs):
+    fake = FakeNim(structured="none", thinking=True)
+    fake.script = [(404, {"status": 404, "title": "Not Found"})]
+    res = nj.label_one(fake, proofs[0], nj.settings_for(MODEL))
+    assert res.status == "bad_request" and "listed but not served" in res.issue["detail"]

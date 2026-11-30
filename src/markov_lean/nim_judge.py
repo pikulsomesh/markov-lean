@@ -168,6 +168,7 @@ class NimClient:
     limiter: RateLimiter | None = None
     structured: str = "auto"
     max_429_retries: int = 6
+    thinking: bool = False  # False asks reasoning models to skip their thinking (enable_thinking=false)
     host: str = field(init=False)  # what ollama_judge prints as the server
 
     def __post_init__(self):
@@ -175,6 +176,7 @@ class NimClient:
             raise ValueError(f"unknown structured mode {self.structured!r}")
         self.host = self.base_url.rstrip("/")
         self._mode = "json_schema" if self.structured == "auto" else self.structured
+        self._no_think = not self.thinking  # dropped for the rest of the run if the endpoint refuses it
         self._lock = threading.Lock()
         self.requests = 0
         self.http_429 = 0
@@ -228,6 +230,9 @@ class NimClient:
                 with self._lock:
                     self.server_errors += 1
                 raise RetryableError(f"HTTP {status} from {path}: {str(payload)[:300]}")
+            if status == 404 and path == "/chat/completions":
+                raise NimError(f"HTTP 404: {(body or {}).get('model')} is listed but not served for chat "
+                               f"on this endpoint ({str(payload)[:200]})", status)
             if status >= 400:
                 raise NimError(f"HTTP {status} from {path}: {str(payload)[:300]}", status)
             if self.limiter is not None:
@@ -258,6 +263,10 @@ class NimClient:
                                       "json_schema": {"name": "msc_labels", "schema": fmt}}
         elif mode in ("json_schema", "json_object") and fmt:
             req["response_format"] = {"type": "json_object"}
+        if self._no_think:
+            # vLLM/NIM chat-template switch that reasoning models (Nemotron, GLM, Qwen3...) read; the
+            # prompt itself is unchanged, so the judge is still the same prompt and model
+            req["chat_template_kwargs"] = {"enable_thinking": False}
         return req
 
     def chat(self, body: dict) -> dict:
@@ -268,6 +277,13 @@ class NimClient:
                 break
             except NimError as e:
                 code = e.args[1] if len(e.args) > 1 else None
+                said = str(e.args[0]).lower()
+                if code in (400, 422) and self._no_think and (
+                        "chat_template" in said or "thinking" in said
+                        or not (self.structured == "auto" and mode != "none")):
+                    with self._lock:  # the endpoint will not take the switch: run without it
+                        self._no_think = False
+                    continue
                 if self.structured == "auto" and code in (400, 422) and mode != "none":
                     with self._lock:  # step down once for every worker, then retry this proof
                         if self._mode == mode:
@@ -293,11 +309,12 @@ class NimClient:
 
 
 def make_client(base_url: str = DEFAULT_BASE_URL, env_key: str = DEFAULT_ENV_KEY, rpm: float = DEFAULT_RPM,
-                timeout: float = 300.0, structured: str = "auto", require_key: bool = True) -> NimClient:
+                timeout: float = 300.0, structured: str = "auto", require_key: bool = True,
+                thinking: bool = False) -> NimClient:
     key = os.environ.get(env_key)
     if require_key and not key:
         raise NimError(f"set {env_key} to your build.nvidia.com API key (export {env_key}=nvapi-...)")
-    return NimClient(base_url, key, timeout, RateLimiter(rpm), structured)
+    return NimClient(base_url, key, timeout, RateLimiter(rpm), structured, thinking=thinking)
 
 
 def settings_for(model: str, prompt: str = P.DEFAULT_VERSION, num_ctx: int = DEFAULT_NUM_CTX,
@@ -437,6 +454,7 @@ def run_label(steps: pd.DataFrame, out: str | Path, settings: oj.LocalSettings, 
              "proofs_per_minute": round(finished / elapsed * 60, 2) if elapsed > 0 and finished else None,
              "requests": client.requests, "http_429": client.http_429, "server_errors": client.server_errors,
              "structured_mode": client.mode,
+             "thinking_switch_sent": getattr(client, "_no_think", None),
              "rpm_start": client.limiter.max_rpm if client.limiter else None,
              "rpm_end": round(client.limiter.rpm, 1) if client.limiter else None,
              "stopped": stopped}
@@ -615,6 +633,9 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], NimClient] 
         p.add_argument("--timeout", type=float, default=300.0, help="seconds to wait for one answer")
         p.add_argument("--structured", choices=["auto", *STRUCTURED_MODES], default="auto",
                        help="how the JSON schema is passed (auto steps down when the endpoint refuses)")
+        p.add_argument("--thinking", action="store_true",
+                       help="let reasoning models think before answering (off by default: slower, and "
+                            "the thinking eats the answer budget)")
         p.add_argument("--max-tokens", type=int, default=DEFAULT_MIN_TOKENS,
                        help=f"answer budget per request, at least (default {DEFAULT_MIN_TOKENS})")
 
@@ -669,7 +690,8 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], NimClient] 
     def factory() -> NimClient:
         if client_factory is not None:
             return client_factory()
-        return make_client(args.base_url, args.api_key_env, args.rpm, args.timeout, args.structured)
+        return make_client(args.base_url, args.api_key_env, args.rpm, args.timeout, args.structured,
+                           thinking=args.thinking)
 
     try:
         if args.cmd == "models":

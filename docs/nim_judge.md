@@ -45,7 +45,7 @@ Label the same small sample with a few models and compare them with the local ju
 
 ```bash
 markov-lean nim-judge bench --run results/pilot3 \
-  --models nvidia/nemotron-3.5-lightning-30b-a3b google/gemma-3-12b-it z-ai/glm-5.3-flash minimaxai/minimax-m3.1-flash \
+  --models nvidia/nemotron-3.5-lightning-30b-a3b z-ai/glm-5.3-flash minimaxai/minimax-m3.1-flash \
   --sample-steps 300 --limit-proofs 40 \
   --reference results/pilot3/judge/labels.parquet \
               results/pilot3/judge/local/qwen2.5_7b-instruct/labels.parquet \
@@ -96,6 +96,17 @@ the budget, and only fitted on the third or fourth try: 3-4x the requests and mi
 `nim-judge` therefore asks for at least `--max-tokens` (default 2048) on every request. Every rejected
 attempt is logged in `progress.jsonl` under `attempt_issues` (`max_tokens`, `bad_json`, `partial`,
 `server_error`), and `bench.md` reports attempts per proof, so a model that needs retries shows up.
+
+## Reasoning models
+
+Many hosted models (Nemotron 3.5, GLM 5.x and others) write a long "thinking process" before the
+answer. That thinking counts against the answer budget, so labels get cut off, and it is slow; an MSC
+code does not need it. `nim-judge` therefore sends `chat_template_kwargs: {"enable_thinking": false}`
+with every request. If an endpoint refuses that field, the run carries on without it for the rest of
+the session (`thinking_switch_sent` in `nim_stats.json` shows which). `--thinking` turns it back on.
+
+A model can appear in `models` and still answer HTTP 404 for chat (Gemma 3 did in late 2026); its
+proofs end with issue `bad_request` and a "listed but not served" detail. Drop it from the run.
 
 ## How it behaves under the rate limit
 
