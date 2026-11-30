@@ -297,3 +297,33 @@ def test_cli_models_check_label_and_missing_key(tmp_path, steps, monkeypatch, ca
     monkeypatch.delenv("NVIDIA_API_KEY", raising=False)
     assert cli.main(["nim-judge", "models"]) == 1
     assert "NVIDIA_API_KEY" in capsys.readouterr().err
+
+
+# --------------------------------------------------------------------------- answer budget
+
+
+def test_hosted_budget_floor_avoids_cut_off_answers(proofs):
+    proof = next(p for p in proofs if p.steps)
+    assert nj.settings_for(MODEL).num_predict(len(proof.steps)) == nj.DEFAULT_MIN_TOKENS
+    assert oj.LocalSettings().num_predict(1) < 300  # the local 7B budget is unchanged
+    body = oj.chat_body(proof, nj.settings_for(MODEL, min_tokens=3000))
+    assert FakeNim().request_body(body)["max_tokens"] == 3000
+
+
+def test_rejected_attempts_are_logged(proofs):
+    proof = next(p for p in proofs if p.steps)
+    fake = FakeNim()
+    fake.script = [(200, completion('{"steps": [', finish="length")), (200, completion("no json at all"))]
+    res = nj.label_one(fake, proof, nj.settings_for(MODEL), sleep=no_sleep)
+    assert res.status == "ok" and res.attempts == 3
+    assert [a["issue"] for a in res.attempt_issues] == ["max_tokens", "bad_json"]
+    assert "budget 2048 tokens" in res.attempt_issues[0]["detail"]
+    assert res.to_json()["attempt_issues"] == res.attempt_issues
+    clean = nj.label_one(FakeNim(), proof, nj.settings_for(MODEL))
+    assert "attempt_issues" not in clean.to_json()  # nothing extra on a clean first answer
+
+
+def test_check_and_label_need_a_model(capsys):
+    with pytest.raises(SystemExit):
+        nj.main(["check"], client_factory=FakeNim)
+    assert "--model" in capsys.readouterr().err

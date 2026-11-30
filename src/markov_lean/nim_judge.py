@@ -59,7 +59,9 @@ from markov_lean import ollama_judge as oj
 from markov_lean import prompts as P
 
 DEFAULT_BASE_URL = "https://integrate.api.nvidia.com/v1"
-DEFAULT_MODEL = "qwen/qwen3-coder-480b-a35b-instruct"
+# No default model: the free catalog changes (Qwen models left it in late 2026). Pick an id from
+# `markov-lean nim-judge models` and pass it with --model.
+DEFAULT_MIN_TOKENS = 2048   # answer budget floor; the 7B-tuned budget (~176 tokens a step) cut hosted answers short
 DEFAULT_ENV_KEY = "NVIDIA_API_KEY"
 JUDGE_PREFIX = "nim/"
 DEFAULT_RPM = 35.0          # a little under the ~40 requests/minute free-tier limit
@@ -299,9 +301,9 @@ def make_client(base_url: str = DEFAULT_BASE_URL, env_key: str = DEFAULT_ENV_KEY
 
 
 def settings_for(model: str, prompt: str = P.DEFAULT_VERSION, num_ctx: int = DEFAULT_NUM_CTX,
-                 retries: int = 3, seed: int = 0) -> oj.LocalSettings:
+                 retries: int = 3, seed: int = 0, min_tokens: int = DEFAULT_MIN_TOKENS) -> oj.LocalSettings:
     return oj.LocalSettings(model=model, num_ctx=num_ctx, prompt=prompt, retries=retries, seed=seed,
-                            judge_prefix=JUDGE_PREFIX)
+                            judge_prefix=JUDGE_PREFIX, min_predict=min_tokens)
 
 
 # --------------------------------------------------------------------------- one proof, safely
@@ -373,6 +375,8 @@ def run_label(steps: pd.DataFrame, out: str | Path, settings: oj.LocalSettings, 
          f"done, {len(todo)} to label now ({sum(len(by_id[i].steps) for i in todo)} steps); "
          f"{workers} workers, {rpm:g} requests/min.")
 
+    if len(todo) <= 100:  # small runs: one line per proof, so a slow model is visible at once
+        progress_every = 1
     t_start = time.monotonic()
     finished = 0
     consecutive = 0
@@ -407,7 +411,11 @@ def run_label(steps: pd.DataFrame, out: str | Path, settings: oj.LocalSettings, 
                         stopped = f"{consecutive} proofs in a row failed on the server side (last: " \
                                   f"{(res.issue or {}).get('detail', '')[:120]}). Stopping; re-run to resume."
                         echo(stopped)
-                    if finished % progress_every == 0 or finished == len(todo):
+                    if progress_every == 1:
+                        why = ", ".join(sorted({a["issue"] for a in res.attempt_issues if a.get("issue")}))
+                        echo(f"  {pid}: {res.status}, {res.attempts} attempt(s), {res.seconds:.0f} s"
+                             + (f" (rejected: {why})" if why else ""))
+                    if finished % max(progress_every, 10) == 0 or finished == len(todo):
                         el = time.monotonic() - t_start
                         per_min = finished / el * 60 if el > 0 else float("nan")
                         left = (len(todo) - finished) / per_min if per_min > 0 else float("nan")
@@ -459,7 +467,8 @@ def bench(steps: pd.DataFrame, out: str | Path, models: list[str], *, cfg: J.Jud
           client_factory: Callable[[], NimClient], labels: pd.DataFrame | None = None,
           reference: pd.DataFrame | None = None, baseline_seconds: float | None = None,
           n_steps: int | None = 300, limit_proofs: int | None = 40, prompt: str = P.DEFAULT_VERSION,
-          workers: int = DEFAULT_WORKERS, seed: int = 0, echo: Callable[[str], None] = print,
+          workers: int = DEFAULT_WORKERS, seed: int = 0, min_tokens: int = DEFAULT_MIN_TOKENS,
+          stratify_by: str = "auto", echo: Callable[[str], None] = print,
           sleep: Callable[[float], None] = time.sleep) -> dict:
     """Label the same sample with each model, one model after another, and compare them.
 
@@ -472,10 +481,11 @@ def bench(steps: pd.DataFrame, out: str | Path, models: list[str], *, cfg: J.Jud
     rows = []
     for model in models:
         client = client_factory()
-        s = settings_for(model, prompt, seed=seed)
+        s = settings_for(model, prompt, seed=seed, min_tokens=min_tokens)
         folder = out / slug(model)
         try:
-            res = run_label(steps, folder, s, client=client, cfg=cfg, labels=labels, n_steps=n_steps,
+            res = run_label(steps, folder, s, client=client, cfg=cfg, labels=labels, stratify_by=stratify_by,
+                            n_steps=n_steps,
                             limit_proofs=limit_proofs, workers=workers, echo=echo, sleep=sleep)
         except NimError as e:
             echo(f"{model}: {e.args[0]}")
@@ -486,11 +496,14 @@ def bench(steps: pd.DataFrame, out: str | Path, models: list[str], *, cfg: J.Jud
         counts = res.get("status_counts") or {}
         n_done = max(1, res.get("proofs_done") or 0)
         ppm = nim.get("proofs_per_minute")
+        recs = list(oj.read_progress(folder / oj.PROGRESS).values())
+        tries = [r.get("attempts") for r in recs if r.get("attempts")]
         rows.append({
             "model": model, "judge": res["judge"], "proofs": res.get("proofs_done"),
             "ok_share": round(counts.get("ok", 0) / n_done, 3),
             "proofs_per_minute": ppm,
             "mean_seconds_per_proof": res.get("mean_seconds_per_proof"),
+            "mean_attempts": round(sum(tries) / len(tries), 2) if tries else None,
             "speedup_vs_local": round(baseline_seconds / (60.0 / ppm), 1) if baseline_seconds and ppm else None,
             "http_429": nim["http_429"], "requests": nim["requests"], "rpm_end": nim["rpm_end"],
             "structured_mode": nim["structured_mode"], "status_counts": counts,
@@ -517,14 +530,16 @@ def bench_markdown(report: dict) -> str:
              ""]
     if report.get("baseline_seconds_per_proof"):
         lines += [f"Local baseline: {report['baseline_seconds_per_proof']} s per proof, one at a time.", ""]
-    lines += ["| model | proofs | ok | proofs/min | s/proof (latency) | × local | 429s / requests | schema mode |",
-              "|---|---|---|---|---|---|---|---|"]
+    lines += ["| model | proofs | ok | proofs/min | s/proof (latency) | attempts/proof | × local | 429s / requests "
+              "| schema mode |",
+              "|---|---|---|---|---|---|---|---|---|"]
     for r in report["models"]:
         if "error" in r:
-            lines.append(f"| `{r['model']}` | failed: {r['error'][:80]} | | | | | | |")
+            lines.append(f"| `{r['model']}` | failed: {r['error'][:80]} | | | | | | | |")
             continue
         lines.append(f"| `{r['model']}` | {r['proofs']} | {_fmt(r['ok_share'])} | {_fmt(r['proofs_per_minute'], 1)} "
-                     f"| {_fmt(r['mean_seconds_per_proof'], 1)} | {_fmt(r['speedup_vs_local'], 1)} "
+                     f"| {_fmt(r['mean_seconds_per_proof'], 1)} | {_fmt(r.get('mean_attempts'))} "
+                     f"| {_fmt(r['speedup_vs_local'], 1)} "
                      f"| {r['http_429']} / {r['requests']} | {r['structured_mode']} |")
     refs = sorted({o for r in report["models"] for o in (r.get("agreement") or {})})
     if refs:
@@ -556,7 +571,7 @@ def check(client: NimClient, settings: oj.LocalSettings, steps: pd.DataFrame | N
         echo(f"Cannot list models at {client.host}: {e.args[0]}. Is the key right?")
         return 1
     if available and settings.model not in available:
-        echo(f"{settings.model} is not served at {client.host}. Run `markov-lean nim-judge models --grep qwen`.")
+        echo(f"{settings.model} is not served at {client.host}. Run `markov-lean nim-judge models`.")
         return 1
     echo(f"{client.host} serves {len(available)} models, including {settings.model}.")
     if steps is None:
@@ -600,6 +615,8 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], NimClient] 
         p.add_argument("--timeout", type=float, default=300.0, help="seconds to wait for one answer")
         p.add_argument("--structured", choices=["auto", *STRUCTURED_MODES], default="auto",
                        help="how the JSON schema is passed (auto steps down when the endpoint refuses)")
+        p.add_argument("--max-tokens", type=int, default=DEFAULT_MIN_TOKENS,
+                       help=f"answer budget per request, at least (default {DEFAULT_MIN_TOKENS})")
 
     def data(p: argparse.ArgumentParser) -> None:
         p.add_argument("--run", help="pilot run folder; steps default to <run>/judge/sample_steps.parquet")
@@ -616,14 +633,14 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], NimClient] 
     m.add_argument("--grep", help="only ids containing this text (case-insensitive)")
     c = sub.add_parser("check", help="is the key accepted and the model served; time one proof")
     conn(c)
-    c.add_argument("--model", default=DEFAULT_MODEL)
+    c.add_argument("--model", required=True, help="model id from `markov-lean nim-judge models`")
     c.add_argument("--run")
     c.add_argument("--steps")
     c.add_argument("--prompt", choices=list(P.PROMPTS), default=P.DEFAULT_VERSION)
     lb = sub.add_parser("label", help="label a stratified sample in parallel (resumable)")
     conn(lb)
     data(lb)
-    lb.add_argument("--model", default=DEFAULT_MODEL, help=f"model id (default {DEFAULT_MODEL})")
+    lb.add_argument("--model", required=True, help="model id from `markov-lean nim-judge models`")
     size = lb.add_mutually_exclusive_group()
     size.add_argument("--sample-steps", type=int, default=500, help="about this many proof steps (default 500)")
     size.add_argument("--all", action="store_true", help="label every proof in the steps table")
@@ -665,7 +682,7 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], NimClient] 
         cfg = J.load_config(args.config)
         steps_path = args.steps or oj._default_steps(args.run)
         if args.cmd == "check":
-            s = settings_for(args.model, args.prompt)
+            s = settings_for(args.model, args.prompt, min_tokens=args.max_tokens)
             return check(factory(), s, J._read_table(steps_path) if steps_path else None, cfg, echo)
 
         if not steps_path:
@@ -686,10 +703,12 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], NimClient] 
             bench(steps, args.out or base / "bench", args.models, cfg=cfg, client_factory=factory,
                   labels=labels, reference=ref, baseline_seconds=_baseline_seconds(args.baseline),
                   n_steps=args.sample_steps, limit_proofs=args.limit_proofs, prompt=args.prompt,
-                  workers=args.workers, seed=args.seed, echo=echo, sleep=sleep)
+                  workers=args.workers, seed=args.seed, min_tokens=args.max_tokens,
+                  stratify_by=args.stratify_by, echo=echo, sleep=sleep)
             return 0
 
-        s = settings_for(args.model, args.prompt, retries=args.retries, seed=args.seed)
+        s = settings_for(args.model, args.prompt, retries=args.retries, seed=args.seed,
+                         min_tokens=args.max_tokens)
         out = args.out
         if out is None:
             out = base / (slug(args.model) + ("" if args.prompt == P.DEFAULT_VERSION else "_" + args.prompt))
