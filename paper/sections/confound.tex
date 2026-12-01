@@ -20,9 +20,10 @@ of goal-target token Jaccard ($<0.25$, $0.25$--$0.5$, $0.5$--$0.75$,
 $\ge 0.75$, identical target) and the same cell of TF-IDF cosine distance
 between the full goal states and between the targets. The within-proof ratio
 is
-\[
+\begin{equation}
   \rho_{\mathrm{wp}} = \frac{\sum_s A_s}{\sum_s n_s f_s},
-\]
+  \label{eq:within-proof}
+\end{equation}
 where stratum $s$ is a proof and a cell, $A_s$ counts adjacent switches,
 $n_s$ adjacent pairs and $f_s$ the switch share among far pairs. A labeller
 that sees only the goal gives $\rho_{\mathrm{wp}}\approx 1$ whatever the
@@ -37,7 +38,7 @@ bins and 0.86 for identical targets (each permutation $p\le 0.001$). The
 review's 1.07 is a comparison artefact; the effect does weaken as goals change
 more. Over all moves the within-proof ratio is 0.83 [0.80, 0.85] in the
 headline cosine cells (pooled across proofs, as in
-Eq.~\ref{eq:content-matched}, 0.78) and 0.90 [0.87, 0.92] when all three
+Eq.~\ref{eq:content-matched}, \resCoherenceCM) and 0.90 [0.87, 0.92] when all three
 similarity measures are matched at once; the stratified null has mean 1.000
 [0.977, 1.022] and no permutation reaches the observed value
 (Figure~\ref{fig:confound}C). Matching covers 45--47\% of adjacent pairs, the
@@ -81,19 +82,59 @@ pilot proofs and 1.01 [0.99, 1.03] on all LeanDojo proofs (16,298 proofs
 with two or more labelled steps; matching covers 21\% of their adjacent
 pairs). Whatever the judges' order
 effect is, the lemmas a step cites do not carry it.
+% Dec 1 (Claude): Figure fig:confound moved to Section sec:switches (main text), where the headline is.
+
+
+% DRAFT (Claude, Dec 1): simulation check of the estimators; awaits the
+% author's rewrite. Run with `python -m markov_lean.confound_sim --reps 100
+% --jobs 4` (docs/confound_sim.md); numbers copied from
+% results/review3/calibration/summary.json (null, bias_at_tau, inversion;
+% noise 0.02 unless stated), not yet results macros.
+\paragraph{Simulation check of the estimators.}
+To see whether $\rho_{\mathrm{wp}}$ recovers a known order effect, we keep
+the pilot proofs, their labelled positions, pairs and similarity cells, and
+replace the judges' labels with synthetic ones. Each step takes the area a
+goal-only labeller gives its goal or, with probability $\gamma$, copies the
+previous step's area; each label is then flipped to another area with
+probability $\varepsilon$. Three goal-only labellers bracket how far real
+labels are fixed by the goal: draws from the full-state classifier's softened
+scores (tuned so far pairs switch as often as the judges'), that classifier's
+own label, and the label of the same classifier trained on goal targets alone.
+The true effect $\tau$ is the expected adjacent switch rate over its value at
+$\gamma=0$ on the same pairs, computed exactly; it is what we read into
+$\rho_{\mathrm{wp}}$. We ran 8 values of $\gamma$ (0 to 0.4), $\varepsilon\in
+\{0, 0.02, 0.135\}$ (0.135 alone would give about the judges' raw agreement, but
+makes near-identical goals switch far more often than the judges' do) and
+100 replicates per cell with 200 stratified permutations each
+(Figure~\ref{fig:confound-calibration}). With no order effect,
+$\rho_{\mathrm{wp}}$ (all three measures) is 0.994, 0.973 and 1.003 for the
+three labellers, and 0.957 for the full-state labeller without noise; the
+permutation test rejects at 5\% in 14\%, 74\% and 0\% of replicates, so it is
+liberal when labels are a near-deterministic function of the full goal, but
+no labeller without an order effect comes near the judges' 0.90. Where
+$\tau=0.90$, $\rho_{\mathrm{wp}}$ is off by $-0.009$, $-0.042$ and $-0.007$;
+in the headline cosine cells the target labeller is off by $-0.068$. The
+pooled ratio (the earlier headline) is off by $+0.033$, $+0.040$ and
+$-0.083$, so its bias changes sign with the labeller, and the plain shuffle
+ratio by $-0.08$ to $-0.31$. Read back through these curves, the judges'
+0.90 corresponds to $\tau=0.905$, 0.934 and 0.903 (0.946 for the noise-free
+full-state labeller). Dividing by the classifier's ratio (0.94) is right
+for the full-state labeller ($-0.003$) and overcorrects by about 0.03 for
+the other two. The order effect beyond goal content is therefore between 5
+and 10\% fewer switches, bracketed by the raw and the calibrated ratio.
 
 \begin{figure*}[t]\centering
-\IfFileExists{figures/confound.pdf}%
-  {\includegraphics{figures/confound.pdf}}%
-  {\fbox{\scriptsize confound not rendered yet}}
-\caption{Area coherence at fixed goal similarity. (A) Switch ratio by
-goal-target Jaccard bin: the review's comparison with the proof's shuffle
-expectation (open squares) and adjacent pairs against far pairs (lag 3--10)
-of the same proof in the same similarity cell (filled circles); 95\%
-bootstrap intervals over proofs, dashed line at 1. (B) Within-proof matched
-ratio for the consensus labels under three cell definitions, each judge,
-structural and large goal changes (triangles), and labellers that see one
-goal at a time (diamonds). (C) Stratified permutation null for the consensus
-ratio (2,000 permutations) and the observed value.}
-\label{fig:confound}
+\IfFileExists{figures/confound_calibration.pdf}%
+  {\includegraphics{figures/confound_calibration.pdf}}%
+  {\fbox{\scriptsize confound\_calibration not rendered yet}}
+\caption{Simulation check of the within-proof matched ratio on the pilot
+proofs with synthetic labels ($\varepsilon=0.02$, 100 replicates per point).
+(A) $\rho_{\mathrm{wp}}$ (all three similarity measures) against the true
+effect $\tau$ for three goal-only labellers (mean $\pm$ s.d.); dashed line
+$y=x$, dash-dotted line the judges' 0.90. (B) $\rho_{\mathrm{wp}}$ with no
+order effect ($\gamma=0$) and the share of replicates the stratified
+permutation test rejects at 5\%. (C) Bias (mean minus $\tau$) of each
+estimator where $\tau=0.90$: within-proof and pooled matched ratios in the
+all-three and headline cosine cells, and the plain shuffle ratio.}
+\label{fig:confound-calibration}
 \end{figure*}

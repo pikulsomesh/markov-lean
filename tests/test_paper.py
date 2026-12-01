@@ -835,3 +835,21 @@ def test_mac_putnam_run_next_to_minif2f_fills_the_putnam_macros(tmp_path, paper_
     assert v["resSearchGainPutnam"] == "$+0.0$~points" and v["resSearchProblemsPutnam"] == "12"
     assert v["resSearchRandomGainPutnam"] == "$-8.3$~points" and v["resSearchStatementErrorsPutnam"] == "2"
     assert v["resSearchGainLoPutnam"] != r"\tbd" and v["resSearchGainHiPutnam"] != r"\tbd"
+
+
+def test_confound_summary_feeds_the_headline_macros(tmp_path):
+    d = tmp_path / "review3" / "confound"
+    d.mkdir(parents=True)
+    (d / "summary.json").write_text(json.dumps({
+        "matched": {"consensus@all3": {"ratio_wp": 0.8966, "ratio_wp_ci": [0.871, 0.922]},
+                    "consensus": {"ratio_wp": 0.826, "ratio_wp_ci": [0.804, 0.849], "ratio_pooled": 0.7826,
+                                  "ratio_pooled_ci": [0.751, 0.815]}},
+        "calibrated": {"judge/classifier@all3": {"ratio": 0.937, "ci": [0.90, 0.98]}}}))
+    src = P.discover(tmp_path)
+    assert src.confound == d
+    b = P.Build()
+    P._build_confound(src, b)
+    vals = {k: v for k, (v, _) in b.macros.items()}
+    assert vals["resCoherenceWP"] == "0.90" and vals["resCoherenceWPLo"] == "0.87"
+    assert vals["resCoherenceCal"] == "0.94" and vals["resCoherenceCM"] == "0.78" and vals["resCoherenceCMHi"] == "0.81"
+    assert all(n in P.MACROS for n in vals)
