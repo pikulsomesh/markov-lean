@@ -1,0 +1,31 @@
+# The Dec 8 venue call (python -m markov_lean.venue; docs/thursday.md).
+# DRAFT thresholds written by Claude on Dec 1, before any of these results exist. Somesh approves or
+# changes them, then sets status: approved. They must not change after the results arrive.
+status: draft
+needed: 2                      # criteria that must pass for the main track
+venue_pass: ICML 2027 main track
+venue_fail: ICLR 2027 workshop (analysis paper)
+
+third_judge:                   # reported only; decides whether the NIM model is the paper's third judge
+  max_gold_gap: 0.05           # strict gold accuracy within 5 points of the best Claude judge
+  min_kappa: 0.60              # step kappa against the Haiku/Sonnet consensus
+
+case_judges:                   # judge labels on the exactly extracted research projects
+  cases: [sphere_packing, pnt, carleson]
+  max_ratio: 0.90              # switch rate at most 0.90 of its within-proof shuffle
+  max_p: 0.05                  # one-sided shuffle p for "below the shuffle"
+  min_cases: 2
+
+ai_human:                      # results/ai_human/ai_human.json
+  final_source: judge          # earlier sources (premise labels) count, marked provisional
+  equivalence_counts: true     # "AI and human proofs are equally coherent" (TOST) also lands
+  pending_until_final_source: false
+
+classifier_search:             # the 64-expansion miniF2F run (Mac queue stages 5 and 7)
+  root: mac_overnight_b64
+  benchmark: minif2f
+  condition: classifier_l0.3
+  baseline: lm
+  expected_problems: 244
+  max_p: 0.05                  # Holm-adjusted exact McNemar on solved problems
+  n_boot: 2000

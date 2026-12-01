@@ -1,0 +1,89 @@
+# Thursday drop-in: three judges, AI vs human, venue call
+
+Three analyses that read whatever is on disk and write paper tables, figures and the Dec 8 venue call.
+All three are free: no API call, nothing submitted. Tested on synthetic data and the case folders
+(`tests/test_three_judges.py`, `tests/test_ai_human.py`, `tests/test_venue.py`).
+
+| step | module | reads | writes |
+|---|---|---|---|
+| three-judge agreement | `python -m markov_lean.three_judges` | `results/pilot3/judge/labels.parquet` (Haiku, Sonnet), `results/pilot3/judge/nim/<model>/labels.parquet`, gold labels in `results/gold/api` and `results/gold/nim` | `results/three_judges/`, `paper/figures/table_three_judges.tex`, `three_judges.pdf` |
+| AI-written vs human-written | `python -m markov_lean.ai_human` | `results/cases/<case>/switches/proofs.csv` (judge labels), `free_labels.parquet` (exact premise labels), `results/cases/source/<case>/proofs_premise.csv` (source proxy), `results/pfr` | `results/ai_human/`, `paper/figures/table_ai_human.tex`, `ai_human.pdf` |
+| venue call | `python -m markov_lean.venue` | the two above, `results/cases/*/switches/switches.json`, `results/mac_overnight_b64/minif2f/classifier_l0.3` | `results/venue/venue.md`, `venue.json` |
+
+`bash scripts/thursday.sh` runs all three and then `make -C paper`. Each step skips itself when its inputs
+are missing, so run it again whenever more results land. Until the real tables exist the paper shows the
+synthetic previews in `paper/figures/preview/` with a red "synthetic preview" note.
+
+## Commands on the Mac (Thursday)
+
+```bash
+cd ~/markov-lean
+scripts/mac_queue.sh --status            # note the stage; the pull rule needs the queue stopped
+scripts/mac_queue.sh --stop              # wait until --status says "not running"
+git pull
+scripts/mac_queue.sh                     # resumes the queue where it stopped
+```
+
+**1. Gold-set check of the NIM judges** (free NIM API, public data; one model per folder, run one at a time):
+
+```bash
+export NVIDIA_API_KEY=nvapi-...          # already in ~/.zshrc
+markov-lean nim-judge models --grep nemotron
+markov-lean nim-judge label --steps results/gold/steps_strict25.parquet --all --stratify-by none \
+  --model <id> --out results/gold/nim/<id>
+```
+
+Repeat for a second candidate (Mistral Large 4). `three_judges` picks the NIM model with the best gold
+accuracy (or `NIM_MODEL=<id>`).
+
+**2. Label the pilot sample with the chosen NIM judge** (the third judge for the agreement table):
+
+```bash
+markov-lean nim-judge label --run results/pilot3 --model <id> --sample-steps 2000
+```
+
+**3. Run the analyses** (free, under the memory guard behind the running queue stage; `NOW=1` runs at once):
+
+```bash
+bash scripts/thursday.sh --status        # which inputs are on disk
+bash scripts/thursday.sh                 # three_judges, ai_human, venue, make -C paper
+```
+
+Send Claude `results/venue/venue.md`, `results/ai_human/ai_human.md` and `results/three_judges/three_judges.md`.
+Run it again after the case judges and `after_case_judges.sh` (judge labels for RH, Navier–Stokes and Euler
+switch the AI-vs-human comparison to judge labels) and after the classifier search stage finishes.
+
+## What the outputs mean
+
+**Three judges.** Pairwise Cohen's kappa and Fleiss' kappa at step and proof level with proof-level
+bootstrap CIs; gold-set accuracy per judge on the strict problems with problem-level CIs; the NIM judge's
+kappa against the steps where both Claude judges agree. The third-judge check (`configs/venue.yaml`,
+`third_judge`) says whether the NIM judge is close enough to be reported as a third judge.
+
+**AI vs human.** One row per project and label source: switch rate, its within-proof shuffle expectation
+(exact), their ratio (below 1 = ordered) with a proof-level bootstrap CI. Groups (from
+`configs/ai_human.yaml`): AI-written Navier–Stokes, Euler and Math Inc's sphere packing; human-written PFR,
+sphere packing, PNT+, Carleson, FLT regular, sphere eversion and LeanAPAP; the Riemann hypothesis project
+(mixed authorship) is reported on its own. The AI − human comparison bootstraps projects within groups and
+then proofs within projects, reweights both groups to one proof-length mix, and tests with an exact
+project-label permutation (smallest attainable p with 3 vs 7 projects: 1/120). The verdict reads judge
+labels when every group has them, else exact premise labels, else the source proxy (marked provisional).
+
+## Draft venue thresholds (written Dec 1, before any of these results; Somesh to approve)
+
+Two of the three must pass for ICML main track; otherwise the ICLR workshop analysis paper. Edit
+`configs/venue.yaml` and set `status: approved` once agreed.
+
+| criterion | passes when | file |
+|---|---|---|
+| case judges | at least 2 of sphere packing, PNT+, Carleson have judge-label ratio ≤ 0.90 with the switch rate below its shuffle at one-sided p < 0.05 | `results/cases/<case>/switches/switches.json` |
+| AI vs human | the length-adjusted AI − human ratio difference has a 95% CI excluding 0, or its 90% CI lies inside ±0.05 (equivalence: a positive result either way); judge labels are the final source | `results/ai_human/ai_human.json` |
+| classifier search | the classifier-prior search solves more of the 244 miniF2F problems than the plain LM at the same budget: positive paired difference and Holm-adjusted McNemar p < 0.05 | `results/mac_overnight_b64/minif2f/` |
+| third judge (reported, not counted) | NIM gold accuracy within 5 points of the best Claude judge and kappa ≥ 0.60 against the Claude consensus | `results/three_judges/three_judges.json` |
+
+## Figures
+
+Both figures use the shared style in `src/markov_lean/style.py` (atlas-figures guide): drawn at ICML print
+width (6.75 in), 9 pt ticks and 11 pt labels, TrueType fonts embedded, red for the result and blue for the
+contrast with a second cue for every color (AI-written ▲, human-written ●, mixed ■ dashed; step-level
+filled, proof-level hollow), bold panel letters A, B, C.
