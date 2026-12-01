@@ -358,11 +358,11 @@ def judge_style(judges: list[str]) -> dict[str, dict]:
     """Claude judges in the red family, the NIM judge in blue; each judge also keeps its own marker."""
     from . import style as S
 
-    reds = [S.ATLAS["red"], S.ATLAS["red_light"], S.ATLAS["red_dark"]]
+    reds = [S.COLORS["red"], S.COLORS["red_light"], S.COLORS["red_dark"]]
     out, k = {}, 0
     for i, j in enumerate(judges):
         if j.startswith(NIM_PREFIX):
-            col = S.ATLAS["blue"]
+            col = S.COLORS["blue"]
         else:
             col, k = reds[k % len(reds)], k + 1
         out[j] = {"color": col, "marker": JUDGE_MARKERS[i % len(JUDGE_MARKERS)]}
@@ -393,7 +393,7 @@ def figure(rep: dict):
         K[i, j] = K[j, i] = p["kappa"]
     g = rep.get("gold")
     with S.context():
-        fig, axes = plt.subplots(1, 3, figsize=(S.FULL_W, 2.6), layout="constrained",
+        fig, axes = plt.subplots(1, 3, figsize=(S.TEXT_WIDTH, 2.6), layout="constrained",
                                  gridspec_kw={"width_ratios": [1.0, 1.1, 1.0]})
         ax = axes[0]
         sns.heatmap(K, ax=ax, annot=True, fmt=".2f", vmin=0, vmax=1, cmap=S.seq_cmap(), square=False, cbar=False,
@@ -402,14 +402,14 @@ def figure(rep: dict):
         fl = ag.get("step", {}).get("common", {}).get("fleiss_kappa")
         ax.set_title("Step-level $\\kappa$" + (f" (Fleiss {fl:.2f})" if fl is not None and np.isfinite(fl) else ""),
                      fontsize=9, loc="left")
-        S.panel_label(ax, "A", x=-0.36, y=1.04)
+        S.panel_labels([ax], "A", x=-0.36, y=1.04)
 
         ax = axes[1]
         labels = []
         for i, p in enumerate(step_pw):
             labels.append(f"{disp[p['a']]}–{disp[p['b']]}")
             nim_pair = p["a"].startswith(NIM_PREFIX) or p["b"].startswith(NIM_PREFIX)
-            col = S.ATLAS["blue"] if nim_pair else S.ATLAS["red"]
+            col = S.COLORS["blue"] if nim_pair else S.COLORS["red"]
             lo, hi = p["kappa_ci95"]
             ax.errorbar(p["kappa"], i - 0.12, xerr=[[p["kappa"] - lo], [hi - p["kappa"]]], fmt="o", color=col,
                         ms=4.5, capsize=2, elinewidth=1)
@@ -423,9 +423,9 @@ def figure(rep: dict):
         ax.set_xlim(0, 1)
         ax.set_xlabel("Cohen's $\\kappa$")
         ax.set_ylim(len(labels) - 0.5, -0.5)
-        ax.axvline(0.6, **S.REFERENCE)
-        ax.text(0.59, len(labels) - 0.55, "substantial ", fontsize=8, color=S.ATLAS["gray"], ha="right", va="bottom")
-        S.panel_label(ax, "B", x=-0.52, y=1.04)
+        ax.axvline(0.6, **S.REFERENCE_LINE)
+        ax.text(0.59, len(labels) - 0.55, "substantial ", fontsize=8, color=S.COLORS["gray"], ha="right", va="bottom")
+        S.panel_labels([ax], "B", x=-0.52, y=1.04)
 
         ax = axes[2]
         if g:
@@ -438,12 +438,12 @@ def figure(rep: dict):
                 hi = 100 * c[1] - a if np.isfinite(c[1]) else 0
                 ax.errorbar(a, i, xerr=[[lo], [hi]], fmt=js[j]["marker"], color=js[j]["color"], ms=5.5,
                             capsize=2, elinewidth=1)
-                ax.text(a, i - 0.18, f"{a:.1f}", ha="center", va="bottom", fontsize=8, color=S.ATLAS["gray_dark"])
+                ax.text(a, i - 0.18, f"{a:.1f}", ha="center", va="bottom", fontsize=8, color=S.COLORS["gray_dark"])
             base = [100 * float(g["judges"][j]["strict"].get("majority_baseline_accuracy", np.nan))
                     for j in judges if j in g["judges"]]
             if base and np.isfinite(base[0]):
-                ax.axvline(base[0], **S.REFERENCE)
-                ax.text(base[0], n - 0.45, " majority class", fontsize=8, color=S.ATLAS["gray"], va="bottom")
+                ax.axvline(base[0], **S.REFERENCE_LINE)
+                ax.text(base[0], n - 0.45, " majority class", fontsize=8, color=S.COLORS["gray"], va="bottom")
             ax.set_yticks(range(n), names)
             ax.invert_yaxis()
             ax.set_ylim(n - 0.4, -0.75)
@@ -454,11 +454,11 @@ def figure(rep: dict):
             ax.axis("off")
             msg = ("No gold-set labels yet." if not c else
                    f"NIM vs Claude consensus\n$\\kappa$ = {c.get('kappa', float('nan')):.2f}\non {c.get('n', 0):,} steps")
-            ax.text(0.5, 0.5, msg, ha="center", va="center", fontsize=9, color=S.ATLAS["gray_dark"],
+            ax.text(0.5, 0.5, msg, ha="center", va="center", fontsize=9, color=S.COLORS["gray_dark"],
                     transform=ax.transAxes)
-        S.panel_label(ax, "C", x=-0.36, y=1.04)
+        S.panel_labels([ax], "C", x=-0.36, y=1.04)
         nim = [j for j in judges if j.startswith(NIM_PREFIX)]
-        R = S.ATLAS
+        R = S.COLORS
         handles = [plt.Line2D([], [], color=R["gray_dark"], marker="o", ls="none", ms=4.5, label="step level"),
                    plt.Line2D([], [], color=R["gray_dark"], marker="o", mfc="white", ls="none", ms=4.5,
                               label="proof level"),
@@ -488,7 +488,9 @@ def write(rep: dict, out: str | Path, paper: str | Path | None, figures: bool = 
             from . import style as S
 
             fig = figure(rep)
-            written.append(S.save(fig, paper / "three_judges.pdf", png=out / "three_judges.png"))
+            with S.context():  # fonts resolve when the file is written, so save under the style too
+                written += S.save(fig, paper / "three_judges", png=False)
+                fig.savefig(out / "three_judges.png", dpi=300, bbox_inches="tight", pad_inches=0.02)
             written.append(out / "three_judges.png")
             plt.close(fig)
     return written
@@ -557,7 +559,8 @@ def main(argv: list[str] | None = None) -> int:
                 from . import style as S
 
                 fig = figure(rep)
-                S.save(fig, prev / "three_judges.pdf")
+                with S.context():
+                    S.save(fig, prev / "three_judges", png=False)
                 plt.close(fig)
         print(markdown(rep))
         return 0

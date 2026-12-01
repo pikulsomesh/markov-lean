@@ -540,6 +540,16 @@ def latex_table(rep: dict | None, cfg: dict, preview: bool = False) -> str:
     return "\n".join(L)
 
 
+def group_style() -> dict[str, dict]:
+    """AI-written in the hero red (triangles), human-written in the contrast blue (circles), mixed authorship
+    in dark gray (squares, dashed): every color has a second cue for grayscale and colorblind readers."""
+    from . import style as S
+
+    return {"ai": {"color": S.HERO, "marker": "^", "ls": "-", "label": "AI-written"},
+            "human": {"color": S.CONTRAST, "marker": "o", "ls": "-", "label": "Human-written"},
+            "mixed": {"color": S.COLORS["gray_dark"], "marker": "s", "ls": "--", "label": "Mixed authorship"}}
+
+
 def figure(rep: dict, cfg: dict):
     """One panel per label source (A, B, C): each project's ratio with its 95% CI, color and marker by who
     wrote it, the group means as thin lines and the length-adjusted AI − human difference in the corner."""
@@ -549,8 +559,9 @@ def figure(rep: dict, cfg: dict):
 
     names = cfg.get("names", {})
     srcs = [s for s in SOURCES if s in rep["sources"]]
+    GROUP_STYLE = group_style()
     with S.context():
-        width = S.FULL_W if len(srcs) > 1 else S.COL_W
+        width = S.TEXT_WIDTH if len(srcs) > 1 else S.COLUMN_WIDTH
         height = 0.9 + 0.21 * max(len(rep["sources"][s]["projects"]) for s in srcs)
         fig, axes = plt.subplots(1, len(srcs), figsize=(width, height), layout="constrained", squeeze=False,
                                  sharex=True)
@@ -559,30 +570,30 @@ def figure(rep: dict, cfg: dict):
             order = sorted(pr, key=lambda c: (GROUP_ORDER.index(pr[c]["group"] or "mixed"), pr[c]["ratio"]))
             for i, c in enumerate(order):
                 p = pr[c]
-                st = S.GROUP_STYLE.get(p["group"] or "mixed", S.GROUP_STYLE["mixed"])
+                st = GROUP_STYLE.get(p["group"] or "mixed", GROUP_STYLE["mixed"])
                 lo, hi = p["ratio_ci95"]
                 ax.plot([lo, hi], [i, i], color=st["color"], lw=1.2, ls=st["ls"])
                 ax.plot(p["ratio"], i, st["marker"], color=st["color"], ms=5)
-            ax.axvline(1.0, **S.REFERENCE)
+            ax.axvline(1.0, **S.REFERENCE_LINE)
             comp = rep["sources"][s]["comparison"]
             if comp.get("status") != "pending":
                 for gname in ("ai", "human"):
-                    ax.axvline(comp["plain"][gname]["ratio"], color=S.GROUP_STYLE[gname]["color"], lw=0.8,
+                    ax.axvline(comp["plain"][gname]["ratio"], color=GROUP_STYLE[gname]["color"], lw=0.8,
                                alpha=0.5, ls=":")
                 a = comp["length_adjusted"]
                 lo, hi = a["ratio_difference_ci95"]
                 ax.text(0.97, 0.98, f"AI − human\n{a['ratio_difference']:+.3f}\n[{lo:+.3f}, {hi:+.3f}]",
-                        transform=ax.transAxes, fontsize=8, color=S.ATLAS["gray_dark"], va="top", ha="right",
+                        transform=ax.transAxes, fontsize=8, color=S.COLORS["gray_dark"], va="top", ha="right",
                         bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.0})
             ax.set_yticks(range(len(order)), [names.get(c, c) for c in order])
             ax.invert_yaxis()
             ax.set_xlabel("Switch rate / shuffle")
             ax.set_title(SOURCE_TITLES[s], fontsize=9, loc="left")
             if len(srcs) > 1:
-                S.panel_label(ax, "ABCDE"[k], x=-0.75 if k == 0 else -0.7, y=1.02)
+                S.panel_labels([ax], "ABCDE"[k], x=-0.75 if k == 0 else -0.7, y=1.02)
         present = {rep["sources"][s]["projects"][c].get("group") for s in srcs for c in rep["sources"][s]["projects"]}
-        handles = [plt.Line2D([], [], color=S.GROUP_STYLE[g]["color"], marker=S.GROUP_STYLE[g]["marker"],
-                              ls=S.GROUP_STYLE[g]["ls"], lw=1.2, ms=5, label=S.GROUP_STYLE[g]["label"])
+        handles = [plt.Line2D([], [], color=GROUP_STYLE[g]["color"], marker=GROUP_STYLE[g]["marker"],
+                              ls=GROUP_STYLE[g]["ls"], lw=1.2, ms=5, label=GROUP_STYLE[g]["label"])
                    for g in GROUP_ORDER if g in present]
         fig.legend(handles=handles, loc="outside lower center", ncols=len(handles), frameon=False)
     return fig
@@ -612,7 +623,9 @@ def write(rep: dict, df: pd.DataFrame, cfg: dict, out: str | Path, paper: str | 
             from . import style as S
 
             fig = figure(rep, cfg)
-            w.append(S.save(fig, paper / "ai_human.pdf", png=out / "ai_human.png"))
+            with S.context():  # fonts resolve when the file is written, so save under the style too
+                w += S.save(fig, paper / "ai_human", png=False)
+                fig.savefig(out / "ai_human.png", dpi=300, bbox_inches="tight", pad_inches=0.02)
             w.append(out / "ai_human.png")
             plt.close(fig)
     return w
@@ -687,7 +700,8 @@ def main(argv: list[str] | None = None) -> int:
                 from . import style as S
 
                 fig = figure(rep, cfg)
-                S.save(fig, prev / "ai_human.pdf")
+                with S.context():
+                    S.save(fig, prev / "ai_human", png=False)
                 plt.close(fig)
         print(markdown(rep, cfg))
         return 0

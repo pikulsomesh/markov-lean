@@ -69,10 +69,10 @@ then proofs within projects, reweights both groups to one proof-length mix, and 
 project-label permutation (smallest attainable p with 3 vs 7 projects: 1/120). The verdict reads judge
 labels when every group has them, else exact premise labels, else the source proxy (marked provisional).
 
-## Draft venue thresholds (written Dec 1, before any of these results; Somesh to approve)
+## Venue thresholds (written Dec 1 before any of these results; approved by Somesh as written, Dec 1)
 
-Two of the three must pass for ICML main track; otherwise the ICLR workshop analysis paper. Edit
-`configs/venue.yaml` and set `status: approved` once agreed.
+Two of the three must pass for ICML main track; otherwise the ICLR workshop analysis paper. They are fixed in
+`configs/venue.yaml` (`status: approved`) and must not change once results arrive.
 
 | criterion | passes when | file |
 |---|---|---|
@@ -83,7 +83,7 @@ Two of the three must pass for ICML main track; otherwise the ICLR workshop anal
 
 ## Figures
 
-Both figures use the shared style in `src/markov_lean/style.py` (atlas-figures guide): drawn at ICML print
+Both figures use the shared style in `src/markov_lean/style.py` (atlas-figures guide, shared with the goal-similarity figures): drawn at ICML print
 width (6.75 in), 9 pt ticks and 11 pt labels, TrueType fonts embedded, red for the result and blue for the
 contrast with a second cue for every color (AI-written ▲, human-written ●, mixed ■ dashed; step-level
 filled, proof-level hollow), bold panel letters A, B, C.
