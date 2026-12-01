@@ -90,13 +90,15 @@ def read_labels(paths: Sequence[str | Path]) -> pd.DataFrame:
 
 
 def claude_judges(labels: pd.DataFrame) -> list[str]:
-    js = sorted(j for j in labels["judge"].unique() if j.startswith(CLAUDE_PREFIX))
+    js = sorted(j for j in labels["judge"].unique() if j.startswith(CLAUDE_PREFIX) and "#" not in j)
     # Haiku first, then Sonnet, then anything else, for a stable table order
     return sorted(js, key=lambda j: (0 if "haiku" in j else 1 if "sonnet" in j else 2, j))
 
 
 def nim_judges(labels: pd.DataFrame) -> list[str]:
-    return sorted(j for j in labels["judge"].unique() if j.startswith(NIM_PREFIX))
+    """NIM judges; a ``#condition`` judge (``nim/<model>#shuffled`` of ``nim_context_control``) is a control
+    condition, not a judge, and is skipped."""
+    return sorted(j for j in labels["judge"].unique() if j.startswith(NIM_PREFIX) and "#" not in j)
 
 
 def short_name(judge: str) -> str:

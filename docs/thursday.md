@@ -36,6 +36,21 @@ markov-lean nim-judge label --steps results/gold/steps_strict25.parquet --all --
 Repeat for a second candidate (Mistral Large 4). `three_judges` picks the NIM model with the best gold
 accuracy (or `NIM_MODEL=<id>`).
 
+**1b. Optional, free: judge-context control with the chosen NIM judge** (reviewers' "the judge copies its
+neighbours" worry; `docs/context_control.md`). The Qwen and Claude controls' 300 proofs, steps in order and
+shuffled: 600 requests, about 15 to 25 minutes, $0. Not a venue criterion; skip it if time is short.
+
+```bash
+export NIM_MODEL=<id>                                # the model the gold-set check picked
+scripts/nim_context_control.sh                       # estimate: requests, hours at 40/min; no key, no network
+scripts/nim_context_control.sh submit                # label both conditions (resumable; prints what it sends)
+scripts/nim_context_control.sh compare               # results/context_control/nim/<id, / as _>/REPORT.md
+```
+
+`submit` runs under the memory guard behind the running queue stage, as `thursday.sh` does; `NOW=1` runs it
+at once instead (it only waits on the network, well under 1 GB). Send Claude
+`results/context_control/nim/<id, / as _>/REPORT.md` with the other reports.
+
 **2. Label the pilot sample with the chosen NIM judge** (the third judge for the agreement table):
 
 ```bash
