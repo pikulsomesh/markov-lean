@@ -333,6 +333,15 @@ def run_case(name: str, steps: pd.DataFrame, resolver: Resolver, own: Resolver |
         lab_own = label_steps(steps, own)
         lab["premise_own"] = lab_own["premise"].values
         lab["disagree_own"] = lab_own["disagree"].values
+    return analyse_case(name, steps, lab, n_perm=n_perm, n_boot=n_boot, seed=seed, out=out)
+
+
+def analyse_case(name: str, steps: pd.DataFrame, lab: pd.DataFrame, *, n_perm: int, n_boot: int, seed: int,
+                 out: Path) -> dict:
+    """The switch test and ``report.json`` of one case from its step labels: ``premise`` and ``disagree``
+    (and, when present, ``premise_own`` and ``disagree_own``; ``""`` = unlabelled). `run_case` labels source
+    text first; `markov_lean.ai_cases` passes the exact extraction's free labels instead."""
+    own = "premise_own" in lab.columns
     out.mkdir(parents=True, exist_ok=True)
     steps.to_parquet(out / "steps.parquet", index=False)
     lab.to_parquet(out / "labels.parquet", index=False)
@@ -342,7 +351,7 @@ def run_case(name: str, steps: pd.DataFrame, resolver: Resolver, own: Resolver |
            "share_steps_labelled": float((lab["premise"] != "").mean()) if len(lab) else None,
            "area_mix": {k: int(v) for k, v in lab.loc[lab["premise"] != "", "premise"].value_counts().head(8).items()},
            "sources": {}}
-    for i, col in enumerate(["premise"] + (["premise_own"] if own is not None else [])):
+    for i, col in enumerate(["premise"] + (["premise_own"] if own else [])):
         l2 = lab if col == "premise" else lab.assign(premise=lab["premise_own"], disagree=lab["disagree_own"])
         res = analyse(l2, "premise", steps, n_perm=n_perm, n_boot=n_boot, seed=seed + i)
         if res is not None:
@@ -413,11 +422,12 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
-def length_table(out: Path, names: Iterable[str]) -> pd.DataFrame:
-    """Mean switches per move by proof length (labelled steps), observed and under the shuffle, per case."""
+def length_table(out: Path, names: Iterable[str], dirs: dict[str, Path] | None = None) -> pd.DataFrame:
+    """Mean switches per move by proof length (labelled steps), observed and under the shuffle, per case
+    (``dirs`` overrides ``out / name`` for cases written elsewhere)."""
     rows = []
     for nm in names:
-        p = out / nm / "proofs_premise.csv"
+        p = Path((dirs or {}).get(nm, Path(out) / nm)) / "proofs_premise.csv"
         if not p.exists():
             continue
         d = pd.read_csv(p)
