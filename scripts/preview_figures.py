@@ -110,6 +110,8 @@ def make_all(rng) -> list[tuple[str, object]]:
     cfg = H.load_config()
     out.append(("ai_human", H.figure(H.analyse(H.synthetic(cfg), cfg, 100, 100), cfg)))
 
+    from markov_lean import ai_cases as AC
+    out.append(("ai_vs_human", AC.figure(*AC.synthetic(), stem=None)))
     return [(name, stamp(fig)) for name, fig in out]
 
 
