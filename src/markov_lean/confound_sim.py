@@ -468,18 +468,19 @@ def draw(S: dict, C: pd.DataFrame, grid: pd.DataFrame, noise: float = MAIN_NOISE
                         lw=1.2, capsize=0, mfc=col if fill else "white", label=CONTENT_NAME[content])
         obs = S["real"]["rho_wp_all3"]
         ax.axhline(obs, color=style.COLORS["gray"], lw=0.8, ls="-.")
-        ax.text(lo + 0.01, obs + 0.01, f"judges {obs:.2f}", fontsize=style.TICK_PT - 1, color=style.COLORS["gray_dark"])
+        ax.text(lo + 0.015, obs - 0.012, f"judges {obs:.2f}", fontsize=style.TICK_PT - 1,
+                color=style.COLORS["gray_dark"], ha="left", va="top")
         ax.set_xlim(lo, 1.02)
         ax.set_ylim(lo, 1.02)
         ax.set_xlabel(r"true effect $\tau$")
         ax.set_ylabel(r"$\rho_{\mathrm{wp}}$ (all three measures)")
-        ax.legend(frameon=False, fontsize=style.TICK_PT - 2, loc="lower right", handlelength=2.2)
+        ax.legend(frameon=False, fontsize=style.TICK_PT - 2, loc="upper left", handlelength=2.2)
 
         ax = axes[1]                                   # B: rho_wp with no order effect
         z = grid[np.isclose(grid.noise, noise) & (grid.gamma == 0)]
-        lo_b = min(0.92, float(z.rho_wp_all3.min()) - 0.005) if len(z) else 0.92
-        hi_b = max(1.06, float(z.rho_wp_all3.max()) + 0.005) if len(z) else 1.06
-        bins = np.linspace(lo_b, hi_b, 45)
+        lo_b = float(z.rho_wp_all3.min()) - 0.004 if len(z) else 0.94
+        hi_b = float(z.rho_wp_all3.max()) + 0.004 if len(z) else 1.04
+        bins = np.linspace(lo_b, hi_b, 30)
         for content in CONTENTS:
             d = z[z.content == content]
             if d.empty:
@@ -492,14 +493,14 @@ def draw(S: dict, C: pd.DataFrame, grid: pd.DataFrame, noise: float = MAIN_NOISE
         ax.axvline(1.0, **style.REFERENCE_LINE)
         ax.set_xlabel(r"$\rho_{\mathrm{wp}}$ at $\gamma=0$ (no order effect)")
         ax.set_ylabel("replicates")
-        ax.legend(frameon=False, fontsize=style.TICK_PT - 2, loc="upper right", title="rejected at 5%",
-                  title_fontsize=style.TICK_PT - 2)
-        ax.set_ylim(top=ax.get_ylim()[1] * 1.5)
+        ax.legend(frameon=False, fontsize=style.TICK_PT - 2, loc="upper left", title="rejected at 5%",
+                  title_fontsize=style.TICK_PT - 2, alignment="left")
+        ax.set_ylim(top=ax.get_ylim()[1] * 2.0)
 
         ax = axes[2]                                   # C: bias of each estimator at tau = 0.90
         ests = ("rho_wp_all3", "rho_wp_headline", "pooled_all3", "pooled_headline", "shuffle")
-        labels = [r"$\rho_{\mathrm{wp}}$ all three", r"$\rho_{\mathrm{wp}}$ headline", "pooled all three",
-                  "pooled headline", "shuffle"]
+        labels = [r"$\rho_{\mathrm{wp}}$, all 3", r"$\rho_{\mathrm{wp}}$, cosine", "pooled, all 3",
+                  "pooled, cosine", "shuffle"]
         ax.axvline(0, **style.REFERENCE_LINE)
         for k, content in enumerate(CONTENTS):
             b = S["bias_at_tau"].get(f"{content}/noise={noise:g}")
@@ -513,7 +514,7 @@ def draw(S: dict, C: pd.DataFrame, grid: pd.DataFrame, noise: float = MAIN_NOISE
         ax.invert_yaxis()
         ax.set_xlabel(r"bias at $\tau=%.2f$" % S["bias_at_tau"]["tau"])
         ax.tick_params(axis="y", length=0)
-        style.panel_labels(axes, xs=[-0.24, -0.22, -0.62])
+        style.panel_labels(axes, xs=[-0.24, -0.22, -0.42])
     return fig
 
 
@@ -597,11 +598,13 @@ def run(labels=cf.DEFAULT_LABELS, steps=cf.DEFAULT_STEPS, out=DEFAULT_OUT, figur
     grid.to_csv(out / "grid.csv", index=False)
     (out / "grid.partial.csv").unlink(missing_ok=True)
     return finish(E, grid, out, figures, inputs=dict(labels=str(labels), steps=str(steps), reps=reps, n_perm=n_perm,
-                                                      seed=seed, jobs=jobs), t0=t0, log=log)
+                                                      seed=seed, jobs=jobs, run_seconds=time.time() - t0),
+                  t0=t0, log=log)
 
 
 def finish(E, grid, out, figures, *, inputs: dict, t0: float, log=print) -> dict:
     out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
     S, C = summarize(E, grid)
     S["inputs"] = (f"Inputs: `{inputs['labels']}`, `{inputs['steps']}`. {len(E.pos)} labelled steps of {E.pr.P} pilot "
                    f"proofs, {len(E.pr.lag)} pairs (lag 1-{cf.MAX_LAG}). Up to {inputs['reps']} replicates per cell, "
