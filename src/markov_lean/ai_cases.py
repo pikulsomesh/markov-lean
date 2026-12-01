@@ -323,11 +323,12 @@ NAMES = {"mathlib": "Mathlib", "pfr": "PFR", "sphere_packing": "Sphere packing",
          "rh": "Riemann hyp."}
 
 
-def figure(tab: pd.DataFrame, lt: pd.DataFrame, rho: dict | None, stem: Path, check_stem: Path | None = None,
-           rho_ref: dict | None = None) -> list[Path]:
+def figure(tab: pd.DataFrame, lt: pd.DataFrame, rho: dict | None, stem: Path | None, check_stem: Path | None = None,
+           rho_ref: dict | None = None):
     """A: switch rate / shuffle per case (premise labels, 95% CI); B: switches per move by proof length,
     observed (solid) and shuffle (dashed); C: within-proof matched ratio (premise labels) of the exact AI cases,
-    with the Mathlib pilot's premise and judge values for reference."""
+    with the Mathlib pilot's premise and judge values for reference. With ``stem=None`` the figure itself is
+    returned unsaved (scripts/preview_figures.py); otherwise the saved paths."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -427,11 +428,35 @@ def figure(tab: pd.DataFrame, lt: pd.DataFrame, rho: dict | None, stem: Path, ch
             ax.invert_yaxis()
             ax.set_xlabel(r"$\rho_{\mathrm{wp}}$ (goal-matched)")
         style.panel_labels(axes, xs=[-0.62, -0.22, -0.95][:ncol])
+        if stem is None:
+            return fig
         paths = style.save(fig, stem)
         if check_stem:
             style.check(fig, check_stem)
         plt.close(fig)
     return paths
+
+
+def synthetic(seed: int = 0) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    """Made-up inputs in the shape `figure` reads, for the figure preview (no real numbers)."""
+    rng = np.random.default_rng(seed)
+    rows = []
+    for case, au, ex, v in [("navier_stokes", "ai", "exact", 0.89), ("navier_stokes", "ai", "exact_denested", 0.95),
+                            ("euler", "ai", "exact", 0.91), ("euler", "ai", "exact_denested", 0.95),
+                            ("carleson", "human", "source_proxy", 0.94), ("pnt", "human", "source_proxy", 0.96),
+                            ("rh", "mixed", "source_proxy", 0.97), ("mathlib", "human", "source_proxy", 0.98)]:
+        v = v + rng.normal(0, 0.005)
+        rows.append({"labels": "premise", "case": case, "authorship": au, "extraction": ex, "switch_ratio_shuffle": v,
+                     "switch_ratio_shuffle_ci95_lo": v - 0.01, "switch_ratio_shuffle_ci95_hi": v + 0.01})
+    tab = pd.DataFrame(rows)
+    lt = pd.DataFrame([{"case": r["case"], "authorship": r["authorship"], "extraction": r["extraction"],
+                        "length_bin": b, "n_proofs": 50, "shuffle": 0.5 + 0.03 * i,
+                        "switch_rate": (0.5 + 0.03 * i) * r["switch_ratio_shuffle"]}
+                       for r in rows for i, b in enumerate(BIN_ORDER)])
+    rho = {f"{c}~{ex}": {"premise": {"all3": {"ratio_wp": v, "ratio_wp_ci": [v - 0.02, v + 0.02]}}}
+           for c, ex, v in [("navier_stokes", "exact", 0.79), ("navier_stokes", "exact_denested", 0.90),
+                            ("euler", "exact", 0.83), ("euler", "exact_denested", 0.95)]}
+    return tab, lt, rho
 
 
 # --------------------------------------------------------------------------- CLI
