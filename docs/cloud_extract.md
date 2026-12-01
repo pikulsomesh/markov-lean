@@ -35,7 +35,7 @@ Prompt to paste into a new session on pikulsomesh/markov-lean (replace `rh` with
 
 ## Timing and limits
 
-- RH brings prebuilt project files, so most of its time is extraction (about 400 files).
+- RH brings prebuilt project files, so most of its time is extraction.
   Navier-Stokes and Euler build the project first. Expect several hours to about a day per case.
 - Keep the session open in a tab or check back on it; a session left idle for long can be
   reclaimed, and a new machine starts the case from scratch.
