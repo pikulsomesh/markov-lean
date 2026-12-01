@@ -169,8 +169,11 @@ def cmd_check(args) -> int:
     if sp.exists():
         df = pd.read_parquet(sp)
         steps_n = len(df)
-        if list(df.columns) != list(STEP_COLUMNS):
-            problems.append(f"steps.parquet columns {list(df.columns)} != {list(STEP_COLUMNS)}")
+        # `case_study convert` adds the nested-parent flag after the standard columns
+        from markov_lean.case_study import NESTED
+        want = list(STEP_COLUMNS) + [NESTED]
+        if list(df.columns) not in (list(STEP_COLUMNS), want):
+            problems.append(f"steps.parquet columns {list(df.columns)} != {want}")
         if steps_n == 0:
             problems.append("steps.parquet has no rows")
         elif df["tactic"].isna().any() or df["state_before"].isna().any():

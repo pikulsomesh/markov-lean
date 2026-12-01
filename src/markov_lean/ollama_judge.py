@@ -658,6 +658,8 @@ def main(argv: list[str] | None = None, client: OllamaClient | None = None,
     lb.add_argument("--limit-proofs", type=int, help="stop after this many proofs this session")
     lb.add_argument("--retry-failed", action="store_true", help="also redo proofs that ended with an issue")
     lb.add_argument("--fresh", action="store_true", help="discard the saved sample and progress in --out")
+    lb.add_argument("--keep-nested", action="store_true",
+                    help="also judge steps flagged nested_parent (skipped by default; see case_study)")
     ex = sub.add_parser("export", help="rewrite labels.parquet from the progress log (no server needed)")
     ex.add_argument("--out", required=True)
     args = ap.parse_args(argv)
@@ -688,7 +690,11 @@ def main(argv: list[str] | None = None, client: OllamaClient | None = None,
         if args.prompt != P.DEFAULT_VERSION:
             out = out.with_name(out.name + "_" + args.prompt)
     try:
-        run_label(J._read_table(steps_path), out, settings, client=client, cfg=cfg, labels=labels,
+        from .case_study import skip_flagged
+        steps, dropped = skip_flagged(J._read_table(steps_path), args.keep_nested)
+        if dropped:
+            print(f"skipping {dropped} steps flagged nested_parent; --keep-nested judges them too")
+        run_label(steps, out, settings, client=client, cfg=cfg, labels=labels,
                   stratify_by=args.stratify_by, n_steps=None if args.all else args.sample_steps,
                   fresh=args.fresh, retry_failed=args.retry_failed, limit_proofs=args.limit_proofs, sleep=sleep)
     except OllamaError as e:

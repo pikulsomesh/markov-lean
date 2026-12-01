@@ -84,6 +84,14 @@ Output: `results/pilot3/judge/nim/<model>/` with `labels.parquet`, `progress.jso
 limiter ended at, the schema mode). Ctrl-C and re-run the same command to resume. A larger
 `--sample-steps` or `--all` in the same folder reuses every proof already labelled.
 
+`markov-lean nim-judge estimate` takes the same data and size options and prints the requests (one per
+proof), shown steps and minutes at `--rpm` and at 40/min without a key or a request; `nim-judge status --out
+DIR [--check]` says how much of a folder's sample is answered.
+
+Steps flagged `nested_parent` (exact case extractions, `case_study.nested_parents`: the parent of a nested
+tactic block, which repeats its child) are skipped by default, so no request carries them; `--keep-nested`
+judges them too. A steps table without that column (LeanDojo, the pilot) is used unchanged.
+
 Options: `--workers` (requests in flight, default 8), `--rpm` (default 35, a little under the free limit),
 `--structured auto|json_schema|json_object|none`, `--prompt v2`, `--base-url` for any other
 OpenAI-compatible endpoint (an EC2 vLLM server, for example) with `--api-key-env` naming its key variable.

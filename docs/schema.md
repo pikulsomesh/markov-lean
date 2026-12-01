@@ -16,6 +16,7 @@ Every module reads and writes these tables as Parquet. Change a column only in a
 | `state_before` | str | pretty-printed goal state before the tactic |
 | `state_after` | str | goal state after (`no goals` when closed) |
 | `true_area` | str or null | synthetic data only: the generating MSC code |
+| `nested_parent` | bool, optional | exact case extractions only (`case_study convert`, `ai_cases steps`): the step is the parent of a nested tactic block that repeats the next step (`case_study.nested_parents`); the judges skip these rows unless `--keep-nested` |
 
 ## `labels` (one row per judged step or proof)
 

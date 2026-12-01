@@ -13,8 +13,11 @@ ratio ``rho_wp`` of `markov_lean.confound` from the goal states in ``steps_full`
     python -m markov_lean.ai_cases run --case results/cases/navier_stokes/csv --case results/cases/euler/csv \\
         --human results/cases/source --work /tmp/ai_cases --out results/review3/ai_vs_human --rho
 
-``python -m markov_lean.ai_cases steps --case DIR --out steps.parquet`` writes the full steps table (goal
-states included) for the judges. ``--case DIR`` reads the case config ``configs/cases/<name>.yaml`` (name = the folder above ``csv``);
+``python -m markov_lean.ai_cases steps --case DIR [--case DIR2 ...] --out steps.parquet`` writes the full steps
+table (goal states and the ``nested_parent`` flag of `case_study.nested_parents` included; CSV exports or
+`case_study convert` folders) for the judges, which skip the flagged rows by default. ``run --judge LABELS``
+(repeatable) adds a ``judge`` label source to every case, its group test and ``REPORT.md``
+(``scripts/nim_cases.sh``); ``--human`` is optional. ``--case DIR`` reads the case config ``configs/cases/<name>.yaml`` (name = the folder above ``csv``);
 ``--case DIR=CONFIG`` names it. The label columns map to the proxy's names: ``premise_area`` -> ``premise``,
 ``premise_own_area`` -> ``premise_own``; ``disagree`` (the noise null's label error rate) is recomputed
 from ``premises.csv`` with the same area maps. Nothing here calls an API.
@@ -27,13 +30,13 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 from pathlib import Path
 
 
 import numpy as np
 import pandas as pd
 
+from . import case_study as cs
 from . import source_cases as sc
 from .data import STEP_COLUMNS
 from .premise_areas import AreaMap, majority
@@ -137,22 +140,25 @@ def read_states(folder: Path, proofs: set[str] | None = None, chunksize: int = 2
     return d.drop_duplicates(["proof_id", "step"])
 
 
-_OPENER = re.compile(r"\bby\b|<;>|;|=>|·|\n")   # the child must sit inside a block the parent opens
+def full_tactics(folder: Path, steps: pd.DataFrame) -> pd.Series:
+    """``steps``' tactic text, untruncated where the CSV export has it: ``steps_compact.csv`` cuts tactics at
+    300 characters, ``steps_full-*.csv`` does not (long nested parents are exactly the cut ones)."""
+    files = [] if _parquet_layout(folder) else sorted(folder.glob("steps_full-*.csv"))
+    if not files:
+        return steps["tactic"]
+    frames = [ch for f in files for ch in pd.read_csv(f, usecols=["proof_id", "step", "tactic"], dtype={
+        "proof_id": str, "tactic": str}, keep_default_na=False, chunksize=50000)]
+    t = pd.concat(frames, ignore_index=True).drop_duplicates(["proof_id", "step"])
+    t["step"] = t["step"].astype("int64")
+    m = steps[["proof_id", "step"]].merge(t, on=["proof_id", "step"], how="left")
+    return pd.Series(np.where(m["tactic"].isna(), steps["tactic"].to_numpy(), m["tactic"].to_numpy()),
+                     index=steps.index)
 
 
 def containers(steps: pd.DataFrame) -> np.ndarray:
-    """Steps whose tactic text strictly contains the next step's (same proof): the exact extractor records a
-    nested tactic block twice, as the parent (``have h : T := by simp [foo]``, citing everything inside) and as
-    each child (``simp [foo]``). LeanDojo's traced tactics rarely do (about 2% of adjacent pairs against 20%
-    here), so ``--denest`` drops the parents to show how much of the adjacency coherence this nesting makes."""
-    t = steps["tactic"].fillna("").astype(str).str.strip().to_numpy()
-    p = steps["proof_id"].to_numpy()
-    out = np.zeros(len(t), bool)
-    for i in range(len(t) - 1):
-        if p[i] == p[i + 1] and t[i + 1] and len(t[i]) > len(t[i + 1]):
-            k = t[i].rfind(t[i + 1])
-            out[i] = k > 0 and bool(_OPENER.search(t[i][:k]))
-    return out
+    """Nested-parent steps: `case_study.nested_parents` (the one shared heuristic; kept here by its old name).
+    ``--denest`` drops them to show how much of the adjacency coherence this nesting makes."""
+    return cs.nested_parents(steps)
 
 
 # --------------------------------------------------------------------------- within-proof matched ratio
@@ -221,7 +227,8 @@ def combine(human_dir: Path, ai_dirs: dict[str, tuple[str, str, Path]], *, group
     ``human_dir`` (its ``summary.json``), the exact cases in ``ai_dirs`` (key -> (case, extraction, folder with
     ``report.json``)) and, from
     ``proxy_proofs``, any extra source-proxy cases (``ai_human``'s per-proof table, AI cases' proxy rows)."""
-    summary = json.loads((human_dir / "summary.json").read_text())
+    hs = Path(human_dir) / "summary.json" if human_dir else None
+    summary = json.loads(hs.read_text()) if hs and hs.exists() else {}
     rows = []
     for nm, rep in summary.items():
         for src, res in rep["sources"].items():
@@ -258,9 +265,9 @@ def combine(human_dir: Path, ai_dirs: dict[str, tuple[str, str, Path]], *, group
         tab[c + "_hi"] = tab[c].map(lambda v: v[1] if isinstance(v, (list, tuple)) else np.nan)
     tab = tab.drop(columns=["switch_rate_ci95", "switch_ratio_shuffle_ci95"])
     # by length: premise labels only, like the proxy's figure
-    lt = sc.length_table(human_dir, list(summary), dirs=None).assign(extraction="source_proxy")
+    lt = sc.length_table(human_dir or Path("."), list(summary), dirs=None).assign(extraction="source_proxy")
     for k, (nm, ex, d) in ai_dirs.items():
-        lt = pd.concat([lt, sc.length_table(human_dir, [k], dirs={k: d}).assign(case=nm, extraction=ex)],
+        lt = pd.concat([lt, sc.length_table(Path("."), [k], dirs={k: d}).assign(case=nm, extraction=ex)],
                        ignore_index=True)
     if extra is not None and len(extra):
         er = []
@@ -268,6 +275,8 @@ def combine(human_dir: Path, ai_dirs: dict[str, tuple[str, str, Path]], *, group
             er.append({"case": nm, "length_bin": lb, "n_proofs": len(g), "switch_rate": g["switch_rate"].mean(),
                        "shuffle": g["shuffle"].mean(), "n_areas": np.nan, "extraction": "source_proxy"})
         lt = pd.concat([lt, pd.DataFrame(er)], ignore_index=True)
+    if lt.empty:
+        lt = pd.DataFrame(columns=["case", "length_bin", "n_proofs", "switch_rate", "shuffle", "n_areas", "extraction"])
     lt.insert(1, "authorship", lt["case"].map(groups).fillna("human"))
     lt["ratio"] = lt["switch_rate"] / lt["shuffle"]
     lt["_o"] = lt["length_bin"].map({b: i for i, b in enumerate(BIN_ORDER)})
@@ -275,30 +284,34 @@ def combine(human_dir: Path, ai_dirs: dict[str, tuple[str, str, Path]], *, group
     return tab, lt
 
 
-def group_test(ai_dirs: dict[str, tuple[str, str, Path]], human_dir: Path, groups: dict[str, str], cfg_path=None, *,
-               n_boot: int = 2000, n_perm: int = 2000, seed: int = 0) -> dict:
+def group_test(ai_dirs: dict[str, tuple[str, str, Path]], human_dir: Path | None, groups: dict[str, str], cfg_path=None,
+               *, n_boot: int = 2000, n_perm: int = 2000, seed: int = 0, labels: str = "premise") -> dict | None:
     """`ai_human.group_comparison` (two-level bootstrap, length adjustment, TOST, project permutation) on the
-    ``premise`` proofs of the exact cases in ``ai_dirs``. When they include human-written cases the test uses
+    ``labels`` proofs (``premise``, or ``judge`` with ``--judge``) of the exact cases in ``ai_dirs``. When they include human-written cases the test uses
     them alone (like for like, ``basis = exact``); otherwise the exact AI cases are compared with the
     source-proxy human cases (``basis = mixed``, a rough view; Mathlib left out, as in ``ai_human``)."""
     from .ai_human import _finish, group_comparison, load_config
     cfg = load_config(cfg_path)
     frames = []
     for nm, _, d in ai_dirs.values():
-        p = pd.read_csv(d / "proofs_premise.csv").rename(columns={"shuffle_switch_rate": "shuffle"})
+        if not (d / f"proofs_{labels}.csv").exists():
+            continue
+        p = pd.read_csv(d / f"proofs_{labels}.csv").rename(columns={"shuffle_switch_rate": "shuffle"})
         frames.append(_finish(p[["proof_id", "length", "switch_rate", "shuffle", "has_switch"]], nm, "mixed"))
     exact_human = any(groups.get(nm) == "human" for nm, _, _ in ai_dirs.values())
-    for nm, g in ({} if exact_human else groups).items():
-        p = human_dir / nm / "proofs_premise.csv"
+    for nm, g in ({} if exact_human or labels != "premise" or human_dir is None else groups).items():
+        p = Path(human_dir) / nm / "proofs_premise.csv"
         if g == "human" and nm != "mathlib" and p.exists():
             q = pd.read_csv(p).rename(columns={"shuffle_switch_rate": "shuffle"})
             frames.append(_finish(q[["proof_id", "length", "switch_rate", "shuffle", "has_switch"]], nm, "mixed"))
+    if not frames:
+        return None
     d = pd.concat(frames, ignore_index=True)
     small = [c for c, n in d.groupby("case").size().items() if n < int(cfg.get("min_proofs", 30))]
     d = d[~d["case"].isin(small)]
     out = group_comparison(d, {k: v for k, v in groups.items() if k in set(d["case"])}, n_boot, n_perm,
                            float(cfg.get("equivalence_margin", 0.05)), seed)
-    return {"basis": "exact" if exact_human else "mixed", **out}
+    return {"basis": "exact" if exact_human else "mixed", "labels": labels, **out}
 
 
 # --------------------------------------------------------------------------- figure
@@ -476,6 +489,20 @@ def redraw(out: str | Path, stem: str | Path, check: str | Path | None = None, r
                   Path(check) if check else None, rho_reference(rho_ref))
 
 
+def judge_labels(paths: list[str | Path], judge: str | None = None) -> tuple[pd.DataFrame, str]:
+    """Step-level judge areas (``proof_id, step, judge``) from one or more labels tables (e.g. the NIM judge's
+    AI-side and human-side runs), one judge (`bridges.judge_areas`: ``judge`` when given, else the only one)."""
+    from .bridges import judge_areas
+    from .judge import _read_table
+    lab = pd.concat([_read_table(str(p)) for p in paths], ignore_index=True)
+    names = list(dict.fromkeys(lab.loc[lab["step"].astype(int) >= 0, "judge"].astype(str)))
+    if judge is None and len(names) > 1:
+        raise SystemExit(f"--judge labels hold several judges ({', '.join(names)}); name one with --judge-name")
+    a, used = judge_areas(lab, judge)
+    a = a.assign(proof_id=a["proof_id"].astype(str), step=a["step"].astype("int64"))
+    return a.rename(columns={"area": "judge"})[["proof_id", "step", "judge"]], used
+
+
 def run(args) -> int:
     work = Path(args.work)
     out = Path(args.out)
@@ -483,6 +510,8 @@ def run(args) -> int:
     groups = authorship(args.groups)
     amap = AreaMap.load(args.map)
     ai_dirs, checks, rho, meta = {}, {}, {}, {}
+    jl, judge_used = (judge_labels(args.judge, args.judge_name) if getattr(args, "judge", None) else (None, None))
+    label_cols = list(CSV_LABELS) + (["judge"] if jl is not None else [])
     for spec in args.case:
         folder, cfgp = _parse_case(spec)
         cfg = case_config(folder, cfgp)
@@ -492,16 +521,26 @@ def run(args) -> int:
         assert len(lab) == len(steps) and (lab["proof_id"].to_numpy() == steps["proof_id"].to_numpy()).all()
         checks[nm] = chk
         print(f"{nm}: {steps['proof_id'].nunique()} proofs, {len(steps)} steps; relabel mismatch {chk}", flush=True)
+        if jl is not None:
+            lab = lab.merge(jl, on=["proof_id", "step"], how="left")
+            lab["judge"] = lab["judge"].fillna("").astype(str)
+            print(f"  judge labels ({judge_used}): {int((lab['judge'] != '').sum())} steps in "
+                  f"{lab.loc[lab['judge'] != '', 'proof_id'].nunique()} proofs", flush=True)
         from .pfr import switch_stats
-        meta[nm] = {c: switch_stats(lab.assign(**{c: lab[c].replace("", None)}), c) for c in CSV_LABELS}
+        meta[nm] = {c: switch_stats(lab.assign(**{c: lab[c].replace("", None)}), c) for c in label_cols}
         variants = [("exact", np.ones(len(steps), bool))]
+        cont = containers(steps.assign(tactic=full_tactics(folder, steps)))
+        meta[nm]["nested_parent_share"] = float(cont.mean()) if len(cont) else 0.0
+        if jl is not None:
+            meta[nm]["judge_labelled_nested_parents"] = int((cont & (lab["judge"] != "").to_numpy()).sum())
         if args.denest:
-            cont = containers(steps)
             meta[nm]["containers_dropped"] = int(cont.sum())
             variants.append(("exact_denested", ~cont))
         full = None
         if args.rho:
-            ids = set(lab.loc[lab["premise_own"] != "", "proof_id"]) | set(lab.loc[lab["premise"] != "", "proof_id"])
+            ids = set()
+            for c in label_cols:
+                ids |= set(lab.loc[lab[c] != "", "proof_id"])
             stt = read_states(folder, ids)
             full = steps.drop(columns="state_before").merge(stt, on=["proof_id", "step"], how="left")
             full["state_before"] = full["state_before"].fillna("")
@@ -514,14 +553,18 @@ def run(args) -> int:
             ai_dirs[key] = (nm, ex, work / key)
             if full is not None:
                 rho[key] = {}
-                for col in CSV_LABELS:
+                for col in label_cols:
                     rho[key][col] = rho_wp(full[keep].reset_index(drop=True), lab.loc[keep, col].reset_index(drop=True),
                                            n_boot=args.rho_boot, seed=args.seed, max_proofs=args.rho_max_proofs)
                     print(f"  {key} rho_wp {col}: {rho[key][col]['headline']['ratio_wp']:.3f} (headline) "
                           f"{rho[key][col]['all3']['ratio_wp']:.3f} (all3) on {rho[key][col]['proofs']} proofs",
                           flush=True)
         del full
-    tab, lt = combine(Path(args.human), ai_dirs, groups=groups, n_boot=args.n_boot, seed=args.seed,
+    human = Path(args.human) if args.human else None
+    if human is not None and not (human / "summary.json").exists():
+        print(f"no source-proxy run at {human} (summary.json); exact cases only", flush=True)
+        human = None
+    tab, lt = combine(human, ai_dirs, groups=groups, n_boot=args.n_boot, seed=args.seed,
                       proxy_proofs=args.proxy_proofs)
     if rho:
         def get(r, c):
@@ -534,13 +577,21 @@ def run(args) -> int:
                                          for r in tab.itertuples()]
     tab.to_csv(out / "comparison.csv", index=False, float_format="%.5g")
     lt.to_csv(out / "by_length.csv", index=False, float_format="%.5g")
-    gt = {ex: group_test({k: v for k, v in ai_dirs.items() if v[1] == ex}, Path(args.human), groups, args.groups,
+    gt = {ex: group_test({k: v for k, v in ai_dirs.items() if v[1] == ex}, human, groups, args.groups,
                          n_boot=args.n_boot, n_perm=args.n_perm, seed=args.seed)
           for ex in dict.fromkeys(v[1] for v in ai_dirs.values())}
+    if jl is not None:   # judge labels: exact cases only (the proxy has none), like for like when both sides are in
+        for ex in dict.fromkeys(v[1] for v in ai_dirs.values()):
+            gt[f"{ex}:judge"] = group_test({k: v for k, v in ai_dirs.items() if v[1] == ex}, None, groups,
+                                           args.groups, n_boot=args.n_boot, n_perm=args.n_perm, seed=args.seed,
+                                           labels="judge")
     res = {"relabel_mismatch": checks, "exact_pooled_switches": meta, "rho_wp": rho, "group_test": gt,
+           "judge": judge_used, "judge_labels": [str(p) for p in (getattr(args, "judge", None) or [])],
            "settings": {"n_perm": args.n_perm, "n_boot": args.n_boot, "seed": args.seed, "denest": args.denest,
                         "rho_boot": args.rho_boot, "rho_max_proofs": args.rho_max_proofs}}
     (out / "ai_cases.json").write_text(json.dumps(res, indent=1, default=sc.sw._jsonable))
+    if jl is not None:
+        (out / "REPORT.md").write_text(judge_report(tab, res, groups))
     if args.figure:
         figure(tab, lt, rho or None, Path(args.figure), Path(args.check) if args.check else None,
                rho_reference(args.rho_ref))
@@ -549,20 +600,97 @@ def run(args) -> int:
     return 0
 
 
-def export_steps(folder: Path, out: Path, name: str | None = None, min_steps: int = 2) -> pd.DataFrame:
-    """The full steps table (goal states included) of a CSV case as one parquet, for the judges
-    (``markov-lean nim-judge label --steps``); proofs with fewer than ``min_steps`` steps left out."""
-    name = name or (folder.parent.name if folder.name == "csv" else folder.name)
-    frames = [pd.read_csv(f, dtype={"proof_id": str, "theorem": str, "file_path": str, "tactic": str},
-                          keep_default_na=False) for f in sorted(folder.glob("steps_full-*.csv"))]
-    st = pd.concat(frames, ignore_index=True)
+def case_steps(folder: Path, min_steps: int = 2) -> pd.DataFrame:
+    """The full steps table (goal states included) of one case, from the CSV export (``steps_full-*.csv``)
+    or a `case_study convert` folder (``steps.parquet``), with the ``nested_parent`` flag
+    (`case_study.nested_parents`; every row kept); proofs with fewer than ``min_steps`` steps left out."""
+    if _parquet_layout(folder):
+        st = pd.read_parquet(folder / "steps.parquet")
+        for c in ("theorem", "file_path", "tactic", "state_before", "state_after"):
+            st[c] = st[c].fillna("").astype(str)
+        st["proof_id"] = st["proof_id"].astype(str)
+    else:
+        frames = [pd.read_csv(f, dtype={"proof_id": str, "theorem": str, "file_path": str, "tactic": str},
+                              keep_default_na=False) for f in sorted(folder.glob("steps_full-*.csv"))]
+        if not frames:
+            raise SystemExit(f"no steps_full-*.csv or steps.parquet in {folder}")
+        st = pd.concat(frames, ignore_index=True)
     st["step"] = st["step"].astype("int64")
     st["true_area"] = None
     n = st.groupby("proof_id")["step"].transform("size")
     st = st[n >= min_steps][STEP_COLUMNS].sort_values(["proof_id", "step"], kind="stable").reset_index(drop=True)
+    return cs.with_nested_flag(st)
+
+
+def export_steps(folder: Path | list[Path], out: Path, name: str | None = None, min_steps: int = 2) -> pd.DataFrame:
+    """`case_steps` of one or more cases as one parquet, for the judges (``markov-lean nim-judge label
+    --steps``, which skips the flagged nested parents by default). Proof ids carry the case name, so cases
+    can share one table (stratify the judge sample with ``--stratify-by source``)."""
+    folders = [folder] if isinstance(folder, (str, Path)) else list(folder)
+    st = pd.concat([case_steps(Path(f), min_steps) for f in folders], ignore_index=True)
+    if st["proof_id"].duplicated().any() and st.groupby("proof_id")["source"].nunique().max() > 1:
+        raise SystemExit("two cases share proof ids; export them separately")
     out.parent.mkdir(parents=True, exist_ok=True)
     st.to_parquet(out, index=False)
     return st
+
+
+def _fmt(v, d=3) -> str:
+    return "–" if v is None or (isinstance(v, float) and not np.isfinite(v)) else f"{v:.{d}f}"
+
+
+def judge_report(tab: pd.DataFrame, res: dict, groups: dict[str, str]) -> str:
+    """REPORT.md of a run with ``--judge``: judge-label rows per case (raw exact steps and, with ``--denest``,
+    without nested parents), rho_wp, and the AI - human group test on judge labels."""
+    t = tab[tab["labels"].isin(["judge", "premise"]) & tab["extraction"].str.startswith("exact")]
+    lines = [f"# AI-written against human-written exact cases, judge labels ({res.get('judge')})", "",
+             "`python -m markov_lean.ai_cases run --judge ...` (scripts/nim_cases.sh). Every case below is an "
+             "exact extraction (same extractor on both sides); judge labels come from one pinned model on a "
+             "stratified sample whose nested-parent steps were skipped before judging, so the judge rows are "
+             "de-nested by construction (raw and no-nesting judge rows differ only in which premise-free steps "
+             "sit between labelled ones). Premise rows are given for reference.", "",
+             "| case | authorship | steps | labels | proofs | labelled steps | switch rate | shuffle | ratio [95% CI] "
+             "| shuffle p | rho_wp all3 [95% CI] |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    rho = res.get("rho_wp") or {}
+    for r in t.itertuples():
+        key = r.case if r.extraction == "exact" else f"{r.case}~{r.extraction}"
+        rw = (rho.get(key, {}).get(r.labels) or {}).get("all3") or {}
+        ci = rw.get("ratio_wp_ci") or [None, None]
+        rws = f"{_fmt(rw.get('ratio_wp'))} [{_fmt(ci[0])}, {_fmt(ci[1])}]" if rw else "–"
+        lines.append(f"| {NAMES.get(r.case, r.case)} | {r.authorship} | "
+                     f"{'exact, no nesting' if r.extraction == 'exact_denested' else 'exact'} | {r.labels} | "
+                     f"{int(r.n_proofs):,} | {int(r.n_steps):,} | {_fmt(r.switch_rate)} | {_fmt(r.switch_rate_shuffle)} | "
+                     f"{_fmt(r.switch_ratio_shuffle)} [{_fmt(getattr(r, 'switch_ratio_shuffle_ci95_lo', None))}, "
+                     f"{_fmt(getattr(r, 'switch_ratio_shuffle_ci95_hi', None))}] | "
+                     f"{_fmt(getattr(r, 'switch_rate_shuffle_p', None))} | {rws} |")
+    lines += ["", "## AI - human on judge labels", ""]
+    for k, g in (res.get("group_test") or {}).items():
+        if not k.endswith(":judge"):
+            continue
+        if not g or g.get("status") == "pending" or "ai_projects" not in (g or {}):
+            lines.append(f"- {k}: not enough projects ({(g or {}).get('reason', 'no judge-labelled proofs')})")
+            continue
+        parts = []
+        for adj in ("plain", "length_adjusted"):
+            e = g.get(adj)
+            if e:
+                parts.append(f"{adj.replace('_', '-')} AI - human ratio difference {e['ratio_difference']:+.3f} "
+                             f"[{e['ratio_difference_ci95'][0]:+.3f}, {e['ratio_difference_ci95'][1]:+.3f}]"
+                             + (", equivalent within the margin" if e.get("equivalent_within_margin") else ""))
+        pp = (g.get("project_permutation") or {}).get("p_two_sided")
+        lines.append(f"- {k} ({g.get('basis')}): AI {', '.join(g['ai_projects'])} against human "
+                     f"{', '.join(g['human_projects'])}; " + "; ".join(parts)
+                     + (f"; project-permutation p = {pp:.3g}" if pp is not None else ""))
+    meta = res.get("exact_pooled_switches") or {}
+    lines += ["", "## Nesting", ""]
+    for nm, m in meta.items():
+        lines.append(f"- {NAMES.get(nm, nm)}: nested parents {m.get('nested_parent_share', 0):.1%} of steps; "
+                     f"judge-labelled parents {m.get('judge_labelled_nested_parents', 0)} (0 when the judge "
+                     "sample skipped them)")
+    lines += ["", "Bounds: AI side = one repository, one authoring system, one field (PDE); the human cases are "
+              "other fields, so topic and authorship stay confounded. One judge model; the Claude case judges "
+              "are a different labeller and are not mixed in.", ""]
+    return "\n".join(lines)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -570,7 +698,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="switch test on exactly extracted CSV cases, compared with the proxy cases")
     r.add_argument("--case", action="append", required=True, metavar="CSV_DIR[=CONFIG]")
-    r.add_argument("--human", required=True, help="source_cases run output (summary.json, <case>/proofs_*.csv)")
+    r.add_argument("--human", help="source_cases run output (summary.json, <case>/proofs_*.csv); "
+                                   "without it (or when missing) only the exact cases are compared")
     r.add_argument("--work", required=True, help="per-case outputs (steps/labels parquet, report.json, proofs csv)")
     r.add_argument("--out", required=True, help="comparison.csv, by_length.csv, ai_cases.json")
     r.add_argument("--proxy-proofs", help="ai_human proofs.csv.gz: proxy rows for cases not in --human")
@@ -581,13 +710,18 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--seed", type=int, default=0)
     r.add_argument("--denest", action="store_true", help="also each case without nested-parent steps (`containers`)")
     r.add_argument("--rho", action="store_true", help="also the within-proof matched ratio (needs steps_full)")
+    r.add_argument("--judge", action="append", metavar="LABELS",
+                   help="judge labels.parquet (repeat, e.g. the AI and the human run of one NIM model): adds a "
+                        "'judge' label source to every case, the group test on it and REPORT.md")
+    r.add_argument("--judge-name", help="which judge in --judge (default: the only one)")
     r.add_argument("--rho-boot", type=int, default=1000)
     r.add_argument("--rho-max-proofs", type=int, default=None)
     r.add_argument("--rho-ref", help="confound summary.json for the Mathlib reference rows of panel C")
     r.add_argument("--figure", help="figure stem (PDF + PNG), e.g. paper/figures/ai_vs_human")
     r.add_argument("--check", help="stem for grayscale/deuteranopia previews")
-    e = sub.add_parser("steps", help="write a CSV case's full steps table (with goal states) as parquet")
-    e.add_argument("--case", required=True, metavar="CSV_DIR")
+    e = sub.add_parser("steps", help="write cases' full steps tables (goal states, nested_parent flag) as one parquet")
+    e.add_argument("--case", required=True, action="append", metavar="DIR",
+                   help="CSV export folder or case_study convert folder; repeat to combine cases")
     e.add_argument("--out", required=True)
     e.add_argument("--min-steps", type=int, default=2)
     f = sub.add_parser("figure", help="redraw the figure from a finished run's --out folder")
@@ -600,8 +734,9 @@ def main(argv: list[str] | None = None) -> int:
         redraw(args.out, args.figure, args.check, args.rho_ref)
         return 0
     if args.cmd == "steps":
-        st = export_steps(Path(args.case), Path(args.out), min_steps=args.min_steps)
-        print(f"{st['proof_id'].nunique()} proofs, {len(st)} steps -> {args.out}")
+        st = export_steps([Path(c) for c in args.case], Path(args.out), min_steps=args.min_steps)
+        print(f"{st['proof_id'].nunique()} proofs, {len(st)} steps ({st[cs.NESTED].mean():.1%} flagged "
+              f"{cs.NESTED}, kept) -> {args.out}")
         return 0
     return run(args)
 

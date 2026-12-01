@@ -339,7 +339,7 @@ def run_case(name: str, steps: pd.DataFrame, resolver: Resolver, own: Resolver |
 def analyse_case(name: str, steps: pd.DataFrame, lab: pd.DataFrame, *, n_perm: int, n_boot: int, seed: int,
                  out: Path) -> dict:
     """The switch test and ``report.json`` of one case from its step labels: ``premise`` and ``disagree``
-    (and, when present, ``premise_own`` and ``disagree_own``; ``""`` = unlabelled). `run_case` labels source
+    (and, when present, ``premise_own`` and ``disagree_own``, and ``judge``; ``""`` = unlabelled). `run_case` labels source
     text first; `markov_lean.ai_cases` passes the exact extraction's free labels instead."""
     own = "premise_own" in lab.columns
     out.mkdir(parents=True, exist_ok=True)
@@ -351,8 +351,12 @@ def analyse_case(name: str, steps: pd.DataFrame, lab: pd.DataFrame, *, n_perm: i
            "share_steps_labelled": float((lab["premise"] != "").mean()) if len(lab) else None,
            "area_mix": {k: int(v) for k, v in lab.loc[lab["premise"] != "", "premise"].value_counts().head(8).items()},
            "sources": {}}
-    for i, col in enumerate(["premise"] + (["premise_own"] if own else [])):
-        l2 = lab if col == "premise" else lab.assign(premise=lab["premise_own"], disagree=lab["disagree_own"])
+    cols = ["premise"] + (["premise_own"] if own else []) + (["judge"] if "judge" in lab.columns else [])
+    for i, col in enumerate(cols):
+        # judge labels (`ai_cases run --judge`) have no premise disagreement, so no noise null
+        dis = {"premise": "disagree", "premise_own": "disagree_own"}.get(col)
+        l2 = lab if col == "premise" else lab.assign(premise=lab[col].fillna("").astype(str),
+                                                     disagree=lab[dis] if dis else np.nan)
         res = analyse(l2, "premise", steps, n_perm=n_perm, n_boot=n_boot, seed=seed + i)
         if res is not None:
             res.pop("_proofs").to_csv(out / f"proofs_{col}.csv", index=False)

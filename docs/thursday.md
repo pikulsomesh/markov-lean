@@ -51,6 +51,29 @@ scripts/nim_context_control.sh compare               # results/context_control/n
 at once instead (it only waits on the network, well under 1 GB). Send Claude
 `results/context_control/nim/<id, / as _>/REPORT.md` with the other reports.
 
+**1c. Optional, free: the NIM judge on the AI-vs-human exact cases** (`results/review3/ai_vs_human/REPORT.md`,
+part d). The same pinned model labels a de-nested stratified sample of about 20,000 steps of the AI-written
+Navier–Stokes + Euler extractions and a sample of the same size from the human exact cases on disk
+(`results/cases/{carleson,pnt,sphere_packing,pfr}`, `case_study convert` folders; missing ones are skipped with
+a message), then `ai_cases run --denest --rho` puts judge labels on both sides (same extractor, same judge) and
+writes `REPORT.md`. Steps flagged `nested_parent` (the extractor's parent of a nested tactic block, which repeats
+its child) are left out of the requests. AI side: 2,994 requests, about 86 minutes at 35/min (75 at 40/min);
+human side about 1,500 to 2,000 more (the estimate prints the exact number); $0. Not a venue criterion by itself.
+
+```bash
+export NIM_MODEL=<id>                    # the model the gold-set check picked
+scripts/nim_cases.sh                     # estimate: builds the two steps tables, requests and minutes; no key, no network
+scripts/nim_cases.sh submit              # label the AI sample, then the human one (resumable; prints what it sends)
+scripts/nim_cases.sh report              # ai_cases run --judge ... --denest --rho -> results/ai_vs_human_nim/<id, / as _>/analysis/REPORT.md
+scripts/nim_cases.sh --status            # how much of each sample is answered
+```
+
+`submit` and `report` run under the memory guard behind the running queue stage, as `thursday.sh` does;
+`NOW=1` runs them at once instead (`submit` only waits on the network; `report` takes about 20 minutes on 4
+cores with `--rho`). `SAMPLE_STEPS` changes the per-side size, `HUMAN_CASES` / `AI_CASES` the cases. Send
+Claude `results/ai_vs_human_nim/<id, / as _>/analysis/REPORT.md` with the other reports. The labels live
+outside `results/cases` and `results/pilot3/judge/nim`, so neither `ai_human` nor `three_judges` picks them up.
+
 **2. Label the pilot sample with the chosen NIM judge** (the third judge for the agreement table):
 
 ```bash
