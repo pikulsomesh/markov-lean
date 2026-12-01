@@ -1,0 +1,99 @@
+\section{Coherence at fixed goal similarity}
+\label{app:confound}
+% DRAFT (Claude, Dec 1): awaits the author's rewrite. Run with
+% `python -m markov_lean.confound` on the pilot judge labels (data/pilot3),
+% the premise-folder labels and all LeanDojo proofs. Outputs and the full
+% report are in results/review3/confound/; numbers below are copied from its
+% summary.json and are not yet results macros. Intervals are 95% bootstraps
+% over proofs (2,000 resamples); permutation p-values use 2,000 stratified
+% permutations, so 0.0005 is the smallest possible; seed 0.
+
+Consecutive goals are often near copies of each other, so a judge that labels
+each step from its goal alone will repeat its label on them whatever the order
+of the proof. Appendix~\ref{app:coherence-robustness} found $\rho=1.07$ for
+the fifth of moves whose goal target changes most. That figure compares those
+moves with the whole proof's shuffle expectation, which is set mostly by
+pairs of far less similar steps, so it does not hold similarity fixed. Here
+every adjacent pair (lag 1) is compared only with far pairs (lag 3--10) of the
+\emph{same proof} that fall in the \emph{same similarity cell}: the same bin
+of goal-target token Jaccard ($<0.25$, $0.25$--$0.5$, $0.5$--$0.75$,
+$\ge 0.75$, identical target) and the same cell of TF-IDF cosine distance
+between the full goal states and between the targets. The within-proof ratio
+is
+\[
+  \rho_{\mathrm{wp}} = \frac{\sum_s A_s}{\sum_s n_s f_s},
+\]
+where stratum $s$ is a proof and a cell, $A_s$ counts adjacent switches,
+$n_s$ adjacent pairs and $f_s$ the switch share among far pairs. A labeller
+that sees only the goal gives $\rho_{\mathrm{wp}}\approx 1$ whatever the
+proof's order; the test is a Mantel--Haenszel statistic for the adjacent tag
+and a Monte Carlo null that shuffles the tag within each stratum.
+
+\paragraph{Coherence survives, but it is smaller.}
+Within every Jaccard bin, adjacent steps switch area less often than equally
+similar far steps of the same proof (Figure~\ref{fig:confound}A): 0.94
+[0.92, 0.97] for the least similar moves, 0.83, 0.80 and 0.61 for the next
+bins and 0.86 for identical targets (each permutation $p\le 0.001$). The
+review's 1.07 is a comparison artefact; the effect does weaken as goals change
+more. Over all moves the within-proof ratio is 0.83 [0.80, 0.85] in the
+headline cosine cells (pooled across proofs, as in
+Eq.~\ref{eq:content-matched}, 0.78) and 0.90 [0.87, 0.92] when all three
+similarity measures are matched at once; the stratified null has mean 1.000
+[0.977, 1.022] and no permutation reaches the observed value
+(Figure~\ref{fig:confound}C). Matching covers 45--47\% of adjacent pairs, the
+ones with an equally similar far pair in their own proof.
+
+\paragraph{Calibration against goal-only labellers.}
+Two labellers that see one goal at a time show how far matching itself leaves
+a residue. A linear classifier trained on single goals to predict the judges'
+area (cross-fitted by file, accuracy 74\%) gives a within-proof ratio of 0.98
+[0.95, 1.01], and the true head tactic, a goal-local label, gives 0.98
+[0.98, 0.99]. Pooled matching is not calibrated: the classifier gives 1.09
+under it. Dividing the judges' ratio by the classifier's on the same pairs
+gives 0.94 [0.90, 0.98] with all three measures matched (0.84 in the headline
+cells); dividing by the tactic's gives 0.91 [0.88, 0.93]. We read this as the
+order effect beyond goal content: about 6--10\% fewer switches than goal
+similarity predicts, against 22\% in the headline.
+
+\paragraph{Robustness.}
+The ratio holds for each judge alone (Haiku 0.80, Sonnet 0.83; 0.85 and 0.87
+with all three measures), in every labelled-length band (0.81--0.85), and
+for structural moves, where the step opens, splits or closes goals
+(\texttt{have}, \texttt{obtain}, \texttt{cases}, \texttt{induction},
+\texttt{refine}, \texttt{constructor}, \texttt{intro}, \texttt{apply} and
+similar; 0.89 [0.85, 0.92], and 0.93 [0.89, 0.98] for the goal-splitting six
+ listed first),
+including those where the goal target also changes most (0.91 [0.87, 0.95]). It is below 1 in 17 of the 18 Mathlib folder groups
+(Holm-adjusted $p<0.05$ in 14), and leaving any one folder out keeps it
+between 0.82 and 0.83 (Figure~\ref{fig:confound}B).
+A logistic regression of switching on lag band, with proof fixed effects,
+splines of the three similarity measures, identical targets, goal-count change
+and the head tactic class, agrees: holding all of these fixed, the switch
+probability at lag 1 is 0.83 [0.81, 0.86] of that at lag 5--10 and 0.87
+[0.85, 0.89] of that at lag 3--4, and the odds of a switch rise with every
+lag band (odds ratios 1.23, 1.28 and 1.39 against lag 1; 2,763 proofs with
+both switches and stays, 200 bootstrap resamples).
+
+\paragraph{No judge-free replication.}
+Premise-folder labels, which name the Mathlib folder of the lemmas a step
+uses, show no order effect at fixed similarity: 1.00 [0.97, 1.02] on the
+pilot proofs and 1.01 [0.99, 1.03] on all LeanDojo proofs (16,298 proofs
+with two or more labelled steps; matching covers 21\% of their adjacent
+pairs). Whatever the judges' order
+effect is, the lemmas a step cites do not carry it.
+
+\begin{figure*}[t]\centering
+\IfFileExists{figures/confound.pdf}%
+  {\includegraphics{figures/confound.pdf}}%
+  {\fbox{\scriptsize confound not rendered yet}}
+\caption{Area coherence at fixed goal similarity. (A) Switch ratio by
+goal-target Jaccard bin: the review's comparison with the proof's shuffle
+expectation (open squares) and adjacent pairs against far pairs (lag 3--10)
+of the same proof in the same similarity cell (filled circles); 95\%
+bootstrap intervals over proofs, dashed line at 1. (B) Within-proof matched
+ratio for the consensus labels under three cell definitions, each judge,
+structural and large goal changes (triangles), and labellers that see one
+goal at a time (diamonds). (C) Stratified permutation null for the consensus
+ratio (2,000 permutations) and the observed value.}
+\label{fig:confound}
+\end{figure*}
