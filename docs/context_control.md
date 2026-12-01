@@ -111,3 +111,50 @@ scripts/claude_context_control.sh --status                         # local state
 `comparison.json`, `proofs.csv`, `REPORT.md`. Elsewhere, point it at the data with `--steps` and
 `--labels` (for example `data/pilot3/sample_steps.parquet` and `data/pilot3/judge_labels.parquet`).
 It is not a stage of the queue, because it spends money.
+
+## With an NVIDIA-hosted judge (`markov_lean.nim_context_control`, free)
+
+The same 300 proofs and the same shuffled view (same permutation and step ids as the Qwen and Claude runs),
+labelled by one model on NVIDIA's free hosted API through `nim-judge` (`docs/nim_judge.md`): same prompt
+(v1, the Claude judges' prompt), schema, temperature 0 and answer budget as `nim-judge label`, one
+`NimClient` whose rate limiter every worker and both conditions share. The API costs nothing, so both
+conditions are run fresh (ordered and shuffled from the same model in the same hour); there is no
+"shuffled only" option.
+
+| | |
+|---|---|
+| requests | 600 (300 proofs x 2 conditions); up to 2,400 if every proof needed all three retries |
+| prompt tokens | about 3.1M (the Claude estimate's 1.57M per condition; 3 characters per token errs high) |
+| time | 15 min at the free tier's 40 requests/min, 17 min at the default `--rpm 35`; with 8 workers, about 25 min if answers take 20 s and 50 min if they take 40 s |
+| cost | $0 |
+
+`estimate` prints these for the actual sample (no key, no network) and `estimate --example` prints the first
+request body exactly as it would be sent. Labels are judges `nim/<model>#ordered` and `nim/<model>#shuffled`,
+true step numbers, in `results/context_control/nim/<model>/` (`/` in the id becomes `_`) with `sample.json`, `progress.jsonl` (one line per
+proof and condition: a stopped run resumes where it stopped; server errors are retried on resume, a refused
+request is final unless `--retry-failed`), `labels.parquet`, `summary.json` and `nim_stats.json`. That folder
+is outside `results/pilot3/judge/nim/`, so `three_judges` never reads a condition as a third judge (it also
+skips any `#condition` judge).
+
+`compare` is the Claude control's comparison for one judge: rho per condition on the steps labelled in both,
+with proof-bootstrap CIs and the paired difference, and the content-matched ratio of
+`context_free.order_excess`. It adds each condition's kappa with Haiku, Sonnet and their consensus
+(production labels), the Claude consensus's own rho on the same proofs, and a table of every context control
+on disk (Qwen, Claude, NIM). The within-proof matched ratio rho_wp (`confound.py`, PR 83) is not on main yet;
+`comparison.json` carries `rho_wp: null` and a note where it goes.
+
+On the Mac, with the model the gold-set check picked (`NIM_MODEL` is the same variable `thursday.sh` reads):
+
+```
+export NIM_MODEL=<id>                         # from the gold-set check
+scripts/nim_context_control.sh                # estimate: no key, no network
+scripts/nim_context_control.sh estimate --example   # the first request body, as it would be sent
+scripts/nim_context_control.sh submit         # label both conditions under the memory guard; rerun to resume
+scripts/nim_context_control.sh compare        # REPORT.md, comparison.json; no key, no network
+scripts/nim_context_control.sh --status
+```
+
+`submit` refuses without `NVIDIA_API_KEY` and prints what it will send before the first request. It runs
+under the memory guard with its shared lock, the way `scripts/thursday.sh` does, so it waits for the queue
+stage that is running now; `NOW=1` runs it at once (it only waits on the network, well under 1 GB).
+`collect` rewrites `labels.parquet` from the progress log; `run` is `submit` then `compare`.

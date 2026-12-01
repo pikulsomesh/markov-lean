@@ -344,6 +344,15 @@ def label_one(client: NimClient, proof: J.Proof, s: oj.LocalSettings,
 # --------------------------------------------------------------------------- the run
 
 
+def require_served(client: NimClient, model: str) -> None:
+    """Raise ``NimError`` when the endpoint lists models and ``model`` is not one of them."""
+    available = client.models()
+    if available and model not in available:
+        near = [m for m in available if model.split("/")[-1].split("-")[0] in m][:8]
+        raise NimError(f"{model!r} is not served at {client.host}"
+                       + (f"; similar: {', '.join(near)}" if near else "; run `markov-lean nim-judge models`"))
+
+
 def run_label(steps: pd.DataFrame, out: str | Path, settings: oj.LocalSettings, *, client: NimClient,
               cfg: J.JudgeConfig, labels: pd.DataFrame | None = None, stratify_by: str = "auto",
               n_steps: int | None = 500, fresh: bool = False, retry_failed: bool = False,
@@ -359,11 +368,7 @@ def run_label(steps: pd.DataFrame, out: str | Path, settings: oj.LocalSettings, 
         for p in (paths.progress, paths.sample, paths.out / STATS):
             p.unlink(missing_ok=True)
     if check_model:
-        available = client.models()
-        if available and settings.model not in available:
-            near = [m for m in available if settings.model.split("/")[-1].split("-")[0] in m][:8]
-            raise NimError(f"{settings.model!r} is not served at {client.host}"
-                           + (f"; similar: {', '.join(near)}" if near else "; run `markov-lean nim-judge models`"))
+        require_served(client, settings.model)
 
     steps = steps.assign(proof_id=steps["proof_id"].astype(str))
     by_id = {p.proof_id: p for p in J.proofs_from_steps(steps, cfg.max_steps_per_proof, cfg.max_state_chars)}
