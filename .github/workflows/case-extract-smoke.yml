@@ -1,0 +1,291 @@
+# Smoke test of the exact step extraction (scripts/case_extract.sh stages 1-4) for the case
+# studies the Mac processes next: RH (Lean v4.37.0-rc1) and Navier-Stokes / Euler (v4.34.0-rc2,
+# where ExtractSteps.lean has never run). GitHub-hosted runners only; the Mac's memory guard is
+# Mac machinery and is not used here. See docs/ci_extract.md.
+name: Case extraction smoke
+
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: "Cases to test (configs/cases/<name>.yaml), comma-separated"
+        type: string
+        default: "rh,navier_stokes,euler"
+      limit:
+        description: "Files per job (the ones with the smallest import closure); 0 = every file of the shard"
+        type: string
+        default: "3"
+      shards:
+        description: "Jobs per case; shard k takes every N-th included file. Keep 1 for a smoke run"
+        type: string
+        default: "1"
+      jobs:
+        description: "Lean files extracted at once per job (4-core, 16 GB runner)"
+        type: string
+        default: "2"
+  pull_request:
+    paths:
+      - .github/workflows/case-extract-smoke.yml
+      - scripts/ci/**
+      - scripts/pfr/**
+      - src/markov_lean/case_study.py
+      - configs/cases/rh.yaml
+      - configs/cases/navier_stokes.yaml
+      - configs/cases/euler.yaml
+
+concurrency:
+  group: case-extract-smoke-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        env:
+          CASES: ${{ inputs.cases || 'rh,navier_stokes,euler' }}
+          SHARDS: ${{ inputs.shards || '1' }}
+          LIMIT: ${{ inputs.limit || '3' }}
+          JOBS: ${{ inputs.jobs || '2' }}
+        run: |
+          for v in "$SHARDS" "$LIMIT" "$JOBS"; do
+            [[ "$v" =~ ^[0-9]+$ ]] || { echo "::error ::shards, limit and jobs must be whole numbers (got '$v')"; exit 1; }
+          done
+          [ "$JOBS" -ge 1 ] || { echo "::error ::jobs must be at least 1"; exit 1; }
+          if [ "$SHARDS" -gt 1 ] && [ "$LIMIT" = 0 ]; then
+            echo "::warning ::full sharded run: $SHARDS shards per case, every file. See docs/ci_extract.md first."
+          fi
+          echo "matrix=$(python3 scripts/ci/case_smoke.py matrix --cases "$CASES" --shards "$SHARDS")" >> "$GITHUB_OUTPUT"
+
+  extract:
+    needs: plan
+    runs-on: ubuntu-latest
+    # smoke: 2.5 h; a sharded run gets close to the 6 h limit of a hosted job
+    timeout-minutes: ${{ matrix.shards > 1 && 355 || 150 }}
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      CASE: ${{ matrix.case }}
+      SHARD: ${{ matrix.shard }}
+      SHARDS: ${{ matrix.shards }}
+      LIMIT: ${{ inputs.limit || '3' }}
+      JOBS: ${{ inputs.jobs || '2' }}
+      FILE_TIMEOUT: ${{ matrix.shards > 1 && '90m' || '40m' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Paths
+        run: |
+          {
+            echo "CONFIG=$GITHUB_WORKSPACE/configs/cases/$CASE.yaml"   # absolute: stages 2-3 run in the checkout
+            echo "CASE_DIR=$HOME/cases/$CASE"
+            echo "OUT=$RUNNER_TEMP/out/$CASE"
+            echo "EXTRACT=$GITHUB_WORKSPACE/scripts/pfr/ExtractSteps.lean"
+          } | tee -a "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/out/$CASE/logs" "$RUNNER_TEMP/out/$CASE/state"
+
+      - name: Free runner disk (a toolchain plus Mathlib's cache is ~10-12 GB)
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
+            /opt/hostedtoolcache/CodeQL "${AGENT_TOOLSDIRECTORY:-/opt/hostedtoolcache}/CodeQL"
+          sudo docker image prune --all --force > /dev/null 2>&1 || true
+          df -h /
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"   # also RH's cache script, which needs python3 >= 3.11
+          cache: pip
+
+      - name: Install markov-lean
+        run: pip install -e .
+
+      - name: Read the case config
+        run: |
+          f() { python -m markov_lean.case_study field "$CONFIG" "$1"; }
+          {
+            echo "REPO=$(f repo)"
+            echo "REV=$(f rev)"
+            echo "SRC_DIR=$(f src_dir)"
+            echo "EXPECTED_TC=$(f toolchain)"
+          } | tee -a "$GITHUB_ENV"
+
+      - name: Install elan (no default toolchain; the project's lean-toolchain picks it)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Stage 1 - clone at the pinned rev
+        run: |
+          {
+            mkdir -p "$(dirname "$CASE_DIR")"
+            git init -q "$CASE_DIR"
+            cd "$CASE_DIR"
+            git remote add origin "$REPO"
+            git fetch -q --depth 1 origin "$REV" || git fetch -q origin
+            git checkout -q "$REV"
+            git log -1 --format='%H %cs %s'
+          } 2>&1 | tee "$OUT/logs/clone.log"
+
+      - name: Stage 1 - Lean toolchain
+        working-directory: ${{ env.CASE_DIR }}
+        run: |
+          {
+            TC=$(tr -d '[:space:]' < lean-toolchain)
+            echo "lean-toolchain: $TC (config: $EXPECTED_TC)"
+            [ "$TC" = "$EXPECTED_TC" ] || echo "::warning title=$CASE::lean-toolchain is $TC but the config says $EXPECTED_TC"
+            lean --version
+          } 2>&1 | tee "$OUT/logs/toolchain.log"
+          echo "LEAN_VERSION=$(lean --version | head -1)" >> "$GITHUB_ENV"
+
+      - name: Stage 1 - lake exe cache get
+        working-directory: ${{ env.CASE_DIR }}
+        run: |
+          lake exe cache get 2>&1 | tee "$OUT/logs/cache.log"
+          df -h / | tee -a "$OUT/logs/cache.log"
+
+      - name: Pick the files
+        id: pick
+        run: |
+          python scripts/ci/case_smoke.py pick --config "$CONFIG" --checkout "$CASE_DIR" \
+            --limit "$LIMIT" --shards "$SHARDS" --shard "$SHARD" --verbose 2>&1 \
+            > "$OUT/logs/picked.txt" | tee "$OUT/logs/pick.log"
+          cut -f1 "$OUT/logs/picked.txt" > "$OUT/tried.txt"
+          cat "$OUT/logs/picked.txt"
+          [ -s "$OUT/tried.txt" ]
+
+      - name: Preflight - ExtractSteps.lean compiles on this Lean
+        working-directory: ${{ env.CASE_DIR }}
+        run: |
+          if lake env lean "$EXTRACT" > "$OUT/logs/preflight.log" 2>&1; then
+            cat "$OUT/logs/preflight.log"
+          else
+            mv "$OUT/logs/preflight.log" "$OUT/logs/preflight_failed.log"
+            cat "$OUT/logs/preflight_failed.log"
+            echo "::error title=$CASE::ExtractSteps.lean does not compile on $LEAN_VERSION"
+            exit 1
+          fi
+
+      - name: Stage 2 - lake build the picked modules
+        working-directory: ${{ env.CASE_DIR }}
+        run: |
+          modules() { sed -e 's#\.lean$##' ${SRC_DIR:+-e "s#^$SRC_DIR/##"} -e 's#/#.#g'; }
+          mapfile -t mods < <(modules < "$OUT/tried.txt")
+          echo "building ${#mods[@]} module(s): ${mods[*]}"
+          # as in case_extract.sh: a module that does not compile is left out, not fatal
+          if ! lake build "${mods[@]}" 2>&1 | tee "$OUT/logs/build.log"; then
+            bad=$(python -m markov_lean.case_study build-failures "$OUT/logs/build.log")
+            if [ -z "$bad" ]; then echo "::error title=$CASE::lake build failed without naming a module"; exit 1; fi
+            printf '%s\n' "$bad" >> "$OUT/state/build_failed.txt"
+            echo "::warning title=$CASE::module(s) failed to build and are left out: ${bad//$'\n'/ }"
+          fi
+          df -h /
+
+      - name: Stage 3 - extract steps
+        id: extract
+        working-directory: ${{ env.CASE_DIR }}
+        timeout-minutes: ${{ matrix.shards > 1 && 300 || 110 }}
+        run: |
+          mkdir -p "$OUT/raw"
+          # the picked files less any that failed to build or import one that did
+          python -m markov_lean.case_study files "$CONFIG" "$CASE_DIR" --skip "$OUT/state/build_failed.txt" \
+            > "$OUT/state/buildable.txt"
+          grep -xF -f "$OUT/state/buildable.txt" "$OUT/tried.txt" > "$OUT/state/extract.txt" || true
+          echo "extracting $(wc -l < "$OUT/state/extract.txt") of $(wc -l < "$OUT/tried.txt") file(s), $JOBS at a time"
+          modules() { sed -e 's#\.lean$##' ${SRC_DIR:+-e "s#^$SRC_DIR/##"} -e 's#/#.#g'; }
+          one() {  # the same command as case_extract.sh stage 3, with a per-file time limit
+            local f=$1 mod rc
+            mod=$(printf '%s\n' "$f" | modules)
+            if timeout -k 60 "$FILE_TIMEOUT" lake env lean --run "$EXTRACT" "$f" "$mod" "$OUT/raw/$mod.jsonl.tmp" \
+                > "$OUT/logs/extract_$mod.log" 2>&1; then
+              mv "$OUT/raw/$mod.jsonl.tmp" "$OUT/raw/$mod.jsonl"
+            else
+              rc=$?
+              [ "$rc" = 124 ] && echo "error: timed out after $FILE_TIMEOUT" >> "$OUT/logs/extract_$mod.log"
+              echo "exit code $rc" >> "$OUT/logs/extract_$mod.log"
+              rm -f "$OUT/raw/$mod.jsonl.tmp"; echo "$f" >> "$OUT/raw/failed.txt"
+            fi
+            tail -n 1 "$OUT/logs/extract_$mod.log"
+            return 0
+          }
+          export -f one modules; export OUT EXTRACT SRC_DIR FILE_TIMEOUT
+          xargs -P "$JOBS" -I{} bash -c 'one "$@"' _ {} < "$OUT/state/extract.txt"
+          n=$(find "$OUT/raw" -maxdepth 1 -name '*.jsonl' | wc -l); echo "extracted: $n module(s)"
+
+      - name: Stage 4 - convert
+        if: always() && steps.extract.outcome != 'skipped'
+        run: |
+          if ls "$OUT"/raw/*.jsonl > /dev/null 2>&1; then
+            python -m markov_lean.case_study convert --config "$CONFIG" --raw "$OUT/raw" --out "$OUT" 2>&1 \
+              | tee "$OUT/logs/convert.log"
+          else
+            echo "no module was extracted; nothing to convert" | tee "$OUT/logs/convert.log"
+          fi
+
+      - name: Check the steps table and write the summary
+        if: always() && env.OUT != ''
+        run: |
+          rc=0
+          python scripts/ci/case_smoke.py check --config "$CONFIG" --out "$OUT" --tried "$OUT/tried.txt" \
+            --logs "$OUT/logs" --lean "${LEAN_VERSION:-?}" --shard "$SHARD" --shards "$SHARDS" || rc=$?
+          { echo "### $CASE (shard $SHARD of $SHARDS)"; echo; cat "$OUT/ci_row.md" 2>/dev/null || echo "(no summary row; see this job's log)"; } >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$RUNNER_TEMP/row"
+          cp "$OUT/ci_row.json" "$RUNNER_TEMP/row/row_${CASE}_${SHARD}.json" 2>/dev/null || true
+          df -h / >> "$OUT/logs/disk_end.log"
+          exit "$rc"
+
+      - name: Upload raw steps, steps table and logs
+        if: always() && env.OUT != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: case-extract-${{ matrix.case }}-${{ matrix.shard }}of${{ matrix.shards }}
+          path: ${{ env.OUT }}
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload the summary row
+        if: always() && env.OUT != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: case-row-${{ matrix.case }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/row
+          if-no-files-found: ignore
+          retention-days: 14
+
+  summary:
+    needs: [plan, extract]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/ci
+      - uses: actions/download-artifact@v4
+        continue-on-error: true   # no rows at all is reported below, not an error here
+        with:
+          pattern: case-row-*
+          path: rows
+          merge-multiple: true
+      - name: One table for all cases
+        env:
+          MATRIX: ${{ needs.plan.outputs.matrix }}
+        run: |
+          shopt -s nullglob
+          { echo "## Case extraction smoke"; echo
+            python3 scripts/ci/case_smoke.py report --matrix "$MATRIX" rows/*.json
+          } | tee -a "$GITHUB_STEP_SUMMARY"
