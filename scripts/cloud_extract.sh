@@ -16,13 +16,18 @@
 # 5 export to CSV/text (scripts/export_case_csv.py). The build is kept (KEEP_BUILD=0 deletes it).
 #
 # Settings: WORK (default ~/cases), OUT (default results/cases/<name>), FILE_JOBS (default 3),
-# FILE_TIMEOUT (default 90m), SHARDS/SHARD (default 1/0), PY (default .venv or $VIRTUAL_ENV python).
+# FILE_TIMEOUT (default 90m), SHARDS/SHARD (default 1/0), PY (default: the repo's .venv, made on first run).
+# Needs network access to github.com, releases.lean-lang.org and the project's Lean cache hosts.
+# See docs/cloud_extract.md for running it in a Claude Code web session.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 NAME=${1:?usage: bash scripts/cloud_extract.sh <case> [--status]}
 CONFIG=$ROOT/configs/cases/$NAME.yaml
 [ -f "$CONFIG" ] || { echo "no such config: $CONFIG"; exit 1; }
-PY=${PY:-$( [ -x "$ROOT/.venv/bin/python" ] && echo "$ROOT/.venv/bin/python" || command -v python3 )}
+if [ -z "${PY:-}" ]; then   # a fresh machine: make the repo's venv once (pandas, pyarrow, deeptime, ...)
+  [ -x "$ROOT/.venv/bin/python" ] || { python3 -m venv "$ROOT/.venv" && "$ROOT/.venv/bin/pip" install -q -e "$ROOT"; }
+  PY=$ROOT/.venv/bin/python
+fi
 export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
 WORK=${WORK:-$HOME/cases}
 SHARDS=${SHARDS:-1}; SHARD=${SHARD:-0}
