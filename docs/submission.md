@@ -1,0 +1,45 @@
+# ICML 2027 submission checklist
+
+Dates (anywhere on Earth unless the call says otherwise):
+
+| when | what |
+|---|---|
+| **Dec 31, 2026** | OpenReview profile for every author (needed to be added to the submission) |
+| **Jan 14, 2027** | abstract registration; the author list freezes here |
+| **Jan 22, 2027** | full paper (PDF) and supplementary material |
+
+The ICML rules this draft follows are in `paper/README.md`. Check the 2027 call for papers itself for anything that changes.
+
+## The scripts
+
+| command | what it checks | exit |
+|---|---|---|
+| `python scripts/submission_check.py --pdf paper/main.pdf` | **page limit**: main body (pages before the first Impact / AI Use / Acknowledgements / References heading, from the PDF text) at most 8; **anonymity**: plain `\usepackage{icml2027}`, `icml2027.sty` present, no author name, user name, e-mail, local home path, GitHub owner/repo URL or repo name in text that prints (sources minus comments, PDF text, PDF Author field), author names only inside `\icmlauthor` and friends; **TODO notes** that print (file:line), `\tbd` dashes, synthetic previews in use, **acknowledgements** (FAIL); **Impact Statement** and **AI Use Statement** present, unnumbered, before the references; **abstract** one paragraph of 4 to 6 sentences; `\includegraphics` widths `\columnwidth`/`\textwidth` (WARN); **fonts**: no Type 3 (`pdffonts`); **refs.bib** proper nouns brace-protected (WARN). Without `--pdf`, only the source checks run. `--format md` writes markdown. | 1 on any FAIL |
+| `python scripts/numbers_audit.py --results <folder> --out <file>` | every number typed by hand in `paper/sections/*.tex` (not via `results.tex` macros), with file:line and context; each decimal and percentage looked up in the result files (JSON/CSV/MD/TeX) and `configs/`, preferring the file a nearby `% ... results/...` comment names. Lists numbers with no source, weak matches, and numbers not found where their comment says. Heuristic: a match means it *could* come from there. | 0 |
+| `bash scripts/anon_export.sh` | builds `dist/markov-lean-anon.zip` from `git archive HEAD`: drops `paper/main.pdf`, `MAC_*.md`, patches and files with a home path named after the author; replaces the author's name, user name and repo URL with placeholders; greps the result (binaries too) and refuses to write the zip if anything identifying is left. `ANON_STRINGS="Name,user"` overrides the strings it looks for; `KEEP=1` keeps the tree to inspect. | 1 if anything is left |
+| `.github/workflows/paper-build.yml` | on PRs touching `paper/**` (and by hand): builds the PDF on `ubuntu-latest`, runs the check and the numbers audit into the job summary, uploads the PDF as an artifact. Never commits the PDF. Stays green on FAIL unless run by hand with `strict` ticked. | |
+
+`python scripts/submission_check.py --print-identity` shows the identifying strings the check and the export use: the author names in `main.tex` and the owner and repo of the repo's `github.com/<owner>/<repo>` URLs.
+
+## Submission build vs arXiv vs camera-ready
+
+| | `main.tex` | authors | notice | acknowledgements |
+|---|---|---|---|---|
+| submission | `\usepackage{icml2027}` | "Anonymous Authors" | under review | leave out |
+| arXiv | `\usepackage[preprint]{icml2027}` | real names | no venue notice | optional |
+| camera-ready | `\usepackage[accepted]{icml2027}` | real names | "Proceedings of ..." | add, before the statements; 9 pages |
+
+Switch back to the plain option before building the PDF you upload to OpenReview; the check FAILs on `[preprint]` or `[accepted]`. Read the ICML 2027 policy on preprints before posting to arXiv during review.
+
+## Before uploading (by hand)
+
+- [ ] `make -C paper` on a fresh checkout, then `python scripts/submission_check.py --pdf paper/main.pdf` with no FAIL; read every WARN.
+- [ ] Real results everywhere: run `markov-lean paper`, delete `paper/figures/preview/`, rebuild, and make sure no red text is left (TODOs, `--` dashes, "synthetic preview").
+- [ ] Every number in `numbers_audit.md` under "No source found" and "Weak matches" checked by hand or turned into a results macro.
+- [ ] Read the PDF once end to end: figures legible at print size, captions under figures, no overfull lines into the margin, references complete.
+- [ ] Self-citations in the third person; no "our previous work [X]" that names the authors.
+- [ ] No link to the public GitHub repo, a personal site, a Zenodo or Hugging Face page under the author's name, or a public **commit hash** (the appendix asks for one: a hash of a public repo can be searched). Point to "the supplementary material" or an anonymous.4open.science link instead.
+- [ ] Supplementary zip from `scripts/anon_export.sh`: open it, read its README and REPRODUCE.md, and rename the zip if its name should not carry the repo name. Check that data files inside are anonymous too (the script greps them, but only for the strings it knows).
+- [ ] AI Use Statement and Impact Statement reworded by the author and accurate.
+- [ ] OpenReview: every author has a profile with current affiliations and conflicts; title and abstract on OpenReview match the PDF.
+- [ ] After acceptance: `[accepted]`, real author block, acknowledgements, correspondence e-mail, the public repo link.
