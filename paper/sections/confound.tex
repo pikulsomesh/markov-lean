@@ -20,9 +20,10 @@ of goal-target token Jaccard ($<0.25$, $0.25$--$0.5$, $0.5$--$0.75$,
 $\ge 0.75$, identical target) and the same cell of TF-IDF cosine distance
 between the full goal states and between the targets. The within-proof ratio
 is
-\[
+\begin{equation}
   \rho_{\mathrm{wp}} = \frac{\sum_s A_s}{\sum_s n_s f_s},
-\]
+  \label{eq:within-proof}
+\end{equation}
 where stratum $s$ is a proof and a cell, $A_s$ counts adjacent switches,
 $n_s$ adjacent pairs and $f_s$ the switch share among far pairs. A labeller
 that sees only the goal gives $\rho_{\mathrm{wp}}\approx 1$ whatever the
@@ -37,7 +38,7 @@ bins and 0.86 for identical targets (each permutation $p\le 0.001$). The
 review's 1.07 is a comparison artefact; the effect does weaken as goals change
 more. Over all moves the within-proof ratio is 0.83 [0.80, 0.85] in the
 headline cosine cells (pooled across proofs, as in
-Eq.~\ref{eq:content-matched}, 0.78) and 0.90 [0.87, 0.92] when all three
+Eq.~\ref{eq:content-matched}, \resCoherenceCM) and 0.90 [0.87, 0.92] when all three
 similarity measures are matched at once; the stratified null has mean 1.000
 [0.977, 1.022] and no permutation reaches the observed value
 (Figure~\ref{fig:confound}C). Matching covers 45--47\% of adjacent pairs, the
@@ -81,19 +82,5 @@ pilot proofs and 1.01 [0.99, 1.03] on all LeanDojo proofs (16,298 proofs
 with two or more labelled steps; matching covers 21\% of their adjacent
 pairs). Whatever the judges' order
 effect is, the lemmas a step cites do not carry it.
+% Dec 1 (Claude): Figure fig:confound moved to Section sec:switches (main text), where the headline is.
 
-\begin{figure*}[t]\centering
-\IfFileExists{figures/confound.pdf}%
-  {\includegraphics{figures/confound.pdf}}%
-  {\fbox{\scriptsize confound not rendered yet}}
-\caption{Area coherence at fixed goal similarity. (A) Switch ratio by
-goal-target Jaccard bin: the review's comparison with the proof's shuffle
-expectation (open squares) and adjacent pairs against far pairs (lag 3--10)
-of the same proof in the same similarity cell (filled circles); 95\%
-bootstrap intervals over proofs, dashed line at 1. (B) Within-proof matched
-ratio for the consensus labels under three cell definitions, each judge,
-structural and large goal changes (triangles), and labellers that see one
-goal at a time (diamonds). (C) Stratified permutation null for the consensus
-ratio (2,000 permutations) and the observed value.}
-\label{fig:confound}
-\end{figure*}

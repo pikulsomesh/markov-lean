@@ -8,13 +8,18 @@ Mathlib proofs with a top-level MSC 2020 code; on benchmark statements whose
 area is known from metadata they reach \resGoldAccHaiku\% and
 \resGoldAccSonnet\% accuracy, against \resGoldMajority\% for the majority
 class. Proofs are area-coherent: \resSwitchJudgeHas\% change area at all,
-and adjacent steps switch area at 0.78 [0.75, 0.81] of the rate of steps
+and adjacent steps switch area at \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi] of the rate of steps
 further apart in the same proof whose goals differ as much (0.71 against a
 plain shuffle of each proof's areas), while the areas of the lemmas that
 steps cite switch almost as often as a shuffle.
+\todo{headline now rho\_wp 0.90 (0.94 calibrated); rewrite}
 % DRAFT (Claude, Nov 29): content-matched headline, typed from
 % results/review2/context_free/summary.json (order_content.by_labeller_fine);
 % not yet a results macro.
+% Dec 1 (Claude): headline swapped to the within-proof matched ratio rho_wp
+% (macros \resCoherenceWP..., results/review3/confound/summary.json); the
+% cross-proof 0.78 is now \resCoherenceCM in the appendix. Wording awaits the
+% author (see the todo).
 A label-free Markov state model over goal-state embeddings, with a gate fixed
 before any label was seen, does not recover these areas (NMI \resMacroNMI{}
 against \resFolderNMI{} for the Mathlib folder), and an area prior built from

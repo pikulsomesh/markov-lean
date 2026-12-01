@@ -23,6 +23,7 @@ Inputs (each optional; a ``--<name>`` flag picks a folder instead of the search)
 | accuracy | ``markov-lean judge-accuracy --out`` | ``<pilot>/judge_accuracy`` or ``<results>/judge_accuracy`` |
 | cases | ``scripts/case_extract.sh`` (+ ``switches``, ``case_study compare`` after the judges) | ``<results>/cases`` with ``<name>/summary.json`` |
 | pfr | ``scripts/pfr_extract.sh`` (+ ``switches``) | ``<results>/pfr`` with ``summary.json`` |
+| confound | ``python -m markov_lean.confound`` | ``<results>/review3/confound`` with ``summary.json`` (the headline coherence ratio) |
 
 Outputs in ``<paper>/figures/`` (what ``\\maybefigure`` and ``\\resultstable`` read):
 
@@ -75,7 +76,7 @@ FIGURES = ["implied_timescales", "transition_matrix", "chapman_kolmogorov_diagon
            "judge_confusion", "area_flow", "area_chord", "area_network", "search_ablation", "switches"]
 TABLES = ["table_data", "table_areas", "table_search", "table_switches", "table_projects"]
 INPUTS = ("pilot", "synthetic", "full", "msm", "search", "robustness", "significance", "bridges", "switches",
-          "premise", "accuracy", "cases", "pfr")
+          "premise", "accuracy", "cases", "pfr", "confound")
 
 # Search conditions of configs/search_eval.yaml: row label in the table, short label in the figure.
 CONDITION_LABELS = {
@@ -302,6 +303,30 @@ for _n, _i, _l, _o in CASE_PROJECTS:
             MACROS[f"resCase{_i}VsCtl{_s}Hi"] = "upper end of that interval"
             MACROS[f"resCase{_i}VsCtl{_s}P"] = "two-sided permutation p (proofs swapped between the projects)"
 
+# The headline coherence ratio (`python -m markov_lean.confound`, results/review3/confound/summary.json): adjacent
+# against far pairs of the same proof at matched goal similarity (rho_wp), and the cross-proof content-matched ratio
+# (pooled, the earlier headline, now in the appendix).  (macro, summary.json path, format, what it is)
+CONFOUND_MACROS = [
+    ("resCoherenceWP", "matched.consensus@all3.ratio_wp", "num2",
+     "headline: within-proof matched switch ratio of the judges' consensus, all three similarity measures matched"),
+    ("resCoherenceWPLo", "matched.consensus@all3.ratio_wp_ci.0", "num2", "lower end of its 95% bootstrap interval over proofs"),
+    ("resCoherenceWPHi", "matched.consensus@all3.ratio_wp_ci.1", "num2", "upper end of that interval"),
+    ("resCoherenceCal", "calibrated.judge/classifier@all3.ratio", "num2",
+     "within-proof ratio of the judges over that of a goal-only classifier on the same pairs (all three measures)"),
+    ("resCoherenceCalLo", "calibrated.judge/classifier@all3.ci.0", "num2", "lower end of its paired 95% bootstrap interval"),
+    ("resCoherenceCalHi", "calibrated.judge/classifier@all3.ci.1", "num2", "upper end of that interval"),
+    ("resCoherenceWPCos", "matched.consensus.ratio_wp", "num2",
+     "within-proof matched switch ratio in the headline cosine cells only (20 x 10)"),
+    ("resCoherenceWPCosLo", "matched.consensus.ratio_wp_ci.0", "num2", "lower end of its 95% bootstrap interval"),
+    ("resCoherenceWPCosHi", "matched.consensus.ratio_wp_ci.1", "num2", "upper end of that interval"),
+    ("resCoherenceCM", "matched.consensus.ratio_pooled", "num2",
+     "cross-proof content-matched ratio (cells pooled over proofs, Eq. content-matched; the earlier headline)"),
+    ("resCoherenceCMLo", "matched.consensus.ratio_pooled_ci.0", "num2", "lower end of its 95% bootstrap interval"),
+    ("resCoherenceCMHi", "matched.consensus.ratio_pooled_ci.1", "num2", "upper end of that interval"),
+]
+for _n, _k, _f, _w in CONFOUND_MACROS:
+    MACROS[_n] = f"coherence at fixed goal similarity: {_w}"
+
 
 # --------------------------------------------------------------------------- bookkeeping
 
@@ -331,6 +356,7 @@ class Sources:
     accuracy: Path | None = None
     cases: Path | None = None
     pfr: Path | None = None
+    confound: Path | None = None
 
     def describe(self) -> list[str]:
         out = []
@@ -441,6 +467,8 @@ def discover(results: str | Path, **override: str | Path | None) -> Sources:
         src.cases = results / "cases"
     if src.pfr is None and (results / "pfr" / "summary.json").exists():
         src.pfr = results / "pfr"
+    if src.confound is None and (results / "review3" / "confound" / "summary.json").exists():
+        src.confound = results / "review3" / "confound"
     return src
 
 
@@ -1409,6 +1437,36 @@ def _build_accuracy(src: Sources, b: Build) -> None:
             b.macros.setdefault("resGoldMajority", (switch_macro_value(st["majority_baseline_accuracy"], "pct"), rel))
 
 
+def _summary_value(d: dict, path: str):
+    """``a.b.0`` in a nested dict; keys may hold dots or slashes, so each step takes the longest key that matches."""
+    cur, rest = d, path
+    while rest:
+        if isinstance(cur, dict):
+            k = next((k for k in sorted(cur, key=len, reverse=True) if rest == k or rest.startswith(k + ".")), None)
+            if k is None:
+                return None
+            cur, rest = cur[k], rest[len(k) + 1:]
+        elif isinstance(cur, (list, tuple)):
+            i, _, rest = rest.partition(".")
+            cur = cur[int(i)] if i.isdigit() and int(i) < len(cur) else None
+        else:
+            return None
+    return cur
+
+
+def _build_confound(src: Sources, b: Build) -> None:
+    """The headline coherence ratios, from ``python -m markov_lean.confound``."""
+    if src.confound is None or not (src.confound / "summary.json").exists():
+        return
+    path = src.confound / "summary.json"
+    rel = _rel(path, src.results.parent)
+    S = _read_json(path)
+    for name, key, fmt, _ in CONFOUND_MACROS:
+        v = _summary_value(S, key)
+        if _finite(v):
+            b.macros[name] = (switch_macro_value(v, fmt), rel)
+
+
 def build(src: Sources, *, main_condition: str = "auto", baseline: str = "lm", flow_areas: str = "auto",
           n_boot: int = 200, strict: bool = False) -> Build:
     """Make every figure, table and number the inputs allow, without writing anything."""
@@ -1435,6 +1493,7 @@ def build(src: Sources, *, main_condition: str = "auto", baseline: str = "lm", f
     guarded("switches", _build_switches, src, b)
     guarded("accuracy", _build_accuracy, src, b)
     guarded("cases", _build_cases, src, b)
+    guarded("confound", _build_confound, src, b)
     guarded("search", _build_search, src, b, data_rows, main_condition, baseline, n_boot)
 
     m = b.macros.get("resNumMacrostates", ("10", ""))[0]

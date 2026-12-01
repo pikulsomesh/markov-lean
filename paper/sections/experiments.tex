@@ -151,15 +151,18 @@ cites lemmas from several areas while its goal stays in one.
 % DRAFT (Claude, Nov 29): content-matched headline, numbers typed from
 % results/review2/context_free/summary.json (20 x 10 cells); awaits the
 % author's rewrite.
+% Dec 1 (Claude): headline swapped to rho_wp (Appendix app:confound, macros
+% from results/review3/confound/summary.json); the classifier values 1.06 and
+% 1.03 in this paragraph are still the cross-proof ones (see the todo).
 Part of these runs is content, not order: consecutive goals share most of
 their text, and a classifier that reads one goal at a time forms runs too
 (Appendix~\ref{app:context-free}). Our headline is therefore the
-content-matched ratio of Equation~\ref{eq:content-matched}. Adjacent steps
-switch area at $\rho_{\mathrm{cm}}=0.78$ [0.75, 0.81] of the rate of steps
+content-matched ratio of Equation~\ref{eq:within-proof}. Adjacent steps
+switch area at $\rho_{\mathrm{wp}}=\resCoherenceWP$ [\resCoherenceWPLo, \resCoherenceWPHi] (Figure~\ref{fig:confound}) of the rate of steps
 three or more apart in the same proof whose goals differ as much, while two
 context-free classifiers, trained on judge labels or on file areas and
 reading the full goal alone, give 1.06 [1.01, 1.12] and 1.03 [0.99, 1.08]
-on the same 0.5 million pairs. The raw ratio of 0.71 overstates coherence,
+on the same 0.5 million pairs.\todo{headline now rho\_wp 0.90 (0.94 calibrated); rewrite} The raw ratio of 0.71 overstates coherence,
 since it also counts runs that goal similarity makes by itself.
 
 Two readings remain open. A judge sees the whole proof at once, so it may
@@ -169,6 +172,23 @@ coherence, still below 1. Labelling each proof again with its steps shown in
 shuffled order and their positions hidden separates the two
 (Section~\ref{sec:discussion}). And premise labels are noisy, which pushes
 any switch ratio toward that of a shuffle.
+
+% Dec 1 (Claude): the within-proof figure, moved here from Appendix app:confound with the headline.
+\begin{figure*}[t]\centering
+\IfFileExists{figures/confound.pdf}%
+  {\includegraphics{figures/confound.pdf}}%
+  {\fbox{\scriptsize confound not rendered yet}}
+\caption{Area coherence at fixed goal similarity. (A) Switch ratio by
+goal-target Jaccard bin: the review's comparison with the proof's shuffle
+expectation (open squares) and adjacent pairs against far pairs (lag 3--10)
+of the same proof in the same similarity cell (filled circles); 95\%
+bootstrap intervals over proofs, dashed line at 1. (B) Within-proof matched
+ratio for the consensus labels under three cell definitions, each judge,
+structural and large goal changes (triangles), and labellers that see one
+goal at a time (diamonds). (C) Stratified permutation null for the consensus
+ratio (2,000 permutations) and the observed value.}
+\label{fig:confound}
+\end{figure*}
 
 \begin{table*}[t]
   \caption{Within-proof area switching, each proof weighted equally.
