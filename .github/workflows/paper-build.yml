@@ -1,0 +1,99 @@
+# Build the paper from scratch and run the submission check on the fresh PDF.
+#
+# Runs only on GitHub-hosted runners (ubuntu-latest), never on self-hosted ones.
+# The built PDF is uploaded as an artifact and never committed back: paper/main.pdf
+# in the repo is still rebuilt and committed by hand (paper/README.md).
+#
+# The check never fails a pull request: WARN and FAIL lines go to the job summary
+# and the job stays green, so drafts with TODO notes don't go red. Run the
+# workflow by hand with "strict" ticked to make any FAIL fail the job.
+name: Paper build
+
+on:
+  pull_request:
+    paths:
+      - "paper/**"
+      - "scripts/submission_check.py"
+      - "scripts/numbers_audit.py"
+      - ".github/workflows/paper-build.yml"
+  workflow_dispatch:
+    inputs:
+      strict:
+        description: "Fail the job when the submission check reports a FAIL"
+        type: boolean
+        default: false
+
+concurrency:
+  group: paper-build-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The ICML 2027 kit needs times, fancyhdr, natbib, eso-pic, forloop, url and
+      # caption; main.tex adds microtype, booktabs, ams*, xcolor and hyperref. All are
+      # in these packages. Add texlive-science here if a section starts to need it.
+      - name: Install TeX Live and poppler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-extra texlive-fonts-recommended latexmk poppler-utils
+
+      - name: Build paper/main.pdf
+        run: |
+          rm -f paper/main.pdf   # force a fresh build; the committed PDF is not touched in git
+          make -C paper
+
+      - name: Submission check
+        env:
+          STRICT: ${{ github.event_name == 'workflow_dispatch' && inputs.strict }}
+        run: |
+          set +e
+          python3 scripts/submission_check.py paper --pdf paper/main.pdf --format md \
+            --title "Submission check" \
+            --note "Fresh build of ${GITHUB_SHA::7} on GitHub Actions; strict=${STRICT}." > submission_check.md
+          status=$?
+          cat submission_check.md >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/submission_check.py paper --pdf paper/main.pdf
+          if [ "$status" -ne 0 ]; then
+            if [ "$STRICT" = "true" ]; then
+              echo "::error::submission check reported FAIL (strict run)"
+              exit 1
+            fi
+            echo "::warning::submission check reported FAIL items; see the job summary (not strict, so the job stays green)"
+          fi
+          exit 0
+
+      - name: Numbers typed by hand
+        run: |
+          python3 scripts/numbers_audit.py --results results --out numbers_audit.md
+          {
+            echo "<details><summary>Numbers typed by hand (searched in results/ and configs/ only)</summary>"
+            echo
+            sed -n '/^## No source found/,/^## Per file/p' numbers_audit.md | sed '$d'
+            echo "</details>"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the PDF and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-${{ github.event.pull_request.number || github.run_number }}
+          path: |
+            paper/main.pdf
+            paper/main.log
+            submission_check.md
+            numbers_audit.md
+          if-no-files-found: warn
+          retention-days: 14

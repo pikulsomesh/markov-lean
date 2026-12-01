@@ -102,6 +102,14 @@ def make_all(rng) -> list[tuple[str, object]]:
     # within-proof switching: judge areas and macrostates, each against its nulls
     out.append(("switches", switches_preview(rng)))
 
+    # three judges and AI-written vs human-written (appendix): their modules' own synthetic data
+    from markov_lean import ai_human as H
+    from markov_lean import three_judges as TJ
+
+    out.append(("three_judges", TJ.figure(TJ.analyse(TJ.synthetic_labels(), n_boot=50))))
+    cfg = H.load_config()
+    out.append(("ai_human", H.figure(H.analyse(H.synthetic(cfg), cfg, 100, 100), cfg)))
+
     return [(name, stamp(fig)) for name, fig in out]
 
 

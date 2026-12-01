@@ -1,0 +1,33 @@
+# AI-written against human-written Lean projects (python -m markov_lean.ai_human; docs/thursday.md).
+# Authorship as published: OpenAI says its internal model wrote the Navier-Stokes and Euler Lean
+# (configs/cases/navier_stokes.yaml); Math Inc's sphere-packing completion is largely AI-written
+# (results/cases/README.md); the RH edition was written by Alpoge with Claude and rewritten later,
+# so it is reported on its own ("mixed"). Every other project is human-written.
+groups:
+  ai: [navier_stokes, euler, sphere_packing_gauss]
+  human: [pfr, sphere_packing, pnt, carleson, flt_regular, sphere_eversion, apap]
+  mixed: [rh]
+# Same mathematics, different authors: compared proof by proof and on theorems with the same name.
+pairs:
+  - [sphere_packing, sphere_packing_gauss]
+# PFR's exact extraction lives in its own folder (scripts/pfr_extract.sh).
+case_dirs:
+  pfr: results/pfr
+# The label source the venue criterion reads first; premise labels are provisional until judge labels exist.
+primary_order: [judge, premise, premise_proxy]
+# Projects with fewer proofs (2+ labelled steps) on a source are left out of that source.
+min_proofs: 30
+# TOST margin on the length-adjusted ratio difference (AI minus human).
+equivalence_margin: 0.05
+names:
+  navier_stokes: Navier–Stokes
+  euler: Euler
+  sphere_packing_gauss: Sphere packing (Math Inc)
+  pfr: PFR
+  sphere_packing: Sphere packing (human)
+  pnt: PNT+
+  carleson: Carleson
+  flt_regular: FLT regular
+  sphere_eversion: Sphere eversion
+  apap: LeanAPAP
+  rh: Riemann hypothesis
