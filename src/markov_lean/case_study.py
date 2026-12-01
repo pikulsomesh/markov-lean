@@ -6,10 +6,15 @@ This module turns that JSON-lines output into the same tables as ``markov_lean.p
 
 | file | what |
 |---|---|
-| ``steps.parquet`` | the `steps` table (docs/schema.md); ``source = split = <name>`` |
+| ``steps.parquet`` | the `steps` table (docs/schema.md); ``source = split = <name>``; plus ``nested_parent`` (see `nested_parents`) |
 | ``premises.parquet`` | per step: cited constants and their defining modules |
 | ``free_labels.parquet`` | per step: ``file_area`` (the proof's module, by the case table), ``premise_area`` (Mathlib premises, counting the project's ``ToMathlib``-style mirrors as Mathlib) and ``premise_own_area`` (also the project's own lemmas, by the case table) |
-| ``summary.json`` | counts, coverage, area mix and quick switch statistics per label source |
+| ``summary.json`` | counts, coverage, area mix, quick switch statistics per label source, ``nested_parent_share`` |
+
+The extractor records a nested tactic block twice, as the parent (``have h : T := by simp [foo]``, citing
+every premise inside it) and as each child (``simp [foo]``). ``convert`` keeps every row and marks the
+parents in ``nested_parent`` (nothing is dropped); `denest` drops them, the judges skip them by default
+(`skip_flagged`; ``--keep-nested`` opts out) and ``ai_cases run --denest`` reports both views.
 
 The paper's tests then run with ``markov-lean switches`` on ``free_labels`` or on judge labels
 (``python -m markov_lean.judge`` on ``steps.parquet``), and the label-free macrostates with
@@ -34,6 +39,55 @@ from .premise_areas import AreaMap, majority
 from .source_cases import CaseMap, MirrorAreaMap, OwnAreaMap, load_case
 
 LABELS = ("premise_area", "premise_own_area")
+NESTED = "nested_parent"
+_OPENER = re.compile(r"\bby\b|<;>|;|=>|·|\n")   # the child must sit inside a block the parent opens
+
+
+def nested_parents(steps: pd.DataFrame) -> np.ndarray:
+    """True for steps whose tactic text strictly contains the next step's (same proof, by ``step``) after a
+    block opener (``by``, ``;``, ``<;>``, ``=>``, ``·``, a newline): the exact extractor's parent of a nested
+    block, which cites every premise inside it and so almost never switches area with its child. LeanDojo's
+    traced tactics rarely look like this (about 2% of adjacent pairs, against 15-18% in the exact case
+    extractions). Returned in the row order of ``steps``; rows need ``proof_id`` and ``tactic`` (``step``,
+    when present, gives the order within a proof, else the row order does)."""
+    if not len(steps):
+        return np.zeros(0, bool)
+    keys = ["proof_id", "step"] if "step" in steps.columns else ["proof_id"]
+    order = (steps.reset_index(drop=True).sort_values(keys, kind="stable").index.to_numpy()
+             if "step" in steps.columns else np.arange(len(steps)))
+    t = steps["tactic"].fillna("").astype(str).str.strip().to_numpy()[order]
+    p = steps["proof_id"].astype(str).to_numpy()[order]
+    flag = np.zeros(len(t), bool)
+    for i in range(len(t) - 1):
+        if p[i] == p[i + 1] and t[i + 1] and len(t[i]) > len(t[i + 1]):
+            k = t[i].rfind(t[i + 1])
+            flag[i] = k > 0 and bool(_OPENER.search(t[i][:k]))
+    out = np.zeros(len(t), bool)
+    out[order] = flag
+    return out
+
+
+def with_nested_flag(steps: pd.DataFrame) -> pd.DataFrame:
+    """``steps`` with the ``nested_parent`` column (`nested_parents`); every row kept."""
+    return steps.assign(**{NESTED: nested_parents(steps)})
+
+
+def denest(steps: pd.DataFrame) -> pd.DataFrame:
+    """The steps that are not nested parents (the ``nested_parent`` column when present, else
+    `nested_parents`), with the column kept (all False), index reset."""
+    flag = (steps[NESTED].fillna(False).astype(bool).to_numpy() if NESTED in steps.columns
+            else nested_parents(steps))
+    return steps[~flag].assign(**{NESTED: False}).reset_index(drop=True)
+
+
+def skip_flagged(steps: pd.DataFrame, keep_nested: bool = False) -> tuple[pd.DataFrame, int]:
+    """For the judges: drop the rows flagged ``nested_parent`` unless ``keep_nested``; returns the table and
+    the number dropped. A table without the column (LeanDojo, older case tables) is returned unchanged:
+    nothing is guessed."""
+    if keep_nested or NESTED not in steps.columns:
+        return steps, 0
+    flag = steps[NESTED].fillna(False).astype(bool).to_numpy()
+    return (steps[~flag].reset_index(drop=True), int(flag.sum())) if flag.any() else (steps, 0)
 
 
 def free_labels(steps: pd.DataFrame, prem: pd.DataFrame, amap: AreaMap, cmap: CaseMap) -> pd.DataFrame:
@@ -137,7 +191,8 @@ def convert(config: str | Path, raw: str | Path, out: str | Path, map_path: str 
     lab = free_labels(steps, prem, AreaMap.load(map_path), cmap)
     o = Path(out)
     o.mkdir(parents=True, exist_ok=True)
-    steps[STEP_COLUMNS].to_parquet(o / "steps.parquet", index=False)
+    nested = nested_parents(steps)
+    steps[STEP_COLUMNS].assign(**{NESTED: nested}).to_parquet(o / "steps.parquet", index=False)
     prem.to_parquet(o / "premises.parquet", index=False)
     lab.to_parquet(o / "free_labels.parquet", index=False)
     per_proof = steps.groupby("proof_id").size()
@@ -150,6 +205,7 @@ def convert(config: str | Path, raw: str | Path, out: str | Path, map_path: str 
         "coverage": {c: float(lab[c].notna().mean()) for c in ("file_area",) + LABELS},
         "area_mix": {c: {k: int(v) for k, v in lab[c].value_counts().items()} for c in ("file_area",) + LABELS},
         "switches": {c: switch_stats(lab, c) for c in LABELS},
+        "nested_parent_share": float(nested.mean()) if len(nested) else 0.0,
     }
     (o / "summary.json").write_text(json.dumps(summary, indent=2))
     return summary
@@ -285,6 +341,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     s = convert(args.config, args.raw, args.out, args.map)
     print(f"{s['case']}: {s['proofs']} proofs, {s['steps']} steps from {s['modules']} modules -> {args.out}")
+    print(f"  nested parents flagged (kept, column {NESTED}): {s['nested_parent_share']:.1%} of steps")
     for k, v in s["switches"].items():
         if v["switches_per_move"] is not None:
             print(f"  {k}: {v['switches_per_move']:.3f} switches/move, "

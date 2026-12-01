@@ -667,6 +667,11 @@ def _load_proofs(args: argparse.Namespace, cfg: JudgeConfig) -> list[Proof]:
     if getattr(args, "known", None):
         return proofs_from_known(_read_table(args.known), cfg.max_state_chars)
     steps = _read_table(args.steps)
+    from .case_study import NESTED, skip_flagged
+    steps, dropped = skip_flagged(steps, getattr(args, "keep_nested", False))
+    if dropped:
+        print(f"skipping {dropped} steps flagged {NESTED} (nested-block parents; --keep-nested judges them)",
+              file=sys.stderr)
     proofs = proofs_from_steps(steps, cfg.max_steps_per_proof, cfg.max_state_chars)
     return _sample(proofs, args.sample, args.seed)
 
@@ -682,6 +687,8 @@ def main(argv: list[str] | None = None, client: Any = None) -> int:
         src.add_argument("--known", help="statements with known MSC codes: columns id, statement, msc")
         p.add_argument("--sample", type=int, help="judge a random sample of this many proofs")
         p.add_argument("--seed", type=int, default=0)
+        p.add_argument("--keep-nested", action="store_true",
+                       help="also judge steps flagged nested_parent (skipped by default; see case_study)")
 
     e = sub.add_parser("estimate", help="print the cost of judging a steps table; spends nothing")
     add_input(e)

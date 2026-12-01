@@ -91,6 +91,20 @@ PNT+ leaves out `Mathlib/NumberTheory/Chebyshev.lean`, which needs a lemma newer
 Mathlib pin and which nothing in the project imports. As with the source proxy, the control
 switches about as often as the cross-area projects on premise labels, so the judges decide.
 
+## Nested parents (flag, Dec 1)
+
+The extractor records a nested tactic block twice: the parent (`have h : T := by simp [foo]`, citing every
+premise inside it) and then each child (`simp [foo]`). These pairs are 15-18% of adjacent pairs in the
+Navier–Stokes and Euler extractions against about 2% in LeanDojo, and almost never switch area
+(`results/review3/ai_vs_human/REPORT.md`). `case_study convert` now marks them in a `nested_parent` column of
+`steps.parquet` (every row kept) and writes their share as `nested_parent_share` in `summary.json`;
+`ai_cases steps` adds the same column to its exports. One heuristic serves every consumer
+(`case_study.nested_parents`; `denest` drops the flagged rows). The judges (`judge estimate|submit`,
+`nim-judge label|estimate|bench`, the local judge) skip flagged rows by default (`--keep-nested` keeps them),
+so no request is spent on the duplicates; tables without the column are judged exactly as before. Case
+folders converted before Dec 1 have no column: rerun `python -m markov_lean.case_study convert ...` on their
+`raw` folder (seconds, no Lean) before the judge plan below to add it, which also lowers its estimates.
+
 ## Judge plan (after Dec 1)
 
 About $36 in all by the estimates. Each submit is capped about 30% above its estimate, so the

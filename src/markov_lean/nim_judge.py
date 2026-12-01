@@ -33,6 +33,7 @@ Commands (``markov-lean nim-judge <command>`` or ``python -m markov_lean.nim_jud
     models  list the model ids the endpoint serves (``--grep`` filters)
     check   is the key accepted, is the model served, and how long does one proof take
     label   label a stratified sample (``--sample-steps``) or every proof (``--all``); resumable
+    estimate  requests and minutes of that sample (no key, no network); status  how much is answered
     bench   label the same small sample with several models and compare them
     export  rewrite labels.parquet and the summaries from the progress log (no API calls)
 """
@@ -468,6 +469,52 @@ def run_label(steps: pd.DataFrame, out: str | Path, settings: oj.LocalSettings, 
     return {**summary, "nim": stats}
 
 
+# --------------------------------------------------------------------------- estimate and status (no key, no network)
+
+FREE_TIER_RPM = 40.0
+
+
+def estimate(steps: pd.DataFrame, cfg: J.JudgeConfig, *, labels: pd.DataFrame | None = None,
+             stratify_by: str = "auto", n_steps: int | None = 500, seed: int = 0, rpm: float = DEFAULT_RPM,
+             retries: int = 3) -> dict:
+    """The sample ``label`` would draw (same `ollama_judge.plan_sample`, same seed): one request per proof,
+    shown steps, and minutes at ``rpm`` and at the free tier's 40/min. Makes no request; cost $0."""
+    ids = oj.plan_sample(steps, cfg, labels, stratify_by, n_steps, seed)
+    n = len(ids)
+    shown = [len(p.steps) for p in ids]
+    by: dict[str, list[int]] = {}
+    src = steps.assign(proof_id=steps["proof_id"].astype(str)).groupby("proof_id")["source"].first() \
+        if "source" in steps.columns else None
+    for p in ids:
+        by.setdefault(str(src.get(p.proof_id, "unknown")) if src is not None else "all", []).append(len(p.steps))
+    return {"proofs": n, "requests": n, "requests_worst_case": n * (retries + 1),
+            "shown_steps": int(sum(shown)), "proofs_4plus_steps": int(sum(k >= 4 for k in shown)),
+            "by_source": {k: {"proofs": len(v), "shown_steps": int(sum(v))} for k, v in sorted(by.items())},
+            "rpm": rpm, "minutes_at_rpm": round(n / rpm, 1) if rpm > 0 else None,
+            "minutes_at_40": round(n / FREE_TIER_RPM, 1), "cost_usd": 0.0}
+
+
+def estimate_text(e: dict, label: str = "") -> str:
+    src = ", ".join(f"{k} {v['proofs']:,} proofs / {v['shown_steps']:,} steps" for k, v in e["by_source"].items())
+    return (f"{label}{e['requests']:,} requests (one per proof; up to {e['requests_worst_case']:,} with every "
+            f"retry), {e['shown_steps']:,} shown steps, {e['proofs_4plus_steps']:,} proofs with 4+ steps; "
+            f"about {e['minutes_at_rpm']:.0f} min at {e['rpm']:g}/min, {e['minutes_at_40']:.0f} min at 40/min; "
+            f"cost $0. By source: {src}.")
+
+
+def status(out: str | Path) -> tuple[str, bool]:
+    """One line on a label folder (``sample.json``, ``progress.jsonl``) and whether every proof in the sample
+    has a final answer (``server_error`` is not final: a rerun retries it)."""
+    paths = oj.RunPaths(out)
+    if not paths.sample.exists():
+        return f"{out}: no sample yet", False
+    ids = [str(i) for i in json.loads(paths.sample.read_text()).get("proof_ids", [])]
+    done = oj.read_progress(paths.progress)
+    final = [i for i in ids if i in done and done[i]["status"] not in oj.RETRY_ON_RESUME]
+    ok = sum(1 for i in final if done[i]["status"] == "ok")
+    return f"{out}: {len(final)}/{len(ids)} proofs answered ({ok} ok)", len(final) == len(ids)
+
+
 # --------------------------------------------------------------------------- benchmark
 
 
@@ -653,6 +700,9 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], NimClient] 
         p.add_argument("--prompt", choices=list(P.PROMPTS), default=P.DEFAULT_VERSION)
         p.add_argument("--workers", type=int, default=DEFAULT_WORKERS, help="requests in flight (default 8)")
         p.add_argument("--seed", type=int, default=0)
+        p.add_argument("--keep-nested", action="store_true",
+                       help="also judge steps flagged nested_parent (exact case extractions mark the parent of a "
+                            "nested tactic block, which repeats its child; skipped by default)")
 
     m = sub.add_parser("models", help="list the model ids the endpoint serves")
     conn(m)
@@ -686,11 +736,26 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], NimClient] 
     b.add_argument("--out", help="output folder (default <run>/judge/nim/bench)")
     ex = sub.add_parser("export", help="rewrite labels.parquet from the progress log (no API calls)")
     ex.add_argument("--out", required=True)
+    es = sub.add_parser("estimate", help="requests and minutes for a label run; no key, no network")
+    data(es)
+    esize = es.add_mutually_exclusive_group()
+    esize.add_argument("--sample-steps", type=int, default=500)
+    esize.add_argument("--all", action="store_true")
+    es.add_argument("--rpm", type=float, default=DEFAULT_RPM)
+    es.add_argument("--retries", type=int, default=3)
+    es.add_argument("--json", action="store_true")
+    st = sub.add_parser("status", help="how much of a label folder's sample is answered; no network")
+    st.add_argument("--out", required=True)
+    st.add_argument("--check", action="store_true", help="exit 1 unless every proof has a final answer")
     args = ap.parse_args(argv)
 
     if args.cmd == "export":
         oj.export(args.out, echo=echo)
         return 0
+    if args.cmd == "status":
+        line, complete = status(args.out)
+        echo(line)
+        return 0 if complete or not args.check else 1
 
     def factory() -> NimClient:
         if client_factory is not None:
@@ -715,11 +780,22 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], NimClient] 
         if not steps_path:
             ap.error(f"{args.cmd} needs --steps, or --run with judge/sample_steps.parquet")
         steps = J._read_table(steps_path)
+        from .case_study import NESTED, skip_flagged
+        steps, dropped = skip_flagged(steps, args.keep_nested)
+        if dropped:
+            echo(f"skipping {dropped} steps flagged {NESTED} (the parent of a nested block repeats its child); "
+                 "--keep-nested judges them too")
         labels_path = args.labels
         if labels_path is None and args.run and (Path(args.run) / "judge" / "labels.parquet").exists():
             labels_path = str(Path(args.run) / "judge" / "labels.parquet")
         labels = J._read_table(labels_path) if labels_path else None
         base = Path(args.run) / "judge" / "nim" if args.run else Path("results") / "nim_judge"
+        if args.cmd == "estimate":
+            e = estimate(steps, cfg, labels=labels, stratify_by=args.stratify_by,
+                         n_steps=None if args.all else args.sample_steps, seed=args.seed, rpm=args.rpm,
+                         retries=args.retries)
+            echo(json.dumps(e, indent=1) if args.json else estimate_text(e))
+            return 0
 
         if args.cmd == "bench":
             ref = None
