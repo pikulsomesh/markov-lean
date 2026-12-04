@@ -138,3 +138,14 @@ def test_parquet_layout_and_exact_human_group_test(tmp_path):
     res = json.loads((tmp_path / "out" / "ai_cases.json").read_text())
     assert res["group_test"]["exact"]["basis"] == "exact"
     assert res["group_test"]["exact"]["human_projects"] == ["carleson"]
+
+
+def test_rho_wp_no_labelled_steps_is_none():
+    """A label set the judge never saw (RH under a NIM run): nothing to match, no vectoriser crash."""
+    import pandas as pd
+
+    from markov_lean import ai_cases as AC
+
+    st = pd.DataFrame({"proof_id": ["a", "a", "b", "b"], "step": [0, 1, 0, 1],
+                       "state_before": ["x", "y", "z", "w"]})
+    assert AC.rho_wp(st, pd.Series([""] * 4), n_boot=10) is None

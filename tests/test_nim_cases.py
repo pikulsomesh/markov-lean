@@ -111,7 +111,8 @@ def test_nim_label_skips_parents_and_unflagged_data_is_unchanged(tmp_path):
     # without the column (LeanDojo, older case tables) and with --keep-nested: the same requests as before
     _, plain = _label(tmp_path / "plain.parquet", tmp_path / "plain")
     _, keep = _label(tmp_path / "flagged.parquet", tmp_path / "keep", "--keep-nested")
-    assert [b["messages"] for b in plain.bodies] == [b["messages"] for b in keep.bodies]
+    # two workers answer in either order, so compare the requests as a set
+    assert sorted(json.dumps(b["messages"]) for b in plain.bodies) == sorted(json.dumps(b["messages"]) for b in keep.bodies)
     assert sum("PARENT" in json.dumps(b) for b in plain.bodies) == 6
 
 

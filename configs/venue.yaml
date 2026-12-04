@@ -6,9 +6,23 @@ needed: 2                      # criteria that must pass for the main track
 venue_pass: ICML 2027 main track
 venue_fail: ICLR 2027 workshop (analysis paper)
 
-third_judge:                   # reported only; decides whether the NIM model is the paper's third judge
+third_judge:                   # the bar a NIM judge must clear to count (judges: below) and to be the paper's third judge
   max_gold_gap: 0.05           # strict gold accuracy within 5 points of the best Claude judge
   min_kappa: 0.60              # step kappa against the Haiku/Sonnet consensus
+  gold_comparison: matched     # matched: Claude scored on the same gold problems the NIM judge labelled
+                               # (the NIM runs label the balanced 176, Claude all 892); all: each on its own problems
+
+judges:                        # most-judges rule, chosen by Somesh on Dec 4 2026 (thresholds above unchanged)
+  rule: most                   # case judges and AI vs human run once per qualifying judge; a criterion passes when
+                               # more than half of the judges taking part pass it; a tie fails
+  decided: Dec 4 2026
+  nim_root: ai_vs_human_nim    # <results>/<root>/<model slug>/ from scripts/nim_cases.sh
+  nim_extraction: exact        # which rows of the NIM case runs: exact (like the Claude case judges) or exact_denested
+  note: >-
+    The Claude consensus counts as one judge; a NIM judge counts when it clears the third_judge bar with both
+    measures. A judge with no labels for a criterion sits it out. Chosen after Nemotron's case and AI-vs-human
+    results were on disk (AI side: Navier–Stokes 0.83, Euler 0.85; human: Carleson 0.74, PNT+ 0.76, sphere
+    packing 0.80; length-adjusted AI − human +0.028 [−0.005, +0.064]) and after the classifier search failed.
 
 case_judges:                   # judge labels on the exactly extracted research projects
   cases: [sphere_packing, pnt, carleson]

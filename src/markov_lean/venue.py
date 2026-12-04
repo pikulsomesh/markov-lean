@@ -13,8 +13,20 @@ The verdict is ``ICML main`` once two pass, ``ICLR workshop`` once two can no lo
 with the outcomes still possible. A criterion decided on provisional inputs (AI vs human on premise labels
 before the judge labels exist) is marked provisional. No API call, nothing is changed.
 
+**Most judges (Dec 4).** The case-judge and AI-vs-human criteria are judged once per *qualifying judge*:
+the Claude judges' labels (Haiku and Sonnet; their consensus) count as one judge, and every NIM judge that
+passes the third-judge bar of ``three_judges`` (gold accuracy within ``max_gold_gap`` of the best Claude
+judge on the same problems, step kappa with the Claude consensus at least ``min_kappa``) counts as one
+more. A criterion passes when more than half of the judges taking part pass it (a tie fails), fails once
+that can no longer happen, else stays pending. A NIM judge with no labels for a criterion sits it out;
+the Claude judge always takes part (pending until its labels exist). Thresholds are unchanged. With no
+``judges`` section in the config, only the Claude judge counts (the rule before Dec 4).
+
 Inputs:
 
+* NIM judges: ``three_judges.json`` (``judge_checks``, else its one ``third_judge``) for who qualifies, and
+  ``<results>/<judges.nim_root>/<model slug>/`` from ``scripts/nim_cases.sh``: ``work/<case>/report.json``
+  (judge source) for the cases, ``analysis/ai_cases.json`` (``group_test["exact:judge"]``) for AI vs human;
 * case judges: ``<cases>/<name>/switches/switches.json`` (judge source) per configured case, from
   ``scripts/after_case_judges.sh``;
 * AI vs human: ``results/ai_human/ai_human.json`` from ``python -m markov_lean.ai_human``;
@@ -47,15 +59,87 @@ def _num(x) -> float:
         return float("nan")
 
 
+# --------------------------------------------------------------------------- judges
+
+
+CLAUDE = "claude"
+
+
+def _slug(model: str) -> str:
+    from .nim_judge import slug
+
+    return slug(model[len("nim/"):] if model.startswith("nim/") else model)
+
+
+def judge_roster(cfg: dict, three_judges_json: Path | None) -> list[dict]:
+    """Who votes: the Claude judge, then every NIM judge in ``three_judges.json`` with its check. Only
+    NIM judges whose check passed with both measures available qualify; the rest are listed, not counted."""
+    roster = [{"judge": CLAUDE, "qualifies": True, "reason": "Haiku and Sonnet (consensus), always counted"}]
+    jc = cfg.get("judges") or {}
+    if not jc or not three_judges_json or not Path(three_judges_json).exists():
+        return roster
+    rep = json.loads(Path(three_judges_json).read_text())
+    checks = rep.get("judge_checks") or {}
+    if not checks and (rep.get("third_judge") or {}).get("nim_judge"):
+        checks = {rep["third_judge"]["nim_judge"]: rep["third_judge"]}
+    for nim, ch in checks.items():
+        if "#" in nim or "@" in nim:   # control conditions and other prompt versions are not judges
+            continue
+        complete = ch.get("complete")
+        if complete is None:   # an older three_judges.json: both measures there?
+            complete = ch.get("gold_gap") is not None and np.isfinite(_num(ch.get("kappa_vs_consensus")))
+        ok = ch.get("status") == "pass" and bool(complete)
+        why = (f"gold gap {_num(ch.get('gold_gap')):.3f} (max {ch.get('max_gold_gap')}), kappa vs consensus "
+               f"{_num(ch.get('kappa_vs_consensus')):.3f} (min {ch.get('min_kappa')})")
+        if ch.get("status") == "pass" and not complete:
+            why += "; one measure missing"
+        roster.append({"judge": nim, "slug": _slug(nim), "qualifies": ok, "check": ch.get("status"),
+                       "reason": why})
+    return roster
+
+
+def most_judges(votes: list[dict]) -> str:
+    """More than half pass -> pass; a tie or fewer, once the pending ones can no longer tip it -> fail."""
+    n = len(votes)
+    if not n:
+        return "pending"
+    n_pass = sum(v["status"] == "pass" for v in votes)
+    n_pend = sum(v["status"] == "pending" for v in votes)
+    if 2 * n_pass > n:
+        return "pass"
+    if 2 * (n_pass + n_pend) <= n:
+        return "fail"
+    return "pending"
+
+
+def _nim_dir(cfg: dict, results: Path, slug: str) -> Path:
+    return results / (cfg.get("judges") or {}).get("nim_root", "ai_vs_human_nim") / slug
+
+
+def _rule_text(cfg: dict) -> str:
+    jc = cfg.get("judges") or {}
+    if not jc:
+        return ""
+    return (f"; judged once per qualifying judge, passing when more than half pass (tie fails), "
+            f"rule of {jc.get('decided', 'Dec 4')}")
+
+
 # --------------------------------------------------------------------------- criteria
 
 
-def case_judges(cfg: dict, cases_root: Path) -> dict:
+def _all_stratum(strata: list[dict]) -> dict | None:
+    return next((s for s in strata if s.get("kind") == "all" or s.get("stratum") == "all"),
+                strata[0] if strata else None)
+
+
+def _case_test(cfg: dict, path_of) -> dict:
+    """One judge's case-judge test; ``path_of(case)`` gives the file whose ``sources.judge`` holds its
+    switch test."""
     c = cfg["case_judges"]
     max_ratio, max_p, need = float(c["max_ratio"]), float(c["max_p"]), int(c["min_cases"])
     rows, n_pass, n_done = [], 0, 0
     for name in c["cases"]:
-        p = cases_root / name / "switches" / "switches.json"
+        p = path_of(name)
         row: dict[str, Any] = {"case": name, "file": str(p)}
         if not p.exists():
             rows.append({**row, "status": "pending"})
@@ -63,10 +147,9 @@ def case_judges(cfg: dict, cases_root: Path) -> dict:
         rep = json.loads(p.read_text())
         src = rep.get("sources", {}).get("judge")
         if not src:
-            rows.append({**row, "status": "pending", "note": "no judge source in switches.json"})
+            rows.append({**row, "status": "pending", "note": f"no judge source in {p.name}"})
             continue
-        strata = src.get("strata", [])
-        allst = next((s for s in strata if s.get("kind") == "all"), strata[0] if strata else None)
+        allst = _all_stratum(src.get("strata", []))
         sr = (allst or {}).get("statistics", {}).get("switch_rate", {})
         obs = _num(sr.get("observed"))
         sh = sr.get("nulls", {}).get("shuffle", {})
@@ -79,13 +162,74 @@ def case_judges(cfg: dict, cases_root: Path) -> dict:
                      "switch_rate": obs, "shuffle": null, "ratio": ratio, "p_less": p_less})
     remaining = len(c["cases"]) - n_done
     status = "pass" if n_pass >= need else ("fail" if n_pass + remaining < need else "pending")
-    return {"criterion": "case_judges", "status": status, "provisional": False,
-            "rule": f"at least {need} of {len(c['cases'])} cases with judge-label ratio <= {max_ratio} "
-                    f"and switch rate below its shuffle at one-sided p < {max_p}",
-            "passing": n_pass, "decided": n_done, "cases": rows}
+    return {"status": status, "passing": n_pass, "decided": n_done, "cases": rows}
 
 
-def ai_human(cfg: dict, path: Path) -> dict:
+def case_judges(cfg: dict, cases_root: Path, results: Path | None = None, roster: list[dict] | None = None) -> dict:
+    c = cfg["case_judges"]
+    judges = []
+    for j in roster or [{"judge": CLAUDE, "qualifies": True}]:
+        if not j["qualifies"]:
+            continue
+        if j["judge"] == CLAUDE:
+            r = _case_test(cfg, lambda n: cases_root / n / "switches" / "switches.json")
+        else:
+            d = _nim_dir(cfg, results or cases_root.parent, j["slug"]) / "work"
+            r = _case_test(cfg, lambda n, d=d: d / n / "report.json")
+            if r["decided"] == 0:   # no labels for these cases: sits this criterion out
+                continue
+        judges.append({"judge": j["judge"], **r})
+    claude = judges[0]
+    return {"criterion": "case_judges", "status": most_judges(judges), "provisional": False,
+            "rule": f"at least {c['min_cases']} of {len(c['cases'])} cases with judge-label ratio <= {c['max_ratio']} "
+                    f"and switch rate below its shuffle at one-sided p < {c['max_p']}" + _rule_text(cfg),
+            "passing": claude["passing"], "decided": claude["decided"], "cases": claude["cases"],
+            "judges": judges, "judges_passing": sum(j["status"] == "pass" for j in judges)}
+
+
+def _ai_human_test(c: dict, comp: dict, margin) -> dict:
+    diff_ok = bool(comp["ci95_excludes_zero"])
+    eq_ok = bool(comp["equivalent_within_margin"]) and bool(c.get("equivalence_counts", True))
+    return {"status": "pass" if (diff_ok or eq_ok) else "fail", "ratio_difference": comp["ratio_difference"],
+            "ci95": comp["ratio_difference_ci95"], "ci90": comp["ratio_difference_ci90"],
+            "difference_found": diff_ok, "equivalent": eq_ok, "margin": margin}
+
+
+def _ai_human_nim(cfg: dict, d: Path) -> dict | None:
+    """One NIM judge's AI - human test from ``analysis/ai_cases.json`` (same cases, same extractor on both
+    sides); ``None`` when it has no judge-label group test (the judge sits the criterion out)."""
+    p = d / "analysis" / "ai_cases.json"
+    if not p.exists():
+        return None
+    rep = json.loads(p.read_text())
+    key = f"{(cfg.get('judges') or {}).get('nim_extraction', 'exact')}:judge"
+    g = (rep.get("group_test") or {}).get(key)
+    if not g or "length_adjusted" not in g:
+        return None
+    r = _ai_human_test(cfg["ai_human"], g["length_adjusted"], g.get("equivalence_margin"))
+    return {**r, "file": str(p), "source": "judge", "provisional": False,
+            "ai_projects": g.get("ai_projects"), "human_projects": g.get("human_projects"),
+            "project_permutation_p": (g.get("project_permutation") or {}).get("p_two_sided")}
+
+
+def ai_human(cfg: dict, path: Path, results: Path | None = None, roster: list[dict] | None = None) -> dict:
+    claude = _ai_human_claude(cfg, path)
+    judges = [{"judge": CLAUDE, **{k: v for k, v in claude.items() if k not in ("criterion", "rule")}}]
+    for j in roster or []:
+        if j["judge"] == CLAUDE or not j["qualifies"]:
+            continue
+        r = _ai_human_nim(cfg, _nim_dir(cfg, results or path.parent.parent, j["slug"]))
+        if r is not None:
+            judges.append({"judge": j["judge"], **r})
+    status = most_judges(judges)
+    if len(judges) == 1:
+        status = claude["status"]
+    return {**claude, "status": status, "rule": claude["rule"] + _rule_text(cfg),
+            "provisional": bool(claude.get("provisional")) and status == "pass",
+            "judges": judges, "judges_passing": sum(j["status"] == "pass" for j in judges)}
+
+
+def _ai_human_claude(cfg: dict, path: Path) -> dict:
     c = cfg["ai_human"]
     out: dict[str, Any] = {"criterion": "ai_human", "file": str(path),
                            "rule": ("length-adjusted AI − human ratio difference with a 95% two-level interval "
@@ -169,12 +313,18 @@ def verdict(crits: list[dict], cfg: dict) -> dict:
 
 
 def run(cfg: dict, results: Path, cases: Path, ai_human_json: Path, three_judges_json: Path) -> dict:
-    crits = [case_judges(cfg, cases), ai_human(cfg, ai_human_json), classifier_search(cfg, results)]
+    roster = judge_roster(cfg, three_judges_json)
+    crits = [case_judges(cfg, cases, results, roster), ai_human(cfg, ai_human_json, results, roster),
+             classifier_search(cfg, results)]
     return {"config_status": cfg.get("status", "draft"), "criteria": crits, **verdict(crits, cfg),
-            "third_judge": third_judge(three_judges_json)}
+            "judges": roster, "judge_rule": cfg.get("judges"), "third_judge": third_judge(three_judges_json)}
 
 
 # --------------------------------------------------------------------------- output
+
+
+def _jname(j: str) -> str:
+    return "Claude (Haiku + Sonnet)" if j == CLAUDE else j.split("/", 1)[-1]
 
 
 def _f(x, d=3):
@@ -198,26 +348,54 @@ def markdown(rep: dict) -> str:
         if c.get("note"):
             L.append(f"Note: {c['note']}.")
         if c["criterion"] == "case_judges":
-            for r in c["cases"]:
-                if r["status"] == "pending":
-                    L.append(f"- {r['case']}: pending ({r.get('note', 'no judge switch test yet')})")
-                else:
-                    L.append(f"- {r['case']}: {r['status']}, ratio {_f(r['ratio'])} ({_f(r['switch_rate'])} vs "
-                             f"{_f(r['shuffle'])}), p = {_f(r['p_less'])}, {r.get('proofs')} proofs")
-        elif c["criterion"] == "ai_human" and "ratio_difference" in c:
-            L.append(f"- On {c['source']} labels: AI − human ratio difference {_f(c['ratio_difference'])} "
-                     f"[{_f(c['ci95'][0])}, {_f(c['ci95'][1])}] (90%: [{_f(c['ci90'][0])}, {_f(c['ci90'][1])}]), "
-                     f"margin ±{c['margin']}; difference found: {c['difference_found']}, equivalent: {c['equivalent']}; "
-                     f"project permutation p = {_f(c['project_permutation_p'])}.")
-            for p in c["pairs"]:
+            multi = len(c.get("judges", [])) > 1
+            if multi:
+                L.append(f"Judges passing: {c['judges_passing']} of {len(c['judges'])}.")
+            for jd in c.get("judges") or [{"judge": CLAUDE, "status": c["status"], "cases": c["cases"]}]:
+                ind = "  " if multi else ""
+                if multi:
+                    L.append(f"- {_jname(jd['judge'])}: {jd['status']}")
+                for r in jd["cases"]:
+                    if r["status"] == "pending":
+                        L.append(f"{ind}- {r['case']}: pending ({r.get('note', 'no judge switch test yet')})")
+                    else:
+                        L.append(f"{ind}- {r['case']}: {r['status']}, ratio {_f(r['ratio'])} ({_f(r['switch_rate'])} vs "
+                                 f"{_f(r['shuffle'])}), p = {_f(r['p_less'])}, {r.get('proofs')} proofs")
+        elif c["criterion"] == "ai_human":
+            multi = len(c.get("judges", [])) > 1
+            if multi:
+                L.append(f"Judges passing: {c['judges_passing']} of {len(c['judges'])}.")
+            for jd in c.get("judges") or [c]:
+                if "ratio_difference" not in jd:
+                    if multi:
+                        L.append(f"- {_jname(jd['judge'])}: {jd['status']} ({jd.get('note', 'no data')})")
+                    continue
+                who = f"{_jname(jd['judge'])}, " if multi else ""
+                L.append(f"- {who}on {jd['source']} labels: {jd['status']}; AI − human ratio difference "
+                         f"{_f(jd['ratio_difference'])} [{_f(jd['ci95'][0])}, {_f(jd['ci95'][1])}] "
+                         f"(90%: [{_f(jd['ci90'][0])}, {_f(jd['ci90'][1])}]), margin ±{jd['margin']}; difference "
+                         f"found: {jd['difference_found']}, equivalent: {jd['equivalent']}; project permutation "
+                         f"p = {_f(jd.get('project_permutation_p'))}"
+                         + (f"; AI {', '.join(jd['ai_projects'])} vs human {', '.join(jd['human_projects'])}"
+                            if jd.get("ai_projects") else "") + ".")
+            for p in c.get("pairs", []):
                 L.append(f"- Pair {p['human']} vs {p['ai']}: excess difference {_f(p['excess_difference'])}, p = {_f(p['p'])}")
         elif c["criterion"] == "classifier_search" and "difference" in c:
             L.append(f"- {c['problems']} problems: {100 * c['rate']:.1f}% vs {100 * c['rate_baseline']:.1f}% solved, "
                      f"difference {100 * c['difference']:+.1f} points [{100 * c['ci95'][0]:+.1f}, {100 * c['ci95'][1]:+.1f}], "
                      f"McNemar p = {_f(c['p_mcnemar'])}, Holm p = {_f(c['p_holm'])}.")
         L.append("")
+    ros = rep.get("judges") or []
+    if len(ros) > 1:
+        L += ["## Judges counted (most-judges rule)", ""]
+        for j in ros:
+            L.append(f"- {_jname(j['judge'])}: {'counts' if j['qualifies'] else 'not counted'} ({j['reason']})")
+        jr = rep.get("judge_rule") or {}
+        if jr.get("note"):
+            L += ["", f"Rule note: {jr['note']}"]
+        L.append("")
     t = rep.get("third_judge")
-    if t:
+    if t and len(ros) <= 1:
         L += ["## Third judge (not a venue criterion)", "", f"NIM judge `{t.get('nim_judge')}`: {t['status']} "
               f"({t.get('reason', '')}).", ""]
     return "\n".join(L)

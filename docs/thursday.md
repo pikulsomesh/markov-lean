@@ -119,6 +119,32 @@ Two of the three must pass for ICML main track; otherwise the ICLR workshop anal
 | classifier search | the classifier-prior search solves more of the 244 miniF2F problems than the plain LM at the same budget: positive paired difference and Holm-adjusted McNemar p < 0.05 | `results/mac_overnight_b64/minif2f/` |
 | third judge (reported, not counted) | NIM gold accuracy within 5 points of the best Claude judge and kappa ≥ 0.60 against the Claude consensus | `results/three_judges/three_judges.json` |
 
+### Most judges (Somesh, Dec 4)
+
+The case-judge and AI-vs-human criteria now run once per qualifying judge (`judges` in `configs/venue.yaml`;
+the thresholds above are unchanged). The Claude judges (Haiku and Sonnet, their consensus) count as one
+judge; each NIM judge that clears the third-judge bar with both measures counts as one more. A criterion
+passes when more than half of the judges taking part pass it, and a tie fails. A NIM judge with no labels
+for a criterion sits it out. The bar's gold half compares the NIM judge with the Claude judges on the same
+gold problems (`third_judge.gold_comparison: matched`), because the NIM runs label the balanced 176 problems
+and the Claude judges all 892. The rule was chosen after Nemotron's case and AI-vs-human results were on
+disk and after the classifier search failed; the venue report says so.
+
+| judge | case judges read | AI vs human read |
+|---|---|---|
+| Claude | `results/cases/<case>/switches/switches.json` | `results/ai_human/ai_human.json` (premise labels count as provisional until judge labels exist) |
+| each NIM model | `results/ai_vs_human_nim/<id, / as _>/work/<case>/report.json` | `results/ai_vs_human_nim/<id, / as _>/analysis/ai_cases.json` (`exact:judge`) |
+
+`three_judges.json` lists the check for every NIM model (`judge_checks`); `venue.md` lists who counted.
+
+### More NIM judges (`scripts/nim_new_judges.sh`)
+
+One command, under the memory guard, resumable: for each model in `MODELS` (GLM 5.3 Flash, MiniMax M3.1
+Flash, Step 5 preview, then Mistral Large 4) it checks the model is served, labels the gold set and runs
+the gold gate (`python -m markov_lean.three_judges --gate <id>`); only models that pass go on to the pilot
+sample, `nim_cases.sh submit` + `report`, and `thursday.sh --analyse`, then the context control. All free.
+`--status` shows what is done per model, `--dry-run` the commands.
+
 ## Figures
 
 Both figures use the shared style in `src/markov_lean/style.py` (atlas-figures guide, shared with the goal-similarity figures): drawn at ICML print

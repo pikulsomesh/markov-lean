@@ -165,7 +165,7 @@ def containers(steps: pd.DataFrame) -> np.ndarray:
 
 
 def rho_wp(steps: pd.DataFrame, labels: pd.Series, *, n_boot: int = 1000, seed: int = 0,
-           max_proofs: int | None = None, cells: tuple[str, ...] = ("headline", "all3"), log=print) -> dict:
+           max_proofs: int | None = None, cells: tuple[str, ...] = ("headline", "all3"), log=print) -> dict | None:
     """`confound.matched_ratio` on one label column (``steps`` with ``state_before``, (proof, step) order;
     ``labels`` aligned, ``""``/NaN = unlabelled): the within-proof matched ratio in the headline cosine cells
     and in ``all3`` (cosine cells x goal-target Jaccard bins), with a proof bootstrap. ``max_proofs``
@@ -182,6 +182,8 @@ def rho_wp(steps: pd.DataFrame, labels: pd.Series, *, n_boot: int = 1000, seed: 
         rng = np.random.default_rng(seed)
         keep_ids = pd.Index(rng.choice(np.asarray(keep_ids), max_proofs, replace=False))
         info["subsampled"] = True
+    if not len(keep_ids):
+        return None   # no proof with two labelled steps: nothing to match
     m = steps["proof_id"].isin(set(keep_ids)).to_numpy()
     st = steps[m].reset_index(drop=True)
     y = lab[m].to_numpy(object)
@@ -554,8 +556,15 @@ def run(args) -> int:
             if full is not None:
                 rho[key] = {}
                 for col in label_cols:
-                    rho[key][col] = rho_wp(full[keep].reset_index(drop=True), lab.loc[keep, col].reset_index(drop=True),
-                                           n_boot=args.rho_boot, seed=args.seed, max_proofs=args.rho_max_proofs)
+                    if not (lab.loc[keep, col] != "").any():   # e.g. judge labels for a case the judge never saw
+                        print(f"  {key} rho_wp {col}: no labelled steps; skipped", flush=True)
+                        continue
+                    r = rho_wp(full[keep].reset_index(drop=True), lab.loc[keep, col].reset_index(drop=True),
+                               n_boot=args.rho_boot, seed=args.seed, max_proofs=args.rho_max_proofs)
+                    if r is None:
+                        print(f"  {key} rho_wp {col}: no proof with two labelled steps; skipped", flush=True)
+                        continue
+                    rho[key][col] = r
                     print(f"  {key} rho_wp {col}: {rho[key][col]['headline']['ratio_wp']:.3f} (headline) "
                           f"{rho[key][col]['all3']['ratio_wp']:.3f} (all3) on {rho[key][col]['proofs']} proofs",
                           flush=True)
