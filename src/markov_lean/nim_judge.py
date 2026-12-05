@@ -36,6 +36,7 @@ Commands (``markov-lean nim-judge <command>`` or ``python -m markov_lean.nim_jud
     estimate  requests and minutes of that sample (no key, no network); status  how much is answered
     bench   label the same small sample with several models and compare them
     export  rewrite labels.parquet and the summaries from the progress log (no API calls)
+    pace    where the time goes in label folders: seconds per proof, attempts, why attempts failed (no network)
 """
 from __future__ import annotations
 
@@ -53,6 +54,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
+import numpy as np
 import pandas as pd
 
 from markov_lean import judge as J
@@ -515,6 +517,45 @@ def status(out: str | Path) -> tuple[str, bool]:
     return f"{out}: {len(final)}/{len(ids)} proofs answered ({ok} ok)", len(final) == len(ids)
 
 
+def pace(out: str | Path) -> dict:
+    """Where the time goes in a label folder, from ``progress.jsonl`` (no network): proofs by status, seconds
+    per answered proof (median, p90), attempts, output tokens, and why rejected attempts were rejected
+    (a timeout or connection error, an HTTP 5xx, a cut-off answer, bad JSON)."""
+    recs = list(oj.read_progress(oj.RunPaths(out).progress).values())
+    by_status: dict[str, int] = {}
+    kinds: dict[str, int] = {}
+    for r in recs:
+        by_status[r["status"]] = by_status.get(r["status"], 0) + 1
+        tried = list(r.get("attempt_issues") or [])
+        if r["status"] == "server_error" and r.get("issue"):
+            tried.append(r["issue"])
+        for a in tried:
+            d = str(a.get("detail", "")).lower()
+            k = a.get("issue") or "?"
+            if k == "server_error":
+                k = ("timeout" if "timed out" in d or "timeout" in d else
+                     "http_5xx" if "http 5" in d else "connection" if "cannot reach" in d else "server_error")
+            kinds[k] = kinds.get(k, 0) + 1
+    ok = [r for r in recs if r["status"] == "ok"]
+    sec = np.array([float(r.get("seconds") or 0) for r in ok]) if ok else np.array([])
+    att = np.array([float(r.get("attempts") or 0) for r in recs]) if recs else np.array([])
+    tok = np.array([float(r.get("output_tokens") or 0) for r in ok]) if ok else np.array([])
+    q = lambda a, x: float(np.quantile(a, x)) if len(a) else float("nan")  # noqa: E731
+    return {"out": str(out), "proofs": len(recs), "by_status": by_status, "attempt_issues": kinds,
+            "seconds_median": q(sec, .5), "seconds_p90": q(sec, .9), "attempts_mean": float(att.mean()) if len(att) else float("nan"),
+            "output_tokens_median": q(tok, .5)}
+
+
+def pace_text(p: dict, workers: int = DEFAULT_WORKERS) -> str:
+    per_min = workers * 60 / p["seconds_median"] if p["seconds_median"] > 0 else float("nan")
+    iss = ", ".join(f"{k} {v}" for k, v in sorted(p["attempt_issues"].items(), key=lambda kv: -kv[1])) or "none"
+    st = ", ".join(f"{k} {v}" for k, v in sorted(p["by_status"].items(), key=lambda kv: -kv[1]))
+    return (f"{p['out']}: {p['proofs']} proofs ({st}); answered proofs take {p['seconds_median']:.0f} s median, "
+            f"{p['seconds_p90']:.0f} s p90, {p['attempts_mean']:.1f} attempts, {p['output_tokens_median']:.0f} "
+            f"output tokens; about {per_min:.1f} proofs/min at {workers} workers if latency is the limit; "
+            f"rejected attempts: {iss}")
+
+
 # --------------------------------------------------------------------------- benchmark
 
 
@@ -744,6 +785,9 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], NimClient] 
     es.add_argument("--rpm", type=float, default=DEFAULT_RPM)
     es.add_argument("--retries", type=int, default=3)
     es.add_argument("--json", action="store_true")
+    pc = sub.add_parser("pace", help="where the time goes in label folders (from progress.jsonl); no network")
+    pc.add_argument("--out", nargs="+", required=True, help="label folders (e.g. results/ai_vs_human_nim/<slug>/ai)")
+    pc.add_argument("--workers", type=int, default=DEFAULT_WORKERS, help="for the proofs/min line (default 8)")
     st = sub.add_parser("status", help="how much of a label folder's sample is answered; no network")
     st.add_argument("--out", required=True)
     st.add_argument("--check", action="store_true", help="exit 1 unless every proof has a final answer")
@@ -751,6 +795,10 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], NimClient] 
 
     if args.cmd == "export":
         oj.export(args.out, echo=echo)
+        return 0
+    if args.cmd == "pace":
+        for o in args.out:
+            echo(pace_text(pace(o), args.workers) if oj.RunPaths(o).progress.exists() else f"{o}: no progress.jsonl")
         return 0
     if args.cmd == "status":
         line, complete = status(args.out)
