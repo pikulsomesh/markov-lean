@@ -24,6 +24,7 @@ Inputs (each optional; a ``--<name>`` flag picks a folder instead of the search)
 | cases | ``scripts/case_extract.sh`` (+ ``switches``, ``case_study compare`` after the judges) | ``<results>/cases`` with ``<name>/summary.json`` |
 | pfr | ``scripts/pfr_extract.sh`` (+ ``switches``) | ``<results>/pfr`` with ``summary.json`` |
 | confound | ``python -m markov_lean.confound`` | ``<results>/review3/confound`` with ``summary.json`` (the headline coherence ratio) |
+| extras | ``scripts/claude_context_control.sh compare``, ``markov_lean.three_judges``, ``markov_lean.ai_human`` | ``<results>/context_control/claude/comparison.json``, ``<results>/three_judges/three_judges.json``, ``<results>/ai_human/ai_human.json`` (else ``ai_human_source/``), read for ``EXTRA_MACROS`` |
 
 Outputs in ``<paper>/figures/`` (what ``\\maybefigure`` and ``\\resultstable`` read):
 
@@ -326,6 +327,55 @@ CONFOUND_MACROS = [
 ]
 for _n, _k, _f, _w in CONFOUND_MACROS:
     MACROS[_n] = f"coherence at fixed goal similarity: {_w}"
+
+# Numbers from runs that write their own summary JSON under --results (paths relative to it, first that exists
+# wins): the judges' shuffled-order control (scripts/claude_context_control.sh compare), the judge agreement report
+# (markov_lean.three_judges) and the AI- vs human-written comparison (markov_lean.ai_human).  ``{main}`` in a key
+# is replaced by the file's own ``main_contrast``.  (macro, files, key, format, what it is)
+_CTL = ("context_control/claude/comparison.json",)
+_CTL_KEY = "judges.consensus.{main}."
+_THREE = ("three_judges/three_judges.json",)
+_AIH = ("ai_human/ai_human.json", "ai_human_source/ai_human.json")
+EXTRA_MACROS = [
+    ("resCtlProofs", _CTL, _CTL_KEY + "proofs_compared", "int", "judge-context control: proofs labelled in both orders"),
+    ("resCtlSteps", _CTL, _CTL_KEY + "steps_compared", "int", "judge-context control: steps labelled in both orders"),
+    ("resCtlOrdered", _CTL, _CTL_KEY + "conditions.ordered.ratio", "num2",
+     "judge-context control: consensus switch ratio rho with the steps shown in order"),
+    ("resCtlOrderedLo", _CTL, _CTL_KEY + "conditions.ordered.ratio_ci.0", "num2", "lower end of its 95% interval"),
+    ("resCtlOrderedHi", _CTL, _CTL_KEY + "conditions.ordered.ratio_ci.1", "num2", "upper end of its 95% interval"),
+    ("resCtlShuffled", _CTL, _CTL_KEY + "conditions.shuffled.ratio", "num2",
+     "judge-context control: the same with the steps shown in shuffled order, positions hidden"),
+    ("resCtlShuffledLo", _CTL, _CTL_KEY + "conditions.shuffled.ratio_ci.0", "num2", "lower end of its 95% interval"),
+    ("resCtlShuffledHi", _CTL, _CTL_KEY + "conditions.shuffled.ratio_ci.1", "num2", "upper end of its 95% interval"),
+    ("resCtlMatchedOrdered", _CTL, _CTL_KEY + "content_matched.ordered.matched_ratio", "num2",
+     "judge-context control: content-matched ratio, steps shown in order"),
+    ("resCtlMatchedShuffled", _CTL, _CTL_KEY + "content_matched.shuffled.matched_ratio", "num2",
+     "judge-context control: content-matched ratio, steps shown shuffled"),
+    ("resCtlMatchedShuffledLo", _CTL, _CTL_KEY + "content_matched.shuffled.matched_ratio_ci.0", "num2",
+     "lower end of its 95% interval"),
+    ("resCtlMatchedShuffledHi", _CTL, _CTL_KEY + "content_matched.shuffled.matched_ratio_ci.1", "num2",
+     "upper end of its 95% interval"),
+    ("resThreeFleiss", _THREE, "agreement.step.common.fleiss_kappa", "num2",
+     "Fleiss' kappa over every judge in the agreement report, step level"),
+    ("resThreeFleissLo", _THREE, "agreement.step.common.fleiss_kappa_ci95.0", "num2", "lower end of its 95% interval"),
+    ("resThreeFleissHi", _THREE, "agreement.step.common.fleiss_kappa_ci95.1", "num2", "upper end of its 95% interval"),
+    ("resThreeJudges", _THREE, "judges", "len", "number of judges in the agreement report"),
+]
+for _src, _tag in (("judge", "Judge"), ("premise_proxy", "Premise")):
+    _k = f"sources.{_src}.comparison."
+    EXTRA_MACROS += [
+        (f"resAIH{_tag}AI", _AIH, _k + "length_adjusted.ai.ratio", "num2",
+         f"AI-written projects, {_src} areas: switch rate over its shuffle expectation, length adjusted"),
+        (f"resAIH{_tag}Human", _AIH, _k + "length_adjusted.human.ratio", "num2", "the same for human-written projects"),
+        (f"resAIH{_tag}Diff", _AIH, _k + "length_adjusted.ratio_difference", "sgn3", "AI minus human ratio, length adjusted"),
+        (f"resAIH{_tag}DiffLo", _AIH, _k + "length_adjusted.ratio_difference_ci95.0", "sgn3",
+         "lower end of its 95% two-level bootstrap interval"),
+        (f"resAIH{_tag}DiffHi", _AIH, _k + "length_adjusted.ratio_difference_ci95.1", "sgn3", "upper end of that interval"),
+        (f"resAIH{_tag}P", _AIH, _k + "project_permutation.p_two_sided", "num2",
+         "exact project-label permutation p (two-sided), length adjusted"),
+    ]
+for _n, _f2, _k, _fm, _w in EXTRA_MACROS:
+    MACROS[_n] = _w
 
 
 # --------------------------------------------------------------------------- bookkeeping
@@ -1467,6 +1517,26 @@ def _build_confound(src: Sources, b: Build) -> None:
             b.macros[name] = (switch_macro_value(v, fmt), rel)
 
 
+def _build_extras(src: Sources, b: Build) -> None:
+    """Numbers read straight from the summary JSON of the control, agreement and AI-human runs."""
+    cache: dict[Path, dict] = {}
+    for name, files, key, fmt, _ in EXTRA_MACROS:
+        path = next((src.results / f for f in files if (src.results / f).exists()), None)
+        if path is None:
+            continue
+        if path not in cache:
+            cache[path] = _read_json(path)
+        d = cache[path]
+        v = _summary_value(d, key.replace("{main}", str(d.get("main_contrast", ""))))
+        if fmt == "len":
+            if isinstance(v, (list, tuple, dict)) and v:
+                b.macros[name] = (tex_int(len(v)), _rel(path, src.results.parent))
+            continue
+        if _finite(v):
+            val = tex_signed(float(v), 3, unit="").rstrip("~") if fmt == "sgn3" else switch_macro_value(v, fmt)
+            b.macros[name] = (val, _rel(path, src.results.parent))
+
+
 def build(src: Sources, *, main_condition: str = "auto", baseline: str = "lm", flow_areas: str = "auto",
           n_boot: int = 200, strict: bool = False) -> Build:
     """Make every figure, table and number the inputs allow, without writing anything."""
@@ -1494,6 +1564,7 @@ def build(src: Sources, *, main_condition: str = "auto", baseline: str = "lm", f
     guarded("accuracy", _build_accuracy, src, b)
     guarded("cases", _build_cases, src, b)
     guarded("confound", _build_confound, src, b)
+    guarded("extras", _build_extras, src, b)
     guarded("search", _build_search, src, b, data_rows, main_condition, baseline, n_boot)
 
     m = b.macros.get("resNumMacrostates", ("10", ""))[0]

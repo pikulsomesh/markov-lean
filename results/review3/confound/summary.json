@@ -1,0 +1,1723 @@
+{
+ "seed": 0,
+ "n_boot": 2000,
+ "n_perm": 2000,
+ "max_lag": 10,
+ "far_min": 3,
+ "notes": [],
+ "inputs": "Inputs: `/mnt/project-files/data/pilot3/judge_labels.parquet`, `/mnt/project-files/data/pilot3/sample_steps.parquet`, `/mnt/project-files/results/premise-switches/all_proofs/labels.parquet`, `/mnt/project-files/data/leandojo`. 128559 steps of 8423 pilot proofs; headline labels: consensus of claude-haiku-5-5 and claude-sonnet-5-5. Pairs of labelled steps of one proof up to 10 labelled positions apart; adjacent = lag 1, far = lag 3-10. 2000 bootstrap resamples over proofs, 2000 stratified permutations, seed 0.",
+ "matched": {
+  "consensus": {
+   "n_adjacent": 83269,
+   "n_far": 357149,
+   "n_adjacent_matched": 39458,
+   "coverage": 0.47386182132606375,
+   "n_proofs_matched": 6577,
+   "adjacent_rate": 0.12174970855086421,
+   "far_rate_matched": 0.147446349325164,
+   "ratio_wp": 0.8257220955831813,
+   "ratio_pooled": 0.7826029291699664,
+   "ratio_wp_ci": [
+    0.8040365998362247,
+    0.8487150419978452
+   ],
+   "ratio_wp_se": 0.011300216215987863,
+   "ratio_pooled_ci": [
+    0.7505087287885571,
+    0.8147155540698505
+   ],
+   "mh_observed": 4804.0,
+   "mh_expected": 5414.957527722048,
+   "mh_z": -15.871043456845282,
+   "mh_p_one_sided": 5.027756924200145e-57,
+   "mh_p_two_sided": 1.005551384840029e-56
+  },
+  "consensus@coarse": {
+   "n_adjacent": 83269,
+   "n_far": 357149,
+   "n_adjacent_matched": 52169,
+   "coverage": 0.6265116670069294,
+   "n_proofs_matched": 6969,
+   "adjacent_rate": 0.11591174835630355,
+   "far_rate_matched": 0.14144062318873687,
+   "ratio_wp": 0.8195081847287405,
+   "ratio_pooled": 0.7706050586703233,
+   "ratio_wp_ci": [
+    0.7979508102539992,
+    0.8411271778090824
+   ],
+   "ratio_wp_se": 0.010995717521742143,
+   "ratio_pooled_ci": [
+    0.7391814314330742,
+    0.8024697652309289
+   ],
+   "mh_observed": 6047.0,
+   "mh_expected": 6894.439002030549,
+   "mh_z": -18.812420446236754,
+   "mh_p_one_sided": 2.987327168725183e-79,
+   "mh_p_two_sided": 5.974654337450365e-79
+  },
+  "consensus@jaccard": {
+   "n_adjacent": 83269,
+   "n_far": 357149,
+   "n_adjacent_matched": 46802,
+   "coverage": 0.5620579087055206,
+   "n_proofs_matched": 6897,
+   "adjacent_rate": 0.12134096833468655,
+   "far_rate_matched": 0.13810642544240695,
+   "ratio_wp": 0.8786048002182787,
+   "ratio_pooled": 0.8715630523097084,
+   "ratio_wp_ci": [
+    0.8566459461555783,
+    0.9000394448327346
+   ],
+   "ratio_wp_se": 0.011115034285732175,
+   "ratio_pooled_ci": [
+    0.8353898395353002,
+    0.910309389558782
+   ],
+   "mh_observed": 5679.0,
+   "mh_expected": 6154.36637446205,
+   "mh_z": -11.587516937662505,
+   "mh_p_one_sided": 2.383768753458083e-31,
+   "mh_p_two_sided": 4.767537506916166e-31
+  },
+  "consensus@all3": {
+   "n_adjacent": 83269,
+   "n_far": 357149,
+   "n_adjacent_matched": 37075,
+   "coverage": 0.44524372815813806,
+   "n_proofs_matched": 6578,
+   "adjacent_rate": 0.12879298718813217,
+   "far_rate_matched": 0.1436496064775014,
+   "ratio_wp": 0.8965773756456749,
+   "ratio_pooled": 0.8865243502771706,
+   "ratio_wp_ci": [
+    0.8739026381478291,
+    0.9192729848552399
+   ],
+   "ratio_wp_se": 0.01178670129825896,
+   "ratio_pooled_ci": [
+    0.850748586715528,
+    0.9240246450772632
+   ],
+   "mh_observed": 4775.0,
+   "mh_expected": 5108.232950602045,
+   "mh_z": -9.166133302049401,
+   "mh_p_one_sided": 2.451452462559617e-20,
+   "mh_p_two_sided": 4.902904925119234e-20
+  },
+  "real_moves:structural": {
+   "n_adjacent": 41207,
+   "n_far": 357149,
+   "n_adjacent_matched": 16874,
+   "coverage": 0.40949353265221927,
+   "n_proofs_matched": 5385,
+   "adjacent_rate": 0.1271779068389238,
+   "far_rate_matched": 0.14364762674464399,
+   "ratio_wp": 0.8853463835152828,
+   "ratio_pooled": 0.9504772142247696,
+   "ratio_wp_ci": [
+    0.8516494005458307,
+    0.9201616061253302
+   ],
+   "ratio_wp_se": 0.017380863544483656,
+   "ratio_pooled_ci": [
+    0.9033509354850497,
+    1.003247183407901
+   ],
+   "mh_observed": 2146.0,
+   "mh_expected": 2330.359118266827,
+   "mh_z": -7.307909007129059,
+   "mh_p_one_sided": 1.3566571011709694e-13,
+   "mh_p_two_sided": 2.713314202341939e-13
+  },
+  "real_moves:structural_core": {
+   "n_adjacent": 25067,
+   "n_far": 357149,
+   "n_adjacent_matched": 9480,
+   "coverage": 0.3781864602864324,
+   "n_proofs_matched": 4104,
+   "adjacent_rate": 0.14251054852320674,
+   "far_rate_matched": 0.1525460589958295,
+   "ratio_wp": 0.9342132432743012,
+   "ratio_pooled": 1.1105546420728796,
+   "ratio_wp_ci": [
+    0.8878525173033728,
+    0.9831832096432067
+   ],
+   "ratio_wp_se": 0.023832798044476536,
+   "ratio_pooled_ci": [
+    1.0380529378844872,
+    1.1877964348171621
+   ],
+   "mh_observed": 1351.0,
+   "mh_expected": 1416.2526664261532,
+   "mh_z": -3.313073980241221,
+   "mh_p_one_sided": 0.0004613828401167781,
+   "mh_p_two_sided": 0.0009227656802335562
+  },
+  "real_moves:low_jaccard": {
+   "n_adjacent": 16811,
+   "n_far": 357149,
+   "n_adjacent_matched": 11674,
+   "coverage": 0.694426268514663,
+   "n_proofs_matched": 4397,
+   "adjacent_rate": 0.2319684769573411,
+   "far_rate_matched": 0.24369507024149137,
+   "ratio_wp": 0.9518800553801531,
+   "ratio_pooled": 0.9046649152421131,
+   "ratio_wp_ci": [
+    0.9252378135384719,
+    0.9793905983225096
+   ],
+   "ratio_wp_se": 0.013754347499187079,
+   "ratio_pooled_ci": [
+    0.870445223025501,
+    0.9410638610090545
+   ],
+   "mh_observed": 2708.0,
+   "mh_expected": 2805.597838786566,
+   "mh_z": -3.707609432395498,
+   "mh_p_one_sided": 0.00010461250627110502,
+   "mh_p_two_sided": 0.00020922501254221003
+  },
+  "real_moves:structural_low_jaccard": {
+   "n_adjacent": 7229,
+   "n_far": 357149,
+   "n_adjacent_matched": 4571,
+   "coverage": 0.6323142896666205,
+   "n_proofs_matched": 2606,
+   "adjacent_rate": 0.23495952745569898,
+   "far_rate_matched": 0.2585555024134768,
+   "ratio_wp": 0.9087392272161217,
+   "ratio_pooled": 0.913851579429427,
+   "ratio_wp_ci": [
+    0.8686662881363507,
+    0.9499295272018458
+   ],
+   "ratio_wp_se": 0.020472086882305254,
+   "ratio_pooled_ci": [
+    0.8653434694057806,
+    0.9683492857380557
+   ],
+   "mh_observed": 1074.0,
+   "mh_expected": 1150.9276622069724,
+   "mh_z": -4.476250171018481,
+   "mh_p_one_sided": 3.7982732834736806e-06,
+   "mh_p_two_sided": 7.596546566947361e-06
+  },
+  "real_moves:goal_count_change": {
+   "n_adjacent": 1337,
+   "n_far": 357149,
+   "n_adjacent_matched": 644,
+   "coverage": 0.4816753926701571,
+   "n_proofs_matched": 368,
+   "adjacent_rate": 0.10403726708074534,
+   "far_rate_matched": 0.12692497839889946,
+   "ratio_wp": 0.8196752789965212,
+   "ratio_pooled": 0.7142714468244311,
+   "ratio_wp_ci": [
+    0.6275956057375002,
+    1.0380109730785223
+   ],
+   "ratio_wp_se": 0.10465128655871121,
+   "ratio_pooled_ci": [
+    0.5528396598750196,
+    0.8733112127831555
+   ],
+   "mh_observed": 67.0,
+   "mh_expected": 76.67259189637925,
+   "mh_z": -1.9525352886644725,
+   "mh_p_one_sided": 0.02543734276523705,
+   "mh_p_two_sided": 0.0508746855304741
+  },
+  "real_moves:not_structural": {
+   "n_adjacent": 42062,
+   "n_far": 357149,
+   "n_adjacent_matched": 20201,
+   "coverage": 0.480267224573249,
+   "n_proofs_matched": 5709,
+   "adjacent_rate": 0.13014207217464482,
+   "far_rate_matched": 0.143651260158618,
+   "ratio_wp": 0.9059584442972759,
+   "ratio_pooled": 0.8277373153242302,
+   "ratio_wp_ci": [
+    0.8761918861019401,
+    0.9357866814979998
+   ],
+   "ratio_wp_se": 0.015242165381073513,
+   "ratio_pooled_ci": [
+    0.7927767607579796,
+    0.8650245052152535
+   ],
+   "mh_observed": 2629.0,
+   "mh_expected": 2797.71818208894,
+   "mh_z": -6.193232100248091,
+   "mh_p_one_sided": 2.947141642679735e-10,
+   "mh_p_two_sided": 5.89428328535947e-10
+  },
+  "haiku": {
+   "n_adjacent": 117046,
+   "n_far": 571015,
+   "n_adjacent_matched": 61276,
+   "coverage": 0.5235206670881534,
+   "n_proofs_matched": 8131,
+   "adjacent_rate": 0.22357856256935832,
+   "far_rate_matched": 0.27758803712433927,
+   "ratio_wp": 0.8054329894238611,
+   "ratio_pooled": 0.750817618822724,
+   "ratio_wp_ci": [
+    0.7921300114655992,
+    0.8188953784258922
+   ],
+   "ratio_wp_se": 0.0069871088125108335,
+   "ratio_pooled_ci": [
+    0.7345032728981553,
+    0.76839156875428
+   ],
+   "mh_observed": 13700.0,
+   "mh_expected": 15721.950821445638,
+   "mh_z": -30.74475510256104,
+   "mh_p_one_sided": 7.185054383534868e-208,
+   "mh_p_two_sided": 1.4370108767069736e-207
+  },
+  "haiku@all3": {
+   "n_adjacent": 117046,
+   "n_far": 571015,
+   "n_adjacent_matched": 57031,
+   "coverage": 0.4872528749380585,
+   "n_proofs_matched": 8133,
+   "adjacent_rate": 0.2280514106363206,
+   "far_rate_matched": 0.2694678383148851,
+   "ratio_wp": 0.846302891144406,
+   "ratio_pooled": 0.7955953301662166,
+   "ratio_wp_ci": [
+    0.832438445672769,
+    0.8600754130789998
+   ],
+   "ratio_wp_se": 0.007164718357023582,
+   "ratio_pooled_ci": [
+    0.7775989179196616,
+    0.8150136273543759
+   ],
+   "mh_observed": 13006.0,
+   "mh_expected": 14462.0455063892,
+   "mh_z": -23.309773219700247,
+   "mh_p_one_sided": 1.764388317138034e-120,
+   "mh_p_two_sided": 3.528776634276068e-120
+  },
+  "sonnet": {
+   "n_adjacent": 117047,
+   "n_far": 571023,
+   "n_adjacent_matched": 61277,
+   "coverage": 0.5235247379257905,
+   "n_proofs_matched": 8131,
+   "adjacent_rate": 0.20322470094815348,
+   "far_rate_matched": 0.24548721073685442,
+   "ratio_wp": 0.8278423154434571,
+   "ratio_pooled": 0.7183057703741026,
+   "ratio_wp_ci": [
+    0.8125762542630038,
+    0.8429691863673804
+   ],
+   "ratio_wp_se": 0.007876256534768672,
+   "ratio_pooled_ci": [
+    0.7008639475138867,
+    0.7383411423449461
+   ],
+   "mh_observed": 12453.0,
+   "mh_expected": 14059.133049249034,
+   "mh_z": -25.616764557495145,
+   "mh_p_one_sided": 4.962063245569209e-145,
+   "mh_p_two_sided": 9.924126491138418e-145
+  },
+  "sonnet@all3": {
+   "n_adjacent": 117047,
+   "n_far": 571023,
+   "n_adjacent_matched": 57031,
+   "coverage": 0.4872487120558408,
+   "n_proofs_matched": 8133,
+   "adjacent_rate": 0.20923708158720697,
+   "far_rate_matched": 0.2417797972299265,
+   "ratio_wp": 0.8654034951821378,
+   "ratio_pooled": 0.7795462879148369,
+   "ratio_wp_ci": [
+    0.8503023785781052,
+    0.8809023222932761
+   ],
+   "ratio_wp_se": 0.007761134411022592,
+   "ratio_pooled_ci": [
+    0.7590276910360544,
+    0.7984115060273157
+   ],
+   "mh_observed": 11933.0,
+   "mh_expected": 13046.903580276628,
+   "mh_z": -18.833059020354288,
+   "mh_p_one_sided": 2.0234706662377505e-79,
+   "mh_p_two_sided": 4.046941332475501e-79
+  },
+  "length 2-7": {
+   "n_adjacent": 8735,
+   "n_far": 10334,
+   "n_adjacent_matched": 1927,
+   "coverage": 0.2206067544361763,
+   "n_proofs_matched": 1042,
+   "adjacent_rate": 0.18785677218474311,
+   "far_rate_matched": 0.23173655900692744,
+   "ratio_wp": 0.8106479745352886,
+   "ratio_pooled": 0.7874450989271923,
+   "ratio_wp_ci": [
+    0.7422998134249419,
+    0.8773935728054197
+   ],
+   "ratio_wp_se": 0.035231232514826474,
+   "ratio_pooled_ci": [
+    0.7201303514097814,
+    0.8734484226867396
+   ],
+   "mh_observed": 362.0,
+   "mh_expected": 407.849531024531,
+   "mh_z": -5.100090461020956,
+   "mh_p_one_sided": 1.697455938703811e-07,
+   "mh_p_two_sided": 3.394911877407622e-07
+  },
+  "length 8-15": {
+   "n_adjacent": 39384,
+   "n_far": 134783,
+   "n_adjacent_matched": 16544,
+   "coverage": 0.42006906357911844,
+   "n_proofs_matched": 3963,
+   "adjacent_rate": 0.10741054158607351,
+   "far_rate_matched": 0.12650653232545384,
+   "ratio_wp": 0.8490513462952766,
+   "ratio_pooled": 0.8171783610472857,
+   "ratio_wp_ci": [
+    0.8160719819874453,
+    0.8837969401873067
+   ],
+   "ratio_wp_se": 0.017408433542246176,
+   "ratio_pooled_ci": [
+    0.7796774395562057,
+    0.8573385952477938
+   ],
+   "mh_observed": 1777.0,
+   "mh_expected": 1970.8822561786528,
+   "mh_z": -8.721765495571399,
+   "mh_p_one_sided": 1.3694856442572645e-18,
+   "mh_p_two_sided": 2.738971288514529e-18
+  },
+  "length 16-31": {
+   "n_adjacent": 26314,
+   "n_far": 151772,
+   "n_adjacent_matched": 14800,
+   "coverage": 0.5624382458007144,
+   "n_proofs_matched": 1335,
+   "adjacent_rate": 0.12972972972972974,
+   "far_rate_matched": 0.15958009528125267,
+   "ratio_wp": 0.8129443054980446,
+   "ratio_pooled": 0.7611758275762947,
+   "ratio_wp_ci": [
+    0.779095953281711,
+    0.8479941400612603
+   ],
+   "ratio_wp_se": 0.01782574320443899,
+   "ratio_pooled_ci": [
+    0.7149025826240903,
+    0.8044358394232763
+   ],
+   "mh_observed": 1920.0,
+   "mh_expected": 2184.3635443525336,
+   "mh_z": -10.484092187493806,
+   "mh_p_one_sided": 5.11113076747644e-26,
+   "mh_p_two_sided": 1.022226153495288e-25
+  },
+  "length 32+": {
+   "n_adjacent": 8836,
+   "n_far": 60260,
+   "n_adjacent_matched": 6187,
+   "coverage": 0.7002037120869171,
+   "n_proofs_matched": 237,
+   "adjacent_rate": 0.1204137708097624,
+   "far_rate_matched": 0.148161018508344,
+   "ratio_wp": 0.81272234776775,
+   "ratio_pooled": 0.7327224172167229,
+   "ratio_wp_ci": [
+    0.7514471078004552,
+    0.8814028362923017
+   ],
+   "ratio_wp_se": 0.03240103046415489,
+   "ratio_pooled_ci": [
+    0.6510579959754068,
+    0.8309252456554004
+   ],
+   "mh_observed": 745.0,
+   "mh_expected": 851.8621961663315,
+   "mh_z": -6.490651471968578,
+   "mh_p_one_sided": 4.273299412385942e-11,
+   "mh_p_two_sided": 8.546598824771884e-11
+  },
+  "control:tactic": {
+   "n_adjacent": 83269,
+   "n_far": 357149,
+   "n_adjacent_matched": 39458,
+   "coverage": 0.47386182132606375,
+   "n_proofs_matched": 6577,
+   "adjacent_rate": 0.806249683207461,
+   "far_rate_matched": 0.8203565302394358,
+   "ratio_wp": 0.9828040047077369,
+   "ratio_pooled": 1.018626215861912,
+   "ratio_wp_ci": [
+    0.9762437188933576,
+    0.989505223306799
+   ],
+   "ratio_wp_se": 0.003399920676579236,
+   "ratio_pooled_ci": [
+    1.01009874487688,
+    1.026226849827361
+   ],
+   "mh_observed": 31813.0,
+   "mh_expected": 32057.4752682492,
+   "mh_z": -4.348009443646913,
+   "mh_p_one_sided": 6.868934518007211e-06,
+   "mh_p_two_sided": 1.3737869036014423e-05
+  },
+  "control:tactic@all3": {
+   "n_adjacent": 83269,
+   "n_far": 357149,
+   "n_adjacent_matched": 37075,
+   "coverage": 0.44524372815813806,
+   "n_proofs_matched": 6578,
+   "adjacent_rate": 0.8134861766689143,
+   "far_rate_matched": 0.8213204642533346,
+   "ratio_wp": 0.990461351049444,
+   "ratio_pooled": 1.027647589367675,
+   "ratio_wp_ci": [
+    0.9836865780178768,
+    0.9971806878110386
+   ],
+   "ratio_wp_se": 0.0034543184728818305,
+   "ratio_pooled_ci": [
+    1.0191576519365224,
+    1.0348197960244538
+   ],
+   "mh_observed": 30160.0,
+   "mh_expected": 30178.22080276562,
+   "mh_z": -0.33949760001772944,
+   "mh_p_one_sided": 0.36711745237718624,
+   "mh_p_two_sided": 0.7342349047543725
+  },
+  "control:classifier": {
+   "n_adjacent": 83269,
+   "n_far": 357149,
+   "n_adjacent_matched": 39458,
+   "coverage": 0.47386182132606375,
+   "n_proofs_matched": 6577,
+   "adjacent_rate": 0.07653707739875311,
+   "far_rate_matched": 0.07815535578302633,
+   "ratio_wp": 0.979294082049017,
+   "ratio_pooled": 1.0945323995325678,
+   "ratio_wp_ci": [
+    0.9498696602210832,
+    1.0097412343163281
+   ],
+   "ratio_wp_se": 0.015189964197229932,
+   "ratio_pooled_ci": [
+    1.0479487166372141,
+    1.1497823550820736
+   ],
+   "mh_observed": 3020.0,
+   "mh_expected": 3073.220427702796,
+   "mh_z": -2.0071518302749105,
+   "mh_p_one_sided": 0.022366749422452228,
+   "mh_p_two_sided": 0.044733498844904455
+  },
+  "control:classifier@all3": {
+   "n_adjacent": 83269,
+   "n_far": 357149,
+   "n_adjacent_matched": 37075,
+   "coverage": 0.44524372815813806,
+   "n_proofs_matched": 6578,
+   "adjacent_rate": 0.07759946055293325,
+   "far_rate_matched": 0.08112059353885034,
+   "ratio_wp": 0.9565938458742814,
+   "ratio_pooled": 1.0902421666997641,
+   "ratio_wp_ci": [
+    0.9274901726467418,
+    0.9887378883548125
+   ],
+   "ratio_wp_se": 0.015442776543334528,
+   "ratio_pooled_ci": [
+    1.038163872768923,
+    1.1474436514583919
+   ],
+   "mh_observed": 2877.0,
+   "mh_expected": 2951.540369995894,
+   "mh_z": -2.837495551931896,
+   "mh_p_one_sided": 0.0022734490170534805,
+   "mh_p_two_sided": 0.004546898034106961
+  },
+  "premise_pilot": {
+   "n_adjacent": 30898,
+   "n_far": 73441,
+   "n_adjacent_matched": 9201,
+   "coverage": 0.29778626448313805,
+   "n_proofs_matched": 2657,
+   "adjacent_rate": 0.48483860449951094,
+   "far_rate_matched": 0.4865299234823958,
+   "ratio_wp": 0.9965237102565468,
+   "ratio_pooled": 0.9821120731803968,
+   "ratio_wp_ci": [
+    0.9739795646706576,
+    1.0193740389116446
+   ],
+   "ratio_wp_se": 0.011417572336233847,
+   "ratio_pooled_ci": [
+    0.9483428628212831,
+    1.0172025078713653
+   ],
+   "mh_observed": 4461.0,
+   "mh_expected": 4465.8445602852535,
+   "mh_z": -0.16818118646956834,
+   "mh_p_one_sided": 0.4332203705742662,
+   "mh_p_two_sided": 0.8664407411485324
+  },
+  "premise_leandojo": {
+   "n_adjacent": 46048,
+   "n_far": 77903,
+   "n_adjacent_matched": 9750,
+   "coverage": 0.21173558026407227,
+   "n_proofs_matched": 3043,
+   "adjacent_rate": 0.4846153846153846,
+   "far_rate_matched": 0.4813560409845353,
+   "ratio_wp": 1.0067711700972586,
+   "ratio_pooled": 0.9486611674102686,
+   "ratio_wp_ci": [
+    0.9875210930251748,
+    1.028450480441057
+   ],
+   "ratio_wp_se": 0.010753049468880735,
+   "ratio_pooled_ci": [
+    0.918453475066245,
+    0.9820461224255348
+   ],
+   "mh_observed": 4725.0,
+   "mh_expected": 4713.100793925192,
+   "mh_z": 0.40035771021757416,
+   "mh_p_one_sided": 0.6555534661754596,
+   "mh_p_two_sided": 0.6888930676490809
+  },
+  "premise_leandojo@all3": {
+   "n_adjacent": 46048,
+   "n_far": 77903,
+   "n_adjacent_matched": 9437,
+   "coverage": 0.2049383252258513,
+   "n_proofs_matched": 3129,
+   "adjacent_rate": 0.4903041220726926,
+   "far_rate_matched": 0.4822299265786359,
+   "ratio_wp": 1.0167434558683286,
+   "ratio_pooled": 0.9889311702249188,
+   "ratio_wp_ci": [
+    0.9963939630627621,
+    1.0389970810811535
+   ],
+   "ratio_wp_se": 0.011173703132400679,
+   "ratio_pooled_ci": [
+    0.956201641820746,
+    1.023606604560605
+   ],
+   "mh_observed": 4627.0,
+   "mh_expected": 4595.669020183609,
+   "mh_z": 1.0765498038739265,
+   "mh_p_one_sided": 0.8591592801867012,
+   "mh_p_two_sided": 0.28168143962659753
+  }
+ },
+ "seconds": 1119.7713994979858,
+ "bins": [
+  {
+   "bin": "[0.00, 0.25)",
+   "n_adjacent": 16811,
+   "n_far": 176309,
+   "n_adjacent_matched": 13239,
+   "coverage": 0.7875200761406222,
+   "n_proofs_matched": 4734,
+   "adjacent_rate": 0.22494146083541053,
+   "far_rate_matched": 0.23932592787730458,
+   "ratio_wp": 0.9398959102781854,
+   "ratio_pooled": 0.9025167118287112,
+   "naive_switch_share": 0.21533519719231456,
+   "naive_shuffle": 0.20127239499552352,
+   "naive_ratio": 1.0698695029544605,
+   "ratio_wp_ci": [
+    0.9151301177122462,
+    0.966503946297998
+   ],
+   "ratio_wp_se": 0.012805079360916903,
+   "ratio_pooled_ci": [
+    0.8682916133215285,
+    0.9357611339457031
+   ],
+   "naive_ratio_ci": [
+    1.0447909710500933,
+    1.0960322145513912
+   ],
+   "mh_observed": 2978.0,
+   "mh_expected": 3121.5783336945433,
+   "mh_z": -5.00146720634316,
+   "mh_p_one_sided": 2.844782299574459e-07,
+   "mh_p_two_sided": 5.689564599148918e-07,
+   "perm_p": 0.0004997501249375312
+  },
+  {
+   "bin": "[0.25, 0.50)",
+   "n_adjacent": 17544,
+   "n_far": 97986,
+   "n_adjacent_matched": 11083,
+   "coverage": 0.6317259461924305,
+   "n_proofs_matched": 4382,
+   "adjacent_rate": 0.11125146620951006,
+   "far_rate_matched": 0.13418671938380072,
+   "ratio_wp": 0.8290795595897141,
+   "ratio_pooled": 0.8057589993167276,
+   "naive_switch_share": 0.11103511171910625,
+   "naive_shuffle": 0.16346657061460845,
+   "naive_ratio": 0.6792527138829169,
+   "ratio_wp_ci": [
+    0.7875472462837871,
+    0.8717709260929872
+   ],
+   "ratio_wp_se": 0.0218331717496697,
+   "ratio_pooled_ci": [
+    0.7556268401361818,
+    0.8568274717826618
+   ],
+   "naive_ratio_ci": [
+    0.6538002844050875,
+    0.7068463018969897
+   ],
+   "mh_observed": 1233.0,
+   "mh_expected": 1399.5269208532154,
+   "mh_z": -8.312773220204935,
+   "mh_p_one_sided": 4.674553933804004e-17,
+   "mh_p_two_sided": 9.349107867608008e-17,
+   "perm_p": 0.0004997501249375312
+  },
+  {
+   "bin": "[0.50, 0.75)",
+   "n_adjacent": 17187,
+   "n_far": 44038,
+   "n_adjacent_matched": 8484,
+   "coverage": 0.49362890556816197,
+   "n_proofs_matched": 3449,
+   "adjacent_rate": 0.06188118811881188,
+   "far_rate_matched": 0.07749067787679785,
+   "ratio_wp": 0.7985629989867498,
+   "ratio_pooled": 0.8015397395900207,
+   "naive_switch_share": 0.06749287251992785,
+   "naive_shuffle": 0.15411807346940892,
+   "naive_ratio": 0.4379296405708354,
+   "ratio_wp_ci": [
+    0.732674543831647,
+    0.8688425340598608
+   ],
+   "ratio_wp_se": 0.035091880900017275,
+   "ratio_pooled_ci": [
+    0.7330951269979705,
+    0.8808386456541498
+   ],
+   "naive_ratio_ci": [
+    0.4146597089744922,
+    0.46152671667785927
+   ],
+   "mh_observed": 525.0,
+   "mh_expected": 596.8305341891122,
+   "mh_z": -5.409431486463805,
+   "mh_p_one_sided": 3.1612566213726424e-08,
+   "mh_p_two_sided": 6.322513242745285e-08,
+   "perm_p": 0.0004997501249375312
+  },
+  {
+   "bin": "[0.75, 1.00)",
+   "n_adjacent": 9780,
+   "n_far": 13596,
+   "n_adjacent_matched": 4111,
+   "coverage": 0.4203476482617587,
+   "n_proofs_matched": 1833,
+   "adjacent_rate": 0.02894672828995378,
+   "far_rate_matched": 0.047483467256636804,
+   "ratio_wp": 0.6096169880245608,
+   "ratio_pooled": 0.7690702089770513,
+   "naive_switch_share": 0.0425357873210634,
+   "naive_shuffle": 0.13766371757777893,
+   "naive_ratio": 0.30898328237453715,
+   "ratio_wp_ci": [
+    0.4975817299605461,
+    0.7456402594364054
+   ],
+   "ratio_wp_se": 0.06289535860002149,
+   "ratio_pooled_ci": [
+    0.6540827601026076,
+    0.9020396033812705
+   ],
+   "naive_ratio_ci": [
+    0.2778888368467285,
+    0.33884082291612233
+   ],
+   "mh_observed": 119.0,
+   "mh_expected": 153.37404865990325,
+   "mh_z": -4.8341126262891825,
+   "mh_p_one_sided": 6.687042837751308e-07,
+   "mh_p_two_sided": 1.3374085675502616e-06,
+   "perm_p": 0.0004997501249375312
+  },
+  {
+   "bin": "identical target",
+   "n_adjacent": 21947,
+   "n_far": 25220,
+   "n_adjacent_matched": 9885,
+   "coverage": 0.4504032441791589,
+   "n_proofs_matched": 2646,
+   "adjacent_rate": 0.08335862417804754,
+   "far_rate_matched": 0.09665089615158767,
+   "ratio_wp": 0.8624713013245892,
+   "ratio_pooled": 0.9679624486515531,
+   "naive_switch_share": 0.08771130450631066,
+   "naive_shuffle": 0.16437862381953722,
+   "naive_ratio": 0.5335931307139081,
+   "ratio_wp_ci": [
+    0.7868330810987542,
+    0.9473714520010862
+   ],
+   "ratio_wp_se": 0.04164750113548054,
+   "ratio_pooled_ci": [
+    0.8373883021248463,
+    1.1170403114933118
+   ],
+   "naive_ratio_ci": [
+    0.5108427774905256,
+    0.5580948966778535
+   ],
+   "mh_observed": 824.0,
+   "mh_expected": 883.0565370652757,
+   "mh_z": -3.8884282848076097,
+   "mh_p_one_sided": 5.0447736401836706e-05,
+   "mh_p_two_sided": 0.00010089547280367341,
+   "perm_p": 0.0009995002498750624
+  }
+ ],
+ "permutation": {
+  "consensus": {
+   "n_perm": 2000,
+   "observed": 0.8257220955831813,
+   "null_mean": 0.9997726775463913,
+   "null_q": [
+    0.9772700851124891,
+    1.022325139015612
+   ],
+   "p_one_sided": 0.0004997501249375312
+  },
+  "consensus@all3": {
+   "n_perm": 2000,
+   "observed": 0.8965773756456749,
+   "null_mean": 1.0000453888685679,
+   "null_q": [
+    0.9765456817566167,
+    1.0239165138872781
+   ],
+   "p_one_sided": 0.0004997501249375312
+  },
+  "bin [0.00, 0.25)": {
+   "n_perm": 2000,
+   "observed": 0.9398959102781854,
+   "null_mean": 1.0000220935862878,
+   "null_q": [
+    0.9775009540022412,
+    1.023980232986814
+   ],
+   "p_one_sided": 0.0004997501249375312
+  },
+  "bin [0.25, 0.50)": {
+   "n_perm": 2000,
+   "observed": 0.8290795595897141,
+   "null_mean": 0.9992175724550477,
+   "null_q": [
+    0.9594390227999834,
+    1.0445451473090448
+   ],
+   "p_one_sided": 0.0004997501249375312
+  },
+  "bin [0.50, 0.75)": {
+   "n_perm": 2000,
+   "observed": 0.7985629989867498,
+   "null_mean": 1.0007834454007358,
+   "null_q": [
+    0.9195940642750832,
+    1.088551591784587
+   ],
+   "p_one_sided": 0.0004997501249375312
+  },
+  "bin [0.75, 1.00)": {
+   "n_perm": 2000,
+   "observed": 0.6096169880245608,
+   "null_mean": 1.003050413063213,
+   "null_q": [
+    0.82922303212887,
+    1.2106724867057972
+   ],
+   "p_one_sided": 0.0004997501249375312
+  },
+  "bin identical target": {
+   "n_perm": 2000,
+   "observed": 0.8624713013245892,
+   "null_mean": 1.0021002895286895,
+   "null_q": [
+    0.9145063642401299,
+    1.100080099311926
+   ],
+   "p_one_sided": 0.0009995002498750624
+  }
+ },
+ "folders": [
+  {
+   "folder": "Analysis",
+   "n_adjacent": 11343,
+   "n_far": 47491,
+   "n_adjacent_matched": 5604,
+   "coverage": 0.49404919333509656,
+   "n_proofs_matched": 921,
+   "adjacent_rate": 0.22751605995717344,
+   "far_rate_matched": 0.2685988805140335,
+   "ratio_wp": 0.8470476850899846,
+   "ratio_pooled": 0.8166999216586059,
+   "ratio_wp_ci": [
+    0.8066219067355875,
+    0.8903089500733528
+   ],
+   "ratio_wp_se": 0.021465095195185697,
+   "ratio_pooled_ci": [
+    0.7609196636925806,
+    0.8745361525959002
+   ],
+   "mh_observed": 1275.0,
+   "mh_expected": 1400.5378570293278,
+   "mh_z": -6.599270359469811,
+   "mh_p_one_sided": 2.065931088640786e-11,
+   "mh_p_two_sided": 4.131862177281572e-11,
+   "lofo_ratio": 0.8182790081291386,
+   "lofo_ci": [
+    0.7944968490222193,
+    0.8430365076521058
+   ],
+   "holm": 3.5120828506893365e-10
+  },
+  {
+   "folder": "MeasureTheory",
+   "n_adjacent": 10607,
+   "n_far": 49269,
+   "n_adjacent_matched": 5394,
+   "coverage": 0.5085321014424437,
+   "n_proofs_matched": 770,
+   "adjacent_rate": 0.19039673711531332,
+   "far_rate_matched": 0.23101780863267385,
+   "ratio_wp": 0.8241647613325368,
+   "ratio_pooled": 0.7795912474257403,
+   "ratio_wp_ci": [
+    0.7720475805044263,
+    0.8796165658187516
+   ],
+   "ratio_wp_se": 0.02729853373012489,
+   "ratio_pooled_ci": [
+    0.7218697229014885,
+    0.8394376409159282
+   ],
+   "mh_observed": 1027.0,
+   "mh_expected": 1164.8374457376349,
+   "mh_z": -7.584538360864003,
+   "mh_p_one_sided": 1.6683647062860398e-14,
+   "mh_p_two_sided": 3.3367294125720796e-14,
+   "lofo_ratio": 0.8261465669061572,
+   "lofo_ci": [
+    0.802864971671461,
+    0.8503468911829685
+   ],
+   "holm": 3.0030564713148715e-13
+  },
+  {
+   "folder": "RingTheory",
+   "n_adjacent": 7652,
+   "n_far": 33672,
+   "n_adjacent_matched": 3415,
+   "coverage": 0.44628855201254575,
+   "n_proofs_matched": 589,
+   "adjacent_rate": 0.07818448023426061,
+   "far_rate_matched": 0.09106852710077791,
+   "ratio_wp": 0.8585236055013868,
+   "ratio_pooled": 0.8726711910672799,
+   "ratio_wp_ci": [
+    0.7683302986981714,
+    0.9728034641509472
+   ],
+   "ratio_wp_se": 0.05001086392021285,
+   "ratio_pooled_ci": [
+    0.736357803222757,
+    1.053701401539838
+   ],
+   "mh_observed": 267.0,
+   "mh_expected": 294.00645083350514,
+   "mh_z": -2.994933298702863,
+   "mh_p_one_sided": 0.0013725243125626823,
+   "mh_p_two_sided": 0.0027450486251253646,
+   "lofo_ratio": 0.8238696622473273,
+   "lofo_ci": [
+    0.8010368135608509,
+    0.846521116522325
+   ],
+   "holm": 0.01235271881306414
+  },
+  {
+   "folder": "Data",
+   "n_adjacent": 6311,
+   "n_far": 22963,
+   "n_adjacent_matched": 2812,
+   "coverage": 0.4455712248455078,
+   "n_proofs_matched": 578,
+   "adjacent_rate": 0.04907539118065434,
+   "far_rate_matched": 0.06757577493231781,
+   "ratio_wp": 0.7262275753375674,
+   "ratio_pooled": 0.7622766863470706,
+   "ratio_wp_ci": [
+    0.6310664143992231,
+    0.8220677230909069
+   ],
+   "ratio_wp_se": 0.04861970447015881,
+   "ratio_pooled_ci": [
+    0.6121224510084753,
+    0.9542106659150729
+   ],
+   "mh_observed": 138.0,
+   "mh_expected": 168.90011596644644,
+   "mh_z": -4.76867724449654,
+   "mh_p_one_sided": 9.271973908613667e-07,
+   "mh_p_two_sided": 1.8543947817227334e-06,
+   "lofo_ratio": 0.8290814667150809,
+   "lofo_ci": [
+    0.8060132596110702,
+    0.8535507655672804
+   ],
+   "holm": 1.4835158253781867e-05
+  },
+  {
+   "folder": "Algebra",
+   "n_adjacent": 6276,
+   "n_far": 24566,
+   "n_adjacent_matched": 2903,
+   "coverage": 0.4625557680050988,
+   "n_proofs_matched": 552,
+   "adjacent_rate": 0.0713055459869101,
+   "far_rate_matched": 0.0844875798717105,
+   "ratio_wp": 0.8439766660991288,
+   "ratio_pooled": 0.7548373197744722,
+   "ratio_wp_ci": [
+    0.7223620344533852,
+    0.9636501616605789
+   ],
+   "ratio_wp_se": 0.060323960734739085,
+   "ratio_pooled_ci": [
+    0.6414241697230603,
+    0.9025749585489595
+   ],
+   "mh_observed": 207.0,
+   "mh_expected": 230.07633558625264,
+   "mh_z": -2.975014685932928,
+   "mh_p_one_sided": 0.0014648726076985973,
+   "mh_p_two_sided": 0.0029297452153971945,
+   "lofo_ratio": 0.8249186653835557,
+   "lofo_ci": [
+    0.8011228619839582,
+    0.8483575136100566
+   ],
+   "holm": 0.01235271881306414
+  },
+  {
+   "folder": "Topology",
+   "n_adjacent": 6098,
+   "n_far": 25861,
+   "n_adjacent_matched": 2527,
+   "coverage": 0.41439816333224005,
+   "n_proofs_matched": 465,
+   "adjacent_rate": 0.14008705975464977,
+   "far_rate_matched": 0.16544581700229127,
+   "ratio_wp": 0.846724699922209,
+   "ratio_pooled": 0.7572444616728039,
+   "ratio_wp_ci": [
+    0.7589633884842785,
+    0.9399406114750766
+   ],
+   "ratio_wp_se": 0.0463839948478764,
+   "ratio_pooled_ci": [
+    0.632094207687496,
+    0.8969928815541749
+   ],
+   "mh_observed": 354.0,
+   "mh_expected": 393.93842117466966,
+   "mh_z": -3.7509731063560023,
+   "mh_p_one_sided": 8.80747974297753e-05,
+   "mh_p_two_sided": 0.0001761495948595506,
+   "lofo_ratio": 0.8240959779183152,
+   "lofo_ci": [
+    0.8015435475753784,
+    0.8491638943795689
+   ],
+   "holm": 0.0010568975691573035
+  },
+  {
+   "folder": "NumberTheory",
+   "n_adjacent": 5848,
+   "n_far": 25715,
+   "n_adjacent_matched": 3058,
+   "coverage": 0.5229138166894665,
+   "n_proofs_matched": 463,
+   "adjacent_rate": 0.1422498364944408,
+   "far_rate_matched": 0.17217026763100013,
+   "ratio_wp": 0.8262160386444565,
+   "ratio_pooled": 0.8505931490271794,
+   "ratio_wp_ci": [
+    0.7542212562533808,
+    0.9036571080625324
+   ],
+   "ratio_wp_se": 0.038708335651079236,
+   "ratio_pooled_ci": [
+    0.7574009450974795,
+    0.9621377249656099
+   ],
+   "mh_observed": 435.0,
+   "mh_expected": 492.23049748230443,
+   "mh_z": -4.752875924268399,
+   "mh_p_one_sided": 1.0027171289337077e-06,
+   "mh_p_two_sided": 2.0054342578674155e-06,
+   "lofo_ratio": 0.8256729484108434,
+   "lofo_ci": [
+    0.8014272432955383,
+    0.8496073875180479
+   ],
+   "holm": 1.5040756934005616e-05
+  },
+  {
+   "folder": "CategoryTheory",
+   "n_adjacent": 5181,
+   "n_far": 23204,
+   "n_adjacent_matched": 2247,
+   "coverage": 0.43370005790387955,
+   "n_proofs_matched": 390,
+   "adjacent_rate": 0.013796172674677348,
+   "far_rate_matched": 0.015993215359036455,
+   "ratio_wp": 0.8626265803944333,
+   "ratio_pooled": 1.424354251955356,
+   "ratio_wp_ci": [
+    0.7077506696578276,
+    1.0714295085061538
+   ],
+   "ratio_wp_se": 0.09427565766099634,
+   "ratio_pooled_ci": [
+    1.0226089340501772,
+    2.2852305149219956
+   ],
+   "mh_observed": 31.0,
+   "mh_expected": 34.10906593406594,
+   "mh_z": -1.30470086172505,
+   "mh_p_one_sided": 0.09599736397553854,
+   "mh_p_two_sided": 0.19199472795107708,
+   "lofo_ratio": 0.825492723890278,
+   "lofo_ci": [
+    0.8028032256123404,
+    0.848602313252474
+   ],
+   "holm": 0.24178527652968723
+  },
+  {
+   "folder": "LinearAlgebra",
+   "n_adjacent": 3322,
+   "n_far": 13625,
+   "n_adjacent_matched": 1432,
+   "coverage": 0.43106562311860325,
+   "n_proofs_matched": 275,
+   "adjacent_rate": 0.10684357541899442,
+   "far_rate_matched": 0.13794559784957403,
+   "ratio_wp": 0.7745341430576456,
+   "ratio_pooled": 1.0971547181897554,
+   "ratio_wp_ci": [
+    0.6785069625133309,
+    0.887154449937178
+   ],
+   "ratio_wp_se": 0.05368070353623008,
+   "ratio_pooled_ci": [
+    0.9285271663092789,
+    1.291644252487227
+   ],
+   "mh_observed": 153.0,
+   "mh_expected": 177.7921049046176,
+   "mh_z": -3.835697753826878,
+   "mh_p_one_sided": 6.260415624516507e-05,
+   "mh_p_two_sided": 0.00012520831249033013,
+   "lofo_ratio": 0.8275211794146118,
+   "lofo_ci": [
+    0.804518814013004,
+    0.8503651642153424
+   ],
+   "holm": 0.0008138540311871459
+  },
+  {
+   "folder": "GroupTheory",
+   "n_adjacent": 2796,
+   "n_far": 11479,
+   "n_adjacent_matched": 1265,
+   "coverage": 0.45243204577968527,
+   "n_proofs_matched": 231,
+   "adjacent_rate": 0.08695652173913043,
+   "far_rate_matched": 0.1141896740887756,
+   "ratio_wp": 0.7615095010388326,
+   "ratio_pooled": 0.886993964388682,
+   "ratio_wp_ci": [
+    0.640010252564559,
+    0.9030140124508078
+   ],
+   "ratio_wp_se": 0.06726173446857257,
+   "ratio_pooled_ci": [
+    0.7156324842097529,
+    1.101038315338211
+   ],
+   "mh_observed": 110.0,
+   "mh_expected": 128.26856016297546,
+   "mh_z": -2.9401744349436996,
+   "mh_p_one_sided": 0.0016401376035747347,
+   "mh_p_two_sided": 0.0032802752071494695,
+   "lofo_ratio": 0.8273569814059103,
+   "lofo_ci": [
+    0.8047277567550455,
+    0.8523048364323055
+   ],
+   "holm": 0.01235271881306414
+  },
+  {
+   "folder": "Combinatorics",
+   "n_adjacent": 2705,
+   "n_far": 12055,
+   "n_adjacent_matched": 1368,
+   "coverage": 0.5057301293900185,
+   "n_proofs_matched": 207,
+   "adjacent_rate": 0.08845029239766082,
+   "far_rate_matched": 0.10742632834189851,
+   "ratio_wp": 0.8233576792846913,
+   "ratio_pooled": 0.6989809188835732,
+   "ratio_wp_ci": [
+    0.6956463898184256,
+    0.9513499101948131
+   ],
+   "ratio_wp_se": 0.06564879690443676,
+   "ratio_pooled_ci": [
+    0.5761204173955596,
+    0.841297347065689
+   ],
+   "mh_observed": 121.0,
+   "mh_expected": 137.3253817020142,
+   "mh_z": -2.491842428324366,
+   "mh_p_one_sided": 0.006354120092916603,
+   "mh_p_two_sided": 0.012708240185833206,
+   "lofo_ratio": 0.8257833676807211,
+   "lofo_ci": [
+    0.8038298059587269,
+    0.8492487511150135
+   ],
+   "holm": 0.03812472055749962
+  },
+  {
+   "folder": "Probability",
+   "n_adjacent": 2460,
+   "n_far": 10854,
+   "n_adjacent_matched": 1136,
+   "coverage": 0.46178861788617886,
+   "n_proofs_matched": 179,
+   "adjacent_rate": 0.2658450704225352,
+   "far_rate_matched": 0.3215965239565794,
+   "ratio_wp": 0.8266416164946748,
+   "ratio_pooled": 0.7118423228729844,
+   "ratio_wp_ci": [
+    0.7496784017011217,
+    0.9009792365887508
+   ],
+   "ratio_wp_se": 0.037753331447569684,
+   "ratio_pooled_ci": [
+    0.6307047544757678,
+    0.8056449187107342
+   ],
+   "mh_observed": 302.0,
+   "mh_expected": 339.9473570383876,
+   "mh_z": -4.036230563575938,
+   "mh_p_one_sided": 2.71584194796732e-05,
+   "mh_p_two_sided": 5.43168389593464e-05,
+   "lofo_ratio": 0.8256604861379893,
+   "lofo_ci": [
+    0.8019632048441915,
+    0.848572578944492
+   ],
+   "holm": 0.0003802178727154248
+  },
+  {
+   "folder": "Order",
+   "n_adjacent": 1713,
+   "n_far": 7005,
+   "n_adjacent_matched": 862,
+   "coverage": 0.5032107413893754,
+   "n_proofs_matched": 147,
+   "adjacent_rate": 0.031322505800464036,
+   "far_rate_matched": 0.053953332789316126,
+   "ratio_wp": 0.5805481178109267,
+   "ratio_pooled": 0.6777278043435664,
+   "ratio_wp_ci": [
+    0.350261872771111,
+    0.7963570675066519
+   ],
+   "ratio_wp_se": 0.11389925520390763,
+   "ratio_pooled_ci": [
+    0.5046914861088294,
+    1.2111971220775375
+   ],
+   "mh_observed": 27.0,
+   "mh_expected": 38.05271705418764,
+   "mh_z": -3.099842491677016,
+   "mh_p_one_sided": 0.0009681178900491572,
+   "mh_p_two_sided": 0.0019362357800983144,
+   "lofo_ratio": 0.8276977749416169,
+   "lofo_ci": [
+    0.804934920915815,
+    0.8512768875277122
+   ],
+   "holm": 0.009681178900491572
+  },
+  {
+   "folder": "SetTheory",
+   "n_adjacent": 1820,
+   "n_far": 8074,
+   "n_adjacent_matched": 924,
+   "coverage": 0.5076923076923077,
+   "n_proofs_matched": 142,
+   "adjacent_rate": 0.02813852813852814,
+   "far_rate_matched": 0.03933059203110783,
+   "ratio_wp": 0.7154361703040847,
+   "ratio_pooled": 1.1301908270370187,
+   "ratio_wp_ci": [
+    0.4653047589713884,
+    1.0473842080870488
+   ],
+   "ratio_wp_se": 0.14930448026292628,
+   "ratio_pooled_ci": [
+    0.813597902563514,
+    1.6825490124308595
+   ],
+   "mh_observed": 26.0,
+   "mh_expected": 33.63118453221394,
+   "mh_z": -2.487522587427005,
+   "mh_p_one_sided": 0.006431814235157203,
+   "mh_p_two_sided": 0.012863628470314406,
+   "lofo_ratio": 0.8264153214524503,
+   "lofo_ci": [
+    0.8043024587376943,
+    0.8501455632100818
+   ],
+   "holm": 0.03812472055749962
+  },
+  {
+   "folder": "Geometry",
+   "n_adjacent": 1506,
+   "n_far": 6516,
+   "n_adjacent_matched": 741,
+   "coverage": 0.49203187250996017,
+   "n_proofs_matched": 114,
+   "adjacent_rate": 0.14304993252361672,
+   "far_rate_matched": 0.15610334912344423,
+   "ratio_wp": 0.9163796505768429,
+   "ratio_pooled": 0.8464434786587218,
+   "ratio_wp_ci": [
+    0.7927183531612592,
+    1.0787561241250254
+   ],
+   "ratio_wp_se": 0.07212109828146,
+   "ratio_pooled_ci": [
+    0.736391604437226,
+    0.9925096652625626
+   ],
+   "mh_observed": 106.0,
+   "mh_expected": 113.94907984172691,
+   "mh_z": -1.4010798903929178,
+   "mh_p_one_sided": 0.08059509217656241,
+   "mh_p_two_sided": 0.16119018435312482,
+   "lofo_ratio": 0.8238830732696829,
+   "lofo_ci": [
+    0.8010650470816665,
+    0.8474458570555973
+   ],
+   "holm": 0.24178527652968723
+  },
+  {
+   "folder": "FieldTheory",
+   "n_adjacent": 1521,
+   "n_far": 6504,
+   "n_adjacent_matched": 635,
+   "coverage": 0.4174884944115713,
+   "n_proofs_matched": 114,
+   "adjacent_rate": 0.10551181102362205,
+   "far_rate_matched": 0.12111009506678798,
+   "ratio_wp": 0.8712057485004531,
+   "ratio_pooled": 0.7474318370737077,
+   "ratio_wp_ci": [
+    0.7106260034670556,
+    1.0847281465482304
+   ],
+   "ratio_wp_se": 0.09798597922352872,
+   "ratio_pooled_ci": [
+    0.51116942020567,
+    1.1233913857989695
+   ],
+   "mh_observed": 67.0,
+   "mh_expected": 74.82238562091503,
+   "mh_z": -1.7068602310991527,
+   "mh_p_one_sided": 0.04392401706524519,
+   "mh_p_two_sided": 0.08784803413049037,
+   "lofo_ratio": 0.8251128121729152,
+   "lofo_ci": [
+    0.8023033476751144,
+    0.8481673176647951
+   ],
+   "holm": 0.17569606826098075
+  },
+  {
+   "folder": "other",
+   "n_adjacent": 1310,
+   "n_far": 5287,
+   "n_adjacent_matched": 647,
+   "coverage": 0.49389312977099237,
+   "n_proofs_matched": 112,
+   "adjacent_rate": 0.013910355486862442,
+   "far_rate_matched": 0.012585559726208876,
+   "ratio_wp": 1.105263157894737,
+   "ratio_pooled": 1.0055623333051882,
+   "ratio_wp_ci": [
+    1.0,
+    1.2068965517241381
+   ],
+   "ratio_wp_se": 0.06884769346951017,
+   "ratio_pooled_ci": [
+    0.7014632915176474,
+    3.913799959488329
+   ],
+   "mh_observed": 9.0,
+   "mh_expected": 9.670202020202021,
+   "mh_z": -0.44891696795343067,
+   "mh_p_one_sided": 0.3267457776297221,
+   "mh_p_two_sided": 0.6534915552594442,
+   "lofo_ratio": 0.8253302981342611,
+   "lofo_ci": [
+    0.8032600029454552,
+    0.8484678773379896
+   ],
+   "holm": 0.3267457776297221
+  },
+  {
+   "folder": "AlgebraicGeometry",
+   "n_adjacent": 1352,
+   "n_far": 6129,
+   "n_adjacent_matched": 600,
+   "coverage": 0.4437869822485207,
+   "n_proofs_matched": 96,
+   "adjacent_rate": 0.13833333333333334,
+   "far_rate_matched": 0.18813087492525057,
+   "ratio_wp": 0.7353037261337187,
+   "ratio_pooled": 0.7666561162897951,
+   "ratio_wp_ci": [
+    0.6235871855932102,
+    0.8969409363143134
+   ],
+   "ratio_wp_se": 0.06963612353995585,
+   "ratio_pooled_ci": [
+    0.6035637264601204,
+    0.992181881443416
+   ],
+   "mh_observed": 83.0,
+   "mh_expected": 103.24248366575952,
+   "mh_z": -3.6936173850647367,
+   "mh_p_one_sided": 0.00011054319065554824,
+   "mh_p_two_sided": 0.00022108638131109647,
+   "lofo_ratio": 0.8275110851852193,
+   "lofo_ci": [
+    0.8053963226730724,
+    0.851895178659323
+   ],
+   "holm": 0.0012159750972110307
+  }
+ ],
+ "folder_summary": {
+  "n": 18,
+  "ratio_below_1": 17,
+  "ci_below_1": 13,
+  "holm_below_05": 14,
+  "lofo_range": [
+   0.8182790081291386,
+   0.8290814667150809
+  ]
+ },
+ "calibrated": {
+  "judge/tactic@headline": {
+   "ratio": 0.8401696489105495,
+   "ci": [
+    0.817648035449823,
+    0.8643907610281774
+   ],
+   "p_ge_1": 0.0004997501249375312
+  },
+  "judge/tactic@all3": {
+   "ratio": 0.9052118739370352,
+   "ci": [
+    0.8817692702504388,
+    0.929200863593923
+   ],
+   "p_ge_1": 0.0004997501249375312
+  },
+  "judge/classifier@headline": {
+   "ratio": 0.8431809307531903,
+   "ci": [
+    0.8090450280244595,
+    0.878124594105396
+   ],
+   "p_ge_1": 0.0004997501249375312
+  },
+  "judge/classifier@all3": {
+   "ratio": 0.9372602379918571,
+   "ci": [
+    0.8992766779712424,
+    0.975577520292697
+   ],
+   "p_ge_1": 0.0009995002498750624
+  }
+ },
+ "classifier_accuracy": 0.7429902955205877,
+ "premise_leandojo_bins": [
+  {
+   "bin": "[0.00, 0.25)",
+   "n_adjacent": 10951,
+   "n_far": 41925,
+   "n_adjacent_matched": 5051,
+   "coverage": 0.4612364167655922,
+   "n_proofs_matched": 2269,
+   "adjacent_rate": 0.5543456741239359,
+   "far_rate_matched": 0.5435713894122395,
+   "ratio_wp": 1.0198212873627264,
+   "ratio_pooled": 0.9007460363311429,
+   "naive_switch_share": 0.4994064468998265,
+   "naive_shuffle": 0.47955174134328504,
+   "naive_ratio": 1.0414026346790566,
+   "ratio_wp_ci": [
+    0.9975008431488893,
+    1.0490610051764593
+   ],
+   "ratio_wp_se": 0.013614395025652435,
+   "ratio_pooled_ci": [
+    0.8788195934866376,
+    0.9247206233703167
+   ],
+   "naive_ratio_ci": [
+    1.0254992917971875,
+    1.0571656150497017
+   ],
+   "mh_observed": 2800.0,
+   "mh_expected": 2763.1657530109956,
+   "mh_z": 1.5619084510276995,
+   "mh_p_one_sided": 0.9408452213390903,
+   "mh_p_two_sided": 0.11830955732181932
+  },
+  {
+   "bin": "[0.25, 0.50)",
+   "n_adjacent": 11321,
+   "n_far": 21147,
+   "n_adjacent_matched": 3213,
+   "coverage": 0.2838088508082325,
+   "n_proofs_matched": 1740,
+   "adjacent_rate": 0.48739495798319327,
+   "far_rate_matched": 0.473955556308205,
+   "ratio_wp": 1.0283558268198651,
+   "ratio_pooled": 0.9198277465497636,
+   "naive_switch_share": 0.44934193092482994,
+   "naive_shuffle": 0.45170734717931554,
+   "naive_ratio": 0.9947633876906001,
+   "ratio_wp_ci": [
+    0.9910267261069807,
+    1.0678099461465913
+   ],
+   "ratio_wp_se": 0.020155231768468746,
+   "ratio_pooled_ci": [
+    0.8833932802721346,
+    0.9564298670537501
+   ],
+   "naive_ratio_ci": [
+    0.9768925776414445,
+    1.0096803698685095
+   ],
+   "mh_observed": 1566.0,
+   "mh_expected": 1534.7909721739575,
+   "mh_z": 1.8208339458875857,
+   "mh_p_one_sided": 0.9656839487520102,
+   "mh_p_two_sided": 0.06863210249597941
+  },
+  {
+   "bin": "[0.50, 0.75)",
+   "n_adjacent": 9447,
+   "n_far": 8055,
+   "n_adjacent_matched": 1770,
+   "coverage": 0.18736106700539853,
+   "n_proofs_matched": 996,
+   "adjacent_rate": 0.40225988700564974,
+   "far_rate_matched": 0.41594676227459465,
+   "ratio_wp": 0.9670946464540352,
+   "ratio_pooled": 1.0056849208642487,
+   "naive_switch_share": 0.40224409865565786,
+   "naive_shuffle": 0.4282440465910523,
+   "naive_ratio": 0.9392870767442966,
+   "ratio_wp_ci": [
+    0.9131556896698988,
+    1.0229870605673759
+   ],
+   "ratio_wp_se": 0.02838039826507102,
+   "ratio_pooled_ci": [
+    0.9443085158714131,
+    1.083134159106129
+   ],
+   "naive_ratio_ci": [
+    0.9222272917036548,
+    0.9550802485407471
+   ],
+   "mh_observed": 712.0,
+   "mh_expected": 723.0671535417322,
+   "mh_z": -0.9188679582436824,
+   "mh_p_one_sided": 0.17908232063589052,
+   "mh_p_two_sided": 0.35816464127178105
+  },
+  {
+   "bin": "[0.75, 1.00)",
+   "n_adjacent": 3918,
+   "n_far": 2222,
+   "n_adjacent_matched": 550,
+   "coverage": 0.14037774374680959,
+   "n_proofs_matched": 318,
+   "adjacent_rate": 0.29454545454545455,
+   "far_rate_matched": 0.27099567099567096,
+   "ratio_wp": 1.0869009584664537,
+   "ratio_pooled": 1.265934060880627,
+   "naive_switch_share": 0.34073506891271055,
+   "naive_shuffle": 0.3880600063123225,
+   "naive_ratio": 0.8780473724944399,
+   "ratio_wp_ci": [
+    0.9335694102257539,
+    1.2525368076956649
+   ],
+   "ratio_wp_se": 0.08152395548164541,
+   "ratio_pooled_ci": [
+    1.0628331482856248,
+    1.493119494708617
+   ],
+   "naive_ratio_ci": [
+    0.8486453976269739,
+    0.9055976975696186
+   ],
+   "mh_observed": 162.0,
+   "mh_expected": 157.41572447160684,
+   "mh_z": 0.858760267228228,
+   "mh_p_one_sided": 0.8047636036461117,
+   "mh_p_two_sided": 0.3904727927077766
+  },
+  {
+   "bin": "identical target",
+   "n_adjacent": 10411,
+   "n_far": 4554,
+   "n_adjacent_matched": 1826,
+   "coverage": 0.17539141292863317,
+   "n_proofs_matched": 728,
+   "adjacent_rate": 0.4085432639649507,
+   "far_rate_matched": 0.40012467609561875,
+   "ratio_wp": 1.0210399117382107,
+   "ratio_pooled": 1.0844476692383267,
+   "naive_switch_share": 0.4030352511766401,
+   "naive_shuffle": 0.433745287153374,
+   "naive_ratio": 0.9291979950300308,
+   "ratio_wp_ci": [
+    0.9500685392561604,
+    1.1064517275961983
+   ],
+   "ratio_wp_se": 0.04013553052710173,
+   "ratio_pooled_ci": [
+    1.0092227258284001,
+    1.1763707956175944
+   ],
+   "naive_ratio_ci": [
+    0.9134140023673953,
+    0.9464915157736001
+   ],
+   "mh_observed": 746.0,
+   "mh_expected": 748.4409969287678,
+   "mh_z": -0.2121583253771253,
+   "mh_p_one_sided": 0.41599175907335306,
+   "mh_p_two_sided": 0.8319835181467061
+  }
+ ],
+ "premise_leandojo_info": {
+  "steps": 84731,
+  "proofs_with_2plus_labels": 16298,
+  "pairs": 153701
+ },
+ "regression": {
+  "n_pairs": 212328,
+  "n_proofs": 2763,
+  "n_proofs_dropped_no_variation": 5018,
+  "n_boot": 200,
+  "coef": {
+   "lag 2": {
+    "log_odds": 0.2084076359098627,
+    "odds_ratio": 1.2317151585568935,
+    "ci": [
+     0.1805861076711767,
+     0.2328983362081966
+    ]
+   },
+   "lag 3-4": {
+    "log_odds": 0.24385432045743363,
+    "odds_ratio": 1.2761584067742016,
+    "ci": [
+     0.2085205708033083,
+     0.2834395626402596
+    ]
+   },
+   "lag 5-10": {
+    "log_odds": 0.3311833512720457,
+    "odds_ratio": 1.3926151066526489,
+    "ci": [
+     0.27820908973133596,
+     0.3777183350224723
+    ]
+   }
+  },
+  "p_adjacent_at_lag1": 0.27662934589780186,
+  "p_adjacent_at_lag3_4": 0.317745847968264,
+  "p_adjacent_at_lag5_10": 0.3331128407938792,
+  "standardised_ratio_1_vs_5_10": 0.8304373534161424,
+  "standardised_ratio_1_vs_5_10_ci": [
+   0.8088820342656629,
+   0.8556475095666304
+  ],
+  "standardised_ratio_1_vs_3_4": 0.8705994041043494,
+  "standardised_ratio_1_vs_3_4_ci": [
+   0.8512970675473507,
+   0.8887884738693927
+  ],
+  "spec": "logit(switch) ~ lag category + B-splines (5 knots) of target Jaccard, full and target cosine distance + identical target + goal-count change + head tactic class of the first step + proof fixed effects (L2 C=100); proofs whose pairs all agree or all switch dropped"
+ },
+ "verdict": "Coherence survives at fixed goal similarity but is about half as large as the headline. Within-proof matched ratio 0.83 [0.80, 0.85] (headline cosine cells) and 0.90 [0.87, 0.92] (all three similarity measures); calibrated against a goal-only classifier on the same pairs 0.94 [0.90, 0.98]. The review's 1.07 for the least similar moves is a comparison artefact (matched within proof: 0.94 [0.92, 0.97]). Logit with proof fixed effects: 0.83 [0.81, 0.86]. Premise-folder labels show no effect (1.00 pilot, 1.01 LeanDojo): no judge-free replication."
+}

@@ -1,55 +1,53 @@
 \section{Discussion}
 \label{sec:discussion}
-% DRAFT (Claude, Nov 27): awaits the author's rewrite. The PFR numbers are from
-% the PFR extraction (judge labels, Nov 26); once the cross-area appendix (PR 65)
-% is in, point to it with \ref{app:projects}.
 
-Lean proofs in Mathlib mostly stay in one area of mathematics. When a proof
-does leave its main area, the off-area steps come in runs, also against
-distant steps whose goals differ as much, and the share of
-steps that move is no larger than judge disagreement alone would give. The
-lemmas those steps cite, by contrast, mix areas almost at random. We read
-this as a property of the library: Mathlib states cross-area facts as lemmas,
-so a proof crosses fields by citing a bridge lemma while its goal stays where
-it was. For provers, cross-area knowledge then sits in premise retrieval
-rather than in the shape of the goal state. A research formalization known
-for joining fields points the same way. In the polynomial Freiman--Ruzsa
-proof, judge areas switch more often than in Mathlib, 0.242 times per move,
-but against a shuffle of 0.352, a raw ratio of 0.69 close to Mathlib's 0.71:
-the proof mixes more areas and orders them in the same runs.
-% DRAFT (Claude, Nov 29): raw ratios here; a content-matched ratio for PFR
-% needs its goal states (markov_lean.context_free on the PFR steps).
+Lean proofs in Mathlib mostly stay in one area, and the order of their steps
+adds a modest amount of coherence on top of what their goals already share.
+At matched goal similarity, adjacent steps switch area about 6 to 10\% less
+often than far steps of the same proof, the range between the calibrated and
+the uncalibrated ratio, while the raw comparison with a shuffle suggests 29\%.
+Most of the apparent coherence of a proof is the similarity of consecutive
+goals. The lemmas a step cites, by contrast, mix areas at any similarity. We
+read this as a property of the library: Mathlib states facts that join fields
+as lemmas, so a proof crosses fields by citing a bridge lemma while its goal
+stays where it was. The most frequent cross-area citations are casts, scalar
+actions and algebra maps rather than theorems that join two fields
+(Appendix~\ref{app:bridge}), so a bridge is more often bookkeeping than deep
+mathematics. For provers, knowledge that crosses areas then sits in premise
+retrieval more than in the shape of the goal state: restricting retrieval to
+a goal's own area loses a cited premise on a third of steps.
 
 The label-free model fails for a reason that matters beyond Lean. Goal-state
-text differs more between proofs than within one, so any geometry on goal
+text differs more between proofs than within one, so a geometry on goal
 states, clustered and coarse-grained, recovers proofs and a few long ones,
 not areas. Dynamics do not rescue it, whether the estimate is reversible or
 not. Areas have to be read from what a step is about, which today takes a
-judge, and the judge has to be checked.
-
-Proof depth is a crude clock. Two tactics can do very different amounts of
-work, and a single \texttt{simp} or \texttt{linarith} call can close a goal
-that would take a human several steps. Switch rates per move therefore
-reflect Mathlib's proof style as much as the mathematics itself.
+judge, and the judge has to be checked against labels it did not make. The
+two search experiments say the same from the other side: a prior from the
+label-free model and a prior from a classifier trained on the judges' labels
+both leave the solve rate where it was.
 
 \paragraph{Limitations.}
-A judge labels all steps of a proof in one call and gives bookkeeping goals
-the surrounding area, so some of the run structure could come from the
-judge. A control that shows each proof's steps in shuffled order, with their
-positions hidden, separates the two: if the judges' coherence came from
-reading in order, the shuffled labels would give $\rho_{\mathrm{cm}}$ near 1.
-\todo{headline now rho\_wp 0.90 (0.94 calibrated); rewrite}
-% DRAFT (Claude, Nov 29): the control runs with the local Qwen judge on the
-% Mac (queue stage 6) and with both Claude judges on the same 300 proofs
-% after Dec 1 (scripts/claude_context_control.sh); fill in its numbers then.
-\todo{local and API control results} The gold
-set checks whole statements, not single steps inside a library proof, and
-the two main judges come from one family; the local judge from another
-family agrees with them only weakly. Premise areas measure what a step uses,
-not what it is about, and cover a third of steps. A goal state can hold
-several open goals, which makes its area ill-defined after a case split
-\todo{share of multi-goal steps}. The traced proofs come from one Mathlib
-snapshot and are filtered to 8 or more steps, which may over-represent some
-areas. The search runs use a quantized prover at a small budget, and the
-prover was trained on data that may overlap with the benchmarks, which
-affects every condition alike but limits what absolute numbers mean.
+Proof depth is a crude clock: one \texttt{simp} or \texttt{linarith} call can
+close a goal that would take a person several steps, so switch rates per move
+reflect Mathlib's proof style as much as the mathematics. A judge labels all
+steps of a proof in one call and gives bookkeeping goals the surrounding
+area; the shuffled-order control (Appendix~\ref{app:context-free}) measures
+how much of the order effect comes from that, on \resCtlProofs{} proofs. The
+gold set checks whole statements, not single steps inside a library proof,
+and both main judges come from one model family; judges from other families
+enter only if they match the Claude judges' gold accuracy, which GLM and
+Step do and Nemotron and MiniMax do not (Appendix~\ref{app:third-judge}). The content-matched ratio
+depends on how finely similarity is matched (0.83 with cosine cells, 0.90
+with all three measures), and its permutation test rejects too often for a
+labeller that is a near-deterministic function of the goal, which is why we
+report the calibrated ratio beside it. Premise areas measure what a step
+uses, not what it is about, and label a third of steps. A goal state can hold
+several open goals, which makes its area ill-defined after a case split, but
+such steps are 0.85\% of the total and dropping them leaves the raw ratio
+unchanged. The traced proofs come from one Mathlib snapshot and are filtered
+to 8 or more steps, which may over-represent some areas. The AI-written
+projects come mostly from one source and one field. The search runs use a
+quantized prover at a small budget with one seed, and the prover was trained
+on data that may overlap with the benchmarks; this affects every condition
+alike but limits what the absolute numbers mean.

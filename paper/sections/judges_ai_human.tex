@@ -1,12 +1,45 @@
-\section{Third judge and AI-written proofs}
+\section{Judges from other families and AI-written proofs}
 \label{app:third-judge}
-% DRAFT (Claude): awaits the author's rewrite. Numbers come from the tables; the text is a placeholder.
+% Tables and figures from `python -m markov_lean.three_judges` and `python -m markov_lean.ai_human`
+% (scripts/thursday.sh); the ai_vs_human figure from `python -m markov_lean.ai_cases run`.
+
+Both main judges are Claude models, so their agreement could reflect a shared
+reading rather than the steps. We ran judges from other model families on the
+same balanced gold problems and counted one only if its exact accuracy
+matched the Claude judges' on that set. On those 176 problems Haiku reaches
+83.0\%, GLM 83.5\% and Step 83.0\%, so GLM and Step pass; Nemotron
+(78.4\%) and MiniMax (73.3\%) do not. Judges that pass label the same pilot
+proofs as the Claude judges, and the table reports every judge whose
+labels cover them. Table~\ref{tab:three-judges} and
+Figure~\ref{fig:three-judges} give their agreement with the Claude judges and
+with each other: Fleiss' $\kappa$ over all \resThreeJudges{} judges is
+\resThreeFleiss{} [\resThreeFleissLo, \resThreeFleissHi] on steps, against
+$\kappa = \resJudgeKappa$ between the two Claude judges.
+
+Table~\ref{tab:ai-human} and Figure~\ref{fig:ai-human} compare AI-written and
+human-written projects under each label source. On the AI side, Navier--Stokes
+and Euler were written by one model in one field (partial differential
+equations) and the sphere-packing project by another system; the Riemann
+hypothesis project mixes AI and human authorship and sits in neither group.
+Exact extraction records a nested tactic block twice, once as the parent step
+and once per child, which makes consecutive steps look alike: parent--child
+pairs are 14.6\% of adjacent pairs in Navier--Stokes and 18.0\% in Euler,
+against 1.8\% in the LeanDojo pilot. Figure~\ref{fig:ai-vs-human} therefore
+shows every exact result with the parents dropped as well. With the parents
+dropped, the AI projects' premise areas switch at 0.95 of the shuffle rate in
+both Navier--Stokes and Euler, inside the human projects' range of 0.93 to 1.01,
+although the human values come from labels read from the source text rather
+than from elaborated premises. At matched goal similarity the AI projects'
+premise areas give $\rho_{\mathrm{wp}}$ of 0.90 [0.87, 0.94] (Navier--Stokes)
+and 0.95 [0.90, 1.01] (Euler), against 1.02 for premise areas on all LeanDojo
+proofs, so on this measure the AI-written proofs are, if anything, more
+ordered than Mathlib's.
 
 \begin{table}[t]
   \centering
-  \caption{Agreement between the two Claude judges and the NIM judge: pairwise Cohen's $\kappa$ at step and
-  proof level and Fleiss' $\kappa$ over all three, with 95\% proof-level bootstrap intervals, and gold-set
-  accuracy on the strict problems.}
+  \caption{Agreement between the two Claude judges and judges from other model families: pairwise
+  Cohen's $\kappa$ at step and proof level and Fleiss' $\kappa$ over all judges, with 95\% proof-level
+  bootstrap intervals, and gold-set accuracy on the strict problems.}
   \label{tab:three-judges}
   \maybetable{table_three_judges}
 \end{table}
@@ -14,7 +47,7 @@
 \begin{figure*}[t]
   \centering
   \maybefigure{three_judges}{\textwidth}
-  \caption{\tbd{} takeaway. (A) Step-level Cohen's $\kappa$ for each pair of judges. (B) $\kappa$ per pair at
+  \caption{Agreement and gold accuracy of the judges that cleared the gold threshold. (A) Step-level Cohen's $\kappa$ for each pair of judges. (B) $\kappa$ per pair at
   step level (filled) and proof level (hollow) with 95\% proof-level bootstrap intervals; dashed line at
   0.6. (C) Gold-set accuracy on the strict problems with 95\% problem-level intervals; dashed line: always
   answering the majority class.}
@@ -33,21 +66,22 @@
 \begin{figure*}[t]
   \centering
   \maybefigure{ai_human}{\textwidth}
-  \caption{\tbd{} takeaway. Each project's switch rate divided by its shuffle expectation, with 95\%
+  \caption{Under premise labels read from the source text, AI-written and human-written projects order
+  their areas to a similar degree. Each
+  project's switch rate divided by its shuffle expectation, with 95\%
   proof-level bootstrap intervals, one panel per label source. Dotted lines: group means; dashed line: no
   ordering (ratio 1). The Riemann hypothesis project has mixed authorship and is not in either group.}
   \label{fig:ai-human}
 \end{figure*}
 
-% DRAFT (Claude, Dec 1): figure stub only; caption and text are the author's to write.
-% Source: python -m markov_lean.ai_cases run (results/review3/ai_vs_human/REPORT.md).
 \begin{figure*}[t]
   \centering
   \maybefigure{ai_vs_human}{\textwidth}
-  \caption{\todo{Owner: caption and takeaway. Panels: (A) premise-area switch rate over its within-proof
-  shuffle per project, 95\% proof bootstrap; exact Navier--Stokes and Euler steps with and without nested
-  parent steps, source-proxy rows for all projects. (B) switches per move by labelled proof length, observed
-  and shuffle. (C) goal-matched within-proof ratio $\rho_{\mathrm{wp}}$ on premise labels, with the Mathlib
-  pilot's premise and judge values.}}
+  \caption{Without the duplicated nested steps, AI-written proofs order their premise areas about as
+  much as human-written ones. (A) Premise-area switch rate over its within-proof shuffle expectation per
+  project, with 95\% proof bootstrap intervals; Navier--Stokes and Euler from exact extraction with and
+  without nested parent steps, and every project from its source text. (B) Switches per move by labelled
+  proof length, observed and under the shuffle. (C) Within-proof matched ratio $\rho_{\mathrm{wp}}$ on
+  premise labels, with the Mathlib pilot's premise and judge values; dashed lines at 1.}
   \label{fig:ai-vs-human}
 \end{figure*}

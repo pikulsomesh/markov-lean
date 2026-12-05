@@ -31,7 +31,7 @@ make
 
 - The main body is at most 8 pages (9 in the camera-ready). References, the appendix and the required statements don't count.
 - Submissions are double-blind. `\usepackage{icml2027}` gives the anonymous version, and `main.tex` uses it by default. Use `[preprint]` for an arXiv version and `[accepted]` for the camera-ready. Don't link a non-anonymized repo, and leave out acknowledgements until the camera-ready.
-- An **AI Use Statement** and an **Impact Statement** are required. They are unnumbered sections before the references, in `sections/statements.tex`.
+- An **AI Disclosure Statement** and an **Impact Statement** are required. They are unnumbered sections before the references, in `sections/statements.tex`.
 - The abstract is one paragraph, 4 to 6 sentences.
 - Protect capitals in `refs.bib` with braces, e.g. `{Markov}`.
 - Figures are drawn at the width they print, 3.25 in for one column and 6.75 in across the page, with 8 pt sans-serif text (7 pt tick labels), and the `.tex` includes them at exactly `\columnwidth` or `\textwidth`. Two panels side by side go in a `figure*`, each `\columnwidth` wide. Including a figure at any other width rescales its text.

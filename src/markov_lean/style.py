@@ -102,12 +102,16 @@ def save(fig, stem: str | Path, png: bool = True) -> list[Path]:
     stem = Path(stem)
     stem.parent.mkdir(parents=True, exist_ok=True)
     out = [stem.with_suffix(".pdf")]
-    # explicit, because save() is usually called after the style context has closed
+    # explicit, because save() is usually called after the style context has closed: the font type is read when
+    # the file is written, so without this rc the PDF falls back to Type 3 fonts (ICML asks for Type 1 or TrueType)
+    import matplotlib
+
     kw = {"bbox_inches": "tight", "pad_inches": 0.02}
-    fig.savefig(out[0], **kw)
-    if png:
-        out.append(stem.with_suffix(".png"))
-        fig.savefig(out[1], dpi=300, **kw)
+    with matplotlib.rc_context({"pdf.fonttype": 42, "ps.fonttype": 42}):
+        fig.savefig(out[0], **kw)
+        if png:
+            out.append(stem.with_suffix(".png"))
+            fig.savefig(out[1], dpi=300, **kw)
     return out
 
 

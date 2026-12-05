@@ -283,7 +283,7 @@ def draw_maps(maps: dict[str, np.ndarray], df: pd.DataFrame, proof: str | None, 
     order = np.argsort([a in top for a in df.area], kind="stable")
     path = df[df.proof_id == proof].sort_values("step") if proof else df.iloc[:0]
     codes = path[label].to_numpy(dtype=object) if label in path else np.full(len(path), None)
-    letters = "abcd"
+    letters = "ABCD"
     titles = {"plain": "UMAP", "proof_edges": "+ proof-order edges", "supervised": "Supervised (area-guided)"}
     zoom = len(path) > 0
     n = len(maps) + zoom
@@ -303,7 +303,7 @@ def draw_maps(maps: dict[str, np.ndarray], df: pd.DataFrame, proof: str | None, 
             ax.scatter(Y[box, 0], Y[box, 1], s=3, c=col[box], alpha=0.6, linewidths=0, rasterized=True)
             _draw_path(ax, P, codes, label_steps=True)
             ax.set_xlim(c0[0] - half, c0[0] + half); ax.set_ylim(c0[1] - half, c0[1] + half)
-            ax.set_title(f"{letters[n - 1]}  Zoom on the proof in a", loc="left")
+            ax.set_title(f"{letters[n - 1]}  Zoom on the proof in A", loc="left")
             _clean(ax)
             for sp in ax.spines.values():
                 sp.set_visible(True); sp.set_linewidth(0.5)
@@ -428,10 +428,14 @@ def draw(out, figures=None, proof=None) -> None:
     if proof is None and (out / "metrics.json").exists():
         proof = json.loads((out / "metrics.json").read_text()).get("traced_proof")
     f1, f2 = draw_maps(L, df, proof), draw_subfields(L["plain"], df)
-    for d in [out] + ([Path(figures)] if figures else []):
-        d.mkdir(parents=True, exist_ok=True)
-        f1.savefig(d / "step_embedding.pdf"); f2.savefig(d / "step_embedding_subfields.pdf")
-    f1.savefig(out / "step_embedding.png", dpi=220); f2.savefig(out / "step_embedding_subfields.png", dpi=220)
+    # TrueType fonts in the PDFs: the font type is read when the file is written, after the style context of
+    # the drawing functions has closed, so without this rc the PDFs fall back to Type 3 fonts
+    import matplotlib.pyplot as plt
+    with plt.rc_context({"pdf.fonttype": 42, "ps.fonttype": 42}):
+        for d in [out] + ([Path(figures)] if figures else []):
+            d.mkdir(parents=True, exist_ok=True)
+            f1.savefig(d / "step_embedding.pdf"); f2.savefig(d / "step_embedding_subfields.pdf")
+        f1.savefig(out / "step_embedding.png", dpi=220); f2.savefig(out / "step_embedding_subfields.png", dpi=220)
 
 
 def main(argv: list[str] | None = None) -> int:

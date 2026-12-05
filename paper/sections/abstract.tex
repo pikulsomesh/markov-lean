@@ -1,27 +1,21 @@
-% DRAFT (Claude): awaits the author's rewrite. Reframed Nov 27 around area
-% coherence, after gate 1 failed; every number is a macro filled by
+% Written to the iclr-paper-writing skill (skills/iclr-paper-writing); every number is a macro filled by
 % `markov-lean paper`. ICML asks for one paragraph of 4-6 sentences.
-A Lean proof is a sequence of tactic steps, each of which turns one goal state
-into the next. We ask whether single proofs move between areas of mathematics.
-Two LLM judges label the goal before each step of \resSwitchJudgeProofs{}
-Mathlib proofs with a top-level MSC 2020 code; on benchmark statements whose
-area is known from metadata they reach \resGoldAccHaiku\% and
-\resGoldAccSonnet\% accuracy, against \resGoldMajority\% for the majority
-class. Proofs are area-coherent: \resSwitchJudgeHas\% change area at all,
-and adjacent steps switch area at \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi] of the rate of steps
-further apart in the same proof whose goals differ as much (0.71 against a
-plain shuffle of each proof's areas), while the areas of the lemmas that
-steps cite switch almost as often as a shuffle.
-\todo{headline now rho\_wp 0.90 (0.94 calibrated); rewrite}
-% DRAFT (Claude, Nov 29): content-matched headline, typed from
-% results/review2/context_free/summary.json (order_content.by_labeller_fine);
-% not yet a results macro.
-% Dec 1 (Claude): headline swapped to the within-proof matched ratio rho_wp
-% (macros \resCoherenceWP..., results/review3/confound/summary.json); the
-% cross-proof 0.78 is now \resCoherenceCM in the appendix. Wording awaits the
-% author (see the todo).
-A label-free Markov state model over goal-state embeddings, with a gate fixed
-before any label was seen, does not recover these areas (NMI \resMacroNMI{}
-against \resFolderNMI{} for the Mathlib folder), and an area prior built from
-it leaves best-first search with DeepSeek-Prover-V1.5 unchanged on miniF2F
-(\resSearchGainMiniF{} points).
+A Lean proof is a sequence of tactic steps, each of which turns one goal
+state into the next, and we ask whether a single proof moves between areas of
+mathematics as it goes. Two LLM judges label the goal before every step of
+\resSwitchJudgeProofs{} Mathlib proofs with a top-level MSC 2020 code, and
+reach \resGoldAccHaiku\% and \resGoldAccSonnet\% accuracy on benchmark
+statements whose area the benchmark authors recorded.
+Proofs are area-coherent, though less than a naive count suggests: adjacent
+steps switch area at \resCoherenceWP{} [\resCoherenceWPLo,
+\resCoherenceWPHi] times the rate of steps further apart in the same proof
+whose goals are equally similar, or \resCoherenceCal{}
+[\resCoherenceCalLo, \resCoherenceCalHi] of the same ratio for a classifier
+that reads one goal at a time, while the lemmas those steps cite switch areas about as
+often as a random order would.
+A label-free Markov state model over goal-state embeddings, tested against a
+threshold fixed before any label was seen, does not recover the areas
+(NMI \resMacroNMI{} against the required 0.15).
+Area priors built from that model or from a goal classifier leave the solve
+rate of best-first search with DeepSeek-Prover-V1.5 on miniF2F unchanged
+(\resSearchGainMiniF{} and \resSearchClassifierGainMiniF).
