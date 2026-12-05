@@ -21,6 +21,7 @@
 #     against Carleson -> results/cases/compare.json;
 #   d `markov-lean paper` and `make -B -C paper`.
 #
+# AI cases (navier_stokes, euler) use <case>/judge_sample/steps.parquet when there is no <case>/steps.parquet.
 # Settings (environment): CASES (default "sphere_packing pnt carleson"), N_PERM (1000), N_BOOT (2000),
 # HOURS (guard limit, default 48; waiting for the lock counts), MIN_FREE_GB (1), RESUME_FREE_GB (3),
 # PAPER_ARGS (default "--pilot results/pilot3 --accuracy results/gold/accuracy"), SKIP_PDF=1 skips make,
@@ -39,6 +40,9 @@ STATE=$OUT/after_judges
 PAPER_ARGS=${PAPER_ARGS:-"--pilot results/pilot3 --accuracy results/gold/accuracy"}
 say() { printf '[cases %s] %s\n' "$(date '+%H:%M')" "$*"; }
 newer() { [ -f "$1" ] && [ ! "$1" -ot "$2" ]; }   # $1 exists and is not older than $2
+# the steps table the judges labelled: the case's own, or for the AI cases (Navier–Stokes, Euler) the NIM
+# judges' sample (python -m markov_lean.ai_cases judge-sample -> <case>/judge_sample/steps.parquet)
+steps_of() { if [ -f "$OUT/$1/steps.parquet" ]; then echo "$OUT/$1/steps.parquet"; else echo "$OUT/$1/judge_sample/steps.parquet"; fi; }
 
 if [ "${1:-}" = "--status" ]; then
   for n in $CASES; do
@@ -67,7 +71,7 @@ if [ "${1:-}" = "--analyse" ]; then   # step 2, run by the guard; resumable
     fi
     if ! newer "$OUT/$n/switches/switches.json" "$api/labels.parquet"; then
       say "$n: switch test on judge labels"
-      "$PY" -m markov_lean.cli switches --run "$OUT/$n" --steps "$OUT/$n/steps.parquet" \
+      "$PY" -m markov_lean.cli switches --run "$OUT/$n" --steps "$(steps_of "$n")" \
         --labels "$api/labels.parquet" --sources judge --out "$OUT/$n/switches" \
         --markov-group none --pooled-within all --nulls shuffle markov \
         --n-perm "${N_PERM:-1000}" --n-boot "${N_BOOT:-2000}" --no-figures
@@ -91,7 +95,7 @@ mkdir -p "$STATE"
 waiting=()
 for n in $CASES; do
   api=$OUT/$n/api
-  [ -f "$OUT/$n/steps.parquet" ] || { say "$n: no steps table; run scripts/case_extract.sh first"; waiting+=("$n"); continue; }
+  [ -f "$(steps_of "$n")" ] || { say "$n: no steps table; run scripts/case_extract.sh (or ai_cases judge-sample) first"; waiting+=("$n"); continue; }
   if [ -f "$api/labels.parquet" ]; then say "$n: labels already in"; continue; fi
   if [ ! -f "$api/batches.json" ]; then
     say "$n: not submitted yet (docs/cases.md, Judge plan); skipped"; waiting+=("$n"); continue

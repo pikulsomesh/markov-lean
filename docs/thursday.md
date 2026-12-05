@@ -142,8 +142,37 @@ disk and after the classifier search failed; the venue report says so.
 One command, under the memory guard, resumable: for each model in `MODELS` (GLM 5.3 Flash, MiniMax M3.1
 Flash, Step 5 preview, then Mistral Large 4) it checks the model is served, labels the gold set and runs
 the gold gate (`python -m markov_lean.three_judges --gate <id>`); only models that pass go on to the pilot
-sample, `nim_cases.sh submit` + `report`, and `thursday.sh --analyse`, then the context control. All free.
-`--status` shows what is done per model, `--dry-run` the commands.
+sample (up to `PASSES` passes, default 3, each retrying server errors), `nim_cases.sh submit` + `report`,
+and `thursday.sh --analyse`, then the context control. All free. `--status` shows what is done per model,
+`--dry-run` the commands.
+
+- An unfinished pilot (a few proofs still at server_error) does not hold up the case labels; a rerun fills it
+  in. The pilot folder is `<run>/judge/nim/<slug>` (slashes become `_`), the same name `label` writes to.
+- Case labels already in `results/ai_vs_human_nim/<slug>/{ai,human}` (say from a hand-run
+  `nim_cases.sh run`) are not redone: the stage only rebuilds the report.
+- The context control runs last and only for models whose case labels are in.
+
+### Claude judges on the AI cases (paid; needs Somesh's yes)
+
+Claude's AI-vs-human vote reads judge labels only when the AI group has them; until then it falls back to
+premise labels (provisional). This labels the same AI proofs the NIM judges labelled (the `nim_cases.sh`
+sample: 20,000 steps stratified by case, seed 0, nested parents skipped: 2,118 Navier–Stokes and 876 Euler
+proofs), with the same two Claude judges and config as the human case judges. Estimate (Dec 5, `judge
+estimate`, heuristic token counts): Navier–Stokes $14.21, Euler $6.05, about $20 in all. Math Inc's sphere
+packing (`sphere_packing_gauss`) is not extracted, so it stays on proxy labels.
+
+```
+.venv/bin/python -m markov_lean.ai_cases judge-sample --steps data/cases/nim/ai_steps.parquet
+for n in navier_stokes euler; do .venv/bin/python -m markov_lean.judge estimate --steps results/cases/$n/judge_sample/steps.parquet; done
+n=navier_stokes; cap=16
+.venv/bin/python -m markov_lean.judge submit --steps results/cases/$n/judge_sample/steps.parquet --out results/cases/$n/api --max-dollars $cap
+n=euler; cap=7
+.venv/bin/python -m markov_lean.judge submit --steps results/cases/$n/judge_sample/steps.parquet --out results/cases/$n/api --max-dollars $cap
+CASES="sphere_packing pnt carleson navier_stokes euler" bash scripts/after_case_judges.sh
+bash scripts/thursday.sh
+```
+
+`after_case_judges.sh` uses `<case>/judge_sample/steps.parquet` for a case with no `<case>/steps.parquet`.
 
 ## Figures
 

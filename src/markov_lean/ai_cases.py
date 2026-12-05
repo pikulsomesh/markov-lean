@@ -631,6 +631,29 @@ def case_steps(folder: Path, min_steps: int = 2) -> pd.DataFrame:
     return cs.with_nested_flag(st)
 
 
+def judge_sample(steps: pd.DataFrame, cases_root: Path, *, n_steps: int = 20000, seed: int = 0,
+                 config: str | Path | None = None) -> dict[str, int]:
+    """The NIM judges' AI-case sample (``scripts/nim_cases.sh``: ``--stratify-by source --sample-steps
+    20000 --seed 0`` on the pooled AI steps table, nested parents skipped), written per case to
+    ``<cases_root>/<case>/judge_sample/steps.parquet`` for the Claude judges, so Claude labels the same
+    proofs. Returns proofs per case."""
+    from . import judge as J, ollama_judge as oj
+
+    cfg = J.load_config(config or J.DEFAULT_CONFIG)
+    kept, _ = cs.skip_flagged(steps, False)
+    kept = kept.assign(proof_id=kept["proof_id"].astype(str))
+    ids = {p.proof_id for p in oj.plan_sample(kept, cfg, None, "source", n_steps, seed)}
+    st = steps.assign(proof_id=steps["proof_id"].astype(str))
+    st = st[st["proof_id"].isin(ids)]
+    out = {}
+    for case, g in st.groupby("source"):
+        d = Path(cases_root) / str(case) / "judge_sample"
+        d.mkdir(parents=True, exist_ok=True)
+        g.reset_index(drop=True).to_parquet(d / "steps.parquet", index=False)
+        out[str(case)] = int(g["proof_id"].nunique())
+    return out
+
+
 def export_steps(folder: Path | list[Path], out: Path, name: str | None = None, min_steps: int = 2) -> pd.DataFrame:
     """`case_steps` of one or more cases as one parquet, for the judges (``markov-lean nim-judge label
     --steps``, which skips the flagged nested parents by default). Proof ids carry the case name, so cases
@@ -733,6 +756,12 @@ def main(argv: list[str] | None = None) -> int:
                    help="CSV export folder or case_study convert folder; repeat to combine cases")
     e.add_argument("--out", required=True)
     e.add_argument("--min-steps", type=int, default=2)
+    js = sub.add_parser("judge-sample", help="write the NIM judges' AI-case sample per case for the Claude judges "
+                                             "(<cases>/<case>/judge_sample/steps.parquet); local, no key")
+    js.add_argument("--steps", required=True, help="pooled AI steps table (data/cases/nim/ai_steps.parquet)")
+    js.add_argument("--cases", default="results/cases")
+    js.add_argument("--sample-steps", type=int, default=20000)
+    js.add_argument("--seed", type=int, default=0)
     f = sub.add_parser("figure", help="redraw the figure from a finished run's --out folder")
     f.add_argument("--out", required=True)
     f.add_argument("--figure", required=True)
@@ -746,6 +775,11 @@ def main(argv: list[str] | None = None) -> int:
         st = export_steps([Path(c) for c in args.case], Path(args.out), min_steps=args.min_steps)
         print(f"{st['proof_id'].nunique()} proofs, {len(st)} steps ({st[cs.NESTED].mean():.1%} flagged "
               f"{cs.NESTED}, kept) -> {args.out}")
+        return 0
+    if args.cmd == "judge-sample":
+        got = judge_sample(pd.read_parquet(args.steps), Path(args.cases), n_steps=args.sample_steps, seed=args.seed)
+        for case, n in got.items():
+            print(f"{case}: {n} proofs -> {Path(args.cases) / case / 'judge_sample' / 'steps.parquet'}")
         return 0
     return run(args)
 
