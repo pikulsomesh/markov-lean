@@ -1,7 +1,6 @@
 \section{Related work}
 \label{sec:related}
-% DRAFT (Claude): awaits the author's rewrite. Every citation is in refs.bib
-% with the primary page it was checked against.
+% Every citation is in refs.bib with the primary page it was checked against.
 
 \paragraph{Neural theorem proving.}
 Language-model provers generate one tactic or proof step at a time and
@@ -15,12 +14,8 @@ competition problems \citep{ying2024leanworkbook}, DeepSeek-Prover-V1.5
 combined reinforcement learning with tree search \citep{xin2025deepseekproverv15},
 and LeanAgent orders theorems by difficulty for lifelong learning across
 repositories \citep{kumarappan2025leanagent}. These systems treat the goal
-state as text for the policy. We instead model how goal states move through
-areas of mathematics and give that model to the search as a prior.
-
-\paragraph{Benchmarks.}
-We evaluate search on miniF2F \citep{zheng2022minif2f} and PutnamBench
-\citep{tsoukalas2024putnambench}.
+state as text for the policy. We measure how the goals of one proof move
+through areas of mathematics, and test whether that signal helps search.
 
 \paragraph{Structure of formal and informal mathematics.}
 Premise selection uses the structure of a library directly. Kaliszyk and
@@ -51,5 +46,6 @@ Using an LLM to label or grade outputs is now common, and its biases, such
 as position and verbosity effects, are documented \citep{zheng2023judging}.
 Because no Lean source carries area labels, we use two judges of different
 sizes from one model family, check them on statements whose area the
-benchmark authors recorded, and add a local judge from another family to
-expose biases the two may share.
+benchmark authors of miniF2F, PutnamBench and ProofNet recorded
+\citep{zheng2022minif2f,tsoukalas2024putnambench,azerbayev2023proofnet}, and add judges from other
+families to expose biases the two may share.

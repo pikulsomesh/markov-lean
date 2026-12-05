@@ -50,6 +50,9 @@ cmd_venue=("$PY" -m markov_lean.venue --results "$RESULTS" --out "$RESULTS/venue
 # the paper's numbers (figures/results_macros.tex) and tables first, so the text never meets a stale macros file
 cmd_paper=("$PY" -m markov_lean.cli paper --results "$RESULTS" --paper "$PAPER" --pilot "$PILOT")
 [ -d "$RESULTS/gold/accuracy" ] && cmd_paper+=(--accuracy "$RESULTS/gold/accuracy")
+# the 64-expansion miniF2F run holds the classifier-prior condition; default discovery would take the
+# 12-expansion mac_overnight folder first (sorted names) and leave the classifier numbers empty
+[ -d "$RESULTS/mac_overnight_b64" ] && cmd_paper+=(--search "$RESULTS/mac_overnight_b64")
 
 if [ "${1:-}" = "--status" ]; then
   n=$(ls "$PILOT"/judge/nim/*/labels.parquet "$PILOT"/judge/nim/*/*/labels.parquet 2>/dev/null | grep -vc /bench/ || true)

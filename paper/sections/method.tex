@@ -1,88 +1,43 @@
 \section{Method}
 \label{sec:method}
-% DRAFT (Claude): awaits the author's rewrite. Every setting below matches
-% configs/pilot.yaml and src/markov_lean/{featurize,msm,judge}.py at the time
-% of writing; recheck before submission.
+% Settings match configs/pilot.yaml and src/markov_lean/{featurize,msm,judge,confound}.py.
 
-\subsection{Proofs as trajectories}
+\subsection{Proofs as sequences of goals}
 % Data contract: docs/schema.md, table `steps`.
 Each proof is a sequence of goal states $\state_0, \state_1, \dots, \state_n$,
 where $\state_t$ is the pretty-printed goal before tactic $t$. Time is counted
-in proof steps, so a lag $\lag$ and every timescale below are numbers of
-tactics within one proof. Each proof is its own trajectory: no transition is
-counted from the end of one proof to the start of the next.
+in proof steps within one proof, and no transition is counted from the end of
+one proof to the start of the next. Trajectories come from the
+\texttt{random} split of LeanDojo Benchmark 4 \citep{yang2023leandojo}, which
+records the goal before and after every tactic of each traced Mathlib
+theorem. Most traced proofs are one to four tactics long, too short to change
+area, so we keep proofs with at least 8 steps
+(Table~\ref{tab:data}).
 
-We map each goal state to a vector with TF-IDF over Lean identifiers followed
-by a truncated SVD to 128 dimensions and $\ell_2$ normalization. An
-identifier such as \texttt{Nat.Prime.two\_le} contributes its full name, each
-namespace prefix (\texttt{Nat}, \texttt{Nat.Prime}) and its parts split on
-dots and underscores (\texttt{Prime}, \texttt{two}, \texttt{le}), so states
-that share namespaces land close together. Single-character names and bare
-numbers are dropped. \todo{if a sentence-embedding featurizer is added,
-describe it and cite it here.}
-
-\subsection{Microstates and the transition matrix}
-% Table `assignments`, column `microstate`.
-We cluster the state vectors into $n$ microstates with mini-batch $k$-means,
-choosing $n \in \{100, 200, 400\}$ by the VAMP-2 score on held-out proofs.
-At lag $\lag$ we count transitions $C_{ij}(\lag)$ from microstate $i$ at step
-$t$ to $j$ at step $t+\lag$ with a sliding window within each proof, keep the
-largest strongly connected set (a step in a dropped microstate takes the
-macrostate of the nearest kept center), and estimate a reversible maximum-likelihood
-transition matrix $\T(\lag)$ with deeptime \citep{hoffmann2022deeptime}.
-
-\subsection{Metastable areas}
-% Table `assignments`, columns `macrostate`, `membership`.
-PCCA+ \citep{deuflhard2005pcca,roblitz2013fuzzy} groups microstates into
-$m$ metastable sets using the leading eigenvectors of $\T(\lag)$, and returns
-a membership matrix $\chi \in [0,1]^{n \times m}$ whose rows sum to one. Each
-step's macrostate is the set with the largest membership. We fix $m = 10$
-before looking at any labels, and report agreement for
-$m \in \{2, 4, \dots, 12\}$ alongside it.
-
-\subsection{Validation}
-The implied timescales
-\begin{equation}
-  t_i(\lag) = -\frac{\lag}{\ln |\lambda_i(\lag)|}
-\end{equation}
-are computed from the eigenvalues $\lambda_i$ of $\T(\lag)$. If the dynamics
-are Markovian at lag $\lag$, the slow $t_i$ stop changing as $\lag$ grows. The
-pilot picked the lag with this check, and the full fit fixes it at
-$\lag = \resLag$. The Chapman--Kolmogorov test then
-checks that $\T(\lag)^k \approx \T(k\lag)$ on the macrostates
-\citep{prinz2011markov}. We also require a spectral gap (the ratio of the
-ninth to the tenth implied timescale at least 1.5) and crisp PCCA+
-memberships. Error bars come from a bootstrap over proofs with a
-fixed seed. Because most traced proofs are short, we keep proofs with at
-least 8 steps, so that a lag several steps long still leaves transitions to
-count. A proof runs one way, from its statement to no goals, so a reversible
-estimate is an assumption; we refit every setting with a non-reversible
-estimate coarse-grained by G-PCCA, and with an absorbing end state.
-
-\subsection{LLM judges}
+\subsection{Area labels}
 % Table `labels`.
-No Lean source carries area labels, so two LLM judges, Claude Haiku 5.5 and
-Claude Sonnet 5.5, independently assign a two-digit MSC 2020 code
-\citep{msc2020} to each of the \resNumProofs{} proofs and to each of their steps
-(an even sample of 48 steps for the few longer proofs). A judge sees the
+Two LLM judges, Claude Haiku 5.5 and Claude Sonnet 5.5, independently assign
+a two-digit MSC 2020 code \citep{msc2020} to each proof and to each of its
+steps (an even sample of 48 steps for the few longer proofs). A judge sees the
 theorem and all its steps in one call, labels the goal before each step, and
-gives bookkeeping goals (introducing variables, splitting a conjunction) the
-area of the surrounding argument. A local judge from another family,
-Qwen~2.5 7B, labels a stratified sample of the same proofs \todo{sample size
-from the local-judge run}.
-We report Cohen's $\kappa$ between the judges and each judge's accuracy on a
-gold set of \resGoldProblems{} miniF2F, PutnamBench and ProofNet problems whose
-MSC code is known from the benchmarks' own metadata. The gold set checks
-whole statements, given to the judge as one-step proofs; no gold label
-exists for a single step inside a library proof. We score macrostates against the
-judges' consensus with normalized mutual information (NMI), its adjusted
-variant (AMI) and the adjusted Rand index. The baseline partition labels every
-step of a proof with the top-level Mathlib folder of its source file.
+gives bookkeeping goals, such as introducing variables or splitting a
+conjunction, the area of the surrounding argument. A step's area is the code
+both judges give it; steps where they disagree are left unlabelled. We report
+Cohen's $\kappa$ between the judges and each judge's accuracy on a gold set of
+\resGoldProblems{} miniF2F, PutnamBench and ProofNet problems
+\citep{zheng2022minif2f,tsoukalas2024putnambench,azerbayev2023proofnet}
+whose code follows from the benchmarks' own metadata, given to the judge as
+one-step proofs. No gold label exists for a single step inside a library
+proof, so the gold set checks statements, not steps. Judges from other model
+families label the same proofs; one counts toward our conclusions only if it
+matches the Claude judges' gold accuracy (Appendix~\ref{app:third-judge}).
+
+A second, free label is the premise area: the majority Mathlib folder of the
+lemmas a step cites, mapped to MSC classes (\texttt{configs/premise\_msc.yaml}).
+It measures what a step uses, not what its goal is about.
 
 \subsection{Area coherence}
 \label{sec:coherence-def}
-% DRAFT (Claude, Nov 29): awaits the author's rewrite. Full definitions,
-% the nulls and the noise model are in Appendix~\ref{app:formal}.
 Let $y_{p,1},\dots,y_{p,L_p}$ be the areas of the labelled steps of proof
 $p$, in order, and $n_{p,a}$ the number of them in area $a$. The switch rate
 of $p$ and its expectation when the proof's own labels are put in random order
@@ -95,38 +50,69 @@ are
   \frac{n_{p,a}(n_{p,a}-1)}{L_p(L_p-1)}.
   \label{eq:shuffle-main}
 \end{align}
-The shuffle keeps each proof's mix of areas and removes only their order, so
-the coherence ratio
-$\rho = \bar s / \bar s_{\mathrm{shuf}}$, with bars averaging over proofs,
-is 1 when a proof's areas come in random order and falls below 1 when steps
-in one area come in runs. If labels were wrong independently at each step,
-with probability $\varepsilon$ and uniformly over the other $K-1$ areas,
-the observed rates would be affine in the true ones,
-$\mathbb{E}[\tilde s_p] = c + \gamma s_p$ with
-$c = 1 - (1-\varepsilon)^2 - \varepsilon^2/(K-1)$, so such noise pulls $\rho$
-toward 1 and cannot create runs (Proposition~\ref{prop:noise}). It also
-sets a floor: a proof that never leaves its area would show $c$ switches
-per move from noise alone.
+The raw coherence ratio $\rho = \bar s / \bar s_{\mathrm{shuf}}$, with bars
+averaging over proofs, is 1 when a proof's areas come in random order and
+below 1 when they come in runs. Label errors that are independent across
+steps pull $\rho$ toward 1 and cannot create runs
+(Proposition~\ref{prop:noise}).
 
-Consecutive goals are near copies of each other, so a labeller that reads
-one goal at a time also forms runs, and $\rho$ mixes order with content.
-The content-matched ratio compares neighbouring steps only with distant steps
-whose goals differ by as much. Take the pairs $(t,u)$ of labelled steps of
-one proof with $|t-u|\le 10$, place each in a cell $c$ of a grid of goal
-distances (20 quantiles of the TF-IDF cosine distance between the two full
-goal states by 10 of the distance between their targets), and let $A_c$ be
-the adjacent pairs ($|t-u|=1$) and $F_c$ the far pairs ($|t-u|\ge 3$) in
-cell $c$, over cells that hold both. Then
+The raw ratio mixes order with content. Consecutive goals are near copies, so
+a labeller that reads one goal at a time also forms runs. The within-proof
+matched ratio compares adjacent steps only with steps of the same proof whose
+goals are equally similar. Take the pairs $(t,u)$ of labelled steps of proof
+$p$ at most 10 labelled positions apart, and place each pair in a cell $c$
+defined by three similarity measures of its two goals: the token Jaccard
+similarity of their targets (five bins, one for identical targets) and the
+TF-IDF cosine distances of the full goals and of their targets (10 and 5
+quantiles). Let
+$A_{pc}$ be the adjacent pairs ($|t-u|=1$) and $F_{pc}$ the far pairs
+($|t-u|\ge 3$) of proof $p$ in cell $c$, over the strata $(p,c)$ that hold
+both. Then
 \begin{equation}
-  \rho_{\mathrm{cm}} =
-  \frac{\sum_c \sum_{(t,u)\in A_c}\mathbf{1}[y_t\ne y_u]}
-       {\sum_c |A_c|\,\frac{1}{|F_c|}\sum_{(t,u)\in F_c}\mathbf{1}[y_t\ne y_u]},
-  \label{eq:content-matched}
+  \rho_{\mathrm{wp}} =
+  \frac{\sum_{p,c} \sum_{(t,u)\in A_{pc}}\mathbf{1}[y_t\ne y_u]}
+       {\sum_{p,c} |A_{pc}|\,\frac{1}{|F_{pc}|}\sum_{(t,u)\in F_{pc}}
+       \mathbf{1}[y_t\ne y_u]},
+  \label{eq:within-proof}
 \end{equation}
-the switch rate of adjacent pairs over that of far pairs reweighted to the
-adjacent pairs' goal distances. It is 1 when whether two steps share an area
-depends only on how different their goals are, and below 1 when neighbours
-share an area more often than equally different steps further apart.
-\todo{headline now rho\_wp 0.90 (0.94 calibrated); rewrite}
-% DRAFT (Claude, Nov 29): content-matched definition; code in
-% markov_lean.context_free.order_excess (matched_ratio).
+the adjacent switch rate over the far switch rate reweighted to the adjacent
+pairs' strata. It is 1 when whether two steps of a proof share an area
+depends only on how similar their goals are, and below 1 when neighbours share
+an area more often than equally similar steps further apart. We test it with
+an exact permutation of the adjacent tag within strata and give 95\%
+intervals from a bootstrap over proofs. Matching within the proof removes
+differences between proofs; matching only on goal distances pooled over
+proofs gives the earlier cross-proof ratio $\rho_{\mathrm{cm}}$
+(Appendix~\ref{app:context-free}).
+
+The cells use TF-IDF features, which can miss content a labeller reads. We
+therefore also compute $\rho_{\mathrm{wp}}$ for labellers that see one goal
+and nothing else: a linear classifier on TF-IDF over Lean identifiers,
+trained on the judges' labels and cross-fitted over Mathlib files, and the
+same classifier trained to predict the next tactic. The calibrated ratio
+divides the judges' $\rho_{\mathrm{wp}}$ by the goal-only classifier's on the
+same pairs, with a paired bootstrap over proofs. It is 1 if the judges order
+their labels no more than a labeller without context does.
+
+\subsection{Label-free areas}
+\label{sec:msm}
+Before collecting any labels we asked whether areas could be found without
+them. We map each goal state to a vector with TF-IDF over Lean identifiers
+(full names, their namespace prefixes and their parts), a truncated SVD to 128
+dimensions and $\ell_2$ normalization, and cluster the vectors into
+$n \in \{100, 200, 400\}$ microstates with mini-batch $k$-means, choosing $n$
+by the VAMP-2 score on held-out proofs. At lag $\lag$ we count transitions
+between microstates within each proof, keep the largest strongly connected
+set, and estimate a reversible maximum-likelihood transition matrix $\T(\lag)$
+with deeptime \citep{hoffmann2022deeptime}. PCCA+
+\citep{deuflhard2005pcca,roblitz2013fuzzy} groups the microstates into $m=10$
+metastable sets, fixed before any label was seen. The implied timescales
+$t_i(\lag) = -\lag/\ln |\lambda_i(\lag)|$ should stop changing with $\lag$
+if the dynamics are Markovian, and the Chapman--Kolmogorov test checks that
+$\T(\lag)^k \approx \T(k\lag)$ \citep{prinz2011markov}. We also required a
+spectral gap (the ratio of the ninth to the tenth implied timescale at least
+1.5). A proof runs one way, from its statement to no goals, so we refit every
+setting with a non-reversible estimate coarse-grained by G-PCCA and with an
+absorbing end state. The gate, fixed before labelling, was that the
+macrostates reach an NMI of at least 0.15 against the judges' consensus and
+beat a baseline that labels each proof by its Mathlib folder.

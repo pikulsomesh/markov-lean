@@ -1,24 +1,74 @@
 \section{Reproducibility}
 \label{app:repro}
-% DRAFT (Claude): awaits the author's rewrite.
 
-All settings are in the repository's configuration files:
-\texttt{configs/pilot.yaml} for the data filter and the Markov state model,
-\texttt{configs/judge.yaml} for the judge models and prompt limits, and
-\texttt{configs/search.yaml} for the prover, and
-\texttt{configs/search\_eval\_mac\_overnight.yaml} for the search budget and
-conditions. The proof sample, the clustering and the bootstrap use fixed
-seeds. The model fit, the local judge and the search ran on an Apple M2 Mac
-Mini with 16 GB of memory, the search with a 4-bit quantization of the prover
-run by llama.cpp; the stability sweep and the non-reversible fits ran on a
-4-core cloud machine. The judges ran through the
-Anthropic Message Batches API with a spending cap of \$85 per submission.
-\todo{commit hash, total judge cost, total Mac hours; a release of the code
-that does not identify the author goes in the supplementary material.}
+All settings are in the code's configuration files: \texttt{configs/pilot.yaml}
+for the data filter and the Markov state model, \texttt{configs/judge.yaml}
+for the judge models and prompt limits, \texttt{configs/search.yaml} for the
+prover, and \texttt{configs/search\_eval\_mac\_b64.yaml} and
+\texttt{configs/search\_eval\_mac\_classifier.yaml} for the search budget and
+conditions. The proof sample, the clustering, the permutations and the
+bootstraps use fixed seeds. The model fit, the gold check and the search ran
+on an Apple M2 Mac Mini with 16 GB of memory; the stability sweep, the
+non-reversible fits, the content-matched analysis and its calibration ran on
+4-core cloud machines without a GPU. The Claude judges ran through the
+Anthropic Message Batches API, and the judges from other families through
+hosted inference endpoints. Every table, figure and number in the paper is
+written by one command from the saved results, so a number in the text
+cannot drift from its source. The code, configurations and result tables
+are in the supplementary material, released without the author's name.
 
 \section{Model checks}
 \label{app:checks}
-% DRAFT (Claude): awaits the author's rewrite.
+
+The Markov state model of Section~\ref{sec:msm} uses lag $\lag =
+\resLag$ and $m = \resNumMacrostates$ macrostates. Figure~\ref{fig:its} gives
+its implied timescales and transition matrix, Figure~\ref{fig:ck} the
+Chapman--Kolmogorov test for staying in each macrostate, and
+Figure~\ref{fig:ck-full} the test for every pair. The nine small macrostates
+are single microstates made slow by a few long proofs, not areas, and
+detailed balance on the macrostate chain is never rejected.
+Table~\ref{tab:areas} scores the macrostates and the baselines against the
+judges' consensus areas.
+
+\begin{table}[t]
+  \caption{Agreement with the judges' consensus MSC codes. Brackets are
+  95\% bootstrap intervals over proofs; AMI corrects NMI for the number of
+  groups. The rows above the second rule are scored on the same labelled
+  steps. The folder and namespace rows label each step by its Mathlib folder
+  or the first components of its theorem name; the $k$-means rows cluster the
+  same goal-state features, or the same microstate centers, into $m$ groups
+  with no dynamics; the judges' proof label gives every step the judges'
+  own whole-proof label, an oracle; the random partition keeps the
+  macrostate sizes. The null rows give the macrostates' mean score when
+  their labels are shuffled over all steps, swapped between proofs of the
+  same length, or shuffled within each proof, with $p = $ \resNullRowP,
+  \resNullProofP{} and \resNullWithinP{} for the observed NMI. The last row
+  scores the synthetic set against its planted areas.}
+  \label{tab:areas}
+  \centering\small
+  \resultstable{table_areas}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \maybefigure{implied_timescales}{\columnwidth}\hfill
+  \maybefigure{transition_matrix}{\columnwidth}
+  \caption{The slow timescales do not settle with the lag, and one macrostate
+  takes almost every step. Left: implied timescales against the lag $\lag$,
+  both in proof steps; bands are bootstrap intervals over proofs, and the gray
+  region marks processes faster than the lag. Right: transition matrix
+  between the \resNumMacrostates{} macrostates at lag \resLag.}
+  \label{fig:its}
+\end{figure*}
+
+\begin{figure}[t]
+  \centering
+  \maybefigure{chapman_kolmogorov_diagonal}{\columnwidth}
+  \caption{Chapman--Kolmogorov test, probability of staying in each
+  macrostate. Lines show the model's prediction $\T(\lag)^k$; points show
+  $\T(k\lag)$ estimated directly from the data, with bootstrap error bars.}
+  \label{fig:ck}
+\end{figure}
 
 \begin{figure*}[t]
   \centering
@@ -30,9 +80,26 @@ that does not identify the author goes in the supplementary material.}
   \label{fig:ck-full}
 \end{figure*}
 
-\section{Area transitions}
+\section{Area switching}
 \label{app:area-chord}
-% DRAFT (Claude): awaits the author's rewrite.
+
+Figure~\ref{fig:switches} draws each statistic of Table~\ref{tab:switches}
+against its nulls, and Figure~\ref{fig:area-chord} shows which areas the
+switches connect.
+
+\begin{figure*}[t]
+  \centering
+  \maybefigure{switches}{\textwidth}
+  \caption{Judge areas switch less often than every null, and premise areas
+  about as often as a shuffle. Top: each statistic of Table~\ref{tab:switches},
+  observed (points, 95\% bootstrap intervals over proofs) and the mean under
+  each null (bars). Bottom left, one panel per area source: the distribution
+  of dwell, the steps a proof stays in one area, observed and under each null,
+  on a log scale; runs at the ends of a proof are censored, under the nulls as
+  well. Bottom right: switches per move by proof length, observed and under
+  the shuffle null.}
+  \label{fig:switches}
+\end{figure*}
 
 \begin{figure}[t]
   \centering
@@ -47,10 +114,40 @@ that does not identify the author goes in the supplementary material.}
   \label{fig:area-chord}
 \end{figure}
 
+
+\section{Search details}
+\label{app:search}
+
+Algorithm~\ref{alg:search} gives the search loop. The code also has two
+further factors for the target, a count of visits to each area and a term
+that pushes the search out of an area where it has stalled; both are off in
+every run reported here, so $g(s)$ is the first factor alone.
+
+\begin{algorithm}[t]
+  \caption{Best-first search with an area prior.}
+  \label{alg:search}
+  \begin{algorithmic}[1]
+    \REQUIRE theorem $s_0$, prover $p_{\mathrm{LM}}$, coarse matrix $\T_{\mathrm{c}}$, mix $\lambda$
+    \STATE $Q \gets \{(s_0, 0)\}$
+    \WHILE{$Q \neq \emptyset$ and budget remains}
+      \STATE pop the highest-scoring $(s, c)$ from $Q$
+      \STATE $g \gets a(s)\,\T_{\mathrm{c}}$, normalized
+      \FORALL{tactic $t$ among 8 samples from $p_{\mathrm{LM}}(\cdot \mid s)$}
+        \STATE run $t$ in Lean; skip it on error or a repeated state
+        \IF{$t$ closes the goal}
+          \STATE \textbf{return} the proof
+        \ENDIF
+        \STATE $\pi(t) \gets (1-\lambda)\,p_{\mathrm{LM}}(t \mid s) + \lambda\,p_{\mathrm{area}}(t)$, with $p_{\mathrm{area}} \propto a(s')^{\top} g$
+        \STATE push $(s', c + \log \pi(t))$ onto $Q$
+      \ENDFOR
+    \ENDWHILE
+    \STATE \textbf{return} failure
+  \end{algorithmic}
+\end{algorithm}
+
 \input{sections/projects}
 \input{sections/review_checks}
 \input{sections/confound}
-\input{sections/case_studies}
 \input{sections/judges_ai_human}
 \input{sections/step_embedding}
 \input{sections/formal}

@@ -1,6 +1,6 @@
 \section{Step embeddings}
 \label{app:embed}
-% DRAFT (Claude): awaits the author's rewrite. Numbers and both figures come from
+% Numbers and both figures come from
 % `python -m markov_lean.step_embed` (results/step-embed/metrics.json).
 
 We embed each tactic step by the goal it acts on and project the embeddings
@@ -14,7 +14,7 @@ text. Separation is the share of a step's ten nearest neighbours (cosine) that
 share its area, counting only neighbours from other files, against the same
 score after shuffling the labels.
 
-Areas occupy distinct regions (Figure~\ref{fig:embed}a): 68\% of a step's
+Areas occupy distinct regions (Figure~\ref{fig:embed}A): 68\% of a step's
 neighbours share its area on the full goal state, against 6\% after a shuffle,
 and 15\% on the tactic text alone. Inside an area, steps from the same Mathlib
 subfolder sit together (Figure~\ref{fig:embed-sub}): 47\% against 18\% by chance
@@ -22,7 +22,7 @@ in measure theory, 65\% against 25\% in real functions. Yet a proof stays in a
 small neighbourhood: consecutive steps are 0.14 apart in cosine distance,
 against 0.90 for random pairs, and a step whose cited premises change area
 moves only a little further than one whose premises stay (0.13 against 0.11).
-The proof traced in Figure~\ref{fig:embed}d cites seven areas in 18 steps; it
+The proof traced in Figure~\ref{fig:embed}D cites seven areas in 18 steps; it
 moves once, when it turns to a side goal about summability, and otherwise stays
 put. The goal keeps its home area while the premises it cites change. Clusters
 of the embedding agree with the file area about as well as the Markov
@@ -34,11 +34,11 @@ microstates do (NMI 0.34 for 100 $k$-means clusters on the combined embedding,
   % committed real figure, not a \maybefigure (no synthetic preview)
   \IfFileExists{figures/step_embedding.pdf}{\includegraphics[width=\textwidth]{figures/step_embedding.pdf}}{\fbox{\scriptsize\texttt{\detokenize{step_embedding}} not rendered yet}}
   \caption{Proof steps embedded by their goal and projected with \textsc{umap},
-  coloured by the area of the theorem's file. (a)~Plain \textsc{umap}. (b)~The
+  coloured by the area of the theorem's file. (A)~Plain \textsc{umap}. (B)~The
   neighbour graph also links each step to the steps before and after it in its
-  proof. (c)~Supervised \textsc{umap}, guided by area. The black path is one
+  proof. (C)~Supervised \textsc{umap}, guided by area. The black path is one
   proof whose steps cite many areas (filled points: steps with a premise
-  label); (d)~zooms in on it in~(a).}
+  label); (D)~zooms in on it in~(A).}
   \label{fig:embed}
 \end{figure*}
 
@@ -46,7 +46,7 @@ microstates do (NMI 0.34 for 100 $k$-means clusters on the combined embedding,
   \centering
   % committed real figure, not a \maybefigure (no synthetic preview)
   \IfFileExists{figures/step_embedding_subfields.pdf}{\includegraphics[width=\textwidth]{figures/step_embedding_subfields.pdf}}{\fbox{\scriptsize\texttt{\detokenize{step_embedding_subfields}} not rendered yet}}
-  \caption{Steps from two areas in the map of Figure~\ref{fig:embed}a, coloured
+  \caption{Steps from two areas in the map of Figure~\ref{fig:embed}A, coloured
   by Mathlib subfolder; other steps in gray.}
   \label{fig:embed-sub}
 \end{figure*}

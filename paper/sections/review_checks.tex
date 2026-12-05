@@ -1,11 +1,7 @@
 \section{Checks on area coherence}
 \label{app:review-checks}
-% DRAFT (Claude, Nov 29): awaits the author's rewrite. Three analyses run on
-% the pilot judge labels (data/pilot3): markov_lean.coherence_checks,
-% markov_lean.bridge_lemmas and markov_lean.context_free. Outputs and full
-% reports are in results/review2/<name>/; numbers below are copied from their
-% summary.json files and are not yet results macros. Intervals are 95%
-% bootstraps over proofs; seed 0.
+% markov_lean.coherence_checks, bridge_lemmas and context_free on data/pilot3; numbers from
+% results/review2/<name>/summary.json. Intervals are 95% bootstraps over proofs; seed 0.
 
 \subsection{Robustness of the coherence ratio}
 \label{app:coherence-robustness}
@@ -80,17 +76,33 @@ the largest decile of goal change.
 \emph{(iii) Order beyond content.} Adjacent labelled steps agree more often
 than steps three or more apart (0.89 against 0.82). Reweighting far pairs to
 the adjacent pairs' content distance leaves an excess of 0.030 [0.025, 0.036]
-for the judges, against at most 0.021 for context-free labellers. As a ratio
-of switch rates (Equation~\ref{eq:content-matched}), the judges' adjacent
-pairs switch at \resCoherenceCM{} [\resCoherenceCMLo, \resCoherenceCMHi] of the matched far rate; the classifiers
-that read the full goal give 1.06 and 1.03, the file-area classifier
-trained on permuted areas 0.99, and the two weaker labellers, the target-only
-classifier and the next-tactic classifier, 0.92. The cells therefore miss
-some content, enough to move a weak labeller by about 0.08. If all of
-this excess were context smoothing, the judges' ratio would rise to 0.91
-[0.87, 0.95]: weaker coherence, but still below 1. The excess may also reflect
-meaning that TF-IDF distance misses; judging each proof with its steps in
-shuffled order separates the two.
+for the judges, against at most 0.021 for context-free labellers. An earlier
+estimate pooled the similarity cells across proofs,
+\begin{equation}
+  \rho_{\mathrm{cm}} = \frac{\sum_c A_c}{\sum_c n_c f_c},
+  \label{eq:content-matched}
+\end{equation}
+where cell $c$ is a 20 by 10 grid of full-goal and target cosine distance over
+all proofs, $A_c$ counts adjacent switches, $n_c$ adjacent pairs and $f_c$ the
+switch share of far pairs. The judges' adjacent pairs switch at
+$\rho_{\mathrm{cm}} = \resCoherenceCM$ [\resCoherenceCMLo, \resCoherenceCMHi];
+the classifiers that read the full goal give 1.06 and 1.03, the file-area
+classifier trained on permuted areas 0.99, and the two weaker labellers, the
+target-only classifier and the next-tactic classifier, 0.92. Pooling across
+proofs therefore mixes proofs that differ in how often they switch, which is
+why Equation~\ref{eq:within-proof} compares pairs only within a proof
+(Appendix~\ref{app:confound}).
+
+\emph{Judges shown shuffled proofs.} To test whether the judges' reading
+order makes the runs, both judges labelled \resCtlProofs{} proofs
+(\resCtlSteps{} steps) again with the steps in shuffled order and their
+positions hidden. The raw ratio is \resCtlOrdered{} [\resCtlOrderedLo,
+\resCtlOrderedHi] for the labels made in order and \resCtlShuffled{}
+[\resCtlShuffledLo, \resCtlShuffledHi] for the shuffled ones; matched within
+proof, the two give \resCtlMatchedOrdered{} and \resCtlMatchedShuffled{}
+[\resCtlMatchedShuffledLo, \resCtlMatchedShuffledHi]. A shuffled-order
+ratio near 1 would mean that the order effect comes from the judges' context,
+and one near the in-order value that it comes from the goals.
 
 \emph{(iv) Premise labels.} On the same steps the judges' ratio is 0.90 and
 the premise labels' 0.98. Premise labels agree with the judges on 60\% of

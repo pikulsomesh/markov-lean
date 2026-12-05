@@ -13,7 +13,7 @@ Standard library only; the PDF checks use ``pdftotext``, ``pdfinfo`` and
 
 What it checks (docs/submission.md has the full list and the manual items):
 
-* main-body length from the PDF: pages before the first Impact / AI Use /
+* main-body length from the PDF: pages before the first Impact / AI Disclosure /
   Acknowledgements / References heading, limit 8;
 * anonymity: plain ``\\usepackage{icml2027}`` (no ``[preprint]``/``[accepted]``),
   the style file is present (else the build falls back to a non-anonymous
@@ -21,7 +21,7 @@ What it checks (docs/submission.md has the full list and the manual items):
   repo name in text that prints (sources minus comments, and the PDF text);
 * TODO notes that print, acknowledgements (FAIL before the camera-ready),
   synthetic-preview figures and red placeholders;
-* the required Impact Statement and AI Use Statement;
+* the required Impact Statement and AI Disclosure Statement;
 * abstract: one paragraph of 4 to 6 sentences;
 * ``\\includegraphics`` widths (``\\columnwidth`` or ``\\textwidth``);
 * fonts: no Type 3 (``pdffonts``);
@@ -52,7 +52,7 @@ PAGE_LIMIT = 8
 HIDDEN_WHEN_ANONYMOUS = ("icmlauthor", "icmlcorrespondingauthor", "icmlaffiliation", "author")
 
 # Headings that end the main body (ICML: none of these count toward the limit).
-END_OF_BODY = ("Impact Statement", "Impact Statements", "AI Use Statement", "Acknowledgements",
+END_OF_BODY = ("Impact Statement", "Impact Statements", "AI Disclosure Statement", "AI Use Statement", "Acknowledgements",
                "Acknowledgments", "Software and Data", "References")
 
 # Proper nouns that bibtex would lowercase in a title unless braced.
@@ -450,7 +450,7 @@ def check_ack(paper: Path, lines: list[TexLine], rep: Report) -> None:
 def check_statements(paper: Path, lines: list[TexLine], rep: Report) -> None:
     root = paper.parent
     bib_line = next((i for i, l in enumerate(lines) if re.search(r"\\bibliography\s*\{", l.code)), None)
-    for name, pat in (("Impact Statement", r"Impact\s+Statements?"), ("AI Use Statement", r"AI\s+Use\s+Statement")):
+    for name, pat in (("Impact Statement", r"Impact\s+Statements?"), ("AI Disclosure Statement", r"AI\s+(?:Disclosure|Use)\s+Statement")):
         idx = next((i for i, l in enumerate(lines) if re.search(r"\\section(\*?)\s*\{\s*" + pat + r"\s*\}", l.code)), None)
         if idx is None:
             rep.add("FAIL", "statements", f"no \\section*{{{name}}}; ICML 2027 requires it")
@@ -714,7 +714,7 @@ def check_pdf(pdf: Path, paper: Path, needles: list[str], repos: list[str], rep:
     # length
     got = body_length(pages)
     if got is None:
-        rep.add("WARN", "page limit", f"no Impact/AI Use/References heading found in the PDF text; "
+        rep.add("WARN", "page limit", f"no Impact/AI Disclosure/References heading found in the PDF text; "
                 f"{len(pages)} pages in total")
     else:
         est, page, heading = got
@@ -769,8 +769,8 @@ def check_pdf(pdf: Path, paper: Path, needles: list[str], repos: list[str], rep:
         rep.add("PASS", "pdf/leftovers", "no TODO notes or placeholders in the PDF text")
     if re.search(r"^\s*Acknowledge?ments\s*$", full, re.M):
         rep.add("FAIL", "pdf/acknowledgements", "an Acknowledgements heading prints in the PDF")
-    for name in ("Impact Statement", "AI Use Statement"):
-        if not re.search(r"^\s*" + name + r"s?\s*$", full, re.M):
+    for name, pat in (("Impact Statement", r"Impact Statement"), ("AI Disclosure Statement", r"AI (?:Disclosure|Use) Statement")):
+        if not re.search(r"^\s*" + pat + r"s?\s*$", full, re.M):
             rep.add("FAIL", "pdf/statements", f"no '{name}' heading in the PDF text")
 
     # fonts
