@@ -13,13 +13,13 @@
 #   3 gate    gold accuracy within 5 points of the best Claude judge on the same problems
 #             (python -m markov_lean.three_judges --gate); a model that fails stops here
 # Then, per model that passed the gate:
-#   4 pilot   label the pilot sample (about 2,000 steps, the Claude judges' 128 proofs) -> <run>/judge/nim/<id>,
-#             for the kappa half of the bar
+#   4 pilot   label the pilot sample (about 2,000 steps, the Claude judges' 128 proofs) -> <run>/judge/nim/<slug>,
+#             for the kappa half of the bar (up to PASSES passes; an unfinished pilot does not hold up stage 5)
 #   5 cases   scripts/nim_cases.sh submit + report: AI (Navier–Stokes, Euler) and human (Carleson, PNT+,
 #             sphere packing, PFR) samples -> results/ai_vs_human_nim/<id>, which the venue call reads
 #   6 analyse bash scripts/thursday.sh --analyse (three_judges, ai_human, venue, paper), so
 #             results/venue/venue.md is current after every model
-# Last, per model that passed (CONTEXT=0 skips it; not a venue criterion):
+# Last, per model whose case labels are in (CONTEXT=0 skips it; not a venue criterion):
 #   7 context scripts/nim_context_control.sh submit + compare (600 requests)
 #
 # Time at about 35 requests/minute: gold ~5 min, pilot ~4 min, cases ~2.5 h per model. Mistral Large 4
@@ -28,7 +28,7 @@
 # `markov-lean nim-judge models`).
 #
 # Settings (environment): MODELS, RUN (results/pilot3), GOLD_STEPS (results/gold/steps_strict25.parquet),
-# PILOT_STEPS (2000), GOLD_ONLY (Mistral), CONTEXT (1), RPM (35), WORKERS (8), STATE_DIR (results/nim_new_judges), HOURS (guard
+# PILOT_STEPS (2000), GOLD_ONLY (Mistral), CONTEXT (1), PASSES (3), RPM (35), WORKERS (8), STATE_DIR (results/nim_new_judges), HOURS (guard
 # limit, 72), MIN_FREE_GB (1), RESUME_FREE_GB (3), GUARD_LOCK, YIELD_TO_RUNNER, NOW=1 (no guard wait), PY.
 # Needs NVIDIA_API_KEY in the environment for stages 1, 2, 4, 5 and 7; the scripts never print it, and
 # ANTHROPIC_API_KEY is removed from every stage.
@@ -46,11 +46,12 @@ CONTEXT="${CONTEXT:-1}"
 GOLD_ONLY="${GOLD_ONLY-mistralai/mistral-large-4-1t-a52b}"
 RPM="${RPM:-35}"
 WORKERS="${WORKERS:-8}"
+PASSES="${PASSES:-3}"   # label passes per stage before giving up (each retries server errors)
 STATE_DIR="${STATE_DIR:-results/nim_new_judges}"
 [ -x "$PY" ] || { echo "no $PY: run scripts/setup_mac.sh first" >&2; exit 1; }
 nokeys=(env -u ANTHROPIC_API_KEY -u NVIDIA_API_KEY)
 say() { printf '[new judges %s] %s\n' "$(date '+%H:%M')" "$*"; }
-slug() { "$PY" -c 'import sys; from markov_lean.nim_judge import slug; print(slug(sys.argv[1]))' "$1"; }
+slug() { printf '%s\n' "$1" | sed -E 's/[^A-Za-z0-9._-]+/_/g; s/^_+//; s/_+$//'; }   # = nim_judge.slug
 sdir() { echo "$STATE_DIR/$(slug "$1")"; }
 is_done() { [ -f "$(sdir "$1")/$2" ]; }
 mark() { mkdir -p "$(sdir "$1")"; date '+%Y-%m-%d %H:%M' > "$(sdir "$1")/$2"; }
@@ -69,12 +70,16 @@ stage_check() {   # $1 model; 0 = served
 
 stage_gold() {
   is_done "$1" gold.done && return 0
-  say "$1: gold set -> results/gold/nim/$1"
-  run "${NIMCMD[@]}" label --steps "$GOLD_STEPS" --all --stratify-by none --model "$1" --out "results/gold/nim/$1" \
-    --rpm "$RPM" --workers "$WORKERS" || true
-  [ "$DRY" = 1 ] && return 0
-  if "${nokeys[@]}" "$PY" -m markov_lean.nim_judge status --out "results/gold/nim/$1" --check; then mark "$1" gold.done
-  else say "$1: gold set not finished; rerun to resume"; return 1; fi
+  local out="results/gold/nim/$1" pass
+  say "$1: gold set -> $out"
+  for pass in $(seq 1 "$PASSES"); do   # a rerun retries proofs that ended with a server error
+    run "${NIMCMD[@]}" label --steps "$GOLD_STEPS" --all --stratify-by none --model "$1" --out "$out" \
+      --rpm "$RPM" --workers "$WORKERS" || true
+    [ "$DRY" = 1 ] && return 0
+    if "${nokeys[@]}" "$PY" -m markov_lean.nim_judge status --out "$out" --check; then mark "$1" gold.done; return 0; fi
+    say "$1: gold set not finished after pass $pass of $PASSES"
+  done
+  say "$1: gold set not finished; rerun to resume"; return 1
 }
 
 stage_gate() {   # 0 = passed
@@ -92,20 +97,33 @@ stage_gate() {   # 0 = passed
   esac
 }
 
-stage_pilot() {
+stage_pilot() {   # 0 = every proof answered; the cases run either way (the pilot only feeds the kappa)
   is_done "$1" pilot.done && return 0
-  say "$1: pilot sample -> $RUN/judge/nim/$1"
-  run "${NIMCMD[@]}" label --run "$RUN" --model "$1" --sample-steps "$PILOT_STEPS" --rpm "$RPM" --workers "$WORKERS" || true
-  [ "$DRY" = 1 ] && return 0
-  if "${nokeys[@]}" "$PY" -m markov_lean.nim_judge status --out "$RUN/judge/nim/$1" --check; then mark "$1" pilot.done
-  else say "$1: pilot sample not finished; rerun to resume"; return 1; fi
+  # label writes to <run>/judge/nim/<slug> (slashes become _), so name that folder for both label and status
+  local out="$RUN/judge/nim/$(slug "$1")" pass
+  say "$1: pilot sample -> $out"
+  for pass in $(seq 1 "$PASSES"); do
+    run "${NIMCMD[@]}" label --run "$RUN" --model "$1" --out "$out" --sample-steps "$PILOT_STEPS" \
+      --rpm "$RPM" --workers "$WORKERS" || true
+    [ "$DRY" = 1 ] && return 0
+    if "${nokeys[@]}" "$PY" -m markov_lean.nim_judge status --out "$out" --check; then mark "$1" pilot.done; return 0; fi
+    say "$1: pilot sample not finished after pass $pass of $PASSES"
+  done
+  say "$1: pilot sample not finished (the kappa uses the proofs answered so far); rerun later to fill it in"
+  return 1
 }
 
 stage_cases() {
   is_done "$1" cases.done && return 0
   say "$1: AI and human case samples (scripts/nim_cases.sh)"
-  run env NIM_MODEL="$1" NOW=1 RPM="$RPM" WORKERS="$WORKERS" bash scripts/nim_cases.sh submit || {
-    [ "$DRY" = 1 ] || { say "$1: case labels not finished; rerun to resume"; return 1; }; }
+  local cdir="results/ai_vs_human_nim/$(slug "$1")"
+  if [ "$DRY" != 1 ] && "${nokeys[@]}" "$PY" -m markov_lean.nim_judge status --out "$cdir/ai" --check >/dev/null 2>&1 \
+     && "${nokeys[@]}" "$PY" -m markov_lean.nim_judge status --out "$cdir/human" --check >/dev/null 2>&1; then
+    say "$1: case labels already in $cdir (labelled by hand); report only"
+  else
+    run env NIM_MODEL="$1" NOW=1 RPM="$RPM" WORKERS="$WORKERS" bash scripts/nim_cases.sh submit || {
+      [ "$DRY" = 1 ] || { say "$1: case labels not finished; rerun to resume"; return 1; }; }
+  fi
   run env NIM_MODEL="$1" NOW=1 bash scripts/nim_cases.sh report || {
     [ "$DRY" = 1 ] || { say "$1: case report failed; see above"; return 1; }; }
   [ "$DRY" = 1 ] || mark "$1" cases.done
@@ -136,12 +154,14 @@ all_stages() {
   done
   say "passed the gold gate: ${passed[*]:-none}"
   for m in ${passed[@]+"${passed[@]}"}; do
-    stage_pilot "$m" || continue
+    stage_pilot "$m" || true     # a few unanswered pilot proofs must not hold up the venue's case labels
     stage_cases "$m" || continue
     analyse
   done
-  if [ "$CONTEXT" = 1 ]; then
-    for m in ${passed[@]+"${passed[@]}"}; do stage_context "$m" || true; done
+  if [ "$CONTEXT" = 1 ]; then   # last, and only for models whose case labels are in
+    for m in ${passed[@]+"${passed[@]}"}; do
+      if [ "$DRY" = 1 ] || is_done "$m" cases.done; then stage_context "$m" || true; fi
+    done
   fi
   [ "$DRY" = 1 ] || date '+%Y-%m-%d %H:%M' > "$STATE_DIR/run.done"
   say "done. Send Claude: results/venue/venue.md and results/three_judges/three_judges.md"

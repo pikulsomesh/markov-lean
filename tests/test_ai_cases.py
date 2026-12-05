@@ -149,3 +149,22 @@ def test_rho_wp_no_labelled_steps_is_none():
     st = pd.DataFrame({"proof_id": ["a", "a", "b", "b"], "step": [0, 1, 0, 1],
                        "state_before": ["x", "y", "z", "w"]})
     assert AC.rho_wp(st, pd.Series([""] * 4), n_boot=10) is None
+
+
+def test_judge_sample_is_the_nim_sample_per_case(tmp_path):
+    from markov_lean import judge as J, ollama_judge as oj
+    from markov_lean.case_study import skip_flagged
+    st = pd.concat([ai_cases.export_steps(_case(tmp_path, n, n_proofs=60, seed=i)[0], tmp_path / f"{n}.parquet")
+                    for i, n in enumerate(("navier_stokes", "euler"))], ignore_index=True)
+    got = ai_cases.judge_sample(st, tmp_path / "cases", n_steps=200, seed=0)
+    assert set(got) == {"navier_stokes", "euler"}
+    cfg = J.load_config(J.DEFAULT_CONFIG)
+    kept, _ = skip_flagged(st, False)
+    want = {p.proof_id for p in oj.plan_sample(kept.assign(proof_id=kept["proof_id"].astype(str)), cfg, None,
+                                               "source", 200, 0)}
+    have = set()
+    for n in got:
+        t = pd.read_parquet(tmp_path / "cases" / n / "judge_sample" / "steps.parquet")
+        assert set(t["source"]) == {n}
+        have |= set(t["proof_id"].astype(str))
+    assert have == want
