@@ -14,7 +14,7 @@
 # 2 python -m markov_lean.ai_human: every case folder under results/cases (judge switches, exact free
 #   labels, source proxy) -> results/ai_human, paper/figures/table_ai_human.tex and ai_human.pdf
 # 3 python -m markov_lean.venue -> results/venue/venue.md (the verdict) and venue.json
-# 4 make -C paper (SKIP_PDF=1 skips it)
+# 4 markov-lean paper (numbers, tables, figures), then make -C paper (SKIP_PDF=1 skips both)
 #
 # By default steps 1-4 run under the memory guard with its shared lock, so they wait for the queue
 # stage that is running now to finish and never run next to it (one Mac job at a time). They take a
@@ -47,6 +47,9 @@ cmd_three=("$PY" -m markov_lean.three_judges --run "$PILOT" --out "$RESULTS/thre
 cmd_aih=("$PY" -m markov_lean.ai_human --cases "$RESULTS/cases" --case-dir "pfr=$RESULTS/pfr"
          --out "$RESULTS/ai_human" --paper "$PAPER/figures" --n-boot "$N_BOOT" --n-perm "$N_BOOT")
 cmd_venue=("$PY" -m markov_lean.venue --results "$RESULTS" --out "$RESULTS/venue")
+# the paper's numbers (figures/results_macros.tex) and tables first, so the text never meets a stale macros file
+cmd_paper=("$PY" -m markov_lean.cli paper --results "$RESULTS" --paper "$PAPER" --pilot "$PILOT")
+[ -d "$RESULTS/gold/accuracy" ] && cmd_paper+=(--accuracy "$RESULTS/gold/accuracy")
 
 if [ "${1:-}" = "--status" ]; then
   n=$(ls "$PILOT"/judge/nim/*/labels.parquet "$PILOT"/judge/nim/*/*/labels.parquet 2>/dev/null | grep -vc /bench/ || true)
@@ -68,7 +71,7 @@ fi
 
 if [ "${1:-}" = "--dry-run" ]; then
   echo "${cmd_three[*]}"; echo "${cmd_aih[*]}"; echo "${cmd_venue[*]}"
-  [ "${SKIP_PDF:-0}" = 1 ] || echo "make -C $PAPER"
+  [ "${SKIP_PDF:-0}" = 1 ] || { echo "${cmd_paper[*]}"; echo "make -C $PAPER"; }
   exit 0
 fi
 
@@ -78,7 +81,11 @@ if [ "${1:-}" = "--analyse" ]; then   # run by the guard (or at once with NOW=1)
   else say "1/4 no judge labels under $PILOT/judge; skipped"; fi
   say "2/4 AI-written vs human-written"; "${cmd_aih[@]}" || say "AI vs human found no case data; skipped"
   say "3/4 venue call"; "${cmd_venue[@]}"
-  if [ "${SKIP_PDF:-0}" != 1 ]; then say "4/4 paper PDF"; make -C "$PAPER" || say "make failed; the tables are still written"; fi
+  if [ "${SKIP_PDF:-0}" != 1 ]; then
+    say "4/4 paper numbers and PDF"
+    "${cmd_paper[@]}" || say "markov-lean paper failed; building the PDF from the numbers already written"
+    make -C "$PAPER" || say "make failed; the tables are still written"
+  fi
   mkdir -p "$STATE"; date '+%Y-%m-%d %H:%M' > "$STATE/analyse.done"
   exit 0
 fi

@@ -1,9 +1,13 @@
 % Numbers and tables from the runs, written by `markov-lean paper`.
 % figures/results_macros.tex holds the measured numbers once any run is in;
 % until then figures/preview/results_macros.tex defines every one as a red dash.
-\IfFileExists{figures/results_macros.tex}%
-  {\input{figures/results_macros.tex}}%
-  {\input{figures/preview/results_macros.tex}}
+\IfFileExists{figures/results_macros.tex}{\input{figures/results_macros.tex}}{}
+% Every name the real file lacks (a file from an older `markov-lean paper` build) prints as a red dash
+% instead of stopping the build: the preview defines each name with \providecommand here.
+\let\resSavedNewcommand\newcommand
+\let\newcommand\providecommand
+\input{figures/preview/results_macros.tex}
+\let\newcommand\resSavedNewcommand
 % The tabular body of a results table: figures/<name>.tex once a run fills
 % any cell, else figures/preview/<name>.tex (red dashes only).
 \newcommand{\resultstable}[1]{%

@@ -104,3 +104,44 @@ def test_cli_writes_outputs(tmp_path):
 
 def test_cli_no_labels(tmp_path):
     assert T.main(["--run", str(tmp_path), "--out", str(tmp_path / "o"), "--paper", ""]) == 2
+
+
+def test_judge_checks_every_nim_matched_gold():
+    """Every NIM judge gets the check; gold is compared on the problems it labelled; one with gold labels only
+    (no pilot labels, so no kappa) passes on gold but is not complete, so the venue does not count it."""
+    lab = T.synthetic_labels(n_proofs=80, accuracies=(0.9, 0.88, 0.89), seed=2)
+    gl = gold_labels((0.9, 0.88, 0.89), seed=3)
+    ids = sorted(gl.proof_id.unique())
+    nim_ids = set(ids[: len(ids) // 2])
+    gl = gl[(gl.judge != NIM) | gl.proof_id.isin(nim_ids)]
+    extra = gl[gl.judge == NIM].assign(judge="nim/mistralai/large-4")
+    r = T.analyse(lab, pd.concat([gl, extra]), n_boot=60, venue_cfg=T.load_venue_config())
+    jc = r["judge_checks"]
+    assert set(jc) == {NIM, "nim/mistralai/large-4"}
+    assert jc[NIM]["gold_problems_matched"] == len(nim_ids)
+    assert jc[NIM]["complete"] and jc[NIM]["status"] in ("pass", "fail")
+    g = G.read_gold()
+    sub = gl[(gl.judge == "claude-haiku-5-5") & gl.proof_id.isin(nim_ids) & (gl.step == -1)]
+    acc = (sub.merge(g, left_on="proof_id", right_on="id").pipe(lambda d: (d.msc_x == d.msc_y).mean()))
+    sub_s = gl[(gl.judge == "claude-sonnet-5-5") & gl.proof_id.isin(nim_ids)]
+    acc_s = (sub_s.merge(g, left_on="proof_id", right_on="id").pipe(lambda d: (d.msc_x == d.msc_y).mean()))
+    assert jc[NIM]["best_claude_gold_accuracy"] == pytest.approx(max(acc, acc_s), abs=0.02)
+    assert jc["nim/mistralai/large-4"]["complete"] is False
+    assert "Every NIM judge" in T.markdown(r)
+
+
+def test_gold_comparison_all_uses_own_problems():
+    cfg = T.load_venue_config()
+    cfg["third_judge"]["gold_comparison"] = "all"
+    lab = T.synthetic_labels(n_proofs=40, seed=2)
+    r = T.analyse(lab, gold_labels(), n_boot=60, venue_cfg=cfg)
+    assert "gold_problems_matched" not in r["third_judge"]
+
+
+def test_gate(tmp_path, capsys):
+    gdir = tmp_path / "gold"
+    gdir.mkdir()
+    gold_labels((0.9, 0.88, 0.89), seed=3).to_parquet(gdir / "labels.parquet")
+    rc = T.main(["--gate", "nvidia/nemotron-3.5-super", "--gold-labels", str(gdir)])
+    assert rc in (0, 1) and "best Claude" in capsys.readouterr().out
+    assert T.main(["--gate", "z-ai/glm-5.3-flash", "--gold-labels", str(gdir)]) == 2

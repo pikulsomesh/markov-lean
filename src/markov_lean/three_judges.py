@@ -168,7 +168,7 @@ def consensus_kappa(labels: pd.DataFrame, claude: list[str], nim: str, n_boot: i
     return A._pair_stats(cons, w[nim], w["proof_id"], n_boot, seed)
 
 
-def third_judge_check(rep: dict, cfg: dict) -> dict:
+def third_judge_check(rep: dict, cfg: dict, matched: dict | None = None) -> dict:
     t = (cfg or {}).get("third_judge", {})
     max_gap = float(t.get("max_gold_gap", 0.05))
     min_kappa = float(t.get("min_kappa", 0.6))
@@ -179,6 +179,9 @@ def third_judge_check(rep: dict, cfg: dict) -> dict:
     g = rep.get("gold", {})
     best_claude = max((gold_acc(g, j) for j in rep["claude_judges"]), default=float("nan"))
     nim_acc = gold_acc(g, nim)
+    if matched and np.isfinite(matched.get("best_claude", np.nan)) and np.isfinite(matched.get("nim", np.nan)):
+        best_claude, nim_acc = matched["best_claude"], matched["nim"]
+        out["gold_problems_matched"] = matched["problems"]
     k = rep.get("nim_vs_consensus", {}).get("kappa", float("nan"))
     out.update({"best_claude_gold_accuracy": best_claude, "nim_gold_accuracy": nim_acc,
                 "gold_gap": best_claude - nim_acc if np.isfinite(best_claude) and np.isfinite(nim_acc) else None,
@@ -193,16 +196,90 @@ def third_judge_check(rep: dict, cfg: dict) -> dict:
         out["reason"] = "no gold labels and no overlap with the Claude consensus"
     else:
         out["status"] = "pass" if all(checks) else "fail"
+        out["complete"] = len(checks) == 2
         out["reason"] = ("gold accuracy and consensus kappa" if len(checks) == 2 else
                          "only one of gold accuracy / consensus kappa was available")
     return out
+
+
+def matched_gold(gold_labels: pd.DataFrame | None, gold_table: pd.DataFrame | None, claude: list[str], nim: str,
+                 n_boot: int, seed: int, eval_split: str = "all", cfg: dict | None = None) -> dict | None:
+    """Gold accuracy of ``nim`` and of each Claude judge on the same problems (those ``nim`` labelled): the
+    NIM runs label the balanced strict set only, the Claude judges every gold problem, so their accuracies
+    over all their own problems are not comparable."""
+    if gold_labels is None or gold_table is None or not len(gold_labels):
+        return None
+    if str(((cfg or {}).get("third_judge") or {}).get("gold_comparison", "matched")) != "matched":
+        return None
+    from . import judge_accuracy as JA
+
+    claude = claude_judges(gold_labels) or claude
+    ids = set(gold_labels.loc[gold_labels["judge"] == nim, "proof_id"].astype(str))
+    if not ids:
+        return None
+    sub = gold_labels[gold_labels["proof_id"].astype(str).isin(ids)
+                      & gold_labels["judge"].isin(claude + [nim])]
+    try:
+        r = JA.report(sub, gold_table, n_boot=n_boot, seed=seed, eval_split=eval_split)
+    except ValueError:
+        return None
+    acc = {j: gold_acc(r, j) for j in r["judges"]}
+    best = max((acc[j] for j in claude if j in acc and np.isfinite(acc[j])), default=float("nan"))
+    return {"problems": len(ids), "accuracy": acc, "best_claude": best, "nim": acc.get(nim, float("nan"))}
+
+
+def judge_checks(labels: pd.DataFrame, claude: list[str], rep: dict, cfg: dict, n_boot: int, seed: int,
+                 gold_labels: pd.DataFrame | None = None, gold_table: pd.DataFrame | None = None,
+                 eval_split: str = "all") -> dict:
+    """The third-judge check for every NIM judge with pilot or gold labels, not only the one the tables
+    use: the venue call (``markov_lean.venue``, most-judges rule of Dec 4) counts each NIM judge that passes
+    it with both measures available. Gold accuracy is compared on the problems the NIM judge labelled."""
+    gold_nims = [j for j in (rep.get("gold") or {}).get("judges", {}) if j.startswith(NIM_PREFIX) and "#" not in j]
+    out = {}
+    for i, nim in enumerate(sorted(set(nim_judges(labels)) | set(gold_nims))):
+        sub: dict[str, Any] = {"claude_judges": claude, "nim_judge": nim, "gold": rep.get("gold", {})}
+        if nim == rep.get("nim_judge") and "nim_vs_consensus" in rep:
+            sub["nim_vs_consensus"] = rep["nim_vs_consensus"]
+        elif len(claude) >= 2 and nim in set(labels["judge"]):
+            sub["nim_vs_consensus"] = consensus_kappa(labels, claude, nim, n_boot, seed + 78 + i)
+        m = matched_gold(gold_labels, gold_table, claude, nim, min(n_boot, 500), seed + 91 + i, eval_split, cfg)
+        chk = third_judge_check(sub, cfg, matched=m)
+        out[nim] = chk
+    return out
+
+
+def gold_gate(model: str, gold_paths: Sequence[str | Path], cfg: dict, n_boot: int = 300, seed: int = 0) -> int:
+    """Quick gold-only check of one NIM model before its longer runs (scripts/nim_new_judges.sh): its strict
+    gold accuracy against the best Claude judge on the same problems. Prints one line; exit code 0 when the
+    gap is within ``third_judge.max_gold_gap``, 1 when not, 2 when there is nothing to score. The kappa half
+    of the bar needs pilot labels and is checked later by the full ``three_judges`` run."""
+    from . import gold as G
+
+    lab = read_labels(find_labels(gold_paths))
+    name = model if model.startswith(NIM_PREFIX) else NIM_PREFIX + model
+    if not (lab["judge"] == name).any():
+        print(f"gate {model}: no gold labels for {name}")
+        return 2
+    claude = claude_judges(lab)
+    m = matched_gold(lab, G.read_gold(), claude, name, n_boot, seed,
+                     cfg={**cfg, "third_judge": {**(cfg.get("third_judge") or {}), "gold_comparison": "matched"}})
+    if not m or not np.isfinite(m["nim"]) or not np.isfinite(m["best_claude"]):
+        print(f"gate {model}: could not score (Claude gold labels on its problems?)")
+        return 2
+    max_gap = float((cfg.get("third_judge") or {}).get("max_gold_gap", 0.05))
+    gap = m["best_claude"] - m["nim"]
+    ok = gap <= max_gap
+    print(f"gate {model}: gold {100 * m['nim']:.1f}% vs best Claude {100 * m['best_claude']:.1f}% on the same "
+          f"{m['problems']} problems, gap {100 * gap:.1f} points (max {100 * max_gap:.0f}): "
+          f"{'passes' if ok else 'fails'}")
+    return 0 if ok else 1
 
 
 def analyse(labels: pd.DataFrame, gold_labels: pd.DataFrame | None = None, nim_model: str | None = None,
             n_boot: int = 1000, seed: int = 0, venue_cfg: dict | None = None,
             eval_split: str = "all") -> dict:
     claude = claude_judges(labels)
-    gold_rep = None
+    gold_rep, gold_table = None, None
     if gold_labels is not None and len(gold_labels):
         from . import gold as G
         from . import judge_accuracy as JA
@@ -229,7 +306,11 @@ def analyse(labels: pd.DataFrame, gold_labels: pd.DataFrame | None = None, nim_m
                                     "balanced_accuracy", "balanced_accuracy_ci", "majority_baseline_accuracy")},
                 "family": {k: v for k, v in r.get("family", {}).items() if k in ("n", "accuracy", "accuracy_ci")}}
             for j, r in gold_rep["judges"].items()}}
-    rep["third_judge"] = third_judge_check(rep, venue_cfg or {})
+    m = (matched_gold(gold_labels, gold_table, claude, nim, min(n_boot, 500), seed + 90, eval_split, venue_cfg)
+         if nim else None)
+    rep["third_judge"] = third_judge_check(rep, venue_cfg or {}, matched=m)
+    rep["judge_checks"] = judge_checks(labels, claude, rep, venue_cfg or {}, n_boot, seed, gold_labels,
+                                       gold_table, eval_split)
     return rep
 
 
@@ -288,8 +369,21 @@ def markdown(rep: dict) -> str:
           f"consensus at least {t['min_kappa']}."]
     if t.get("nim_gold_accuracy") is not None:
         L.append(f"NIM gold accuracy {_pct(t.get('nim_gold_accuracy'))}%, best Claude "
-                 f"{_pct(t.get('best_claude_gold_accuracy'))}%, kappa vs consensus {_f(t.get('kappa_vs_consensus'))}.")
+                 f"{_pct(t.get('best_claude_gold_accuracy'))}%, kappa vs consensus {_f(t.get('kappa_vs_consensus'))}"
+                 + (f" (gold on the same {t['gold_problems_matched']} problems)." if t.get("gold_problems_matched") else "."))
     L.append("")
+    jc = rep.get("judge_checks") or {}
+    if jc:
+        L += ["## Every NIM judge (venue: most-judges rule)", "",
+              "A NIM judge counts in the venue call when it passes both measures; the Claude consensus counts as one judge.", "",
+              "| NIM judge | gold problems | gold accuracy | best Claude, same problems | gap | kappa vs consensus | counts |",
+              "|---|---|---|---|---|---|---|"]
+        for j, c in jc.items():
+            counts = "yes" if c.get("status") == "pass" and c.get("complete") else f"no ({c.get('status')})"
+            L.append(f"| {short_name(j)} | {c.get('gold_problems_matched', '–')} | {_pct(c.get('nim_gold_accuracy'))}% | "
+                     f"{_pct(c.get('best_claude_gold_accuracy'))}% | {_f(c.get('gold_gap'))} | "
+                     f"{_f(c.get('kappa_vs_consensus'))} | {counts} |")
+        L.append("")
     return "\n".join(L)
 
 
@@ -545,8 +639,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--no-figures", action="store_true")
     ap.add_argument("--synthetic", action="store_true", help="synthetic labels: write the preview table and figure")
+    ap.add_argument("--gate", metavar="MODEL", help="only the quick gold check of one NIM model (exit 0 = within "
+                                                    "the gap); reads --gold-labels, writes nothing")
     a = ap.parse_args(argv)
     cfg = load_venue_config(a.venue_config)
+    if a.gate:
+        return gold_gate(a.gate, a.gold_labels or ["results/gold/api/labels.parquet", "results/gold/nim"], cfg,
+                         seed=a.seed)
     paper = Path(a.paper) if a.paper else None
     if a.synthetic:
         lab = synthetic_labels()

@@ -11,7 +11,7 @@ Claude, then rewritten), reported on its own.
 | source | file | per-proof statistics |
 |---|---|---|
 | ``judge`` | ``<cases>/<name>/switches/proofs.csv`` (``source == judge``; PFR: ``results/pfr/switches``) | from ``markov-lean switches`` (``scripts/after_case_judges.sh``) |
-| ``premise`` | ``<cases>/<name>/free_labels.parquet`` (``premise_area``), exact extraction | computed here |
+| ``premise`` | ``<cases>/<name>/free_labels.parquet`` or ``<cases>/<name>/csv/free_labels.csv`` (``premise_area``), exact extraction | computed here |
 | ``premise_proxy`` | ``<cases>/source/<name>/proofs_premise.csv`` (``python -m markov_lean.source_cases``) | from the source proxy |
 
 Every per-proof row has the proof's labelled length, its switch rate (switches per move between
@@ -132,8 +132,14 @@ def load_case(name: str, cases_root: Path, source_root: Path, case_dirs: dict[st
     if j is not None and len(j):
         out["judge"] = _finish(j, name, "judge")
     fl = d / "free_labels.parquet"
-    if fl.exists():
-        lab = pd.read_parquet(fl)
+    fl_csv = d / "csv" / "free_labels.csv"   # the cloud extractions' CSV export (Navier–Stokes, Euler, RH)
+    if fl.exists() or fl_csv.exists():
+        if fl.exists():
+            lab = pd.read_parquet(fl)
+        else:
+            lab = pd.read_csv(fl_csv, dtype={"proof_id": str}, keep_default_na=False,
+                              usecols=lambda c: c in ("proof_id", "step", "premise_area"))
+            lab["step"] = pd.to_numeric(lab["step"], errors="coerce").fillna(-1).astype(int)
         col = "premise_area" if "premise_area" in lab else None
         if col:
             p = proofs_from_labels(lab, col)
