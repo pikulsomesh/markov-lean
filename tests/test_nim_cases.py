@@ -267,3 +267,23 @@ def test_wrapper_estimate_runs_offline_and_skips_missing_human_cases(tmp_path):
     r = subprocess.run(["bash", str(ROOT / "scripts/nim_cases.sh"), "--dry-run"],
                        env={**env, "NIM_MODEL": MODEL}, capture_output=True, text=True)
     assert r.returncode == 0 and "--denest --rho" in r.stdout and "--judge" in r.stdout
+
+
+def test_wrapper_label_order_workers_and_timeout(tmp_path):
+    steps = tmp_path / "steps"
+    steps.mkdir()
+    for f in ("ai_steps.parquet", "human_steps.parquet"):
+        (steps / f).write_bytes(b"")
+    log = tmp_path / "calls.log"
+    stub = tmp_path / "py"
+    stub.write_text(f'#!/bin/bash\nif [ "$2" = markov_lean.nim_judge ]; then echo "$*" >> {log}; exit 0; fi\n'
+                    f'exec {os.sys.executable} "$@"\n')
+    stub.chmod(0o755)
+    env = _env(tmp_path, NIM_MODEL=MODEL, NVIDIA_API_KEY="nvapi-x", STEPS_DIR=str(steps),
+               OUT=str(tmp_path / "out"), SIDES="human ai", WORKERS="32", TIMEOUT="120")
+    env["PY"] = str(stub)
+    r = subprocess.run(["bash", str(ROOT / "scripts/nim_cases.sh"), "--label"], env=env, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    calls = [c for c in log.read_text().splitlines() if " label " in f" {c} "]
+    assert len(calls) == 2 and "human_steps" in calls[0] and "ai_steps" in calls[1]
+    assert all("--workers 32" in c and "--timeout 120" in c for c in calls)

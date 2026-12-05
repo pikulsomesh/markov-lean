@@ -351,3 +351,23 @@ def test_listed_but_unserved_model_says_so(proofs):
     fake.script = [(404, {"status": 404, "title": "Not Found"})]
     res = nj.label_one(fake, proofs[0], nj.settings_for(MODEL))
     assert res.status == "bad_request" and "listed but not served" in res.issue["detail"]
+
+
+def test_pace_reads_progress_and_sorts_failures(tmp_path):
+    import json as _json
+    from markov_lean import nim_judge as NJ
+    recs = [{"proof_id": "a", "status": "ok", "rows": [], "issue": None, "attempts": 1, "seconds": 20.0,
+             "output_tokens": 300},
+            {"proof_id": "b", "status": "ok", "rows": [], "issue": None, "attempts": 2, "seconds": 340.0,
+             "output_tokens": 500, "attempt_issues": [{"attempt": 0, "issue": "server_error",
+                                                       "detail": "cannot reach x (timed out)"}]},
+            {"proof_id": "c", "status": "server_error", "rows": [], "attempts": 4, "seconds": 900.0,
+             "issue": {"issue": "server_error", "detail": "HTTP 502 from /chat/completions"},
+             "attempt_issues": [{"attempt": 0, "issue": "server_error", "detail": "HTTP 503 from x"}]}]
+    (tmp_path / "progress.jsonl").write_text("\n".join(_json.dumps(r) for r in recs) + "\n")
+    p = NJ.pace(tmp_path)
+    assert p["proofs"] == 3 and p["by_status"] == {"ok": 2, "server_error": 1}
+    assert p["attempt_issues"] == {"timeout": 1, "http_5xx": 2}
+    assert p["seconds_median"] == 180.0
+    assert "proofs/min at 8 workers" in NJ.pace_text(p)
+    assert NJ.main(["pace", "--out", str(tmp_path), str(tmp_path / "none")]) == 0

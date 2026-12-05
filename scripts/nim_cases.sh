@@ -22,7 +22,9 @@
 #
 # Settings (environment): NIM_MODEL (required except for estimate), AI_CASES ("navier_stokes euler", from
 # results/cases/<case>/csv), HUMAN_CASES ("carleson pnt sphere_packing pfr", case_study convert folders
-# results/cases/<case>), SAMPLE_STEPS (20000, per side), PROMPT (v1), RPM (35), WORKERS (8), SEED (0),
+# results/cases/<case>), SAMPLE_STEPS (20000, per side), PROMPT (v1), RPM (35), WORKERS (8; requests in flight,
+# raise it when each request is slow: the RPM limiter still caps the rate), SIDES ("ai human"; the order the
+# samples are labelled), TIMEOUT (300 s per request), SEED (0),
 # STEPS_DIR (data/cases/nim), OUT (results/ai_vs_human_nim/<model>), PROXY (results/cases/source, used
 # when present), N_PERM (1000), N_BOOT (2000), RHO_BOOT (1000), FRESH_STEPS=1 rebuilds the steps tables,
 # HOURS (guard limit, 72), MIN_FREE_GB (1), RESUME_FREE_GB (3), GUARD_LOCK, YIELD_TO_RUNNER=0 (for tests
@@ -39,6 +41,8 @@ SAMPLE_STEPS="${SAMPLE_STEPS:-20000}"
 PROMPT="${PROMPT:-v1}"
 RPM="${RPM:-35}"
 WORKERS="${WORKERS:-8}"
+SIDES="${SIDES:-ai human}"     # label order; "human ai" gets the case-judge test's labels first
+TIMEOUT="${TIMEOUT:-300}"     # seconds per request before it counts as a server error and is retried
 SEED="${SEED:-0}"
 STEPS_DIR="${STEPS_DIR:-data/cases/nim}"
 PROXY="${PROXY:-results/cases/source}"
@@ -109,12 +113,12 @@ estimate() {   # one line per side: requests, minutes at RPM and at 40/min
 }
 
 label() {   # run by the guard (or at once with NOW=1); the key stays in this environment only
-  for side in ai human; do
+  for side in $SIDES; do
     [ "$side" = human ] && [ ! -f "$HUMAN_STEPS" ] && { say "no human steps table; human side skipped"; continue; }
     say "$side: labelling with $NIM_MODEL -> $OUT/$side"
     # shellcheck disable=SC2046
     "$PY" -m markov_lean.nim_judge label $(side_args $side) --model "$NIM_MODEL" --rpm "$RPM" \
-      --workers "$WORKERS" --out "$OUT/$side" "$@" || say "$side: label stopped (rerun submit to resume)"
+      --workers "$WORKERS" --timeout "$TIMEOUT" --out "$OUT/$side" "$@" || say "$side: label stopped (rerun submit to resume)"
   done
 }
 
@@ -199,6 +203,9 @@ case "$mode" in
   --status|status)
     need_model
     for side in ai human; do "${nokeys[@]}" "$PY" -m markov_lean.nim_judge status --out "$OUT/$side"; done
+    for side in ai human; do
+      if [ -f "$OUT/$side/progress.jsonl" ]; then "${nokeys[@]}" "$PY" -m markov_lean.nim_judge pace --out "$OUT/$side" --workers "$WORKERS"; fi
+    done
     [ -f "$OUT/analysis/REPORT.md" ] && echo "report: $OUT/analysis/REPORT.md" || echo "report: not yet"
     [ -f "$STATE" ] && "$PY" -m markov_lean.mac_guard --status --state "$STATE" || true ;;
   --dry-run) need_model; report_cmd; echo "${RCMD[*]}" ;;
