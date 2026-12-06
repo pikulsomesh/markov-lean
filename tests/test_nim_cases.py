@@ -287,3 +287,85 @@ def test_wrapper_label_order_workers_and_timeout(tmp_path):
     calls = [c for c in log.read_text().splitlines() if " label " in f" {c} "]
     assert len(calls) == 2 and "human_steps" in calls[0] and "ai_steps" in calls[1]
     assert all("--workers 32" in c and "--timeout 120" in c for c in calls)
+
+
+# --------------------------------------------------------------------------- the mixed group (RH)
+
+
+def test_mixed_case_gets_its_own_tests_and_leaves_ai_human_alone(tmp_path):
+    d, cfgp = _case(tmp_path, name="foo")
+    hd, hcfg = _case(tmp_path / "h", name="carleson", seed=1)
+    md, mcfg = _case(tmp_path / "m", name="rh", seed=2)
+    for side, folder in (("ai", d), ("human", hd), ("mixed", md)):
+        ai_cases.export_steps(folder, tmp_path / f"{side}.parquet")
+        c = FakeNim()
+        c.script = [_sticky] * 1000
+        rc, _ = _label(tmp_path / f"{side}.parquet", tmp_path / "nim" / side, client=c)
+        assert rc == 0
+    groups = tmp_path / "groups.yaml"
+    groups.write_text("groups:\n  ai: [foo]\n  human: [carleson]\n  mixed: [rh]\nmin_proofs: 5\n")
+
+    def go(cases, sides, out):
+        args = SimpleNamespace(case=cases, human=None, work=str(tmp_path / f"w_{out}"), out=str(tmp_path / out),
+                               proxy_proofs=None, groups=str(groups), map=None, n_perm=20, n_boot=50, seed=0,
+                               rho=False, rho_boot=20, rho_max_proofs=None, rho_ref=None, denest=False, figure=None,
+                               check=None, judge_name=None,
+                               judge=[str(tmp_path / "nim" / s / "labels.parquet") for s in sides])
+        assert ai_cases.run(args) == 0
+        return json.loads((tmp_path / out / "ai_cases.json").read_text())
+
+    base = go([f"{d}={cfgp}", f"{hd}={hcfg}"], ["ai", "human"], "base")
+    both = go([f"{d}={cfgp}", f"{hd}={hcfg}", f"{md}={mcfg}"], ["ai", "human", "mixed"], "mixed")
+    assert not any("mixed_vs" in k for k in base["group_test"])
+    # the venue's AI - human test is the same with or without the mixed case
+    assert both["group_test"]["exact:judge"] == base["group_test"]["exact:judge"]
+    for k, other in (("exact:judge:mixed_vs_human", "carleson"), ("exact:judge:mixed_vs_ai", "foo"),
+                     ("exact:mixed_vs_human", "carleson")):
+        g = both["group_test"][k]
+        assert g["ai_projects"] == ["rh"] and g["human_projects"] == [other] and g["comparison"].startswith("mixed - ")
+    tab = pd.read_csv(tmp_path / "mixed" / "comparison.csv")
+    r = tab[(tab["case"] == "rh") & (tab["labels"] == "judge")]
+    assert len(r) == 1 and r["authorship"].item() == "mixed" and np.isfinite(r["switch_ratio_shuffle"]).all()
+    rep = (tmp_path / "mixed" / "REPORT.md").read_text()
+    assert "Mixed authorship (RH) against human and AI" in rep and "mixed - human ratio difference" in rep
+
+
+def test_wrapper_mixed_modes_use_their_own_files(tmp_path):
+    root = tmp_path / "cases"
+    _case(root, name="navier_stokes")
+    _case(root, name="rh", seed=2)
+    steps = tmp_path / "steps"
+    env = _env(tmp_path, CASES_ROOT=str(root), STEPS_DIR=str(steps), SAMPLE_STEPS="60", HUMAN_CASES="carleson")
+    r = subprocess.run(["bash", str(ROOT / "scripts/nim_cases.sh"), "mixed-estimate"], env=env,
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    assert re.search(r"^mixed: 10 requests", r.stdout, re.M)
+    assert (steps / "mixed_steps.parquet").exists() and not (steps / "ai_steps.parquet").exists()
+    out = tmp_path / "out"
+    r = subprocess.run(["bash", str(ROOT / "scripts/nim_cases.sh"), "--dry-run-mixed"],
+                       env={**env, "NIM_MODEL": MODEL, "OUT": str(out)}, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    assert f"--work {out}/work_mixed --out {out}/analysis_mixed" in r.stdout
+    assert f"{root}/rh/csv" in r.stdout and f"{out}/mixed/labels.parquet" in r.stdout
+    r = subprocess.run(["bash", str(ROOT / "scripts/nim_cases.sh"), "--dry-run"],
+                       env={**env, "NIM_MODEL": MODEL, "OUT": str(out)}, capture_output=True, text=True)
+    assert f"{root}/rh/csv" not in r.stdout and f"{out}/mixed/labels" not in r.stdout and "analysis_mixed" not in r.stdout
+    assert f"--out {out}/analysis " in r.stdout
+    # the mixed report refuses before the model's AI and human labels are in
+    r = subprocess.run(["bash", str(ROOT / "scripts/nim_cases.sh"), "mixed-report"],
+                       env={**env, "NIM_MODEL": MODEL, "OUT": str(out), "NOW": "1"}, capture_output=True, text=True)
+    assert r.returncode == 1 and "needs this model's AI and human case labels" in r.stderr
+    # labelling: only the mixed sample, PASSES passes until every proof is answered
+    log = tmp_path / "calls.log"
+    stub = tmp_path / "py"
+    stub.write_text(f'#!/bin/bash\nif [ "$2" = markov_lean.nim_judge ] && [ "$3" != estimate ]; then '
+                    f'echo "$*" >> {log}; exit 1; fi\nexec {os.sys.executable} "$@"\n')
+    stub.chmod(0o755)
+    r = subprocess.run(["bash", str(ROOT / "scripts/nim_cases.sh"), "mixed"],
+                       env={**env, "PY": str(stub), "NIM_MODEL": MODEL, "NVIDIA_API_KEY": "nvapi-x", "OUT": str(out),
+                            "NOW": "1", "PASSES": "2"}, capture_output=True, text=True)
+    calls = log.read_text().splitlines()
+    labels = [c for c in calls if " label " in f" {c} "]
+    assert len(labels) == 2 and all("mixed_steps" in c and f"{out}/mixed" in c for c in labels)
+    assert "some proofs still have no final answer" in r.stdout
+    assert r.returncode == 1 and "needs this model's AI and human case labels" in r.stderr
