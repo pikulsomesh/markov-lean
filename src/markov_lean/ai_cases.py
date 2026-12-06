@@ -316,6 +316,28 @@ def group_test(ai_dirs: dict[str, tuple[str, str, Path]], human_dir: Path | None
     return {"basis": "exact" if exact_human else "mixed", "labels": labels, **out}
 
 
+def mixed_tests(ai_dirs: dict[str, tuple[str, str, Path]], groups: dict[str, str], cfg_path, labels: list[str],
+                *, n_boot: int = 2000, n_perm: int = 2000, seed: int = 0) -> dict[str, dict | None]:
+    """The mixed-authorship cases (``groups`` value ``mixed``, e.g. RH) against the human-written and against
+    the AI-written exact cases, with `group_test` on each label source and extraction. In each result the
+    ``ai`` side is the mixed group, so ``ratio_difference`` reads mixed - human (``mixed_vs_human``) or
+    mixed - AI (``mixed_vs_ai``). Keys: ``<extraction>:mixed_vs_<other>`` (premise labels) and
+    ``<extraction>:judge:mixed_vs_<other>``; the AI - human keys are left as they are."""
+    out: dict[str, dict | None] = {}
+    for ex in dict.fromkeys(v[1] for v in ai_dirs.values()):
+        sel = {k: v for k, v in ai_dirs.items() if v[1] == ex}
+        for lab in labels:
+            pre = f"{ex}:judge:" if lab == "judge" else f"{ex}:"
+            for other in ("human", "ai"):
+                g2 = {k: ("ai" if v == "mixed" else "human" if v == other else "other") for k, v in groups.items()}
+                g = group_test(sel, None, g2, cfg_path, n_boot=n_boot, n_perm=n_perm, seed=seed, labels=lab)
+                if g is not None:
+                    g = {**g, "comparison": f"mixed - {other}", "mixed_projects": g.get("ai_projects"),
+                         f"{other}_side_projects": g.get("human_projects")}
+                out[f"{pre}mixed_vs_{other}"] = g
+    return out
+
+
 # --------------------------------------------------------------------------- figure
 
 
@@ -594,6 +616,10 @@ def run(args) -> int:
             gt[f"{ex}:judge"] = group_test({k: v for k, v in ai_dirs.items() if v[1] == ex}, None, groups,
                                            args.groups, n_boot=args.n_boot, n_perm=args.n_perm, seed=args.seed,
                                            labels="judge")
+    mixed = [nm for nm, _, _ in ai_dirs.values() if groups.get(nm) == "mixed"]
+    if mixed:   # the third group (configs/ai_human.yaml `mixed`, e.g. RH) against each of the other two
+        gt.update(mixed_tests(ai_dirs, groups, args.groups, ["premise"] + (["judge"] if jl is not None else []),
+                              n_boot=args.n_boot, n_perm=args.n_perm, seed=args.seed))
     res = {"relabel_mismatch": checks, "exact_pooled_switches": meta, "rho_wp": rho, "group_test": gt,
            "judge": judge_used, "judge_labels": [str(p) for p in (getattr(args, "judge", None) or [])],
            "settings": {"n_perm": args.n_perm, "n_boot": args.n_boot, "seed": args.seed, "denest": args.denest,
@@ -713,6 +739,26 @@ def judge_report(tab: pd.DataFrame, res: dict, groups: dict[str, str]) -> str:
         lines.append(f"- {k} ({g.get('basis')}): AI {', '.join(g['ai_projects'])} against human "
                      f"{', '.join(g['human_projects'])}; " + "; ".join(parts)
                      + (f"; project-permutation p = {pp:.3g}" if pp is not None else ""))
+    mx = {k: g for k, g in (res.get("group_test") or {}).items() if ":judge:mixed_vs_" in k}
+    if mx:
+        lines += ["", "## Mixed authorship (RH) against human and AI on judge labels", "",
+                  "The mixed group is one project, so its bootstrap is over proofs only."]
+        for k, g in mx.items():
+            if not g or g.get("status") == "pending" or "ai_projects" not in g:
+                lines.append(f"- {k}: not enough projects ({(g or {}).get('reason', 'no judge-labelled proofs')})")
+                continue
+            other = g.get("comparison", "mixed - ?").split(" - ")[-1]
+            parts = []
+            for adj in ("plain", "length_adjusted"):
+                e = g.get(adj)
+                if e:
+                    parts.append(f"{adj.replace('_', '-')} mixed - {other} ratio difference "
+                                 f"{e['ratio_difference']:+.3f} [{e['ratio_difference_ci95'][0]:+.3f}, "
+                                 f"{e['ratio_difference_ci95'][1]:+.3f}] (mixed {e['ai']['ratio']:.3f}, "
+                                 f"{other} {e['human']['ratio']:.3f})"
+                                 + (", equivalent within the margin" if e.get("equivalent_within_margin") else ""))
+            lines.append(f"- {k}: mixed {', '.join(g['ai_projects'])} against {other} "
+                         f"{', '.join(g['human_projects'])}; " + "; ".join(parts))
     meta = res.get("exact_pooled_switches") or {}
     lines += ["", "## Nesting", ""]
     for nm, m in meta.items():
