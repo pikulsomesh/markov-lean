@@ -1,0 +1,239 @@
+% DRAFT for the authors' wording. Not yet \input by main.tex; the paper loop
+% decides where it goes. Suggested table-of-contents group in
+% paper/tools/appendix_toc.py: "Area dynamics, cited lemmas and retrieval",
+% after app:lemma-kinds, with the line
+%   app:lemma-history  "Lemma reuse and the history of the library".
+% Numbers come from results/robustness/lemma_reuse/ (REPORT.md, summary.json,
+% bridges.csv, area_flow.csv, history.csv), made by
+%   python -m markov_lean.lemma_reuse
+% from existing labels, LeanDojo's premise data and public Mathlib metadata
+% (data/repro/mathlib_files.csv.gz, built by python -m markov_lean.mathlib_meta);
+% no API call. Sentences marked "(speculative)" are readings of the numbers,
+% not tested claims.
+\section{Lemma reuse and the history of the library}
+\label{app:lemma-history}
+
+The main text studies proofs one at a time. Mathlib is also a library that
+grew over a decade, and its lemmas are cited by later proofs. This appendix
+asks two questions of the existing labels. First, are lemmas whose own proofs
+cross areas cited more often by other proofs, and are the lemmas cited at a
+switch the popular ones? Second, does area switching depend on when a file was
+written or on how deep it sits in the library? Both use the labels of
+Section~\ref{sec:switches} and public metadata of the library; no judge was
+run again.
+
+\paragraph{Terms and data.}
+An \emph{area} is the two-digit Mathematics Subject Classification (MSC 2020)
+code, and a step's area is the \emph{consensus label}, the area that both
+Claude judges (Haiku~5.5 and Sonnet~5.5) give the step. A \emph{move} is a pair
+of consecutive consensus-labelled steps of one proof and a \emph{switch} is a
+move between two areas. A switch away from area $a$ is a \emph{detour} if the
+proof later returns to $a$ (Appendix~\ref{app:dynamics}). A \emph{lemma} here is
+any theorem with a traced proof in the LeanDojo Benchmark~4 data (61{,}542 in
+Mathlib). A \emph{citation} is a use of one lemma in the proof of another; we
+keep the 81{,}322 citations whose target resolves to exactly one traced lemma,
+and drop a lemma's citations of itself. The \emph{reuse} of a lemma is the
+number of other traced proofs that cite it; 43\% of lemmas are cited at least
+once and the mean reuse is 1.1. A lemma's own area is the area of the Mathlib
+folder of its file, as in Section~\ref{sec:premises}, and \emph{plumbing} is
+the broad list of Appendix~\ref{app:lemma-kinds} together with lemmas filed in
+glue folders. Library metadata come from Mathlib at commit
+\texttt{29dcec07} (1 July 2024), the commit LeanDojo traced; all 3{,}565
+Mathlib file paths in the premise data exist at that commit. For each of its
+4{,}447 files we record the \emph{import depth} (the longest chain of imports
+down to a file with no Mathlib import), the number of \emph{dependents} (files
+that import it directly or through other files), and the earliest
+\emph{copyright year} in its header. We use the copyright year as the date a
+file was first written, because for files ported from Lean~3 the first git
+commit carries the date of the 2021--2023 port instead. Intervals
+are 95\% percentile intervals from 2{,}000 bootstrap resamples: of files for
+comparisons between lemmas, and of proofs for comparisons between moves or
+proofs.
+
+\subsection{Lemmas whose proofs cross areas are not cited more}
+\label{app:lh-reuse}
+
+A proof that crosses areas might produce a lemma that other areas then use.
+We compare lemmas whose own proof has at least one switch (\emph{crossing}
+lemmas, 35.9\% of the 7{,}781 pilot proofs with two or more labelled steps)
+with lemmas whose proof stays in one area. Raw comparisons mix files of very
+different popularity, so we compare within file: we form strata of
+file~$\times$ proof length (1--8, 9--12, 13--20 and 21 or more labelled
+steps), and the \emph{within-file ratio} is
+$\sum_s n_{1s}\bar y_{1s} / \sum_s n_{1s}\bar y_{0s}$, where $n_{1s}$ counts
+crossing lemmas in stratum $s$ and $\bar y_{1s}$, $\bar y_{0s}$ are the mean
+outcomes of crossing and one-area lemmas there. A ratio of 1 means crossing
+lemmas are cited as often as one-area lemmas from the same file and of the same
+length.
+
+Crossing lemmas are not reused more (Figure~\ref{fig:lh-reuse}A). The
+within-file reuse ratio is 0.95 [0.82, 1.13] for any switch, 0.87 [0.74, 1.03]
+for proofs with a detour and 0.97 [0.79, 1.24] for proofs that end in a
+different area from the one they start in. Without labels, with the areas of
+the lemmas a step cites in place of the judges (Section~\ref{sec:premises}),
+the ratio is 0.96 [0.80, 1.14] over 10{,}199 proofs. The one raw difference,
+that crossing lemmas are cited at all slightly more often (ratio 1.09 [1.04,
+1.15]), goes away within file (0.94 [0.87, 1.01]), so it reflects which files
+hold crossing proofs. Citations from proofs in another area give the same
+picture: 1.04 [0.56, 2.09] for any switch, with a wide interval because such
+citations are rare. Within a file, whether a lemma's proof moves between
+areas tells little about how often the rest of the library uses it.
+
+\subsection{Popular plumbing, not popular content, sits at switches}
+\label{app:lh-at-switch}
+
+The reverse question is whether the lemmas cited at a switch are the
+library's popular ones. We take each move, attach the lemmas cited by its
+first step, and record the share of these citations that fall on a switch,
+binned by how many other proofs cite the lemma
+(Figure~\ref{fig:lh-reuse}B). Over all moves 10.9\% [10.5, 11.3] are
+switches. For lemmas that are not plumbing the share is flat in popularity,
+between 11.2\% and 13.4\% in every bin, and the geometric-mean reuse of
+non-plumbing lemmas cited at switches is 0.93 [0.87, 1.01] times that of those
+cited at stays. For plumbing the share rises with popularity, from 11.5\%
+[9.6, 13.4] for lemmas no other proof cites to 17.4\% [15.2, 19.9] for lemmas
+cited by 100 or more, and the geometric-mean ratio is 1.31 [1.18, 1.45]. The
+widely used casts, coercions and algebra maps are the lemmas that accompany a
+change of area, which matches their role of moving an object from one
+structure to another. Lemmas that carry mathematical content are no more
+popular at a switch than elsewhere.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/lemma_reuse.pdf}
+  \caption{Lemmas whose proofs switch area are not cited more, and only
+  popular plumbing is over-represented at switches. (A) Within-file ratio of
+  reuse (other traced proofs citing the lemma) between crossing lemmas and
+  one-area lemmas, standardized over file~$\times$ proof length; red rows
+  use consensus judge labels (7{,}781 pilot proofs; detour and
+  ends-elsewhere rows compare with proofs that never switch), the blue row
+  uses the areas of cited lemmas (10{,}199 proofs). Log scale; dashed line at 1.
+  (B) Share of citations made at a switch, by the number of other proofs
+  citing the cited lemma, for plumbing and other lemmas; dashed line: share
+  of all moves that are switches. Intervals are 95\% bootstrap intervals over
+  files (A) and proofs (B).}
+  \label{fig:lh-reuse}
+\end{figure}
+
+\paragraph{Bridge lemmas.}
+Table~\ref{tab:lh-bridges} lists the non-plumbing lemmas cited from the most
+areas. They are elementary facts about products, divisibility, neighbourhood
+filters and linear maps: \texttt{List.prod\_cons} is cited by 97 proofs in 15
+areas, \texttt{Finset.prod\_mul\_distrib} from 11 areas and \texttt{map\_inv₀}
+from 10. Only one of them, \texttt{nhdsWithin\_le\_nhds}, is cited often at
+switches in the pilot (10 of 45 pilot citations). The lemmas that the whole
+library shares are general tools, not results from one field that others
+import (speculative).
+
+\begin{table}[t]
+  \caption{Non-plumbing lemmas cited from the most MSC areas. Reuse counts
+  other traced proofs citing the lemma; ``other areas'' counts those filed in
+  an area different from the lemma's own; the last column counts citations in
+  the labelled pilot, with those at a switch in parentheses.}
+  \label{tab:lh-bridges}
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llrrrr}
+    \toprule
+    Lemma & Area & Reuse & Other areas & Areas citing & Pilot (switch) \\
+    \midrule
+    \texttt{List.prod\_cons}          & 05 & 97 & 70 & 15 & 45 (1) \\
+    \texttt{Finset.prod\_mul\_distrib} & 05 & 23 & 18 & 11 & 9 (2) \\
+    \texttt{map\_inv₀}               & 20 & 21 & 20 & 10 & 12 (3) \\
+    \texttt{Finset.prod\_congr}       & 05 & 60 & 36 & 9 & 21 (2) \\
+    \texttt{nhdsWithin\_le\_nhds}     & 54 & 58 & 47 & 8 & 45 (10) \\
+    \texttt{LinearMap.range\_eq\_top} & 15 & 35 & 19 & 8 & 9 (2) \\
+    \texttt{Finset.insert\_erase}     & 05 & 39 & 16 & 8 & 21 (2) \\
+    \texttt{Real.rpow\_pos\_of\_pos}  & 26 & 36 & 15 & 7 & 16 (3) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Which areas export lemmas.}
+For each area we count the non-plumbing citations of its lemmas and the share
+made by proofs filed in another area (\texttt{area\_flow.csv}). General
+algebraic systems (08) export the most, 67.9\% of 751 citations, mostly to
+commutative algebra (13), number theory (11) and geometry (51). Functions of a
+complex variable (30) export 43.5\%, more than half of that to real functions
+(26); order (06) exports 34.7\%, combinatorics (05) 32.0\% and general
+topology (54) 29.8\%. At the other end, probability (60) exports 0.0\% of 756
+citations, algebraic geometry (14) 0.4\% and category theory (18) 1.8\%. The
+library's shared vocabulary comes from algebra, order, combinatorics and
+topology, while probability, algebraic geometry and category theory are mostly
+used inside their own folders.
+
+\subsection{Switching is higher deep in the import graph}
+\label{app:lh-history}
+
+We group the pilot proofs by three properties of their file: copyright year
+(2018 or earlier, 2019--2020, 2021--2022, 2023--2024), import depth and number
+of dependents, the last two in terciles over the library's files. For each
+group we report the \emph{adjacent switch rate} (the share of moves that are
+switches), the share of switches that are detours, and the within-proof
+matched ratio $\rho_{\mathrm{wp}}$ of Section~\ref{sec:switches} with cells on
+all three goal-similarity measures. Over all proofs $\rho_{\mathrm{wp}}$ is
+0.897 [0.874, 0.919].
+
+The switch rate depends strongly on where a file sits
+(Figure~\ref{fig:lh-history}B). It rises from 2.6\% [2.0, 3.2] in the
+shallowest third of files to 15.7\% [15.0, 16.3] in the deepest, a difference
+of 13.0 points [12.2, 14.0]. It also rises with the copyright year, from
+6.0\% [5.4, 6.7] for files first written in 2018 or earlier to 13.0\%
+[11.9, 14.1] for 2023--2024. Most of the year trend comes from depth, since
+newer files tend to sit deeper (Spearman correlation 0.24 between year and
+depth). With the depth mix held at that of all proofs, the rate goes from
+8.9\% [7.9, 10.0] to 11.1\% [10.2, 12.1] and changes little after 2019. Files
+on which many others depend switch less, 7.3\% [6.6, 8.0] against 10.8\%
+[10.0, 11.5] for files with few dependents.
+
+The judge-free rate gives the same ordering over all 10{,}198 traced proofs
+with file metadata. A step switches there when the areas of its cited lemmas
+change, standardized to the length mix of all proofs. That rate rises from
+9.3\% [7.2, 11.3] in shallow files to 33.4\% [32.4, 34.5] in deep ones; by
+year, with the depth mix held fixed, it is 24.1\% [22.3, 26.2] for 2018 or
+earlier and 25.9\% to 27.2\% afterwards.
+
+Adjacent steps still share an area more than equally similar far steps in
+every group (Figure~\ref{fig:lh-history}A). The matched ratio ranges from
+0.861 to 0.931, and its differences between the top and bottom group are
+$-0.051$ [$-0.135$, 0.030] by year, $+0.041$ [$-0.062$, 0.140] by depth and
+$+0.029$ [$-0.042$, 0.101] by dependents. So the library's deeper and newer
+files contain more switches, but the runs of same-area steps that
+$\rho_{\mathrm{wp}}$ measures look about the same throughout the library. The
+detour share is 7.1 points [2.3, 12.9] higher in deep than in shallow files and
+4.6 points [1.4, 7.8] lower in files with many dependents. A reading of these
+two results is that proofs deep in the library build on several earlier
+theories and visit them briefly, while the foundational files that much of the
+library imports state facts within one theory (speculative).
+
+\paragraph{Older and foundational files are the ones reused.}
+Lemmas in files first written in 2018 or earlier have a mean reuse of 1.73,
+against 0.71 for 2023--2024, and 43.6\% of their citations come from proofs
+in another area, against 6.7\%. Lemmas in shallow files are reused 1.54 times
+on average with 56.5\% of citations from other areas, and lemmas in files with
+many dependents 1.49 times with 45.4\%. These are descriptive counts: an older
+lemma has had more time to be cited, and the traced proofs that cite it are a
+snapshot of one commit.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/library_history.pdf}
+  \caption{Switching depends on where a file sits in Mathlib, while the
+  within-proof matched ratio does not. Pilot proofs grouped by their file's
+  copyright year, import depth (longest import chain, terciles over files) and
+  number of dependent files (terciles). (A) Within-proof matched ratio
+  $\rho_{\mathrm{wp}}$, cells on all three similarity measures; dashed line
+  at the all-proof value 0.897. (B) Adjacent switch rate of consensus labels.
+  Intervals are 95\% bootstrap intervals over proofs (7{,}651 pilot proofs
+  with file metadata).}
+  \label{fig:lh-history}
+\end{figure}
+
+\paragraph{Limits.}
+The copyright year is a proxy for when a file was written, and a file can hold
+lemmas added years later. Depth, dependents and reuse all come from one
+commit, so these comparisons are across files at one time, not changes in one
+file over time. The plumbing list is a written set of name patterns and
+folders and misses some plumbing that is named otherwise. The reuse counts
+include only citations that resolve to exactly one traced lemma, and LeanDojo
+traces only part of the library's proofs.
