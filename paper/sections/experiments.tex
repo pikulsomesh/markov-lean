@@ -3,7 +3,7 @@
 
 \subsection{Data and judges}
 \label{sec:data}
-After filtering to proofs of at least 8 steps, the data hold \resNumProofs{}
+After filtering to proofs of at least 8 tactics, the data hold \resNumProofs{}
 proofs with \resNumSteps{} steps (Table~\ref{tab:data} in Appendix~\ref{app:repro}). Lean Workbook
 \citep{ying2024leanworkbook} records at most one tactic per problem and
 contributes no transitions; miniF2F and PutnamBench contain statements without
@@ -27,7 +27,11 @@ Most proofs stay in one area. \resSwitchJudgeHas\%
 labelled proofs change area at least once, against \resSwitchJudgeHasMarkov\%
 under a first-order Markov chain fit per Mathlib folder and
 \resSwitchJudgeHasPooled\% when each folder's areas are dealt to its proofs at
-random (Table~\ref{tab:switches} in Appendix~\ref{app:area-chord}). The share of steps off a proof's main area,
+random (Table~\ref{tab:switches} in Appendix~\ref{app:area-chord}). The share
+depends on how finely areas are cut and how sure the judges are: it is
+22.6\% with six coarse MSC groups on the same steps and 6.6\% of the 3{,}437
+proofs on which both judges report a confidence of at least 0.7, and it rises
+to 62.0\% for proofs of 32 or more tactics (Table~\ref{tab:prevalence}). The share of steps off a proof's main area,
 \resSwitchJudgeOffMode\%, is below the \resSwitchJudgeOffModeNoise\% that
 independent judge disagreement would give a proof that never moves, but
 disagreements are correlated along a proof (Appendix~\ref{app:formal-noise}), so
@@ -38,9 +42,11 @@ That raw comparison overstates coherence. A classifier that reads one goal at
 a time and never sees the proof gives almost the same raw ratio as the judges
 (Appendix~\ref{app:context-free}), because consecutive goals share most of
 their text. At matched goal similarity within the proof
-(Equation~\ref{eq:within-proof}), adjacent steps switch area at
-$\rho_{\mathrm{wp}} = \resCoherenceWP$ [\resCoherenceWPLo,
-\resCoherenceWPHi] of the far rate (Figure~\ref{fig:confound}B), with a
+(Equation~\ref{eq:within-proof}), adjacent steps switch area at 0.83 to 0.90
+times the far rate, depending on how finely content is matched:
+$\rho_{\mathrm{wp}} = \resCoherenceWPCos$ [\resCoherenceWPCosLo,
+\resCoherenceWPCosHi] with cosine cells and \resCoherenceWP{} [\resCoherenceWPLo,
+\resCoherenceWPHi] with all three similarity measures (Figure~\ref{fig:confound}B). The latter has a
 stratified Monte Carlo permutation $p = 0.0005$, the smallest attainable with
 2,000 permutations, against a null centred at 1.000 [0.977, 1.024]
 (Appendix~\ref{app:confound}). Matching keeps the 45\% of
@@ -50,14 +56,13 @@ weights pairs, not proofs. The goal-only classifier gives 0.96
 calibrating against the classifier leaves \resCoherenceCal{}
 [\resCoherenceCalLo, \resCoherenceCalHi]. The order effect holds for each
 judge alone (0.85 for Haiku, 0.87 for Sonnet; Figure~\ref{fig:confound}B), in every proof-length band
-and, with cosine cells, in 14 of 18 Mathlib folder groups at Holm-adjusted
-$p < 0.05$, from 0.58 for Order to 0.92 for Geometry, with only the small
-group of other folders above 1 (Figure~\ref{fig:confound}C). It is weakest where
+and, with cosine cells, in 14 of the 17 Mathlib folders with at least 100
+proofs at Holm-adjusted $p < 0.05$. The folder ratios run from 0.58 for Order
+to 0.92 for Geometry, and only the pooled smaller folders lie above 1
+(Figure~\ref{fig:confound}C). It is weakest where
 the goal changes most: for the fifth of adjacent moves whose targets share
 least ($\mathrm{Jaccard}<0.25$) the ratio is 0.94 [0.92, 0.97]
-(Figure~\ref{fig:confound}A). Cosine cells alone, without the Jaccard bins,
-give \resCoherenceWPCos{} [\resCoherenceWPCosLo, \resCoherenceWPCosHi], so the
-estimate depends on how finely content is matched. We chose the finest
+(Figure~\ref{fig:confound}A). We chose the finest
 matching as the primary estimate after seeing the cosine result, and treat the
 others as sensitivity analyses. A simulation that adds a known order effect to
 labels drawn from three goal-only content models recovers a true ratio of 0.90
@@ -70,7 +75,13 @@ $p$-value therefore tests exchangeability within a cell, not the absence of a
 content-only labeller; the calibrated ratio makes that second comparison.
 
 A judge sees the whole proof at once and may smooth its own labels into runs.
-In a control on \resCtlProofs{} proofs, both judges labelled each proof again
+% DRAFT (Claude): decision rule for the author to confirm before the Mac numbers are built in.
+We fixed how to read the following control before its numbers entered the
+paper. If the content-matched ratio of labels made in shuffled order is 0.96
+or more, the goal-only classifier's value, the judge's reading order explains
+the runs and we withdraw the claim that order goes beyond content. If its
+95\% interval lies below 0.96, the claim stands; otherwise the control is
+inconclusive. In a control on \resCtlProofs{} proofs, both judges labelled each proof again
 with its steps shown in shuffled order and their positions hidden. The raw
 ratio is \resCtlOrdered{} [\resCtlOrderedLo, \resCtlOrderedHi] with the steps
 in order and \resCtlShuffled{} [\resCtlShuffledLo, \resCtlShuffledHi] shuffled,
@@ -84,7 +95,7 @@ and the content-matched ratio of the shuffled labels is
   {\fbox{\scriptsize confound not rendered yet}}
 \caption{Adjacent steps of a proof share an area more often than equally
 similar steps further apart: at the finest matching they switch 10\% less often,
-and the effect holds in 14 of 18 Mathlib folder groups. (A) Switch ratio by goal-target
+and the effect holds in 14 of 17 Mathlib folders. (A) Switch ratio by goal-target
 Jaccard bin (``same'': identical targets): against the proof's shuffle expectation (open squares), and
 adjacent pairs against far pairs (lag 3--10) of the same proof in the same
 similarity cell (filled circles). (B) Within-proof matched ratio for the
@@ -92,7 +103,8 @@ consensus labels under three cell definitions, then with all three
 similarity measures for each judge, the premise labels and the labellers that
 see one goal at a time (diamonds); structural and large goal changes
 (triangles) and the pilot premise row use cosine cells. (C) The consensus
-ratio with cosine cells in each Mathlib folder group, largest first; filled
+ratio with cosine cells in each Mathlib folder with at least 100 proofs, and
+in the pooled smaller folders (Other), largest first; filled
 where the Holm-adjusted $p < 0.05$, open otherwise. Intervals are 95\% bootstrap intervals
 over proofs; \resSwitchJudgeProofs{} LeanDojo proofs labelled by the judges'
 consensus; dashed lines at 1.}
@@ -102,17 +114,17 @@ consensus; dashed lines at 1.}
 \begin{figure*}[t]
   \centering
   \maybefigure{projects}{\textwidth}
-  \caption{Every research formalization keeps its areas in runs, and the
-  AI $-$ human interval contains 0 under every judge.
+  \caption{Every research formalization keeps its areas in runs, and with two
+  AI-written projects this design cannot tell whether authorship matters.
   (A) Judge-label switch rate over its within-proof shuffle expectation per
   project and judge; below 1 means steps in one area come in runs.
   (B) Within-proof matched ratio $\rho_{\mathrm{wp}}$ (all three similarity
   measures), for judges whose project runs report it. (C) Length-adjusted
   ratio differences, AI $-$ human for every judge and RH against each group
-  for the judge that labelled RH; the shaded band marks $\pm 0.05$ for
-  scale. Lines are 95\% intervals (thick lines in C: 90\%); intervals in A
-  and B are bootstrap intervals over proofs, in C two-level bootstrap
-  intervals over projects and proofs. A point with no
+  for the judge that labelled RH. Lines are 95\% intervals: in A and B
+  bootstrap intervals over proofs, in C two-level bootstrap intervals over
+  projects and proofs, which understate the uncertainty with two AI-written
+  projects. A point with no
   line has no interval in the current runs. Dashed lines at 1 (A, B) and 0
   (C). Judges: the Claude consensus and every other-family judge that meets
   the judge check (Appendix~\ref{app:third-judge}).}
@@ -131,7 +143,11 @@ an area). At matched goal similarity their within-proof ratio is 1.02
 steps, and passing the judges' sequences through that confusion moves their
 raw ratio to 0.99, so noise alone could put premise areas near 1
 (Appendix~\ref{app:context-free}). Taken together, a step's goal tends to
-stay in one area while the lemmas it cites come from several.
+stay in one area while the lemmas it cites come from several. For a prover
+this places cross-area knowledge in premise retrieval: limiting retrieval to
+lemmas from the goal's own area would lose a cited premise on 33.1\% [31.9,
+34.4] of steps, and the area of the theorem's file does as well as the judges'
+step labels (33.2\%; Appendix~\ref{app:bridge}).
 
 
 \subsection{Research formalizations and AI-written proofs}
@@ -164,26 +180,28 @@ carry the goal-similarity confound of Section~\ref{sec:switches}. At matched
 goal similarity the Step labels give $\rho_{\mathrm{wp}}$ from
 \resPJStepEulerRho{} for Euler to \resPJStepPNTRho{} for PNT+
 (Figure~\ref{fig:projects}B), at or below the Mathlib estimate of
-\resCoherenceWP{}. The intervals are wide, and only the interval for sphere
+\resCoherenceWP{}; these, not the raw ratios, are the comparable numbers. The
+intervals are wide, and only the interval for sphere
 packing, the smallest project (\resPJStepSphereProofs{} proofs), reaches 1.
 
 Figure~\ref{fig:projects}C compares AI-written with human-written projects.
-The length adjustment reweights each project's proofs to a common mix of
-labelled lengths (five bins, the mean of the projects' shares), and projects
-count equally. The adjusted AI $-$ human ratio difference is
-\resPJClaudeAIH{} [\resPJClaudeAIHLo, \resPJClaudeAIHHi] under the Claude
-judges, \resPJNemotronAIH{} [\resPJNemotronAIHLo, \resPJNemotronAIHHi] under
-Nemotron and \resPJStepAIH{} [\resPJStepAIHLo, \resPJStepAIHHi] under Step.
-Every interval contains 0 and every point estimate is positive. With two
-AI-written projects from one system, these intervals understate the
-uncertainty about authorship, so the answer is a maybe. The project-label
-permutation gives $p = \resPJClaudeAIHP$, the floor of $1/15$ for two projects against
-four. The two AI-written projects, however, come from one system and
-one field (partial differential equations), so authorship and topic are
-confounded. With two projects on one side, this design cannot detect a
-difference at the project level, and we read this subsection as exploratory.
-Premise labels extend the comparison to more projects (Appendix~\ref{app:third-judge}),
-but they show no order effect even on Mathlib, so they cannot settle it.
+With projects as the unit, an exact permutation of the authorship labels over
+the six projects gives $p = \resPJClaudeAIHP$ under the Claude judges, the
+smallest value possible with two projects against four. This design therefore
+cannot tell whether authorship changes coherence, and the answer for
+AI-written proofs is a maybe. The per-project ratios above show no gap
+between the groups that their intervals resolve. For scale, after reweighting
+each project's proofs to a common mix of labelled lengths, the AI $-$ human
+difference is \resPJClaudeAIH{} [\resPJClaudeAIHLo, \resPJClaudeAIHHi] under
+the Claude judges, \resPJNemotronAIH{} [\resPJNemotronAIHLo,
+\resPJNemotronAIHHi] under Nemotron and \resPJStepAIH{} [\resPJStepAIHLo,
+\resPJStepAIHHi] under Step. These intervals resample proofs within projects
+and so understate the uncertainty about authorship. The two AI-written
+projects also come from one system and one field (partial differential
+equations), so authorship and topic are confounded, and on Navier--Stokes the
+two Claude judges agree only at $\kappa = 0.48$. Premise labels extend the
+comparison to more projects (Appendix~\ref{app:third-judge}), but they show
+no order effect even on Mathlib, so they cannot settle it.
 
 The RH project is the least coherent of the seven. After adjusting for proof
 length, its Step-judge ratio exceeds that of the human-written projects by
@@ -197,21 +215,18 @@ may favour the longer proofs, and a length adjustment cannot recover proofs
 that are missing.
 
 
-\subsection{A label-free model does not find areas}
-\label{sec:msm-results}
-The Markov state model does not describe the goal dynamics well even before
-any label is read (Appendix~\ref{app:checks}). At the chosen lag the slow implied
-timescales still change with the lag, the slowest (\resSlowestTimescale{}
-steps) is longer than almost every proof, and \resChecksFailed{} of the model
-checks are not met. One macrostate holds 86--98\% of steps over 12 settings of
-microstate count and lag, the spectral gap ratio stays between 1.01 and 1.24
-against the 1.5 we asked for, and neither a non-reversible fit with G-PCCA nor
-an absorbing end state changes the large set's share by more than 1.5 points.
-Against the judges the macrostates reach NMI \resMacroNMI{}, below the
-\resFolderNMI{} of the Mathlib-folder baseline
-(Table~\ref{tab:areas}, Figure~\ref{fig:areas}); $k$-means on the same
-features with no dynamics reaches \resKmeansNMI. The cause is the
-representation: goal-state text changes far more between proofs than within
-one, 43\% of proofs never leave their microstate, and the microstates carry
-more area signal against the Mathlib folder (AMI 0.37--0.40) than the
-macrostates that PCCA+ builds from them (0.10--0.18).
+\IfFileExists{sections/case_studies_main.tex}{\input{sections/case_studies_main}}{}
+
+\subsection{Areas without labels and inside a prover}
+\label{sec:bounds}
+Two further analyses, both in the appendix, bound what areas do without
+labels and inside a prover. A Markov state model over goal-state embeddings,
+fit before any label was read, puts 86--98\% of steps in one macrostate, and
+its macrostates agree with the judges' areas less than Mathlib's folders do
+(NMI \resMacroNMI{} against \resFolderNMI; Appendix~\ref{app:msm}). The goal
+embedding does carry area signal; coarse-graining it into slowly mixing sets
+loses that signal, because goal text changes far more between proofs than
+within one. Area priors in best-first search, built from that model or from
+a classifier trained on the judges' labels, change the miniF2F solve rate by
+\resSearchGainMiniF{} and \resSearchClassifierGainMiniF{} points, with 95\%
+intervals that contain 0 (Appendix~\ref{sec:search}).
