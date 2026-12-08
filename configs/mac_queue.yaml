@@ -62,7 +62,7 @@ stages:
   - name: minif2f_b64
     title: miniF2F search at 64 expansions, 3 conditions
     run: bash scripts/mac_overnight.sh
-    env: {CONFIG: configs/search_eval_mac_b64.yaml, OUT: results/mac_overnight_b64, HOURS: "168"}
+    env: {CONFIG: configs/search_eval_cpu_b64.yaml, OUT: results/mac_overnight_b64, HOURS: "168"}
     status: bash scripts/mac_overnight.sh --status
     done_when:  # one item per condition: stage classifier_search adds a fourth folder next to these
       - {glob: "results/mac_overnight_b64/minif2f/lm/seed0/summary.jsonl", rows: 244}
@@ -87,7 +87,7 @@ stages:
       --labels results/pilot3/judge/labels.parquet --steps results/pilot3/judge/sample_steps.parquet
       --out results/pilot3/classifier_prior
       && bash scripts/mac_overnight.sh
-    env: {CONFIG: configs/search_eval_mac_classifier.yaml, OUT: results/mac_overnight_b64,
+    env: {CONFIG: configs/search_eval_cpu_classifier.yaml, OUT: results/mac_overnight_b64,
           CONDITIONS: classifier_l0.3, HOURS: "96"}
     status: bash scripts/mac_overnight.sh --status
     done_when:

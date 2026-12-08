@@ -519,7 +519,7 @@ def test_search_figure_waits_for_the_area_prior_run(tmp_path, paper_dir):
 
 
 def _write_mac_search(root: Path, n: int = 20, transient: dict | None = None):
-    """Shaped like the Mac run (configs/search_eval_mac_overnight.yaml): lm, area_l0.3 and random_l0.3 on
+    """Shaped like the Mac run (configs/search_eval_cpu_overnight.yaml): lm, area_l0.3 and random_l0.3 on
     miniF2F, one seed, 12 expansions and 180 s.  lm solves 0-7; area_l0.3 drops 7 and adds 8; random_l0.3
     drops 6; problems 18 and 19 fail to elaborate in every condition."""
     solved = {"lm": set(range(8)), "area_l0.3": set(range(7)) | {8}, "random_l0.3": set(range(8)) - {6}}
@@ -578,7 +578,7 @@ def test_mac_search_run_draws_figure_5(tmp_path, paper_dir):
 
 
 def test_classifier_condition_is_compared_with_lm_and_random(tmp_path, paper_dir):
-    """A classifier_l0.3 run in the same folder (configs/search_eval_mac_classifier.yaml) gets its own macros,
+    """A classifier_l0.3 run in the same folder (configs/search_eval_cpu_classifier.yaml) gets its own macros,
     paired against lm and against random_l0.3, while the area prior stays area_l0.3."""
     runs = tmp_path / "results"
     _write_mac_search(runs / "mac_overnight")

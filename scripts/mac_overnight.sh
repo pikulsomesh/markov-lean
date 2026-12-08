@@ -29,7 +29,7 @@
 #   OUT=results/mac_overnight    where the runs, logs and report go
 #   MODEL=~/models/deepseek-prover-v1.5-rl_q4_k_m.gguf
 #   MSM_DIR=                     saved Markov model (default: msm_dir in the config)
-#   CONFIG=configs/search_eval_mac_overnight.yaml
+#   CONFIG=configs/search_eval_cpu_overnight.yaml
 #   MIN_FREE_GB=1                lower bound: stop the search below this many GB available
 #                                (the loaded prover sits near 1.5 to 2 GB, so keep it under that)
 #   RESUME_FREE_GB=3             upper bound: start or resume only with this many GB available
@@ -55,7 +55,7 @@ LIMIT="${LIMIT:-}"
 OUT="${OUT:-results/mac_overnight}"
 MODEL="${MODEL:-$HOME/models/deepseek-prover-v1.5-rl_q4_k_m.gguf}"
 MSM_DIR="${MSM_DIR:-}"
-CONFIG="${CONFIG:-configs/search_eval_mac_overnight.yaml}"
+CONFIG="${CONFIG:-configs/search_eval_cpu_overnight.yaml}"
 PY="${PY:-.venv/bin/python}"
 MIN_FREE_GB="${MIN_FREE_GB:-1}"
 RESUME_FREE_GB="${RESUME_FREE_GB:-3}"

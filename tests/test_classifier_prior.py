@@ -128,13 +128,13 @@ def test_missing_artifact_is_a_clear_error(tmp_path):
 
 
 def test_classifier_config_matches_b64():
-    """configs/search_eval_mac_classifier.yaml is the b64 config with one new condition, same OUT pairing."""
+    """configs/search_eval_cpu_classifier.yaml is the b64 config with one new condition, same OUT pairing."""
     import yaml
 
     from markov_lean.search_eval import EvalConfig
 
-    clf = EvalConfig.load(REPO / "configs/search_eval_mac_classifier.yaml")
-    b64 = EvalConfig.load(REPO / "configs/search_eval_mac_b64.yaml")
+    clf = EvalConfig.load(REPO / "configs/search_eval_cpu_classifier.yaml")
+    b64 = EvalConfig.load(REPO / "configs/search_eval_cpu_b64.yaml")
     assert list(clf.conditions) == ["classifier_l0.3"]
     assert clf.search_config == b64.search_config  # prover, lean and budget
     assert clf.search_config["search"]["max_expansions"] == 64
@@ -147,7 +147,7 @@ def test_classifier_config_matches_b64():
     for k in ("lam", "diversity_alpha", "escape_strength"):
         assert spec["kwargs"][k] == area[k]
     assert spec["kwargs"]["use_T"] is True and spec["kwargs"]["model_dir"] == "results/pilot3/classifier_prior"
-    raw = yaml.safe_load((REPO / "configs/search_eval_mac_classifier.yaml").read_text())
+    raw = yaml.safe_load((REPO / "configs/search_eval_cpu_classifier.yaml").read_text())
     assert "lm" not in raw["conditions"]
 
 

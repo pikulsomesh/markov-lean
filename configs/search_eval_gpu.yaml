@@ -1,5 +1,5 @@
 # The one AWS run: the unquantized DeepSeek-Prover-V1.5-RL (bf16, vLLM on the g6.xlarge's L4) at the
-# same budget, sampling and conditions as the bigger Mac run (configs/search_eval_mac_b64.yaml). The Mac
+# same budget, sampling and conditions as the bigger Mac run (configs/search_eval_cpu_b64.yaml). The Mac
 # runs use a 4-bit GGUF; this run shows whether the quantized weights or llama.cpp's sampler explain
 # the result. Its budget curve also gives the 12-expansion point of the first Mac run.
 #
@@ -14,7 +14,7 @@ prover:
   n: 8                      # samples per expansion, as on the Mac (search.yaml has 16)
   max_tokens: 128           # as on the Mac; one tactic rarely needs more
 
-budget:                     # the same as configs/search_eval_mac_b64.yaml
+budget:                     # the same as configs/search_eval_cpu_b64.yaml
   max_expansions: 64
   wall_time: 600            # a safety stop; 64 expansions take about 320 s here
   max_depth: 32

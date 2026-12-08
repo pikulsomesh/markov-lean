@@ -78,12 +78,12 @@ ls -lh ~/models/deepseek-prover-v1.5-rl_q4_k_m.gguf     # about 3.9G (4.22 GB)
 #    then "lean ok: True"
 
 # 6. The smoke run: 10 miniF2F test problems, LM prior only, 12 expansions each
-.venv/bin/markov-lean search-eval --config configs/search_eval_mac.yaml --out results/mac_smoke --benchmark minif2f --limit 10 --condition lm --estimate
-.venv/bin/markov-lean search-eval --config configs/search_eval_mac.yaml --out results/mac_smoke --benchmark minif2f --limit 10 --condition lm --yes
+.venv/bin/markov-lean search-eval --config configs/search_eval_cpu.yaml --out results/mac_smoke --benchmark minif2f --limit 10 --condition lm --estimate
+.venv/bin/markov-lean search-eval --config configs/search_eval_cpu.yaml --out results/mac_smoke --benchmark minif2f --limit 10 --condition lm --yes
 
 # 7. Optional: the same 10 problems with the area prior and the random control, if the
 #    saved Markov model is on this Mac (results/pilot3/msm/featurizer.pkl exists)
-.venv/bin/markov-lean search-eval --config configs/search_eval_mac.yaml --out results/mac_smoke --benchmark minif2f --limit 10 --condition area_l0.3 --condition random_l0.3 --yes
+.venv/bin/markov-lean search-eval --config configs/search_eval_cpu.yaml --out results/mac_smoke --benchmark minif2f --limit 10 --condition area_l0.3 --condition random_l0.3 --yes
 
 # 8. Report
 .venv/bin/markov-lean search-report --runs results/mac_smoke --no-figures

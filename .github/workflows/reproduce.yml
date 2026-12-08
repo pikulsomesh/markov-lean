@@ -1,0 +1,109 @@
+# Rebuild the paper's numbers from the saved labels and check them against the paper.
+#
+# Runs scripts/rebuild.py on GitHub-hosted runners (ubuntu-latest), never on self-hosted ones,
+# with no secrets: every stage reads data/repro/ (committed) and calls no API.
+#
+# - Pull requests and pushes to main run the fast rebuild (fewer bootstrap and permutation draws;
+#   point estimates are identical to the full run) as parallel jobs, then scripts/check_numbers.py
+#   compares each rebuilt number with repro/expected.json and fails the job if one moved.
+# - "Run workflow" with mode=full runs every stage at the paper's settings, including the ~3 h
+#   calibration, and checks interval ends too.
+name: Reproduce
+
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "configs/**"
+      - "data/repro/**"
+      - "results/**"
+      - "repro/**"
+      - "scripts/rebuild.py"
+      - "scripts/check_numbers.py"
+      - "pyproject.toml"
+      - ".github/workflows/reproduce.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "configs/**"
+      - "data/repro/**"
+      - "results/**"
+      - "repro/**"
+      - "scripts/rebuild.py"
+      - "scripts/check_numbers.py"
+      - "pyproject.toml"
+      - ".github/workflows/reproduce.yml"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "fast (CI settings) or full (paper settings, about 4 h with calibration)"
+        type: choice
+        options: [fast, full]
+        default: fast
+
+concurrency:
+  group: reproduce-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ (github.event_name == 'workflow_dispatch' && inputs.mode == 'full') && 330 || 45 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: pilot-and-cases
+            stages: "--stage confound --stage coherence_checks --stage bridge_lemmas --stage ai_vs_human --stage ai_human"
+          - group: context-free
+            stages: "--stage context_free"
+          - group: calibration
+            stages: "--stage calibration"
+            full_only: true
+    name: rebuild (${{ matrix.group }})
+    steps:
+      - uses: actions/checkout@v4
+        if: ${{ !matrix.full_only || (github.event_name == 'workflow_dispatch' && inputs.mode == 'full') }}
+
+      - uses: actions/setup-python@v5
+        if: ${{ !matrix.full_only || (github.event_name == 'workflow_dispatch' && inputs.mode == 'full') }}
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        if: ${{ !matrix.full_only || (github.event_name == 'workflow_dispatch' && inputs.mode == 'full') }}
+        run: pip install -e ".[figures]"
+
+      - name: Check the saved inputs
+        if: ${{ !matrix.full_only || (github.event_name == 'workflow_dispatch' && inputs.mode == 'full') }}
+        run: cd data/repro && sha256sum -c SHA256SUMS
+
+      - name: Rebuild and check
+        if: ${{ !matrix.full_only || (github.event_name == 'workflow_dispatch' && inputs.mode == 'full') }}
+        env:
+          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'fast' }}
+        run: |
+          echo "### Rebuild: ${{ matrix.group }} ($MODE)" >> "$GITHUB_STEP_SUMMARY"
+          fast=""; [ "$MODE" = "fast" ] && fast="--fast"
+          python scripts/rebuild.py $fast ${{ matrix.stages }} --out rebuild
+          python - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          log = json.load(open("rebuild/rebuild_log.json"))
+          print("\n| stage | seconds | exit |\n|---|---|---|")
+          for k, v in log["stages"].items():
+              print(f"| {k} | {v['seconds']} | {v['returncode']} |")
+          EOF
+
+      - name: Upload rebuilt outputs
+        if: ${{ always() && (!matrix.full_only || (github.event_name == 'workflow_dispatch' && inputs.mode == 'full')) }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: rebuild-${{ matrix.group }}-${{ github.run_number }}
+          path: rebuild/
+          if-no-files-found: warn
+          retention-days: 14

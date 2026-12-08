@@ -314,7 +314,7 @@ def test_gpu_and_mac_b64_configs_match_the_mac_run():
     """The AWS run and the bigger Mac run differ from each other only in the weights and the sampler,
     and from the first Mac run only in the budget, so their budget curves line up."""
     load = lambda n: yaml.safe_load((ROOT / "configs" / f"{n}.yaml").read_text())   # noqa: E731
-    mac, b64, gpu = load("search_eval_mac_overnight"), load("search_eval_mac_b64"), load("search_eval_gpu")
+    mac, b64, gpu = load("search_eval_cpu_overnight"), load("search_eval_cpu_b64"), load("search_eval_gpu")
     assert b64["budget"]["max_expansions"] == gpu["budget"]["max_expansions"] == 64
     assert b64["budget"]["max_depth"] == gpu["budget"]["max_depth"]
     assert mac["budget"]["max_expansions"] == 12
