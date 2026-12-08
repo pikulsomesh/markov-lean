@@ -1,21 +1,26 @@
-% DRAFT for the author to rewrite (research-paper-writing skill); every number is a macro filled by
-% `markov-lean paper`. ICML asks for one paragraph of 4-6 sentences.
-A Lean proof is a sequence of tactic steps, and we ask whether a single proof
-moves between areas of mathematics as it goes. Our answer is yes for about a
-third of proofs of 8 or more tactics, and those moves come in runs. Two LLM
-judges label the goals of \resSwitchJudgeProofs{} Mathlib proofs step by step
-with a top-level MSC 2020 code. They reach \resGoldAccHaiku\% and
-\resGoldAccSonnet\% accuracy on benchmark statements with a recorded area,
-and judges from other model families agree with them (Fleiss' $\kappa =
-\resThreeFleiss$). Under these labels \resSwitchJudgeHas\% of proofs change
-area. Adjacent steps switch at 0.83 to 0.90 times the rate of equally similar
-steps further apart in the same proof, depending on how finely similarity is
-matched. Calibrating against a classifier that reads one goal at a time leaves
-\resCoherenceCal{} [\resCoherenceCalLo, \resCoherenceCalHi]. Seven research formalizations outside Mathlib also move in runs: at
-matched similarity, one judge's ratios run from \resPJStepEulerRho{} to
-\resPJStepPNTRho{} on the human- and AI-written ones. Whether AI-written proofs
-move more than human-written ones is a maybe, since with two AI-written
-projects from one system this design cannot tell. For provers, cross-area
-knowledge sits in premise retrieval: the lemmas a step cites mix areas, and
-restricting retrieval to the goal's own area loses a cited premise on a third
-of steps.
+% Every number is a macro filled by `markov-lean paper`. ICML asks for one paragraph.
+Lean is a proof assistant in which a proof is a sequence of tactics, commands
+that each turn the current goal, the proposition still to be proved, into new
+goals. We ask whether a single proof moves between areas of mathematics as it
+goes, where a goal's area is its top-level code in the Mathematics Subject
+Classification (MSC 2020). Two large language model (LLM) judges, models that
+read a proof and name the area of each goal, label every step of
+\resSwitchJudgeProofs{} proofs of 8 or more tactics from Mathlib, Lean's
+mathematics library. They reach \resGoldAccHaiku\% and \resGoldAccSonnet\%
+accuracy on benchmark statements whose area is recorded, and judges from other
+model families agree with them well beyond chance (Fleiss' $\kappa =
+\resThreeFleiss$, where 0 is chance and 1 is perfect agreement). Our answer is
+yes: \resSwitchJudgeHas\% of these proofs change area at least once, and the
+moves come in runs. Because consecutive goals share most of their text, we
+compare adjacent steps with equally similar steps further apart in the same
+proof. Adjacent steps switch area at 0.83 to 0.90 times the rate of those
+steps (the matched ratio), depending on how finely similarity is matched. Calibrating against a
+classifier that labels each goal on its own leaves \resCoherenceCal{}
+[\resCoherenceCalLo, \resCoherenceCalHi]. Research formalizations outside Mathlib also move in runs, on the
+human-written and the AI-written side alike: under one judge their matched
+ratios run from \resPJStepEulerRho{} to \resPJStepPNTRho{}, and the intervals
+exclude 1 for both AI-written projects. Whether AI-written proofs move more than
+human-written ones is a maybe: with two AI-written projects from one system,
+this design cannot tell. For provers, cross-area knowledge sits in premise
+retrieval. The lemmas a step cites (its premises) mix areas, and restricting
+retrieval to the goal's own area loses a cited premise on a third of steps.

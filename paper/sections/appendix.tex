@@ -24,8 +24,7 @@ non-reversible fits, the content-matched analysis and its calibration ran on
 Anthropic Message Batches API, and the judges from other families through
 hosted inference endpoints. Every table, figure and number in the paper is
 written by one command from the saved results, so a number in the text
-cannot drift from its source. The code, configurations and result tables
-are in the supplementary material, released anonymously.
+cannot drift from its source. The code, configurations and result tables are at \codeurl.
 
 \subsection{Judge prompt and output}
 \label{app:judge-prompt}
@@ -86,7 +85,6 @@ State after the last shown step:
  "proof_confidence": <number>}
 \end{verbatim}}
 
-\input{sections/related_extended}
 
 \section{Area switching}
 \label{app:area-chord}
@@ -99,14 +97,11 @@ confident steps count, and falls for longer proofs.
 
 \begin{table}[t]
   \caption{The share of proofs that change area depends on label granularity,
-  judge confidence and proof length. Raw ratios are switch rates over the
-  within-proof shuffle expectation, with 95\% bootstrap intervals over
+  judge confidence and proof length. Raw ratios are switch rates over the within-proof shuffle expectation (the rate if the proof's own labels were in random order), with 95\% bootstrap intervals over
   proofs. Each confidence row keeps the steps on which both judges report at
   least that confidence, and the proofs with two or more such steps. The
-  coarse rows merge codes into six MSC groups or merge the ten most frequent
-  disagreement pairs before forming the consensus. A single judge labels
-  every step, so its rows include the steps the consensus drops. From
-  \texttt{markov\_lean.coherence\_checks}.}
+  coarse rows merge codes of the Mathematics Subject Classification (MSC) into six groups, or merge the ten most frequent disagreement pairs, before forming the consensus label (the area both judges give a step). A single judge labels
+  every step, so its rows include the steps the consensus drops. }
   \label{tab:prevalence}
   \centering\small
   \begin{tabular}{@{}lrrl@{}}
@@ -151,8 +146,7 @@ Figure~\ref{fig:area-chord} shows which areas the switches connect.
   floor keeps each proof in its main area and moves each step to another
   area with a probability set by the two judges' step agreement for judge
   rows and by the mean share of a step's premises outside its main area for
-  premise rows; macrostate rows have no such rate. Premise rows label a step by
-  the Mathlib folders of the lemmas it cites, mapped to MSC classes, and use
+  premise rows; macrostate rows (sets of goal states that a label-free Markov state model, a model of jumps between clusters of goal states in Appendix~\ref{app:msm}, treats as one) have no such rate. Premise rows label a step by the Mathlib folders of the lemmas it cites (its premises), mapped to classes of the Mathematics Subject Classification (MSC), and use
   train proofs with at least \resSwitchPremiseMinSteps{} tactic steps
   (\resSwitchPremiseCoverage\% of LeanDojo steps get such a label). Judge rows
   cover \resSwitchJudgeProofs{} proofs, macrostate rows
@@ -168,8 +162,7 @@ Figure~\ref{fig:area-chord} shows which areas the switches connect.
 \begin{figure*}[t]
   \centering
   \maybefigure{switches}{\textwidth}
-  \caption{Judge areas switch less often than every null, and premise areas
-  about as often as a shuffle. (A--D) Each statistic of Table~\ref{tab:switches},
+  \caption{Judge areas switch less often than every null, and premise areas (the areas of the lemmas a step cites) about as often as a shuffle. (A--D) Each statistic of Table~\ref{tab:switches},
   observed (points, 95\% bootstrap intervals over proofs) and the mean under
   each null (bars). (E, F) One panel per area source: the distribution
   of dwell, the steps a proof stays in one area, observed and under each null,
@@ -187,8 +180,7 @@ Figure~\ref{fig:area-chord} shows which areas the switches connect.
   pooled as Other; the ribbons cover \resChordCoverage\% of area changes
   (moves within Other are not drawn). Arc length and the percentage under each
   label give the area's share of move ends (out plus in); a tick marks 1\%.
-  Each ribbon leaves its source flat, in the source's color, and ends in a
-  point at its target; its width and opacity grow with the number of moves.}
+  Each ribbon leaves its source flat, in the source's color, and ends in a point at its destination area; its width and opacity grow with the number of moves.}
   \label{fig:area-chord}
 \end{figure}
 
@@ -202,3 +194,4 @@ Figure~\ref{fig:area-chord} shows which areas the switches connect.
 \input{sections/search_appendix}
 \input{sections/step_embedding}
 \input{sections/formal}
+\input{sections/related_extended}

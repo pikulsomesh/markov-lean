@@ -68,7 +68,7 @@ both switches and stays, 200 bootstrap resamples).
 \paragraph{No judge-free replication.}
 Premise-folder labels, which name the Mathlib folder of the lemmas a step
 uses, show no order effect at fixed similarity: 1.00 [0.97, 1.02] on the
-pilot proofs and 1.01 [0.99, 1.03] on all LeanDojo proofs (16,298 proofs
+labelled Mathlib proofs and 1.01 [0.99, 1.03] on all LeanDojo proofs (16,298 proofs
 with two or more labelled steps; matching covers 21\% of their adjacent
 pairs). Whatever the judges' order
 effect is, the lemmas a step cites do not carry it.
@@ -78,7 +78,7 @@ effect is, the lemmas a step cites do not carry it.
 \subsection{Simulation check of the estimators}
 \label{app:confound-calibration}
 To see whether $\rho_{\mathrm{wp}}$ recovers a known order effect, we keep
-the pilot proofs, their labelled positions, pairs and similarity cells, and
+the labelled Mathlib proofs, their labelled positions, pairs and similarity cells, and
 replace the judges' labels with synthetic ones. Each step takes the area a
 goal-only labeller gives its goal or, with probability $\gamma$, copies the
 previous step's area; each label is then flipped to another area with
@@ -113,10 +113,9 @@ and 10\% fewer switches, bracketed by the raw and the calibrated ratio.
 \IfFileExists{figures/confound_calibration.pdf}%
   {\includegraphics{figures/confound_calibration.pdf}}%
   {\fbox{\scriptsize confound\_calibration not rendered yet}}
-\caption{Simulation check of the within-proof matched ratio on the pilot
-proofs with synthetic labels ($\varepsilon=0.02$, 100 replicates per point).
+\caption{Simulation check of the within-proof matched ratio $\rho_{\mathrm{wp}}$ (adjacent steps against equally similar far steps of the same proof) on the labelled Mathlib proofs with synthetic labels ($\varepsilon=0.02$, 100 replicates per point).
 (A) $\rho_{\mathrm{wp}}$ (all three similarity measures) against the true
-effect $\tau$ for three goal-only labellers (mean $\pm$ s.d.); dashed line
+effect $\tau$ for three goal-only labellers, which label each goal on its own (mean $\pm$ s.d.); dashed line
 $y=x$, dash-dotted line the judges' 0.90. (B) $\rho_{\mathrm{wp}}$ with no
 order effect ($\gamma=0$) and the share of replicates the stratified
 permutation test rejects at 5\%. (C) Bias (mean minus $\tau$) of each

@@ -3,23 +3,26 @@
 % Moved from the main text (Sections 3.4 and 4.5 of the earlier draft) at the reviewers' request.
 \subsection{Model}
 \label{sec:msm}
-Before collecting any labels we asked whether areas could be found without
-them. We map each goal state to a vector with TF-IDF over Lean identifiers
-(full names, their namespace prefixes and their parts), a truncated SVD to 128
-dimensions and $\ell_2$ normalization, and cluster the vectors into
-$n \in \{100, 200, 400\}$ microstates with mini-batch $k$-means, choosing $n$
-by the VAMP-2 score on held-out proofs. At lag $\lag$ we count transitions
+A Markov state model (MSM) describes a process as jumps between a few
+discrete states. We ask whether such a model finds areas without any labels. We map each goal state
+to a vector with TF-IDF over Lean identifiers (full names, their namespace
+prefixes and their parts), a truncated singular value decomposition to 128
+dimensions and $\ell_2$ normalization. We cluster the vectors into
+$n \in \{100, 200, 400\}$ microstates, small clusters of similar goal states,
+with mini-batch $k$-means. We choose $n$ by the VAMP-2 score, from the
+variational approach for Markov processes, on held-out proofs. At lag $\lag$ we count transitions
 between microstates within each proof, keep the largest strongly connected
 set, and estimate a reversible maximum-likelihood transition matrix $\T(\lag)$
-with deeptime \citep{hoffmann2022deeptime}. PCCA+
+with deeptime \citep{hoffmann2022deeptime}. PCCA+ (Perron cluster cluster analysis)
 \citep{deuflhard2005pcca,roblitz2013fuzzy} groups the microstates into $m=10$
-metastable sets. The implied timescales
+metastable sets, the macrostates. The implied timescales
 $t_i(\lag) = -\lag/\ln |\lambda_i(\lag)|$ should stop changing with $\lag$
 if the dynamics are Markovian, and the Chapman--Kolmogorov test checks that
 $\T(\lag)^k \approx \T(k\lag)$ \citep{prinz2011markov}. We also required a
 spectral gap (the ratio of the ninth to the tenth implied timescale at least
 1.5). A proof runs one way, from its statement to no goals, so we refit every
-setting with a non-reversible estimate coarse-grained by G-PCCA and with an
+setting with a non-reversible estimate coarse-grained by G-PCCA, the
+generalization of PCCA+ to non-reversible dynamics, and with an
 absorbing end state. We then compare the macrostates with the judges'
 consensus by NMI, against a baseline that labels each proof by its Mathlib
 folder.
@@ -39,7 +42,8 @@ Against the judges the macrostates reach NMI \resMacroNMI{}, below the
 (Table~\ref{tab:areas}, Figure~\ref{fig:areas}); $k$-means on the same
 features with no dynamics reaches \resKmeansNMI. The failure lies in the
 coarse-graining, not in the geometry of goal states. The microstates carry
-area signal against the Mathlib folder (AMI 0.37--0.40), and on full goal
+area signal against the Mathlib folder: their adjusted mutual information
+(AMI), the NMI corrected for chance, is 0.37--0.40, and on full goal
 states 68\% of a step's nearest neighbours from other files share its area
 (Appendix~\ref{app:embed}). PCCA+ looks for sets that the dynamics leave
 slowly, and goal-state text changes far more between proofs than within one:
@@ -61,15 +65,12 @@ Table~\ref{tab:areas} scores the macrostates and the baselines against the
 judges' consensus areas.
 
 \begin{table}[t]
-  \caption{Agreement with the judges' consensus MSC codes. Brackets are
-  95\% bootstrap intervals over proofs; AMI corrects NMI for the number of
-  groups. The rows above the second rule are scored on the same labelled
+  \caption{Agreement with the judges' consensus codes (the code of the Mathematics Subject Classification, MSC, that both judges give a step), scored by normalized mutual information (NMI; 0 for unrelated groupings, 1 for identical) and adjusted mutual information (AMI), which corrects NMI for chance. Brackets are 95\% bootstrap intervals over proofs. The rows above the second rule are scored on the same labelled
   steps. The folder and namespace rows label each step by its Mathlib folder
   or the first components of its theorem name; the $k$-means rows cluster the
-  same goal-state features, or the same microstate centers, into $m$ groups
+  same goal-state features, or the centres of the microstates (small clusters of similar goal states), into $m$ groups
   with no dynamics; the judges' proof label gives every step the judges'
-  own whole-proof label, an oracle; the random partition keeps the
-  macrostate sizes. The null rows give the macrostates' mean score when
+  own whole-proof label, an oracle; the random partition keeps the sizes of the macrostates (the sets of microstates that the Markov state model, a model of jumps between clusters of goal states, treats as one state). The null rows give the macrostates' mean score when
   their labels are shuffled over all steps, swapped between proofs of the
   same length, or shuffled within each proof, with $p = $ \resNullRowP,
   \resNullProofP{} and \resNullWithinP{} for the observed NMI. The last row
@@ -83,8 +84,7 @@ judges' consensus areas.
   \centering
   \lettered{A}{implied_timescales}\hfill
   \lettered{B}{transition_matrix}
-  \caption{The slow timescales do not settle with the lag, and one macrostate
-  takes almost every step. (A) Implied timescales against the lag $\lag$,
+  \caption{The slow timescales do not settle with the lag, and one macrostate (a set of goal states that a Markov state model, a model of jumps between clusters of goal states, treats as one state) takes almost every step. (A) Implied timescales against the lag $\lag$,
   both in proof steps; bands are bootstrap intervals over proofs, and the gray
   region marks processes faster than the lag. (B) Transition matrix
   between the \resNumMacrostates{} macrostates at lag \resLag.}
@@ -95,22 +95,18 @@ judges' consensus areas.
   \centering
   \lettered{A}{judge_confusion}\hfill
   \lettered{B}{area_network}
-  \caption{The label-free macrostates do not track areas, and the moves
-  between areas concentrate in a few pairs. (A) Macrostates (rows) against
-  the judges' consensus MSC code (columns), row-normalized; NMI $=$
-  \resMacroNMI. (B) The \resNetFlows{} largest flows between the
+  \caption{The label-free macrostates (sets of goal states that a Markov state model, a model of jumps between clusters of goal states, treats as one state) do not track areas, and the moves
+  between areas concentrate in a few pairs. (A) Macrostates (rows) against the judges' consensus code (the code of the Mathematics Subject Classification, MSC, that both judges give a step; columns), row-normalized; normalized mutual information (NMI) $=$ \resMacroNMI. (B) The \resNetFlows{} largest flows between the
   \resNetAreas{} areas with the most area changes within proofs, covering
   \resNetCoverage\% of area changes; the number on each arrow, and its width
-  and opacity, give the probability that a proof leaving the source area moves
-  next to the target, and node area is proportional to the number of steps.}
+  and opacity, give the probability that a proof leaving the source area moves next to the destination area, and node area is proportional to the number of steps.}
   \label{fig:areas}
 \end{figure*}
 
 \begin{figure}[t]
   \centering
   \maybefigure{chapman_kolmogorov_diagonal}{3.25in}
-  \caption{Chapman--Kolmogorov test, probability of staying in each
-  macrostate. Lines show the model's prediction $\T(\lag)^k$; points show
+  \caption{The Chapman--Kolmogorov test checks that the model's $k$-step prediction matches the data: probability of staying in each macrostate (a set of goal states the model treats as one state). Lines show the model's prediction $\T(\lag)^k$; points show
   $\T(k\lag)$ estimated directly from the data, with bootstrap error bars.}
   \label{fig:ck}
 \end{figure}
@@ -118,7 +114,7 @@ judges' consensus areas.
 \begin{figure*}[t]
   \centering
   \maybefigure{chapman_kolmogorov}{\textwidth}
-  \caption{Chapman--Kolmogorov test for every pair of macrostates: panel
+  \caption{The Chapman--Kolmogorov test checks that the model's $k$-step prediction matches the data, for every pair of macrostates (sets of goal states the model treats as one state): panel
   (row $i$, column $j$) is the probability of moving from $i$ to $j$. Lines
   show the model's prediction $\T(\lag)^k$; points show $\T(k\lag)$
   estimated directly from the data, with bootstrap error bars.}

@@ -4,7 +4,7 @@
 % `python -m markov_lean.step_embed` (results/step-embed/metrics.json).
 
 We embed each tactic step by the goal it acts on and project the embeddings
-with \textsc{umap}. The sample is 60{,}601 steps of 4{,}000 random LeanDojo
+with uniform manifold approximation and projection (\textsc{umap}). The sample is 60{,}601 steps of 4{,}000 random LeanDojo
 proofs with eight or more tactics (1{,}609 Mathlib files, 29 areas). A step's text
 is its full goal state and, separately, the target of its first goal; each is
 embedded with a 256-dimensional TF-IDF and truncated-SVD model fitted on the
@@ -33,13 +33,12 @@ microstates do (NMI 0.34 for 100 $k$-means clusters on the combined embedding,
   \centering
   % committed real figure, not a \maybefigure (no synthetic preview)
   \IfFileExists{figures/step_embedding.pdf}{\includegraphics{figures/step_embedding.pdf}}{\fbox{\scriptsize\texttt{\detokenize{step_embedding}} not rendered yet}}
-  \caption{Proof steps embedded by their goal and projected with \textsc{umap},
+  \caption{Proof steps embedded by their goal and projected with uniform manifold approximation and projection (\textsc{umap}),
   coloured by the area of the theorem's file; the five largest areas have their
   own colour and the rest are gray. (A)~Plain \textsc{umap}. (B)~The
   neighbour graph also links each step to the steps before and after it in its
   proof. (C)~Supervised \textsc{umap}, guided by area. The black path is one
-  proof whose steps cite many areas (filled points: steps with a premise
-  label); (D)~zooms in on it in~(A).}
+  proof whose steps cite many areas (filled points: steps with a premise label, the area of a lemma the step cites); (D)~zooms in on it in~(A).}
   \label{fig:embed}
 \end{figure*}
 
