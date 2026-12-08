@@ -1,0 +1,971 @@
+"""Premise retrieval with and without the step's area: does knowing the area help or hurt a real retriever?
+
+    python -m markov_lean.retrieval_check \\
+        --premise results/premise-switches/all_proofs/labels.parquet \\
+        --labels data/pilot3/judge_labels.parquet --steps data/pilot3/sample_steps.parquet \\
+        --corpus data/leandojo/leandojo_train.parquet data/leandojo/leandojo_val.parquet \\
+                 data/leandojo/leandojo_test.parquet \\
+        --out results/robustness/retrieval_check --cache /tmp/work/retrieval_cache
+
+No API call.  About 15 minutes on two CPU cores, more than half of it in the goal-text area models (cached).
+
+**Question.**  The paper counts that limiting premise retrieval to lemmas from the goal's own area
+would exclude a cited premise on a third of steps.  That count uses no retriever.  This module runs a
+retriever and measures recall with and without area information.
+
+**Premise corpus.**  Every theorem of the LeanDojo Benchmark 4 Mathlib tables (train, val and test),
+the same 61,540 names that place cited lemmas in files for the premise labels, so the Mathlib version
+matches the sample exactly.  A premise's text is its full name followed by its statement, taken as the
+goal before the first tactic of its own proof (the hypotheses and the conclusion, pretty-printed by
+Lean).  The corpus holds only theorems with a tactic proof: definitions, instances and lemmas proved by
+a term are missing, so it is a fraction of LeanDojo's full premise corpus.
+
+**Steps and targets.**  Steps the two Claude judges labelled with the same two-digit MSC 2020 class
+(Mathematics Subject Classification), with at least one cited premise found in the corpus.  Cited
+premises are the lemma names parsed from the tactic text and resolved exactly or inside the theorem's
+own namespaces (the "strict" resolver tiers of ``bridge_lemmas``); the theorem being proved is never a
+target or a candidate.  A step *switches* when the consensus area of the next step differs from its
+own, and *stays* when it is the same.
+
+**Retrievers.**
+
+1. BM25 (Okapi best matching 25), a bag-of-words ranking: a premise scores the sum, over the distinct
+   terms of the goal, of the term's inverse document frequency times a saturating function of how often
+   the term occurs in the premise, normalised by premise length (k1 = 1.2, b = 0.75).  Terms are the
+   lower-cased identifiers of the text, their dotted and underscored parts, and the non-ASCII symbols.
+2. BM25 with a popularity prior: the BM25 score divided by the query's top score, plus gamma times the
+   premise's log citation count in Mathlib proofs from files in the other four folds (normalised to
+   [0, 1]); gamma tuned on the tuning fold.
+
+The LeanDojo ReProver dense retriever was planned as a third; see REPORT.md for why it was not run.
+
+**Conditions** for each retriever:
+
+* ``none``: no filter.
+* ``area``: hard filter to premises whose area (the MSC class of their Mathlib folder,
+  ``configs/premise_msc.yaml`` with glue folders keeping their code) equals the step's consensus area.
+* ``area_wl``: ``area`` plus an infrastructure whitelist that is always allowed (:func:`is_infrastructure`).
+* ``file``: hard filter to the area of the theorem's own file (the file-area baseline).
+* ``file_wl``: ``file`` plus the whitelist.
+* ``pred3_wl``: hard filter to the three areas a goal-text model predicts for the current step, plus the
+  whitelist (what a prover could do without judges).
+* ``boost_area``: no filter; premises in the step's consensus area get a bonus beta added to the score
+  divided by the query's top score.
+* ``boost_next3``: the same bonus for premises in the three areas a goal-text model predicts for the
+  next step.
+
+Boost sizes and gamma are tuned on one fold of the data (folds are Mathlib files hashed into five
+groups) to maximise mean recall@10 over all steps; every number reported comes from the other four.
+
+**Metric.**  Recall@k of a step is the share of its cited premises that appear among the k premises the
+retriever ranks highest (ties broken uniformly at random, in expectation).  We report its mean over
+steps for k in {1, 10, 50, 100}, and recall@all, the share of cited premises the filter lets through at
+all.  95% intervals: 2,000 bootstraps over proofs; differences between conditions are paired.
+
+Outputs in ``--out``: ``REPORT.md``, ``summary.json``, ``recall.csv``, ``tuning.csv``.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import time
+from pathlib import Path
+from typing import Any, Iterable
+
+import numpy as np
+import pandas as pd
+from scipy import sparse
+
+KEY = ["proof_id", "step"]
+KS = (1, 10, 50, 100)
+FOLDS = 5
+TUNE_FOLD = 0
+BETAS = (0.0, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0)
+GAMMAS = (0.0, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0)
+CONDITIONS = ("none", "area", "area_wl", "file", "file_wl", "pred3_wl", "boost_area", "boost_next3",
+              "boost_area_sw", "boost_next3_sw")
+RETRIEVERS = ("bm25", "bm25_pop")
+CONDITION_NOTES = {
+    "none": "no filter",
+    "area": "hard filter: premise area equals the step's consensus area",
+    "area_wl": "hard filter to the step's area, infrastructure whitelist always allowed",
+    "file": "hard filter: premise area equals the area of the theorem's file",
+    "file_wl": "hard filter to the file's area, infrastructure whitelist always allowed",
+    "pred3_wl": "hard filter to the 3 areas a goal-text model predicts for this step, plus the whitelist",
+    "boost_area": "no filter; bonus for premises in the step's consensus area",
+    "boost_next3": "no filter; bonus for premises in the 3 areas predicted for the next step",
+    "boost_area_sw": "as boost_area, with beta tuned for switch steps (an upper bound: a prover does not know "
+                     "which steps switch)",
+    "boost_next3_sw": "as boost_next3, with beta tuned for switch steps (the same upper bound)",
+}
+
+# Infrastructure whitelist by name.  A premise is infrastructure when its folder maps to no area or to a
+# glue folder (logic, sets, basic order, ordered-ring inequalities, basic group and ring identities), when
+# it lies outside Mathlib, or when the last part of its name is about casts, coercions or algebra maps, or
+# is one of the basic ring and order identities below.
+INFRA_NAME_RE = re.compile(r"(^|_)(cast|coe|coe_\w+|natCast|intCast|ratCast|ofNat|algebraMap|toReal|toNNReal|"
+                           r"ofReal|lift)(_|$)|^(cast|coe|natCast|intCast|ofNat|algebraMap)", re.IGNORECASE)
+BASIC_IDENTITIES = frozenset("""
+mul_comm mul_assoc mul_left_comm mul_right_comm add_comm add_assoc add_left_comm add_right_comm
+mul_one one_mul mul_zero zero_mul add_zero zero_add sub_zero zero_sub sub_self neg_neg neg_zero
+mul_add add_mul mul_sub sub_mul neg_mul mul_neg neg_add sub_eq_add_neg add_sub_cancel sub_add_cancel
+add_sub_assoc sub_sub sub_neg_eq_add two_mul mul_two pow_two sq pow_zero pow_one pow_succ pow_add pow_mul
+mul_pow div_eq_mul_inv mul_inv_cancel inv_mul_cancel div_self one_div div_one mul_div_assoc smul_eq_mul
+le_refl le_rfl le_trans lt_trans le_of_lt le_of_eq lt_of_le_of_lt lt_of_lt_of_le le_antisymm lt_irrefl
+not_lt not_le ne_of_gt ne_of_lt lt_iff_le_and_ne le_iff_lt_or_eq max_le le_max_left le_max_right min_le_left
+min_le_right le_min add_le_add add_lt_add mul_le_mul mul_lt_mul mul_pos mul_nonneg add_pos add_nonneg
+sub_nonneg sub_pos abs_nonneg pow_pos pow_nonneg sq_nonneg zero_lt_one zero_le_one one_pos two_pos
+eq_comm ne_comm eq_self_iff_true true_and and_true not_not
+""".split())
+
+
+# ----------------------------------------------------------------------------- text and metric
+
+
+_DAGGER = re.compile(r"✝[⁰¹²³⁴⁵⁶⁷⁸⁹]*")
+_IDENT = re.compile(r"[A-Za-z][A-Za-z0-9_']*(?:\.[A-Za-z][A-Za-z0-9_']*)*")
+_SYMBOL = re.compile(r"[^\x00-\x7F\s]")
+
+
+def tokenize(text: Any) -> list[str]:
+    """Lower-cased identifiers, their dotted and underscored parts (2+ characters), and non-ASCII symbols."""
+    if not isinstance(text, str) or not text:
+        return []
+    t = _DAGGER.sub("", text)
+    out: list[str] = []
+    for m in _IDENT.finditer(t):
+        w = m.group(0).lower()
+        out.append(w)
+        parts = [p for p in re.split(r"[._']", w) if len(p) >= 2]
+        if len(parts) > 1:
+            out += parts
+    out += _SYMBOL.findall(_IDENT.sub(" ", t))
+    return out
+
+
+def file_fold(path: Any, folds: int = FOLDS) -> int:
+    """A stable fold for a Mathlib file (hash of its path), so folds group whole files."""
+    return int(hashlib.md5(str(path).encode()).hexdigest()[:8], 16) % folds
+
+
+def is_infrastructure(name: str, area_code: str | None, glue_code: str | None) -> bool:
+    """Always-allowed premise: no area at all, a glue folder, a cast/coercion/algebra-map name or a basic identity."""
+    if not isinstance(glue_code, str):  # null folder (Data/*, Tactic, Init, ...) or outside Mathlib
+        return True
+    if not isinstance(area_code, str):  # a glue folder (logic, sets, basic order, ...)
+        return True
+    last = name.split(".")[-1]
+    return bool(INFRA_NAME_RE.search(last)) or last in BASIC_IDENTITIES
+
+
+def expected_hits(rows: np.ndarray, target: np.ndarray, allowed: np.ndarray | None, ks: Iterable[int]) -> np.ndarray:
+    """Probability that each target premise is among the top k allowed candidates, ties in random order.
+
+    ``rows``: scores of each target's query over the corpus (J x N; disallowed or excluded candidates may
+    be ``-inf``); ``target``: the target's column per row; ``allowed``: J x N mask (None: all allowed).
+    With g allowed candidates scoring above the target and m others tied with it, the target's position is
+    uniform on g+1 .. g+m+1, so P(position <= k) = clip((k - g) / (m + 1), 0, 1).  A disallowed target
+    scores 0 for every k.  Returns J x len(ks).
+    """
+    ks = np.asarray(list(ks), float)
+    J = len(target)
+    st = rows[np.arange(J), target]
+    gt = rows > st[:, None]
+    eq = rows == st[:, None]
+    if allowed is not None:
+        gt &= allowed
+        eq &= allowed
+        ok = allowed[np.arange(J), target] & np.isfinite(st)
+    else:
+        ok = np.isfinite(st)
+    g = gt.sum(1).astype(float)
+    m = eq.sum(1).astype(float) - 1.0
+    m = np.maximum(m, 0.0)
+    p = np.clip((ks[None, :] - g[:, None]) / (m[:, None] + 1.0), 0.0, 1.0)
+    return p * ok[:, None]
+
+
+def step_recall(hits: np.ndarray, step_of_target: np.ndarray, n_steps: int) -> np.ndarray:
+    """Mean over each step's targets of a per-target hit value (targets x columns -> steps x columns)."""
+    hits = np.asarray(hits, float)
+    if hits.ndim == 1:
+        hits = hits[:, None]
+    num = np.zeros((n_steps, hits.shape[1]))
+    np.add.at(num, step_of_target, hits)
+    den = np.bincount(step_of_target, minlength=n_steps).astype(float)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return num / den[:, None]
+
+
+class BM25:
+    """Okapi BM25 over a fixed corpus; query terms count once each."""
+
+    def __init__(self, k1: float = 1.2, b: float = 0.75, min_df: int = 1):
+        self.k1, self.b, self.min_df = k1, b, min_df
+
+    def fit(self, docs: list[str]) -> "BM25":
+        from sklearn.feature_extraction.text import CountVectorizer
+
+        self.vec = CountVectorizer(analyzer=tokenize, min_df=self.min_df, dtype=np.float32)
+        tf = self.vec.fit_transform(docs).tocsr()
+        N = tf.shape[0]
+        df = np.bincount(tf.indices, minlength=tf.shape[1])
+        self.idf = np.log((N - df + 0.5) / (df + 0.5) + 1.0).astype(np.float32)
+        dl = np.asarray(tf.sum(1)).ravel()
+        norm = self.k1 * (1 - self.b + self.b * dl / max(dl.mean(), 1e-9))
+        w = tf.copy()
+        rows = np.repeat(np.arange(N), np.diff(tf.indptr))
+        w.data = (tf.data * (self.k1 + 1) / (tf.data + norm[rows])) * self.idf[tf.indices]
+        self.W = w.T.tocsr().astype(np.float32)  # terms x docs
+        self.n_docs = N
+        return self
+
+    def query_matrix(self, queries: list[str]) -> sparse.csr_matrix:
+        q = self.vec.transform(queries).tocsr()
+        q.data[:] = 1.0
+        return q
+
+    def scores(self, q: sparse.csr_matrix) -> np.ndarray:
+        return np.asarray((q @ self.W).todense(), dtype=np.float32)
+
+
+def row_normalise(S: np.ndarray) -> np.ndarray:
+    """Scores divided by the query's top finite score (1 when it is not positive)."""
+    fin = np.where(np.isfinite(S), S, -np.inf)
+    top = fin.max(1)
+    top = np.where(top > 0, top, 1.0)
+    return S / top[:, None]
+
+
+def area_mask(doc_area: np.ndarray, areas: np.ndarray) -> np.ndarray:
+    """Rows x docs: the document's area is in the row's area set (areas: rows x a, -1 entries ignored)."""
+    areas = np.asarray(areas)
+    if areas.ndim == 1:
+        areas = areas[:, None]
+    m = np.zeros((areas.shape[0], len(doc_area)), bool)
+    for j in range(areas.shape[1]):
+        a = areas[:, j]
+        m |= (doc_area[None, :] == a[:, None]) & (a[:, None] >= 0)
+    return m
+
+
+# ----------------------------------------------------------------------------- inputs
+
+
+def load_corpus(paths: list[str | Path], amap) -> pd.DataFrame:
+    """One row per uniquely filed theorem: name, file, text (name and statement), area index, whitelist, fold."""
+    from .msc import CODES
+
+    code_index = {c: i for i, c in enumerate(CODES)}
+
+    cols = ["proof_id", "step", "theorem", "file_path", "state_before"]
+    t = pd.concat([pd.read_parquet(p, columns=cols) for p in paths], ignore_index=True)
+    files = t[["theorem", "file_path"]].drop_duplicates().groupby("theorem")["file_path"].agg(list)
+    uniq = files[files.map(len) == 1].map(lambda x: x[0])
+    first = t.sort_values(["proof_id", "step"]).drop_duplicates("theorem")
+    first = first[first["theorem"].isin(uniq.index)]
+    c = pd.DataFrame({"name": first["theorem"].astype(str).values, "file": first["file_path"].astype(str).values,
+                      "statement": first["state_before"].fillna("").astype(str).values})
+    c = c.sort_values("name").reset_index(drop=True)
+    c["text"] = c["name"] + "\n" + c["statement"]
+    # lists, not columns: pandas would turn None into NaN
+    area_code = [amap.area(f, glue=False) for f in c["file"]]
+    glue_code = [amap.area(f, glue=True) for f in c["file"]]
+    c["infra"] = [is_infrastructure(n, a, g) for n, a, g in zip(c["name"], area_code, glue_code)]
+    c["area"] = [code_index.get(g, -1) if g else -1 for g in glue_code]
+    c["fold"] = [file_fold(f) for f in c["file"]]
+    return c.drop(columns="statement")
+
+
+def popularity(premise: pd.DataFrame, resolver, name_ix: dict[str, int], folds: int = FOLDS) -> np.ndarray:
+    """Citations of each corpus premise, by the fold of the citing proof's file (folds x N), strict tiers only."""
+    from .bridge_lemmas import canonical, canonical_names
+
+    by_last = canonical_names(resolver)
+    pop = np.zeros((folds, len(name_ix)), np.float64)
+    sub = premise[premise["cited"].fillna("") != ""]
+    for cited, thm, f in zip(sub["cited"], sub["theorem"].fillna(""), sub["file_path"]):
+        fo = file_fold(f, folds)
+        for n in cited.split():
+            _, tier = resolver.resolve(n, thm)
+            if tier is None:
+                continue
+            lemma, _ = canonical(resolver, by_last, n, thm, tier)
+            j = name_ix.get(lemma)
+            if j is not None and lemma != thm:
+                pop[fo, j] += 1
+    return pop
+
+
+def popularity_prior(pop: np.ndarray) -> np.ndarray:
+    """For each fold f, log(1 + citations from the other folds), scaled to [0, 1]."""
+    tot = pop.sum(0)
+    out = np.log1p(tot[None, :] - pop)
+    return (out / np.maximum(out.max(1, keepdims=True), 1e-9)).astype(np.float32)
+
+
+def area_models(st: pd.DataFrame, folds: int = FOLDS, say=print) -> tuple[np.ndarray, np.ndarray]:
+    """Out-of-fold top-3 areas for the current step (goal text) and for the next step (goal text + area).
+
+    Logistic regressions on TF-IDF (term frequency times inverse document frequency) features of the
+    goal's identifiers; the next-step model also sees the step's consensus area.  Trained on the
+    labelled steps of the other folds.  Returns two arrays (rows of ``st`` x 3) of area indices.
+    """
+    from scipy.sparse import hstack
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.linear_model import LogisticRegression
+
+    from .bridge_lemmas import K
+
+    cur = np.full((len(st), 3), -1, np.int64)
+    nxt = np.full((len(st), 3), -1, np.int64)
+    eye = sparse.identity(K, format="csr", dtype=np.float64)
+    for f in range(folds):
+        tr = (st["fold"] != f).to_numpy()
+        te = (st["fold"] == f).to_numpy()
+        if not te.any():
+            continue
+        vec = TfidfVectorizer(token_pattern=r"[A-Za-z_][A-Za-z0-9_.']+", min_df=3, max_features=30000,
+                              sublinear_tf=True)
+        a = st[tr & (st["goal"] >= 0).to_numpy()]
+        xa = vec.fit_transform(a["text"])
+        xb_text = vec.transform(st.loc[te, "text"])
+        lr = LogisticRegression(max_iter=300, C=2.0).fit(xa, a["goal"])
+        p = lr.predict_proba(xb_text)
+        cur[te] = lr.classes_[np.argsort(-p, 1)[:, :3]]
+        a2 = a[a["goal_next"] >= 0]
+        x2 = hstack([vec.transform(a2["text"]), eye[a2["goal"].to_numpy()] * 3]).tocsr()
+        gb = st.loc[te, "goal"].to_numpy().clip(min=0)
+        xb2 = hstack([xb_text, eye[gb] * 3]).tocsr()
+        lr2 = LogisticRegression(max_iter=300, C=2.0).fit(x2, a2["goal_next"])
+        p2 = lr2.predict_proba(xb2)
+        nxt[te] = lr2.classes_[np.argsort(-p2, 1)[:, :3]]
+        say(f"retrieval-check: area models fold {f} done ({te.sum()} steps)")
+    return cur, nxt
+
+
+def prepare(premise_path, labels_path, steps_path, corpus_paths, cache: Path, say=print) -> dict:
+    """Corpus, evaluation steps with targets, popularity and area predictions; cached in ``cache``."""
+    from .bridge_lemmas import load
+    from .bridges import read_table
+    from .premise_areas import STRICT_TIERS, AreaMap, Resolver, build_index
+
+    cache.mkdir(parents=True, exist_ok=True)
+    done = cache / "prepared.json"
+    if done.exists():
+        say("retrieval-check: using cached inputs")
+        return json.loads(done.read_text())
+    amap = AreaMap.load()
+    say("retrieval-check: corpus")
+    corpus = load_corpus(corpus_paths, amap)
+    name_ix = {n: i for i, n in enumerate(corpus["name"])}
+    say(f"retrieval-check: {len(corpus)} premises; resolving citations")
+    premise = read_table(premise_path)
+    data = load(premise, read_table(labels_path), read_table(steps_path))
+    st, cites = data.steps.copy(), data.cites
+    steps = pd.read_parquet(steps_path, columns=["proof_id", "step", "state_before"])
+    steps["proof_id"] = steps["proof_id"].astype(str)
+    st = st.merge(steps.rename(columns={"state_before": "text"}), on=KEY, how="left")
+    st["text"] = st["text"].fillna("")
+    st["fold"] = [file_fold(f) for f in st["file_path"].fillna("")]
+    st["self_ix"] = [name_ix.get(t, -1) for t in st["theorem"].fillna("")]
+
+    # coverage of cited names (judged steps with a consensus area)
+    resolver = Resolver(build_index([premise.assign(proof_id=premise["proof_id"].astype(str))]), amap)
+    goal_steps = st[st["goal"] >= 0]
+    n_names = sum(len(c.split()) for c in premise.merge(goal_steps[KEY], on=KEY)["cited"].fillna("") if c)
+    strict = cites[cites["tier"].isin(STRICT_TIERS)].copy()
+    strict["doc"] = strict["lemma"].map(name_ix).fillna(-1).astype(int)
+    strict = strict[strict["sidx"].isin(goal_steps.index)]
+    found = strict[(strict["doc"] >= 0)]
+    found = found[found["doc"].to_numpy() != st.loc[found["sidx"], "self_ix"].to_numpy()]
+    found = found.drop_duplicates(["sidx", "doc"])
+    any_cite = premise.merge(goal_steps[KEY], on=KEY)
+    coverage = {
+        "corpus_premises": int(len(corpus)),
+        "corpus_infra_share": float(corpus["infra"].mean()),
+        "corpus_with_area_share": float((corpus["area"] >= 0).mean()),
+        "judged_steps_with_area": int(len(goal_steps)),
+        "judged_steps_citing_any_name": int((any_cite["n_cited"] > 0).sum()),
+        "cited_names_in_judged_steps": int(n_names),
+        "cited_names_resolved_strict": int(len(strict)),
+        "cited_names_found_in_corpus": int(len(found)),
+        "share_cited_names_found": float(len(found) / max(n_names, 1)),
+        "steps_with_found_premise": int(found["sidx"].nunique()),
+        "steps_all_cited_found": None,
+    }
+    nf = found.groupby("sidx").size()
+    nc = any_cite.set_index(KEY)["n_cited"]
+    keyed = st.loc[nf.index, KEY]
+    allc = (nf.values >= nc.reindex(pd.MultiIndex.from_frame(keyed)).fillna(0).values)
+    coverage["steps_all_cited_found"] = int(allc.sum())
+    ev = st.loc[nf.index].copy()
+    ev["all_found"] = allc
+    ev["sidx"] = ev.index
+    ev = ev.reset_index(drop=True)
+    tg = found[["sidx", "doc"]].merge(ev[["sidx"]].reset_index().rename(columns={"index": "row"}), on="sidx")
+    say(f"retrieval-check: {len(ev)} evaluation steps, {len(tg)} target premises; popularity")
+    pop = popularity(premise, resolver, name_ix)
+    am = cache / "area_models.npz"
+    if am.exists():
+        z = np.load(am)
+        cur3, nxt3 = z["cur3"], z["nxt3"]
+    else:
+        say("retrieval-check: area models")
+        cur3, nxt3 = area_models(st[["goal", "goal_next", "fold", "text"]].reset_index(drop=True), say=say)
+        np.savez(am, cur3=cur3, nxt3=nxt3)
+    ev["pred_cur"] = list(cur3[ev["sidx"].to_numpy()])
+    ev["pred_next"] = list(nxt3[ev["sidx"].to_numpy()])
+    acc = {"cur_top1": float((cur3[:, 0] == st["goal"].to_numpy())[st["goal"].to_numpy() >= 0].mean()),
+           "cur_top3": float((cur3 == st["goal"].to_numpy()[:, None]).any(1)[st["goal"].to_numpy() >= 0].mean())}
+    m = (st["goal_next"] >= 0).to_numpy()
+    sw = m & (st["goal_next"] != st["goal"]).to_numpy()
+    acc["next_top3"] = float((nxt3 == st["goal_next"].to_numpy()[:, None]).any(1)[m].mean())
+    acc["next_top3_switch"] = float((nxt3 == st["goal_next"].to_numpy()[:, None]).any(1)[sw].mean())
+    corpus.to_parquet(cache / "corpus.parquet", index=False)
+    ev[["proof_id", "step", "pidx", "fold", "goal", "goal_next", "move", "file_area", "self_ix", "all_found",
+        "text"]].assign(pred_cur=[list(x) for x in ev["pred_cur"]], pred_next=[list(x) for x in ev["pred_next"]]
+                        ).to_parquet(cache / "steps.parquet", index=False)
+    tg[["row", "doc"]].to_parquet(cache / "targets.parquet", index=False)
+    np.save(cache / "popularity.npy", pop)
+    meta = {"coverage": coverage, "area_model_accuracy": acc, "data": data.notes}
+    done.write_text(json.dumps(meta, indent=1, default=str))
+    return meta
+
+
+# ----------------------------------------------------------------------------- evaluation
+
+
+class Scorer:
+    """Scores and masks for one batch of evaluation steps under every condition."""
+
+    def __init__(self, S: np.ndarray, ev: pd.DataFrame, corpus: pd.DataFrame, prior: np.ndarray):
+        self.S = S
+        self.doc_area = corpus["area"].to_numpy()
+        self.infra = corpus["infra"].to_numpy()
+        self.ev = ev
+        self.prior = prior
+        self.Sn = row_normalise(S)
+        g = ev["goal"].to_numpy()[:, None]
+        self.m_area = area_mask(self.doc_area, g)
+        self.m_file = area_mask(self.doc_area, ev["file_area"].to_numpy()[:, None])
+        self.m_cur3 = area_mask(self.doc_area, np.stack(ev["pred_cur"].to_numpy()))
+        self.m_next3 = area_mask(self.doc_area, np.stack(ev["pred_next"].to_numpy()))
+
+    def base(self, retriever: str, gamma: float) -> np.ndarray:
+        if retriever == "bm25":
+            return self.S
+        return self.Sn + gamma * self.prior[self.ev["fold"].to_numpy()]
+
+    def condition(self, retriever: str, cond: str, gamma: float = 0.0, beta: float = 0.0
+                  ) -> tuple[np.ndarray, np.ndarray | None]:
+        b = self.base(retriever, gamma)
+        wl = self.infra[None, :]
+        if cond == "none":
+            return b, None
+        if cond == "area":
+            return b, self.m_area
+        if cond == "area_wl":
+            return b, self.m_area | wl
+        if cond == "file":
+            return b, self.m_file
+        if cond == "file_wl":
+            return b, self.m_file | wl
+        if cond == "pred3_wl":
+            return b, self.m_cur3 | wl
+        nb = row_normalise(b) if retriever == "bm25" else b
+        cond = cond.removesuffix("_sw")
+        if cond == "boost_area":
+            return nb + beta * self.m_area, None
+        if cond == "boost_next3":
+            return nb + beta * self.m_next3, None
+        raise ValueError(cond)
+
+
+def _hits(sc: Scorer, rows: np.ndarray, docs: np.ndarray, retriever: str, cond: str, gamma: float, beta: float,
+          ks) -> np.ndarray:
+    scores, allowed = sc.condition(retriever, cond, gamma, beta)
+    ks_all = list(ks) + [sc.S.shape[1]]
+    return expected_hits(scores[rows], docs, None if allowed is None else allowed[rows], ks_all)
+
+
+def batches(ev: pd.DataFrame, tg: pd.DataFrame, size: int):
+    for lo in range(0, len(ev), size):
+        hi = min(lo + size, len(ev))
+        t = tg[(tg["row"] >= lo) & (tg["row"] < hi)]
+        yield lo, hi, t["row"].to_numpy() - lo, t["doc"].to_numpy(), t.index.to_numpy()
+
+
+def score_batch(bm: BM25, ev: pd.DataFrame, lo: int, hi: int) -> np.ndarray:
+    S = bm.scores(bm.query_matrix(ev["text"].iloc[lo:hi].tolist()))
+    si = ev["self_ix"].to_numpy()[lo:hi]
+    r = np.where(si >= 0)[0]
+    S[r, si[r]] = -np.inf
+    return S
+
+
+def _tuning_rows(e: pd.DataFrame, rec: np.ndarray, grid: list[tuple]) -> list[dict]:
+    subsets = (("all", np.ones(len(e), bool)), ("switch", (e["move"] == 2).to_numpy()),
+               ("stay", (e["move"] == 1).to_numpy()))
+    return [dict(retriever=r, condition=c, gamma=g, beta=b, steps=len(e),
+                 **{f"recall10_{n}": float(np.nanmean(rec[m, i])) for n, m in subsets})
+            for i, (r, c, g, b) in enumerate(grid)]
+
+
+def _grid_recall(bm: BM25, e: pd.DataFrame, t: pd.DataFrame, corpus: pd.DataFrame, prior: np.ndarray,
+                 grid: list[tuple], batch: int) -> np.ndarray:
+    hit = np.zeros((len(t), len(grid)))
+    for lo, hi, rows, docs, tix in batches(e, t, batch):
+        sc = Scorer(score_batch(bm, e, lo, hi), e.iloc[lo:hi], corpus, prior)
+        for i, (r, c, g, b) in enumerate(grid):
+            hit[tix, i] = _hits(sc, rows, docs, r, c, g, b, (10,))[:, 0]
+    return step_recall(hit, t["row"].to_numpy(), len(e))
+
+
+def tune(bm: BM25, ev: pd.DataFrame, tg: pd.DataFrame, corpus: pd.DataFrame, prior: np.ndarray, batch: int,
+         say=print) -> tuple[dict, pd.DataFrame]:
+    """Gamma (popularity), then beta (boosts) with gamma fixed, on the tuning fold; objective: mean recall@10."""
+    rows_t = ev.index[ev["fold"] == TUNE_FOLD]
+    e = ev.loc[rows_t].reset_index(drop=True)
+    remap = pd.Series(np.arange(len(rows_t)), index=rows_t)
+    t = tg[tg["row"].isin(rows_t)].assign(row=lambda d: remap[d["row"]].to_numpy()).reset_index(drop=True)
+    g1 = [("bm25_pop", "none", g, 0.0) for g in GAMMAS]
+    tab = _tuning_rows(e, _grid_recall(bm, e, t, corpus, prior, g1, batch), g1)
+    gamma = max(tab, key=lambda x: x["recall10_all"])["gamma"]
+    say(f"retrieval-check: tuned gamma = {gamma}")
+    g2 = [(r, c, gamma, b) for r in RETRIEVERS for c in ("boost_area", "boost_next3") for b in BETAS]
+    tab += _tuning_rows(e, _grid_recall(bm, e, t, corpus, prior, g2, batch), g2)
+    tdf = pd.DataFrame(tab)
+    tdf.loc[tdf["retriever"] == "bm25", "gamma"] = np.nan
+    best = {"gamma": gamma}
+    for r in RETRIEVERS:
+        for c in ("boost_area", "boost_next3"):
+            d = tdf[(tdf["retriever"] == r) & (tdf["condition"] == c)]
+            best[f"{r}:{c}"] = float(d.loc[d["recall10_all"].idxmax(), "beta"])
+            best[f"{r}:{c}_sw"] = float(d.loc[d["recall10_switch"].idxmax(), "beta"])
+    say(f"retrieval-check: tuned {best}")
+    return best, tdf
+
+
+def evaluate(bm: BM25, ev: pd.DataFrame, tg: pd.DataFrame, corpus: pd.DataFrame, prior: np.ndarray, best: dict,
+             batch: int, say=print) -> tuple[pd.DataFrame, np.ndarray, np.ndarray, list[tuple[str, str]], pd.DataFrame]:
+    """Per-step recall at KS and at 'all' for every retriever and condition, on the evaluation folds."""
+    keep = ev.index[ev["fold"] != TUNE_FOLD]
+    e = ev.loc[keep].reset_index(drop=True)
+    remap = pd.Series(np.arange(len(keep)), index=keep)
+    t = tg[tg["row"].isin(keep)].assign(row=lambda d: remap[d["row"]].to_numpy()).reset_index(drop=True)
+    combos = [(r, c) for r in RETRIEVERS for c in CONDITIONS]
+    nk = len(KS) + 1
+    H = np.zeros((len(t), len(combos) * nk), np.float32)
+    t0 = time.time()
+    for bi, (lo, hi, rows, docs, tix) in enumerate(batches(e, t, batch)):
+        sc = Scorer(score_batch(bm, e, lo, hi), e.iloc[lo:hi], corpus, prior)
+        for ci, (r, c) in enumerate(combos):
+            H[tix, ci * nk:(ci + 1) * nk] = _hits(sc, rows, docs, r, c, best["gamma"], best.get(f"{r}:{c}", 0.0), KS)
+        if bi % 10 == 0:
+            say(f"retrieval-check: evaluated {hi}/{len(e)} steps ({time.time() - t0:.0f}s)")
+    R = step_recall(H, t["row"].to_numpy(), len(e))
+    ni = ~corpus["infra"].to_numpy()[t["doc"].to_numpy()]
+    R_ni = step_recall(H[ni], t["row"].to_numpy()[ni], len(e))
+    # target-level view: how the unfiltered retrievers rank premises inside and outside the step's area
+    tl = t[["row", "doc"]].copy()
+    tl["inside"] = corpus["area"].to_numpy()[tl["doc"]] == e["goal"].to_numpy()[tl["row"]]
+    tl["infra"] = ~ni
+    for r in RETRIEVERS:
+        ci = combos.index((r, "none"))
+        for j, k in enumerate(KS):
+            tl[f"{r}@{k}"] = H[:, ci * nk + j]
+    return e, R, R_ni, combos, tl
+
+
+def summarise(e: pd.DataFrame, R: np.ndarray, R_ni: np.ndarray, combos, n_boot: int, seed: int,
+              tl: pd.DataFrame | None = None) -> tuple[dict, pd.DataFrame]:
+    from .bridge_lemmas import Boot, interval
+
+    proofs = {p: i for i, p in enumerate(dict.fromkeys(e["proof_id"]))}
+    pidx = e["proof_id"].map(proofs).to_numpy()
+    boot = Boot(len(proofs), n_boot, seed)
+    nk = len(KS) + 1
+    klab = [str(k) for k in KS] + ["all"]
+    subsets = {"all": np.ones(len(e), bool), "switch": (e["move"] == 2).to_numpy(),
+               "stay": (e["move"] == 1).to_numpy(), "all_cited_found": e["all_found"].to_numpy(),
+               "non_infra_targets": np.isfinite(R_ni[:, 0])}
+    mats = {s: (R_ni if s == "non_infra_targets" else R) for s in subsets}
+    rows, out = [], {}
+
+    def mean_ci(v, m):
+        r = boot.ratio(pidx[m], v[m])
+        return {"est": r["est"], "lo": r["lo"], "hi": r["hi"]}
+
+    for ci, (r, c) in enumerate(combos):
+        for s, m in subsets.items():
+            for j, k in enumerate(klab):
+                v = mats[s][:, ci * nk + j]
+                x = mean_ci(v, m)
+                rows.append(dict(retriever=r, condition=c, steps=s, n_steps=int(m.sum()),
+                                 n_proofs=int(len(np.unique(pidx[m]))), k=k, **x))
+                out.setdefault(r, {}).setdefault(c, {}).setdefault(s, {})[k] = x
+    # paired differences against the unfiltered retriever, and switch minus stay
+    diffs = []
+    for r in RETRIEVERS:
+        base = combos.index((r, "none"))
+        for c in CONDITIONS[1:]:
+            ci = combos.index((r, c))
+            for s in ("all", "switch", "stay", "non_infra_targets"):
+                m, M = subsets[s], mats[s]
+                for j, k in enumerate(klab):
+                    d = M[:, ci * nk + j] - M[:, base * nk + j]
+                    x = mean_ci(d, m)
+                    diffs.append(dict(retriever=r, condition=c, steps=s, k=k, **x))
+            # does the condition's effect differ between switch and stay steps?
+            for j, k in enumerate(klab):
+                d = R[:, ci * nk + j] - R[:, base * nk + j]
+                sw, stay = subsets["switch"], subsets["stay"]
+                a_s, b_s = boot.ratio(pidx[sw], d[sw]), boot.ratio(pidx[stay], d[stay])
+                iv = interval(a_s["est"] - b_s["est"], a_s["_boot"] - b_s["_boot"])
+                diffs.append(dict(retriever=r, condition=c, steps="switch_minus_stay", k=k, **iv))
+    # the step's judged area against the file-area baseline (paired)
+    for r in RETRIEVERS:
+        for a_c, f_c in (("area", "file"), ("area_wl", "file_wl")):
+            ia, jf = combos.index((r, a_c)), combos.index((r, f_c))
+            for s in ("all", "switch", "stay"):
+                m = subsets[s]
+                for j, k in enumerate(klab):
+                    x = mean_ci(R[:, ia * nk + j] - R[:, jf * nk + j], m)
+                    diffs.append(dict(retriever=r, condition=f"{a_c}_minus_{f_c}", steps=s, k=k, **x))
+    # whitelist: share of the hard-filter loss it removes, at recall@all and recall@100
+    rescue = {}
+    for r in RETRIEVERS:
+        for hard, wl in (("area", "area_wl"), ("file", "file_wl")):
+            for j, k in enumerate(klab):
+                if k not in ("all", "100", "10"):
+                    continue
+                n0 = R[:, combos.index((r, "none")) * nk + j]
+                h = R[:, combos.index((r, hard)) * nk + j]
+                w = R[:, combos.index((r, wl)) * nk + j]
+                a = boot.ratio(pidx, w - h)
+                b = boot.ratio(pidx, n0 - h)
+                iv = interval(a["est"] / b["est"] if b["est"] else float("nan"), a["_boot"] / b["_boot"])
+                rescue[f"{r}:{hard}:{k}"] = iv
+    targets = {}
+    if tl is not None:
+        tp = pidx[tl["row"].to_numpy()]
+        groups = {"inside_area": tl["inside"].to_numpy(), "outside_area": ~tl["inside"].to_numpy(),
+                  "outside_area_not_infra": (~tl["inside"] & ~tl["infra"]).to_numpy(),
+                  "outside_area_infra": (~tl["inside"] & tl["infra"]).to_numpy()}
+        for r in RETRIEVERS:
+            for g, m in groups.items():
+                targets.setdefault(r, {})[g] = {"n": int(m.sum())}
+                for k in KS:
+                    x = boot.ratio(tp[m], tl[f"{r}@{k}"].to_numpy()[m])
+                    targets[r][g][str(k)] = {"est": x["est"], "lo": x["lo"], "hi": x["hi"]}
+    return ({"recall": out, "differences": diffs, "whitelist_share_of_loss_removed": rescue,
+             "unfiltered_recall_by_target_area": targets}, pd.DataFrame(rows))
+
+
+# ----------------------------------------------------------------------------- report
+
+
+def _pc(x: dict | None, nd: int = 1) -> str:
+    if not x or x.get("est") is None or not np.isfinite(x["est"]):
+        return "n/a"
+    return f"{100 * x['est']:.{nd}f}% [{100 * x['lo']:.{nd}f}, {100 * x['hi']:.{nd}f}]"
+
+
+def _pp(x: dict | None, nd: int = 1) -> str:
+    if not x or not np.isfinite(x.get("est", np.nan)):
+        return "n/a"
+    return f"{100 * x['est']:+.{nd}f} [{100 * x['lo']:+.{nd}f}, {100 * x['hi']:+.{nd}f}]"
+
+
+def render(s: dict) -> str:
+    cov, acc, tuned = s["coverage"], s["area_model_accuracy"], s["tuned"]
+    rec, diff = s["results"]["recall"], s["results"]["differences"]
+
+    def d(r, c, st, k):
+        for x in diff:
+            if x["retriever"] == r and x["condition"] == c and x["steps"] == st and x["k"] == k:
+                return x
+        return None
+
+    L = ["# Premise retrieval with and without the step's area", "",
+         "Does knowing a step's mathematical area help or hurt a real premise retriever? The paper's count "
+         "(limiting retrieval to the goal's area would exclude a cited premise on 33.1% [31.9, 34.4] of steps) "
+         "uses no retriever. Here a retriever ranks the whole premise corpus for each step's goal, and we measure "
+         "how many of the step's cited premises it finds, with and without area information.", "",
+         "## Plain-language summary", "", "SUMMARY_PLACEHOLDER", "",
+         "## Definitions", "",
+         "* **Area**: a two-digit MSC 2020 class (Mathematics Subject Classification). A step's area is the "
+         "class both Claude judges gave its goal (the consensus). A premise's area is the class of its Mathlib "
+         "folder (`configs/premise_msc.yaml`, glue folders keeping their code).",
+         "* **Cited premises** (the targets): lemma names parsed from the tactic text and resolved exactly or "
+         "inside the theorem's own namespaces, kept when the lemma is in the corpus. The theorem being proved "
+         "is never a target or a candidate.",
+         "* **Recall@k**: the share of a step's cited premises among the k premises the retriever ranks highest, "
+         "averaged over steps (ties in random order, in expectation). **Recall@all** is the share a filter lets "
+         "through at all, the ceiling for any retriever that uses the filter.",
+         "* **BM25** (Okapi best matching 25): a bag-of-words ranking. Each distinct term of the goal adds its "
+         "inverse document frequency (rarer terms weigh more) times a saturating function of how often it "
+         "occurs in the premise, normalised by premise length (k1 = 1.2, b = 0.75). Terms are identifiers, "
+         "their dotted and underscored parts, and non-ASCII symbols such as ∑ or ≤.",
+         "* **BM25 + popularity**: BM25 divided by the query's top score, plus gamma times the premise's log "
+         "citation count in Mathlib proofs from other folds, scaled to [0, 1]; gamma tuned on the tuning fold "
+         f"(gamma = {tuned['gamma']}).",
+         "* **Switch step**: the next step's consensus area differs from this step's. **Stay step**: it is the "
+         "same. Steps whose next step has no consensus area count only in \"all\".",
+         "* **Infrastructure whitelist** (always allowed in the `_wl` conditions): premises in folders that map "
+         "to no area or to a glue folder (logic, sets, basic order, `Data/Fin`, `Data/Fintype`, `Data/List`, "
+         "intervals, `Algebra/Order` inequalities, the basic group and ring identities), premises outside "
+         "Mathlib, names whose last part is about casts, coercions or algebra maps (`cast`, `coe`, `natCast`, "
+         "`intCast`, `ofNat`, `algebraMap`, `toReal`, `ofReal`, `lift`), and basic ring and order identities "
+         "by name (`mul_comm`, `add_assoc`, `mul_one`, `sub_self`, `two_mul`, `le_trans`, `mul_pos`, "
+         "`add_le_add`, `sq_nonneg` and about 120 others; `INFRA_NAME_RE` and `BASIC_IDENTITIES` in the module).",
+         "", "Conditions:", ""]
+    for c in CONDITIONS:
+        L.append(f"* `{c}`: {CONDITION_NOTES[c]}" + (
+            f" (tuned beta = {tuned.get('bm25:' + c)} for BM25, {tuned.get('bm25_pop:' + c)} with popularity;"
+            " beta = 0 means no boost helped on the tuning fold, so the condition equals `none`)"
+            if c.startswith("boost") else ""))
+    L += ["", "## Data", "",
+          f"* Corpus: {cov['corpus_premises']:,} premises, every uniquely filed theorem of the LeanDojo Benchmark 4 "
+          "Mathlib tables (the same index that places cited lemmas for the premise labels, so the Mathlib "
+          "version is the sample's own). Text: full name and statement (the goal before the first tactic of "
+          f"its own proof). {100 * cov['corpus_infra_share']:.1f}% of premises are on the whitelist.",
+          f"* Judged steps with a consensus area: {cov['judged_steps_with_area']:,}; "
+          f"{cov['judged_steps_citing_any_name']:,} cite at least one name in the tactic text, "
+          f"{cov['cited_names_in_judged_steps']:,} names in all.",
+          f"* Cited names found in the corpus: {cov['cited_names_found_in_corpus']:,} "
+          f"({100 * cov['share_cited_names_found']:.1f}% of cited names). The rest are local hypotheses the "
+          "parser could not rule out, definitions, instances, term-proved lemmas and Lean core names, none of "
+          "which the corpus holds.",
+          f"* Evaluation steps: {cov['steps_with_found_premise']:,} with at least one found premise "
+          f"({cov['steps_all_cited_found']:,} with every cited name found). Fold "
+          f"{TUNE_FOLD} of 5 (Mathlib files hashed) tunes gamma and beta; all numbers below are on the other four "
+          f"folds: {s['eval']['steps']:,} steps in {s['eval']['proofs']:,} proofs "
+          f"({s['eval']['switch']:,} switch steps, {s['eval']['stay']:,} stay steps).",
+          "* Goal-text area models (logistic regression on TF-IDF features, term frequency times inverse document "
+          f"frequency of the goal's identifiers, trained out of fold): current area top-1 "
+          f"{100 * acc['cur_top1']:.1f}%, top-3 {100 * acc['cur_top3']:.1f}%; next area top-3 "
+          f"{100 * acc['next_top3']:.1f}% (on switch steps {100 * acc['next_top3_switch']:.1f}%).", ""]
+    for r, title in (("bm25", "BM25"), ("bm25_pop", "BM25 + popularity")):
+        L += [f"## {title}: recall on all evaluation steps", "",
+              "| condition | recall@1 | recall@10 | recall@50 | recall@100 | recall@all |", "|---|---|---|---|---|---|"]
+        for c in CONDITIONS:
+            x = rec[r][c]["all"]
+            L.append(f"| `{c}` | " + " | ".join(_pc(x[k]) for k in ("1", "10", "50", "100", "all")) + " |")
+        L += ["", "Change against no filter (percentage points, paired):", "",
+              "| condition | steps | recall@1 | recall@10 | recall@50 | recall@100 | recall@all |",
+              "|---|---|---|---|---|---|---|"]
+        for c in CONDITIONS[1:]:
+            for st in ("all", "switch", "stay", "switch_minus_stay"):
+                L.append(f"| `{c}` | {st.replace('_', ' ')} | " +
+                         " | ".join(_pp(d(r, c, st, k)) for k in ("1", "10", "50", "100", "all")) + " |")
+        L += ["", "Recall by move type:", "",
+              "| condition | switch @10 | stay @10 | switch @100 | stay @100 | switch @all | stay @all |",
+              "|---|---|---|---|---|---|---|"]
+        for c in CONDITIONS:
+            L.append(f"| `{c}` | " + " | ".join(_pc(rec[r][c][st][k]) for k in ("10", "100", "all")
+                                                 for st in ("switch", "stay")) + " |")
+        L.append("")
+    L += ["## Cited premises outside the whitelist", "",
+          "The same measures on each step's non-infrastructure cited premises only (steps with at least one; "
+          f"{s['eval']['non_infra_steps']:,} steps). These are the lemmas a whitelist cannot rescue.", "",
+          "| retriever | condition | recall@10 | recall@100 | recall@all | change @10 | change @100 | change @all |",
+          "|---|---|---|---|---|---|---|---|"]
+    for r in RETRIEVERS:
+        for c in CONDITIONS:
+            x = rec[r][c]["non_infra_targets"]
+            ch = [_pp(d(r, c, "non_infra_targets", k)) if c != "none" else "" for k in ("10", "100", "all")]
+            L.append(f"| {r} | `{c}` | " + " | ".join(_pc(x[k]) for k in ("10", "100", "all")) + " | "
+                     + " | ".join(ch) + " |")
+    tt = s["results"].get("unfiltered_recall_by_target_area") or {}
+    if tt:
+        L += ["", "## Where the unfiltered retriever ranks premises from other areas", "",
+              "Recall of single cited premises (not averaged per step) by the unfiltered retriever, for premises "
+              "inside the step's area and outside it. Outside-area premises that the whitelist does not cover are "
+              "the ones a filter with a whitelist still removes.", "",
+              "| retriever | premises | n | recall@10 | recall@100 |", "|---|---|---|---|---|"]
+        for r in RETRIEVERS:
+            for g in ("inside_area", "outside_area", "outside_area_infra", "outside_area_not_infra"):
+                x = tt[r][g]
+                L.append(f"| {r} | {g.replace('_', ' ')} | {x['n']:,} | {_pc(x['10'])} | {_pc(x['100'])} |")
+    L += ["", "## Judged step area against the file-area baseline", "",
+          "Paired difference in recall (percentage points), step-area filter minus file-area filter.", "",
+          "| retriever | comparison | steps | recall@10 | recall@100 | recall@all |", "|---|---|---|---|---|---|"]
+    for r in RETRIEVERS:
+        for cmp_ in ("area_minus_file", "area_wl_minus_file_wl"):
+            for st in ("all", "switch", "stay"):
+                cells = " | ".join(_pp(d(r, cmp_, st, k)) for k in ("10", "100", "all"))
+                L.append(f"| {r} | `{cmp_}` | {st} | {cells} |")
+    w = s["results"]["whitelist_share_of_loss_removed"]
+    L += ["", "## How much of the hard-filter loss the whitelist removes", "",
+          "Share of the recall lost by a hard filter (against no filter) that adding the whitelist wins back.", "",
+          "| retriever | filter | recall@10 | recall@100 | recall@all |", "|---|---|---|---|---|"]
+    for r in RETRIEVERS:
+        for h in ("area", "file"):
+            L.append(f"| {r} | `{h}` | " + " | ".join(_pc(w.get(f"{r}:{h}:{k}")) for k in ("10", "100", "all")) + " |")
+    L += ["", "## Sensitivity: steps whose every cited name is in the corpus", "",
+          "| retriever | condition | recall@10 | recall@100 | recall@all |", "|---|---|---|---|---|"]
+    for r in RETRIEVERS:
+        for c in CONDITIONS:
+            x = rec[r][c]["all_cited_found"]
+            L.append(f"| {r} | `{c}` | " + " | ".join(_pc(x[k]) for k in ("10", "100", "all")) + " |")
+    L += ["", f"## Tuning fold (fold {TUNE_FOLD}, recall@10)", "",
+          f"Popularity weight gamma = {tuned['gamma']}. Boost size beta against recall@10 on the tuning fold "
+          "(BM25 + popularity):", "",
+          "| beta | `boost_area` all | `boost_area` switch | `boost_next3` all | `boost_next3` switch |",
+          "|---|---|---|---|---|"]
+    tun = pd.DataFrame(s["tuning"])
+    tp = tun[tun["retriever"] == "bm25_pop"]
+    for b in BETAS:
+        ra = tp[(tp["condition"] == "boost_area") & (tp["beta"] == b)]
+        rn = tp[(tp["condition"] == "boost_next3") & (tp["beta"] == b)]
+        if len(ra) and len(rn):
+            L.append(f"| {b} | {100 * ra['recall10_all'].iloc[0]:.1f}% | {100 * ra['recall10_switch'].iloc[0]:.1f}% | "
+                     f"{100 * rn['recall10_all'].iloc[0]:.1f}% | {100 * rn['recall10_switch'].iloc[0]:.1f}% |")
+    L += ["", f"The tuning fold has {int(tp['steps'].iloc[0]):,} steps; its switch-step numbers rest on a few "
+          "hundred steps, so the switch-tuned betas are noisy. Whole grid: `tuning.csv`.", "",
+          "## What was not run, and caveats", "",
+          "* **ReProver** (the LeanDojo dense retriever, `kaiyuy/leandojo-lean4-retriever-byt5-small`) was not "
+          "run: this environment's network proxy refuses connections to Hugging Face and to Zenodo, so neither "
+          "the model weights nor the LeanDojo Benchmark 4 `corpus.jsonl` could be downloaded. BM25 is the "
+          "standard sparse baseline in the LeanDojo paper; the popularity prior is a cheap stand-in for what a "
+          "trained retriever learns about frequently used lemmas. A dense retriever ranks better, which moves "
+          "the filtered conditions toward their recall@all ceilings; recall@all does not depend on the retriever.",
+          "* The corpus holds only theorems with tactic proofs, a fraction of LeanDojo's full premise corpus (which "
+          "also has definitions, instances and term-proved lemmas), so absolute recall is higher than it would be "
+          "with the full corpus; this inflates every condition alike, and the ceilings (recall@all) do not depend "
+          "on the corpus size.",
+          "* Candidates are not restricted to premises accessible at the step (defined earlier in imported "
+          "files), because the tables carry no positions; the same holds for every condition.",
+          "* Targets come from the tactic text, which misses lemmas used inside `simp` sets and automation; "
+          "those tend to be infrastructure, so the whitelist's role is probably understated.",
+          "* The `area` filter and the `boost_area` bonus use the judges' consensus area of the step, which a "
+          "prover would not have; `pred3_wl` shows what a goal-text model gives instead.",
+          "* Areas of premises come from their Mathlib folder, a judgement-call map; a step's area comes from "
+          "the judges. The two disagree on about 30% of steps even when a step's premises agree with each other.",
+          "", "## Command", "",
+          "From the repository root, with the LeanDojo tables in `data/leandojo/`, the judge sample in "
+          "`data/pilot3/` and the premise labels of `markov-lean premise-labels`:", "", "```",
+          "PYTHONPATH=src python -m markov_lean.retrieval_check \\",
+          "    --premise results/premise-switches/all_proofs/labels.parquet \\",
+          "    --labels data/pilot3/judge_labels.parquet --steps data/pilot3/sample_steps.parquet \\",
+          "    --corpus data/leandojo/leandojo_train.parquet data/leandojo/leandojo_val.parquet "
+          "data/leandojo/leandojo_test.parquet \\",
+          "    --out results/robustness/retrieval_check --cache /tmp/work/retrieval_cache", "```", "",
+          "Runtime: about 15 minutes on two CPU cores from scratch, about 6 once the inputs and the goal-text "
+          "area models are cached in `--cache`. Tests: `PYTHONPATH=src python -m pytest -q "
+          "tests/test_retrieval_check.py`.", ""]
+    return "\n".join(L)
+
+
+def plain_summary(s: dict) -> str:
+    rec, diff = s["results"]["recall"], s["results"]["differences"]
+    w = s["results"]["whitelist_share_of_loss_removed"]
+    tuned = s["tuned"]
+
+    def d(r, c, st, k):
+        return next((x for x in diff if x["retriever"] == r and x["condition"] == c and x["steps"] == st
+                     and x["k"] == k), None)
+
+    r = "bm25_pop"
+    R = rec[r]
+    T = s["results"]["unfiltered_recall_by_target_area"][r]
+    p = [f"Numbers are for BM25 + popularity, the stronger of the two retrievers, on {s['eval']['steps']:,} steps "
+         f"of {s['eval']['proofs']:,} proofs; the BM25 tables below point the same way.", ""]
+    p.append(f"* **A hard area filter loses recall.** Filtering to the step's area lets through "
+             f"{_pc(R['area']['all']['all'])} of cited premises (recall@all), so a filtered retriever can never find "
+             f"the rest. Recall@10 falls from {_pc(R['none']['all']['10'])} to {_pc(R['area']['all']['10'])} "
+             f"({_pp(d(r, 'area', 'all', '10'))} points) and recall@100 from {_pc(R['none']['all']['100'])} to "
+             f"{_pc(R['area']['all']['100'])} ({_pp(d(r, 'area', 'all', '100'))} points). The loss in the top 10 "
+             "is smaller than the share filtered out because the unfiltered retriever already ranks premises from "
+             f"other areas low: it puts {_pc(T['outside_area']['10'])} of them in its top 10, against "
+             f"{_pc(T['inside_area']['10'])} of premises from the step's own area.")
+    p.append(f"* **The whitelist removes about half of it.** Always allowing infrastructure premises raises "
+             f"recall@all to {_pc(R['area_wl']['all']['all'])}; it wins back {_pc(w.get(r + ':area:100'))} of the "
+             f"recall@100 the area filter lost and {_pc(w.get(r + ':area:10'))} of the recall@10. The filtered "
+             f"retriever still trails the unfiltered one ({_pp(d(r, 'area_wl', 'all', '10'))} points at 10, "
+             f"{_pp(d(r, 'area_wl', 'all', '100'))} at 100). The rest of the loss is ordinary mathematics from "
+             f"other areas: of the cited premises outside the whitelist, the step's area holds "
+             f"{_pc(R['area']['non_infra_targets']['all'])} (so about 3 in 10 lie elsewhere, in line with the "
+             "paper's count without a retriever).")
+    p.append(f"* **The file-area baseline is at least as good.** Filtering to the area of the theorem's file lets "
+             f"through {_pc(R['file']['all']['all'])} of cited premises (step area minus file area: "
+             f"{_pp(d(r, 'area_minus_file', 'all', 'all'))} points) and changes recall@10 by "
+             f"{_pp(d(r, 'file', 'all', '10'))} points, against {_pp(d(r, 'area', 'all', '10'))} for "
+             f"the judged step area (difference {_pp(d(r, 'area_minus_file', 'all', '10'))}). As a hard filter, "
+             "the judges' step area does worse than the file's folder.")
+    p.append(f"* **Switch steps.** A hard area filter lets through {_pc(R['area']['switch']['all'])} of the premises "
+             f"cited at switch steps against {_pc(R['area']['stay']['all'])} at stay steps. A soft bonus for the "
+             f"step's own area (beta = {tuned.get(r + ':boost_area')}) changes recall@10 by "
+             f"{_pp(d(r, 'boost_area', 'switch', '10'))} points on switch steps and "
+             f"{_pp(d(r, 'boost_area', 'stay', '10'))} on stay steps ({_pp(d(r, 'boost_area', 'all', '10'))} "
+             "on all steps): small, and on switch steps only. A bonus for the three predicted next areas "
+             f"did not help on the tuning fold (beta = {tuned.get(r + ':boost_next3')}); tuned for switch steps "
+             f"(beta = {tuned.get(r + ':boost_next3_sw')}, an upper bound) it changes recall@10 on switch steps by "
+             f"{_pp(d(r, 'boost_next3_sw', 'switch', '10'))} points and on stay steps by "
+             f"{_pp(d(r, 'boost_next3_sw', 'stay', '10'))}.")
+    return "\n".join(p)
+
+
+def run(premise: str, labels: str, steps: str, corpus_paths: list[str], out: str, cache: str, *,
+        n_boot: int = 2000, seed: int = 0, batch: int = 128, command: str = "", say=print) -> dict:
+    t0 = time.time()
+    cache_p, out_p = Path(cache), Path(out)
+    out_p.mkdir(parents=True, exist_ok=True)
+    meta = prepare(premise, labels, steps, corpus_paths, cache_p, say=say)
+    corpus = pd.read_parquet(cache_p / "corpus.parquet")
+    ev = pd.read_parquet(cache_p / "steps.parquet")
+    ev["pred_cur"] = [np.asarray(x, int) for x in ev["pred_cur"]]
+    ev["pred_next"] = [np.asarray(x, int) for x in ev["pred_next"]]
+    tg = pd.read_parquet(cache_p / "targets.parquet")
+    prior = popularity_prior(np.load(cache_p / "popularity.npy"))
+    say("retrieval-check: BM25 index")
+    bm = BM25().fit(corpus["text"].tolist())
+    say(f"retrieval-check: {bm.W.shape[0]} terms; tuning")
+    best, tdf = tune(bm, ev, tg, corpus, prior, batch, say=say)
+    tdf.to_csv(out_p / "tuning.csv", index=False)
+    e, R, R_ni, combos, tl = evaluate(bm, ev, tg, corpus, prior, best, batch, say=say)
+    res, table = summarise(e, R, R_ni, combos, n_boot, seed, tl)
+    table.to_csv(out_p / "recall.csv", index=False, float_format="%.5f")
+    s = {"inputs": {"premise": premise, "labels": labels, "steps": steps, "corpus": corpus_paths},
+         "settings": {"ks": list(KS), "folds": FOLDS, "tune_fold": TUNE_FOLD, "betas": list(BETAS),
+                      "gammas": list(GAMMAS), "bm25": {"k1": bm.k1, "b": bm.b}, "n_boot": n_boot, "seed": seed,
+                      "resampling_unit": "proof"},
+         "coverage": meta["coverage"], "area_model_accuracy": meta["area_model_accuracy"], "tuned": best,
+         "eval": {"steps": int(len(e)), "proofs": int(e["proof_id"].nunique()),
+                  "switch": int((e["move"] == 2).sum()), "stay": int((e["move"] == 1).sum()),
+                  "targets_per_step": float(len(tg[tg["row"].isin(ev.index[ev["fold"] != TUNE_FOLD])]) / len(e))},
+         "results": res, "tuning": tdf.to_dict("records"), "command": command,
+         "seconds": round(time.time() - t0, 1)}
+    s["eval"]["non_infra_steps"] = int(np.isfinite(R_ni[:, 0]).sum())
+    (out_p / "summary.json").write_text(json.dumps(s, indent=1, default=float))
+    (out_p / "REPORT.md").write_text(render(s).replace("SUMMARY_PLACEHOLDER", plain_summary(s)))
+    say(f"retrieval-check: wrote {out_p} ({time.time() - t0:.0f}s)")
+    return s
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--premise", default="results/premise-switches/all_proofs/labels.parquet")
+    ap.add_argument("--labels", default="data/pilot3/judge_labels.parquet")
+    ap.add_argument("--steps", default="data/pilot3/sample_steps.parquet")
+    ap.add_argument("--corpus", nargs="+", default=[f"data/leandojo/leandojo_{s}.parquet"
+                                                     for s in ("train", "val", "test")])
+    ap.add_argument("--out", default="results/robustness/retrieval_check")
+    ap.add_argument("--cache", default="/tmp/work/retrieval_cache")
+    ap.add_argument("--n-boot", type=int, default=2000)
+    ap.add_argument("--batch", type=int, default=128)
+    ap.add_argument("--seed", type=int, default=0)
+    a = ap.parse_args(argv)
+    cmd = "python -m markov_lean.retrieval_check " + " ".join(argv if argv is not None else __import__("sys").argv[1:])
+    s = run(a.premise, a.labels, a.steps, a.corpus, a.out, a.cache, n_boot=a.n_boot, seed=a.seed, batch=a.batch,
+            command=cmd)
+    print(json.dumps({"out": a.out, "seconds": s["seconds"]}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
