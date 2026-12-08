@@ -1,0 +1,113 @@
+<!--
+title: Results
+nav: results
+description: Do Lean proofs move between areas of mathematics? Effect sizes with 95% intervals, across judges and projects.
+-->
+<h1>Results</h1>
+<p class="lede">Four questions, each answered with an effect size and a 95% interval (bootstrap over proofs). Every chart has a table view.</p>
+<nav class="toc" aria-label="On this page"><a href="#q1">Do proofs change area?</a><a href="#q2">In runs?</a><a href="#q3">Across projects</a><a href="#q4">AI and human</a><a href="#judges">Judge agreement</a><a href="#premises">Other signals</a></nav>
+
+<h2 id="q1">1. Do proofs change area? Yes, about a third of long ones.</h2>
+<div class="grid2 even">
+  <div>
+    <p>Of <b class="num" data-n="headline.proofs" data-f="int">–</b> Mathlib proofs with 8 or more steps, <b><span data-n="headline.share_with_switch.0" data-f="raw">–</span>%</b> (95% interval <span data-n="headline.share_with_switch.1" data-f="raw"></span> to <span data-n="headline.share_with_switch.2" data-f="raw"></span>%) change area at least once under the Claude judges. A proof switches on <b class="num" data-n="headline.switch_rate" data-f="r3">–</b> of its moves on average.</p>
+    <p>Most switches are between nearby fields. Measure theory, real functions and general topology trade steps back and forth more than any other areas; number theory and field theory form a second, smaller cluster. The ten busiest flows are on the right; the <a href="explore.html">Explore</a> page has every project.</p>
+  </div>
+  <figure><div id="r-flows"></div><figcaption><b>The ten most common switches in Mathlib,</b> as a share of all switches. The colour blocks match the areas' colours in the charts on this site's Mathlib views.</figcaption></figure>
+</div>
+
+<h2 id="q2">2. Do areas come in runs? Yes, though less than a plain shuffle suggests.</h2>
+<p>Against a shuffle of the same proof's areas, steps switch at <b class="num" data-n="headline.raw_ratio" data-f="r">–</b> times the expected rate. Part of that comes from neighbouring goals sharing text, so the main estimate compares neighbours with equally similar steps further apart in the same proof: <b><span data-n="headline.within_proof" data-f="ci">–</span></b>. Below 1 means runs.</p>
+<figure>
+  <div id="r-head"></div>
+  <figcaption><b>Areas come in runs at every level of control,</b> but the effect shrinks as the baseline gets fairer. Each row is one estimate of the switch ratio with its 95% interval; 1 means steps switch area as often as in random order. <span class="key"><span class="mk result"></span> main estimate <span class="mk secondary"></span> variants <span class="mk context"></span> naive baseline <span class="mk control"></span> label without a judge</span></figcaption>
+</figure>
+
+<h2 id="q3">3. Do research projects differ? All stay in runs, to different degrees.</h2>
+<p>Six formalizations outside Mathlib were traced the same way and labelled by the Step 5 judge; five were also labelled by the Claude judges, and PFR by the Claude judges only. Every project switches less often than a shuffle. Carleson, a single-field project in harmonic analysis, keeps its areas most tightly. The Riemann hypothesis project moves the most, as one would expect from an argument that crosses number theory, algebra and geometry.</p>
+<figure>
+  <div id="r-cases"></div>
+  <figcaption><b>Every project moves in runs.</b> Switch ratio against a within-proof shuffle, with 95% intervals over proofs for the Step judge (computed by this site from the judge's labels; they match the paper's table). <span class="key"><span class="mk result"></span> Step 5 judge <span class="mk baseline"></span> Claude judges <span class="mk context"></span> Mathlib, Claude judges</span> Click a row to open the case study.</figcaption>
+</figure>
+
+<h2 id="q4">4. Do AI-written proofs move more than human ones? Maybe, by a little at most.</h2>
+<p>We compare the two AI-written projects (Navier–Stokes and Euler blow-up, produced by one AI system) with four human-written ones, after adjusting for proof length. Under the Claude judges the AI projects' switch ratio is higher by <b class="num" data-n="ai_vs_human.rows.0.est" data-f="signed">–</b> (95% interval <span data-n="ai_vs_human.rows.0.lo" data-f="signed"></span> to <span data-n="ai_vs_human.rows.0.hi" data-f="signed"></span>), and two other judge families agree. All three intervals include zero, and all three reach just past +0.05, so neither no difference nor a difference of that size can be ruled out. Either way it is small next to the gap between proof order and a shuffle. With only two AI-written projects from one system and one field, this is a bounded estimate, not a verdict.</p>
+<figure>
+  <div id="r-aih"></div>
+  <figcaption><b>Any AI–human difference is small.</b> Length-adjusted difference in switch ratio, AI minus human, by judge, with 95% intervals (two-level bootstrap over projects and proofs). The shaded band marks ±0.05. Positive means AI-written proofs switch more.</figcaption>
+</figure>
+
+<h2 id="judges">How far to trust the labels</h2>
+<div class="grid2 even">
+  <div class="card">
+    <dl class="kv">
+      <dt>Benchmark statements matching the recorded subject</dt><dd>Haiku <span data-n="judges.gold.haiku" data-f="raw">–</span>%, Sonnet <span data-n="judges.gold.sonnet" data-f="raw">–</span>% of <span data-n="judges.gold.n" data-f="int">–</span></dd>
+      <dt>Haiku and Sonnet, step level</dt><dd>Cohen's κ = <span data-n="judges.claude_kappa" data-f="r">–</span></dd>
+      <dt>All admitted judges, step level</dt><dd>Fleiss' κ = <span data-n="judges.fleiss_kappa" data-f="r3">–</span></dd>
+    </dl>
+  </div>
+  <div>
+    <p>κ near 0.6 to 0.7 is usually read as substantial agreement. The judges differ mostly between neighbouring areas (real functions against measure theory, for instance), which blurs where a run ends but does not create runs: independent label errors push the switch ratio towards 1.</p>
+    <p class="meta">Admitted judges: <span id="admitted"></span>.</p>
+  </div>
+</div>
+
+<h2 id="premises">Other signals</h2>
+<ul>
+  <li><b>The lemmas a step cites show no order.</b> Labelling each step by the Mathlib folder of the lemmas it uses gives a ratio of <span class="num" data-n="headline.premise" data-f="ci">–</span>, no different from random. Premises say what a step uses, not what its goal is about, and a single step often cites lemmas from several folders.</li>
+  <li><b>No label-free replication.</b> A Markov state model built from goal embeddings without any labels does not recover the judges' areas better than Mathlib's own folders do. The area structure is visible to a reader of the goals, not to clustering of their text.</li>
+  <li><b>Proof search.</b> Telling a best-first search which area the next goal is in changes its miniF2F solve rate by little. The order exists but is not yet useful to a prover.</li>
+</ul>
+
+<script>
+Site.onNumbers((n) => {
+  const q = n.quoted, S = Site;
+  document.getElementById("admitted").textContent = q.judges.admitted.join(", ");
+  const H = q.headline;
+  const head = [
+    { group: "Mathlib, Claude judges", label: "Shuffle of the proof's areas", est: H.raw_ratio, role: "context", note: "Too easy a baseline: neighbouring goals share text" },
+    { label: "Matched, all three similarity measures", est: H.within_proof[0], lo: H.within_proof[1], hi: H.within_proof[2], role: "result", highlight: true, note: "Main estimate" },
+    { label: "Matched, cosine similarity only", est: H.within_proof_cosine[0], lo: H.within_proof_cosine[1], hi: H.within_proof_cosine[2], role: "secondary" },
+    { label: "Calibrated to a goal-only classifier", est: H.calibrated[0], lo: H.calibrated[1], hi: H.calibrated[2], role: "secondary" },
+    { label: "Premise folders, no judge", est: H.premise[0], lo: H.premise[1], hi: H.premise[2], role: "control" },
+  ];
+  S.toggle(document.getElementById("r-head"), (el) => S.forest(el, head, { domain: [0.6, 1.1], ref: 1, refLabel: "random order", xlabel: "Switch ratio (lower = longer runs)", left: 290 }), (el) => S.forestTable(el, head));
+
+  S.json("data/projects.json").then((projects) => {
+    const rows = [];
+    projects.filter((p) => p.slug !== "mathlib").forEach((p) => {
+      const r = q.cases[p.slug] || {};
+      if (p.labels.judge === "step") rows.push({ label: `${p.name} · Step`, est: p.ratio, lo: p.ratio_lo, hi: p.ratio_hi, role: "result", slug: p.slug, note: `${S.fmt.int(p.n_proofs)} proofs` });
+      if (r.claude) rows.push({ label: `${p.name} · Claude`, est: r.claude.ratio, role: "baseline", slug: p.slug, note: r.claude.note || "Interval in the paper's appendix" });
+    });
+    rows.push({ label: "Mathlib · Claude", est: q.cases.mathlib.claude.ratio, role: "context", slug: "mathlib", note: "For reference" });
+    const page = { rh: "riemann-hypothesis", navier_stokes: "navier-stokes", euler: "euler", sphere_packing: "sphere-packing", pnt: "pnt", carleson: "carleson", pfr: "pfr" };
+    S.toggle(document.getElementById("r-cases"), (el) => {
+      S.forest(el, rows, { domain: [0.6, 1.05], ref: 1, refLabel: "random order", xlabel: "Switch ratio against a shuffle (lower = longer runs)", left: 230 });
+      d3.select(el).selectAll("g g").style("cursor", (d) => (page[d && d.slug] ? "pointer" : null)).on("click", (ev, d) => { if (page[d.slug]) location.href = `cases/${page[d.slug]}.html`; });
+    }, (el) => S.forestTable(el, rows, { head: "Project · judge" }));
+  });
+
+  const aih = q.ai_vs_human.rows.map((r) => ({ label: r.judge, est: r.est, lo: r.lo, hi: r.hi, role: r.judge === "Claude" ? "result" : "baseline", highlight: r.judge === "Claude" }));
+  S.toggle(document.getElementById("r-aih"), (el) => S.forest(el, aih, { domain: [-0.08, 0.1], ref: 0, refLabel: "no difference", band: [-0.05, 0.05], bandLabel: "±0.05", signed: true, xlabel: "AI minus human, length-adjusted switch ratio", left: 120 }), (el) => S.forestTable(el, aih, { signed: true, head: "Judge" }));
+
+  S.json("data/projects/mathlib.json").then((p) => {
+    const f = p.top_flows.slice(0, 10);
+    S.registerAreas(p.occupancy.map((o) => ({ code: o.code, short: o.short }))); S.usePalette(p);
+    const draw = (el) => {
+      const W = 600, rowH = 26, left = 340, H = f.length * rowH + 10;
+      const x = d3.scaleLinear().domain([0, d3.max(f, (d) => d.share_of_switches)]).nice().range([left, W - 46]);
+      el.innerHTML = '<div class="chart"></div>';
+      const svg = d3.select(el.firstChild).append("svg").attr("viewBox", [0, 0, W, H]).style("max-width", W + "px").attr("role", "img").attr("aria-label", "Most common switches in Mathlib");
+      const g = svg.selectAll("g").data(f).join("g").attr("transform", (d, i) => `translate(0,${i * rowH + 4})`);
+      g.append("rect").attr("x", 0).attr("y", 3).attr("width", 6).attr("height", rowH - 10).attr("fill", (d) => S.color(d.from));
+      g.append("text").attr("class", "label").attr("x", 12).attr("y", rowH / 2).attr("dy", "0.1em").text((d) => `${S.short(d.from)} → ${S.short(d.to)}`);
+      g.append("rect").attr("x", left - 14).attr("y", 3).attr("width", 6).attr("height", rowH - 10).attr("fill", (d) => S.color(d.to));
+      g.append("rect").attr("class", "bar").attr("x", left).attr("y", 4).attr("height", rowH - 12).attr("width", (d) => x(d.share_of_switches) - left);
+      g.append("text").attr("class", "label-sm num").attr("x", (d) => x(d.share_of_switches) + 4).attr("y", rowH / 2).attr("dy", "0.1em").text((d) => S.fmt.pct(d.share_of_switches));
+    };
+    const table = (el) => (el.innerHTML = `<table class="data"><thead><tr><th>From</th><th>To</th><th class="n">switches</th><th class="n">share</th></tr></thead><tbody>${f.map((d) => `<tr><td>${d.from} ${S.short(d.from)}</td><td>${d.to} ${S.short(d.to)}</td><td class="n">${S.fmt.int(d.count)}</td><td class="n">${S.fmt.pct(d.share_of_switches)}</td></tr>`).join("")}</tbody></table>`);
+    S.toggle(document.getElementById("r-flows"), draw, table);
+  });
+});
+</script>

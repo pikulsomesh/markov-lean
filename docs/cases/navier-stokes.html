@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navier–Stokes · Area moves in Lean proofs</title>
+<meta name="description" content="How an AI-written Lean formalization of finite-time blow-up for the Navier–Stokes equations moves between areas.">
+<meta property="og:title" content="Do Lean proofs move between areas of mathematics?">
+<meta property="og:description" content="How an AI-written Lean formalization of finite-time blow-up for the Navier–Stokes equations moves between areas.">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/d3.min.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in"><a class="brand" href="../index.html">Lean proofs <span>across areas</span></a>
+<nav class="main" aria-label="Main"><a href="../index.html">Home</a><a href="../method.html">Method</a><a href="../results.html">Results</a><a href="../cases/index.html" aria-current="page">Case studies</a><a href="../explore.html">Explore</a><a href="../questions.html">Questions</a></nav></div></header>
+<main id="main">
+<p class="crumbs meta"><a href="index.html">Case studies</a> / Navier–Stokes</p>
+<h1>Navier–Stokes</h1>
+<p class="lede">An AI-written formalization in one field, partial differential equations, that still switches areas in runs, most often from a PDE statement down to a real-variable estimate.</p>
+<div id="case-badges" class="badges"></div>
+
+<div class="tiles" id="case-tiles"></div>
+
+<div class="grid2 wide-left">
+  <div class="prose"><p>This project formalizes a finite-time blow-up result for the Navier–Stokes equations. Its authors state that the Lean code was produced by an AI system, which makes it one of the two AI-written projects in the study; it is sorry-free for its main results.</p>
+<p>Its proofs work in real functions more than in PDEs: 41% of labelled steps are real-variable estimates and 23% are statements about the equations themselves, with fluid mechanics, functional analysis and measure theory behind them. We labelled 1,978 proofs with the Step 5 judge and also ran the Claude judges.</p>
+</div>
+  <figure><div id="case-occ"></div><figcaption><b>Where the proofs spend their steps.</b> Share of labelled steps by area. Each of the eight largest areas keeps its colour in every chart on this page; smaller areas are light gray.</figcaption></figure>
+</div>
+
+<h2>How its proofs move</h2>
+<div class="prose"><p>One move dominates: a step whose goal is about the equation (35, PDEs) is followed by a step whose goal is a plain inequality between real functions (26). It accounts for about 15% of all switches, and 71 proofs follow exactly this route. The reverse move is half as common, so many proofs end in real analysis rather than returning.</p>
+<p>The switch ratio is 0.75 [0.73, 0.77] against a shuffle and 0.86 [0.80, 0.93] at matched similarity, both clearly below 1. The Claude judges give 0.80.</p>
+</div>
+<figure>
+  <div id="case-chord"><p class="meta">Loading the chart…</p></div>
+  <figcaption><b>Switches between areas in Navier–Stokes.</b> Each arc is an area; each see-through ribbon is a switch from one step's area to the next, coloured by where it starts and pointing to where it lands. Hover or tab to an area to light its flows and read them in the panel. Steps that stay in their area are not drawn.</figcaption>
+</figure>
+
+<div class="grid2 even">
+  <figure><div id="case-matrix"></div><figcaption><b>What follows a step in each area.</b> Each row gives, for steps in one area, the share of next steps in each area (percent). The diagonal, staying put, is left unshaded so the switches stand out; darker red is a more common switch.</figcaption></figure>
+  <div><h3 style="margin-top:0">Common routes through a proof</h3><p class="meta">Sequences of areas (runs collapsed) shared by the most proofs that switch at least once.</p><ol id="case-paths" class="paths"></ol></div>
+</div>
+
+<h2>Compared with the other projects</h2>
+<figure><div id="case-forest"></div><figcaption><b>Switch ratio against a within-proof shuffle,</b> with 95% intervals over proofs; 1 means random order, lower means longer runs. Navier–Stokes is in bold. <span class="key"><span class="mk result"></span> Step 5 judge <span class="mk baseline"></span> Claude judges <span class="mk context"></span> Mathlib</span></figcaption></figure>
+
+<section id="case-walk" hidden><h2>Walkthroughs</h2><p class="meta">Proofs chosen and annotated to show a typical move, step by step.</p><div class="walks"></div></section>
+
+<h2>Example proofs</h2>
+<p class="meta">A random sample of labelled proofs from this project. Filter by the areas a proof visits or by how often it switches; open a proof to read each step's tactic and goal.</p>
+<div id="case-proofs"></div>
+
+<h2>Read with care</h2>
+<div class="prose"><ul><li>Two Claude judges agree less on this project than on Mathlib (Cohen's κ about 0.48), mostly on where the line between PDEs and real functions falls. The Step judge is the main label here.</li>
+<li>Both AI-written projects come from one system and one field, so this page describes one project, not AI-written Lean in general.</li></ul>
+</div>
+<p class="meta">Source: <a href="https://github.com/openai/NavierStokesAndEuler">https://github.com/openai/NavierStokesAndEuler</a>, built at the commit pinned in <code>configs/cases/navier_stokes.yaml</code>.</p>
+<script type="module">window.CASE = {slug: "navier_stokes", name: "Navier–Stokes"};</script>
+
+</main>
+<footer class="site"><div class="in">
+<div>Somesh Mohapatra · Under review · <span>Paper PDF: link coming with the preprint</span> · <a href="https://github.com/pikulsomesh/markov-lean">Code and data on GitHub</a></div>
+<div>AI was used to code and draft the manuscript, and all material was reviewed and authorized by the author.</div>
+<div>Lean proofs shown here come from public repositories under their own licenses; area labels are model judgements, not ground truth. Built from the repository's results by <code>site_src/</code>.</div>
+</div></footer>
+<script src="../assets/case.js" defer></script>
+</body>
+</html>

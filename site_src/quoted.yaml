@@ -1,0 +1,55 @@
+# Numbers the site shows that live only in Mac result files today. Each block names its source;
+# replace a value here when its file changes (site_src/build_data.py copies this file into
+# docs/data/numbers.json). Intervals are 95% bootstrap intervals over proofs unless stated.
+headline:
+  source: results/review3/confound/summary.json and the pilot switches run (data/pilot3/switches_a.json)
+  proofs: 7781
+  share_with_switch: [35.9, 34.8, 37.0]          # percent of proofs with 8+ steps that change area
+  switch_rate: 0.115                              # switches per move, mean over proofs
+  shuffle_rate: 0.162                             # the same proofs with their areas shuffled
+  raw_ratio: 0.71                                 # 0.115 / 0.162
+  within_proof: [0.90, 0.87, 0.92]                # adjacent vs far steps of the same proof at matched goal similarity
+  within_proof_cosine: [0.83, 0.80, 0.85]
+  calibrated: [0.94, 0.90, 0.98]                  # judges over a goal-only classifier on the same pairs
+  premise: [1.02, 1.00, 1.04]                     # the same statistic on cited-lemma (premise) labels
+  permutation_p: 0.0005
+judges:
+  source: three_judges agreement report (Mac, Dec 5 to 8)
+  claude_kappa: 0.71                              # Cohen's kappa, Haiku vs Sonnet, step level
+  fleiss_kappa: 0.617                             # every admitted judge, step level
+  gold: {haiku: 88.8, sonnet: 87.5, n: 892}         # % of benchmark statements matching the recorded subject
+  admitted: [Claude Haiku 5.5, Claude Sonnet 5.5, Nemotron 3.5 Super, GLM 5.3 Flash, Step 5 (preview)]
+cases:
+  # Switch ratio against a within-proof shuffle (1 = random order, lower = longer runs in one area).
+  # step: results/ai_vs_human_nim/stepfun-ai_step-5-preview/analysis_mixed/REPORT.md (Dec 8), exact, de-nested.
+  # claude: Claude case judges (after_case_judges.sh, Dec 5 to 6); intervals not copied yet.
+  rh:
+    step: {ratio: 0.846, note: "1,658 of 2,319 sampled proofs labelled", rho_wp: [0.91]}
+    step_vs_human_len_adj: 0.107
+    step_vs_ai_len_adj: 0.095
+  navier_stokes:
+    step: {ratio: 0.751, lo: 0.727, hi: 0.774, proofs: 1978, steps: 12134, rho_wp: [0.864, 0.803, 0.930]}
+    claude: {ratio: 0.80}
+  euler:
+    step: {ratio: 0.769, lo: 0.726, hi: 0.809, proofs: 804, steps: 5064, rho_wp: [0.773, 0.660, 0.901]}
+    claude: {ratio: 0.83}
+  sphere_packing:
+    step: {ratio: 0.739, lo: 0.668, hi: 0.803, proofs: 209, steps: 1426, rho_wp: [0.872, 0.714, 1.054]}
+    claude: {ratio: 0.74}
+  pnt:
+    step: {ratio: 0.707, lo: 0.655, hi: 0.754, proofs: 527, steps: 4864, rho_wp: [0.884, 0.780, 0.990]}
+    claude: {ratio: 0.69}
+  carleson:
+    step: {ratio: 0.666, lo: 0.624, hi: 0.708, proofs: 666, steps: 6328, rho_wp: [0.882, 0.799, 0.965]}
+    claude: {ratio: 0.67}
+  pfr:
+    claude: {ratio: 0.69, note: "p = 0.002 against the shuffle"}
+  mathlib:
+    claude: {ratio: 0.71}
+ai_vs_human:
+  source: ai_human length-adjusted ratio difference (AI minus human), two-level bootstrap; 2 AI projects vs 4 human
+  margin: 0.05
+  rows:
+    - {judge: Claude, est: 0.031, lo: -0.001, hi: 0.065}
+    - {judge: Nemotron, est: 0.028, lo: -0.005, hi: 0.064}
+    - {judge: Step, est: 0.016, lo: -0.032, hi: 0.068}

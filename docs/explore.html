@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore · Area moves in Lean proofs</title>
+<meta name="description" content="Pick a Lean project and see how its proofs move between areas of mathematics, with example proofs step by step.">
+<meta property="og:title" content="Do Lean proofs move between areas of mathematics?">
+<meta property="og:description" content="Pick a Lean project and see how its proofs move between areas of mathematics, with example proofs step by step.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/d3.min.js" defer></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in"><a class="brand" href="index.html">Lean proofs <span>across areas</span></a>
+<nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="method.html">Method</a><a href="results.html">Results</a><a href="cases/index.html">Case studies</a><a href="explore.html" aria-current="page">Explore</a><a href="questions.html">Questions</a></nav></div></header>
+<main id="main">
+
+<h1>Explore</h1>
+<p class="lede">Pick a project to see how its proofs move between areas, then read example proofs step by step.</p>
+<div class="tabs" role="tablist" aria-label="Project" id="ex-tabs"></div>
+<div id="ex-head"></div>
+
+<h2>Switches between areas</h2>
+<div id="ex-chord"><p class="meta">Loading the chart…</p></div>
+<p class="meta">Ribbons are see-through and point from the area a step is in to the area of the next step. Hover, tab to or click an area to light its flows; the panel lists them with their shares. Press Escape to release a selection.</p>
+
+<div class="grid2 even">
+  <figure><div id="ex-matrix"></div><figcaption><b>What follows a step in each area.</b> Row shares in percent, so each row sums to 100. The diagonal, staying put, is left unshaded; darker red is a more common switch.</figcaption></figure>
+  <div>
+    <figure><div id="ex-occ"></div><figcaption><b>Share of labelled steps by area.</b></figcaption></figure>
+    <h3>Common routes</h3><ol id="ex-paths" class="paths"></ol>
+  </div>
+</div>
+
+<h2>Proofs</h2>
+<div id="ex-proofs"></div>
+
+<script type="module">
+Site.onNumbers(() => {
+  const S = Site, tabs = document.getElementById("ex-tabs");
+  const AUTH = { ai: "AI-written", human: "Human-written", mixed: "Human with AI" };
+  S.json("data/projects.json").then((projects) => {
+    tabs.innerHTML = projects.map((p) => `<button role="tab" data-s="${p.slug}" aria-selected="false">${S.esc(p.name)}</button>`).join("");
+    const show = (slug) => {
+      if (!projects.some((p) => p.slug === slug)) slug = "mathlib";
+      tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", b.dataset.s === slug));
+      S.json(`data/projects/${slug}.json`).then((p) => {
+        const page = S.PAGE_OF && S.PAGE_OF[slug];
+        document.getElementById("ex-head").innerHTML = `<p><span class="badge">${AUTH[p.authorship]}</span> <span class="badge">${S.esc(p.field)}</span> ${S.labelNote(p)}</p>
+          <p class="num">${S.fmt.int(p.n_proofs)} proofs, ${S.fmt.int(p.n_steps)} labelled steps · ${S.fmt.pct(p.share_with_switch, 0)} change area at least once · switch ratio against a shuffle <b>${p.ratio.toFixed(2)}</b> [${p.ratio_lo.toFixed(2)}, ${p.ratio_hi.toFixed(2)}]${slug === "mathlib" ? "" : ` · <a href="cases/${{ rh: "riemann-hypothesis", navier_stokes: "navier-stokes", euler: "euler", sphere_packing: "sphere-packing", pnt: "pnt", carleson: "carleson", pfr: "pfr" }[slug]}.html">Case study →</a>`}</p>
+          ${slug === "mathlib" ? `<p class="meta">Mathlib proofs of 8 or more steps where both Claude judges agree on at least two steps. The full sample gives the ratio 0.71 shown here; the paper's headline 0.90 uses the matched comparison described in <a href="method.html#matched">Method</a>.</p>` : ""}`;
+        S.chord(document.getElementById("ex-chord"), p, { min: 0.5 });
+        S.toggle(document.getElementById("ex-matrix"), (el) => S.matrix(el, p), (el) => S.matrixTable(el, p));
+        S.occupancy(document.getElementById("ex-occ"), p, 8);
+        document.getElementById("ex-paths").innerHTML = p.top_paths.slice(0, 6).map((t) => `<li>${t.path.map((c) => S.chip(c)).join(' <span class="meta">→</span> ')} <span class="meta num">${t.proofs} proofs</span></li>`).join("");
+        S.proofBrowser(document.getElementById("ex-proofs"), p, { n: 6 });
+      });
+      if (location.hash.slice(1) !== slug) history.replaceState(null, "", "#" + slug);
+    };
+    tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.s); });
+    tabs.addEventListener("keydown", (e) => {
+      if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+      const bs = [...tabs.querySelectorAll("button")], i = bs.indexOf(document.activeElement);
+      const j = (i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length; bs[j].focus(); show(bs[j].dataset.s);
+    });
+    window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+    show(location.hash.slice(1) || "mathlib");
+  });
+});
+</script>
+
+</main>
+<footer class="site"><div class="in">
+<div>Somesh Mohapatra · Under review · <span>Paper PDF: link coming with the preprint</span> · <a href="https://github.com/pikulsomesh/markov-lean">Code and data on GitHub</a></div>
+<div>AI was used to code and draft the manuscript, and all material was reviewed and authorized by the author.</div>
+<div>Lean proofs shown here come from public repositories under their own licenses; area labels are model judgements, not ground truth. Built from the repository's results by <code>site_src/</code>.</div>
+</div></footer>
+
+</body>
+</html>
