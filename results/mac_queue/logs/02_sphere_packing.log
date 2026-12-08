@@ -1,0 +1,920 @@
+
+===== 2026-11-27 11:44 attempt 1: Sphere packing (dimension 8), build and extract steps =====
+$ bash scripts/case_extract.sh configs/cases/sphere_packing.yaml
+[sphere_packing 11:44] stage 1: https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean at 03cb63c and its Mathlib cache
+Cloning into '/Users/someshmohapatra/cases/sphere_packing'...
+info: checkdecls: materializing new dependency
+info: checkdecls: fetching revision '3d425859e73fcfbef85b9638c2a91708ef4a22d4' from https://github.com/PatrickMassot/checkdecls.git
+info: checkdecls: checking out revision '3d425859e73fcfbef85b9638c2a91708ef4a22d4'
+info: mathlib: materializing new dependency
+info: mathlib: fetching revision '31ce06eaadf4a200c0e1407c5f10953cf606b8f8' from https://github.com/leanprover-community/mathlib4.git
+info: mathlib: checking out revision '31ce06eaadf4a200c0e1407c5f10953cf606b8f8'
+info: plausible: materializing new dependency
+info: plausible: fetching revision '0d8633efc105d6b15b59a8103614ae0291ee8827' from https://github.com/leanprover-community/plausible
+info: plausible: checking out revision '0d8633efc105d6b15b59a8103614ae0291ee8827'
+info: LeanSearchClient: materializing new dependency
+info: LeanSearchClient: fetching revision '146200e1ecbf7397e361475b5c0905adc5fe0670' from https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '146200e1ecbf7397e361475b5c0905adc5fe0670'
+info: importGraph: materializing new dependency
+info: importGraph: fetching revision 'cf947504529b8e2ee114e852133d13e4ac923e9b' from https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision 'cf947504529b8e2ee114e852133d13e4ac923e9b'
+info: proofwidgets: materializing new dependency
+info: proofwidgets: fetching revision '197b8bdfd8bbfea6dff6ac04170a710b231c3aaa' from https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '197b8bdfd8bbfea6dff6ac04170a710b231c3aaa'
+info: aesop: materializing new dependency
+info: aesop: fetching revision '637fdbb8689a3387a82568b07355231f892144d7' from https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '637fdbb8689a3387a82568b07355231f892144d7'
+info: Qq: materializing new dependency
+info: Qq: fetching revision 'ad0c9f87cfe7b41b93446472004724a1646a22f4' from https://github.com/leanprover-community/quote4
+info: Qq: checking out revision 'ad0c9f87cfe7b41b93446472004724a1646a22f4'
+info: batteries: materializing new dependency
+info: batteries: fetching revision '87486d547af639cb39c01f0d2f8025aa47d7dde1' from https://github.com/leanprover-community/batteries
+info: batteries: checking out revision '87486d547af639cb39c01f0d2f8025aa47d7dde1'
+info: Cli: materializing new dependency
+info: Cli: fetching revision 'c830de39b67d5d447d854a4e390fff9bb0a9c897' from https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision 'c830de39b67d5d447d854a4e390fff9bb0a9c897'
+✔ [3/10] Built Cache.Cli (215ms)
+✔ [5/10] Built Cache.Lean (232ms)
+✔ [13/64] Built Cache.Env (236ms)
+✔ [15/64] Built Cache.Cli:c.o (566ms)
+✔ [16/64] Built Cache.Lean:c.o (579ms)
+✔ [17/64] Built Cache.Env:c.o (340ms)
+✔ [18/64] Built Cache.Infra (438ms)
+✔ [20/64] Built Cache.Infra:c.o (128ms)
+✔ [21/64] Built Cache.Location (261ms)
+✔ [23/64] Built Cache.IO (1.1s)
+✔ [25/64] Built Cache.Location:c.o (160ms)
+✔ [26/64] Built Batteries.Tactic.OpenPrivate:c.o (1.1s)
+✔ [27/64] Built Cache.Hashing (371ms)
+✔ [29/64] Built Cache.Hashing:c.o (349ms)
+✔ [30/64] Built Cache.IO:c.o (1.1s)
+✔ [31/64] Built Cache.Requests (1.2s)
+✔ [33/64] Built Cache.Marker (285ms)
+✔ [35/64] Built Cache.Marker:c.o (210ms)
+✔ [36/64] Built Cache.Upload.Curl (434ms)
+✔ [38/64] Built Cache.Upload.Rclone (456ms)
+✔ [40/64] Built Cache.Query (501ms)
+✔ [42/64] Built Cache.Upload.Curl:c.o (295ms)
+✔ [43/64] Built Cache.Upload.Rclone:c.o (365ms)
+✔ [44/64] Built Cache.Query:c.o (384ms)
+✔ [45/64] Built Cache.Upload.Azure (543ms)
+✔ [47/64] Built Cache.Upload.S3 (622ms)
+✔ [49/64] Built Cache.Warning (592ms)
+✔ [51/64] Built Cache.Upload.Azure:c.o (112ms)
+✔ [52/64] Built Cache.Upload.Defs (227ms)
+✔ [54/64] Built Cache.Upload.S3:c.o (188ms)
+✔ [55/64] Built Cache.Warning:c.o (200ms)
+✔ [56/64] Built Cache.Upload.Defs:c.o (108ms)
+✔ [57/64] Built Cache.Upload (191ms)
+✔ [59/64] Built Cache.Upload:c.o (85ms)
+✔ [60/64] Built Cache.Main (461ms)
+✔ [62/64] Built Cache.Requests:c.o (2.2s)
+✔ [63/64] Built Cache.Main:c.o (875ms)
+✔ [64/64] Built cache:exe (2.1s)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 9133 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/9133 = 0%, 66 KB/s][KDownloaded: 6 file(s) [attempted 6/9133 = 0%, 135 KB/s][KDownloaded: 74 file(s) [attempted 74/9133 = 0%, 98 KB/s][KDownloaded: 143 file(s) [attempted 143/9133 = 1%, 172 KB/s][KDownloaded: 173 file(s) [attempted 173/9133 = 1%, 142 KB/s][KDownloaded: 222 file(s) [attempted 222/9133 = 2%, 763 KB/s][KDownloaded: 251 file(s) [attempted 251/9133 = 2%, 74 KB/s][KDownloaded: 310 file(s) [attempted 310/9133 = 3%, 184 KB/s][KDownloaded: 369 file(s) [attempted 369/9133 = 4%, 185 KB/s][KDownloaded: 418 file(s) [attempted 418/9133 = 4%, 178 KB/s][KDownloaded: 467 file(s) [attempted 467/9133 = 5%, 246 KB/s][KDownloaded: 507 file(s) [attempted 507/9133 = 5%, 241 KB/s][KDownloaded: 540 file(s) [attempted 540/9133 = 5%, 128 KB/s][KDownloaded: 585 file(s) [attempted 585/9133 = 6%, 713 KB/s][KDownloaded: 634 file(s) [attempted 634/9133 = 6%, 169 KB/s][KDownloaded: 664 file(s) [attempted 664/9133 = 7%, 100 KB/s][KDownloaded: 733 file(s) [attempted 733/9133 = 8%, 2142 KB/s][KDownloaded: 762 file(s) [attempted 762/9133 = 8%, 448 KB/s][KDownloaded: 811 file(s) [attempted 811/9133 = 8%, 415 KB/s][KDownloaded: 854 file(s) [attempted 854/9133 = 9%, 70 KB/s][KDownloaded: 880 file(s) [attempted 880/9133 = 9%, 524 KB/s][KDownloaded: 929 file(s) [attempted 929/9133 = 10%, 284 KB/s][KDownloaded: 968 file(s) [attempted 968/9133 = 10%, 73 KB/s][KDownloaded: 1017 file(s) [attempted 1017/9133 = 11%, 278 KB/s][KDownloaded: 1057 file(s) [attempted 1057/9133 = 11%, 904 KB/s][KDownloaded: 1116 file(s) [attempted 1116/9133 = 12%, 1601 KB/s][KDownloaded: 1145 file(s) [attempted 1145/9133 = 12%, 128 KB/s][KDownloaded: 1194 file(s) [attempted 1194/9133 = 13%, 403 KB/s][KDownloaded: 1243 file(s) [attempted 1243/9133 = 13%, 110 KB/s][KDownloaded: 1282 file(s) [attempted 1282/9133 = 14%, 89 KB/s][KDownloaded: 1322 file(s) [attempted 1322/9133 = 14%, 160 KB/s][KDownloaded: 1371 file(s) [attempted 1371/9133 = 15%, 232 KB/s][KDownloaded: 1400 file(s) [attempted 1400/9133 = 15%, 310 KB/s][KDownloaded: 1479 file(s) [attempted 1479/9133 = 16%, 428 KB/s][KDownloaded: 1518 file(s) [attempted 1518/9133 = 16%, 177 KB/s][KDownloaded: 1547 file(s) [attempted 1547/9133 = 16%, 852 KB/s][KDownloaded: 1606 file(s) [attempted 1606/9133 = 17%, 373 KB/s][KDownloaded: 1685 file(s) [attempted 1685/9133 = 18%, 142 KB/s][KDownloaded: 1734 file(s) [attempted 1734/9133 = 18%, 382 KB/s][KDownloaded: 1763 file(s) [attempted 1763/9133 = 19%, 63 KB/s][KDownloaded: 1832 file(s) [attempted 1832/9133 = 20%, 662 KB/s][KDownloaded: 1871 file(s) [attempted 1871/9133 = 20%, 209 KB/s][KDownloaded: 1920 file(s) [attempted 1920/9133 = 21%, 254 KB/s][KDownloaded: 1989 file(s) [attempted 1989/9133 = 21%, 1923 KB/s][KDownloaded: 2008 file(s) [attempted 2008/9133 = 21%, 101 KB/s][KDownloaded: 2057 file(s) [attempted 2057/9133 = 22%, 68 KB/s][KDownloaded: 2087 file(s) [attempted 2087/9133 = 22%, 277 KB/s][KDownloaded: 2116 file(s) [attempted 2116/9133 = 23%, 1991 KB/s][KDownloaded: 2185 file(s) [attempted 2185/9133 = 23%, 1422 KB/s][KDownloaded: 2234 file(s) [attempted 2234/9133 = 24%, 553 KB/s][KDownloaded: 2263 file(s) [attempted 2263/9133 = 24%, 28 KB/s][KDownloaded: 2293 file(s) [attempted 2293/9133 = 25%, 250 KB/s][KDownloaded: 2348 file(s) [attempted 2348/9133 = 25%, 1314 KB/s][KDownloaded: 2381 file(s) [attempted 2381/9133 = 26%, 654 KB/s][KDownloaded: 2439 file(s) [attempted 2439/9133 = 26%, 205 KB/s][KDownloaded: 2460 file(s) [attempted 2460/9133 = 26%, 229 KB/s][KDownloaded: 2519 file(s) [attempted 2519/9133 = 27%, 228 KB/s][KDownloaded: 2548 file(s) [attempted 2548/9133 = 27%, 75 KB/s][KDownloaded: 2597 file(s) [attempted 2597/9133 = 28%, 953 KB/s][KDownloaded: 2636 file(s) [attempted 2636/9133 = 28%, 188 KB/s][KDownloaded: 2685 file(s) [attempted 2685/9133 = 29%, 322 KB/s][KDownloaded: 2725 file(s) [attempted 2725/9133 = 29%, 237 KB/s][KDownloaded: 2774 file(s) [attempted 2774/9133 = 30%, 533 KB/s][KDownloaded: 2803 file(s) [attempted 2803/9133 = 30%, 281 KB/s][KDownloaded: 2865 file(s) [attempted 2865/9133 = 31%, 330 KB/s][KDownloaded: 2882 file(s) [attempted 2882/9133 = 31%, 823 KB/s][KDownloaded: 2950 file(s) [attempted 2950/9133 = 32%, 62 KB/s][KDownloaded: 2970 file(s) [attempted 2970/9133 = 32%, 4080 KB/s][KDownloaded: 3019 file(s) [attempted 3019/9133 = 33%, 67 KB/s][KDownloaded: 3048 file(s) [attempted 3048/9133 = 33%, 386 KB/s][KDownloaded: 3091 file(s) [attempted 3091/9133 = 33%, 292 KB/s][KDownloaded: 3137 file(s) [attempted 3137/9133 = 34%, 796 KB/s][KDownloaded: 3166 file(s) [attempted 3166/9133 = 34%, 172 KB/s][KDownloaded: 3205 file(s) [attempted 3205/9133 = 35%, 819 KB/s][KDownloaded: 3225 file(s) [attempted 3225/9133 = 35%, 417 KB/s][KDownloaded: 3274 file(s) [attempted 3274/9133 = 35%, 122 KB/s][KDownloaded: 3294 file(s) [attempted 3294/9133 = 36%, 188 KB/s][KDownloaded: 3353 file(s) [attempted 3353/9133 = 36%, 116 KB/s][KDownloaded: 3392 file(s) [attempted 3392/9133 = 37%, 162 KB/s][KDownloaded: 3451 file(s) [attempted 3451/9133 = 37%, 593 KB/s][KDownloaded: 3510 file(s) [attempted 3510/9133 = 38%, 386 KB/s][KDownloaded: 3549 file(s) [attempted 3549/9133 = 38%, 302 KB/s][KDownloaded: 3588 file(s) [attempted 3588/9133 = 39%, 588 KB/s][KDownloaded: 3637 file(s) [attempted 3637/9133 = 39%, 52 KB/s][KDownloaded: 3647 file(s) [attempted 3647/9133 = 39%, 68 KB/s][KDownloaded: 3657 file(s) [attempted 3657/9133 = 40%, 21 KB/s][KDownloaded: 3716 file(s) [attempted 3716/9133 = 40%, 564 KB/s][KDownloaded: 3755 file(s) [attempted 3755/9133 = 41%, 388 KB/s][KDownloaded: 3804 file(s) [attempted 3804/9133 = 41%, 159 KB/s][KDownloaded: 3853 file(s) [attempted 3853/9133 = 42%, 647 KB/s][KDownloaded: 3882 file(s) [attempted 3882/9133 = 42%, 794 KB/s][KDownloaded: 3941 file(s) [attempted 3941/9133 = 43%, 708 KB/s][KDownloaded: 3951 file(s) [attempted 3951/9133 = 43%, 718 KB/s][KDownloaded: 4020 file(s) [attempted 4020/9133 = 44%, 298 KB/s][KDownloaded: 4088 file(s) [attempted 4088/9133 = 44%, 527 KB/s][KDownloaded: 4128 file(s) [attempted 4128/9133 = 45%, 168 KB/s][KDownloaded: 4167 file(s) [attempted 4167/9133 = 45%, 1522 KB/s][KDownloaded: 4226 file(s) [attempted 4226/9133 = 46%, 1059 KB/s][KDownloaded: 4294 file(s) [attempted 4294/9133 = 47%, 1217 KB/s][KDownloaded: 4334 file(s) [attempted 4334/9133 = 47%, 146 KB/s][KDownloaded: 4363 file(s) [attempted 4363/9133 = 47%, 64 KB/s][KDownloaded: 4402 file(s) [attempted 4402/9133 = 48%, 1131 KB/s][KDownloaded: 4461 file(s) [attempted 4461/9133 = 48%, 408 KB/s][KDownloaded: 4510 file(s) [attempted 4510/9133 = 49%, 393 KB/s][KDownloaded: 4579 file(s) [attempted 4579/9133 = 50%, 776 KB/s][KDownloaded: 4607 file(s) [attempted 4607/9133 = 50%, 438 KB/s][KDownloaded: 4648 file(s) [attempted 4648/9133 = 50%, 980 KB/s][KDownloaded: 4667 file(s) [attempted 4667/9133 = 51%, 170 KB/s][KDownloaded: 4716 file(s) [attempted 4716/9133 = 51%, 113 KB/s][KDownloaded: 4775 file(s) [attempted 4775/9133 = 52%, 1529 KB/s][KDownloaded: 4834 file(s) [attempted 4834/9133 = 52%, 348 KB/s][KDownloaded: 4873 file(s) [attempted 4873/9133 = 53%, 78 KB/s][KDownloaded: 4913 file(s) [attempted 4913/9133 = 53%, 621 KB/s][KDownloaded: 4952 file(s) [attempted 4952/9133 = 54%, 946 KB/s][KDownloaded: 5011 file(s) [attempted 5011/9133 = 54%, 69 KB/s][KDownloaded: 5030 file(s) [attempted 5030/9133 = 55%, 1556 KB/s][KDownloaded: 5089 file(s) [attempted 5089/9133 = 55%, 351 KB/s][KDownloaded: 5158 file(s) [attempted 5158/9133 = 56%, 1817 KB/s][KDownloaded: 5178 file(s) [attempted 5178/9133 = 56%, 1063 KB/s][KDownloaded: 5227 file(s) [attempted 5227/9133 = 57%, 768 KB/s][KDownloaded: 5276 file(s) [attempted 5276/9133 = 57%, 632 KB/s][KDownloaded: 5335 file(s) [attempted 5335/9133 = 58%, 960 KB/s][KDownloaded: 5344 file(s) [attempted 5344/9133 = 58%, 139 KB/s][KDownloaded: 5393 file(s) [attempted 5393/9133 = 59%, 161 KB/s][KDownloaded: 5431 file(s) [attempted 5431/9133 = 59%, 854 KB/s][KDownloaded: 5462 file(s) [attempted 5462/9133 = 59%, 298 KB/s][KDownloaded: 5511 file(s) [attempted 5511/9133 = 60%, 341 KB/s][KDownloaded: 5521 file(s) [attempted 5521/9133 = 60%, 958 KB/s][KDownloaded: 5570 file(s) [attempted 5570/9133 = 60%, 325 KB/s][KDownloaded: 5599 file(s) [attempted 5599/9133 = 61%, 267 KB/s][KDownloaded: 5639 file(s) [attempted 5639/9133 = 61%, 29 KB/s][KDownloaded: 5658 file(s) [attempted 5658/9133 = 61%, 175 KB/s][KDownloaded: 5688 file(s) [attempted 5688/9133 = 62%, 32 KB/s][KDownloaded: 5727 file(s) [attempted 5727/9133 = 62%, 191 KB/s][KDownloaded: 5766 file(s) [attempted 5766/9133 = 63%, 307 KB/s][KDownloaded: 5815 file(s) [attempted 5815/9133 = 63%, 174 KB/s][KDownloaded: 5874 file(s) [attempted 5874/9133 = 64%, 1196 KB/s][KDownloaded: 5933 file(s) [attempted 5933/9133 = 64%, 103 KB/s][KDownloaded: 5943 file(s) [attempted 5943/9133 = 65%, 369 KB/s][KDownloaded: 6012 file(s) [attempted 6012/9133 = 65%, 1038 KB/s][KDownloaded: 6021 file(s) [attempted 6021/9133 = 65%, 121 KB/s][KDownloaded: 6090 file(s) [attempted 6090/9133 = 66%, 1137 KB/s][KDownloaded: 6149 file(s) [attempted 6149/9133 = 67%, 192 KB/s][KDownloaded: 6199 file(s) [attempted 6199/9133 = 67%, 67 KB/s][KDownloaded: 6257 file(s) [attempted 6257/9133 = 68%, 264 KB/s][KDownloaded: 6326 file(s) [attempted 6326/9133 = 69%, 997 KB/s][KDownloaded: 6384 file(s) [attempted 6384/9133 = 69%, 439 KB/s][KDownloaded: 6414 file(s) [attempted 6414/9133 = 70%, 330 KB/s][KDownloaded: 6473 file(s) [attempted 6473/9133 = 70%, 317 KB/s][KDownloaded: 6522 file(s) [attempted 6522/9133 = 71%, 59 KB/s][KDownloaded: 6541 file(s) [attempted 6541/9133 = 71%, 151 KB/s][KDownloaded: 6590 file(s) [attempted 6590/9133 = 72%, 712 KB/s][KDownloaded: 6600 file(s) [attempted 6600/9133 = 72%, 54 KB/s][KDownloaded: 6649 file(s) [attempted 6649/9133 = 72%, 1322 KB/s][KDownloaded: 6689 file(s) [attempted 6689/9133 = 73%, 516 KB/s][KDownloaded: 6707 file(s) [attempted 6707/9133 = 73%, 405 KB/s][KDownloaded: 6718 file(s) [attempted 6718/9133 = 73%, 344 KB/s][KDownloaded: 6744 file(s) [attempted 6744/9133 = 73%, 87 KB/s][KDownloaded: 6777 file(s) [attempted 6777/9133 = 74%, 1497 KB/s][KDownloaded: 6797 file(s) [attempted 6797/9133 = 74%, 42 KB/s][KDownloaded: 6826 file(s) [attempted 6826/9133 = 74%, 356 KB/s][KDownloaded: 6846 file(s) [attempted 6846/9133 = 74%, 22 KB/s][KDownloaded: 6885 file(s) [attempted 6885/9133 = 75%, 713 KB/s][KDownloaded: 6934 file(s) [attempted 6934/9133 = 75%, 26 KB/s][KDownloaded: 7003 file(s) [attempted 7003/9133 = 76%, 1222 KB/s][KDownloaded: 7052 file(s) [attempted 7052/9133 = 77%, 196 KB/s][KDownloaded: 7062 file(s) [attempted 7062/9133 = 77%, 902 KB/s][KDownloaded: 7114 file(s) [attempted 7114/9133 = 77%, 354 KB/s][KDownloaded: 7120 file(s) [attempted 7120/9133 = 77%, 301 KB/s][KDownloaded: 7179 file(s) [attempted 7179/9133 = 78%, 80 KB/s][KDownloaded: 7226 file(s) [attempted 7226/9133 = 79%, 68 KB/s][KDownloaded: 7238 file(s) [attempted 7238/9133 = 79%, 73 KB/s][KDownloaded: 7258 file(s) [attempted 7258/9133 = 79%, 100 KB/s][KDownloaded: 7297 file(s) [attempted 7297/9133 = 79%, 3126 KB/s][KDownloaded: 7366 file(s) [attempted 7366/9133 = 80%, 2360 KB/s][KDownloaded: 7376 file(s) [attempted 7376/9133 = 80%, 43 KB/s][KDownloaded: 7434 file(s) [attempted 7434/9133 = 81%, 52 KB/s][KDownloaded: 7513 file(s) [attempted 7513/9133 = 82%, 790 KB/s][KDownloaded: 7533 file(s) [attempted 7533/9133 = 82%, 61 KB/s][KDownloaded: 7572 file(s) [attempted 7572/9133 = 82%, 40 KB/s][KDownloaded: 7601 file(s) [attempted 7601/9133 = 83%, 840 KB/s][KDownloaded: 7640 file(s) [attempted 7640/9133 = 83%, 160 KB/s][KDownloaded: 7670 file(s) [attempted 7670/9133 = 83%, 501 KB/s][KDownloaded: 7699 file(s) [attempted 7699/9133 = 84%, 255 KB/s][KDownloaded: 7748 file(s) [attempted 7748/9133 = 84%, 285 KB/s][KDownloaded: 7807 file(s) [attempted 7807/9133 = 85%, 242 KB/s][KDownloaded: 7817 file(s) [attempted 7817/9133 = 85%, 163 KB/s][KDownloaded: 7876 file(s) [attempted 7876/9133 = 86%, 246 KB/s][KDownloaded: 7935 file(s) [attempted 7935/9133 = 86%, 647 KB/s][KDownloaded: 7984 file(s) [attempted 7984/9133 = 87%, 483 KB/s][KDownloaded: 7985 file(s) [attempted 7985/9133 = 87%, 328 KB/s][KDownloaded: 8043 file(s) [attempted 8043/9133 = 88%, 381 KB/s][KDownloaded: 8053 file(s) [attempted 8053/9133 = 88%, 155 KB/s][KDownloaded: 8102 file(s) [attempted 8102/9133 = 88%, 241 KB/s][KDownloaded: 8160 file(s) [attempted 8160/9133 = 89%, 711 KB/s][KDownloaded: 8228 file(s) [attempted 8228/9133 = 90%, 104 KB/s][KDownloaded: 8239 file(s) [attempted 8239/9133 = 90%, 205 KB/s][KDownloaded: 8259 file(s) [attempted 8259/9133 = 90%, 859 KB/s][KDownloaded: 8308 file(s) [attempted 8308/9133 = 90%, 173 KB/s][KDownloaded: 8359 file(s) [attempted 8359/9133 = 91%, 824 KB/s][KDownloaded: 8406 file(s) [attempted 8406/9133 = 92%, 508 KB/s][KDownloaded: 8455 file(s) [attempted 8455/9133 = 92%, 217 KB/s][KDownloaded: 8523 file(s) [attempted 8523/9133 = 93%, 2373 KB/s][KDownloaded: 8524 file(s) [attempted 8524/9133 = 93%, 179 KB/s][KDownloaded: 8582 file(s) [attempted 8582/9133 = 93%, 689 KB/s][KDownloaded: 8592 file(s) [attempted 8592/9133 = 94%, 356 KB/s][KDownloaded: 8622 file(s) [attempted 8622/9133 = 94%, 73 KB/s][KDownloaded: 8641 file(s) [attempted 8641/9133 = 94%, 181 KB/s][KDownloaded: 8690 file(s) [attempted 8690/9133 = 95%, 319 KB/s][KDownloaded: 8720 file(s) [attempted 8720/9133 = 95%, 162 KB/s][KDownloaded: 8779 file(s) [attempted 8779/9133 = 96%, 408 KB/s][KDownloaded: 8828 file(s) [attempted 8828/9133 = 96%, 392 KB/s][KDownloaded: 8856 file(s) [attempted 8856/9133 = 96%, 31 KB/s][KDownloaded: 8896 file(s) [attempted 8896/9133 = 97%, 273 KB/s][KDownloaded: 8945 file(s) [attempted 8945/9133 = 97%, 713 KB/s][KDownloaded: 8965 file(s) [attempted 8965/9133 = 98%, 924 KB/s][KDownloaded: 8994 file(s) [attempted 8994/9133 = 98%, 520 KB/s][KDownloaded: 9014 file(s) [attempted 9014/9133 = 98%, 186 KB/s][KDownloaded: 9053 file(s) [attempted 9053/9133 = 99%, 85 KB/s][KDownloaded: 9093 file(s) [attempted 9093/9133 = 99%, 351 KB/s][KDownloaded: 9116 file(s) [attempted 9116/9133 = 99%, 755 KB/s][KDownloaded: 9133 file(s) [attempted 9133/9133 = 100%, 755 KB/s][K
+Still decompressing downloaded files...
+Decompressed 9133 file(s)
+Already decompressed 9133 file(s)
+[sphere_packing 11:45] stage 2: lake build of 69 modules (guarded)
+11:45:53 guard: running bash scripts/case_extract.sh /Users/someshmohapatra/markov-lean/configs/cases/sphere_packing.yaml --inner build
+11:45:53 guard: starting the job (available 7.5 GB, swap 0.7 GB, pressure normal, runner job none)
+⚠ [6694/6776] Built SpherePacking.ForMathlib.AtImInfty (3.5s)
+warning: SpherePacking/ForMathlib/AtImInfty.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [6730/6866] Built SpherePacking.ForMathlib.ENNReal (4.3s)
+warning: SpherePacking/ForMathlib/ENNReal.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [6732/6866] Built SpherePacking.ForMathlib.ENat (4.3s)
+warning: SpherePacking/ForMathlib/ENat.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [6844/7004] Built SpherePacking.ForMathlib.Cusps (3.4s)
+warning: SpherePacking/ForMathlib/Cusps.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [6974/7150] Built SpherePacking.ForMathlib.VolumeOfBalls (4.8s)
+warning: SpherePacking/ForMathlib/VolumeOfBalls.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+✔ [6976/7150] Built SpherePacking.ForMathlib.Fourier (3.7s)
+⚠ [7110/7156] Built SpherePacking.ForMathlib.ZLattice (4.6s)
+warning: SpherePacking/ForMathlib/ZLattice.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7114/7158] Built SpherePacking.ForMathlib.Encard (1.5s)
+warning: SpherePacking/ForMathlib/Encard.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7117/7162] Built SpherePacking.CohnElkies.Prereqs (5.4s)
+warning: SpherePacking/CohnElkies/Prereqs.lean:92:4: declaration uses `sorry`
+warning: SpherePacking/CohnElkies/Prereqs.lean:104:8: declaration uses `sorry`
+warning: SpherePacking/CohnElkies/Prereqs.lean:120:8: declaration uses `sorry`
+✔ [7119/7162] Built SpherePacking.ForMathlib.QSeriesBounds (1.6s)
+⚠ [7122/7162] Built SpherePacking.ModularForms.exp_lems (1.5s)
+warning: SpherePacking/ModularForms/exp_lems.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+✔ [7123/7162] Built SpherePacking.ForMathlib.RadialSchwartz.SchwartzMap (1.9s)
+✔ [7126/7162] Built SpherePacking.ForMathlib.tprod (1.4s)
+⚠ [7128/7162] Built SpherePacking.ForMathlib.SpecificLimits (1.7s)
+warning: SpherePacking/ForMathlib/SpecificLimits.lean:4:0: * `Authors: Sidharth Hariharan
+
+The contents of this file should eventually be moved to Mathlib/Analysis/SpecificLimits/Normed.lean`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7130/7162] Built SpherePacking.ForMathlib.SlashActions (1.9s)
+warning: SpherePacking/ForMathlib/SlashActions.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7131/7186] Built SpherePacking.ModularForms.SlashActionAuxil (4.1s)
+warning: SpherePacking/ModularForms/SlashActionAuxil.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: SpherePacking/ModularForms/SlashActionAuxil.lean:53:33: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/SlashActionAuxil.lean:55:63: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/SlashActionAuxil.lean:99:36: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/SlashActionAuxil.lean:110:20: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/SlashActionAuxil.lean:122:20: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/SlashActionAuxil.lean:136:16: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/SlashActionAuxil.lean:136:18: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/SlashActionAuxil.lean:174:12: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/SlashActionAuxil.lean:179:12: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/SlashActionAuxil.lean:182:34: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/SlashActionAuxil.lean:183:62: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/SlashActionAuxil.lean:183:74: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/SlashActionAuxil.lean:244:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/SlashActionAuxil.lean:264:23: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/SlashActionAuxil.lean:264:51: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/SlashActionAuxil.lean:270:71: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/SlashActionAuxil.lean:304:39: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/SlashActionAuxil.lean:304:61: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/SlashActionAuxil.lean:304:89: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [7133/7186] Built SpherePacking.ModularForms.E2 (2.5s)
+warning: SpherePacking/ModularForms/E2.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+✔ [7152/7228] Built SpherePacking.ForMathlib.QExpansionBounds (2.1s)
+✔ [7186/7232] Built SpherePacking.Basic.SpherePacking (4.2s)
+⚠ [7190/7250] Built SpherePacking.ModularForms.tsumderivWithin (1.0s)
+warning: SpherePacking/ModularForms/tsumderivWithin.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: SpherePacking/ModularForms/tsumderivWithin.lean:105:38: This simp argument is unused:
+  Real.pi_pos.le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SpherePacking/ModularForms/tsumderivWithin.lean:91:41: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/tsumderivWithin.lean:91:50: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [7192/7250] Built SpherePacking.MagicFunction.IntegralParametrisations (2.2s)
+warning: SpherePacking/MagicFunction/IntegralParametrisations.lean:177:22: Numeric projections are disallowed.
+
+  [apply] Instead, use `.coe_im_pos`.
+
+To allow numeric projections for all terms of type `UpperHalfPlane`, add `@[allow_numeric_proj]` at the declaration site of `UpperHalfPlane`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/MagicFunction/IntegralParametrisations.lean:191:16: Numeric projections are disallowed.
+
+  [apply] Instead, use `.coe_im_pos`.
+
+To allow numeric projections for all terms of type `UpperHalfPlane`, add `@[allow_numeric_proj]` at the declaration site of `UpperHalfPlane`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+✔ [7198/7250] Built SpherePacking.Tactic.TendstoContAttr (427ms)
+⚠ [7200/7254] Built SpherePacking.ForMathlib.RadialSchwartz.Basic (5.6s)
+warning: SpherePacking/ForMathlib/RadialSchwartz/Basic.lean:12:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SpherePacking/ForMathlib/RadialSchwartz/Basic.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SpherePacking/ForMathlib/RadialSchwartz/Basic.lean:45:13: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ForMathlib/RadialSchwartz/Basic.lean:51:63: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+✔ [7203/7300] Built SpherePacking.ForMathlib.RadialSchwartz.Multidimensional (2.6s)
+⚠ [7205/7300] Built SpherePacking.ModularForms.JacobiTheta.Defs (1.9s)
+warning: SpherePacking/ModularForms/JacobiTheta/Defs.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7207/7300] Built SpherePacking.ModularForms.IsCuspForm (2.2s)
+warning: SpherePacking/ModularForms/IsCuspForm.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: SpherePacking/ModularForms/IsCuspForm.lean:50:13: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/IsCuspForm.lean:54:25: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/IsCuspForm.lean:55:14: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [7209/7300] Built SpherePacking.ModularForms.ResToImagAxis (2.4s)
+warning: SpherePacking/ModularForms/ResToImagAxis.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7211/7300] Built SpherePacking.ModularForms.QExpansion (1.9s)
+warning: SpherePacking/ModularForms/QExpansion.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+✔ [7213/7300] Built SpherePacking.MagicFunction.a.Integrability.RealDecay (1.5s)
+✔ [7215/7300] Built SpherePacking.Tactic.TendstoCont (1.9s)
+✔ [7217/7300] Built SpherePacking.Tactic.NormNumI (1.0s)
+⚠ [7219/7300] Built SpherePacking.ModularForms.DimensionFormulas (1.5s)
+warning: SpherePacking/ModularForms/DimensionFormulas.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: SpherePacking/ModularForms/DimensionFormulas.lean:47:34: Numeric projections are disallowed.
+
+  [apply] Instead, use `.toFun`.
+
+To allow numeric projections for all terms of type `SlashInvariantForm`, add `@[allow_numeric_proj]` at the declaration site of `SlashInvariantForm`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/DimensionFormulas.lean:57:6: declaration uses `sorry`
+⚠ [7221/7300] Built SpherePacking.ModularForms.Delta (1.8s)
+warning: SpherePacking/ModularForms/Delta.lean:47:71: Numeric projections are disallowed.
+
+  [apply] Instead, use `.coe_im_pos`.
+
+To allow numeric projections for all terms of type `UpperHalfPlane`, add `@[allow_numeric_proj]` at the declaration site of `UpperHalfPlane`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [7223/7300] Built SpherePacking.ModularForms.JacobiTheta.Basic (2.0s)
+warning: SpherePacking/ModularForms/JacobiTheta/Basic.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: SpherePacking/ModularForms/JacobiTheta/Basic.lean:31:43: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/JacobiTheta/Basic.lean:32:43: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/JacobiTheta/Basic.lean:33:43: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/JacobiTheta/Basic.lean:95:37: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/JacobiTheta/Basic.lean:98:37: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/JacobiTheta/Basic.lean:101:37: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/JacobiTheta/Basic.lean:195:37: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/JacobiTheta/Basic.lean:196:58: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/JacobiTheta/Basic.lean:196:28: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/JacobiTheta/Basic.lean:202:37: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/JacobiTheta/Basic.lean:203:58: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/JacobiTheta/Basic.lean:203:28: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/JacobiTheta/Basic.lean:209:37: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/JacobiTheta/Basic.lean:210:58: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/JacobiTheta/Basic.lean:210:28: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/JacobiTheta/Basic.lean:319:55: Numeric projections are disallowed.
+
+  [apply] Instead, use `.coe_im_pos`.
+
+To allow numeric projections for all terms of type `UpperHalfPlane`, add `@[allow_numeric_proj]` at the declaration site of `UpperHalfPlane`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/JacobiTheta/Basic.lean:349:10: Numeric projections are disallowed.
+
+  [apply] Instead, use `.coe_im_pos`.
+
+To allow numeric projections for all terms of type `UpperHalfPlane`, add `@[allow_numeric_proj]` at the declaration site of `UpperHalfPlane`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/JacobiTheta/Basic.lean:364:10: Numeric projections are disallowed.
+
+  [apply] Instead, use `.coe_im_pos`.
+
+To allow numeric projections for all terms of type `UpperHalfPlane`, add `@[allow_numeric_proj]` at the declaration site of `UpperHalfPlane`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [7225/7300] Built SpherePacking.ModularForms.Eisenstein (2.9s)
+warning: SpherePacking/ModularForms/Eisenstein.lean:151:81: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/Eisenstein.lean:171:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7227/7300] Built SpherePacking.Basic.PeriodicPacking (6.5s)
+warning: SpherePacking/Basic/PeriodicPacking.lean:1219:8: declaration uses `sorry`
+⚠ [7229/7300] Built SpherePacking.ForMathlib.MDifferentiableFunProp (866ms)
+warning: SpherePacking/ForMathlib/MDifferentiableFunProp.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+✔ [7231/7300] Built SpherePacking.ModularForms.EisensteinAsymptotics (1.1s)
+⚠ [7233/7300] Built SpherePacking.ForMathlib.InvPowSummability (1.5s)
+warning: SpherePacking/ForMathlib/InvPowSummability.lean:138:31: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ForMathlib/InvPowSummability.lean:149:32: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ForMathlib/InvPowSummability.lean:149:41: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ForMathlib/InvPowSummability.lean:254:8: declaration uses `sorry`
+⚠ [7235/7300] Built SpherePacking.ModularForms.JacobiTheta.MDifferentiable (1.7s)
+warning: SpherePacking/ModularForms/JacobiTheta/MDifferentiable.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: SpherePacking/ModularForms/JacobiTheta/MDifferentiable.lean:35:82: Numeric projections are disallowed.
+
+  [apply] Instead, use `.coe_im_pos`.
+
+To allow numeric projections for all terms of type `UpperHalfPlane`, add `@[allow_numeric_proj]` at the declaration site of `UpperHalfPlane`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/JacobiTheta/MDifferentiable.lean:46:66: Numeric projections are disallowed.
+
+  [apply] Instead, use `.coe_im_pos`.
+
+To allow numeric projections for all terms of type `UpperHalfPlane`, add `@[allow_numeric_proj]` at the declaration site of `UpperHalfPlane`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/JacobiTheta/MDifferentiable.lean:80:52: Numeric projections are disallowed.
+
+  [apply] Instead, use `.coe_im_pos`.
+
+To allow numeric projections for all terms of type `UpperHalfPlane`, add `@[allow_numeric_proj]` at the declaration site of `UpperHalfPlane`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [7237/7300] Built SpherePacking.ModularForms.Derivative (2.4s)
+warning: SpherePacking/ModularForms/Derivative.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: SpherePacking/ModularForms/Derivative.lean:66:40: Numeric projections are disallowed.
+
+  [apply] Instead, use `.coe_im_pos`.
+
+To allow numeric projections for all terms of type `UpperHalfPlane`, add `@[allow_numeric_proj]` at the declaration site of `UpperHalfPlane`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/Derivative.lean:104:56: Numeric projections are disallowed.
+
+  [apply] Instead, use `.coe_im_pos`.
+
+To allow numeric projections for all terms of type `UpperHalfPlane`, add `@[allow_numeric_proj]` at the declaration site of `UpperHalfPlane`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/Derivative.lean:120:34: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/Derivative.lean:163:70: Numeric projections are disallowed.
+
+  [apply] Instead, use `.property`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/Derivative.lean:166:39: Numeric projections are disallowed.
+
+  [apply] Instead, use `.coe_im_pos`.
+
+To allow numeric projections for all terms of type `UpperHalfPlane`, add `@[allow_numeric_proj]` at the declaration site of `UpperHalfPlane`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/Derivative.lean:170:56: Numeric projections are disallowed.
+
+  [apply] Instead, use `.coe_im_pos`.
+
+To allow numeric projections for all terms of type `UpperHalfPlane`, add `@[allow_numeric_proj]` at the declaration site of `UpperHalfPlane`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/Derivative.lean:176:38: Numeric projections are disallowed.
+
+  [apply] Instead, use `.coe_im_pos`.
+
+To allow numeric projections for all terms of type `UpperHalfPlane`, add `@[allow_numeric_proj]` at the declaration site of `UpperHalfPlane`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/Derivative.lean:203:34: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/Derivative.lean:212:32: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/ModularForms/Derivative.lean:240:57: Numeric projections are disallowed.
+
+  [apply] Instead, use `.val`.
+
+To allow numeric projections for all terms of type `Subtype`, add `@[allow_numeric_proj]` at the declaration site of `Subtype`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [7239/7300] Built SpherePacking.ModularForms.JacobiTheta.JacobiIdentity (1.8s)
+warning: SpherePacking/ModularForms/JacobiTheta/JacobiIdentity.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7241/7300] Built SpherePacking.CohnElkies.LPBound (4.2s)
+warning: SpherePacking/CohnElkies/LPBound.lean:336:16: declaration uses `sorry`
+info: SpherePacking/CohnElkies/LPBound.lean:588:10: Try this:
+  [apply] rwa [nonempty_quotient_iff]
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.rwaSuggestion false`
+✔ [7243/7300] Built SpherePacking.Basic.E8 (4.6s)
+⚠ [7245/7300] Built SpherePacking.ModularForms.JacobiTheta.Derivative (1.5s)
+warning: SpherePacking/ModularForms/JacobiTheta/Derivative.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7247/7300] Built SpherePacking.MainTheorem (938ms)
+warning: SpherePacking/MainTheorem.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: SpherePacking/MainTheorem.lean:15:8: declaration uses `sorry`
+✔ [7249/7300] Built SpherePacking.ModularForms.FG (2.9s)
+✔ [7251/7300] Built SpherePacking.MagicFunction.a.Phi (949ms)
+✔ [7253/7300] Built SpherePacking.MagicFunction.b.Psi (1.3s)
+⚠ [7255/7300] Built SpherePacking.MagicFunction.a.Defs (1.2s)
+warning: SpherePacking/MagicFunction/a/Defs.lean:159:4: The namespace `a` is duplicated in the declaration `MagicFunction.a.RadialFunctions.a`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+✔ [7257/7300] Built SpherePacking.ModularForms.PhiTransform (1.4s)
+⚠ [7259/7300] Built SpherePacking.MagicFunction.b.Defs (1.1s)
+warning: SpherePacking/MagicFunction/b/Defs.lean:158:4: The namespace `b` is duplicated in the declaration `MagicFunction.b.RadialFunctions.b`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+⚠ [7261/7300] Built SpherePacking.MagicFunction.PolyFourierCoeffBound (2.1s)
+warning: SpherePacking/MagicFunction/PolyFourierCoeffBound.lean:187:19: Numeric projections are disallowed.
+
+  [apply] Instead, use `.coe_im_pos`.
+
+To allow numeric projections for all terms of type `UpperHalfPlane`, add `@[allow_numeric_proj]` at the declaration site of `UpperHalfPlane`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+warning: SpherePacking/MagicFunction/PolyFourierCoeffBound.lean:574:8: declaration uses `sorry`
+✔ [7263/7300] Built SpherePacking.MagicFunction.b.Basic (958ms)
+✔ [7265/7300] Built SpherePacking.MagicFunction.a.Basic (1.3s)
+⚠ [7267/7300] Built SpherePacking.MagicFunction.a.IntegralEstimates.I2 (2.6s)
+warning: SpherePacking/MagicFunction/a/IntegralEstimates/I2.lean:204:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/a/IntegralEstimates/I2.lean:212:8: declaration uses `sorry`
+⚠ [7269/7300] Built SpherePacking.MagicFunction.a.IntegralEstimates.I4 (2.6s)
+warning: SpherePacking/MagicFunction/a/IntegralEstimates/I4.lean:212:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/a/IntegralEstimates/I4.lean:219:8: declaration uses `sorry`
+⚠ [7271/7300] Built SpherePacking.MagicFunction.a.IntegralEstimates.I6 (2.7s)
+warning: SpherePacking/MagicFunction/a/IntegralEstimates/I6.lean:173:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/a/IntegralEstimates/I6.lean:181:8: declaration uses `sorry`
+⚠ [7273/7300] Built SpherePacking.MagicFunction.b.Schwartz (2.8s)
+warning: SpherePacking/MagicFunction/b/Schwartz.lean:48:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/b/Schwartz.lean:51:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/b/Schwartz.lean:54:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/b/Schwartz.lean:57:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/b/Schwartz.lean:60:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/b/Schwartz.lean:63:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/b/Schwartz.lean:75:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/b/Schwartz.lean:79:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/b/Schwartz.lean:83:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/b/Schwartz.lean:87:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/b/Schwartz.lean:91:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/b/Schwartz.lean:95:8: declaration uses `sorry`
+✔ [7275/7300] Built SpherePacking.MagicFunction.a.IntegralEstimates.I1 (2.9s)
+⚠ [7277/7300] Built SpherePacking.MagicFunction.a.Schwartz (2.9s)
+warning: SpherePacking/MagicFunction/a/Schwartz.lean:48:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/a/Schwartz.lean:51:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/a/Schwartz.lean:71:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/a/Schwartz.lean:74:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/a/Schwartz.lean:77:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/a/Schwartz.lean:89:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/a/Schwartz.lean:93:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/a/Schwartz.lean:97:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/a/Schwartz.lean:101:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/a/Schwartz.lean:105:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/a/Schwartz.lean:109:8: declaration uses `sorry`
+✔ [7279/7300] Built SpherePacking.MagicFunction.a.IntegralEstimates.I5 (2.9s)
+✔ [7281/7300] Built SpherePacking.MagicFunction.a.IntegralEstimates.I3 (3.1s)
+⚠ [7283/7300] Built SpherePacking.MagicFunction.b.SpecialValues (1.1s)
+warning: SpherePacking/MagicFunction/b/SpecialValues.lean:24:8: declaration uses `sorry`
+⚠ [7285/7300] Built SpherePacking.MagicFunction.a.SpecialValues (1.0s)
+warning: SpherePacking/MagicFunction/a/SpecialValues.lean:24:8: declaration uses `sorry`
+⚠ [7287/7300] Built SpherePacking.MagicFunction.a.Integrability.ComplexIntegrands (1.4s)
+warning: SpherePacking/MagicFunction/a/Integrability/ComplexIntegrands.lean:171:81: Numeric projections are disallowed.
+
+  [apply] Instead, use `.coe_im_pos`.
+
+To allow numeric projections for all terms of type `UpperHalfPlane`, add `@[allow_numeric_proj]` at the declaration site of `UpperHalfPlane`.
+
+Note: This linter can be disabled with `set_option linter.style.numericProjections false`
+⚠ [7289/7300] Built SpherePacking.MagicFunction.a.Eigenfunction (1.6s)
+warning: SpherePacking/MagicFunction/a/Eigenfunction.lean:44:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/a/Eigenfunction.lean:46:8: declaration uses `sorry`
+⚠ [7291/7300] Built SpherePacking.MagicFunction.b.Eigenfunction (2.1s)
+warning: SpherePacking/MagicFunction/b/Eigenfunction.lean:26:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/b/Eigenfunction.lean:28:8: declaration uses `sorry`
+✔ [7293/7300] Built SpherePacking.MagicFunction.a.Integrability.CuspPath (998ms)
+✔ [7295/7300] Built SpherePacking.MagicFunction.a.Integrability.RealIntegrands (1.1s)
+⚠ [7297/7300] Built SpherePacking.MagicFunction.g.Basic (1.2s)
+warning: SpherePacking/MagicFunction/g/Basic.lean:77:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/g/Basic.lean:84:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/g/Basic.lean:91:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/g/Basic.lean:94:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/g/Basic.lean:97:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/g/Basic.lean:100:8: declaration uses `sorry`
+⚠ [7299/7300] Built SpherePacking.MagicFunction.a.Integrability.Integrability (915ms)
+warning: SpherePacking/MagicFunction/a/Integrability/Integrability.lean:28:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/a/Integrability/Integrability.lean:33:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/a/Integrability/Integrability.lean:38:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/a/Integrability/Integrability.lean:43:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/a/Integrability/Integrability.lean:48:8: declaration uses `sorry`
+warning: SpherePacking/MagicFunction/a/Integrability/Integrability.lean:53:8: declaration uses `sorry`
+Build completed successfully (7300 jobs).
+11:46:43 guard: the job finished.
+[sphere_packing 11:46] stage 3: extracting steps from 69 files, 2 at a time (guarded)
+11:46:45 guard: running bash scripts/case_extract.sh /Users/someshmohapatra/markov-lean/configs/cases/sphere_packing.yaml --inner extract
+11:46:45 guard: starting the job (available 7.4 GB, swap 0.7 GB, pressure normal, runner job none)
+SpherePacking.Basic.E8: 473 steps, 0 errors
+SpherePacking.Basic.SpherePacking: 262 steps, 0 errors
+SpherePacking.Basic.PeriodicPacking: 774 steps, 0 errors
+SpherePacking.CohnElkies.Prereqs: 87 steps, 0 errors
+SpherePacking.ForMathlib.AtImInfty: 0 steps, 0 errors
+SpherePacking.ForMathlib.Cusps: 4 steps, 0 errors
+SpherePacking.ForMathlib.ENNReal: 18 steps, 0 errors
+SpherePacking.ForMathlib.ENat: 23 steps, 0 errors
+SpherePacking.CohnElkies.LPBound: 363 steps, 0 errors
+SpherePacking.ForMathlib.Encard: 43 steps, 0 errors
+SpherePacking.ForMathlib.Fourier: 17 steps, 0 errors
+SpherePacking.ForMathlib.InvPowSummability: 138 steps, 0 errors
+SpherePacking.ForMathlib.MDifferentiableFunProp: 0 steps, 0 errors
+SpherePacking.ForMathlib.QExpansionBounds: 14 steps, 0 errors
+SpherePacking.ForMathlib.QSeriesBounds: 22 steps, 0 errors
+SpherePacking.ForMathlib.RadialSchwartz.Multidimensional: 44 steps, 0 errors
+SpherePacking.ForMathlib.RadialSchwartz.Basic: 36 steps, 0 errors
+SpherePacking.ForMathlib.RadialSchwartz.SchwartzMap: 17 steps, 0 errors
+SpherePacking.ForMathlib.SlashActions: 4 steps, 0 errors
+SpherePacking.ForMathlib.SpecificLimits: 12 steps, 0 errors
+SpherePacking.ForMathlib.VolumeOfBalls: 5 steps, 0 errors
+SpherePacking.ForMathlib.tprod: 3 steps, 0 errors
+SpherePacking.ForMathlib.ZLattice: 31 steps, 0 errors
+SpherePacking.MagicFunction.IntegralParametrisations: 46 steps, 0 errors
+SpherePacking.MagicFunction.a.Basic: 131 steps, 0 errors
+SpherePacking.MagicFunction.PolyFourierCoeffBound: 411 steps, 0 errors
+SpherePacking.MagicFunction.a.Defs: 0 steps, 0 errors
+SpherePacking.MagicFunction.a.Eigenfunction: 16 steps, 0 errors
+SpherePacking.MagicFunction.a.Integrability.ComplexIntegrands: 31 steps, 0 errors
+SpherePacking.MagicFunction.a.Integrability.CuspPath: 1 steps, 0 errors
+SpherePacking.MagicFunction.a.Integrability.Integrability: 12 steps, 0 errors
+SpherePacking.MagicFunction.a.Integrability.RealDecay: 7 steps, 0 errors
+SpherePacking.MagicFunction.a.Integrability.RealIntegrands: 53 steps, 0 errors
+SpherePacking.MagicFunction.a.IntegralEstimates.I1: 118 steps, 0 errors
+SpherePacking.MagicFunction.a.IntegralEstimates.I2: 114 steps, 0 errors
+SpherePacking.MagicFunction.a.IntegralEstimates.I3: 126 steps, 0 errors
+SpherePacking.MagicFunction.a.IntegralEstimates.I4: 115 steps, 0 errors
+SpherePacking.MagicFunction.a.IntegralEstimates.I5: 121 steps, 0 errors
+SpherePacking.MagicFunction.a.IntegralEstimates.I6: 80 steps, 0 errors
+SpherePacking.MagicFunction.a.Phi: 5 steps, 0 errors
+SpherePacking.MagicFunction.a.Schwartz: 25 steps, 0 errors
+SpherePacking.MagicFunction.a.SpecialValues: 1 steps, 0 errors
+SpherePacking.MagicFunction.b.Basic: 36 steps, 0 errors
+SpherePacking.MagicFunction.b.Defs: 0 steps, 0 errors
+SpherePacking.MagicFunction.b.Eigenfunction: 28 steps, 0 errors
+SpherePacking.MagicFunction.b.Psi: 48 steps, 0 errors
+SpherePacking.MagicFunction.b.Schwartz: 12 steps, 0 errors
+SpherePacking.MagicFunction.b.SpecialValues: 1 steps, 0 errors
+SpherePacking.MagicFunction.g.Basic: 26 steps, 0 errors
+SpherePacking.MainTheorem: 0 steps, 0 errors
+SpherePacking.ModularForms.Delta: 55 steps, 0 errors
+SpherePacking.ModularForms.DimensionFormulas: 13 steps, 0 errors
+SpherePacking.ModularForms.E2: 46 steps, 0 errors
+SpherePacking.ModularForms.Derivative: 262 steps, 0 errors
+SpherePacking.ModularForms.EisensteinAsymptotics: 25 steps, 0 errors
+SpherePacking.ModularForms.Eisenstein: 155 steps, 0 errors
+SpherePacking.ModularForms.IsCuspForm: 67 steps, 0 errors
+SpherePacking.ModularForms.FG: 170 steps, 0 errors
+SpherePacking.ModularForms.JacobiTheta.Defs: 8 steps, 0 errors
+SpherePacking.ModularForms.JacobiTheta.Basic: 617 steps, 0 errors
+SpherePacking.ModularForms.JacobiTheta.Derivative: 357 steps, 0 errors
+SpherePacking.ModularForms.JacobiTheta.JacobiIdentity: 107 steps, 0 errors
+SpherePacking.ModularForms.JacobiTheta.MDifferentiable: 63 steps, 0 errors
+SpherePacking.ModularForms.PhiTransform: 34 steps, 0 errors
+SpherePacking.ModularForms.QExpansion: 39 steps, 0 errors
+SpherePacking.ModularForms.ResToImagAxis: 232 steps, 0 errors
+SpherePacking.ModularForms.exp_lems: 2 steps, 0 errors
+SpherePacking.ModularForms.SlashActionAuxil: 376 steps, 0 errors
+SpherePacking.ModularForms.tsumderivWithin: 91 steps, 0 errors
+11:50:06 guard: the job finished.
+[sphere_packing 11:50] stage 4: steps table and free labels
+sphere_packing: 784 proofs, 6159 steps from 64 modules -> /Users/someshmohapatra/markov-lean/results/cases/sphere_packing
+  premise_area: 0.560 switches/move, 51.0% of proofs switch, dwell 1.5
+  premise_own_area: 0.593 switches/move, 52.2% of proofs switch, dwell 1.5
+[sphere_packing 11:50] stage 5: judge cost estimate (spends nothing)
+Estimated cost (Message Batches, 50% off standard rates):
+  claude-haiku-5-5: 784 requests, ~1,858,872 input + ~538,660 output tokens = $0.23
+  claude-sonnet-5-5: 784 requests, ~1,858,872 input + ~538,660 output tokens = $4.55
+  total: $4.78 (heuristic token counts; real usage can differ)
+[sphere_packing 11:50] stage 6: removing sphere_packing's build files (results/cases/sphere_packing stays)
+[sphere_packing 11:50] freed about 9 GB
+[sphere_packing 11:50] done. Send Claude: /Users/someshmohapatra/markov-lean/results/cases/sphere_packing/summary.json and /Users/someshmohapatra/markov-lean/results/cases/sphere_packing/estimate.txt

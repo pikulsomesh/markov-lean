@@ -1,0 +1,300 @@
+{
+  "config_status": "approved",
+  "criteria": [
+    {
+      "criterion": "case_judges",
+      "status": "pass",
+      "provisional": false,
+      "rule": "at least 2 of 3 cases with judge-label ratio <= 0.9 and switch rate below its shuffle at one-sided p < 0.05; judged once per qualifying judge, passing when more than half pass (tie fails), rule of Dec 4 2026",
+      "passing": 3,
+      "decided": 3,
+      "cases": [
+        {
+          "case": "sphere_packing",
+          "file": "results/cases/sphere_packing/switches/switches.json",
+          "status": "pass",
+          "proofs": 495,
+          "switch_rate": 0.1774143751569259,
+          "shuffle": 0.24019910333807834,
+          "ratio": 0.7386138111732107,
+          "p_less": 0.000999000999000999
+        },
+        {
+          "case": "pnt",
+          "file": "results/cases/pnt/switches/switches.json",
+          "status": "pass",
+          "proofs": 1311,
+          "switch_rate": 0.1731904064297449,
+          "shuffle": 0.25194138459121135,
+          "ratio": 0.6874234128337263,
+          "p_less": 0.000999000999000999
+        },
+        {
+          "case": "carleson",
+          "file": "results/cases/carleson/switches/switches.json",
+          "status": "pass",
+          "proofs": 1562,
+          "switch_rate": 0.16632448842743547,
+          "shuffle": 0.24880717468893732,
+          "ratio": 0.668487508993167,
+          "p_less": 0.000999000999000999
+        }
+      ],
+      "judges": [
+        {
+          "judge": "claude",
+          "status": "pass",
+          "passing": 3,
+          "decided": 3,
+          "cases": [
+            {
+              "case": "sphere_packing",
+              "file": "results/cases/sphere_packing/switches/switches.json",
+              "status": "pass",
+              "proofs": 495,
+              "switch_rate": 0.1774143751569259,
+              "shuffle": 0.24019910333807834,
+              "ratio": 0.7386138111732107,
+              "p_less": 0.000999000999000999
+            },
+            {
+              "case": "pnt",
+              "file": "results/cases/pnt/switches/switches.json",
+              "status": "pass",
+              "proofs": 1311,
+              "switch_rate": 0.1731904064297449,
+              "shuffle": 0.25194138459121135,
+              "ratio": 0.6874234128337263,
+              "p_less": 0.000999000999000999
+            },
+            {
+              "case": "carleson",
+              "file": "results/cases/carleson/switches/switches.json",
+              "status": "pass",
+              "proofs": 1562,
+              "switch_rate": 0.16632448842743547,
+              "shuffle": 0.24880717468893732,
+              "ratio": 0.668487508993167,
+              "p_less": 0.000999000999000999
+            }
+          ]
+        },
+        {
+          "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "status": "pass",
+          "passing": 3,
+          "decided": 3,
+          "cases": [
+            {
+              "case": "sphere_packing",
+              "file": "results/ai_vs_human_nim/nvidia_nemotron-3.5-super-vl-120b-a12b/work/sphere_packing/report.json",
+              "status": "pass",
+              "proofs": 246,
+              "switch_rate": 0.18082457855004377,
+              "shuffle": 0.2252466971171946,
+              "ratio": 0.8027845951319843,
+              "p_less": 0.000999000999000999
+            },
+            {
+              "case": "pnt",
+              "file": "results/ai_vs_human_nim/nvidia_nemotron-3.5-super-vl-120b-a12b/work/pnt/report.json",
+              "status": "pass",
+              "proofs": 610,
+              "switch_rate": 0.19180212434546376,
+              "shuffle": 0.2526353071476325,
+              "ratio": 0.7592055382559032,
+              "p_less": 0.000999000999000999
+            },
+            {
+              "case": "carleson",
+              "file": "results/ai_vs_human_nim/nvidia_nemotron-3.5-super-vl-120b-a12b/work/carleson/report.json",
+              "status": "pass",
+              "proofs": 820,
+              "switch_rate": 0.1785556513151729,
+              "shuffle": 0.2403328168034569,
+              "ratio": 0.7429516022407997,
+              "p_less": 0.000999000999000999
+            }
+          ]
+        }
+      ],
+      "judges_passing": 2
+    },
+    {
+      "criterion": "ai_human",
+      "file": "results/ai_human/ai_human.json",
+      "rule": "length-adjusted AI \u2212 human ratio difference with a 95% two-level interval excluding 0, or a 90% interval inside \u00b1margin (equivalence); judged once per qualifying judge, passing when more than half pass (tie fails), rule of Dec 4 2026",
+      "status": "fail",
+      "provisional": false,
+      "source": "judge",
+      "ratio_difference": 0.03143761805209955,
+      "ci95": [
+        -0.0006313621891302299,
+        0.06537582604928427
+      ],
+      "ci90": [
+        0.004021256199128054,
+        0.060316205115599805
+      ],
+      "difference_found": false,
+      "equivalent": false,
+      "margin": 0.05,
+      "project_permutation_p": 0.06666666666666667,
+      "pairs": [],
+      "judges": [
+        {
+          "judge": "claude",
+          "file": "results/ai_human/ai_human.json",
+          "status": "fail",
+          "provisional": false,
+          "source": "judge",
+          "ratio_difference": 0.03143761805209955,
+          "ci95": [
+            -0.0006313621891302299,
+            0.06537582604928427
+          ],
+          "ci90": [
+            0.004021256199128054,
+            0.060316205115599805
+          ],
+          "difference_found": false,
+          "equivalent": false,
+          "margin": 0.05,
+          "project_permutation_p": 0.06666666666666667,
+          "pairs": []
+        },
+        {
+          "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "status": "fail",
+          "ratio_difference": 0.028438098411713297,
+          "ci95": [
+            -0.004858034853451911,
+            0.06421980533866242
+          ],
+          "ci90": [
+            0.001480439244006238,
+            0.05776288147076315
+          ],
+          "difference_found": false,
+          "equivalent": false,
+          "margin": 0.05,
+          "file": "results/ai_vs_human_nim/nvidia_nemotron-3.5-super-vl-120b-a12b/analysis/ai_cases.json",
+          "source": "judge",
+          "provisional": false,
+          "ai_projects": [
+            "navier_stokes",
+            "euler"
+          ],
+          "human_projects": [
+            "carleson",
+            "pnt",
+            "sphere_packing"
+          ],
+          "project_permutation_p": 0.2
+        }
+      ],
+      "judges_passing": 0
+    },
+    {
+      "criterion": "classifier_search",
+      "root": "results/mac_overnight_b64",
+      "provisional": false,
+      "rule": "classifier_l0.3 solves more minif2f problems than lm at the same budget: Holm-adjusted McNemar p < 0.05 and a positive paired difference",
+      "status": "fail",
+      "problems": 244,
+      "rate": 0.4098360655737705,
+      "rate_baseline": 0.4057377049180328,
+      "difference": 0.004098360655737705,
+      "ci95": [
+        0.0,
+        0.012295081967213115
+      ],
+      "p_mcnemar": 1.0,
+      "p_holm": 1.0,
+      "all_conditions": {
+        "area_l0.3": {
+          "diff": 0.00819672131147541,
+          "p_holm": 1.0
+        },
+        "classifier_l0.3": {
+          "diff": 0.004098360655737705,
+          "p_holm": 1.0
+        },
+        "random_l0.3": {
+          "diff": 0.004098360655737705,
+          "p_holm": 1.0
+        }
+      }
+    }
+  ],
+  "verdict": "ICLR 2027 workshop (analysis paper)",
+  "passing": 1,
+  "pending": 0,
+  "needed": 2,
+  "provisional_passes": [],
+  "still_possible": [
+    "ICLR 2027 workshop (analysis paper)"
+  ],
+  "judges": [
+    {
+      "judge": "claude",
+      "qualifies": true,
+      "reason": "Haiku and Sonnet (consensus), always counted"
+    },
+    {
+      "judge": "nim/minimaxai/minimax-m3.1-flash",
+      "slug": "minimaxai_minimax-m3.1-flash",
+      "qualifies": false,
+      "check": "fail",
+      "reason": "gold gap 0.097 (max 0.05), kappa vs consensus nan (min 0.6)"
+    },
+    {
+      "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+      "slug": "mistralai_mistral-large-4-1t-a52b",
+      "qualifies": false,
+      "check": "pass",
+      "reason": "gold gap -0.019 (max 0.05), kappa vs consensus nan (min 0.6); one measure missing"
+    },
+    {
+      "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "slug": "nvidia_nemotron-3.5-super-vl-120b-a12b",
+      "qualifies": true,
+      "check": "pass",
+      "reason": "gold gap 0.045 (max 0.05), kappa vs consensus 0.671 (min 0.6)"
+    },
+    {
+      "judge": "nim/stepfun-ai/step-5-preview",
+      "slug": "stepfun-ai_step-5-preview",
+      "qualifies": true,
+      "check": "pass",
+      "reason": "gold gap 0.000 (max 0.05), kappa vs consensus 0.847 (min 0.6)"
+    },
+    {
+      "judge": "nim/z-ai/glm-5.3-flash",
+      "slug": "z-ai_glm-5.3-flash",
+      "qualifies": true,
+      "check": "pass",
+      "reason": "gold gap -0.006 (max 0.05), kappa vs consensus 0.814 (min 0.6)"
+    }
+  ],
+  "judge_rule": {
+    "rule": "most",
+    "decided": "Dec 4 2026",
+    "nim_root": "ai_vs_human_nim",
+    "nim_extraction": "exact",
+    "note": "The Claude consensus counts as one judge; a NIM judge counts when it clears the third_judge bar with both measures. A judge with no labels for a criterion sits it out. Chosen after Nemotron's case and AI-vs-human results were on disk (AI side: Navier\u2013Stokes 0.83, Euler 0.85; human: Carleson 0.74, PNT+ 0.76, sphere packing 0.80; length-adjusted AI \u2212 human +0.028 [\u22120.005, +0.064]) and after the classifier search failed."
+  },
+  "third_judge": {
+    "max_gold_gap": 0.05,
+    "min_kappa": 0.6,
+    "nim_judge": "nim/z-ai/glm-5.3-flash",
+    "gold_problems_matched": 176,
+    "best_claude_gold_accuracy": 0.8295454545454546,
+    "nim_gold_accuracy": 0.8352272727272727,
+    "gold_gap": -0.005681818181818121,
+    "kappa_vs_consensus": 0.8136800614702415,
+    "status": "pass",
+    "complete": true,
+    "reason": "gold accuracy and consensus kappa"
+  }
+}

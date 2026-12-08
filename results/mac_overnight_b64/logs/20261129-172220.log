@@ -1,0 +1,60 @@
+17:22:20 plan full: minif2f, conditions: lm area_l0.3 random_l0.3, for up to 168 h. Log: results/mac_overnight_b64/logs/20261129-172220.log
+17:22:20 memory bounds: stops below MIN_FREE_GB=1 GB available, starts at RESUME_FREE_GB=3 GB
+17:22:20 One line per finished problem. Stops for runner jobs and low memory, then resumes on its own.
+17:22:20 Ctrl-C stops; rerun this command to resume. From another terminal: scripts/mac_overnight.sh --status
+17:22:20 guard: running .venv/bin/python -m markov_lean.search_eval --config configs/search_eval_mac_b64.yaml --out results/mac_overnight_b64 --benchmark minif2f --backend llama_cpp --model-path /Users/someshmohapatra/models/deepseek-prover-v1.5-rl_q4_k_m.gguf --workers 1 --condition lm --condition area_l0.3 --condition random_l0.3 --yes --no-parquet
+17:22:20 guard: memory bounds: stops below 1 GB available (lower bound), at critical pressure, on swap growth over 1.5 GB or a runner job; starts at 3 GB available (upper bound) and normal pressure
+17:22:20 guard: starting the job (available 7.3 GB, swap 2.4 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 704 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                    9   235       0.43     3.00 observed235
+minif2f    area_l0.3             9   235       0.41     3.00 observed235
+minif2f    random_l0.3          10   234       0.46     3.33 observed234
+
+28 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected     1.4 h   $   0.00
+  worst        9.4 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 168.00 h ($0.00).
+2026-11-29 17:30:52,596 [1/28] minif2f random_l0.3 seed0 induction_pprime_pdvdapowpma: failed (exhausted, 36 exp, 510s) | 0.14 h, $0.00 so far, ~3.8 h left
+2026-11-29 17:31:08,490 [2/28] minif2f lm seed0 mathd_algebra_432: solved (solved, 1 exp, 16s) | 0.15 h, $0.00 so far, ~1.9 h left
+2026-11-29 17:31:23,512 [3/28] minif2f area_l0.3 seed0 mathd_algebra_432: solved (solved, 1 exp, 15s) | 0.15 h, $0.00 so far, ~1.3 h left
+2026-11-29 17:31:38,503 [4/28] minif2f random_l0.3 seed0 mathd_algebra_432: solved (solved, 1 exp, 15s) | 0.15 h, $0.00 so far, ~0.9 h left
+2026-11-29 17:35:00,452 [5/28] minif2f lm seed0 mathd_numbertheory_296: failed (exhausted, 11 exp, 202s) | 0.21 h, $0.00 so far, ~1.0 h left
+2026-11-29 17:38:29,135 [6/28] minif2f area_l0.3 seed0 mathd_numbertheory_296: failed (exhausted, 11 exp, 209s) | 0.27 h, $0.00 so far, ~1.0 h left
+2026-11-29 17:41:50,629 [7/28] minif2f random_l0.3 seed0 mathd_numbertheory_296: failed (exhausted, 11 exp, 201s) | 0.32 h, $0.00 so far, ~1.0 h left
+2026-11-29 17:42:40,465 [8/28] minif2f lm seed0 mathd_algebra_76: solved (solved, 7 exp, 50s) | 0.34 h, $0.00 so far, ~0.8 h left
+2026-11-29 17:43:29,080 [9/28] minif2f area_l0.3 seed0 mathd_algebra_76: solved (solved, 7 exp, 49s) | 0.35 h, $0.00 so far, ~0.7 h left
+2026-11-29 17:44:17,411 [10/28] minif2f random_l0.3 seed0 mathd_algebra_76: solved (solved, 7 exp, 48s) | 0.37 h, $0.00 so far, ~0.7 h left
+2026-11-29 17:44:17,552 [11/28] minif2f lm seed0 mathd_algebra_215: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.37 h, $0.00 so far, ~0.6 h left
+2026-11-29 17:44:17,561 [12/28] minif2f area_l0.3 seed0 mathd_algebra_215: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.37 h, $0.00 so far, ~0.5 h left
+2026-11-29 17:44:17,570 [13/28] minif2f random_l0.3 seed0 mathd_algebra_215: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.37 h, $0.00 so far, ~0.4 h left
+2026-11-29 17:44:42,769 [14/28] minif2f lm seed0 mathd_algebra_296: solved (solved, 1 exp, 25s) | 0.37 h, $0.00 so far, ~0.4 h left
+2026-11-29 17:45:07,027 [15/28] minif2f area_l0.3 seed0 mathd_algebra_296: solved (solved, 1 exp, 24s) | 0.38 h, $0.00 so far, ~0.3 h left
+2026-11-29 17:45:31,264 [16/28] minif2f random_l0.3 seed0 mathd_algebra_296: solved (solved, 1 exp, 24s) | 0.39 h, $0.00 so far, ~0.3 h left
+2026-11-29 17:45:56,484 [17/28] minif2f lm seed0 amc12b_2002_p2: solved (solved, 2 exp, 25s) | 0.39 h, $0.00 so far, ~0.3 h left
+2026-11-29 17:46:20,860 [18/28] minif2f area_l0.3 seed0 amc12b_2002_p2: solved (solved, 2 exp, 24s) | 0.40 h, $0.00 so far, ~0.2 h left
+2026-11-29 17:46:45,177 [19/28] minif2f random_l0.3 seed0 amc12b_2002_p2: solved (solved, 2 exp, 24s) | 0.41 h, $0.00 so far, ~0.2 h left
+2026-11-29 17:46:56,662 [20/28] minif2f lm seed0 imo_1977_p6: failed (exhausted, 2 exp, 11s) | 0.41 h, $0.00 so far, ~0.2 h left
+2026-11-29 17:47:07,486 [21/28] minif2f area_l0.3 seed0 imo_1977_p6: failed (exhausted, 2 exp, 11s) | 0.41 h, $0.00 so far, ~0.1 h left
+2026-11-29 17:47:18,294 [22/28] minif2f random_l0.3 seed0 imo_1977_p6: failed (exhausted, 2 exp, 11s) | 0.42 h, $0.00 so far, ~0.1 h left
+2026-11-29 17:57:07,845 [23/28] minif2f lm seed0 aime_1988_p8: failed (budget, 64 exp, 590s) | 0.58 h, $0.00 so far, ~0.1 h left
+2026-11-29 18:06:14,813 [24/28] minif2f area_l0.3 seed0 aime_1988_p8: failed (budget, 64 exp, 547s) | 0.73 h, $0.00 so far, ~0.1 h left
+2026-11-29 18:15:54,508 [25/28] minif2f random_l0.3 seed0 aime_1988_p8: failed (budget, 64 exp, 580s) | 0.89 h, $0.00 so far, ~0.1 h left
+2026-11-29 18:16:21,371 [26/28] minif2f lm seed0 mathd_numbertheory_299: solved (solved, 1 exp, 27s) | 0.90 h, $0.00 so far, ~0.1 h left
+2026-11-29 18:16:47,338 [27/28] minif2f area_l0.3 seed0 mathd_numbertheory_299: solved (solved, 1 exp, 26s) | 0.91 h, $0.00 so far, ~0.0 h left
+2026-11-29 18:17:13,256 [28/28] minif2f random_l0.3 seed0 mathd_numbertheory_299: solved (solved, 1 exp, 26s) | 0.91 h, $0.00 so far, ~0.0 h left
+2026-11-29 18:17:13,256 local prover: 303 requests, 2424 samples, 54822 tokens generated, 3105.9 s (17.7 tok/s)
+ran 28 problem runs, solved 15, errors 0
+Report: markov-lean search-report --runs results/mac_overnight_b64
+18:17:14 guard: the job finished.
+18:17:14 rebuilding the trace Parquet files and writing the report
+results/mac_overnight_b64/report/report.md
+Local runs: a quantized prover (deepseek-prover-v1.5-rl_q4_k_m.gguf) run by llama.cpp on one machine with a small budget (64 expansions, 1200 s per problem). Pass rates are not comparable with the vLLM runs on EC2 or with published numbers; only the paired comparisons between conditions within these runs are meaningful.
+benchmark   condition  n_problems  n_seeds  pass@1  pass@1_lo  pass@1_hi
+  minif2f          lm         244        1    40.6       34.4       46.7
+  minif2f   area_l0.3         244        1    41.4       35.2       47.5
+  minif2f random_l0.3         244        1    41.0       34.8       47.1
+  lm              244 problems done,   99 solved
+  area_l0.3       244 problems done,  101 solved
+  random_l0.3     244 problems done,  100 solved
+18:17:17 Report: results/mac_overnight_b64/report/report.md. Rerun this command to go on with any problems left.

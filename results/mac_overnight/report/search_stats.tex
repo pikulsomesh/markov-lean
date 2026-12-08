@@ -1,0 +1,14 @@
+% Local runs: a quantized prover (deepseek-prover-v1.5-rl_q4_k_m.gguf) run by llama.cpp on one machine with a small budget (12 expansions, 180 s per problem). Pass rates are not comparable with the vLLM runs on EC2 or with published numbers; only the paired comparisons between conditions within these runs are meaningful.
+\begin{tabular}{llcccccc}
+\toprule
+Benchmark & Condition & Solved (\%) & Length & Exp.\ to solve & Nodes/run & Budget stops (\%) & Exp.\ ratio \\
+\midrule
+miniF2F & lm & 39.8 & 3 [1, 4] & 3 & 9.9 & 29.5 & -- \\
+ & area\_l0.3 & 39.3 & 2 [1, 4] & 3 & 10.2 & 29.9 & 1.00 [0.99, 1.02] \\
+ & random\_l0.3 & 39.3 & 2 [1, 4] & 3 & 10.1 & 29.9 & 1.00 [0.98, 1.03] \\
+\midrule
+PutnamBench & lm & 1.3 & 6 [5, 8] & 6 & 7.4 & 32.0 & -- \\
+ & area\_l0.3 & 1.3 & 6 [5, 8] & 6 & 7.5 & 31.3 & 1.00 [1.00, 1.00] \\
+ & random\_l0.3 & 1.3 & 6 [5, 8] & 6 & 7.6 & 31.3 & 1.00 [1.00, 1.00] \\
+\bottomrule
+\end{tabular}

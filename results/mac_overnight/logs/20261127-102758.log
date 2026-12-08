@@ -1,0 +1,98 @@
+10:27:58 plan full: putnam, conditions: lm area_l0.3 random_l0.3, for up to 48 h. Log: results/mac_overnight/logs/20261127-102758.log
+10:27:58 One line per finished problem. Stops for runner jobs and low memory, then resumes on its own.
+10:27:58 Ctrl-C stops; rerun this command to resume. From another terminal: scripts/mac_overnight.sh --status
+10:27:58 guard: running .venv/bin/python -m markov_lean.search_eval --config configs/search_eval_mac_overnight.yaml --out results/mac_overnight --benchmark putnam --backend llama_cpp --model-path /Users/someshmohapatra/models/deepseek-prover-v1.5-rl_q4_k_m.gguf --workers 1 --condition lm --condition area_l0.3 --condition random_l0.3 --limit 150 --yes --no-parquet
+10:27:58 guard: starting the job (available 6.8 GB, swap 0.0 GB, pressure normal, runner job none)
+Problems: putnam 150 | seeds [0] | budget {'max_expansions': 12, 'wall_time': 180, 'max_depth': 16} | 385 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+putnam     lm                   21   129       0.42     1.05 observed129
+putnam     area_l0.3            22   128       0.42     1.10 observed128
+putnam     random_l0.3          22   128       0.43     1.10 observed128
+
+65 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected     1.4 h   $   0.00
+  worst        3.4 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 48.00 h ($0.00).
+2026-11-27 10:31:15,220 [1/65] putnam area_l0.3 seed0 putnam_1968_a4: failed (wall_time, 3 exp, 194s) | 0.05 h, $0.00 so far, ~3.5 h left
+2026-11-27 10:33:44,370 [2/65] putnam random_l0.3 seed0 putnam_1968_a4: failed (budget, 12 exp, 149s) | 0.10 h, $0.00 so far, ~3.0 h left
+2026-11-27 10:35:52,857 [3/65] putnam lm seed0 putnam_2018_b3: failed (budget, 12 exp, 128s) | 0.13 h, $0.00 so far, ~2.7 h left
+2026-11-27 10:37:52,832 [4/65] putnam area_l0.3 seed0 putnam_2018_b3: failed (budget, 12 exp, 120s) | 0.16 h, $0.00 so far, ~2.5 h left
+2026-11-27 10:39:53,251 [5/65] putnam random_l0.3 seed0 putnam_2018_b3: failed (budget, 12 exp, 120s) | 0.20 h, $0.00 so far, ~2.4 h left
+2026-11-27 10:40:39,148 [6/65] putnam lm seed0 putnam_1985_a3: failed (exhausted, 1 exp, 46s) | 0.21 h, $0.00 so far, ~2.1 h left
+2026-11-27 10:41:22,141 [7/65] putnam area_l0.3 seed0 putnam_1985_a3: failed (exhausted, 1 exp, 43s) | 0.22 h, $0.00 so far, ~1.8 h left
+2026-11-27 10:42:05,140 [8/65] putnam random_l0.3 seed0 putnam_1985_a3: failed (exhausted, 1 exp, 43s) | 0.23 h, $0.00 so far, ~1.7 h left
+2026-11-27 10:42:35,840 [9/65] putnam lm seed0 putnam_1965_b5: failed (exhausted, 1 exp, 31s) | 0.24 h, $0.00 so far, ~1.5 h left
+2026-11-27 10:43:03,888 [10/65] putnam area_l0.3 seed0 putnam_1965_b5: failed (exhausted, 1 exp, 28s) | 0.25 h, $0.00 so far, ~1.4 h left
+2026-11-27 10:43:31,927 [11/65] putnam random_l0.3 seed0 putnam_1965_b5: failed (exhausted, 1 exp, 28s) | 0.26 h, $0.00 so far, ~1.3 h left
+2026-11-27 10:43:51,977 [12/65] putnam lm seed0 putnam_2007_a4: failed (exhausted, 1 exp, 20s) | 0.26 h, $0.00 so far, ~1.2 h left
+2026-11-27 10:44:09,362 [13/65] putnam area_l0.3 seed0 putnam_2007_a4: failed (exhausted, 1 exp, 17s) | 0.27 h, $0.00 so far, ~1.1 h left
+2026-11-27 10:44:26,730 [14/65] putnam random_l0.3 seed0 putnam_2007_a4: failed (exhausted, 1 exp, 17s) | 0.27 h, $0.00 so far, ~1.0 h left
+2026-11-27 10:44:54,988 [15/65] putnam lm seed0 putnam_1993_b6: failed (exhausted, 1 exp, 28s) | 0.28 h, $0.00 so far, ~0.9 h left
+2026-11-27 10:45:18,769 [16/65] putnam area_l0.3 seed0 putnam_1993_b6: failed (exhausted, 1 exp, 24s) | 0.29 h, $0.00 so far, ~0.9 h left
+2026-11-27 10:45:42,298 [17/65] putnam random_l0.3 seed0 putnam_1993_b6: failed (exhausted, 1 exp, 24s) | 0.30 h, $0.00 so far, ~0.8 h left
+2026-11-27 10:48:33,878 [18/65] putnam lm seed0 putnam_1995_b3: failed (budget, 12 exp, 172s) | 0.34 h, $0.00 so far, ~0.9 h left
+2026-11-27 10:51:23,056 [19/65] putnam area_l0.3 seed0 putnam_1995_b3: failed (budget, 12 exp, 169s) | 0.39 h, $0.00 so far, ~0.9 h left
+2026-11-27 10:54:13,022 [20/65] putnam random_l0.3 seed0 putnam_1995_b3: failed (budget, 12 exp, 170s) | 0.44 h, $0.00 so far, ~1.0 h left
+2026-11-27 10:54:54,658 [21/65] putnam lm seed0 putnam_2020_a5: failed (exhausted, 1 exp, 42s) | 0.45 h, $0.00 so far, ~0.9 h left
+2026-11-27 10:55:34,206 [22/65] putnam area_l0.3 seed0 putnam_2020_a5: failed (exhausted, 1 exp, 40s) | 0.46 h, $0.00 so far, ~0.9 h left
+2026-11-27 10:56:13,821 [23/65] putnam random_l0.3 seed0 putnam_2020_a5: failed (exhausted, 1 exp, 40s) | 0.47 h, $0.00 so far, ~0.9 h left
+2026-11-27 10:57:12,541 [24/65] putnam lm seed0 putnam_1970_a3: failed (exhausted, 2 exp, 59s) | 0.49 h, $0.00 so far, ~0.8 h left
+2026-11-27 10:58:08,147 [25/65] putnam area_l0.3 seed0 putnam_1970_a3: failed (exhausted, 2 exp, 56s) | 0.50 h, $0.00 so far, ~0.8 h left
+2026-11-27 10:59:03,738 [26/65] putnam random_l0.3 seed0 putnam_1970_a3: failed (exhausted, 2 exp, 56s) | 0.52 h, $0.00 so far, ~0.8 h left
+2026-11-27 10:59:08,734 [27/65] putnam lm seed0 putnam_2001_a3: failed (exhausted, 1 exp, 5s) | 0.52 h, $0.00 so far, ~0.7 h left
+2026-11-27 10:59:11,275 [28/65] putnam area_l0.3 seed0 putnam_2001_a3: failed (exhausted, 1 exp, 3s) | 0.52 h, $0.00 so far, ~0.7 h left
+2026-11-27 10:59:13,810 [29/65] putnam random_l0.3 seed0 putnam_2001_a3: failed (exhausted, 1 exp, 3s) | 0.52 h, $0.00 so far, ~0.6 h left
+2026-11-27 11:01:47,997 [30/65] putnam lm seed0 putnam_2003_a2: failed (budget, 12 exp, 154s) | 0.56 h, $0.00 so far, ~0.7 h left
+2026-11-27 11:04:09,067 [31/65] putnam area_l0.3 seed0 putnam_2003_a2: failed (budget, 12 exp, 141s) | 0.60 h, $0.00 so far, ~0.7 h left
+2026-11-27 11:06:21,878 [32/65] putnam random_l0.3 seed0 putnam_2003_a2: failed (budget, 12 exp, 133s) | 0.64 h, $0.00 so far, ~0.7 h left
+2026-11-27 11:06:32,886 [33/65] putnam lm seed0 putnam_2022_b3: failed (exhausted, 1 exp, 11s) | 0.64 h, $0.00 so far, ~0.6 h left
+2026-11-27 11:06:41,387 [34/65] putnam area_l0.3 seed0 putnam_2022_b3: failed (exhausted, 1 exp, 8s) | 0.64 h, $0.00 so far, ~0.6 h left
+2026-11-27 11:06:49,877 [35/65] putnam random_l0.3 seed0 putnam_2022_b3: failed (exhausted, 1 exp, 8s) | 0.65 h, $0.00 so far, ~0.6 h left
+2026-11-27 11:07:26,276 [36/65] putnam lm seed0 putnam_2003_a1: failed (exhausted, 1 exp, 36s) | 0.66 h, $0.00 so far, ~0.5 h left
+2026-11-27 11:08:00,029 [37/65] putnam area_l0.3 seed0 putnam_2003_a1: failed (exhausted, 1 exp, 34s) | 0.67 h, $0.00 so far, ~0.5 h left
+2026-11-27 11:08:32,106 [38/65] putnam random_l0.3 seed0 putnam_2003_a1: failed (exhausted, 1 exp, 32s) | 0.68 h, $0.00 so far, ~0.5 h left
+2026-11-27 11:08:59,115 [39/65] putnam lm seed0 putnam_1989_b4: failed (exhausted, 1 exp, 27s) | 0.68 h, $0.00 so far, ~0.5 h left
+2026-11-27 11:09:24,378 [40/65] putnam area_l0.3 seed0 putnam_1989_b4: failed (exhausted, 1 exp, 25s) | 0.69 h, $0.00 so far, ~0.4 h left
+2026-11-27 11:09:49,634 [41/65] putnam random_l0.3 seed0 putnam_1989_b4: failed (exhausted, 1 exp, 25s) | 0.70 h, $0.00 so far, ~0.4 h left
+2026-11-27 11:12:52,344 [42/65] putnam lm seed0 putnam_1972_b3: failed (wall_time, 10 exp, 183s) | 0.75 h, $0.00 so far, ~0.4 h left
+2026-11-27 11:15:53,853 [43/65] putnam area_l0.3 seed0 putnam_1972_b3: failed (wall_time, 10 exp, 182s) | 0.80 h, $0.00 so far, ~0.4 h left
+2026-11-27 11:18:54,693 [44/65] putnam random_l0.3 seed0 putnam_1972_b3: failed (wall_time, 10 exp, 181s) | 0.85 h, $0.00 so far, ~0.4 h left
+2026-11-27 11:18:55,387 [45/65] putnam lm seed0 putnam_1968_a6: failed (statement error: statement does not elaborate: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'AddMonoidAlgebra.ring', which is 'noncomputable', 0 exp, 1s) | 0.85 h, $0.00 so far, ~0.4 h left
+2026-11-27 11:18:55,678 [46/65] putnam area_l0.3 seed0 putnam_1968_a6: failed (statement error: statement does not elaborate: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'AddMonoidAlgebra.ring', which is 'noncomputable', 0 exp, 0s) | 0.85 h, $0.00 so far, ~0.4 h left
+2026-11-27 11:18:55,956 [47/65] putnam random_l0.3 seed0 putnam_1968_a6: failed (statement error: statement does not elaborate: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'AddMonoidAlgebra.ring', which is 'noncomputable', 0 exp, 0s) | 0.85 h, $0.00 so far, ~0.3 h left
+2026-11-27 11:21:59,665 [48/65] putnam lm seed0 putnam_1980_a2: failed (budget, 12 exp, 184s) | 0.90 h, $0.00 so far, ~0.3 h left
+2026-11-27 11:24:57,315 [49/65] putnam area_l0.3 seed0 putnam_1980_a2: failed (budget, 12 exp, 178s) | 0.95 h, $0.00 so far, ~0.3 h left
+2026-11-27 11:28:08,308 [50/65] putnam random_l0.3 seed0 putnam_1980_a2: failed (budget, 12 exp, 191s) | 1.00 h, $0.00 so far, ~0.3 h left
+2026-11-27 11:28:26,835 [51/65] putnam lm seed0 putnam_1963_a2: failed (exhausted, 2 exp, 19s) | 1.01 h, $0.00 so far, ~0.3 h left
+2026-11-27 11:28:44,012 [52/65] putnam area_l0.3 seed0 putnam_1963_a2: failed (exhausted, 2 exp, 17s) | 1.01 h, $0.00 so far, ~0.3 h left
+2026-11-27 11:29:01,326 [53/65] putnam random_l0.3 seed0 putnam_1963_a2: failed (exhausted, 2 exp, 17s) | 1.02 h, $0.00 so far, ~0.2 h left
+2026-11-27 11:29:40,063 [54/65] putnam lm seed0 putnam_1982_b3: failed (exhausted, 1 exp, 39s) | 1.03 h, $0.00 so far, ~0.2 h left
+2026-11-27 11:30:16,389 [55/65] putnam area_l0.3 seed0 putnam_1982_b3: failed (exhausted, 1 exp, 36s) | 1.04 h, $0.00 so far, ~0.2 h left
+2026-11-27 11:30:52,598 [56/65] putnam random_l0.3 seed0 putnam_1982_b3: failed (exhausted, 1 exp, 36s) | 1.05 h, $0.00 so far, ~0.2 h left
+2026-11-27 11:31:14,672 [57/65] putnam lm seed0 putnam_1997_a5: failed (exhausted, 1 exp, 22s) | 1.05 h, $0.00 so far, ~0.1 h left
+2026-11-27 11:31:34,893 [58/65] putnam area_l0.3 seed0 putnam_1997_a5: failed (exhausted, 1 exp, 20s) | 1.06 h, $0.00 so far, ~0.1 h left
+2026-11-27 11:31:55,115 [59/65] putnam random_l0.3 seed0 putnam_1997_a5: failed (exhausted, 1 exp, 20s) | 1.07 h, $0.00 so far, ~0.1 h left
+2026-11-27 11:32:53,217 [60/65] putnam lm seed0 putnam_2008_a6: failed (budget, 12 exp, 58s) | 1.08 h, $0.00 so far, ~0.1 h left
+2026-11-27 11:33:49,740 [61/65] putnam area_l0.3 seed0 putnam_2008_a6: failed (budget, 12 exp, 57s) | 1.10 h, $0.00 so far, ~0.1 h left
+2026-11-27 11:34:46,262 [62/65] putnam random_l0.3 seed0 putnam_2008_a6: failed (budget, 12 exp, 57s) | 1.11 h, $0.00 so far, ~0.1 h left
+2026-11-27 11:36:37,391 [63/65] putnam lm seed0 putnam_2015_a6: failed (budget, 12 exp, 111s) | 1.14 h, $0.00 so far, ~0.0 h left
+2026-11-27 11:38:28,341 [64/65] putnam area_l0.3 seed0 putnam_2015_a6: failed (budget, 12 exp, 111s) | 1.17 h, $0.00 so far, ~0.0 h left
+2026-11-27 11:40:17,363 [65/65] putnam random_l0.3 seed0 putnam_2015_a6: failed (budget, 12 exp, 109s) | 1.20 h, $0.00 so far, ~0.0 h left
+2026-11-27 11:40:17,363 local prover: 306 requests, 2448 samples, 72048 tokens generated, 4090.7 s (17.6 tok/s)
+ran 65 problem runs, solved 0, errors 0
+Report: markov-lean search-report --runs results/mac_overnight
+11:40:26 guard: the job finished.
+11:40:26 rebuilding the trace Parquet files and writing the report
+results/mac_overnight/report/report.md
+Local runs: a quantized prover (deepseek-prover-v1.5-rl_q4_k_m.gguf) run by llama.cpp on one machine with a small budget (12 expansions, 180 s per problem). Pass rates are not comparable with the vLLM runs on EC2 or with published numbers; only the paired comparisons between conditions within these runs are meaningful.
+benchmark   condition  n_problems  n_seeds  pass@1  pass@1_lo  pass@1_hi
+  minif2f          lm         244        1    39.8       33.6       45.9
+  minif2f   area_l0.3         244        1    39.3       33.2       45.5
+  minif2f random_l0.3         244        1    39.3       33.2       45.5
+   putnam          lm         150        1     1.3        0.0        3.3
+   putnam   area_l0.3         150        1     1.3        0.0        3.3
+   putnam random_l0.3         150        1     1.3        0.0        3.3
+  lm              150 problems done,    2 solved
+  area_l0.3       150 problems done,    2 solved
+  random_l0.3     150 problems done,    2 solved
+11:40:28 Report: results/mac_overnight/report/report.md. Rerun this command to go on with any problems left.

@@ -1,0 +1,426 @@
+
+===== 2026-11-30 09:29 attempt 1: miniF2F search at 64 expansions, classifier area prior (pairs with minif2f_b64) =====
+$ ${PY:-.venv/bin/python} -m markov_lean.classifier_prior train --if-missing --labels results/pilot3/judge/labels.parquet --steps results/pilot3/judge/sample_steps.parquet --out results/pilot3/classifier_prior && bash scripts/mac_overnight.sh
+91,178 labelled steps, 7,926 proofs, 2,133 files, 36 areas
+grouped 5-fold cross-validation (svc)
+  fold 1/5: accuracy 0.738
+  fold 2/5: accuracy 0.724
+  fold 3/5: accuracy 0.764
+  fold 4/5: accuracy 0.737
+  fold 5/5: accuracy 0.748
+  accuracy 0.742 (majority 0.121), macro F1 0.476 (31s)
+wrote results/pilot3/classifier_prior/classifier_prior.pkl and results/pilot3/classifier_prior/classifier_report.json (41s)
+09:29:51 plan full: minif2f, conditions: classifier_l0.3, for up to 96 h. Log: results/mac_overnight_b64/logs/20261130-092951.log
+09:29:51 memory bounds: stops below MIN_FREE_GB=1 GB available, starts at RESUME_FREE_GB=3 GB
+09:29:51 One line per finished problem. Stops for runner jobs and low memory, then resumes on its own.
+09:29:51 Ctrl-C stops; rerun this command to resume. From another terminal: scripts/mac_overnight.sh --status
+09:29:51 guard: running .venv/bin/python -m markov_lean.search_eval --config configs/search_eval_mac_classifier.yaml --out results/mac_overnight_b64 --benchmark minif2f --backend llama_cpp --model-path /Users/someshmohapatra/models/deepseek-prover-v1.5-rl_q4_k_m.gguf --workers 1 --condition classifier_l0.3 --yes --no-parquet
+09:29:51 guard: memory bounds: stops below 1 GB available (lower bound), at critical pressure, on swap growth over 1.5 GB or a runner job; starts at 3 GB available (upper bound) and normal pressure
+09:29:51 guard: starting the job (available 3.1 GB, swap 1.7 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 0 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    classifier_l0.3     244     0      29.28    81.33 guess     
+
+244 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    29.4 h   $   0.00
+  worst       81.4 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 96.00 h ($0.00).
+09:30:04 guard: stopping the job: swap grew by 1.6 GB (available 1.9 GB, swap 3.3 GB, pressure normal, runner job none)
+2026-11-30 09:30:04,735 interrupted: finished problems are saved, rerun to resume
+ran 0 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+09:30:05 guard: job stopped; its finished work is saved. It starts again when there is room.
+09:32:06 guard: starting the job (available 3.7 GB, swap 3.3 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 0 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    classifier_l0.3     244     0      29.28    81.33 guess     
+
+244 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    29.4 h   $   0.00
+  worst       81.4 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 95.96 h ($0.00).
+09:32:16 guard: stopping the job: only 0.5 GB available (available 0.5 GB, swap 4.2 GB, pressure warn, runner job none)
+2026-11-30 09:32:16,664 interrupted: finished problems are saved, rerun to resume
+ran 0 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+09:32:17 guard: job stopped; its finished work is saved. It starts again when there is room.
+09:34:17 guard: starting the job (available 8.9 GB, swap 4.2 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 0 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    classifier_l0.3     244     0      29.28    81.33 guess     
+
+244 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    29.4 h   $   0.00
+  worst       81.4 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 95.93 h ($0.00).
+2026-11-30 09:35:47,661 [1/244] minif2f classifier_l0.3 seed0 mathd_numbertheory_320: solved (solved, 5 exp, 87s) | 0.02 h, $0.00 so far, ~5.9 h left
+2026-11-30 09:36:11,282 [2/244] minif2f classifier_l0.3 seed0 mathd_algebra_419: solved (solved, 2 exp, 24s) | 0.03 h, $0.00 so far, ~3.7 h left
+2026-11-30 09:51:41,518 [3/244] minif2f classifier_l0.3 seed0 algebra_amgm_sumasqdivbgeqsuma: failed (budget, 64 exp, 930s) | 0.29 h, $0.00 so far, ~23.2 h left
+2026-11-30 09:52:12,746 [4/244] minif2f classifier_l0.3 seed0 imo_1964_p2: solved (solved, 1 exp, 31s) | 0.30 h, $0.00 so far, ~17.9 h left
+2026-11-30 09:53:37,208 [5/244] minif2f classifier_l0.3 seed0 amc12b_2021_p4: failed (exhausted, 8 exp, 84s) | 0.32 h, $0.00 so far, ~15.4 h left
+2026-11-30 09:54:44,114 [6/244] minif2f classifier_l0.3 seed0 amc12b_2020_p6: solved (solved, 12 exp, 67s) | 0.34 h, $0.00 so far, ~13.5 h left
+2026-11-30 09:54:53,538 [7/244] minif2f classifier_l0.3 seed0 mathd_algebra_188: solved (solved, 1 exp, 9s) | 0.34 h, $0.00 so far, ~11.6 h left
+2026-11-30 09:54:53,623 [8/244] minif2f classifier_l0.3 seed0 mathd_numbertheory_343: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.34 h, $0.00 so far, ~10.1 h left
+2026-11-30 09:55:10,137 [9/244] minif2f classifier_l0.3 seed0 mathd_algebra_171: solved (solved, 2 exp, 17s) | 0.35 h, $0.00 so far, ~9.1 h left
+2026-11-30 10:03:17,214 [10/244] minif2f classifier_l0.3 seed0 imo_2019_p1: failed (budget, 64 exp, 487s) | 0.48 h, $0.00 so far, ~11.3 h left
+2026-11-30 10:12:36,147 [11/244] minif2f classifier_l0.3 seed0 mathd_numbertheory_277: failed (budget, 64 exp, 559s) | 0.64 h, $0.00 so far, ~13.5 h left
+2026-11-30 10:12:39,443 [12/244] minif2f classifier_l0.3 seed0 induction_12dvd4expnp1p20: failed (exhausted, 1 exp, 3s) | 0.64 h, $0.00 so far, ~12.4 h left
+2026-11-30 10:14:12,264 [13/244] minif2f classifier_l0.3 seed0 mathd_algebra_598: failed (exhausted, 11 exp, 93s) | 0.66 h, $0.00 so far, ~11.8 h left
+2026-11-30 10:14:47,732 [14/244] minif2f classifier_l0.3 seed0 aime_1989_p8: solved (solved, 4 exp, 35s) | 0.67 h, $0.00 so far, ~11.1 h left
+2026-11-30 10:14:47,772 [15/244] minif2f classifier_l0.3 seed0 amc12a_2020_p25: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.67 h, $0.00 so far, ~10.3 h left
+2026-11-30 10:15:02,408 [16/244] minif2f classifier_l0.3 seed0 mathd_algebra_304: solved (solved, 1 exp, 15s) | 0.68 h, $0.00 so far, ~9.7 h left
+2026-11-30 10:18:12,153 [17/244] minif2f classifier_l0.3 seed0 mathd_numbertheory_618: failed (exhausted, 39 exp, 190s) | 0.73 h, $0.00 so far, ~9.8 h left
+2026-11-30 10:19:04,383 [18/244] minif2f classifier_l0.3 seed0 mathd_numbertheory_247: solved (solved, 7 exp, 52s) | 0.75 h, $0.00 so far, ~9.4 h left
+2026-11-30 10:19:23,706 [19/244] minif2f classifier_l0.3 seed0 mathd_algebra_756: failed (exhausted, 1 exp, 19s) | 0.75 h, $0.00 so far, ~8.9 h left
+2026-11-30 10:19:23,714 [20/244] minif2f classifier_l0.3 seed0 induction_sumkexp3eqsumksq: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.75 h, $0.00 so far, ~8.4 h left
+2026-11-30 10:25:46,214 [21/244] minif2f classifier_l0.3 seed0 aime_1990_p15: failed (exhausted, 35 exp, 382s) | 0.86 h, $0.00 so far, ~9.1 h left
+2026-11-30 10:26:07,895 [22/244] minif2f classifier_l0.3 seed0 mathd_numbertheory_345: solved (solved, 1 exp, 22s) | 0.86 h, $0.00 so far, ~8.7 h left
+2026-11-30 10:26:33,684 [23/244] minif2f classifier_l0.3 seed0 mathd_algebra_137: solved (solved, 5 exp, 26s) | 0.87 h, $0.00 so far, ~8.4 h left
+2026-11-30 10:47:17,605 [24/244] minif2f classifier_l0.3 seed0 numbertheory_x5neqy2p4: failed (wall_time, 60 exp, 1244s) | 1.22 h, $0.00 so far, ~11.1 h left
+2026-11-30 10:47:44,595 [25/244] minif2f classifier_l0.3 seed0 amc12b_2021_p9: failed (exhausted, 5 exp, 27s) | 1.22 h, $0.00 so far, ~10.7 h left
+2026-11-30 10:49:17,057 [26/244] minif2f classifier_l0.3 seed0 numbertheory_3pow2pownm1mod2pownp3eq2pownp2: failed (exhausted, 10 exp, 92s) | 1.25 h, $0.00 so far, ~10.5 h left
+
+===== 2026-12-03 21:31 attempt 2: miniF2F search at 64 expansions, classifier area prior (pairs with minif2f_b64) =====
+$ ${PY:-.venv/bin/python} -m markov_lean.classifier_prior train --if-missing --labels results/pilot3/judge/labels.parquet --steps results/pilot3/judge/sample_steps.parquet --out results/pilot3/classifier_prior && bash scripts/mac_overnight.sh
+results/pilot3/classifier_prior/classifier_prior.pkl exists; not training again
+21:31:24 plan full: minif2f, conditions: classifier_l0.3, for up to 96 h. Log: results/mac_overnight_b64/logs/20261203-213124.log
+21:31:24 memory bounds: stops below MIN_FREE_GB=1 GB available, starts at RESUME_FREE_GB=3 GB
+21:31:24 One line per finished problem. Stops for runner jobs and low memory, then resumes on its own.
+21:31:24 Ctrl-C stops; rerun this command to resume. From another terminal: scripts/mac_overnight.sh --status
+21:31:25 guard: running .venv/bin/python -m markov_lean.search_eval --config configs/search_eval_mac_classifier.yaml --out results/mac_overnight_b64 --benchmark minif2f --backend llama_cpp --model-path /Users/someshmohapatra/models/deepseek-prover-v1.5-rl_q4_k_m.gguf --workers 1 --condition classifier_l0.3 --yes --no-parquet
+21:31:25 guard: memory bounds: stops below 1 GB available (lower bound), at critical pressure, on swap growth over 1.5 GB or a runner job; starts at 3 GB available (upper bound) and normal pressure
+21:31:25 guard: waiting: a GitHub runner job is running (available 5.3 GB, swap 0.0 GB, pressure normal, runner job running)
+21:41:19 guard: starting the job (available 7.2 GB, swap 0.0 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 26 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    classifier_l0.3     218    26      10.47    72.67 observed26
+
+218 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    10.6 h   $   0.00
+  worst       72.8 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 95.83 h ($0.00).
+2026-12-03 21:50:35,424 [1/218] minif2f classifier_l0.3 seed0 mathd_algebra_288: solved (solved, 33 exp, 550s) | 0.15 h, $0.00 so far, ~33.4 h left
+2026-12-03 21:50:59,700 [2/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_254: solved (solved, 1 exp, 24s) | 0.16 h, $0.00 so far, ~17.4 h left
+2026-12-03 21:51:23,191 [3/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_430: failed (exhausted, 1 exp, 23s) | 0.17 h, $0.00 so far, ~12.0 h left
+2026-12-03 21:53:52,685 [4/218] minif2f classifier_l0.3 seed0 mathd_algebra_452: failed (exhausted, 22 exp, 149s) | 0.21 h, $0.00 so far, ~11.2 h left
+2026-12-03 21:54:15,436 [5/218] minif2f classifier_l0.3 seed0 mathd_algebra_398: solved (solved, 3 exp, 23s) | 0.22 h, $0.00 so far, ~9.2 h left
+2026-12-03 22:07:48,844 [6/218] minif2f classifier_l0.3 seed0 amc12a_2021_p22: failed (budget, 64 exp, 813s) | 0.44 h, $0.00 so far, ~15.6 h left
+2026-12-03 22:11:57,059 [7/218] minif2f classifier_l0.3 seed0 numbertheory_notequiv2i2jasqbsqdiv8: solved (solved, 44 exp, 248s) | 0.51 h, $0.00 so far, ~15.4 h left
+2026-12-03 22:24:41,817 [8/218] minif2f classifier_l0.3 seed0 imo_2001_p6: failed (budget, 64 exp, 765s) | 0.72 h, $0.00 so far, ~19.0 h left
+2026-12-03 22:28:04,489 [9/218] minif2f classifier_l0.3 seed0 amc12a_2021_p8: failed (exhausted, 15 exp, 203s) | 0.78 h, $0.00 so far, ~18.1 h left
+2026-12-03 22:28:36,194 [10/218] minif2f classifier_l0.3 seed0 mathd_algebra_400: solved (solved, 4 exp, 32s) | 0.79 h, $0.00 so far, ~16.4 h left
+2026-12-03 22:29:00,080 [11/218] minif2f classifier_l0.3 seed0 algebra_apbpceq2_abpbcpcaeq1_aleq1on3anbleq1ancleq4on3: solved (solved, 1 exp, 24s) | 0.79 h, $0.00 so far, ~14.9 h left
+2026-12-03 22:29:00,204 [12/218] minif2f classifier_l0.3 seed0 induction_pord1p1on2powklt5on2: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.79 h, $0.00 so far, ~13.6 h left
+2026-12-03 22:32:49,650 [13/218] minif2f classifier_l0.3 seed0 amc12b_2021_p3: failed (exhausted, 44 exp, 229s) | 0.86 h, $0.00 so far, ~13.5 h left
+2026-12-03 22:32:49,723 [14/218] minif2f classifier_l0.3 seed0 imo_1969_p2: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.86 h, $0.00 so far, ~12.5 h left
+2026-12-03 22:33:56,932 [15/218] minif2f classifier_l0.3 seed0 numbertheory_4x3m7y3neq2003: failed (exhausted, 4 exp, 67s) | 0.88 h, $0.00 so far, ~11.9 h left
+2026-12-03 22:33:56,946 [16/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_239: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.88 h, $0.00 so far, ~11.1 h left
+2026-12-03 22:42:00,135 [17/218] minif2f classifier_l0.3 seed0 amc12a_2002_p13: failed (exhausted, 40 exp, 483s) | 1.01 h, $0.00 so far, ~12.0 h left
+2026-12-03 22:42:00,173 [18/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_451: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 1.01 h, $0.00 so far, ~11.2 h left
+2026-12-03 22:57:52,138 [19/218] minif2f classifier_l0.3 seed0 algebra_apbmpcneq0_aeq0anbeq0anceq0: failed (budget, 64 exp, 952s) | 1.28 h, $0.00 so far, ~13.4 h left
+2026-12-03 22:59:35,069 [20/218] minif2f classifier_l0.3 seed0 mathd_algebra_313: solved (solved, 10 exp, 103s) | 1.30 h, $0.00 so far, ~12.9 h left
+2026-12-03 23:14:35,707 [21/218] minif2f classifier_l0.3 seed0 aime_1995_p7: failed (budget, 64 exp, 901s) | 1.55 h, $0.00 so far, ~14.6 h left
+2026-12-03 23:14:54,327 [22/218] minif2f classifier_l0.3 seed0 mathd_algebra_478: solved (solved, 3 exp, 19s) | 1.56 h, $0.00 so far, ~13.9 h left
+2026-12-03 23:16:28,314 [23/218] minif2f classifier_l0.3 seed0 mathd_algebra_289: failed (exhausted, 6 exp, 94s) | 1.59 h, $0.00 so far, ~13.4 h left
+2026-12-03 23:16:52,684 [24/218] minif2f classifier_l0.3 seed0 mathd_algebra_139: solved (solved, 2 exp, 24s) | 1.59 h, $0.00 so far, ~12.9 h left
+2026-12-03 23:17:06,510 [25/218] minif2f classifier_l0.3 seed0 mathd_algebra_441: solved (solved, 2 exp, 14s) | 1.60 h, $0.00 so far, ~12.3 h left
+2026-12-03 23:17:55,605 [26/218] minif2f classifier_l0.3 seed0 mathd_algebra_125: solved (solved, 5 exp, 49s) | 1.61 h, $0.00 so far, ~11.9 h left
+2026-12-03 23:29:15,661 [27/218] minif2f classifier_l0.3 seed0 aime_1997_p9: failed (budget, 64 exp, 680s) | 1.80 h, $0.00 so far, ~12.7 h left
+2026-12-03 23:29:31,056 [28/218] minif2f classifier_l0.3 seed0 mathd_algebra_129: solved (solved, 2 exp, 15s) | 1.80 h, $0.00 so far, ~12.2 h left
+2026-12-03 23:29:53,358 [29/218] minif2f classifier_l0.3 seed0 mathd_algebra_484: failed (exhausted, 2 exp, 22s) | 1.81 h, $0.00 so far, ~11.8 h left
+2026-12-03 23:37:43,376 [30/218] minif2f classifier_l0.3 seed0 mathd_algebra_487: failed (budget, 64 exp, 470s) | 1.94 h, $0.00 so far, ~12.2 h left
+2026-12-03 23:38:05,396 [31/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_175: failed (exhausted, 2 exp, 22s) | 1.95 h, $0.00 so far, ~11.7 h left
+2026-12-03 23:43:10,353 [32/218] minif2f classifier_l0.3 seed0 amc12_2001_p21: failed (exhausted, 44 exp, 305s) | 2.03 h, $0.00 so far, ~11.8 h left
+2026-12-03 23:45:08,969 [33/218] minif2f classifier_l0.3 seed0 amc12_2001_p5: failed (exhausted, 10 exp, 119s) | 2.06 h, $0.00 so far, ~11.6 h left
+2026-12-03 23:55:39,159 [34/218] minif2f classifier_l0.3 seed0 algebra_2varlineareq_fp3zeq11_3tfm1m5zeqn68_feqn10_zeq7: failed (budget, 64 exp, 630s) | 2.24 h, $0.00 so far, ~12.1 h left
+2026-12-04 00:00:47,134 [35/218] minif2f classifier_l0.3 seed0 amc12_2000_p20: failed (exhausted, 43 exp, 308s) | 2.32 h, $0.00 so far, ~12.2 h left
+2026-12-04 00:01:59,648 [36/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_314: failed (exhausted, 17 exp, 73s) | 2.34 h, $0.00 so far, ~11.9 h left
+2026-12-04 00:06:57,025 [37/218] minif2f classifier_l0.3 seed0 mathd_algebra_293: failed (budget, 64 exp, 297s) | 2.43 h, $0.00 so far, ~11.9 h left
+2026-12-04 00:09:16,025 [38/218] minif2f classifier_l0.3 seed0 aime_1983_p1: failed (exhausted, 14 exp, 139s) | 2.47 h, $0.00 so far, ~11.7 h left
+2026-12-04 00:10:09,967 [39/218] minif2f classifier_l0.3 seed0 algebra_sqineq_unitcircatbpabsamblt1: solved (solved, 3 exp, 54s) | 2.48 h, $0.00 so far, ~11.4 h left
+2026-12-04 00:10:51,606 [40/218] minif2f classifier_l0.3 seed0 imo_1965_p2: failed (exhausted, 1 exp, 42s) | 2.49 h, $0.00 so far, ~11.1 h left
+2026-12-04 00:11:40,607 [41/218] minif2f classifier_l0.3 seed0 mathd_algebra_170: failed (exhausted, 1 exp, 49s) | 2.51 h, $0.00 so far, ~10.8 h left
+2026-12-04 00:12:22,846 [42/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_457: solved (solved, 7 exp, 42s) | 2.52 h, $0.00 so far, ~10.5 h left
+2026-12-04 00:12:58,947 [43/218] minif2f classifier_l0.3 seed0 amc12a_2021_p3: solved (solved, 5 exp, 36s) | 2.53 h, $0.00 so far, ~10.3 h left
+2026-12-04 00:20:52,584 [44/218] minif2f classifier_l0.3 seed0 amc12a_2021_p18: failed (budget, 64 exp, 474s) | 2.66 h, $0.00 so far, ~10.5 h left
+2026-12-04 00:21:40,922 [45/218] minif2f classifier_l0.3 seed0 mathd_algebra_412: solved (solved, 6 exp, 48s) | 2.67 h, $0.00 so far, ~10.3 h left
+2026-12-04 00:21:53,858 [46/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_559: solved (solved, 2 exp, 13s) | 2.68 h, $0.00 so far, ~10.0 h left
+2026-12-04 00:23:18,638 [47/218] minif2f classifier_l0.3 seed0 algebra_absxm1pabsxpabsxp1eqxp2_0leqxleq1: solved (solved, 2 exp, 85s) | 2.70 h, $0.00 so far, ~9.8 h left
+2026-12-04 00:23:18,762 [48/218] minif2f classifier_l0.3 seed0 amc12a_2020_p7: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 2.70 h, $0.00 so far, ~9.6 h left
+2026-12-04 00:23:18,773 [49/218] minif2f classifier_l0.3 seed0 amc12a_2003_p23: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 2.70 h, $0.00 so far, ~9.3 h left
+2026-12-04 00:23:47,257 [50/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_728: solved (solved, 1 exp, 28s) | 2.71 h, $0.00 so far, ~9.1 h left
+2026-12-04 00:23:52,761 [51/218] minif2f classifier_l0.3 seed0 mathd_algebra_314: solved (solved, 1 exp, 6s) | 2.71 h, $0.00 so far, ~8.9 h left
+2026-12-04 00:23:52,767 [52/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_427: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 2.71 h, $0.00 so far, ~8.6 h left
+2026-12-04 00:23:52,792 [53/218] minif2f classifier_l0.3 seed0 amc12a_2020_p15: failed (statement error: statement does not elaborate: Unknown constant `Complex.abs`, 0 exp, 0s) | 2.71 h, $0.00 so far, ~8.4 h left
+2026-12-04 00:44:03,697 [54/218] minif2f classifier_l0.3 seed0 imo_1962_p2: failed (wall_time, 56 exp, 1211s) | 3.05 h, $0.00 so far, ~9.2 h left
+2026-12-04 00:44:15,156 [55/218] minif2f classifier_l0.3 seed0 algebra_sqineq_unitcircatbpamblt1: solved (solved, 1 exp, 11s) | 3.05 h, $0.00 so far, ~9.0 h left
+2026-12-04 00:44:15,166 [56/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_3: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 3.05 h, $0.00 so far, ~8.8 h left
+2026-12-04 00:45:26,589 [57/218] minif2f classifier_l0.3 seed0 mathd_algebra_107: solved (solved, 4 exp, 71s) | 3.07 h, $0.00 so far, ~8.7 h left
+2026-12-04 00:45:51,202 [58/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_34: solved (solved, 4 exp, 25s) | 3.07 h, $0.00 so far, ~8.5 h left
+2026-12-04 00:53:24,578 [59/218] minif2f classifier_l0.3 seed0 mathd_algebra_362: failed (budget, 64 exp, 453s) | 3.20 h, $0.00 so far, ~8.6 h left
+2026-12-04 00:53:24,642 [60/218] minif2f classifier_l0.3 seed0 aime_1983_p3: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 3.20 h, $0.00 so far, ~8.4 h left
+2026-12-04 01:05:59,494 [61/218] minif2f classifier_l0.3 seed0 amc12_2000_p6: failed (budget, 64 exp, 755s) | 3.41 h, $0.00 so far, ~8.8 h left
+2026-12-04 01:06:54,082 [62/218] minif2f classifier_l0.3 seed0 amc12a_2020_p4: failed (exhausted, 3 exp, 55s) | 3.43 h, $0.00 so far, ~8.6 h left
+2026-12-04 01:07:18,201 [63/218] minif2f classifier_l0.3 seed0 mathd_algebra_113: solved (solved, 2 exp, 24s) | 3.43 h, $0.00 so far, ~8.4 h left
+2026-12-04 01:08:23,378 [64/218] minif2f classifier_l0.3 seed0 aime_1990_p4: failed (exhausted, 8 exp, 65s) | 3.45 h, $0.00 so far, ~8.3 h left
+2026-12-04 01:08:36,359 [65/218] minif2f classifier_l0.3 seed0 algebra_ineq_nto1onlt2m1on: failed (exhausted, 2 exp, 13s) | 3.45 h, $0.00 so far, ~8.1 h left
+2026-12-04 01:14:36,197 [66/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_5: failed (exhausted, 32 exp, 360s) | 3.55 h, $0.00 so far, ~8.2 h left
+2026-12-04 01:15:02,608 [67/218] minif2f classifier_l0.3 seed0 mathd_algebra_427: solved (solved, 4 exp, 26s) | 3.56 h, $0.00 so far, ~8.0 h left
+2026-12-04 01:17:00,310 [68/218] minif2f classifier_l0.3 seed0 induction_nfactltnexpnm1ngt3: failed (exhausted, 11 exp, 118s) | 3.59 h, $0.00 so far, ~7.9 h left
+2026-12-04 01:17:16,562 [69/218] minif2f classifier_l0.3 seed0 amc12b_2020_p2: solved (solved, 1 exp, 16s) | 3.60 h, $0.00 so far, ~7.8 h left
+2026-12-04 01:26:15,676 [70/218] minif2f classifier_l0.3 seed0 imo_1982_p1: failed (budget, 64 exp, 539s) | 3.75 h, $0.00 so far, ~7.9 h left
+2026-12-04 01:26:39,527 [71/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_328: failed (exhausted, 2 exp, 24s) | 3.76 h, $0.00 so far, ~7.8 h left
+2026-12-04 01:27:34,274 [72/218] minif2f classifier_l0.3 seed0 numbertheory_2pownm1prime_nprime: failed (exhausted, 5 exp, 55s) | 3.77 h, $0.00 so far, ~7.6 h left
+2026-12-04 01:27:34,337 [73/218] minif2f classifier_l0.3 seed0 mathd_algebra_342: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 3.77 h, $0.00 so far, ~7.5 h left
+2026-12-04 01:27:34,345 [74/218] minif2f classifier_l0.3 seed0 imosl_2007_algebra_p6: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 3.77 h, $0.00 so far, ~7.3 h left
+2026-12-04 01:29:52,630 prompt of 27252 tokens does not fit the 4096-token context; no candidates
+2026-12-04 01:29:53,123 prompt of 27242 tokens does not fit the 4096-token context; no candidates
+2026-12-04 01:29:53,616 prompt of 27232 tokens does not fit the 4096-token context; no candidates
+2026-12-04 01:29:54,109 prompt of 27269 tokens does not fit the 4096-token context; no candidates
+2026-12-04 01:29:54,123 [75/218] minif2f classifier_l0.3 seed0 amc12a_2008_p25: failed (exhausted, 17 exp, 140s) | 3.81 h, $0.00 so far, ~7.3 h left
+2026-12-04 01:38:35,283 [76/218] minif2f classifier_l0.3 seed0 imo_1981_p6: failed (budget, 64 exp, 521s) | 3.95 h, $0.00 so far, ~7.4 h left
+2026-12-04 01:54:30,068 [77/218] minif2f classifier_l0.3 seed0 imo_1992_p1: failed (budget, 64 exp, 955s) | 4.22 h, $0.00 so far, ~7.7 h left
+2026-12-04 01:55:28,132 [78/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_435: failed (exhausted, 9 exp, 58s) | 4.24 h, $0.00 so far, ~7.6 h left
+2026-12-04 01:56:49,767 [79/218] minif2f classifier_l0.3 seed0 aime_1994_p3: failed (exhausted, 14 exp, 82s) | 4.26 h, $0.00 so far, ~7.5 h left
+2026-12-04 02:00:23,977 [80/218] minif2f classifier_l0.3 seed0 imo_1960_p2: failed (exhausted, 11 exp, 214s) | 4.32 h, $0.00 so far, ~7.4 h left
+2026-12-04 02:00:44,353 [81/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_769: solved (solved, 1 exp, 20s) | 4.32 h, $0.00 so far, ~7.3 h left
+2026-12-04 02:00:47,597 [82/218] minif2f classifier_l0.3 seed0 induction_11div10tonmn1ton: failed (exhausted, 1 exp, 3s) | 4.32 h, $0.00 so far, ~7.2 h left
+2026-12-04 02:00:47,634 [83/218] minif2f classifier_l0.3 seed0 induction_prod1p1onk3le3m1onn: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 4.32 h, $0.00 so far, ~7.0 h left
+2026-12-04 02:01:10,420 [84/218] minif2f classifier_l0.3 seed0 amc12a_2013_p4: solved (solved, 3 exp, 23s) | 4.33 h, $0.00 so far, ~6.9 h left
+2026-12-04 02:04:37,699 [85/218] minif2f classifier_l0.3 seed0 imo_1985_p6: failed (exhausted, 26 exp, 207s) | 4.39 h, $0.00 so far, ~6.9 h left
+2026-12-04 02:05:28,897 [86/218] minif2f classifier_l0.3 seed0 amc12a_2020_p9: failed (exhausted, 1 exp, 51s) | 4.40 h, $0.00 so far, ~6.8 h left
+2026-12-04 02:05:42,336 [87/218] minif2f classifier_l0.3 seed0 mathd_algebra_440: solved (solved, 2 exp, 13s) | 4.41 h, $0.00 so far, ~6.6 h left
+2026-12-04 02:08:10,377 [88/218] minif2f classifier_l0.3 seed0 algebra_9onxpypzleqsum2onxpy: failed (exhausted, 15 exp, 148s) | 4.45 h, $0.00 so far, ~6.6 h left
+2026-12-04 02:08:38,530 [89/218] minif2f classifier_l0.3 seed0 amc12a_2009_p6: failed (exhausted, 4 exp, 28s) | 4.45 h, $0.00 so far, ~6.5 h left
+2026-12-04 02:09:03,004 [90/218] minif2f classifier_l0.3 seed0 mathd_algebra_388: solved (solved, 4 exp, 24s) | 4.46 h, $0.00 so far, ~6.3 h left
+2026-12-04 02:12:33,089 [91/218] minif2f classifier_l0.3 seed0 amc12b_2021_p18: failed (exhausted, 25 exp, 210s) | 4.52 h, $0.00 so far, ~6.3 h left
+2026-12-04 02:12:44,315 [92/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_207: solved (solved, 1 exp, 11s) | 4.52 h, $0.00 so far, ~6.2 h left
+2026-12-04 02:13:23,027 [93/218] minif2f classifier_l0.3 seed0 aime_1983_p2: solved (solved, 1 exp, 39s) | 4.53 h, $0.00 so far, ~6.1 h left
+2026-12-04 02:15:23,359 [94/218] minif2f classifier_l0.3 seed0 numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown: failed (exhausted, 12 exp, 120s) | 4.57 h, $0.00 so far, ~6.0 h left
+2026-12-04 02:15:42,668 [95/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_85: solved (solved, 1 exp, 19s) | 4.57 h, $0.00 so far, ~5.9 h left
+2026-12-04 02:15:42,677 [96/218] minif2f classifier_l0.3 seed0 algebra_amgm_sum1toneqn_prod1tonleq1: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 4.57 h, $0.00 so far, ~5.8 h left
+2026-12-04 02:25:43,010 [97/218] minif2f classifier_l0.3 seed0 algebra_bleqa_apbon2msqrtableqambsqon8b: failed (exhausted, 30 exp, 600s) | 4.74 h, $0.00 so far, ~5.9 h left
+2026-12-04 02:29:09,580 [98/218] minif2f classifier_l0.3 seed0 aime_1987_p5: failed (exhausted, 24 exp, 207s) | 4.80 h, $0.00 so far, ~5.9 h left
+2026-12-04 02:30:21,560 [99/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_341: solved (solved, 11 exp, 72s) | 4.82 h, $0.00 so far, ~5.8 h left
+2026-12-04 02:31:16,621 [100/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_521: solved (solved, 8 exp, 55s) | 4.83 h, $0.00 so far, ~5.7 h left
+2026-12-04 02:31:42,014 [101/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_293: solved (solved, 4 exp, 25s) | 4.84 h, $0.00 so far, ~5.6 h left
+2026-12-04 02:31:54,216 [102/218] minif2f classifier_l0.3 seed0 mathd_algebra_208: solved (solved, 1 exp, 12s) | 4.84 h, $0.00 so far, ~5.5 h left
+2026-12-04 02:32:56,699 [103/218] minif2f classifier_l0.3 seed0 amc12b_2002_p19: solved (solved, 7 exp, 62s) | 4.86 h, $0.00 so far, ~5.4 h left
+2026-12-04 02:33:43,746 [104/218] minif2f classifier_l0.3 seed0 amc12b_2021_p13: failed (exhausted, 1 exp, 47s) | 4.87 h, $0.00 so far, ~5.3 h left
+2026-12-04 02:34:13,172 [105/218] minif2f classifier_l0.3 seed0 mathd_numbertheory_99: solved (solved, 4 exp, 29s) | 4.88 h, $0.00 so far, ~5.3 h left
+2026-12-04 02:35:20,978 [106/218] minif2f classifier_l0.3 seed0 algebra_others_exirrpowirrrat: failed (exhausted, 15 exp, 68s) | 4.90 h, $0.00 so far, ~5.2 h left
+2026-12-04 02:38:49,271 [107/218] minif2f classifier_l0.3 seed0 amc12b_2002_p7: solved (solved, 28 exp, 208s) | 4.96 h, $0.00 so far, ~5.1 h left
+02:53:09 guard: stopping the job: swap grew by 1.7 GB (available 2.0 GB, swap 1.7 GB, pressure warn, runner job none)
+2026-12-04 02:53:09,338 local prover: 1723 requests, 13752 samples, 310820 tokens generated, 17346.0 s (17.9 tok/s)
+2026-12-04 02:53:09,458 interrupted: finished problems are saved, rerun to resume
+ran 107 problem runs, solved 40, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+02:53:10 guard: job stopped; its finished work is saved. It starts again when there is room.
+02:55:11 guard: starting the job (available 10.5 GB, swap 1.2 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 133 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    classifier_l0.3     111   133       5.18    37.00 observed133
+
+111 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected     5.3 h   $   0.00
+  worst       37.1 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 90.60 h ($0.00).
+2026-12-04 03:15:14,530 [1/111] minif2f classifier_l0.3 seed0 mathd_numbertheory_483: failed (wall_time, 11 exp, 1201s) | 0.33 h, $0.00 so far, ~36.7 h left
+03:17:39 guard: stopping the job: only 0.9 GB available (available 0.9 GB, swap 1.4 GB, pressure warn, runner job none)
+2026-12-04 03:17:39,423 local prover: 28 requests, 216 samples, 4396 tokens generated, 243.9 s (18.0 tok/s)
+2026-12-04 03:17:39,556 interrupted: finished problems are saved, rerun to resume
+ran 1 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+03:17:40 guard: job stopped; its finished work is saved. It starts again when there is room.
+03:19:41 guard: starting the job (available 10.1 GB, swap 1.5 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 134 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    classifier_l0.3     110   134       5.37    36.67 observed134
+
+110 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected     5.5 h   $   0.00
+  worst       36.8 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 90.20 h ($0.00).
+2026-12-04 03:28:07,507 [1/110] minif2f classifier_l0.3 seed0 aime_1991_p9: failed (budget, 64 exp, 503s) | 0.14 h, $0.00 so far, ~15.3 h left
+2026-12-04 03:28:20,194 [2/110] minif2f classifier_l0.3 seed0 mathd_algebra_114: solved (solved, 2 exp, 13s) | 0.14 h, $0.00 so far, ~7.8 h left
+2026-12-04 03:29:01,383 [3/110] minif2f classifier_l0.3 seed0 mathd_algebra_156: solved (solved, 3 exp, 41s) | 0.16 h, $0.00 so far, ~5.5 h left
+2026-12-04 03:29:14,319 [4/110] minif2f classifier_l0.3 seed0 mathd_algebra_275: solved (solved, 1 exp, 13s) | 0.16 h, $0.00 so far, ~4.2 h left
+2026-12-04 03:29:14,356 [5/110] minif2f classifier_l0.3 seed0 imo_1974_p3: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.16 h, $0.00 so far, ~3.3 h left
+2026-12-04 03:43:54,902 [6/110] minif2f classifier_l0.3 seed0 amc12_2000_p12: failed (budget, 64 exp, 881s) | 0.40 h, $0.00 so far, ~7.0 h left
+2026-12-04 03:44:37,701 [7/110] minif2f classifier_l0.3 seed0 mathd_algebra_354: solved (solved, 5 exp, 43s) | 0.42 h, $0.00 so far, ~6.1 h left
+2026-12-04 03:45:11,645 [8/110] minif2f classifier_l0.3 seed0 mathd_algebra_141: solved (solved, 4 exp, 34s) | 0.42 h, $0.00 so far, ~5.4 h left
+2026-12-04 03:45:53,166 [9/110] minif2f classifier_l0.3 seed0 algebra_absapbon1pabsapbleqsumabsaon1pabsa: failed (exhausted, 1 exp, 42s) | 0.44 h, $0.00 so far, ~4.9 h left
+2026-12-04 03:46:10,005 [10/110] minif2f classifier_l0.3 seed0 mathd_numbertheory_517: solved (solved, 1 exp, 17s) | 0.44 h, $0.00 so far, ~4.4 h left
+2026-12-04 03:54:13,063 [11/110] minif2f classifier_l0.3 seed0 imo_1968_p5_1: failed (budget, 64 exp, 483s) | 0.58 h, $0.00 so far, ~5.2 h left
+2026-12-04 03:57:04,602 [12/110] minif2f classifier_l0.3 seed0 imo_1983_p6: failed (exhausted, 10 exp, 172s) | 0.62 h, $0.00 so far, ~5.1 h left
+2026-12-04 03:58:18,883 [13/110] minif2f classifier_l0.3 seed0 mathd_algebra_246: solved (solved, 7 exp, 74s) | 0.64 h, $0.00 so far, ~4.8 h left
+2026-12-04 03:58:29,028 [14/110] minif2f classifier_l0.3 seed0 mathd_numbertheory_342: solved (solved, 1 exp, 10s) | 0.65 h, $0.00 so far, ~4.4 h left
+2026-12-04 03:59:08,889 [15/110] minif2f classifier_l0.3 seed0 mathd_algebra_270: solved (solved, 5 exp, 40s) | 0.66 h, $0.00 so far, ~4.2 h left
+2026-12-04 03:59:32,422 [16/110] minif2f classifier_l0.3 seed0 algebra_sqineq_at2malt1: solved (solved, 2 exp, 24s) | 0.66 h, $0.00 so far, ~3.9 h left
+2026-12-04 03:59:32,466 [17/110] minif2f classifier_l0.3 seed0 algebra_sum1onsqrt2to1onsqrt10000lt198: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.66 h, $0.00 so far, ~3.6 h left
+2026-12-04 04:00:23,964 [18/110] minif2f classifier_l0.3 seed0 mathd_numbertheory_150: solved (solved, 7 exp, 51s) | 0.68 h, $0.00 so far, ~3.5 h left
+2026-12-04 04:02:05,362 [19/110] minif2f classifier_l0.3 seed0 amc12b_2002_p4: failed (exhausted, 11 exp, 101s) | 0.71 h, $0.00 so far, ~3.4 h left
+2026-12-04 04:14:46,909 [20/110] minif2f classifier_l0.3 seed0 algebra_abpbcpcageq3_sumaonsqrtapbgeq3onsqrt2: failed (exhausted, 48 exp, 762s) | 0.92 h, $0.00 so far, ~4.1 h left
+2026-12-04 04:15:00,906 [21/110] minif2f classifier_l0.3 seed0 mathd_algebra_153: solved (solved, 2 exp, 14s) | 0.92 h, $0.00 so far, ~3.9 h left
+2026-12-04 04:15:00,915 [22/110] minif2f classifier_l0.3 seed0 aime_1999_p11: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.92 h, $0.00 so far, ~3.7 h left
+2026-12-04 04:15:00,923 [23/110] minif2f classifier_l0.3 seed0 aime_1984_p1: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.92 h, $0.00 so far, ~3.5 h left
+2026-12-04 04:15:00,929 [24/110] minif2f classifier_l0.3 seed0 mathd_numbertheory_447: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.92 h, $0.00 so far, ~3.3 h left
+2026-12-04 04:15:51,301 [25/110] minif2f classifier_l0.3 seed0 amc12b_2020_p21: failed (exhausted, 1 exp, 50s) | 0.94 h, $0.00 so far, ~3.2 h left
+2026-12-04 04:16:28,390 [26/110] minif2f classifier_l0.3 seed0 imo_1997_p5: failed (exhausted, 1 exp, 37s) | 0.95 h, $0.00 so far, ~3.1 h left
+2026-12-04 04:16:59,318 [27/110] minif2f classifier_l0.3 seed0 mathd_algebra_142: solved (solved, 3 exp, 31s) | 0.95 h, $0.00 so far, ~2.9 h left
+2026-12-04 04:17:50,674 [28/110] minif2f classifier_l0.3 seed0 amc12a_2021_p19: failed (exhausted, 1 exp, 51s) | 0.97 h, $0.00 so far, ~2.8 h left
+2026-12-04 04:30:30,563 [29/110] minif2f classifier_l0.3 seed0 mathd_algebra_17: failed (exhausted, 44 exp, 760s) | 1.18 h, $0.00 so far, ~3.3 h left
+2026-12-04 04:35:02,762 [30/110] minif2f classifier_l0.3 seed0 amc12a_2021_p25: failed (exhausted, 36 exp, 272s) | 1.26 h, $0.00 so far, ~3.3 h left
+2026-12-04 04:36:29,342 [31/110] minif2f classifier_l0.3 seed0 amc12a_2020_p10: failed (exhausted, 8 exp, 87s) | 1.28 h, $0.00 so far, ~3.3 h left
+2026-12-04 04:36:29,366 [32/110] minif2f classifier_l0.3 seed0 amc12a_2021_p9: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 1.28 h, $0.00 so far, ~3.1 h left
+2026-12-04 04:36:49,293 [33/110] minif2f classifier_l0.3 seed0 mathd_numbertheory_233: failed (exhausted, 4 exp, 20s) | 1.29 h, $0.00 so far, ~3.0 h left
+2026-12-04 04:37:17,650 [34/110] minif2f classifier_l0.3 seed0 induction_1pxpownlt1pnx: solved (solved, 4 exp, 28s) | 1.29 h, $0.00 so far, ~2.9 h left
+2026-12-04 04:37:37,674 [35/110] minif2f classifier_l0.3 seed0 mathd_numbertheory_321: failed (exhausted, 4 exp, 20s) | 1.30 h, $0.00 so far, ~2.8 h left
+2026-12-04 04:47:32,605 [36/110] minif2f classifier_l0.3 seed0 aime_1984_p7: failed (budget, 64 exp, 595s) | 1.46 h, $0.00 so far, ~3.0 h left
+2026-12-04 04:48:00,896 [37/110] minif2f classifier_l0.3 seed0 imo_1959_p1: failed (exhausted, 4 exp, 28s) | 1.47 h, $0.00 so far, ~2.9 h left
+2026-12-04 04:59:43,403 [38/110] minif2f classifier_l0.3 seed0 numbertheory_exk2powkeqapb2mulbpa2_aeq1: failed (budget, 64 exp, 703s) | 1.67 h, $0.00 so far, ~3.2 h left
+2026-12-04 05:00:10,869 [39/110] minif2f classifier_l0.3 seed0 mathd_algebra_513: solved (solved, 3 exp, 27s) | 1.67 h, $0.00 so far, ~3.0 h left
+2026-12-04 05:10:59,270 [40/110] minif2f classifier_l0.3 seed0 amc12a_2021_p12: failed (budget, 64 exp, 648s) | 1.85 h, $0.00 so far, ~3.2 h left
+2026-12-04 05:15:41,561 [41/110] minif2f classifier_l0.3 seed0 algebra_cubrtrp1oncubrtreq3_rcubp1onrcubeq5778: failed (exhausted, 26 exp, 282s) | 1.93 h, $0.00 so far, ~3.3 h left
+2026-12-04 05:16:18,593 [42/110] minif2f classifier_l0.3 seed0 amc12a_2003_p5: solved (solved, 5 exp, 37s) | 1.94 h, $0.00 so far, ~3.1 h left
+2026-12-04 05:18:38,115 [43/110] minif2f classifier_l0.3 seed0 numbertheory_aoddbdiv4asqpbsqmod8eq1: failed (exhausted, 8 exp, 140s) | 1.98 h, $0.00 so far, ~3.1 h left
+2026-12-04 05:20:54,445 [44/110] minif2f classifier_l0.3 seed0 amc12b_2020_p22: failed (exhausted, 13 exp, 136s) | 2.02 h, $0.00 so far, ~3.0 h left
+2026-12-04 05:23:23,123 [45/110] minif2f classifier_l0.3 seed0 amc12b_2020_p13: failed (exhausted, 18 exp, 149s) | 2.06 h, $0.00 so far, ~3.0 h left
+2026-12-04 05:24:58,645 [46/110] minif2f classifier_l0.3 seed0 mathd_numbertheory_234: solved (solved, 6 exp, 96s) | 2.09 h, $0.00 so far, ~2.9 h left
+2026-12-04 05:26:12,130 [47/110] minif2f classifier_l0.3 seed0 amc12_2000_p1: failed (exhausted, 3 exp, 73s) | 2.11 h, $0.00 so far, ~2.8 h left
+2026-12-04 05:29:15,746 [48/110] minif2f classifier_l0.3 seed0 mathd_algebra_332: failed (exhausted, 20 exp, 184s) | 2.16 h, $0.00 so far, ~2.8 h left
+2026-12-04 05:30:04,088 [49/110] minif2f classifier_l0.3 seed0 mathd_algebra_346: solved (solved, 3 exp, 48s) | 2.17 h, $0.00 so far, ~2.7 h left
+2026-12-04 05:40:43,557 [50/110] minif2f classifier_l0.3 seed0 amc12a_2009_p7: failed (budget, 64 exp, 639s) | 2.35 h, $0.00 so far, ~2.8 h left
+2026-12-04 05:40:43,566 [51/110] minif2f classifier_l0.3 seed0 mathd_numbertheory_237: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 2.35 h, $0.00 so far, ~2.7 h left
+2026-12-04 05:40:43,578 [52/110] minif2f classifier_l0.3 seed0 mathd_algebra_196: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 2.35 h, $0.00 so far, ~2.6 h left
+2026-12-04 05:46:34,875 [53/110] minif2f classifier_l0.3 seed0 mathd_algebra_184: failed (exhausted, 44 exp, 351s) | 2.45 h, $0.00 so far, ~2.6 h left
+2026-12-04 05:55:10,942 [54/110] minif2f classifier_l0.3 seed0 mathd_numbertheory_541: failed (budget, 64 exp, 516s) | 2.59 h, $0.00 so far, ~2.7 h left
+2026-12-04 05:56:14,402 [55/110] minif2f classifier_l0.3 seed0 mathd_algebra_209: solved (solved, 6 exp, 63s) | 2.61 h, $0.00 so far, ~2.6 h left
+2026-12-04 06:01:11,183 [56/110] minif2f classifier_l0.3 seed0 algebra_apbon2pownleqapownpbpowon2: failed (exhausted, 27 exp, 297s) | 2.69 h, $0.00 so far, ~2.6 h left
+2026-12-04 06:01:26,018 [57/110] minif2f classifier_l0.3 seed0 mathd_numbertheory_229: solved (solved, 1 exp, 15s) | 2.70 h, $0.00 so far, ~2.5 h left
+2026-12-04 06:01:51,961 [58/110] minif2f classifier_l0.3 seed0 mathd_numbertheory_185: solved (solved, 2 exp, 26s) | 2.70 h, $0.00 so far, ~2.4 h left
+2026-12-04 06:03:05,941 [59/110] minif2f classifier_l0.3 seed0 mathd_numbertheory_135: solved (solved, 8 exp, 74s) | 2.72 h, $0.00 so far, ~2.4 h left
+2026-12-04 06:03:22,222 [60/110] minif2f classifier_l0.3 seed0 mathd_algebra_359: solved (solved, 2 exp, 16s) | 2.73 h, $0.00 so far, ~2.3 h left
+2026-12-04 06:03:22,231 [61/110] minif2f classifier_l0.3 seed0 amc12a_2021_p14: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 2.73 h, $0.00 so far, ~2.2 h left
+2026-12-04 06:04:52,497 [62/110] minif2f classifier_l0.3 seed0 mathd_numbertheory_100: solved (solved, 7 exp, 90s) | 2.75 h, $0.00 so far, ~2.1 h left
+2026-12-04 06:05:04,931 [63/110] minif2f classifier_l0.3 seed0 mathd_numbertheory_551: solved (solved, 1 exp, 12s) | 2.76 h, $0.00 so far, ~2.1 h left
+2026-12-04 06:05:34,214 [64/110] minif2f classifier_l0.3 seed0 mathd_numbertheory_765: solved (solved, 5 exp, 29s) | 2.76 h, $0.00 so far, ~2.0 h left
+2026-12-04 06:08:02,428 [65/110] minif2f classifier_l0.3 seed0 mathd_algebra_459: failed (exhausted, 27 exp, 148s) | 2.81 h, $0.00 so far, ~1.9 h left
+2026-12-04 06:08:16,649 [66/110] minif2f classifier_l0.3 seed0 mathd_algebra_176: solved (solved, 2 exp, 14s) | 2.81 h, $0.00 so far, ~1.9 h left
+2026-12-04 06:08:42,521 [67/110] minif2f classifier_l0.3 seed0 mathd_algebra_302: solved (solved, 3 exp, 26s) | 2.82 h, $0.00 so far, ~1.8 h left
+2026-12-04 06:09:44,889 [68/110] minif2f classifier_l0.3 seed0 mathd_numbertheory_227: failed (exhausted, 12 exp, 62s) | 2.83 h, $0.00 so far, ~1.8 h left
+2026-12-04 06:11:18,172 [69/110] minif2f classifier_l0.3 seed0 mathd_algebra_329: solved (solved, 12 exp, 93s) | 2.86 h, $0.00 so far, ~1.7 h left
+2026-12-04 06:15:52,095 [70/110] minif2f classifier_l0.3 seed0 mathd_algebra_338: failed (exhausted, 42 exp, 274s) | 2.94 h, $0.00 so far, ~1.7 h left
+2026-12-04 06:22:59,665 [71/110] minif2f classifier_l0.3 seed0 mathd_algebra_320: failed (budget, 64 exp, 428s) | 3.05 h, $0.00 so far, ~1.7 h left
+2026-12-04 06:25:43,719 [72/110] minif2f classifier_l0.3 seed0 mathd_numbertheory_495: failed (exhausted, 26 exp, 164s) | 3.10 h, $0.00 so far, ~1.6 h left
+2026-12-04 06:26:05,544 [73/110] minif2f classifier_l0.3 seed0 mathd_algebra_263: solved (solved, 2 exp, 22s) | 3.11 h, $0.00 so far, ~1.6 h left
+2026-12-04 06:30:54,666 [74/110] minif2f classifier_l0.3 seed0 mathd_algebra_392: failed (exhausted, 51 exp, 289s) | 3.19 h, $0.00 so far, ~1.6 h left
+2026-12-04 06:31:20,648 [75/110] minif2f classifier_l0.3 seed0 mathd_numbertheory_12: solved (solved, 2 exp, 26s) | 3.19 h, $0.00 so far, ~1.5 h left
+2026-12-04 06:41:22,672 [76/110] minif2f classifier_l0.3 seed0 imo_1984_p6: failed (budget, 64 exp, 602s) | 3.36 h, $0.00 so far, ~1.5 h left
+2026-12-04 06:41:44,492 [77/110] minif2f classifier_l0.3 seed0 mathd_algebra_80: solved (solved, 3 exp, 22s) | 3.37 h, $0.00 so far, ~1.4 h left
+2026-12-04 06:42:06,319 [78/110] minif2f classifier_l0.3 seed0 mathd_numbertheory_1124: solved (solved, 3 exp, 22s) | 3.37 h, $0.00 so far, ~1.4 h left
+2026-12-04 06:43:32,570 [79/110] minif2f classifier_l0.3 seed0 amc12b_2021_p1: failed (exhausted, 2 exp, 86s) | 3.40 h, $0.00 so far, ~1.3 h left
+2026-12-04 06:50:23,613 [80/110] minif2f classifier_l0.3 seed0 mathd_algebra_276: failed (budget, 64 exp, 411s) | 3.51 h, $0.00 so far, ~1.3 h left
+06:53:32 guard: stopping the job: a GitHub runner job started (available 2.4 GB, swap 0.7 GB, pressure normal, runner job running)
+2026-12-04 06:53:32,450 local prover: 1341 requests, 10720 samples, 225988 tokens generated, 12489.9 s (18.1 tok/s)
+2026-12-04 06:53:32,493 interrupted: finished problems are saved, rerun to resume
+ran 80 problem runs, solved 33, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+06:53:32 guard: job stopped; its finished work is saved. It starts again when there is room.
+06:53:32 guard: waiting: a GitHub runner job is running (available 9.1 GB, swap 0.7 GB, pressure normal, runner job running)
+07:03:37 guard: waiting: a GitHub runner job is running (available 6.6 GB, swap 0.7 GB, pressure normal, runner job running)
+07:13:41 guard: waiting: a GitHub runner job is running (available 8.5 GB, swap 0.7 GB, pressure normal, runner job running)
+07:16:42 guard: starting the job (available 12.3 GB, swap 0.7 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 214 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    classifier_l0.3      30   214       1.41    10.00 observed214
+
+30 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected     1.5 h   $   0.00
+  worst       10.1 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 86.25 h ($0.00).
+2026-12-04 07:27:30,422 [1/30] minif2f classifier_l0.3 seed0 mathd_numbertheory_711: failed (budget, 64 exp, 642s) | 0.18 h, $0.00 so far, ~5.2 h left
+2026-12-04 07:27:58,290 [2/30] minif2f classifier_l0.3 seed0 mathd_numbertheory_212: solved (solved, 1 exp, 28s) | 0.19 h, $0.00 so far, ~2.6 h left
+2026-12-04 07:27:58,378 [3/30] minif2f classifier_l0.3 seed0 mathd_numbertheory_353: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.19 h, $0.00 so far, ~1.7 h left
+2026-12-04 07:28:13,930 [4/30] minif2f classifier_l0.3 seed0 mathd_numbertheory_66: solved (solved, 1 exp, 16s) | 0.19 h, $0.00 so far, ~1.2 h left
+2026-12-04 07:28:14,016 [5/30] minif2f classifier_l0.3 seed0 mathd_numbertheory_552: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.19 h, $0.00 so far, ~1.0 h left
+2026-12-04 07:28:39,589 [6/30] minif2f classifier_l0.3 seed0 mathd_algebra_24: solved (solved, 3 exp, 26s) | 0.20 h, $0.00 so far, ~0.8 h left
+2026-12-04 07:29:20,371 [7/30] minif2f classifier_l0.3 seed0 mathd_algebra_33: solved (solved, 6 exp, 41s) | 0.21 h, $0.00 so far, ~0.7 h left
+2026-12-04 07:30:05,756 [8/30] minif2f classifier_l0.3 seed0 imo_1963_p5: failed (exhausted, 1 exp, 45s) | 0.22 h, $0.00 so far, ~0.6 h left
+2026-12-04 07:30:32,761 [9/30] minif2f classifier_l0.3 seed0 mathd_numbertheory_235: solved (solved, 1 exp, 27s) | 0.23 h, $0.00 so far, ~0.5 h left
+2026-12-04 07:31:13,602 [10/30] minif2f classifier_l0.3 seed0 mathd_algebra_160: solved (solved, 5 exp, 41s) | 0.24 h, $0.00 so far, ~0.5 h left
+2026-12-04 07:31:44,302 [11/30] minif2f classifier_l0.3 seed0 mathd_algebra_44: solved (solved, 3 exp, 31s) | 0.25 h, $0.00 so far, ~0.4 h left
+2026-12-04 07:31:44,314 [12/30] minif2f classifier_l0.3 seed0 mathd_numbertheory_764: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.25 h, $0.00 so far, ~0.4 h left
+2026-12-04 07:31:44,321 [13/30] minif2f classifier_l0.3 seed0 mathd_numbertheory_127: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.25 h, $0.00 so far, ~0.3 h left
+2026-12-04 07:31:44,331 [14/30] minif2f classifier_l0.3 seed0 mathd_algebra_158: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.25 h, $0.00 so far, ~0.3 h left
+2026-12-04 07:32:12,826 [15/30] minif2f classifier_l0.3 seed0 mathd_algebra_148: solved (solved, 4 exp, 28s) | 0.26 h, $0.00 so far, ~0.3 h left
+2026-12-04 07:44:16,026 [16/30] minif2f classifier_l0.3 seed0 mathd_numbertheory_222: failed (budget, 64 exp, 723s) | 0.46 h, $0.00 so far, ~0.4 h left
+2026-12-04 07:44:41,664 [17/30] minif2f classifier_l0.3 seed0 mathd_numbertheory_582: solved (solved, 2 exp, 26s) | 0.47 h, $0.00 so far, ~0.4 h left
+2026-12-04 07:45:01,453 [18/30] minif2f classifier_l0.3 seed0 mathd_algebra_143: solved (solved, 2 exp, 20s) | 0.47 h, $0.00 so far, ~0.3 h left
+2026-12-04 07:45:16,338 [19/30] minif2f classifier_l0.3 seed0 amc12a_2019_p12: failed (exhausted, 1 exp, 15s) | 0.48 h, $0.00 so far, ~0.3 h left
+2026-12-04 07:45:33,652 [20/30] minif2f classifier_l0.3 seed0 amc12a_2002_p6: solved (solved, 5 exp, 17s) | 0.48 h, $0.00 so far, ~0.2 h left
+07:46:20 guard: stopping the job: a GitHub runner job started (available 2.7 GB, swap 0.7 GB, pressure normal, runner job running)
+2026-12-04 07:46:20,546 local prover: 167 requests, 1328 samples, 29674 tokens generated, 1627.2 s (18.2 tok/s)
+2026-12-04 07:46:20,579 interrupted: finished problems are saved, rerun to resume
+ran 20 problem runs, solved 11, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+07:46:21 guard: job stopped; its finished work is saved. It starts again when there is room.
+07:46:21 guard: waiting: a GitHub runner job is running (available 8.4 GB, swap 0.7 GB, pressure normal, runner job running)
+07:56:25 guard: waiting: a GitHub runner job is running (available 7.6 GB, swap 0.7 GB, pressure normal, runner job running)
+08:06:29 guard: waiting: a GitHub runner job is running (available 8.4 GB, swap 0.7 GB, pressure normal, runner job running)
+08:12:12 guard: starting the job (available 8.7 GB, swap 0.7 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 234 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    classifier_l0.3      10   234       0.45     3.33 observed234
+
+10 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected     0.5 h   $   0.00
+  worst        3.4 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 85.32 h ($0.00).
+2026-12-04 08:20:44,735 [1/10] minif2f classifier_l0.3 seed0 induction_pprime_pdvdapowpma: failed (exhausted, 36 exp, 506s) | 0.14 h, $0.00 so far, ~1.3 h left
+2026-12-04 08:21:00,487 [2/10] minif2f classifier_l0.3 seed0 mathd_algebra_432: solved (solved, 1 exp, 16s) | 0.15 h, $0.00 so far, ~0.6 h left
+2026-12-04 08:24:21,135 [3/10] minif2f classifier_l0.3 seed0 mathd_numbertheory_296: failed (exhausted, 11 exp, 201s) | 0.20 h, $0.00 so far, ~0.5 h left
+08:25:05 guard: stopping the job: a GitHub runner job started (available 2.7 GB, swap 0.7 GB, pressure normal, runner job running)
+2026-12-04 08:25:05,882 local prover: 54 requests, 424 samples, 11525 tokens generated, 605.1 s (19.0 tok/s)
+2026-12-04 08:25:05,917 interrupted: finished problems are saved, rerun to resume
+ran 3 problem runs, solved 1, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+08:25:06 guard: job stopped; its finished work is saved. It starts again when there is room.
+08:25:06 guard: waiting: a GitHub runner job is running (available 8.5 GB, swap 0.7 GB, pressure normal, runner job running)
+08:35:11 guard: waiting: a GitHub runner job is running (available 5.9 GB, swap 0.7 GB, pressure normal, runner job running)
+08:45:15 guard: waiting: a GitHub runner job is running (available 7.1 GB, swap 0.7 GB, pressure normal, runner job running)
+08:55:19 guard: waiting: a GitHub runner job is running (available 6.5 GB, swap 0.7 GB, pressure normal, runner job running)
+09:05:26 guard: waiting: a GitHub runner job is running (available 6.4 GB, swap 0.7 GB, pressure normal, runner job running)
+09:15:31 guard: waiting: a GitHub runner job is running (available 8.3 GB, swap 0.7 GB, pressure normal, runner job running)
+09:25:35 guard: waiting: a GitHub runner job is running (available 6.3 GB, swap 0.7 GB, pressure normal, runner job running)
+09:35:40 guard: waiting: a GitHub runner job is running (available 7.2 GB, swap 0.7 GB, pressure normal, runner job running)
+09:39:02 guard: starting the job (available 7.5 GB, swap 0.7 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 237 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    classifier_l0.3       7   237       0.32     2.33 observed237
+
+7 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected     0.4 h   $   0.00
+  worst        2.4 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 83.87 h ($0.00).
+2026-12-04 09:42:10,064 [1/7] minif2f classifier_l0.3 seed0 mathd_algebra_76: solved (solved, 7 exp, 181s) | 0.05 h, $0.00 so far, ~0.3 h left
+2026-12-04 09:42:10,177 [2/7] minif2f classifier_l0.3 seed0 mathd_algebra_215: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.05 h, $0.00 so far, ~0.1 h left
+2026-12-04 09:42:35,428 [3/7] minif2f classifier_l0.3 seed0 mathd_algebra_296: solved (solved, 1 exp, 25s) | 0.06 h, $0.00 so far, ~0.1 h left
+2026-12-04 09:43:00,613 [4/7] minif2f classifier_l0.3 seed0 amc12b_2002_p2: solved (solved, 2 exp, 25s) | 0.07 h, $0.00 so far, ~0.0 h left
+2026-12-04 09:43:12,297 [5/7] minif2f classifier_l0.3 seed0 imo_1977_p6: failed (exhausted, 2 exp, 12s) | 0.07 h, $0.00 so far, ~0.0 h left
+2026-12-04 09:52:17,377 [6/7] minif2f classifier_l0.3 seed0 aime_1988_p8: failed (budget, 64 exp, 545s) | 0.22 h, $0.00 so far, ~0.0 h left
+2026-12-04 09:52:43,954 [7/7] minif2f classifier_l0.3 seed0 mathd_numbertheory_299: solved (solved, 1 exp, 27s) | 0.23 h, $0.00 so far, ~0.0 h left
+2026-12-04 09:52:43,954 local prover: 77 requests, 616 samples, 11374 tokens generated, 679.1 s (16.7 tok/s)
+ran 7 problem runs, solved 4, errors 0
+Report: markov-lean search-report --runs results/mac_overnight_b64
+09:52:46 guard: the job finished.
+09:52:46 rebuilding the trace Parquet files and writing the report
+results/mac_overnight_b64/report/report.md
+Local runs: a quantized prover (deepseek-prover-v1.5-rl_q4_k_m.gguf) run by llama.cpp on one machine with a small budget (64 expansions, 1200 s per problem). Pass rates are not comparable with the vLLM runs on EC2 or with published numbers; only the paired comparisons between conditions within these runs are meaningful.
+benchmark       condition  n_problems  n_seeds  pass@1  pass@1_lo  pass@1_hi
+  minif2f              lm         244        1    40.6       34.4       46.7
+  minif2f       area_l0.3         244        1    41.4       35.2       47.5
+  minif2f classifier_l0.3         244        1    41.0       34.8       47.1
+  minif2f     random_l0.3         244        1    41.0       34.8       47.1
+  classifier_l0.3  244 problems done,  100 solved
+09:52:48 Report: results/mac_overnight_b64/report/report.md. Rerun this command to go on with any problems left.

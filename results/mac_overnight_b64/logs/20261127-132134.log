@@ -1,0 +1,461 @@
+13:21:34 plan full: minif2f, conditions: lm area_l0.3 random_l0.3, for up to 168 h. Log: results/mac_overnight_b64/logs/20261127-132134.log
+13:21:34 memory bounds: stops below MIN_FREE_GB=1 GB available, starts at RESUME_FREE_GB=3 GB
+13:21:34 One line per finished problem. Stops for runner jobs and low memory, then resumes on its own.
+13:21:34 Ctrl-C stops; rerun this command to resume. From another terminal: scripts/mac_overnight.sh --status
+13:21:34 guard: running .venv/bin/python -m markov_lean.search_eval --config configs/search_eval_mac_b64.yaml --out results/mac_overnight_b64 --benchmark minif2f --backend llama_cpp --model-path /Users/someshmohapatra/models/deepseek-prover-v1.5-rl_q4_k_m.gguf --workers 1 --condition lm --condition area_l0.3 --condition random_l0.3 --yes --no-parquet
+13:21:34 guard: memory bounds: stops below 1 GB available (lower bound), at critical pressure, on swap growth over 1.5 GB or a runner job; starts at 3 GB available (upper bound) and normal pressure
+13:21:34 guard: starting the job (available 6.4 GB, swap 0.6 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 6 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  242     2       3.40    80.67 benchmark 
+minif2f    area_l0.3           242     2       3.40    80.67 benchmark 
+minif2f    random_l0.3         242     2       3.40    80.67 benchmark 
+
+726 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    10.3 h   $   0.00
+  worst      242.1 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 168.00 h ($0.00).
+13:35:09 guard: stopping the job: a GitHub runner job started (available 2.2 GB, swap 1.1 GB, pressure normal, runner job running)
+2026-11-27 13:35:09,093 local prover: 22 requests, 168 samples, 6206 tokens generated, 336.3 s (18.5 tok/s)
+2026-11-27 13:35:09,137 interrupted: finished problems are saved, rerun to resume
+ran 0 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+13:35:09 guard: job stopped; its finished work is saved. It starts again when there is room.
+13:35:09 guard: waiting: a GitHub runner job is running (available 8.0 GB, swap 1.1 GB, pressure normal, runner job running)
+13:43:12 guard: waiting: a GitHub runner job is running (available 8.5 GB, swap 1.1 GB, pressure normal, runner job running)
+13:53:17 guard: waiting: a GitHub runner job is running (available 7.9 GB, swap 1.1 GB, pressure normal, runner job running)
+13:57:19 guard: starting the job (available 8.1 GB, swap 1.1 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 6 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  242     2       3.40    80.67 benchmark 
+minif2f    area_l0.3           242     2       3.40    80.67 benchmark 
+minif2f    random_l0.3         242     2       3.40    80.67 benchmark 
+
+726 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    10.3 h   $   0.00
+  worst      242.1 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 167.40 h ($0.00).
+2026-11-27 14:17:41,964 [1/726] minif2f lm seed0 algebra_amgm_sumasqdivbgeqsuma: failed (wall_time, 63 exp, 1217s) | 0.34 h, $0.00 so far, ~246.0 h left
+2026-11-27 14:37:20,140 [2/726] minif2f area_l0.3 seed0 algebra_amgm_sumasqdivbgeqsuma: failed (budget, 64 exp, 1178s) | 0.67 h, $0.00 so far, ~241.3 h left
+2026-11-27 14:53:49,184 [3/726] minif2f random_l0.3 seed0 algebra_amgm_sumasqdivbgeqsuma: failed (budget, 64 exp, 989s) | 0.94 h, $0.00 so far, ~226.8 h left
+2026-11-27 14:54:20,510 [4/726] minif2f lm seed0 imo_1964_p2: solved (solved, 1 exp, 31s) | 0.95 h, $0.00 so far, ~171.5 h left
+2026-11-27 14:54:50,046 [5/726] minif2f area_l0.3 seed0 imo_1964_p2: solved (solved, 1 exp, 30s) | 0.96 h, $0.00 so far, ~138.2 h left
+2026-11-27 14:55:19,606 [6/726] minif2f random_l0.3 seed0 imo_1964_p2: solved (solved, 1 exp, 30s) | 0.97 h, $0.00 so far, ~116.0 h left
+2026-11-27 14:56:44,379 [7/726] minif2f lm seed0 amc12b_2021_p4: failed (exhausted, 8 exp, 85s) | 0.99 h, $0.00 so far, ~101.7 h left
+2026-11-27 14:58:07,432 [8/726] minif2f area_l0.3 seed0 amc12b_2021_p4: failed (exhausted, 8 exp, 83s) | 1.01 h, $0.00 so far, ~90.9 h left
+2026-11-27 14:59:30,394 [9/726] minif2f random_l0.3 seed0 amc12b_2021_p4: failed (exhausted, 8 exp, 83s) | 1.04 h, $0.00 so far, ~82.5 h left
+15:00:35 guard: stopping the job: a GitHub runner job started (available 2.4 GB, swap 1.1 GB, pressure normal, runner job running)
+2026-11-27 15:00:35,539 local prover: 230 requests, 1832 samples, 58486 tokens generated, 3212.2 s (18.2 tok/s)
+2026-11-27 15:00:35,583 interrupted: finished problems are saved, rerun to resume
+ran 9 problem runs, solved 3, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+15:00:36 guard: job stopped; its finished work is saved. It starts again when there is room.
+15:00:36 guard: waiting: a GitHub runner job is running (available 8.4 GB, swap 1.1 GB, pressure normal, runner job running)
+15:10:40 guard: waiting: a GitHub runner job is running (available 6.8 GB, swap 1.1 GB, pressure normal, runner job running)
+15:17:33 guard: starting the job (available 6.6 GB, swap 1.0 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 15 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  239     5      20.38    79.67 observed5 
+minif2f    area_l0.3           239     5      17.85    79.67 observed5 
+minif2f    random_l0.3         239     5      15.27    79.67 observed5 
+
+717 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    53.6 h   $   0.00
+  worst      239.1 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 166.07 h ($0.00).
+2026-11-27 15:21:30,744 [1/717] minif2f lm seed0 amc12b_2020_p6: solved (solved, 12 exp, 231s) | 0.07 h, $0.00 so far, ~46.8 h left
+2026-11-27 15:22:37,007 [2/717] minif2f area_l0.3 seed0 amc12b_2020_p6: solved (solved, 12 exp, 66s) | 0.08 h, $0.00 so far, ~29.9 h left
+2026-11-27 15:23:46,198 [3/717] minif2f random_l0.3 seed0 amc12b_2020_p6: solved (solved, 13 exp, 69s) | 0.10 h, $0.00 so far, ~24.5 h left
+2026-11-27 15:23:55,658 [4/717] minif2f lm seed0 mathd_algebra_188: solved (solved, 1 exp, 9s) | 0.11 h, $0.00 so far, ~18.8 h left
+2026-11-27 15:24:04,129 [5/717] minif2f area_l0.3 seed0 mathd_algebra_188: solved (solved, 1 exp, 8s) | 0.11 h, $0.00 so far, ~15.4 h left
+2026-11-27 15:24:12,562 [6/717] minif2f random_l0.3 seed0 mathd_algebra_188: solved (solved, 1 exp, 8s) | 0.11 h, $0.00 so far, ~13.1 h left
+2026-11-27 15:24:12,643 [7/717] minif2f lm seed0 mathd_numbertheory_343: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.11 h, $0.00 so far, ~11.2 h left
+2026-11-27 15:24:12,649 [8/717] minif2f area_l0.3 seed0 mathd_numbertheory_343: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.11 h, $0.00 so far, ~9.8 h left
+2026-11-27 15:24:12,655 [9/717] minif2f random_l0.3 seed0 mathd_numbertheory_343: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.11 h, $0.00 so far, ~8.7 h left
+2026-11-27 15:24:29,226 [10/717] minif2f lm seed0 mathd_algebra_171: solved (solved, 2 exp, 17s) | 0.11 h, $0.00 so far, ~8.1 h left
+2026-11-27 15:24:45,262 [11/717] minif2f area_l0.3 seed0 mathd_algebra_171: solved (solved, 2 exp, 16s) | 0.12 h, $0.00 so far, ~7.7 h left
+2026-11-27 15:25:01,312 [12/717] minif2f random_l0.3 seed0 mathd_algebra_171: solved (solved, 2 exp, 16s) | 0.12 h, $0.00 so far, ~7.3 h left
+2026-11-27 15:32:46,445 [13/717] minif2f lm seed0 imo_2019_p1: failed (budget, 64 exp, 465s) | 0.25 h, $0.00 so far, ~13.7 h left
+2026-11-27 15:40:53,021 [14/717] minif2f area_l0.3 seed0 imo_2019_p1: failed (budget, 64 exp, 487s) | 0.39 h, $0.00 so far, ~19.5 h left
+2026-11-27 15:49:06,798 [15/717] minif2f random_l0.3 seed0 imo_2019_p1: failed (budget, 64 exp, 494s) | 0.53 h, $0.00 so far, ~24.6 h left
+2026-11-27 15:58:50,971 [16/717] minif2f lm seed0 mathd_numbertheory_277: failed (budget, 64 exp, 584s) | 0.69 h, $0.00 so far, ~30.1 h left
+15:59:26 guard: stopping the job: swap grew by 1.6 GB (available 1.5 GB, swap 2.6 GB, pressure warn, runner job none)
+2026-11-27 15:59:26,154 local prover: 305 requests, 2432 samples, 35675 tokens generated, 2307.6 s (15.5 tok/s)
+2026-11-27 15:59:26,319 interrupted: finished problems are saved, rerun to resume
+ran 16 problem runs, solved 9, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+15:59:27 guard: job stopped; its finished work is saved. It starts again when there is room.
+16:01:28 guard: starting the job (available 6.0 GB, swap 2.4 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 31 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  233    11      16.72    77.67 observed11
+minif2f    area_l0.3           234    10      12.49    78.00 observed10
+minif2f    random_l0.3         234    10      11.29    78.00 observed10
+
+701 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    40.6 h   $   0.00
+  worst      233.8 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 165.34 h ($0.00).
+2026-11-27 16:16:17,222 [1/701] minif2f area_l0.3 seed0 mathd_numbertheory_277: failed (budget, 64 exp, 884s) | 0.25 h, $0.00 so far, ~172.4 h left
+16:22:06 guard: stopping the job: a GitHub runner job started (available 1.7 GB, swap 2.1 GB, pressure warn, runner job running)
+2026-11-27 16:22:06,258 local prover: 105 requests, 832 samples, 16289 tokens generated, 940.5 s (17.3 tok/s)
+2026-11-27 16:22:06,323 interrupted: finished problems are saved, rerun to resume
+ran 1 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+16:22:07 guard: job stopped; its finished work is saved. It starts again when there is room.
+16:22:07 guard: waiting: a GitHub runner job is running (available 7.6 GB, swap 2.0 GB, pressure normal, runner job running)
+16:32:11 guard: waiting: a GitHub runner job is running (available 7.6 GB, swap 1.9 GB, pressure normal, runner job running)
+16:38:24 guard: waiting: a GitHub runner job is running (available 7.3 GB, swap 1.9 GB, pressure normal, runner job running)
+16:48:29 guard: waiting: a GitHub runner job is running (available 7.2 GB, swap 1.8 GB, pressure normal, runner job running)
+16:54:12 guard: starting the job (available 6.4 GB, swap 1.8 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 32 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  233    11      16.72    77.67 observed11
+minif2f    area_l0.3           233    11      16.51    77.67 observed11
+minif2f    random_l0.3         234    10      11.29    78.00 observed10
+
+700 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    44.6 h   $   0.00
+  worst      233.4 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 164.46 h ($0.00).
+16:58:13 guard: stopping the job: a GitHub runner job started (available 2.0 GB, swap 1.8 GB, pressure warn, runner job running)
+2026-11-27 16:58:13,701 local prover: 4 requests, 24 samples, 858 tokens generated, 40.5 s (21.2 tok/s)
+2026-11-27 16:58:13,757 interrupted: finished problems are saved, rerun to resume
+ran 0 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+16:58:14 guard: job stopped; its finished work is saved. It starts again when there is room.
+16:58:14 guard: waiting: a GitHub runner job is running (available 7.9 GB, swap 1.8 GB, pressure normal, runner job running)
+17:08:18 guard: waiting: a GitHub runner job is running (available 6.7 GB, swap 1.8 GB, pressure normal, runner job running)
+17:17:02 guard: starting the job (available 8.3 GB, swap 1.8 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 32 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  233    11      16.72    77.67 observed11
+minif2f    area_l0.3           233    11      16.51    77.67 observed11
+minif2f    random_l0.3         234    10      11.29    78.00 observed10
+
+700 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    44.6 h   $   0.00
+  worst      233.4 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 164.08 h ($0.00).
+17:22:04 guard: stopping the job: a GitHub runner job started (available 2.2 GB, swap 1.8 GB, pressure normal, runner job running)
+2026-11-27 17:22:04,167 local prover: 16 requests, 120 samples, 2643 tokens generated, 136.5 s (19.4 tok/s)
+2026-11-27 17:22:04,217 interrupted: finished problems are saved, rerun to resume
+ran 0 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+17:22:04 guard: job stopped; its finished work is saved. It starts again when there is room.
+17:22:04 guard: waiting: a GitHub runner job is running (available 7.9 GB, swap 1.8 GB, pressure normal, runner job running)
+17:32:09 guard: waiting: a GitHub runner job is running (available 5.9 GB, swap 1.8 GB, pressure normal, runner job running)
+17:41:43 guard: waiting: a GitHub runner job is running (available 6.5 GB, swap 1.8 GB, pressure normal, runner job running)
+17:51:48 guard: waiting: a GitHub runner job is running (available 5.6 GB, swap 1.8 GB, pressure normal, runner job running)
+18:01:32 guard: starting the job (available 8.5 GB, swap 1.7 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 32 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  233    11      16.72    77.67 observed11
+minif2f    area_l0.3           233    11      16.51    77.67 observed11
+minif2f    random_l0.3         234    10      11.29    78.00 observed10
+
+700 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    44.6 h   $   0.00
+  worst      233.4 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 163.33 h ($0.00).
+18:09:05 guard: stopping the job: a GitHub runner job started (available 1.9 GB, swap 1.7 GB, pressure warn, runner job running)
+2026-11-27 18:09:05,311 local prover: 29 requests, 224 samples, 4938 tokens generated, 267.4 s (18.5 tok/s)
+2026-11-27 18:09:05,355 interrupted: finished problems are saved, rerun to resume
+ran 0 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+18:09:05 guard: job stopped; its finished work is saved. It starts again when there is room.
+18:09:05 guard: waiting: a GitHub runner job is running (available 7.8 GB, swap 1.7 GB, pressure normal, runner job running)
+18:19:09 guard: waiting: a GitHub runner job is running (available 5.9 GB, swap 1.7 GB, pressure normal, runner job running)
+18:23:21 guard: starting the job (available 6.8 GB, swap 1.7 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 32 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  233    11      16.72    77.67 observed11
+minif2f    area_l0.3           233    11      16.51    77.67 observed11
+minif2f    random_l0.3         234    10      11.29    78.00 observed10
+
+700 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    44.6 h   $   0.00
+  worst      233.4 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 162.97 h ($0.00).
+2026-11-27 18:35:32,009 [1/700] minif2f random_l0.3 seed0 mathd_numbertheory_277: failed (budget, 64 exp, 724s) | 0.20 h, $0.00 so far, ~141.5 h left
+2026-11-27 18:35:35,424 [2/700] minif2f lm seed0 induction_12dvd4expnp1p20: failed (exhausted, 1 exp, 3s) | 0.20 h, $0.00 so far, ~71.0 h left
+2026-11-27 18:35:38,079 [3/700] minif2f area_l0.3 seed0 induction_12dvd4expnp1p20: failed (exhausted, 1 exp, 3s) | 0.20 h, $0.00 so far, ~47.4 h left
+2026-11-27 18:35:40,703 [4/700] minif2f random_l0.3 seed0 induction_12dvd4expnp1p20: failed (exhausted, 1 exp, 3s) | 0.20 h, $0.00 so far, ~35.6 h left
+2026-11-27 18:37:14,431 [5/700] minif2f lm seed0 mathd_algebra_598: failed (exhausted, 11 exp, 94s) | 0.23 h, $0.00 so far, ~32.1 h left
+2026-11-27 18:38:46,502 [6/700] minif2f area_l0.3 seed0 mathd_algebra_598: failed (exhausted, 11 exp, 92s) | 0.26 h, $0.00 so far, ~29.7 h left
+2026-11-27 18:40:18,626 [7/700] minif2f random_l0.3 seed0 mathd_algebra_598: failed (exhausted, 11 exp, 92s) | 0.28 h, $0.00 so far, ~27.9 h left
+2026-11-27 18:40:54,220 [8/700] minif2f lm seed0 aime_1989_p8: solved (solved, 4 exp, 36s) | 0.29 h, $0.00 so far, ~25.2 h left
+2026-11-27 18:41:27,245 [9/700] minif2f area_l0.3 seed0 aime_1989_p8: solved (solved, 4 exp, 33s) | 0.30 h, $0.00 so far, ~23.1 h left
+2026-11-27 18:42:03,003 [10/700] minif2f random_l0.3 seed0 aime_1989_p8: solved (solved, 4 exp, 36s) | 0.31 h, $0.00 so far, ~21.5 h left
+2026-11-27 18:42:03,179 [11/700] minif2f lm seed0 amc12a_2020_p25: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.31 h, $0.00 so far, ~19.5 h left
+2026-11-27 18:42:03,189 [12/700] minif2f area_l0.3 seed0 amc12a_2020_p25: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.31 h, $0.00 so far, ~17.8 h left
+2026-11-27 18:42:03,200 [13/700] minif2f random_l0.3 seed0 amc12a_2020_p25: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.31 h, $0.00 so far, ~16.4 h left
+2026-11-27 18:42:19,560 [14/700] minif2f lm seed0 mathd_algebra_304: solved (solved, 1 exp, 16s) | 0.32 h, $0.00 so far, ~15.5 h left
+2026-11-27 18:42:35,431 [15/700] minif2f area_l0.3 seed0 mathd_algebra_304: solved (solved, 1 exp, 16s) | 0.32 h, $0.00 so far, ~14.6 h left
+2026-11-27 18:42:50,990 [16/700] minif2f random_l0.3 seed0 mathd_algebra_304: solved (solved, 1 exp, 16s) | 0.32 h, $0.00 so far, ~13.9 h left
+2026-11-27 18:46:00,436 [17/700] minif2f lm seed0 mathd_numbertheory_618: failed (exhausted, 39 exp, 189s) | 0.38 h, $0.00 so far, ~15.1 h left
+2026-11-27 18:49:10,118 [18/700] minif2f area_l0.3 seed0 mathd_numbertheory_618: failed (exhausted, 39 exp, 190s) | 0.43 h, $0.00 so far, ~16.3 h left
+2026-11-27 18:52:19,143 [19/700] minif2f random_l0.3 seed0 mathd_numbertheory_618: failed (exhausted, 39 exp, 189s) | 0.48 h, $0.00 so far, ~17.3 h left
+2026-11-27 18:53:11,082 [20/700] minif2f lm seed0 mathd_numbertheory_247: solved (solved, 7 exp, 52s) | 0.50 h, $0.00 so far, ~16.9 h left
+2026-11-27 18:54:02,981 [21/700] minif2f area_l0.3 seed0 mathd_numbertheory_247: solved (solved, 7 exp, 52s) | 0.51 h, $0.00 so far, ~16.5 h left
+2026-11-27 18:55:00,137 [22/700] minif2f random_l0.3 seed0 mathd_numbertheory_247: solved (solved, 8 exp, 57s) | 0.53 h, $0.00 so far, ~16.2 h left
+2026-11-27 18:55:19,589 [23/700] minif2f lm seed0 mathd_algebra_756: failed (exhausted, 1 exp, 19s) | 0.53 h, $0.00 so far, ~15.7 h left
+2026-11-27 18:55:38,132 [24/700] minif2f area_l0.3 seed0 mathd_algebra_756: failed (exhausted, 1 exp, 19s) | 0.54 h, $0.00 so far, ~15.1 h left
+2026-11-27 18:55:56,930 [25/700] minif2f random_l0.3 seed0 mathd_algebra_756: failed (exhausted, 1 exp, 19s) | 0.54 h, $0.00 so far, ~14.7 h left
+2026-11-27 18:55:56,948 [26/700] minif2f lm seed0 induction_sumkexp3eqsumksq: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.54 h, $0.00 so far, ~14.1 h left
+2026-11-27 18:55:56,955 [27/700] minif2f area_l0.3 seed0 induction_sumkexp3eqsumksq: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.54 h, $0.00 so far, ~13.5 h left
+2026-11-27 18:55:56,962 [28/700] minif2f random_l0.3 seed0 induction_sumkexp3eqsumksq: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.54 h, $0.00 so far, ~13.0 h left
+2026-11-27 19:02:20,816 [29/700] minif2f lm seed0 aime_1990_p15: failed (exhausted, 35 exp, 384s) | 0.65 h, $0.00 so far, ~15.0 h left
+2026-11-27 19:08:42,777 [30/700] minif2f area_l0.3 seed0 aime_1990_p15: failed (exhausted, 35 exp, 382s) | 0.76 h, $0.00 so far, ~16.9 h left
+2026-11-27 19:15:21,972 [31/700] minif2f random_l0.3 seed0 aime_1990_p15: failed (exhausted, 35 exp, 399s) | 0.87 h, $0.00 so far, ~18.7 h left
+2026-11-27 19:15:44,155 [32/700] minif2f lm seed0 mathd_numbertheory_345: solved (solved, 1 exp, 22s) | 0.87 h, $0.00 so far, ~18.2 h left
+2026-11-27 19:16:04,957 [33/700] minif2f area_l0.3 seed0 mathd_numbertheory_345: solved (solved, 1 exp, 21s) | 0.88 h, $0.00 so far, ~17.8 h left
+2026-11-27 19:16:25,710 [34/700] minif2f random_l0.3 seed0 mathd_numbertheory_345: solved (solved, 1 exp, 21s) | 0.88 h, $0.00 so far, ~17.3 h left
+2026-11-27 19:16:52,192 [35/700] minif2f lm seed0 mathd_algebra_137: solved (solved, 5 exp, 26s) | 0.89 h, $0.00 so far, ~16.9 h left
+2026-11-27 19:17:17,380 [36/700] minif2f area_l0.3 seed0 mathd_algebra_137: solved (solved, 5 exp, 25s) | 0.90 h, $0.00 so far, ~16.6 h left
+2026-11-27 19:17:43,263 [37/700] minif2f random_l0.3 seed0 mathd_algebra_137: solved (solved, 5 exp, 26s) | 0.91 h, $0.00 so far, ~16.2 h left
+2026-11-27 19:36:53,402 [38/700] minif2f lm seed0 numbertheory_x5neqy2p4: failed (budget, 64 exp, 1150s) | 1.22 h, $0.00 so far, ~21.3 h left
+19:43:12 guard: stopping the job: a GitHub runner job started (available 2.2 GB, swap 1.7 GB, pressure normal, runner job running)
+2026-11-27 19:43:12,581 local prover: 466 requests, 3720 samples, 84998 tokens generated, 4543.1 s (18.7 tok/s)
+2026-11-27 19:43:12,624 interrupted: finished problems are saved, rerun to resume
+ran 38 problem runs, solved 15, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+19:43:13 guard: job stopped; its finished work is saved. It starts again when there is room.
+19:43:13 guard: waiting: a GitHub runner job is running (available 8.3 GB, swap 1.7 GB, pressure normal, runner job running)
+19:53:17 guard: waiting: a GitHub runner job is running (available 6.2 GB, swap 1.7 GB, pressure normal, runner job running)
+20:03:22 guard: waiting: a GitHub runner job is running (available 5.7 GB, swap 1.7 GB, pressure normal, runner job running)
+20:13:26 guard: waiting: a GitHub runner job is running (available 6.9 GB, swap 1.7 GB, pressure normal, runner job running)
+20:18:28 guard: starting the job (available 7.2 GB, swap 1.7 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 70 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  220    24      12.31    73.33 observed24
+minif2f    area_l0.3           221    23       9.71    73.67 observed23
+minif2f    random_l0.3         221    23       8.86    73.67 observed23
+
+662 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    31.0 h   $   0.00
+  worst      220.8 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 161.05 h ($0.00).
+20:21:40 guard: stopping the job: a GitHub runner job started (available 2.1 GB, swap 1.7 GB, pressure warn, runner job running)
+2026-11-27 20:21:40,378 local prover: 2 requests, 8 samples, 276 tokens generated, 4.1 s (67.7 tok/s)
+2026-11-27 20:21:40,421 interrupted: finished problems are saved, rerun to resume
+ran 0 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+20:21:40 guard: job stopped; its finished work is saved. It starts again when there is room.
+20:21:41 guard: waiting: a GitHub runner job is running (available 7.9 GB, swap 1.7 GB, pressure normal, runner job running)
+20:31:45 guard: waiting: a GitHub runner job is running (available 6.3 GB, swap 1.7 GB, pressure normal, runner job running)
+20:41:49 guard: waiting: a GitHub runner job is running (available 7.5 GB, swap 1.7 GB, pressure normal, runner job running)
+20:44:50 guard: waiting: a GitHub runner job is running (available 7.0 GB, swap 1.7 GB, pressure normal, runner job running)
+20:54:55 guard: waiting: a GitHub runner job is running (available 7.7 GB, swap 1.6 GB, pressure normal, runner job running)
+20:59:07 guard: starting the job (available 7.9 GB, swap 1.6 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 70 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  220    24      12.31    73.33 observed24
+minif2f    area_l0.3           221    23       9.71    73.67 observed23
+minif2f    random_l0.3         221    23       8.86    73.67 observed23
+
+662 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    31.0 h   $   0.00
+  worst      220.8 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 160.37 h ($0.00).
+2026-11-27 21:19:27,135 [1/662] minif2f area_l0.3 seed0 numbertheory_x5neqy2p4: failed (wall_time, 52 exp, 1214s) | 0.34 h, $0.00 so far, ~223.6 h left
+2026-11-27 21:39:43,144 [2/662] minif2f random_l0.3 seed0 numbertheory_x5neqy2p4: failed (wall_time, 58 exp, 1216s) | 0.68 h, $0.00 so far, ~223.1 h left
+2026-11-27 21:40:10,558 [3/662] minif2f lm seed0 amc12b_2021_p9: failed (exhausted, 5 exp, 27s) | 0.68 h, $0.00 so far, ~150.2 h left
+2026-11-27 21:40:36,699 [4/662] minif2f area_l0.3 seed0 amc12b_2021_p9: failed (exhausted, 5 exp, 26s) | 0.69 h, $0.00 so far, ~113.7 h left
+2026-11-27 21:41:02,682 [5/662] minif2f random_l0.3 seed0 amc12b_2021_p9: failed (exhausted, 5 exp, 26s) | 0.70 h, $0.00 so far, ~91.7 h left
+2026-11-27 21:42:35,591 [6/662] minif2f lm seed0 numbertheory_3pow2pownm1mod2pownp3eq2pownp2: failed (exhausted, 10 exp, 93s) | 0.72 h, $0.00 so far, ~79.2 h left
+2026-11-27 21:44:07,121 [7/662] minif2f area_l0.3 seed0 numbertheory_3pow2pownm1mod2pownp3eq2pownp2: failed (exhausted, 10 exp, 92s) | 0.75 h, $0.00 so far, ~70.1 h left
+2026-11-27 21:45:38,884 [8/662] minif2f random_l0.3 seed0 numbertheory_3pow2pownm1mod2pownp3eq2pownp2: failed (exhausted, 10 exp, 92s) | 0.77 h, $0.00 so far, ~63.3 h left
+2026-11-27 21:51:28,568 [9/662] minif2f lm seed0 mathd_algebra_288: solved (solved, 27 exp, 350s) | 0.87 h, $0.00 so far, ~63.3 h left
+2026-11-27 21:58:10,935 [10/662] minif2f area_l0.3 seed0 mathd_algebra_288: solved (solved, 33 exp, 402s) | 0.98 h, $0.00 so far, ~64.1 h left
+2026-11-27 22:03:29,290 [11/662] minif2f random_l0.3 seed0 mathd_algebra_288: solved (solved, 24 exp, 318s) | 1.07 h, $0.00 so far, ~63.5 h left
+2026-11-27 22:03:52,995 [12/662] minif2f lm seed0 mathd_numbertheory_254: solved (solved, 1 exp, 24s) | 1.08 h, $0.00 so far, ~58.4 h left
+2026-11-27 22:04:15,780 [13/662] minif2f area_l0.3 seed0 mathd_numbertheory_254: solved (solved, 1 exp, 23s) | 1.09 h, $0.00 so far, ~54.2 h left
+2026-11-27 22:04:38,537 [14/662] minif2f random_l0.3 seed0 mathd_numbertheory_254: solved (solved, 1 exp, 23s) | 1.09 h, $0.00 so far, ~50.5 h left
+2026-11-27 22:05:01,707 [15/662] minif2f lm seed0 mathd_numbertheory_430: failed (exhausted, 1 exp, 23s) | 1.10 h, $0.00 so far, ~47.4 h left
+2026-11-27 22:05:22,557 [16/662] minif2f area_l0.3 seed0 mathd_numbertheory_430: failed (exhausted, 1 exp, 21s) | 1.10 h, $0.00 so far, ~44.6 h left
+2026-11-27 22:05:43,384 [17/662] minif2f random_l0.3 seed0 mathd_numbertheory_430: failed (exhausted, 1 exp, 21s) | 1.11 h, $0.00 so far, ~42.1 h left
+2026-11-27 22:08:06,084 [18/662] minif2f lm seed0 mathd_algebra_452: failed (exhausted, 22 exp, 143s) | 1.15 h, $0.00 so far, ~41.1 h left
+2026-11-27 22:10:31,265 [19/662] minif2f area_l0.3 seed0 mathd_algebra_452: failed (exhausted, 22 exp, 145s) | 1.19 h, $0.00 so far, ~40.3 h left
+2026-11-27 22:12:53,303 [20/662] minif2f random_l0.3 seed0 mathd_algebra_452: failed (exhausted, 22 exp, 142s) | 1.23 h, $0.00 so far, ~39.4 h left
+2026-11-27 22:13:14,434 [21/662] minif2f lm seed0 mathd_algebra_398: solved (solved, 3 exp, 21s) | 1.23 h, $0.00 so far, ~37.7 h left
+2026-11-27 22:13:34,628 [22/662] minif2f area_l0.3 seed0 mathd_algebra_398: solved (solved, 3 exp, 20s) | 1.24 h, $0.00 so far, ~36.1 h left
+2026-11-27 22:13:54,788 [23/662] minif2f random_l0.3 seed0 mathd_algebra_398: solved (solved, 3 exp, 20s) | 1.25 h, $0.00 so far, ~34.6 h left
+2026-11-27 22:27:52,521 [24/662] minif2f lm seed0 amc12a_2021_p22: failed (budget, 64 exp, 838s) | 1.48 h, $0.00 so far, ~39.3 h left
+2026-11-27 22:41:24,022 [25/662] minif2f area_l0.3 seed0 amc12a_2021_p22: failed (budget, 64 exp, 812s) | 1.70 h, $0.00 so far, ~43.4 h left
+2026-11-27 22:56:01,928 [26/662] minif2f random_l0.3 seed0 amc12a_2021_p22: failed (budget, 64 exp, 878s) | 1.95 h, $0.00 so far, ~47.7 h left
+22:57:17 guard: stopping the job: a GitHub runner job started (available 2.1 GB, swap 1.7 GB, pressure warn, runner job running)
+2026-11-27 22:57:17,672 local prover: 527 requests, 4208 samples, 124671 tokens generated, 6816.3 s (18.3 tok/s)
+2026-11-27 22:57:17,705 interrupted: finished problems are saved, rerun to resume
+ran 26 problem runs, solved 9, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+22:57:18 guard: job stopped; its finished work is saved. It starts again when there is room.
+22:57:18 guard: waiting: a GitHub runner job is running (available 8.0 GB, swap 1.7 GB, pressure normal, runner job running)
+23:07:22 guard: waiting: a GitHub runner job is running (available 7.7 GB, swap 1.7 GB, pressure normal, runner job running)
+23:11:13 guard: waiting: a GitHub runner job is running (available 6.0 GB, swap 1.7 GB, pressure normal, runner job running)
+23:21:18 guard: waiting: a GitHub runner job is running (available 6.9 GB, swap 1.7 GB, pressure normal, runner job running)
+23:31:22 guard: waiting: a GitHub runner job is running (available 5.2 GB, swap 1.7 GB, pressure normal, runner job running)
+23:41:26 guard: waiting: a GitHub runner job is running (available 6.9 GB, swap 1.7 GB, pressure normal, runner job running)
+23:48:49 guard: starting the job (available 7.6 GB, swap 1.7 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 96 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  212    32      11.69    70.67 observed32
+minif2f    area_l0.3           212    32      11.76    70.67 observed32
+minif2f    random_l0.3         212    32      11.14    70.67 observed32
+
+636 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    34.7 h   $   0.00
+  worst      212.1 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 157.55 h ($0.00).
+23:50:30 guard: stopping the job: a GitHub runner job started (available 2.1 GB, swap 1.7 GB, pressure warn, runner job running)
+2026-11-27 23:50:30,216 interrupted: finished problems are saved, rerun to resume
+ran 0 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+23:50:30 guard: job stopped; its finished work is saved. It starts again when there is room.
+23:50:30 guard: waiting: a GitHub runner job is running (available 7.5 GB, swap 1.7 GB, pressure normal, runner job running)
+00:00:34 guard: waiting: a GitHub runner job is running (available 7.1 GB, swap 1.7 GB, pressure normal, runner job running)
+00:04:46 guard: starting the job (available 7.3 GB, swap 1.6 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 96 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  212    32      11.69    70.67 observed32
+minif2f    area_l0.3           212    32      11.76    70.67 observed32
+minif2f    random_l0.3         212    32      11.14    70.67 observed32
+
+636 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    34.7 h   $   0.00
+  worst      212.1 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 157.28 h ($0.00).
+00:08:17 guard: stopping the job: a GitHub runner job started (available 1.5 GB, swap 1.6 GB, pressure warn, runner job running)
+2026-11-28 00:08:17,867 local prover: 1 requests, 0 samples, 37 tokens generated, 0.0 s (37000000000.0 tok/s)
+2026-11-28 00:08:17,901 interrupted: finished problems are saved, rerun to resume
+ran 0 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+00:08:18 guard: job stopped; its finished work is saved. It starts again when there is room.
+00:08:18 guard: waiting: a GitHub runner job is running (available 7.9 GB, swap 1.6 GB, pressure normal, runner job running)
+00:10:29 guard: starting the job (available 7.0 GB, swap 1.6 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 96 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  212    32      11.69    70.67 observed32
+minif2f    area_l0.3           212    32      11.76    70.67 observed32
+minif2f    random_l0.3         212    32      11.14    70.67 observed32
+
+636 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    34.7 h   $   0.00
+  worst      212.1 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 157.19 h ($0.00).
+00:19:32 guard: stopping the job: a GitHub runner job started (available 1.9 GB, swap 2.2 GB, pressure normal, runner job running)
+2026-11-28 00:19:32,642 local prover: 58 requests, 456 samples, 5064 tokens generated, 332.1 s (15.3 tok/s)
+2026-11-28 00:19:32,677 interrupted: finished problems are saved, rerun to resume
+ran 0 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+00:19:33 guard: job stopped; its finished work is saved. It starts again when there is room.
+00:19:33 guard: waiting: a GitHub runner job is running (available 8.1 GB, swap 2.2 GB, pressure normal, runner job running)
+00:29:37 guard: waiting: a GitHub runner job is running (available 6.1 GB, swap 2.2 GB, pressure normal, runner job running)
+00:39:41 guard: waiting: a GitHub runner job is running (available 6.1 GB, swap 2.1 GB, pressure normal, runner job running)
+00:51:46 guard: starting the job (available 6.3 GB, swap 2.1 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 96 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  212    32      11.69    70.67 observed32
+minif2f    area_l0.3           212    32      11.76    70.67 observed32
+minif2f    random_l0.3         212    32      11.14    70.67 observed32
+
+636 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    34.7 h   $   0.00
+  worst      212.1 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 156.50 h ($0.00).
+00:54:17 guard: stopping the job: a GitHub runner job started (available 2.0 GB, swap 2.1 GB, pressure warn, runner job running)
+2026-11-28 00:54:17,437 interrupted: finished problems are saved, rerun to resume
+ran 0 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+00:54:17 guard: job stopped; its finished work is saved. It starts again when there is room.
+00:54:17 guard: waiting: a GitHub runner job is running (available 7.5 GB, swap 2.1 GB, pressure normal, runner job running)
+01:04:21 guard: waiting: a GitHub runner job is running (available 7.3 GB, swap 2.1 GB, pressure normal, runner job running)
+01:11:24 guard: starting the job (available 6.4 GB, swap 2.1 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 96 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  212    32      11.69    70.67 observed32
+minif2f    area_l0.3           212    32      11.76    70.67 observed32
+minif2f    random_l0.3         212    32      11.14    70.67 observed32
+
+636 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    34.7 h   $   0.00
+  worst      212.1 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 156.17 h ($0.00).
+01:16:16 guard: stopping the job: a GitHub runner job started (available 1.9 GB, swap 2.1 GB, pressure warn, runner job running)
+2026-11-28 01:16:16,390 local prover: 22 requests, 168 samples, 1895 tokens generated, 112.5 s (16.8 tok/s)
+2026-11-28 01:16:16,444 interrupted: finished problems are saved, rerun to resume
+ran 0 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+01:16:16 guard: job stopped; its finished work is saved. It starts again when there is room.
+01:16:16 guard: waiting: a GitHub runner job is running (available 7.6 GB, swap 2.1 GB, pressure normal, runner job running)
+01:26:20 guard: waiting: a GitHub runner job is running (available 5.8 GB, swap 2.1 GB, pressure normal, runner job running)
+01:36:24 guard: waiting: a GitHub runner job is running (available 7.3 GB, swap 2.0 GB, pressure normal, runner job running)
+01:46:28 guard: waiting: a GitHub runner job is running (available 7.2 GB, swap 2.0 GB, pressure normal, runner job running)
+01:49:39 guard: starting the job (available 7.1 GB, swap 2.0 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 96 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  212    32      11.69    70.67 observed32
+minif2f    area_l0.3           212    32      11.76    70.67 observed32
+minif2f    random_l0.3         212    32      11.14    70.67 observed32
+
+636 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    34.7 h   $   0.00
+  worst      212.1 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 155.53 h ($0.00).
+01:50:30 guard: stopping the job: a GitHub runner job started (available 1.8 GB, swap 2.0 GB, pressure warn, runner job running)
+2026-11-28 01:50:30,228 interrupted: finished problems are saved, rerun to resume
+ran 0 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+01:50:30 guard: job stopped; its finished work is saved. It starts again when there is room.
+01:50:30 guard: waiting: a GitHub runner job is running (available 7.4 GB, swap 2.0 GB, pressure normal, runner job running)
+02:00:34 guard: waiting: a GitHub runner job is running (available 8.3 GB, swap 2.0 GB, pressure normal, runner job running)
+02:07:27 guard: starting the job (available 8.3 GB, swap 2.0 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 96 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  212    32      11.69    70.67 observed32
+minif2f    area_l0.3           212    32      11.76    70.67 observed32
+minif2f    random_l0.3         212    32      11.14    70.67 observed32
+
+636 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    34.7 h   $   0.00
+  worst      212.1 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 155.24 h ($0.00).
+02:07:57 guard: stopping the job: a GitHub runner job started (available 1.9 GB, swap 2.0 GB, pressure warn, runner job running)
+2026-11-28 02:07:57,585 interrupted: finished problems are saved, rerun to resume
+ran 0 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+02:07:58 guard: job stopped; its finished work is saved. It starts again when there is room.
+02:07:58 guard: waiting: a GitHub runner job is running (available 7.6 GB, swap 2.0 GB, pressure normal, runner job running)
+02:18:02 guard: waiting: a GitHub runner job is running (available 7.5 GB, swap 2.0 GB, pressure normal, runner job running)
+02:22:34 guard: starting the job (available 7.8 GB, swap 2.0 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 96 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  212    32      11.69    70.67 observed32
+minif2f    area_l0.3           212    32      11.76    70.67 observed32
+minif2f    random_l0.3         212    32      11.14    70.67 observed32
+
+636 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    34.7 h   $   0.00
+  worst      212.1 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 154.98 h ($0.00).
+2026-11-28 02:31:24,680 [1/636] minif2f lm seed0 numbertheory_notequiv2i2jasqbsqdiv8: failed (budget, 64 exp, 525s) | 0.15 h, $0.00 so far, ~93.3 h left
+2026-11-28 02:35:14,758 [2/636] minif2f area_l0.3 seed0 numbertheory_notequiv2i2jasqbsqdiv8: solved (solved, 43 exp, 230s) | 0.21 h, $0.00 so far, ~66.8 h left
+02:40:39 guard: stopping the job: a GitHub runner job started (available 1.7 GB, swap 1.9 GB, pressure warn, runner job running)
+2026-11-28 02:40:39,427 local prover: 165 requests, 1312 samples, 14440 tokens generated, 897.6 s (16.1 tok/s)
+2026-11-28 02:40:39,478 interrupted: finished problems are saved, rerun to resume
+ran 2 problem runs, solved 1, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+02:40:39 guard: job stopped; its finished work is saved. It starts again when there is room.
+02:40:39 guard: waiting: a GitHub runner job is running (available 8.0 GB, swap 1.9 GB, pressure normal, runner job running)
+02:43:51 guard: interrupted: stopping the job; rerun the same command to resume
+02:43:51 rebuilding the trace Parquet files and writing the report
+results/mac_overnight_b64/report/report.md
+Local runs: a quantized prover (deepseek-prover-v1.5-rl_q4_k_m.gguf) run by llama.cpp on one machine with a small budget (64 expansions, 1200 s per problem). Pass rates are not comparable with the vLLM runs on EC2 or with published numbers; only the paired comparisons between conditions within these runs are meaningful.
+benchmark   condition  n_problems  n_seeds  pass@1  pass@1_lo  pass@1_hi
+  minif2f          lm          33        1    42.4       27.3       57.6
+  minif2f   area_l0.3          33        1    45.5       30.3       60.6
+  minif2f random_l0.3          32        1    43.8       25.0       62.5
+  lm               33 problems done,   14 solved
+  area_l0.3        33 problems done,   15 solved
+  random_l0.3      32 problems done,   14 solved
+02:43:54 Report: results/mac_overnight_b64/report/report.md. Rerun this command to go on with any problems left.

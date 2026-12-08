@@ -1,0 +1,57 @@
+15:05:59 log: results/mac/tonight/logs/20261126-150559.log
+
+========== stage 8 of 8: overnight search (scripts/mac_overnight.sh)
+15:05:59 note: stage 5 (after_judges.sh and the results zip) was skipped tonight
+15:05:59 Mathlib tag for EC2: v4.36.0
+15:05:59 starting the full search. From another Terminal: scripts/mac_tonight.sh --status
+15:05:59 plan full: minif2f, conditions: lm area_l0.3 random_l0.3, for up to 48 h. Log: results/mac_overnight/logs/20261126-150559.log
+15:05:59 One line per finished problem. Stops for runner jobs and low memory, then resumes on its own.
+15:05:59 Ctrl-C stops; rerun this command to resume. From another terminal: scripts/mac_overnight.sh --status
+15:05:59 guard: running .venv/bin/python -m markov_lean.search_eval --config configs/search_eval_mac_overnight.yaml --out results/mac_overnight --benchmark minif2f --backend llama_cpp --model-path /Users/someshmohapatra/models/deepseek-prover-v1.5-rl_q4_k_m.gguf --workers 1 --condition lm --condition area_l0.3 --condition random_l0.3 --yes --no-parquet
+15:05:59 guard: starting the job (available 7.0 GB, swap 0.0 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 12, 'wall_time': 180, 'max_depth': 16} | 711 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                    7   237       0.12     0.35 observed237
+minif2f    area_l0.3             7   237       0.12     0.35 observed237
+minif2f    random_l0.3           7   237       0.12     0.35 observed237
+
+21 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected     0.5 h   $   0.00
+  worst        1.2 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 48.00 h ($0.00).
+2026-11-26 15:08:56,701 [1/21] minif2f lm seed0 mathd_algebra_76: solved (solved, 7 exp, 171s) | 0.05 h, $0.00 so far, ~1.0 h left
+2026-11-26 15:09:45,478 [2/21] minif2f area_l0.3 seed0 mathd_algebra_76: solved (solved, 7 exp, 49s) | 0.06 h, $0.00 so far, ~0.6 h left
+2026-11-26 15:10:33,885 [3/21] minif2f random_l0.3 seed0 mathd_algebra_76: solved (solved, 7 exp, 48s) | 0.08 h, $0.00 so far, ~0.5 h left
+2026-11-26 15:10:33,948 [4/21] minif2f lm seed0 mathd_algebra_215: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.08 h, $0.00 so far, ~0.3 h left
+2026-11-26 15:10:33,957 [5/21] minif2f area_l0.3 seed0 mathd_algebra_215: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.08 h, $0.00 so far, ~0.2 h left
+2026-11-26 15:10:33,967 [6/21] minif2f random_l0.3 seed0 mathd_algebra_215: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.08 h, $0.00 so far, ~0.2 h left
+2026-11-26 15:10:59,164 [7/21] minif2f lm seed0 mathd_algebra_296: solved (solved, 1 exp, 25s) | 0.08 h, $0.00 so far, ~0.2 h left
+2026-11-26 15:11:23,492 [8/21] minif2f area_l0.3 seed0 mathd_algebra_296: solved (solved, 1 exp, 24s) | 0.09 h, $0.00 so far, ~0.1 h left
+2026-11-26 15:11:48,100 [9/21] minif2f random_l0.3 seed0 mathd_algebra_296: solved (solved, 1 exp, 25s) | 0.10 h, $0.00 so far, ~0.1 h left
+2026-11-26 15:12:13,461 [10/21] minif2f lm seed0 amc12b_2002_p2: solved (solved, 2 exp, 25s) | 0.10 h, $0.00 so far, ~0.1 h left
+2026-11-26 15:12:38,246 [11/21] minif2f area_l0.3 seed0 amc12b_2002_p2: solved (solved, 2 exp, 25s) | 0.11 h, $0.00 so far, ~0.1 h left
+2026-11-26 15:13:02,592 [12/21] minif2f random_l0.3 seed0 amc12b_2002_p2: solved (solved, 2 exp, 24s) | 0.12 h, $0.00 so far, ~0.1 h left
+2026-11-26 15:13:14,231 [13/21] minif2f lm seed0 imo_1977_p6: failed (exhausted, 2 exp, 12s) | 0.12 h, $0.00 so far, ~0.1 h left
+2026-11-26 15:13:25,026 [14/21] minif2f area_l0.3 seed0 imo_1977_p6: failed (exhausted, 2 exp, 11s) | 0.12 h, $0.00 so far, ~0.1 h left
+2026-11-26 15:13:35,816 [15/21] minif2f random_l0.3 seed0 imo_1977_p6: failed (exhausted, 2 exp, 11s) | 0.13 h, $0.00 so far, ~0.1 h left
+2026-11-26 15:15:09,161 [16/21] minif2f lm seed0 aime_1988_p8: failed (budget, 12 exp, 93s) | 0.15 h, $0.00 so far, ~0.0 h left
+2026-11-26 15:16:45,993 [17/21] minif2f area_l0.3 seed0 aime_1988_p8: failed (budget, 12 exp, 97s) | 0.18 h, $0.00 so far, ~0.0 h left
+2026-11-26 15:18:28,787 [18/21] minif2f random_l0.3 seed0 aime_1988_p8: failed (budget, 12 exp, 103s) | 0.21 h, $0.00 so far, ~0.0 h left
+2026-11-26 15:18:55,726 [19/21] minif2f lm seed0 mathd_numbertheory_299: solved (solved, 1 exp, 27s) | 0.22 h, $0.00 so far, ~0.0 h left
+2026-11-26 15:19:22,094 [20/21] minif2f area_l0.3 seed0 mathd_numbertheory_299: solved (solved, 1 exp, 26s) | 0.22 h, $0.00 so far, ~0.0 h left
+2026-11-26 15:19:48,291 [21/21] minif2f random_l0.3 seed0 mathd_numbertheory_299: solved (solved, 1 exp, 26s) | 0.23 h, $0.00 so far, ~0.0 h left
+2026-11-26 15:19:48,291 local prover: 75 requests, 600 samples, 12551 tokens generated, 698.4 s (18.0 tok/s)
+ran 21 problem runs, solved 12, errors 0
+Report: markov-lean search-report --runs results/mac_overnight
+15:19:53 guard: the job finished.
+15:19:53 rebuilding the trace Parquet files and writing the report
+results/mac_overnight/report/report.md
+Local runs: a quantized prover (deepseek-prover-v1.5-rl_q4_k_m.gguf) run by llama.cpp on one machine with a small budget (12 expansions, 180 s per problem). Pass rates are not comparable with the vLLM runs on EC2 or with published numbers; only the paired comparisons between conditions within these runs are meaningful.
+benchmark   condition  n_problems  n_seeds  pass@1  pass@1_lo  pass@1_hi
+  minif2f          lm         244        1    39.8       33.6       45.9
+  minif2f   area_l0.3         244        1    39.3       33.2       45.5
+  minif2f random_l0.3         244        1    39.3       33.2       45.5
+  lm              244 problems done,   97 solved
+  area_l0.3       244 problems done,   96 solved
+  random_l0.3     244 problems done,   96 solved
+15:19:56 Report: results/mac_overnight/report/report.md. Rerun this command to go on with any problems left.

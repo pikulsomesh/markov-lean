@@ -1,0 +1,31 @@
+{
+  "data": {
+    "source": "leandojo",
+    "split": "train",
+    "n_proofs": 20000,
+    "n_steps": 118160
+  },
+  "msm": {
+    "n_microstates": 100,
+    "lag": 1,
+    "n_macrostates": 2,
+    "all_checks_passed": false
+  },
+  "msm_checks_failed": [
+    "lag_vs_proof_length",
+    "its_converged"
+  ],
+  "judge": {
+    "sample_steps": "results/pilot/judge/sample_steps.parquet",
+    "n_proofs": 1000,
+    "n_steps": 6413,
+    "estimate": "Estimated cost (Message Batches, 50% off standard rates):\n  claude-haiku-5-5: 1000 requests, ~2,566,472 input + ~649,660 output tokens = $0.29\n  claude-sonnet-5-5: 1000 requests, ~2,566,472 input + ~649,660 output tokens = $5.81\n  total: $6.11 (heuristic token counts; real usage can differ)",
+    "commands": [
+      "python -m markov_lean.judge --config /Users/someshmohapatra/markov-lean/configs/judge.yaml estimate --steps results/pilot/judge/sample_steps.parquet",
+      "python -m markov_lean.judge --config /Users/someshmohapatra/markov-lean/configs/judge.yaml submit --steps results/pilot/judge/sample_steps.parquet --out results/pilot/judge/run",
+      "python -m markov_lean.judge --config /Users/someshmohapatra/markov-lean/configs/judge.yaml collect --out results/pilot/judge/run",
+      "cp results/pilot/judge/run/labels.parquet results/pilot/judge/labels.parquet"
+    ]
+  },
+  "gate1": "waiting for judge labels"
+}

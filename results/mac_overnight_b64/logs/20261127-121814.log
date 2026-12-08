@@ -1,0 +1,40 @@
+12:18:14 plan full: minif2f, conditions: lm area_l0.3 random_l0.3, for up to 168 h. Log: results/mac_overnight_b64/logs/20261127-121814.log
+12:18:14 One line per finished problem. Stops for runner jobs and low memory, then resumes on its own.
+12:18:14 Ctrl-C stops; rerun this command to resume. From another terminal: scripts/mac_overnight.sh --status
+12:18:14 guard: running .venv/bin/python -m markov_lean.search_eval --config configs/search_eval_mac_b64.yaml --out results/mac_overnight_b64 --benchmark minif2f --backend llama_cpp --model-path /Users/someshmohapatra/models/deepseek-prover-v1.5-rl_q4_k_m.gguf --workers 1 --condition lm --condition area_l0.3 --condition random_l0.3 --yes --no-parquet
+12:18:14 guard: starting the job (available 6.6 GB, swap 0.7 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 0 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  244     0      29.28    81.33 guess     
+minif2f    area_l0.3           244     0      29.28    81.33 guess     
+minif2f    random_l0.3         244     0      29.28    81.33 guess     
+
+732 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    87.9 h   $   0.00
+  worst      244.1 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 168.00 h ($0.00).
+2026-11-27 12:21:17,583 [1/732] minif2f lm seed0 mathd_numbertheory_320: solved (solved, 5 exp, 178s) | 0.05 h, $0.00 so far, ~37.0 h left
+2026-11-27 12:21:48,260 [2/732] minif2f area_l0.3 seed0 mathd_numbertheory_320: solved (solved, 5 exp, 31s) | 0.06 h, $0.00 so far, ~21.6 h left
+2026-11-27 12:22:13,343 [3/732] minif2f random_l0.3 seed0 mathd_numbertheory_320: solved (solved, 4 exp, 25s) | 0.07 h, $0.00 so far, ~16.1 h left
+2026-11-27 12:22:37,300 [4/732] minif2f lm seed0 mathd_algebra_419: solved (solved, 2 exp, 24s) | 0.07 h, $0.00 so far, ~13.2 h left
+2026-11-27 12:23:00,505 [5/732] minif2f area_l0.3 seed0 mathd_algebra_419: solved (solved, 2 exp, 23s) | 0.08 h, $0.00 so far, ~11.5 h left
+2026-11-27 12:23:23,626 [6/732] minif2f random_l0.3 seed0 mathd_algebra_419: solved (solved, 2 exp, 23s) | 0.09 h, $0.00 so far, ~10.4 h left
+12:33:58 guard: stopping the job: a GitHub runner job started (available 2.7 GB, swap 0.7 GB, pressure normal, runner job running)
+2026-11-27 12:33:59,188 local prover: 58 requests, 456 samples, 13793 tokens generated, 729.9 s (18.9 tok/s)
+2026-11-27 12:33:59,229 interrupted: finished problems are saved, rerun to resume
+ran 6 problem runs, solved 6, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+12:34:00 guard: job stopped; its finished work is saved. It starts again when there is room.
+12:34:00 guard: waiting: a GitHub runner job is running (available 8.0 GB, swap 0.7 GB, pressure normal, runner job running)
+12:36:05 guard: interrupted: stopping the job; rerun the same command to resume
+12:36:05 rebuilding the trace Parquet files and writing the report
+results/mac_overnight_b64/report/report.md
+Local runs: a quantized prover (deepseek-prover-v1.5-rl_q4_k_m.gguf) run by llama.cpp on one machine with a small budget (64 expansions, 1200 s per problem). Pass rates are not comparable with the vLLM runs on EC2 or with published numbers; only the paired comparisons between conditions within these runs are meaningful.
+benchmark   condition  n_problems  n_seeds  pass@1  pass@1_lo  pass@1_hi
+  minif2f          lm           2        1   100.0      100.0      100.0
+  minif2f   area_l0.3           2        1   100.0      100.0      100.0
+  minif2f random_l0.3           2        1   100.0      100.0      100.0
+  lm                2 problems done,    2 solved
+  area_l0.3         2 problems done,    2 solved
+  random_l0.3       2 problems done,    2 solved
+12:36:08 Report: results/mac_overnight_b64/report/report.md. Rerun this command to go on with any problems left.

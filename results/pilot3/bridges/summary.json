@@ -1,0 +1,56 @@
+{
+  "inputs": {
+    "run": "results/pilot3",
+    "steps": "results/pilot3/judge/sample_steps.parquet",
+    "labels": "results/pilot3/judge/labels.parquet",
+    "assignments": "results/pilot3/msm/assignments.parquet"
+  },
+  "settings": {
+    "n_boot": 1000,
+    "seed": 0,
+    "min_count": 5,
+    "min_pair_switches": 10,
+    "ci": 0.95,
+    "min_confidence": 0.0,
+    "min_membership": 0.0
+  },
+  "sources": {
+    "judge": {
+      "areas_from": "consensus of claude-haiku-5-5 and claude-sonnet-5-5",
+      "n_labelled_steps": 91195,
+      "n_proofs": 7609,
+      "n_moves": 72128,
+      "n_switches": 5729,
+      "switch_rate": 0.07942823868677906,
+      "n_area_pairs": 360,
+      "n_moves_with_premise": 41677,
+      "n_features_ranked": {
+        "tactic": 142,
+        "premise": 3515
+      }
+    },
+    "macrostate": {
+      "areas_from": "PCCA+ macrostates",
+      "n_labelled_steps": 128559,
+      "n_proofs": 8423,
+      "n_moves": 120136,
+      "n_switches": 87,
+      "switch_rate": 0.0007241792635013651,
+      "n_area_pairs": 18,
+      "n_moves_with_premise": 68518,
+      "n_features_ranked": {
+        "tactic": 156,
+        "premise": 5653
+      }
+    }
+  },
+  "figure_source": "judge",
+  "outputs": [
+    "results/pilot3/bridges/bridges.parquet",
+    "results/pilot3/bridges/bridges.csv",
+    "results/pilot3/bridges/moves.parquet",
+    "results/pilot3/bridges/moves.csv",
+    "results/pilot3/bridges/REPORT.md",
+    "results/pilot3/bridges/bridges.pdf"
+  ]
+}

@@ -1,0 +1,20 @@
+10:20:23 plan full: minif2f, conditions: lm area_l0.3 random_l0.3, for up to 48 h. Log: results/mac_overnight/logs/20261126-102023.log
+10:20:23 One line per finished problem. Stops for runner jobs and low memory, then resumes on its own.
+10:20:23 Ctrl-C stops; rerun this command to resume. From another terminal: scripts/mac_overnight.sh --status
+10:20:23 guard: running .venv/bin/python -m markov_lean.search_eval --config configs/search_eval_mac_overnight.yaml --out results/mac_overnight --benchmark minif2f --backend llama_cpp --model-path /Users/someshmohapatra/models/deepseek-prover-v1.5-rl_q4_k_m.gguf --workers 1 --condition lm --condition area_l0.3 --condition random_l0.3 --yes --no-parquet
+10:20:23 guard: waiting: 6.9 GB available, waiting for 10.0 (available 6.9 GB, swap 0.0 GB, pressure normal, runner job none)
+10:20:33 guard: waiting: 7.1 GB available, waiting for 10.0 (available 7.1 GB, swap 0.0 GB, pressure normal, runner job none)
+10:20:37 guard: interrupted: stopping the job; rerun the same command to resume
+10:20:37 guard: the job did not stop on Ctrl-C; sending SIGTERM
+10:20:37 guard: the job did not stop on SIGTERM; killing it
+10:20:37 rebuilding the trace Parquet files and writing the report
+results/mac_overnight/report/report.md
+Local runs: a quantized prover (deepseek-prover-v1.5-rl_q4_k_m.gguf) run by llama.cpp on one machine with a small budget (12 expansions, 180 s per problem). Pass rates are not comparable with the vLLM runs on EC2 or with published numbers; only the paired comparisons between conditions within these runs are meaningful.
+benchmark   condition  n_problems  n_seeds  pass@1  pass@1_lo  pass@1_hi
+  minif2f          lm         237        1    39.2       33.3       45.6
+  minif2f   area_l0.3         237        1    38.8       32.9       45.1
+  minif2f random_l0.3         237        1    38.8       32.5       45.1
+  lm              237 problems done,   93 solved
+  area_l0.3       237 problems done,   92 solved
+  random_l0.3     237 problems done,   92 solved
+10:20:40 Report: results/mac_overnight/report/report.md. Rerun this command to go on with any problems left.

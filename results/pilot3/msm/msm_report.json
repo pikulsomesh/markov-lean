@@ -1,0 +1,207 @@
+{
+  "time_unit": "proof steps",
+  "time_col": "step",
+  "config": {
+    "time_col": "step",
+    "featurizer": "tfidf_svd",
+    "featurizer_kwargs": {
+      "n_components": 128
+    },
+    "n_microstates": [
+      100,
+      200,
+      400
+    ],
+    "cv_folds": 3,
+    "cv_lag": 1,
+    "lag": "auto",
+    "its_lags": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "its_tol": 0.15,
+    "max_lag_fraction": 0.5,
+    "n_its": 10,
+    "n_macrostates": 10,
+    "max_macrostates": 12,
+    "ck_mlags": 4,
+    "reversible": true,
+    "disconnected": "nearest",
+    "error_samples": 50,
+    "error_method": "bootstrap",
+    "bayesian_samples": 50,
+    "min_counts_kept": 0.95,
+    "min_visits": 10,
+    "max_sparse_fraction": 0.1,
+    "min_gap_ratio": 1.5,
+    "min_membership": 0.6,
+    "ck_tol": 0.1,
+    "kmeans_batch_size": 2048,
+    "kmeans_n_init": 3,
+    "kmeans_weight": "step",
+    "jump_chain": false,
+    "seed": 0
+  },
+  "n_steps": 128559,
+  "n_proofs": 8423,
+  "proof_length": {
+    "min": 8,
+    "median": 12.0,
+    "max": 128
+  },
+  "trajectory_length": {
+    "unit": "proof steps",
+    "median": 12.0,
+    "fraction_one_state": 0.0
+  },
+  "feature_dim": 128,
+  "n_microstates": 200,
+  "n_microstates_chosen_by": "vamp2_cv",
+  "lag": 1,
+  "lag_chosen_by": "its_convergence",
+  "max_lag_considered": 1,
+  "n_macrostates": 10,
+  "n_macrostates_chosen_by": "config",
+  "n_macrostates_at_first_lag": 10,
+  "n_transitions_counted": 120136.0,
+  "connected_set": {
+    "n_kept": 199,
+    "n_dropped": 1,
+    "dropped_microstates": [
+      155
+    ],
+    "fraction_steps_kept": 0.9979620252179933,
+    "fraction_counts_kept": 0.9979939402011054,
+    "dropped_handling": "nearest",
+    "reassigned_microstates": [
+      155
+    ]
+  },
+  "timescales_steps": [
+    735.841090542385,
+    456.9727476276544,
+    194.46663176415777,
+    177.230462065131,
+    170.30900579355233,
+    77.55836479101472,
+    59.305181103163974,
+    58.046404746654794,
+    51.45132764105153,
+    47.373373732001454
+  ],
+  "timescale_errors_steps": {
+    "method": "bootstrap",
+    "mean": [
+      601.478405215901,
+      336.64242251674216,
+      226.00895950061954,
+      158.12145676918055,
+      116.67650959081928,
+      90.05904415215538,
+      76.16621687821161,
+      66.93608704779503,
+      59.271962334274505
+    ],
+    "lower": [
+      203.44907735691928,
+      131.0935348263486,
+      93.47580642581099,
+      70.94686714926922,
+      58.82849250086004,
+      56.27894122197807,
+      47.189451677522506,
+      45.338960834624125,
+      43.699018811004514
+    ],
+    "upper": [
+      1023.3186347362689,
+      706.379714279441,
+      515.9781780975345,
+      368.8927259180752,
+      337.01962602553397,
+      160.41907642339953,
+      105.99256278970994,
+      89.09613473450382,
+      82.36144979298535
+    ],
+    "n_samples": 50
+  },
+  "coarse_stationary": [
+    0.01829038049239983,
+    0.004635747419755838,
+    0.013225920794471446,
+    0.005644554680974399,
+    0.00478397469691731,
+    0.007361336642803895,
+    0.032010597197704695,
+    0.05768422809256272,
+    0.005471484843979764,
+    0.8508917751384304
+  ],
+  "checks": {
+    "connectivity": {
+      "passed": true,
+      "value": 0.9979939402011054,
+      "threshold": 0.95,
+      "detail": "fraction of transition counts inside the largest connected set; 1 of 200 microstates dropped"
+    },
+    "sampling": {
+      "passed": true,
+      "value": 0.0,
+      "threshold": 0.1,
+      "detail": "fraction of kept microstates visited fewer than 10 times"
+    },
+    "lag_vs_proof_length": {
+      "passed": true,
+      "value": 1.0,
+      "threshold": 0.5,
+      "detail": "fraction of proofs longer than 4 x lag = 4 proof steps (median length 12)"
+    },
+    "its_converged": {
+      "passed": false,
+      "value": 0.4708583627085035,
+      "threshold": 0.15,
+      "detail": "max relative change of the 9 slowest timescales from lag 1 to the next lag"
+    },
+    "timescales_resolved": {
+      "passed": true,
+      "value": 51.45132764105153,
+      "threshold": 1,
+      "detail": "timescale 9 (slowest one PCCA+ uses) must exceed the lag, in proof steps"
+    },
+    "spectral_gap": {
+      "passed": false,
+      "value": 1.0860811377319186,
+      "threshold": 1.5,
+      "detail": "ratio of timescale 9 to timescale 10"
+    },
+    "pcca_crisp": {
+      "passed": true,
+      "value": 0.885855302745984,
+      "threshold": 0.6,
+      "detail": "mean PCCA+ membership of each step's assigned macrostate"
+    },
+    "chapman_kolmogorov": {
+      "passed": false,
+      "value": 0.8482592604783729,
+      "threshold": 0.1,
+      "detail": "max |predicted - estimated| set-to-set probability up to 4 x lag"
+    },
+    "its_within_errors": {
+      "passed": true,
+      "value": 1.0,
+      "threshold": 0.5,
+      "detail": "share of the slow timescales at the next lag inside the 95% bootstrap interval at the chosen lag"
+    }
+  },
+  "all_checks_passed": false,
+  "seconds": {
+    "featurize": 15.784,
+    "microstates": 20.442,
+    "its_msm_pcca": 1.968,
+    "validation": 14.488
+  }
+}

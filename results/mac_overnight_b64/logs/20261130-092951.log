@@ -1,0 +1,69 @@
+09:29:51 plan full: minif2f, conditions: classifier_l0.3, for up to 96 h. Log: results/mac_overnight_b64/logs/20261130-092951.log
+09:29:51 memory bounds: stops below MIN_FREE_GB=1 GB available, starts at RESUME_FREE_GB=3 GB
+09:29:51 One line per finished problem. Stops for runner jobs and low memory, then resumes on its own.
+09:29:51 Ctrl-C stops; rerun this command to resume. From another terminal: scripts/mac_overnight.sh --status
+09:29:51 guard: running .venv/bin/python -m markov_lean.search_eval --config configs/search_eval_mac_classifier.yaml --out results/mac_overnight_b64 --benchmark minif2f --backend llama_cpp --model-path /Users/someshmohapatra/models/deepseek-prover-v1.5-rl_q4_k_m.gguf --workers 1 --condition classifier_l0.3 --yes --no-parquet
+09:29:51 guard: memory bounds: stops below 1 GB available (lower bound), at critical pressure, on swap growth over 1.5 GB or a runner job; starts at 3 GB available (upper bound) and normal pressure
+09:29:51 guard: starting the job (available 3.1 GB, swap 1.7 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 0 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    classifier_l0.3     244     0      29.28    81.33 guess     
+
+244 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    29.4 h   $   0.00
+  worst       81.4 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 96.00 h ($0.00).
+09:30:04 guard: stopping the job: swap grew by 1.6 GB (available 1.9 GB, swap 3.3 GB, pressure normal, runner job none)
+2026-11-30 09:30:04,735 interrupted: finished problems are saved, rerun to resume
+ran 0 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+09:30:05 guard: job stopped; its finished work is saved. It starts again when there is room.
+09:32:06 guard: starting the job (available 3.7 GB, swap 3.3 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 0 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    classifier_l0.3     244     0      29.28    81.33 guess     
+
+244 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    29.4 h   $   0.00
+  worst       81.4 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 95.96 h ($0.00).
+09:32:16 guard: stopping the job: only 0.5 GB available (available 0.5 GB, swap 4.2 GB, pressure warn, runner job none)
+2026-11-30 09:32:16,664 interrupted: finished problems are saved, rerun to resume
+ran 0 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+09:32:17 guard: job stopped; its finished work is saved. It starts again when there is room.
+09:34:17 guard: starting the job (available 8.9 GB, swap 4.2 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 0 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    classifier_l0.3     244     0      29.28    81.33 guess     
+
+244 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    29.4 h   $   0.00
+  worst       81.4 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 95.93 h ($0.00).
+2026-11-30 09:35:47,661 [1/244] minif2f classifier_l0.3 seed0 mathd_numbertheory_320: solved (solved, 5 exp, 87s) | 0.02 h, $0.00 so far, ~5.9 h left
+2026-11-30 09:36:11,282 [2/244] minif2f classifier_l0.3 seed0 mathd_algebra_419: solved (solved, 2 exp, 24s) | 0.03 h, $0.00 so far, ~3.7 h left
+2026-11-30 09:51:41,518 [3/244] minif2f classifier_l0.3 seed0 algebra_amgm_sumasqdivbgeqsuma: failed (budget, 64 exp, 930s) | 0.29 h, $0.00 so far, ~23.2 h left
+2026-11-30 09:52:12,746 [4/244] minif2f classifier_l0.3 seed0 imo_1964_p2: solved (solved, 1 exp, 31s) | 0.30 h, $0.00 so far, ~17.9 h left
+2026-11-30 09:53:37,208 [5/244] minif2f classifier_l0.3 seed0 amc12b_2021_p4: failed (exhausted, 8 exp, 84s) | 0.32 h, $0.00 so far, ~15.4 h left
+2026-11-30 09:54:44,114 [6/244] minif2f classifier_l0.3 seed0 amc12b_2020_p6: solved (solved, 12 exp, 67s) | 0.34 h, $0.00 so far, ~13.5 h left
+2026-11-30 09:54:53,538 [7/244] minif2f classifier_l0.3 seed0 mathd_algebra_188: solved (solved, 1 exp, 9s) | 0.34 h, $0.00 so far, ~11.6 h left
+2026-11-30 09:54:53,623 [8/244] minif2f classifier_l0.3 seed0 mathd_numbertheory_343: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.34 h, $0.00 so far, ~10.1 h left
+2026-11-30 09:55:10,137 [9/244] minif2f classifier_l0.3 seed0 mathd_algebra_171: solved (solved, 2 exp, 17s) | 0.35 h, $0.00 so far, ~9.1 h left
+2026-11-30 10:03:17,214 [10/244] minif2f classifier_l0.3 seed0 imo_2019_p1: failed (budget, 64 exp, 487s) | 0.48 h, $0.00 so far, ~11.3 h left
+2026-11-30 10:12:36,147 [11/244] minif2f classifier_l0.3 seed0 mathd_numbertheory_277: failed (budget, 64 exp, 559s) | 0.64 h, $0.00 so far, ~13.5 h left
+2026-11-30 10:12:39,443 [12/244] minif2f classifier_l0.3 seed0 induction_12dvd4expnp1p20: failed (exhausted, 1 exp, 3s) | 0.64 h, $0.00 so far, ~12.4 h left
+2026-11-30 10:14:12,264 [13/244] minif2f classifier_l0.3 seed0 mathd_algebra_598: failed (exhausted, 11 exp, 93s) | 0.66 h, $0.00 so far, ~11.8 h left
+2026-11-30 10:14:47,732 [14/244] minif2f classifier_l0.3 seed0 aime_1989_p8: solved (solved, 4 exp, 35s) | 0.67 h, $0.00 so far, ~11.1 h left
+2026-11-30 10:14:47,772 [15/244] minif2f classifier_l0.3 seed0 amc12a_2020_p25: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.67 h, $0.00 so far, ~10.3 h left
+2026-11-30 10:15:02,408 [16/244] minif2f classifier_l0.3 seed0 mathd_algebra_304: solved (solved, 1 exp, 15s) | 0.68 h, $0.00 so far, ~9.7 h left
+2026-11-30 10:18:12,153 [17/244] minif2f classifier_l0.3 seed0 mathd_numbertheory_618: failed (exhausted, 39 exp, 190s) | 0.73 h, $0.00 so far, ~9.8 h left
+2026-11-30 10:19:04,383 [18/244] minif2f classifier_l0.3 seed0 mathd_numbertheory_247: solved (solved, 7 exp, 52s) | 0.75 h, $0.00 so far, ~9.4 h left
+2026-11-30 10:19:23,706 [19/244] minif2f classifier_l0.3 seed0 mathd_algebra_756: failed (exhausted, 1 exp, 19s) | 0.75 h, $0.00 so far, ~8.9 h left
+2026-11-30 10:19:23,714 [20/244] minif2f classifier_l0.3 seed0 induction_sumkexp3eqsumksq: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.75 h, $0.00 so far, ~8.4 h left
+2026-11-30 10:25:46,214 [21/244] minif2f classifier_l0.3 seed0 aime_1990_p15: failed (exhausted, 35 exp, 382s) | 0.86 h, $0.00 so far, ~9.1 h left
+2026-11-30 10:26:07,895 [22/244] minif2f classifier_l0.3 seed0 mathd_numbertheory_345: solved (solved, 1 exp, 22s) | 0.86 h, $0.00 so far, ~8.7 h left
+2026-11-30 10:26:33,684 [23/244] minif2f classifier_l0.3 seed0 mathd_algebra_137: solved (solved, 5 exp, 26s) | 0.87 h, $0.00 so far, ~8.4 h left
+2026-11-30 10:47:17,605 [24/244] minif2f classifier_l0.3 seed0 numbertheory_x5neqy2p4: failed (wall_time, 60 exp, 1244s) | 1.22 h, $0.00 so far, ~11.1 h left
+2026-11-30 10:47:44,595 [25/244] minif2f classifier_l0.3 seed0 amc12b_2021_p9: failed (exhausted, 5 exp, 27s) | 1.22 h, $0.00 so far, ~10.7 h left
+2026-11-30 10:49:17,057 [26/244] minif2f classifier_l0.3 seed0 numbertheory_3pow2pownm1mod2pownp3eq2pownp2: failed (exhausted, 10 exp, 92s) | 1.25 h, $0.00 so far, ~10.5 h left

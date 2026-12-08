@@ -1,0 +1,374 @@
+02:44:01 plan full: minif2f, conditions: lm area_l0.3 random_l0.3, for up to 168 h. Log: results/mac_overnight_b64/logs/20261128-024401.log
+02:44:01 memory bounds: stops below MIN_FREE_GB=1 GB available, starts at RESUME_FREE_GB=3 GB
+02:44:01 One line per finished problem. Stops for runner jobs and low memory, then resumes on its own.
+02:44:01 Ctrl-C stops; rerun this command to resume. From another terminal: scripts/mac_overnight.sh --status
+02:44:01 guard: running .venv/bin/python -m markov_lean.search_eval --config configs/search_eval_mac_b64.yaml --out results/mac_overnight_b64 --benchmark minif2f --backend llama_cpp --model-path /Users/someshmohapatra/models/deepseek-prover-v1.5-rl_q4_k_m.gguf --workers 1 --condition lm --condition area_l0.3 --condition random_l0.3 --yes --no-parquet
+02:44:01 guard: memory bounds: stops below 1 GB available (lower bound), at critical pressure, on swap growth over 1.5 GB or a runner job; starts at 3 GB available (upper bound) and normal pressure
+02:44:01 guard: waiting: a GitHub runner job is running (available 5.2 GB, swap 1.8 GB, pressure normal, runner job running)
+02:54:05 guard: waiting: a GitHub runner job is running (available 7.7 GB, swap 1.8 GB, pressure normal, runner job running)
+02:59:18 guard: starting the job (available 8.2 GB, swap 1.8 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 98 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  211    33      12.21    70.33 observed33
+minif2f    area_l0.3           211    33      11.76    70.33 observed33
+minif2f    random_l0.3         212    32      11.14    70.67 observed32
+
+634 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    35.2 h   $   0.00
+  worst      211.4 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 167.75 h ($0.00).
+2026-11-28 03:08:09,945 [1/634] minif2f random_l0.3 seed0 numbertheory_notequiv2i2jasqbsqdiv8: failed (budget, 64 exp, 526s) | 0.15 h, $0.00 so far, ~93.2 h left
+2026-11-28 03:20:23,441 [2/634] minif2f lm seed0 imo_2001_p6: failed (budget, 64 exp, 733s) | 0.35 h, $0.00 so far, ~110.9 h left
+2026-11-28 03:32:34,814 [3/634] minif2f area_l0.3 seed0 imo_2001_p6: failed (budget, 64 exp, 731s) | 0.55 h, $0.00 so far, ~116.6 h left
+2026-11-28 03:44:55,975 [4/634] minif2f random_l0.3 seed0 imo_2001_p6: failed (budget, 64 exp, 741s) | 0.76 h, $0.00 so far, ~119.7 h left
+2026-11-28 03:48:31,369 [5/634] minif2f lm seed0 amc12a_2021_p8: failed (exhausted, 15 exp, 215s) | 0.82 h, $0.00 so far, ~103.1 h left
+2026-11-28 03:51:55,966 [6/634] minif2f area_l0.3 seed0 amc12a_2021_p8: failed (exhausted, 15 exp, 205s) | 0.88 h, $0.00 so far, ~91.8 h left
+2026-11-28 03:55:18,923 [7/634] minif2f random_l0.3 seed0 amc12a_2021_p8: failed (exhausted, 15 exp, 203s) | 0.93 h, $0.00 so far, ~83.6 h left
+2026-11-28 03:55:49,305 [8/634] minif2f lm seed0 mathd_algebra_400: solved (solved, 4 exp, 30s) | 0.94 h, $0.00 so far, ~73.7 h left
+2026-11-28 03:56:20,509 [9/634] minif2f area_l0.3 seed0 mathd_algebra_400: solved (solved, 4 exp, 31s) | 0.95 h, $0.00 so far, ~66.0 h left
+2026-11-28 03:56:49,909 [10/634] minif2f random_l0.3 seed0 mathd_algebra_400: solved (solved, 4 exp, 29s) | 0.96 h, $0.00 so far, ~59.8 h left
+2026-11-28 03:57:14,567 [11/634] minif2f lm seed0 algebra_apbpceq2_abpbcpcaeq1_aleq1on3anbleq1ancleq4on3: solved (solved, 1 exp, 25s) | 0.97 h, $0.00 so far, ~54.7 h left
+2026-11-28 03:57:37,131 [12/634] minif2f area_l0.3 seed0 algebra_apbpceq2_abpbcpcaeq1_aleq1on3anbleq1ancleq4on3: solved (solved, 1 exp, 23s) | 0.97 h, $0.00 so far, ~50.4 h left
+2026-11-28 03:57:59,768 [13/634] minif2f random_l0.3 seed0 algebra_apbpceq2_abpbcpcaeq1_aleq1on3anbleq1ancleq4on3: solved (solved, 1 exp, 23s) | 0.98 h, $0.00 so far, ~46.7 h left
+2026-11-28 03:57:59,888 [14/634] minif2f lm seed0 induction_pord1p1on2powklt5on2: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.98 h, $0.00 so far, ~43.3 h left
+2026-11-28 03:57:59,895 [15/634] minif2f area_l0.3 seed0 induction_pord1p1on2powklt5on2: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.98 h, $0.00 so far, ~40.3 h left
+2026-11-28 03:57:59,902 [16/634] minif2f random_l0.3 seed0 induction_pord1p1on2powklt5on2: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.98 h, $0.00 so far, ~37.8 h left
+2026-11-28 04:01:53,989 [17/634] minif2f lm seed0 amc12b_2021_p3: failed (exhausted, 44 exp, 234s) | 1.04 h, $0.00 so far, ~37.8 h left
+2026-11-28 04:05:47,111 [18/634] minif2f area_l0.3 seed0 amc12b_2021_p3: failed (exhausted, 44 exp, 233s) | 1.11 h, $0.00 so far, ~37.9 h left
+2026-11-28 04:09:39,867 [19/634] minif2f random_l0.3 seed0 amc12b_2021_p3: failed (exhausted, 44 exp, 233s) | 1.17 h, $0.00 so far, ~37.9 h left
+2026-11-28 04:09:40,028 [20/634] minif2f lm seed0 imo_1969_p2: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 1.17 h, $0.00 so far, ~36.0 h left
+2026-11-28 04:09:40,032 [21/634] minif2f area_l0.3 seed0 imo_1969_p2: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 1.17 h, $0.00 so far, ~34.2 h left
+2026-11-28 04:09:40,036 [22/634] minif2f random_l0.3 seed0 imo_1969_p2: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 1.17 h, $0.00 so far, ~32.6 h left
+2026-11-28 04:10:54,132 [23/634] minif2f lm seed0 numbertheory_4x3m7y3neq2003: failed (exhausted, 4 exp, 74s) | 1.19 h, $0.00 so far, ~31.7 h left
+2026-11-28 04:12:03,459 [24/634] minif2f area_l0.3 seed0 numbertheory_4x3m7y3neq2003: failed (exhausted, 4 exp, 69s) | 1.21 h, $0.00 so far, ~30.8 h left
+04:12:06 guard: stopping the job: a GitHub runner job started (available 2.1 GB, swap 3.2 GB, pressure normal, runner job running)
+2026-11-28 04:12:06,730 local prover: 457 requests, 3648 samples, 68196 tokens generated, 3967.8 s (17.2 tok/s)
+2026-11-28 04:12:06,771 interrupted: finished problems are saved, rerun to resume
+ran 24 problem runs, solved 6, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+04:12:07 guard: job stopped; its finished work is saved. It starts again when there is room.
+04:12:07 guard: waiting: a GitHub runner job is running (available 8.5 GB, swap 3.2 GB, pressure normal, runner job running)
+04:22:12 guard: waiting: a GitHub runner job is running (available 6.3 GB, swap 3.2 GB, pressure normal, runner job running)
+04:32:16 guard: waiting: a GitHub runner job is running (available 9.5 GB, swap 3.1 GB, pressure normal, runner job running)
+04:34:47 guard: starting the job (available 9.7 GB, swap 3.1 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 122 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  203    41      11.26    67.67 observed41
+minif2f    area_l0.3           203    41      10.88    67.67 observed41
+minif2f    random_l0.3         204    40      11.06    68.00 observed40
+
+610 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    33.3 h   $   0.00
+  worst      203.4 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 166.15 h ($0.00).
+2026-11-28 04:38:23,951 [1/610] minif2f random_l0.3 seed0 numbertheory_4x3m7y3neq2003: failed (exhausted, 4 exp, 210s) | 0.06 h, $0.00 so far, ~36.3 h left
+2026-11-28 04:38:24,032 [2/610] minif2f lm seed0 mathd_numbertheory_239: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.06 h, $0.00 so far, ~18.1 h left
+2026-11-28 04:38:24,056 [3/610] minif2f area_l0.3 seed0 mathd_numbertheory_239: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.06 h, $0.00 so far, ~12.1 h left
+2026-11-28 04:38:24,062 [4/610] minif2f random_l0.3 seed0 mathd_numbertheory_239: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.06 h, $0.00 so far, ~9.0 h left
+2026-11-28 04:46:22,849 [5/610] minif2f lm seed0 amc12a_2002_p13: failed (exhausted, 40 exp, 479s) | 0.19 h, $0.00 so far, ~23.3 h left
+2026-11-28 04:54:18,874 [6/610] minif2f area_l0.3 seed0 amc12a_2002_p13: failed (exhausted, 40 exp, 476s) | 0.32 h, $0.00 so far, ~32.7 h left
+2026-11-28 05:02:14,223 [7/610] minif2f random_l0.3 seed0 amc12a_2002_p13: failed (exhausted, 40 exp, 475s) | 0.46 h, $0.00 so far, ~39.4 h left
+2026-11-28 05:02:14,287 [8/610] minif2f lm seed0 mathd_numbertheory_451: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.46 h, $0.00 so far, ~34.4 h left
+2026-11-28 05:02:14,295 [9/610] minif2f area_l0.3 seed0 mathd_numbertheory_451: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.46 h, $0.00 so far, ~30.5 h left
+2026-11-28 05:02:14,303 [10/610] minif2f random_l0.3 seed0 mathd_numbertheory_451: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.46 h, $0.00 so far, ~27.4 h left
+2026-11-28 05:18:06,699 [11/610] minif2f lm seed0 algebra_apbmpcneq0_aeq0anbeq0anceq0: failed (budget, 64 exp, 952s) | 0.72 h, $0.00 so far, ~39.3 h left
+2026-11-28 05:33:51,755 [12/610] minif2f area_l0.3 seed0 algebra_apbmpcneq0_aeq0anbeq0anceq0: failed (budget, 64 exp, 945s) | 0.98 h, $0.00 so far, ~49.0 h left
+2026-11-28 05:49:20,241 [13/610] minif2f random_l0.3 seed0 algebra_apbmpcneq0_aeq0anbeq0anceq0: failed (budget, 64 exp, 928s) | 1.24 h, $0.00 so far, ~57.0 h left
+2026-11-28 05:51:13,903 [14/610] minif2f lm seed0 mathd_algebra_313: solved (solved, 12 exp, 114s) | 1.27 h, $0.00 so far, ~54.2 h left
+2026-11-28 05:52:55,370 [15/610] minif2f area_l0.3 seed0 mathd_algebra_313: solved (solved, 10 exp, 101s) | 1.30 h, $0.00 so far, ~51.6 h left
+2026-11-28 05:54:36,631 [16/610] minif2f random_l0.3 seed0 mathd_algebra_313: solved (solved, 10 exp, 101s) | 1.33 h, $0.00 so far, ~49.4 h left
+2026-11-28 06:08:41,185 [17/610] minif2f lm seed0 aime_1995_p7: failed (budget, 64 exp, 845s) | 1.56 h, $0.00 so far, ~54.6 h left
+2026-11-28 06:23:16,875 [18/610] minif2f area_l0.3 seed0 aime_1995_p7: failed (budget, 64 exp, 876s) | 1.81 h, $0.00 so far, ~59.5 h left
+2026-11-28 06:37:23,847 [19/610] minif2f random_l0.3 seed0 aime_1995_p7: failed (budget, 64 exp, 847s) | 2.04 h, $0.00 so far, ~63.5 h left
+2026-11-28 06:37:41,647 [20/610] minif2f lm seed0 mathd_algebra_478: solved (solved, 3 exp, 18s) | 2.05 h, $0.00 so far, ~60.4 h left
+2026-11-28 06:37:58,402 [21/610] minif2f area_l0.3 seed0 mathd_algebra_478: solved (solved, 3 exp, 17s) | 2.05 h, $0.00 so far, ~57.6 h left
+2026-11-28 06:38:18,782 [22/610] minif2f random_l0.3 seed0 mathd_algebra_478: solved (solved, 3 exp, 20s) | 2.06 h, $0.00 so far, ~55.0 h left
+2026-11-28 06:39:49,463 [23/610] minif2f lm seed0 mathd_algebra_289: failed (exhausted, 6 exp, 91s) | 2.08 h, $0.00 so far, ~53.2 h left
+2026-11-28 06:41:18,284 [24/610] minif2f area_l0.3 seed0 mathd_algebra_289: failed (exhausted, 6 exp, 89s) | 2.11 h, $0.00 so far, ~51.5 h left
+2026-11-28 06:42:46,976 [25/610] minif2f random_l0.3 seed0 mathd_algebra_289: failed (exhausted, 6 exp, 89s) | 2.13 h, $0.00 so far, ~49.9 h left
+2026-11-28 06:43:10,369 [26/610] minif2f lm seed0 mathd_algebra_139: solved (solved, 2 exp, 23s) | 2.14 h, $0.00 so far, ~48.0 h left
+2026-11-28 06:43:32,998 [27/610] minif2f area_l0.3 seed0 mathd_algebra_139: solved (solved, 2 exp, 23s) | 2.15 h, $0.00 so far, ~46.3 h left
+2026-11-28 06:43:55,504 [28/610] minif2f random_l0.3 seed0 mathd_algebra_139: solved (solved, 2 exp, 23s) | 2.15 h, $0.00 so far, ~44.7 h left
+2026-11-28 06:44:08,839 [29/610] minif2f lm seed0 mathd_algebra_441: solved (solved, 2 exp, 13s) | 2.16 h, $0.00 so far, ~43.2 h left
+2026-11-28 06:44:21,608 [30/610] minif2f area_l0.3 seed0 mathd_algebra_441: solved (solved, 2 exp, 13s) | 2.16 h, $0.00 so far, ~41.7 h left
+2026-11-28 06:44:34,359 [31/610] minif2f random_l0.3 seed0 mathd_algebra_441: solved (solved, 2 exp, 13s) | 2.16 h, $0.00 so far, ~40.4 h left
+2026-11-28 06:45:10,027 [32/610] minif2f lm seed0 mathd_algebra_125: solved (solved, 4 exp, 36s) | 2.17 h, $0.00 so far, ~39.2 h left
+2026-11-28 06:45:56,345 [33/610] minif2f area_l0.3 seed0 mathd_algebra_125: solved (solved, 5 exp, 46s) | 2.19 h, $0.00 so far, ~38.2 h left
+2026-11-28 06:46:42,711 [34/610] minif2f random_l0.3 seed0 mathd_algebra_125: solved (solved, 5 exp, 46s) | 2.20 h, $0.00 so far, ~37.2 h left
+2026-11-28 06:57:28,906 [35/610] minif2f lm seed0 aime_1997_p9: failed (budget, 64 exp, 646s) | 2.38 h, $0.00 so far, ~39.1 h left
+2026-11-28 07:08:16,185 [36/610] minif2f area_l0.3 seed0 aime_1997_p9: failed (budget, 64 exp, 647s) | 2.56 h, $0.00 so far, ~40.8 h left
+2026-11-28 07:19:21,462 [37/610] minif2f random_l0.3 seed0 aime_1997_p9: failed (budget, 64 exp, 665s) | 2.74 h, $0.00 so far, ~42.5 h left
+2026-11-28 07:19:36,284 [38/610] minif2f lm seed0 mathd_algebra_129: solved (solved, 2 exp, 15s) | 2.75 h, $0.00 so far, ~41.3 h left
+2026-11-28 07:19:50,400 [39/610] minif2f area_l0.3 seed0 mathd_algebra_129: solved (solved, 2 exp, 14s) | 2.75 h, $0.00 so far, ~40.3 h left
+2026-11-28 07:20:04,465 [40/610] minif2f random_l0.3 seed0 mathd_algebra_129: solved (solved, 2 exp, 14s) | 2.75 h, $0.00 so far, ~39.2 h left
+2026-11-28 07:20:25,760 [41/610] minif2f lm seed0 mathd_algebra_484: failed (exhausted, 2 exp, 21s) | 2.76 h, $0.00 so far, ~38.3 h left
+2026-11-28 07:20:46,746 [42/610] minif2f area_l0.3 seed0 mathd_algebra_484: failed (exhausted, 2 exp, 21s) | 2.77 h, $0.00 so far, ~37.4 h left
+2026-11-28 07:21:07,759 [43/610] minif2f random_l0.3 seed0 mathd_algebra_484: failed (exhausted, 2 exp, 21s) | 2.77 h, $0.00 so far, ~36.5 h left
+2026-11-28 07:28:50,223 [44/610] minif2f lm seed0 mathd_algebra_487: failed (budget, 64 exp, 462s) | 2.90 h, $0.00 so far, ~37.3 h left
+2026-11-28 07:36:37,361 [45/610] minif2f area_l0.3 seed0 mathd_algebra_487: failed (budget, 64 exp, 467s) | 3.03 h, $0.00 so far, ~38.0 h left
+2026-11-28 07:44:28,428 [46/610] minif2f random_l0.3 seed0 mathd_algebra_487: failed (budget, 64 exp, 471s) | 3.16 h, $0.00 so far, ~38.8 h left
+2026-11-28 07:44:50,476 [47/610] minif2f lm seed0 mathd_numbertheory_175: failed (exhausted, 2 exp, 22s) | 3.17 h, $0.00 so far, ~37.9 h left
+2026-11-28 07:45:12,072 [48/610] minif2f area_l0.3 seed0 mathd_numbertheory_175: failed (exhausted, 2 exp, 22s) | 3.17 h, $0.00 so far, ~37.1 h left
+2026-11-28 07:45:33,639 [49/610] minif2f random_l0.3 seed0 mathd_numbertheory_175: failed (exhausted, 2 exp, 22s) | 3.18 h, $0.00 so far, ~36.4 h left
+2026-11-28 07:50:39,671 [50/610] minif2f lm seed0 amc12_2001_p21: failed (exhausted, 44 exp, 306s) | 3.26 h, $0.00 so far, ~36.6 h left
+2026-11-28 07:55:43,283 [51/610] minif2f area_l0.3 seed0 amc12_2001_p21: failed (exhausted, 44 exp, 304s) | 3.35 h, $0.00 so far, ~36.7 h left
+2026-11-28 08:00:46,540 [52/610] minif2f random_l0.3 seed0 amc12_2001_p21: failed (exhausted, 44 exp, 303s) | 3.43 h, $0.00 so far, ~36.8 h left
+2026-11-28 08:02:44,930 [53/610] minif2f lm seed0 amc12_2001_p5: failed (exhausted, 10 exp, 118s) | 3.47 h, $0.00 so far, ~36.4 h left
+2026-11-28 08:04:41,654 [54/610] minif2f area_l0.3 seed0 amc12_2001_p5: failed (exhausted, 10 exp, 117s) | 3.50 h, $0.00 so far, ~36.0 h left
+2026-11-28 08:06:37,978 [55/610] minif2f random_l0.3 seed0 amc12_2001_p5: failed (exhausted, 10 exp, 116s) | 3.53 h, $0.00 so far, ~35.6 h left
+2026-11-28 08:17:08,001 [56/610] minif2f lm seed0 algebra_2varlineareq_fp3zeq11_3tfm1m5zeqn68_feqn10_zeq7: failed (budget, 64 exp, 630s) | 3.71 h, $0.00 so far, ~36.7 h left
+2026-11-28 08:27:36,424 [57/610] minif2f area_l0.3 seed0 algebra_2varlineareq_fp3zeq11_3tfm1m5zeqn68_feqn10_zeq7: failed (budget, 64 exp, 628s) | 3.88 h, $0.00 so far, ~37.6 h left
+2026-11-28 08:38:03,068 [58/610] minif2f random_l0.3 seed0 algebra_2varlineareq_fp3zeq11_3tfm1m5zeqn68_feqn10_zeq7: failed (budget, 64 exp, 627s) | 4.05 h, $0.00 so far, ~38.6 h left
+2026-11-28 08:43:10,614 [59/610] minif2f lm seed0 amc12_2000_p20: failed (exhausted, 43 exp, 308s) | 4.14 h, $0.00 so far, ~38.7 h left
+2026-11-28 08:48:16,782 [60/610] minif2f area_l0.3 seed0 amc12_2000_p20: failed (exhausted, 43 exp, 306s) | 4.22 h, $0.00 so far, ~38.7 h left
+2026-11-28 08:53:29,976 [61/610] minif2f random_l0.3 seed0 amc12_2000_p20: failed (exhausted, 43 exp, 313s) | 4.31 h, $0.00 so far, ~38.8 h left
+2026-11-28 08:54:42,064 [62/610] minif2f lm seed0 mathd_numbertheory_314: failed (exhausted, 17 exp, 72s) | 4.33 h, $0.00 so far, ~38.3 h left
+2026-11-28 08:55:53,667 [63/610] minif2f area_l0.3 seed0 mathd_numbertheory_314: failed (exhausted, 17 exp, 72s) | 4.35 h, $0.00 so far, ~37.8 h left
+2026-11-28 08:57:05,055 [64/610] minif2f random_l0.3 seed0 mathd_numbertheory_314: failed (exhausted, 17 exp, 71s) | 4.37 h, $0.00 so far, ~37.3 h left
+2026-11-28 09:02:07,666 [65/610] minif2f lm seed0 mathd_algebra_293: failed (budget, 64 exp, 303s) | 4.46 h, $0.00 so far, ~37.4 h left
+2026-11-28 09:07:09,558 [66/610] minif2f area_l0.3 seed0 mathd_algebra_293: failed (budget, 64 exp, 302s) | 4.54 h, $0.00 so far, ~37.4 h left
+09:09:16 guard: stopping the job: swap grew by 1.6 GB (available 1.3 GB, swap 4.7 GB, pressure warn, runner job none)
+2026-11-28 09:09:16,865 local prover: 1684 requests, 13464 samples, 293753 tokens generated, 16032.5 s (18.3 tok/s)
+2026-11-28 09:09:16,952 interrupted: finished problems are saved, rerun to resume
+ran 66 problem runs, solved 18, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+09:09:17 guard: job stopped; its finished work is saved. It starts again when there is room.
+09:11:18 guard: starting the job (available 7.5 GB, swap 3.5 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 188 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  181    63      10.90    60.33 observed63
+minif2f    area_l0.3           181    63      10.69    60.33 observed63
+minif2f    random_l0.3         182    62      10.75    60.67 observed62
+
+544 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    32.4 h   $   0.00
+  worst      181.4 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 161.54 h ($0.00).
+2026-11-28 09:18:15,946 [1/544] minif2f random_l0.3 seed0 mathd_algebra_293: failed (budget, 64 exp, 415s) | 0.12 h, $0.00 so far, ~62.7 h left
+2026-11-28 09:20:35,054 [2/544] minif2f lm seed0 aime_1983_p1: failed (exhausted, 14 exp, 139s) | 0.15 h, $0.00 so far, ~41.7 h left
+2026-11-28 09:22:52,878 [3/544] minif2f area_l0.3 seed0 aime_1983_p1: failed (exhausted, 14 exp, 138s) | 0.19 h, $0.00 so far, ~34.7 h left
+2026-11-28 09:25:10,645 [4/544] minif2f random_l0.3 seed0 aime_1983_p1: failed (exhausted, 14 exp, 138s) | 0.23 h, $0.00 so far, ~31.1 h left
+2026-11-28 09:26:04,637 [5/544] minif2f lm seed0 algebra_sqineq_unitcircatbpabsamblt1: solved (solved, 3 exp, 54s) | 0.25 h, $0.00 so far, ~26.5 h left
+2026-11-28 09:26:58,039 [6/544] minif2f area_l0.3 seed0 algebra_sqineq_unitcircatbpabsamblt1: solved (solved, 3 exp, 53s) | 0.26 h, $0.00 so far, ~23.4 h left
+2026-11-28 09:27:51,419 [7/544] minif2f random_l0.3 seed0 algebra_sqineq_unitcircatbpabsamblt1: solved (solved, 3 exp, 53s) | 0.28 h, $0.00 so far, ~21.1 h left
+2026-11-28 09:28:33,098 [8/544] minif2f lm seed0 imo_1965_p2: failed (exhausted, 1 exp, 42s) | 0.29 h, $0.00 so far, ~19.2 h left
+2026-11-28 09:29:10,661 [9/544] minif2f area_l0.3 seed0 imo_1965_p2: failed (exhausted, 1 exp, 38s) | 0.30 h, $0.00 so far, ~17.7 h left
+2026-11-28 09:29:48,164 [10/544] minif2f random_l0.3 seed0 imo_1965_p2: failed (exhausted, 1 exp, 38s) | 0.31 h, $0.00 so far, ~16.4 h left
+2026-11-28 09:30:37,906 [11/544] minif2f lm seed0 mathd_algebra_170: failed (exhausted, 1 exp, 50s) | 0.32 h, $0.00 so far, ~15.6 h left
+2026-11-28 09:31:25,810 [12/544] minif2f area_l0.3 seed0 mathd_algebra_170: failed (exhausted, 1 exp, 48s) | 0.33 h, $0.00 so far, ~14.8 h left
+2026-11-28 09:32:13,708 [13/544] minif2f random_l0.3 seed0 mathd_algebra_170: failed (exhausted, 1 exp, 48s) | 0.35 h, $0.00 so far, ~14.2 h left
+2026-11-28 09:32:55,963 [14/544] minif2f lm seed0 mathd_numbertheory_457: solved (solved, 7 exp, 42s) | 0.36 h, $0.00 so far, ~13.6 h left
+2026-11-28 09:33:37,685 [15/544] minif2f area_l0.3 seed0 mathd_numbertheory_457: solved (solved, 7 exp, 42s) | 0.37 h, $0.00 so far, ~13.1 h left
+2026-11-28 09:34:19,347 [16/544] minif2f random_l0.3 seed0 mathd_numbertheory_457: solved (solved, 7 exp, 42s) | 0.38 h, $0.00 so far, ~12.6 h left
+2026-11-28 09:34:55,556 [17/544] minif2f lm seed0 amc12a_2021_p3: solved (solved, 5 exp, 36s) | 0.39 h, $0.00 so far, ~12.2 h left
+2026-11-28 09:35:30,523 [18/544] minif2f area_l0.3 seed0 amc12a_2021_p3: solved (solved, 5 exp, 35s) | 0.40 h, $0.00 so far, ~11.8 h left
+2026-11-28 09:36:12,581 [19/544] minif2f random_l0.3 seed0 amc12a_2021_p3: solved (solved, 6 exp, 42s) | 0.41 h, $0.00 so far, ~11.5 h left
+2026-11-28 09:43:51,874 [20/544] minif2f lm seed0 amc12a_2021_p18: failed (budget, 64 exp, 459s) | 0.54 h, $0.00 so far, ~14.2 h left
+2026-11-28 09:51:41,732 [21/544] minif2f area_l0.3 seed0 amc12a_2021_p18: failed (budget, 64 exp, 470s) | 0.67 h, $0.00 so far, ~16.8 h left
+2026-11-28 09:59:34,738 [22/544] minif2f random_l0.3 seed0 amc12a_2021_p18: failed (budget, 64 exp, 473s) | 0.80 h, $0.00 so far, ~19.1 h left
+2026-11-28 10:00:29,467 [23/544] minif2f lm seed0 mathd_algebra_412: solved (solved, 7 exp, 55s) | 0.82 h, $0.00 so far, ~18.6 h left
+2026-11-28 10:01:17,330 [24/544] minif2f area_l0.3 seed0 mathd_algebra_412: solved (solved, 6 exp, 48s) | 0.83 h, $0.00 so far, ~18.0 h left
+2026-11-28 10:01:56,461 [25/544] minif2f random_l0.3 seed0 mathd_algebra_412: solved (solved, 5 exp, 39s) | 0.84 h, $0.00 so far, ~17.5 h left
+2026-11-28 10:02:09,403 [26/544] minif2f lm seed0 mathd_numbertheory_559: solved (solved, 2 exp, 13s) | 0.85 h, $0.00 so far, ~16.9 h left
+2026-11-28 10:02:21,661 [27/544] minif2f area_l0.3 seed0 mathd_numbertheory_559: solved (solved, 2 exp, 12s) | 0.85 h, $0.00 so far, ~16.3 h left
+2026-11-28 10:02:33,897 [28/544] minif2f random_l0.3 seed0 mathd_numbertheory_559: solved (solved, 2 exp, 12s) | 0.85 h, $0.00 so far, ~15.7 h left
+2026-11-28 10:03:58,512 [29/544] minif2f lm seed0 algebra_absxm1pabsxpabsxp1eqxp2_0leqxleq1: solved (solved, 2 exp, 85s) | 0.88 h, $0.00 so far, ~15.6 h left
+2026-11-28 10:05:22,384 [30/544] minif2f area_l0.3 seed0 algebra_absxm1pabsxpabsxp1eqxp2_0leqxleq1: solved (solved, 2 exp, 84s) | 0.90 h, $0.00 so far, ~15.4 h left
+2026-11-28 10:06:46,335 [31/544] minif2f random_l0.3 seed0 algebra_absxm1pabsxpabsxp1eqxp2_0leqxleq1: solved (solved, 2 exp, 84s) | 0.92 h, $0.00 so far, ~15.3 h left
+2026-11-28 10:06:46,508 [32/544] minif2f lm seed0 amc12a_2020_p7: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.92 h, $0.00 so far, ~14.8 h left
+2026-11-28 10:06:46,530 [33/544] minif2f area_l0.3 seed0 amc12a_2020_p7: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.92 h, $0.00 so far, ~14.3 h left
+2026-11-28 10:06:46,552 [34/544] minif2f random_l0.3 seed0 amc12a_2020_p7: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.92 h, $0.00 so far, ~13.9 h left
+2026-11-28 10:06:46,579 [35/544] minif2f lm seed0 amc12a_2003_p23: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.92 h, $0.00 so far, ~13.4 h left
+2026-11-28 10:06:46,583 [36/544] minif2f area_l0.3 seed0 amc12a_2003_p23: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.92 h, $0.00 so far, ~13.0 h left
+2026-11-28 10:06:46,587 [37/544] minif2f random_l0.3 seed0 amc12a_2003_p23: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.92 h, $0.00 so far, ~12.7 h left
+2026-11-28 10:07:15,125 [38/544] minif2f lm seed0 mathd_numbertheory_728: solved (solved, 1 exp, 29s) | 0.93 h, $0.00 so far, ~12.4 h left
+2026-11-28 10:07:42,990 [39/544] minif2f area_l0.3 seed0 mathd_numbertheory_728: solved (solved, 1 exp, 28s) | 0.94 h, $0.00 so far, ~12.2 h left
+2026-11-28 10:08:11,174 [40/544] minif2f random_l0.3 seed0 mathd_numbertheory_728: solved (solved, 1 exp, 28s) | 0.95 h, $0.00 so far, ~11.9 h left
+2026-11-28 10:08:16,765 [41/544] minif2f lm seed0 mathd_algebra_314: solved (solved, 1 exp, 6s) | 0.95 h, $0.00 so far, ~11.6 h left
+2026-11-28 10:08:21,334 [42/544] minif2f area_l0.3 seed0 mathd_algebra_314: solved (solved, 1 exp, 5s) | 0.95 h, $0.00 so far, ~11.4 h left
+2026-11-28 10:08:25,904 [43/544] minif2f random_l0.3 seed0 mathd_algebra_314: solved (solved, 1 exp, 5s) | 0.95 h, $0.00 so far, ~11.1 h left
+2026-11-28 10:08:25,911 [44/544] minif2f lm seed0 mathd_numbertheory_427: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.95 h, $0.00 so far, ~10.8 h left
+2026-11-28 10:08:25,914 [45/544] minif2f area_l0.3 seed0 mathd_numbertheory_427: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.95 h, $0.00 so far, ~10.6 h left
+2026-11-28 10:08:25,918 [46/544] minif2f random_l0.3 seed0 mathd_numbertheory_427: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.95 h, $0.00 so far, ~10.3 h left
+2026-11-28 10:08:25,964 [47/544] minif2f lm seed0 amc12a_2020_p15: failed (statement error: statement does not elaborate: Unknown constant `Complex.abs`, 0 exp, 0s) | 0.95 h, $0.00 so far, ~10.1 h left
+2026-11-28 10:08:25,977 [48/544] minif2f area_l0.3 seed0 amc12a_2020_p15: failed (statement error: statement does not elaborate: Unknown constant `Complex.abs`, 0 exp, 0s) | 0.95 h, $0.00 so far, ~9.8 h left
+2026-11-28 10:08:25,990 [49/544] minif2f random_l0.3 seed0 amc12a_2020_p15: failed (statement error: statement does not elaborate: Unknown constant `Complex.abs`, 0 exp, 0s) | 0.95 h, $0.00 so far, ~9.6 h left
+2026-11-28 10:28:49,461 [50/544] minif2f lm seed0 imo_1962_p2: failed (wall_time, 57 exp, 1223s) | 1.29 h, $0.00 so far, ~12.8 h left
+2026-11-28 10:49:00,920 [51/544] minif2f area_l0.3 seed0 imo_1962_p2: failed (wall_time, 56 exp, 1211s) | 1.63 h, $0.00 so far, ~15.7 h left
+10:58:16 guard: stopping the job: a GitHub runner job started (available 1.7 GB, swap 1.5 GB, pressure warn, runner job running)
+2026-11-28 10:58:16,679 local prover: 526 requests, 4200 samples, 113148 tokens generated, 6123.2 s (18.5 tok/s)
+2026-11-28 10:58:16,720 interrupted: finished problems are saved, rerun to resume
+ran 51 problem runs, solved 24, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+10:58:17 guard: job stopped; its finished work is saved. It starts again when there is room.
+10:58:17 guard: waiting: a GitHub runner job is running (available 8.1 GB, swap 1.5 GB, pressure normal, runner job running)
+11:08:22 guard: waiting: a GitHub runner job is running (available 5.3 GB, swap 1.4 GB, pressure normal, runner job running)
+11:18:27 guard: waiting: a GitHub runner job is running (available 5.9 GB, swap 1.4 GB, pressure normal, runner job running)
+11:28:31 guard: waiting: a GitHub runner job is running (available 5.6 GB, swap 1.4 GB, pressure normal, runner job running)
+11:31:43 guard: starting the job (available 5.9 GB, swap 1.4 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 239 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  164    80       9.05    54.67 observed80
+minif2f    area_l0.3           164    80       8.89    54.67 observed80
+minif2f    random_l0.3         165    79       8.47    55.00 observed79
+
+493 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    26.5 h   $   0.00
+  worst      164.4 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 159.21 h ($0.00).
+11:45:47 guard: stopping the job: a GitHub runner job started (available 1.9 GB, swap 1.9 GB, pressure warn, runner job running)
+2026-11-28 11:45:48,030 local prover: 29 requests, 224 samples, 11095 tokens generated, 582.8 s (19.0 tok/s)
+2026-11-28 11:45:48,086 interrupted: finished problems are saved, rerun to resume
+ran 0 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+11:45:48 guard: job stopped; its finished work is saved. It starts again when there is room.
+11:45:48 guard: waiting: a GitHub runner job is running (available 7.8 GB, swap 1.9 GB, pressure normal, runner job running)
+11:55:53 guard: waiting: a GitHub runner job is running (available 8.0 GB, swap 1.8 GB, pressure normal, runner job running)
+12:05:57 guard: waiting: a GitHub runner job is running (available 5.8 GB, swap 1.8 GB, pressure normal, runner job running)
+12:16:03 guard: waiting: a GitHub runner job is running (available 3.9 GB, swap 1.6 GB, pressure normal, runner job running)
+12:27:08 guard: starting the job (available 6.0 GB, swap 1.6 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 239 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  164    80       9.05    54.67 observed80
+minif2f    area_l0.3           164    80       8.89    54.67 observed80
+minif2f    random_l0.3         165    79       8.47    55.00 observed79
+
+493 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    26.5 h   $   0.00
+  worst      164.4 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 158.28 h ($0.00).
+12:36:00 guard: stopping the job: a GitHub runner job started (available 1.2 GB, swap 2.8 GB, pressure warn, runner job running)
+2026-11-28 12:36:00,825 local prover: 14 requests, 104 samples, 5041 tokens generated, 278.7 s (18.1 tok/s)
+2026-11-28 12:36:00,878 interrupted: finished problems are saved, rerun to resume
+ran 0 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+12:36:01 guard: job stopped; its finished work is saved. It starts again when there is room.
+12:36:01 guard: waiting: a GitHub runner job is running (available 6.9 GB, swap 2.8 GB, pressure normal, runner job running)
+12:46:06 guard: waiting: a GitHub runner job is running (available 7.6 GB, swap 2.8 GB, pressure normal, runner job running)
+12:49:28 guard: waiting: a GitHub runner job is running (available 7.3 GB, swap 2.8 GB, pressure normal, runner job running)
+12:59:32 guard: waiting: a GitHub runner job is running (available 7.7 GB, swap 2.7 GB, pressure normal, runner job running)
+13:05:15 guard: starting the job (available 7.3 GB, swap 2.6 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 239 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  164    80       9.05    54.67 observed80
+minif2f    area_l0.3           164    80       8.89    54.67 observed80
+minif2f    random_l0.3         165    79       8.47    55.00 observed79
+
+493 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    26.5 h   $   0.00
+  worst      164.4 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 157.65 h ($0.00).
+2026-11-28 13:25:31,258 [1/493] minif2f random_l0.3 seed0 imo_1962_p2: failed (wall_time, 48 exp, 1210s) | 0.34 h, $0.00 so far, ~166.0 h left
+2026-11-28 13:25:43,101 [2/493] minif2f lm seed0 algebra_sqineq_unitcircatbpamblt1: solved (solved, 1 exp, 12s) | 0.34 h, $0.00 so far, ~83.6 h left
+2026-11-28 13:25:53,952 [3/493] minif2f area_l0.3 seed0 algebra_sqineq_unitcircatbpamblt1: solved (solved, 1 exp, 11s) | 0.34 h, $0.00 so far, ~56.1 h left
+2026-11-28 13:26:04,833 [4/493] minif2f random_l0.3 seed0 algebra_sqineq_unitcircatbpamblt1: solved (solved, 1 exp, 11s) | 0.35 h, $0.00 so far, ~42.4 h left
+2026-11-28 13:26:05,049 [5/493] minif2f lm seed0 mathd_numbertheory_3: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.35 h, $0.00 so far, ~33.8 h left
+2026-11-28 13:26:05,056 [6/493] minif2f area_l0.3 seed0 mathd_numbertheory_3: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.35 h, $0.00 so far, ~28.1 h left
+2026-11-28 13:26:05,063 [7/493] minif2f random_l0.3 seed0 mathd_numbertheory_3: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.35 h, $0.00 so far, ~24.1 h left
+2026-11-28 13:27:19,874 [8/493] minif2f lm seed0 mathd_algebra_107: solved (solved, 5 exp, 75s) | 0.37 h, $0.00 so far, ~22.3 h left
+2026-11-28 13:28:31,952 [9/493] minif2f area_l0.3 seed0 mathd_algebra_107: solved (solved, 4 exp, 72s) | 0.39 h, $0.00 so far, ~20.8 h left
+2026-11-28 13:29:44,055 [10/493] minif2f random_l0.3 seed0 mathd_algebra_107: solved (solved, 4 exp, 72s) | 0.41 h, $0.00 so far, ~19.7 h left
+2026-11-28 13:30:09,605 [11/493] minif2f lm seed0 mathd_numbertheory_34: solved (solved, 4 exp, 26s) | 0.41 h, $0.00 so far, ~18.2 h left
+2026-11-28 13:30:34,474 [12/493] minif2f area_l0.3 seed0 mathd_numbertheory_34: solved (solved, 4 exp, 25s) | 0.42 h, $0.00 so far, ~16.9 h left
+2026-11-28 13:30:59,325 [13/493] minif2f random_l0.3 seed0 mathd_numbertheory_34: solved (solved, 4 exp, 25s) | 0.43 h, $0.00 so far, ~15.8 h left
+2026-11-28 13:38:33,127 [14/493] minif2f lm seed0 mathd_algebra_362: failed (budget, 64 exp, 454s) | 0.55 h, $0.00 so far, ~19.0 h left
+13:41:44 guard: stopping the job: a GitHub runner job started (available 2.0 GB, swap 2.6 GB, pressure warn, runner job running)
+2026-11-28 13:41:45,092 local prover: 161 requests, 1280 samples, 35844 tokens generated, 1953.1 s (18.4 tok/s)
+2026-11-28 13:41:45,138 interrupted: finished problems are saved, rerun to resume
+ran 14 problem runs, solved 9, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+13:41:45 guard: job stopped; its finished work is saved. It starts again when there is room.
+13:41:45 guard: waiting: a GitHub runner job is running (available 8.1 GB, swap 2.6 GB, pressure normal, runner job running)
+13:51:50 guard: waiting: a GitHub runner job is running (available 7.9 GB, swap 2.6 GB, pressure normal, runner job running)
+13:56:32 guard: starting the job (available 8.4 GB, swap 2.6 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 253 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  159    85       8.55    53.00 observed85
+minif2f    area_l0.3           160    84       8.32    53.33 observed84
+minif2f    random_l0.3         160    84       8.42    53.33 observed84
+
+479 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    25.4 h   $   0.00
+  worst      159.8 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 156.79 h ($0.00).
+14:03:24 guard: stopping the job: a GitHub runner job started (available 2.3 GB, swap 2.6 GB, pressure normal, runner job running)
+2026-11-28 14:03:24,575 local prover: 25 requests, 200 samples, 4555 tokens generated, 246.3 s (18.5 tok/s)
+2026-11-28 14:03:24,617 interrupted: finished problems are saved, rerun to resume
+ran 0 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+14:03:25 guard: job stopped; its finished work is saved. It starts again when there is room.
+14:03:25 guard: waiting: a GitHub runner job is running (available 8.0 GB, swap 2.6 GB, pressure normal, runner job running)
+14:13:29 guard: waiting: a GitHub runner job is running (available 7.2 GB, swap 2.6 GB, pressure normal, runner job running)
+14:18:22 guard: starting the job (available 7.2 GB, swap 2.6 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 253 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  159    85       8.55    53.00 observed85
+minif2f    area_l0.3           160    84       8.32    53.33 observed84
+minif2f    random_l0.3         160    84       8.42    53.33 observed84
+
+479 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    25.4 h   $   0.00
+  worst      159.8 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 156.43 h ($0.00).
+14:25:34 guard: stopping the job: a GitHub runner job started (available 1.6 GB, swap 2.5 GB, pressure warn, runner job running)
+2026-11-28 14:25:35,406 local prover: 23 requests, 176 samples, 3900 tokens generated, 219.1 s (17.8 tok/s)
+2026-11-28 14:25:35,451 interrupted: finished problems are saved, rerun to resume
+ran 0 problem runs, solved 0, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+14:25:36 guard: job stopped; its finished work is saved. It starts again when there is room.
+14:25:36 guard: waiting: a GitHub runner job is running (available 7.3 GB, swap 2.5 GB, pressure normal, runner job running)
+14:35:40 guard: waiting: a GitHub runner job is running (available 7.6 GB, swap 2.5 GB, pressure normal, runner job running)
+14:39:12 guard: waiting: a GitHub runner job is running (available 6.7 GB, swap 2.5 GB, pressure normal, runner job running)
+14:49:16 guard: waiting: a GitHub runner job is running (available 7.7 GB, swap 2.5 GB, pressure normal, runner job running)
+14:53:48 guard: starting the job (available 8.0 GB, swap 2.5 GB, pressure normal, runner job none)
+Problems: minif2f 244 | seeds [0] | budget {'max_expansions': 64, 'wall_time': 1200, 'max_depth': 32} | 253 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                  159    85       8.55    53.00 observed85
+minif2f    area_l0.3           160    84       8.32    53.33 observed84
+minif2f    random_l0.3         160    84       8.42    53.33 observed84
+
+479 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected    25.4 h   $   0.00
+  worst      159.8 h   $   0.00   (every problem uses its full wall time)
+Will stop taking new problems after 155.84 h ($0.00).
+2026-11-28 15:04:23,255 [1/479] minif2f area_l0.3 seed0 mathd_algebra_362: failed (budget, 64 exp, 628s) | 0.18 h, $0.00 so far, ~84.0 h left
+2026-11-28 15:12:08,182 [2/479] minif2f random_l0.3 seed0 mathd_algebra_362: failed (budget, 64 exp, 465s) | 0.30 h, $0.00 so far, ~72.7 h left
+2026-11-28 15:12:08,603 [3/479] minif2f lm seed0 aime_1983_p3: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.30 h, $0.00 so far, ~48.4 h left
+2026-11-28 15:12:08,619 [4/479] minif2f area_l0.3 seed0 aime_1983_p3: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.30 h, $0.00 so far, ~36.2 h left
+2026-11-28 15:12:08,634 [5/479] minif2f random_l0.3 seed0 aime_1983_p3: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.30 h, $0.00 so far, ~28.9 h left
+2026-11-28 15:24:53,362 [6/479] minif2f lm seed0 amc12_2000_p6: failed (budget, 64 exp, 765s) | 0.52 h, $0.00 so far, ~40.8 h left
+2026-11-28 15:32:08,737 [7/479] minif2f area_l0.3 seed0 amc12_2000_p6: solved (solved, 40 exp, 435s) | 0.64 h, $0.00 so far, ~43.0 h left
+2026-11-28 15:39:14,866 [8/479] minif2f random_l0.3 seed0 amc12_2000_p6: solved (solved, 38 exp, 426s) | 0.76 h, $0.00 so far, ~44.5 h left
+2026-11-28 15:40:09,903 [9/479] minif2f lm seed0 amc12a_2020_p4: failed (exhausted, 3 exp, 55s) | 0.77 h, $0.00 so far, ~40.3 h left
+2026-11-28 15:41:03,200 [10/479] minif2f area_l0.3 seed0 amc12a_2020_p4: failed (exhausted, 3 exp, 53s) | 0.79 h, $0.00 so far, ~36.9 h left
+2026-11-28 15:41:56,447 [11/479] minif2f random_l0.3 seed0 amc12a_2020_p4: failed (exhausted, 3 exp, 53s) | 0.80 h, $0.00 so far, ~34.1 h left
+2026-11-28 15:42:20,720 [12/479] minif2f lm seed0 mathd_algebra_113: solved (solved, 2 exp, 24s) | 0.81 h, $0.00 so far, ~31.5 h left
+2026-11-28 15:42:44,373 [13/479] minif2f area_l0.3 seed0 mathd_algebra_113: solved (solved, 2 exp, 24s) | 0.81 h, $0.00 so far, ~29.2 h left
+2026-11-28 15:43:08,016 [14/479] minif2f random_l0.3 seed0 mathd_algebra_113: solved (solved, 2 exp, 24s) | 0.82 h, $0.00 so far, ~27.3 h left
+2026-11-28 15:44:13,397 [15/479] minif2f lm seed0 aime_1990_p4: failed (exhausted, 8 exp, 65s) | 0.84 h, $0.00 so far, ~26.0 h left
+2026-11-28 15:45:17,318 [16/479] minif2f area_l0.3 seed0 aime_1990_p4: failed (exhausted, 8 exp, 64s) | 0.86 h, $0.00 so far, ~24.8 h left
+2026-11-28 15:46:21,183 [17/479] minif2f random_l0.3 seed0 aime_1990_p4: failed (exhausted, 8 exp, 64s) | 0.88 h, $0.00 so far, ~23.8 h left
+2026-11-28 15:46:34,251 [18/479] minif2f lm seed0 algebra_ineq_nto1onlt2m1on: failed (exhausted, 2 exp, 13s) | 0.88 h, $0.00 so far, ~22.5 h left
+2026-11-28 15:46:46,858 [19/479] minif2f area_l0.3 seed0 algebra_ineq_nto1onlt2m1on: failed (exhausted, 2 exp, 13s) | 0.88 h, $0.00 so far, ~21.4 h left
+2026-11-28 15:46:59,457 [20/479] minif2f random_l0.3 seed0 algebra_ineq_nto1onlt2m1on: failed (exhausted, 2 exp, 13s) | 0.89 h, $0.00 so far, ~20.3 h left
+2026-11-28 15:52:59,755 [21/479] minif2f lm seed0 mathd_numbertheory_5: failed (exhausted, 32 exp, 360s) | 0.99 h, $0.00 so far, ~21.5 h left
+2026-11-28 15:59:09,172 [22/479] minif2f area_l0.3 seed0 mathd_numbertheory_5: failed (exhausted, 32 exp, 369s) | 1.09 h, $0.00 so far, ~22.6 h left
+2026-11-28 16:05:27,408 [23/479] minif2f random_l0.3 seed0 mathd_numbertheory_5: failed (exhausted, 32 exp, 378s) | 1.19 h, $0.00 so far, ~23.7 h left
+2026-11-28 16:05:55,162 [24/479] minif2f lm seed0 mathd_algebra_427: solved (solved, 4 exp, 28s) | 1.20 h, $0.00 so far, ~22.8 h left
+2026-11-28 16:06:22,279 [25/479] minif2f area_l0.3 seed0 mathd_algebra_427: solved (solved, 4 exp, 27s) | 1.21 h, $0.00 so far, ~22.0 h left
+16:06:33 guard: interrupted: stopping the job; rerun the same command to resume
+2026-11-28 16:06:33,156 local prover: 421 requests, 3360 samples, 73661 tokens generated, 4064.1 s (18.1 tok/s)
+2026-11-28 16:06:33,195 interrupted: finished problems are saved, rerun to resume
+ran 25 problem runs, solved 7, errors 0, stopped: interrupted
+Report: markov-lean search-report --runs results/mac_overnight_b64
+16:06:33 rebuilding the trace Parquet files and writing the report
+results/mac_overnight_b64/report/report.md
+Local runs: a quantized prover (deepseek-prover-v1.5-rl_q4_k_m.gguf) run by llama.cpp on one machine with a small budget (64 expansions, 1200 s per problem). Pass rates are not comparable with the vLLM runs on EC2 or with published numbers; only the paired comparisons between conditions within these runs are meaningful.
+benchmark   condition  n_problems  n_seeds  pass@1  pass@1_lo  pass@1_hi
+  minif2f          lm          93        1    37.6       28.0       48.4
+  minif2f   area_l0.3          93        1    39.8       30.1       49.5
+  minif2f random_l0.3          92        1    38.0       28.3       47.8
+  lm               93 problems done,   35 solved
+  area_l0.3        93 problems done,   37 solved
+  random_l0.3      92 problems done,   35 solved
+16:06:35 Report: results/mac_overnight_b64/report/report.md. Rerun this command to go on with any problems left.

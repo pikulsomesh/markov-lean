@@ -1,0 +1,435 @@
+
+===== 2026-11-29 18:17 attempt 1: Judge-context control, local Qwen judge, 300 proofs in order and shuffled =====
+$ bash scripts/mac_context_control.sh
+18:17:20 guard: running .venv/bin/python -m markov_lean.context_control label --run results/pilot3 --proofs 300 --model qwen2.5:7b-instruct --prompt v1 --out results/context_control/qwen2.5_7b-instruct
+18:17:20 guard: memory bounds: stops below 1 GB available (lower bound), at critical pressure, on swap growth over 1.5 GB or a runner job; starts at 8 GB available (upper bound) and normal pressure
+18:17:20 guard: waiting: 7.6 GB available, waiting for 8.0 (available 7.6 GB, swap 2.3 GB, pressure normal, runner job none)
+18:17:30 guard: waiting: 7.4 GB available, waiting for 8.0 (available 7.4 GB, swap 2.3 GB, pressure normal, runner job none)
+18:17:50 guard: waiting: 7.3 GB available, waiting for 8.0 (available 7.3 GB, swap 2.3 GB, pressure normal, runner job none)
+18:18:51 guard: waiting: 7.2 GB available, waiting for 8.0 (available 7.2 GB, swap 2.3 GB, pressure normal, runner job none)
+18:19:11 guard: waiting: 7.1 GB available, waiting for 8.0 (available 7.1 GB, swap 2.3 GB, pressure normal, runner job none)
+18:19:31 guard: waiting: 7.0 GB available, waiting for 8.0 (available 7.0 GB, swap 2.3 GB, pressure normal, runner job none)
+18:20:01 guard: waiting: 7.1 GB available, waiting for 8.0 (available 7.1 GB, swap 2.3 GB, pressure normal, runner job none)
+18:20:42 guard: waiting: 7.2 GB available, waiting for 8.0 (available 7.2 GB, swap 2.3 GB, pressure normal, runner job none)
+18:21:02 guard: waiting: 7.1 GB available, waiting for 8.0 (available 7.1 GB, swap 2.3 GB, pressure normal, runner job none)
+18:22:02 guard: waiting: 7.0 GB available, waiting for 8.0 (available 7.0 GB, swap 2.3 GB, pressure normal, runner job none)
+18:22:22 guard: waiting: 6.9 GB available, waiting for 8.0 (available 6.9 GB, swap 2.3 GB, pressure normal, runner job none)
+18:22:43 guard: waiting: 7.0 GB available, waiting for 8.0 (available 7.0 GB, swap 2.3 GB, pressure normal, runner job none)
+18:23:03 guard: waiting: 6.9 GB available, waiting for 8.0 (available 6.9 GB, swap 2.3 GB, pressure normal, runner job none)
+18:24:03 guard: waiting: 6.8 GB available, waiting for 8.0 (available 6.8 GB, swap 2.3 GB, pressure normal, runner job none)
+18:25:24 guard: waiting: 6.9 GB available, waiting for 8.0 (available 6.9 GB, swap 2.3 GB, pressure normal, runner job none)
+18:27:55 guard: waiting: 6.8 GB available, waiting for 8.0 (available 6.8 GB, swap 2.3 GB, pressure normal, runner job none)
+18:28:46 guard: waiting: 6.7 GB available, waiting for 8.0 (available 6.7 GB, swap 2.3 GB, pressure normal, runner job none)
+18:28:56 guard: waiting: 6.8 GB available, waiting for 8.0 (available 6.8 GB, swap 2.3 GB, pressure normal, runner job none)
+18:29:06 guard: waiting: 6.7 GB available, waiting for 8.0 (available 6.7 GB, swap 2.3 GB, pressure normal, runner job none)
+18:29:26 guard: waiting: 6.5 GB available, waiting for 8.0 (available 6.5 GB, swap 2.3 GB, pressure normal, runner job none)
+18:29:56 guard: waiting: 6.6 GB available, waiting for 8.0 (available 6.6 GB, swap 2.3 GB, pressure normal, runner job none)
+18:30:26 guard: waiting: 6.7 GB available, waiting for 8.0 (available 6.7 GB, swap 2.3 GB, pressure normal, runner job none)
+18:30:36 guard: waiting: 6.6 GB available, waiting for 8.0 (available 6.6 GB, swap 2.3 GB, pressure normal, runner job none)
+18:31:07 guard: waiting: 6.7 GB available, waiting for 8.0 (available 6.7 GB, swap 2.3 GB, pressure normal, runner job none)
+18:33:38 guard: waiting: 6.8 GB available, waiting for 8.0 (available 6.8 GB, swap 2.3 GB, pressure normal, runner job none)
+18:33:48 guard: waiting: 6.7 GB available, waiting for 8.0 (available 6.7 GB, swap 2.3 GB, pressure normal, runner job none)
+18:34:58 guard: waiting: 6.6 GB available, waiting for 8.0 (available 6.6 GB, swap 2.3 GB, pressure normal, runner job none)
+18:35:09 guard: waiting: 6.5 GB available, waiting for 8.0 (available 6.5 GB, swap 2.3 GB, pressure normal, runner job none)
+18:35:49 guard: waiting: 6.6 GB available, waiting for 8.0 (available 6.6 GB, swap 2.3 GB, pressure normal, runner job none)
+18:35:59 guard: waiting: 6.5 GB available, waiting for 8.0 (available 6.5 GB, swap 2.3 GB, pressure normal, runner job none)
+18:36:29 guard: waiting: 6.6 GB available, waiting for 8.0 (available 6.6 GB, swap 2.3 GB, pressure normal, runner job none)
+18:36:39 guard: waiting: 6.5 GB available, waiting for 8.0 (available 6.5 GB, swap 2.3 GB, pressure normal, runner job none)
+18:37:20 guard: waiting: 6.6 GB available, waiting for 8.0 (available 6.6 GB, swap 2.3 GB, pressure normal, runner job none)
+18:38:00 guard: waiting: 6.5 GB available, waiting for 8.0 (available 6.5 GB, swap 2.3 GB, pressure normal, runner job none)
+18:38:30 guard: waiting: 6.6 GB available, waiting for 8.0 (available 6.6 GB, swap 2.3 GB, pressure normal, runner job none)
+18:38:50 guard: waiting: 6.4 GB available, waiting for 8.0 (available 6.4 GB, swap 2.3 GB, pressure normal, runner job none)
+18:39:00 guard: waiting: 6.3 GB available, waiting for 8.0 (available 6.3 GB, swap 2.3 GB, pressure normal, runner job none)
+18:40:01 guard: waiting: 6.1 GB available, waiting for 8.0 (available 6.1 GB, swap 2.3 GB, pressure normal, runner job none)
+18:41:32 guard: waiting: 6.2 GB available, waiting for 8.0 (available 6.2 GB, swap 2.3 GB, pressure normal, runner job none)
+18:41:42 guard: waiting: 6.1 GB available, waiting for 8.0 (available 6.1 GB, swap 2.3 GB, pressure normal, runner job none)
+18:42:52 guard: waiting: 6.2 GB available, waiting for 8.0 (available 6.2 GB, swap 2.3 GB, pressure normal, runner job none)
+18:43:02 guard: waiting: 6.1 GB available, waiting for 8.0 (available 6.1 GB, swap 2.3 GB, pressure normal, runner job none)
+18:49:05 guard: waiting: 6.2 GB available, waiting for 8.0 (available 6.2 GB, swap 2.3 GB, pressure normal, runner job none)
+18:49:25 guard: waiting: 6.1 GB available, waiting for 8.0 (available 6.1 GB, swap 2.3 GB, pressure normal, runner job none)
+18:49:56 guard: waiting: 6.2 GB available, waiting for 8.0 (available 6.2 GB, swap 2.3 GB, pressure normal, runner job none)
+18:50:06 guard: waiting: 6.1 GB available, waiting for 8.0 (available 6.1 GB, swap 2.3 GB, pressure normal, runner job none)
+18:50:16 guard: waiting: 6.2 GB available, waiting for 8.0 (available 6.2 GB, swap 2.3 GB, pressure normal, runner job none)
+18:50:26 guard: waiting: 6.1 GB available, waiting for 8.0 (available 6.1 GB, swap 2.3 GB, pressure normal, runner job none)
+18:51:36 guard: waiting: 6.2 GB available, waiting for 8.0 (available 6.2 GB, swap 2.3 GB, pressure normal, runner job none)
+18:53:07 guard: waiting: 6.1 GB available, waiting for 8.0 (available 6.1 GB, swap 2.3 GB, pressure normal, runner job none)
+18:53:37 guard: waiting: 6.2 GB available, waiting for 8.0 (available 6.2 GB, swap 2.3 GB, pressure normal, runner job none)
+18:54:58 guard: waiting: 6.1 GB available, waiting for 8.0 (available 6.1 GB, swap 2.3 GB, pressure normal, runner job none)
+18:56:49 guard: waiting: 6.2 GB available, waiting for 8.0 (available 6.2 GB, swap 2.3 GB, pressure normal, runner job none)
+18:56:59 guard: waiting: 6.1 GB available, waiting for 8.0 (available 6.1 GB, swap 2.3 GB, pressure normal, runner job none)
+18:57:19 guard: waiting: 6.2 GB available, waiting for 8.0 (available 6.2 GB, swap 2.3 GB, pressure normal, runner job none)
+18:58:20 guard: waiting: 6.1 GB available, waiting for 8.0 (available 6.1 GB, swap 2.3 GB, pressure normal, runner job none)
+18:58:30 guard: waiting: 6.2 GB available, waiting for 8.0 (available 6.2 GB, swap 2.3 GB, pressure normal, runner job none)
+18:58:40 guard: waiting: 6.1 GB available, waiting for 8.0 (available 6.1 GB, swap 2.3 GB, pressure normal, runner job none)
+18:59:30 guard: waiting: 6.0 GB available, waiting for 8.0 (available 6.0 GB, swap 2.3 GB, pressure normal, runner job none)
+19:00:01 guard: waiting: 6.1 GB available, waiting for 8.0 (available 6.1 GB, swap 2.3 GB, pressure normal, runner job none)
+19:00:11 guard: waiting: 6.0 GB available, waiting for 8.0 (available 6.0 GB, swap 2.3 GB, pressure normal, runner job none)
+19:01:11 guard: waiting: 5.9 GB available, waiting for 8.0 (available 5.9 GB, swap 2.3 GB, pressure normal, runner job none)
+19:01:41 guard: waiting: 6.0 GB available, waiting for 8.0 (available 6.0 GB, swap 2.3 GB, pressure normal, runner job none)
+19:06:03 guard: waiting: 5.9 GB available, waiting for 8.0 (available 5.9 GB, swap 2.3 GB, pressure normal, runner job none)
+19:07:24 guard: waiting: 6.0 GB available, waiting for 8.0 (available 6.0 GB, swap 2.3 GB, pressure normal, runner job none)
+19:10:05 guard: waiting: 5.2 GB available, waiting for 8.0 (available 5.2 GB, swap 2.3 GB, pressure normal, runner job none)
+19:10:15 guard: waiting: 5.3 GB available, waiting for 8.0 (available 5.3 GB, swap 2.3 GB, pressure normal, runner job none)
+19:10:26 guard: waiting: 5.4 GB available, waiting for 8.0 (available 5.4 GB, swap 2.3 GB, pressure normal, runner job none)
+19:11:16 guard: waiting: 5.7 GB available, waiting for 8.0 (available 5.7 GB, swap 2.3 GB, pressure normal, runner job none)
+19:11:26 guard: waiting: 6.0 GB available, waiting for 8.0 (available 6.0 GB, swap 2.3 GB, pressure normal, runner job none)
+19:11:36 guard: waiting: 6.1 GB available, waiting for 8.0 (available 6.1 GB, swap 2.3 GB, pressure normal, runner job none)
+19:12:47 guard: waiting: 6.2 GB available, waiting for 8.0 (available 6.2 GB, swap 2.3 GB, pressure normal, runner job none)
+19:14:07 guard: waiting: 6.1 GB available, waiting for 8.0 (available 6.1 GB, swap 2.3 GB, pressure normal, runner job none)
+19:16:59 guard: waiting: 6.0 GB available, waiting for 8.0 (available 6.0 GB, swap 2.3 GB, pressure normal, runner job none)
+19:17:19 guard: waiting: 6.1 GB available, waiting for 8.0 (available 6.1 GB, swap 2.3 GB, pressure normal, runner job none)
+19:17:59 guard: waiting: 6.0 GB available, waiting for 8.0 (available 6.0 GB, swap 2.3 GB, pressure normal, runner job none)
+19:18:09 guard: waiting: 6.1 GB available, waiting for 8.0 (available 6.1 GB, swap 2.3 GB, pressure normal, runner job none)
+19:19:20 guard: waiting: a GitHub runner job is running (available 6.1 GB, swap 2.3 GB, pressure normal, runner job running)
+19:29:24 guard: waiting: a GitHub runner job is running (available 8.0 GB, swap 2.3 GB, pressure normal, runner job running)
+19:32:36 guard: starting the job (available 8.2 GB, swap 2.3 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 0 done, 300 to label now (600 requests).
+19:32:46 guard: stopping the job: a GitHub runner job started (available 6.0 GB, swap 2.3 GB, pressure normal, runner job running)
+Stopped. Run the same command again to resume.
+0 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 0 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h19:32:47 guard: job stopped; its finished work is saved. It starts again when there is room.
+19:32:47 guard: waiting: a GitHub runner job is running (available 6.1 GB, swap 2.3 GB, pressure normal, runner job running)
+19:42:51 guard: waiting: a GitHub runner job is running (available 9.2 GB, swap 2.3 GB, pressure normal, runner job running)
+19:47:23 guard: starting the job (available 9.5 GB, swap 2.3 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 0 done, 300 to label now (600 requests).
+[5/300] 124.6 s per proof (both conditions), about 613 min left
+19:58:48 guard: stopping the job: swap grew by 1.5 GB (available 1.6 GB, swap 3.8 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+209 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 5 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h19:58:49 guard: job stopped; its finished work is saved. It starts again when there is room.
+19:58:49 guard: waiting: memory pressure level 2 (available 2.8 GB, swap 3.8 GB, pressure warn, runner job none)
+20:01:00 guard: starting the job (available 10.4 GB, swap 3.8 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 6 done, 294 to label now (588 requests).
+[5/294] 97.1 s per proof (both conditions), about 468 min left
+20:15:15 guard: stopping the job: swap grew by 1.7 GB (available 1.6 GB, swap 5.5 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+468 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 10 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h20:15:17 guard: job stopped; its finished work is saved. It starts again when there is room.
+20:15:17 guard: waiting: memory pressure level 2 (available 2.1 GB, swap 5.5 GB, pressure warn, runner job none)
+20:17:28 guard: starting the job (available 10.8 GB, swap 4.1 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 14 done, 286 to label now (572 requests).
+[5/286] 69.1 s per proof (both conditions), about 324 min left
+[10/286] 72.2 s per proof (both conditions), about 332 min left
+20:33:04 guard: stopping the job: swap grew by 1.6 GB (available 1.5 GB, swap 5.6 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+688 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 15 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h20:33:05 guard: job stopped; its finished work is saved. It starts again when there is room.
+20:33:05 guard: waiting: memory pressure level 2 (available 2.0 GB, swap 5.6 GB, pressure warn, runner job none)
+20:35:16 guard: starting the job (available 8.2 GB, swap 3.7 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 25 done, 275 to label now (550 requests).
+20:48:31 guard: stopping the job: a GitHub runner job started (available 1.6 GB, swap 1.0 GB, pressure warn, runner job running)
+Stopped. Run the same command again to resume.
+755 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 15 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h20:48:33 guard: job stopped; its finished work is saved. It starts again when there is room.
+20:48:33 guard: waiting: a GitHub runner job is running (available 5.4 GB, swap 1.0 GB, pressure normal, runner job running)
+20:52:04 guard: waiting: a GitHub runner job is running (available 9.4 GB, swap 1.0 GB, pressure normal, runner job running)
+21:02:07 guard: waiting: a GitHub runner job is running (available 10.2 GB, swap 0.9 GB, pressure normal, runner job running)
+21:04:48 guard: waiting: a GitHub runner job is running (available 10.3 GB, swap 0.9 GB, pressure normal, runner job running)
+21:14:52 guard: waiting: a GitHub runner job is running (available 11.4 GB, swap 0.9 GB, pressure normal, runner job running)
+21:19:43 guard: starting the job (available 11.7 GB, swap 0.9 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 26 done, 274 to label now (548 requests).
+[5/274] 78.3 s per proof (both conditions), about 351 min left
+21:30:27 guard: stopping the job: a GitHub runner job started (available 1.7 GB, swap 1.1 GB, pressure warn, runner job running)
+Stopped. Run the same command again to resume.
+840 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 17 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h21:30:28 guard: job stopped; its finished work is saved. It starts again when there is room.
+21:30:28 guard: waiting: a GitHub runner job is running (available 2.4 GB, swap 1.1 GB, pressure warn, runner job running)
+21:33:19 guard: starting the job (available 11.1 GB, swap 1.1 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 34 done, 266 to label now (532 requests).
+[5/266] 156.0 s per proof (both conditions), about 678 min left
+21:54:06 guard: stopping the job: swap grew by 1.7 GB (available 1.6 GB, swap 2.8 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+1137 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 22 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h21:54:07 guard: job stopped; its finished work is saved. It starts again when there is room.
+21:54:07 guard: waiting: memory pressure level 2 (available 2.2 GB, swap 2.8 GB, pressure warn, runner job none)
+21:56:18 guard: starting the job (available 11.8 GB, swap 1.4 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 43 done, 257 to label now (514 requests).
+[5/257] 86.4 s per proof (both conditions), about 363 min left
+22:09:32 guard: stopping the job: swap grew by 1.6 GB (available 1.3 GB, swap 3.0 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+1383 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 28 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h22:09:34 guard: job stopped; its finished work is saved. It starts again when there is room.
+22:09:34 guard: waiting: memory pressure level 2 (available 1.9 GB, swap 2.9 GB, pressure warn, runner job none)
+22:11:44 guard: starting the job (available 10.1 GB, swap 1.4 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 51 done, 249 to label now (498 requests).
+22:12:25 guard: stopping the job: a GitHub runner job started (available 3.7 GB, swap 1.2 GB, pressure normal, runner job running)
+Stopped. Run the same command again to resume.
+1383 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 28 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h22:12:26 guard: job stopped; its finished work is saved. It starts again when there is room.
+22:12:26 guard: waiting: a GitHub runner job is running (available 4.4 GB, swap 1.2 GB, pressure normal, runner job running)
+22:22:29 guard: waiting: a GitHub runner job is running (available 7.3 GB, swap 1.1 GB, pressure normal, runner job running)
+22:28:32 guard: waiting: 7.5 GB available, waiting for 8.0 (available 7.5 GB, swap 1.1 GB, pressure normal, runner job none)
+22:28:52 guard: waiting: 7.4 GB available, waiting for 8.0 (available 7.4 GB, swap 1.1 GB, pressure normal, runner job none)
+22:29:12 guard: waiting: 7.5 GB available, waiting for 8.0 (available 7.5 GB, swap 1.1 GB, pressure normal, runner job none)
+22:30:02 guard: waiting: a GitHub runner job is running (available 6.7 GB, swap 1.1 GB, pressure normal, runner job running)
+22:40:06 guard: waiting: a GitHub runner job is running (available 9.7 GB, swap 1.0 GB, pressure normal, runner job running)
+22:44:58 guard: starting the job (available 9.9 GB, swap 1.0 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 51 done, 249 to label now (498 requests).
+23:04:25 guard: stopping the job: swap grew by 1.7 GB (available 1.7 GB, swap 2.7 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+1538 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 30 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h23:04:26 guard: job stopped; its finished work is saved. It starts again when there is room.
+23:04:26 guard: waiting: memory pressure level 2 (available 1.8 GB, swap 2.6 GB, pressure warn, runner job none)
+23:06:37 guard: starting the job (available 11.7 GB, swap 1.3 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 55 done, 245 to label now (490 requests).
+[5/245] 176.1 s per proof (both conditions), about 704 min left
+23:23:33 guard: stopping the job: swap grew by 1.7 GB (available 1.7 GB, swap 3.0 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+1653 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 32 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h23:23:35 guard: job stopped; its finished work is saved. It starts again when there is room.
+23:23:35 guard: waiting: memory pressure level 2 (available 2.0 GB, swap 3.0 GB, pressure warn, runner job none)
+23:25:46 guard: starting the job (available 12.2 GB, swap 1.5 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 62 done, 238 to label now (476 requests).
+23:48:33 guard: stopping the job: swap grew by 1.8 GB (available 1.6 GB, swap 3.3 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+1900 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 34 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h23:48:35 guard: job stopped; its finished work is saved. It starts again when there is room.
+23:48:35 guard: waiting: memory pressure level 2 (available 2.3 GB, swap 3.2 GB, pressure warn, runner job none)
+23:50:45 guard: starting the job (available 10.8 GB, swap 1.4 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 66 done, 234 to label now (468 requests).
+[5/234] 145.2 s per proof (both conditions), about 554 min left
+00:05:40 guard: stopping the job: swap grew by 1.5 GB (available 1.5 GB, swap 2.9 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+2045 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 38 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h00:05:42 guard: job stopped; its finished work is saved. It starts again when there is room.
+00:05:42 guard: waiting: memory pressure level 2 (available 1.9 GB, swap 2.8 GB, pressure warn, runner job none)
+00:07:53 guard: starting the job (available 11.5 GB, swap 1.4 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 74 done, 226 to label now (452 requests).
+[5/226] 217.4 s per proof (both conditions), about 801 min left
+00:27:40 guard: stopping the job: swap grew by 1.5 GB (available 1.6 GB, swap 3.0 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+2191 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 40 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h00:27:41 guard: job stopped; its finished work is saved. It starts again when there is room.
+00:27:41 guard: waiting: memory pressure level 2 (available 2.7 GB, swap 2.9 GB, pressure warn, runner job none)
+00:29:52 guard: starting the job (available 11.7 GB, swap 1.5 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 79 done, 221 to label now (442 requests).
+[5/221] 215.2 s per proof (both conditions), about 775 min left
+00:48:38 guard: stopping the job: swap grew by 1.6 GB (available 1.5 GB, swap 3.1 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+2417 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 43 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h00:48:40 guard: job stopped; its finished work is saved. It starts again when there is room.
+00:48:40 guard: waiting: memory pressure level 2 (available 2.3 GB, swap 3.1 GB, pressure warn, runner job none)
+00:50:51 guard: starting the job (available 11.4 GB, swap 1.6 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 84 done, 216 to label now (432 requests).
+[5/216] 58.4 s per proof (both conditions), about 205 min left
+01:08:57 guard: stopping the job: swap grew by 2.3 GB (available 1.3 GB, swap 4.0 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+2649 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 49 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h01:08:58 guard: job stopped; its finished work is saved. It starts again when there is room.
+01:08:58 guard: waiting: memory pressure level 2 (available 2.0 GB, swap 3.9 GB, pressure warn, runner job none)
+01:11:09 guard: starting the job (available 10.5 GB, swap 1.6 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 91 done, 209 to label now (418 requests).
+[5/209] 207.5 s per proof (both conditions), about 705 min left
+01:32:56 guard: stopping the job: swap grew by 1.6 GB (available 1.6 GB, swap 3.3 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+2920 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 53 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h01:32:59 guard: job stopped; its finished work is saved. It starts again when there is room.
+01:32:59 guard: waiting: memory pressure level 2 (available 2.6 GB, swap 3.3 GB, pressure warn, runner job none)
+01:35:09 guard: starting the job (available 11.8 GB, swap 1.7 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 96 done, 204 to label now (408 requests).
+[5/204] 109.2 s per proof (both conditions), about 362 min left
+[10/204] 109.4 s per proof (both conditions), about 354 min left
+01:53:56 guard: stopping the job: swap grew by 1.6 GB (available 1.6 GB, swap 3.2 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+3200 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 58 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h01:53:57 guard: job stopped; its finished work is saved. It starts again when there is room.
+01:53:57 guard: waiting: memory pressure level 2 (available 2.3 GB, swap 3.2 GB, pressure warn, runner job none)
+01:56:08 guard: starting the job (available 12.1 GB, swap 1.6 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 106 done, 194 to label now (388 requests).
+[5/194] 218.8 s per proof (both conditions), about 689 min left
+02:14:34 guard: stopping the job: swap grew by 1.6 GB (available 1.6 GB, swap 3.3 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+3334 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 59 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h02:14:36 guard: job stopped; its finished work is saved. It starts again when there is room.
+02:14:36 guard: waiting: memory pressure level 2 (available 2.1 GB, swap 3.2 GB, pressure warn, runner job none)
+02:16:47 guard: starting the job (available 11.7 GB, swap 1.7 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 111 done, 189 to label now (378 requests).
+[5/189] 56.6 s per proof (both conditions), about 173 min left
+02:33:12 guard: stopping the job: swap grew by 1.5 GB (available 1.6 GB, swap 3.2 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+3521 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 63 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h02:33:14 guard: job stopped; its finished work is saved. It starts again when there is room.
+02:33:14 guard: waiting: memory pressure level 2 (available 2.5 GB, swap 3.2 GB, pressure warn, runner job none)
+02:35:25 guard: starting the job (available 11.8 GB, swap 1.7 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 120 done, 180 to label now (360 requests).
+[5/180] 142.8 s per proof (both conditions), about 416 min left
+02:54:11 guard: stopping the job: swap grew by 1.6 GB (available 1.6 GB, swap 3.3 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+3784 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 67 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h02:54:13 guard: job stopped; its finished work is saved. It starts again when there is room.
+02:54:13 guard: waiting: memory pressure level 2 (available 2.2 GB, swap 3.3 GB, pressure warn, runner job none)
+02:56:24 guard: starting the job (available 12.1 GB, swap 1.7 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 127 done, 173 to label now (346 requests).
+[5/173] 129.1 s per proof (both conditions), about 362 min left
+03:09:58 guard: stopping the job: swap grew by 1.5 GB (available 1.3 GB, swap 3.2 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+4008 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 71 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h03:10:00 guard: job stopped; its finished work is saved. It starts again when there is room.
+03:10:00 guard: waiting: memory pressure level 2 (available 2.0 GB, swap 3.2 GB, pressure warn, runner job none)
+03:12:11 guard: starting the job (available 10.7 GB, swap 1.7 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 134 done, 166 to label now (332 requests).
+[5/166] 66.2 s per proof (both conditions), about 178 min left
+[10/166] 69.9 s per proof (both conditions), about 182 min left
+03:28:16 guard: stopping the job: swap grew by 1.6 GB (available 1.7 GB, swap 3.3 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+4275 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 79 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h03:28:18 guard: job stopped; its finished work is saved. It starts again when there is room.
+03:28:18 guard: waiting: memory pressure level 2 (available 1.8 GB, swap 3.2 GB, pressure warn, runner job none)
+03:30:29 guard: starting the job (available 12.2 GB, swap 1.7 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 148 done, 152 to label now (304 requests).
+[5/152] 181.1 s per proof (both conditions), about 444 min left
+03:46:55 guard: stopping the job: swap grew by 1.5 GB (available 1.6 GB, swap 3.2 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+4473 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 83 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h03:46:57 guard: job stopped; its finished work is saved. It starts again when there is room.
+03:46:57 guard: waiting: memory pressure level 2 (available 2.1 GB, swap 3.2 GB, pressure warn, runner job none)
+03:49:08 guard: starting the job (available 11.8 GB, swap 1.6 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 154 done, 146 to label now (292 requests).
+[5/146] 58.7 s per proof (both conditions), about 138 min left
+[10/146] 74.4 s per proof (both conditions), about 169 min left
+04:06:44 guard: stopping the job: swap grew by 1.7 GB (available 1.6 GB, swap 3.3 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+4762 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 90 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h04:06:46 guard: job stopped; its finished work is saved. It starts again when there is room.
+04:06:46 guard: waiting: memory pressure level 2 (available 2.1 GB, swap 3.3 GB, pressure warn, runner job none)
+04:08:57 guard: starting the job (available 12.0 GB, swap 1.7 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 167 done, 133 to label now (266 requests).
+[5/133] 182.5 s per proof (both conditions), about 389 min left
+04:30:53 guard: stopping the job: swap grew by 1.6 GB (available 1.6 GB, swap 3.3 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+5053 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 95 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h04:30:56 guard: job stopped; its finished work is saved. It starts again when there is room.
+04:30:56 guard: waiting: memory pressure level 2 (available 2.5 GB, swap 3.3 GB, pressure warn, runner job none)
+04:33:06 guard: starting the job (available 12.3 GB, swap 1.7 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 176 done, 124 to label now (248 requests).
+[5/124] 103.6 s per proof (both conditions), about 205 min left
+[10/124] 75.2 s per proof (both conditions), about 143 min left
+04:50:22 guard: stopping the job: swap grew by 1.5 GB (available 1.5 GB, swap 3.2 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+5324 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 101 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h04:50:24 guard: job stopped; its finished work is saved. It starts again when there is room.
+04:50:24 guard: waiting: memory pressure level 2 (available 2.4 GB, swap 3.1 GB, pressure warn, runner job none)
+04:52:35 guard: starting the job (available 12.0 GB, swap 1.6 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 189 done, 111 to label now (222 requests).
+[5/111] 67.9 s per proof (both conditions), about 120 min left
+[10/111] 89.1 s per proof (both conditions), about 150 min left
+05:09:41 guard: stopping the job: swap grew by 2.1 GB (available 1.3 GB, swap 3.7 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+5637 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 108 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h05:09:44 guard: job stopped; its finished work is saved. It starts again when there is room.
+05:09:44 guard: waiting: 2.6 GB available, waiting for 8.0 (available 2.6 GB, swap 3.7 GB, pressure normal, runner job none)
+05:11:54 guard: starting the job (available 10.5 GB, swap 1.7 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 201 done, 99 to label now (198 requests).
+05:31:01 guard: stopping the job: swap grew by 1.6 GB (available 1.9 GB, swap 3.3 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+5734 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 109 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h05:31:03 guard: job stopped; its finished work is saved. It starts again when there is room.
+05:31:03 guard: waiting: memory pressure level 2 (available 1.9 GB, swap 3.2 GB, pressure warn, runner job none)
+05:33:14 guard: starting the job (available 12.2 GB, swap 1.7 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 204 done, 96 to label now (192 requests).
+[5/96] 56.9 s per proof (both conditions), about 86 min left
+[10/96] 100.8 s per proof (both conditions), about 145 min left
+05:53:00 guard: stopping the job: swap grew by 1.7 GB (available 1.6 GB, swap 3.4 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+6016 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 113 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h05:53:03 guard: job stopped; its finished work is saved. It starts again when there is room.
+05:53:03 guard: waiting: memory pressure level 2 (available 2.3 GB, swap 3.3 GB, pressure warn, runner job none)
+05:55:14 guard: starting the job (available 11.7 GB, swap 1.7 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 215 done, 85 to label now (170 requests).
+[5/85] 55.4 s per proof (both conditions), about 74 min left
+[10/85] 71.9 s per proof (both conditions), about 90 min left
+06:09:59 guard: stopping the job: swap grew by 1.8 GB (available 1.3 GB, swap 3.5 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+6297 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 121 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h06:10:02 guard: job stopped; its finished work is saved. It starts again when there is room.
+06:10:02 guard: waiting: 2.7 GB available, waiting for 8.0 (available 2.7 GB, swap 3.4 GB, pressure normal, runner job none)
+06:12:12 guard: starting the job (available 11.0 GB, swap 1.7 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 227 done, 73 to label now (146 requests).
+[5/73] 183.0 s per proof (both conditions), about 207 min left
+[10/73] 111.4 s per proof (both conditions), about 117 min left
+06:34:40 guard: stopping the job: swap grew by 1.7 GB (available 1.6 GB, swap 3.4 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+6597 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 127 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h06:34:43 guard: job stopped; its finished work is saved. It starts again when there is room.
+06:34:43 guard: waiting: memory pressure level 2 (available 2.0 GB, swap 3.4 GB, pressure warn, runner job none)
+06:36:54 guard: starting the job (available 11.9 GB, swap 1.4 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 240 done, 60 to label now (120 requests).
+[5/60] 59.4 s per proof (both conditions), about 54 min left
+[10/60] 106.5 s per proof (both conditions), about 89 min left
+06:54:50 guard: stopping the job: swap grew by 1.6 GB (available 1.7 GB, swap 3.0 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+6922 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 134 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h06:54:53 guard: job stopped; its finished work is saved. It starts again when there is room.
+06:54:53 guard: waiting: memory pressure level 2 (available 2.1 GB, swap 2.9 GB, pressure warn, runner job none)
+06:57:04 guard: starting the job (available 11.6 GB, swap 1.4 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 250 done, 50 to label now (100 requests).
+[5/50] 130.9 s per proof (both conditions), about 98 min left
+[10/50] 125.7 s per proof (both conditions), about 84 min left
+07:18:31 guard: stopping the job: swap grew by 1.8 GB (available 1.4 GB, swap 3.2 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+7279 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 139 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h07:18:34 guard: job stopped; its finished work is saved. It starts again when there is room.
+07:18:34 guard: waiting: memory pressure level 2 (available 2.1 GB, swap 3.2 GB, pressure warn, runner job none)
+07:20:45 guard: starting the job (available 10.7 GB, swap 1.4 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 260 done, 40 to label now (80 requests).
+[5/40] 58.1 s per proof (both conditions), about 34 min left
+07:33:19 guard: stopping the job: swap grew by 1.6 GB (available 1.4 GB, swap 3.0 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+7435 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 141 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h07:33:22 guard: job stopped; its finished work is saved. It starts again when there is room.
+07:35:23 guard: starting the job (available 10.0 GB, swap 1.5 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 267 done, 33 to label now (66 requests).
+[5/33] 165.3 s per proof (both conditions), about 77 min left
+[10/33] 120.9 s per proof (both conditions), about 46 min left
+07:57:00 guard: stopping the job: swap grew by 1.8 GB (available 1.6 GB, swap 3.3 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+7769 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 146 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h07:57:04 guard: job stopped; its finished work is saved. It starts again when there is room.
+07:57:04 guard: waiting: memory pressure level 2 (available 2.3 GB, swap 3.0 GB, pressure warn, runner job none)
+07:59:15 guard: starting the job (available 11.5 GB, swap 1.5 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 277 done, 23 to label now (46 requests).
+[5/23] 328.1 s per proof (both conditions), about 98 min left
+08:26:44 guard: stopping the job: swap grew by 1.6 GB (available 1.6 GB, swap 3.1 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+8022 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 148 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h08:26:47 guard: job stopped; its finished work is saved. It starts again when there is room.
+08:26:47 guard: waiting: memory pressure level 2 (available 2.5 GB, swap 3.0 GB, pressure warn, runner job none)
+08:28:58 guard: starting the job (available 11.3 GB, swap 1.7 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 282 done, 18 to label now (36 requests).
+[5/18] 59.1 s per proof (both conditions), about 13 min left
+08:50:05 guard: stopping the job: swap grew by 1.5 GB (available 1.7 GB, swap 3.3 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+8209 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 151 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h08:50:08 guard: job stopped; its finished work is saved. It starts again when there is room.
+08:50:08 guard: waiting: memory pressure level 2 (available 3.0 GB, swap 3.2 GB, pressure warn, runner job none)
+08:52:19 guard: starting the job (available 12.2 GB, swap 1.7 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 289 done, 11 to label now (22 requests).
+09:16:57 guard: stopping the job: swap grew by 1.9 GB (available 1.6 GB, swap 3.6 GB, pressure warn, runner job none)
+Stopped. Run the same command again to resume.
+8432 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 151 proofs ok in both conditions
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h09:17:01 guard: job stopped; its finished work is saved. It starts again when there is room.
+09:17:01 guard: waiting: memory pressure level 2 (available 2.7 GB, swap 3.5 GB, pressure warn, runner job none)
+09:19:11 guard: starting the job (available 11.7 GB, swap 1.7 GB, pressure normal, runner job none)
+Context control, ollama/qwen2.5:7b-instruct (Ollama 0.40.17): 300 proofs, 293 done, 7 to label now (14 requests).
+[5/7] 77.7 s per proof (both conditions), about 3 min left
+[7/7] 82.6 s per proof (both conditions), about 0 min left
+8605 labels written to results/context_control/qwen2.5_7b-instruct/labels.parquet; 154 proofs ok in both conditions
+09:29:05 guard: the job finished.
+context control: 300/300 proofs labelled in both conditions (results/context_control/qwen2.5_7b-instruct)
+# Judge-context control: ollama/qwen2.5:7b-instruct
+
+154 proofs and 2611 steps labelled in both conditions (154 proofs answered cleanly in both). Switching is measured in the true step order; each ratio is the mean switch rate over the mean exact within-proof shuffle rate.
+
+| condition | switches per move | shuffle | ratio [95% CI] | proofs with a switch | share off main area |
+|---|---|---|---|---|---|
+| steps in order | 0.052 | 0.069 | 0.76 [0.65, 0.88] | 0.201 | 0.046 |
+| steps shuffled | 0.068 | 0.104 | 0.65 [0.57, 0.74] | 0.273 | 0.073 |
+| API judges (consensus of claude-haiku-5-5 and claude-sonnet-5-5), same proofs | 0.172 | 0.255 | 0.67 | 0.559 | 0.171 |
+
+Shuffled minus ordered ratio: -0.11 [-0.24, 0.01] (bootstrap over proofs).
+
+Step labels, ordered vs shuffled: kappa 0.59, raw agreement 0.70 on 2611 steps. Proof labels: kappa 0.71 on 300 proofs.
+Agreement with the API judges' step labels: ordered kappa 0.47 (2021 steps), shuffled kappa 0.51 (2021 steps).
+
+Reading: if the judge's coherence came from smoothing along the order it read, the shuffled ratio rises toward 1. A shuffled ratio that stays near the ordered one says the coherence is in the steps, for this judge. The local judge agrees only weakly with the API judges (kappa about 0.3), so this is weaker evidence than the same control with the API judges.
+

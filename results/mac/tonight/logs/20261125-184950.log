@@ -1,0 +1,302 @@
+18:49:50 log: results/mac/tonight/logs/20261125-184950.log
+
+========== stage 1 of 8: Lean and Mathlib
+18:49:50 already done (2026-11-25 18:44 v4.36.0), skipping
+
+========== stage 2 of 8: Lean REPL
+18:49:50 already done (2026-11-25 18:46 v4.36.0), skipping
+
+========== stage 3 of 8: prover model and miniF2F
+18:49:50 already done (2026-11-25 18:47 done), skipping
+
+========== stage 4 of 8: smoke search (10 problems)
+18:49:50 search --check passed earlier
+Problems: minif2f 10 | seeds [0] | budget {'max_expansions': 12, 'wall_time': 180, 'max_depth': 16} | 0 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                   10     0       0.30     0.50 guess     
+
+10 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected     0.3 h   $   0.00
+  worst        0.6 h   $   0.00   (every problem uses its full wall time)
+18:49:50 smoke search: 10 problems, at most about 30 minutes plus loading
+18:49:50 guard: running .venv/bin/python -m markov_lean.cli search-eval --config configs/search_eval_mac.yaml --out results/mac_smoke --benchmark minif2f --limit 10 --condition lm --model-path /Users/someshmohapatra/models/deepseek-prover-v1.5-rl_q4_k_m.gguf --yes
+18:49:50 guard: starting the job (available 6.5 GB, swap 1.6 GB, pressure normal, runner job none)
+Problems: minif2f 10 | seeds [0] | budget {'max_expansions': 12, 'wall_time': 180, 'max_depth': 16} | 0 problem runs already done
+benchmark  condition         tasks  done expected h  worst h source    
+minif2f    lm                   10     0       0.30     0.50 guess     
+
+10 problem runs left on 1 worker(s), plus 0.1 h startup, at $0.0000/h (instance + disk):
+  expected     0.3 h   $   0.00
+  worst        0.6 h   $   0.00   (every problem uses its full wall time)
+2026-11-25 18:52:46,366 [1/10] minif2f lm seed0 mathd_numbertheory_320: solved (solved, 5 exp, 169s) | 0.05 h, $0.00 so far, ~0.4 h left
+2026-11-25 18:53:14,191 [2/10] minif2f lm seed0 mathd_algebra_419: solved (solved, 2 exp, 28s) | 0.06 h, $0.00 so far, ~0.2 h left
+2026-11-25 18:56:18,214 [3/10] minif2f lm seed0 algebra_amgm_sumasqdivbgeqsuma: failed (wall_time, 8 exp, 184s) | 0.11 h, $0.00 so far, ~0.3 h left
+2026-11-25 18:56:51,807 [4/10] minif2f lm seed0 imo_1964_p2: solved (solved, 1 exp, 34s) | 0.12 h, $0.00 so far, ~0.2 h left
+2026-11-25 18:58:22,970 [5/10] minif2f lm seed0 amc12b_2021_p4: failed (exhausted, 8 exp, 91s) | 0.14 h, $0.00 so far, ~0.1 h left
+2026-11-25 18:59:33,115 [6/10] minif2f lm seed0 amc12b_2020_p6: solved (solved, 12 exp, 70s) | 0.16 h, $0.00 so far, ~0.1 h left
+2026-11-25 18:59:43,037 [7/10] minif2f lm seed0 mathd_algebra_188: solved (solved, 1 exp, 10s) | 0.16 h, $0.00 so far, ~0.1 h left
+2026-11-25 18:59:43,151 [8/10] minif2f lm seed0 mathd_numbertheory_343: failed (statement error: statement does not elaborate: unexpected token 'in'; expected ',', 0 exp, 0s) | 0.16 h, $0.00 so far, ~0.0 h left
+2026-11-25 19:00:00,269 [9/10] minif2f lm seed0 mathd_algebra_171: solved (solved, 2 exp, 17s) | 0.17 h, $0.00 so far, ~0.0 h left
+2026-11-25 19:01:49,403 [10/10] minif2f lm seed0 imo_2019_p1: failed (budget, 12 exp, 109s) | 0.20 h, $0.00 so far, ~0.0 h left
+2026-11-25 19:01:49,403 local prover: 51 requests, 408 samples, 9225 tokens generated, 519.9 s (17.7 tok/s)
+ran 10 problem runs, solved 6, errors 0
+Report: markov-lean search-report --runs results/mac_smoke
+19:01:54 guard: the job finished.
+/Users/someshmohapatra/markov-lean/results/mac_smoke/report/report.md
+Local runs: a quantized prover (deepseek-prover-v1.5-rl_q4_k_m.gguf) run by llama.cpp on one machine with a small budget (12 expansions, 180 s per problem). Pass rates are not comparable with the vLLM runs on EC2 or with published numbers; only the paired comparisons between conditions within these runs are meaningful.
+benchmark condition  n_problems  n_seeds  pass@1  pass@1_lo  pass@1_hi
+  minif2f        lm          10        1    60.0       30.0       90.0
+
+========== stage 5 of 8: after_judges.sh and the results zip
+
+== preflight
+local judge labels: results/pilot3/judge/local/qwen2.5_7b-instruct/labels.parquet
+pilot: results/pilot3   python: .venv/bin/python
+log: results/pilot3/.after_judges/after_judges.log
+
+== collect (free): download the finished batches, no waiting
+already collected: results/pilot3/judge/run/labels.parquet (--recollect to download again)
+
+== install the labels where every stage reads them
+                     rows  proofs
+judge                            
+claude-haiku-5-5   133892    8423
+claude-sonnet-5-5  133893    8423
+issues: {'partial': 55}
+results/pilot3/judge/labels.parquet (sha256 315a2e97a170)
+
+== score (free): pilot pass 2 and the gate 1 call
++ gate_may_fail .venv/bin/python -m markov_lean.cli pilot --config configs/pilot.yaml --out results/pilot3
+pilot: 8423 proofs, 128559 steps, median proof length 12 steps
+msm: 200 microstates, lag 1, 10 macrostates; checks failed: ['its_converged', 'spectral_gap', 'chapman_kolmogorov']
+gate 1 FAILED at k=10: macrostate NMI 0.050, folder NMI 0.560, threshold 0.15
+  k=2: NMI 0.004, ARI -0.000
+  k=4: NMI 0.011, ARI -0.001
+  k=6: NMI 0.033, ARI 0.000
+  k=8: NMI 0.041, ARI -0.000
+  k=10: NMI 0.050, ARI -0.000
+  k=12: NMI 0.062, ARI -0.002
+gate 1 did not pass (report written)
+
+== agreement (free): Haiku, Sonnet and the local judge
++ .venv/bin/python -m markov_lean.cli judge-agreement --run results/pilot3 --labels results/pilot3/judge/labels.parquet results/pilot3/judge/local/qwen2.5_7b-instruct/labels.parquet
+# Judge agreement across model families
+
+Judges: `claude-haiku-5-5`, `claude-sonnet-5-5`, `ollama/qwen2.5:7b-instruct`. Intervals: 95% bootstrap over proofs (1000 resamples, seed 0).
+
+## Step labels
+
+Items labelled by every judge: 428 (29 proofs).
+
+Fleiss' kappa (3 judges): **0.437** [0.296, 0.563]; all judges agree on 0.301 [0.153, 0.470] of items.
+
+| pair | items | Cohen's kappa [95% CI] | raw agreement [95% CI] | kappa on the pair's full overlap (items) |
+|---|---|---|---|---|
+| claude-haiku-5-5 vs claude-sonnet-5-5 | 428 | 0.716 [0.580, 0.819] | 0.734 [0.612, 0.836] | 0.709 (125469) |
+| claude-haiku-5-5 vs ollama/qwen2.5:7b-instruct | 428 | 0.301 [0.140, 0.470] | 0.348 [0.194, 0.525] | 0.301 (428) |
+| claude-sonnet-5-5 vs ollama/qwen2.5:7b-instruct | 428 | 0.317 [0.154, 0.490] | 0.360 [0.203, 0.541] | 0.317 (428) |
+
+## Proof labels
+
+Items labelled by every judge: 33 (33 proofs).
+
+Fleiss' kappa (3 judges): **0.542** [0.389, 0.673]; all judges agree on 0.424 [0.242, 0.606] of items.
+
+| pair | items | Cohen's kappa [95% CI] | raw agreement [95% CI] | kappa on the pair's full overlap (items) |
+|---|---|---|---|---|
+| claude-haiku-5-5 vs claude-sonnet-5-5 | 33 | 0.775 [0.615, 0.900] | 0.788 [0.636, 0.909] | 0.808 (8423) |
+| claude-haiku-5-5 vs ollama/qwen2.5:7b-instruct | 33 | 0.419 [0.245, 0.577] | 0.455 [0.273, 0.636] | 0.419 (33) |
+| claude-sonnet-5-5 vs ollama/qwen2.5:7b-instruct | 33 | 0.450 [0.271, 0.635] | 0.485 [0.303, 0.667] | 0.450 (33) |
+
+## NMI with the gate macrostates (k = 10)
+
+Whole-proof labels count for the proof's unlabelled steps, as in the gate.
+
+| labels | steps (all judges) | NMI [95% CI] | ARI [95% CI] | own steps | NMI on own steps [95% CI] | folder NMI on own steps |
+|---|---|---|---|---|---|---|
+| claude-haiku-5-5 | 502 | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 126661 | 0.050 [0.042, 0.060] | 0.448 |
+| claude-sonnet-5-5 | 502 | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 126661 | 0.050 [0.042, 0.060] | 0.493 |
+| ollama/qwen2.5:7b-instruct | 502 | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 502 | 0.000 [0.000, 0.000] | 0.762 |
+| Mathlib folder (baseline) | 502 | 0.795 [0.753, 0.872] | 0.556 [0.519, 0.806] | | | |
+
+wrote results/pilot3/agreement/judge_agreement.json and results/pilot3/agreement/judge_agreement.md
+
+== switches (free)
++ .venv/bin/python -m markov_lean.cli switches --run results/pilot3 --config configs/pilot.yaml
+findfont: Failed to find font weight normal for Apple Chancery, now using 0.
+switches: judge: 7781 proofs, 91050 steps, 39 areas, nulls ['shuffle', 'markov', 'pooled', 'noise'], 1000 draws
+switches: macrostate: 8423 proofs, 128559 steps, 10 areas, nulls ['shuffle', 'markov', 'pooled', 'noise'], 1000 draws
+switches: judge: 35.9% of proofs switch, 0.115 switches per move (shuffle 0.162, p = 0.0020)
+switches: macrostate: 0.5% of proofs switch, 0.001 switches per move (shuffle 0.002, p = 0.0020)
+wrote results/pilot3/switches
+
+== significance (free)
++ .venv/bin/python -m markov_lean.cli significance --run results/pilot3 --config configs/pilot.yaml --extra-labels results/pilot3/judge/local/qwen2.5_7b-instruct/labels.parquet
+significance: 7871 proofs, 112289 labelled steps, k in [2, 4, 6, 8, 10, 12], 2000 bootstrap resamples, 1000 permutations
+gate 1 at k=10: NMI difference -0.510 [-0.525, -0.500], p = 1.0000 (not significant at 0.05)
+wrote results/pilot3/significance/significance.json and results/pilot3/significance/significance.md
+
+== bridges (free)
++ .venv/bin/python -m markov_lean.cli bridges --run results/pilot3 --out results/pilot3/bridges
+bridges: judge: 7609 proofs, 72128 moves, 5729 switches; 3959 rows ranked
+bridges: macrostate: 8423 proofs, 120136 moves, 87 switches; 5810 rows ranked
+bridges: wrote results/pilot3/bridges/REPORT.md and 6 files
+
+== cases (free): case-study figure and table
++ .venv/bin/python -m markov_lean.cli cases --run results/pilot3 --out paper/figures
+cases: 0 of 8423 proofs eligible; picked 0
+  excluded: no confident switch 8340, long tactic 7643, judges disagree 3974, length 2904, unlabelled steps 171
+paper/figures/case_studies_table.tex
+paper/figures/case_studies.json
+FAILED: cases (exit 1). The other steps carry on; rerun this command to retry it.
+
+== robustness (free, slow)
+skipped (add --robustness; it runs the full sweep grid)
+
+== accuracy (free): judges on the gold set
++ .venv/bin/python -m markov_lean.cli judge-accuracy --labels results/gold/local/qwen2.5_7b-instruct/labels.parquet --out results/gold/accuracy
+# Judge accuracy on the gold MSC set
+
+Gold set: 546 strict problems in 11 classes and 346 family problems (from 1532; 640 excluded). Intervals: 95% bootstrap over problems, 2000 resamples.
+
+| judge | coverage | accuracy | macro-F1 | balanced acc. | majority baseline | family acc. |
+|---|---|---|---|---|---|---|
+| ollama/qwen2.5:7b-instruct | 176/892 | 0.545 [0.477, 0.619] | 0.531 [0.445, 0.589] | 0.575 [0.502, 0.641] | 0.142 | 0.545 [0.477, 0.625] |
+
+## ollama/qwen2.5:7b-instruct
+
+Strict problems scored: 176 of 546. Scored on a step label (no proof label): 0. Invalid codes: 0.
+
+| class | n | precision | recall [95% CI] | F1 |
+|---|---|---|---|---|
+| 03 Mathematical logic and foundations | 4 | 0.091 | 1.000 [1.000, 1.000] | 0.167 |
+| 05 Combinatorics | 20 | 1.000 | 0.200 [0.048, 0.385] | 0.333 |
+| 11 Number theory | 25 | 0.786 | 0.880 [0.737, 1.000] | 0.830 |
+| 12 Field theory and polynomials | 7 | 0.714 | 0.714 [0.333, 1.000] | 0.714 |
+| 15 Linear and multilinear algebra; matrix theory | 25 | 1.000 | 0.520 [0.321, 0.714] | 0.684 |
+| 20 Group theory and generalizations | 25 | 1.000 | 0.280 [0.115, 0.476] | 0.438 |
+| 26 Real functions | 13 | 0.351 | 1.000 [1.000, 1.000] | 0.520 |
+| 30 Functions of a complex variable | 16 | 1.000 | 0.375 [0.143, 0.637] | 0.545 |
+| 40 Sequences, series, summability | 11 | 0.000 | 0.000 [0.000, 0.000] | 0.000 |
+| 54 General topology | 25 | 1.000 | 0.760 [0.571, 0.917] | 0.864 |
+| 60 Probability theory and stochastic processes | 5 | 1.000 | 0.600 [0.000, 1.000] | 0.750 |
+
+Codes outside the gold classes: 13 (5), 16 (1), 28 (1), 91 (1).
+
+Accuracy by source: minif2f 1.000 (n=12), proofnet 0.509 (n=116), putnam 0.521 (n=48).
+
+wrote results/gold/accuracy/judge_accuracy.json
+wrote results/gold/accuracy/judge_accuracy.md
+wrote results/gold/accuracy/confusion_ollama_qwen2.5_7b-instruct.csv
+wrote results/gold/accuracy/figures/judge_accuracy.pdf
+wrote results/gold/accuracy/figures/judge_accuracy.png
+
+== paper (free): figures, tables, results_macros.tex
++ .venv/bin/python -m markov_lean.cli paper --results results --paper paper --pilot results/pilot3 --accuracy results/gold/accuracy
+findfont: Failed to find font weight normal for Apple Chancery, now using 0.
+inputs:
+  pilot         results/pilot3
+  synthetic     (none)
+  full          (none)
+  msm           results/pilot3/msm
+  search        results/mac_smoke
+  robustness    (none)
+  significance  results/pilot3/significance
+  bridges       results/pilot3/bridges
+  switches      results/pilot3/switches
+  premise       (none)
+  accuracy      results/gold/accuracy
+figures: 7 of 7 real
+  real     implied_timescales  (6 slowest processes; from results/pilot3/msm)
+  real     transition_matrix  (from results/pilot3/msm)
+  real     chapman_kolmogorov  (from results/pilot3/msm)
+  real     judge_confusion  (NMI 0.050; from results/pilot3/judge/labels.parquet)
+  real     area_flow  (areas are judge MSC codes; from results/pilot3/judge/labels.parquet)
+  real     search_ablation  (1 conditions; from results/mac_smoke)
+  real     switches  (judge, macrostate; from results/pilot3/switches)
+tables: 4 of 4 real
+  real     table_data  (5 cells still waiting; from results/pilot3)
+  real     table_areas  (31 cells still waiting; from results/pilot3, results/pilot3/significance)
+  real     table_search  (from results/mac_smoke)
+  real     table_switches  (40 cells still waiting; from results/pilot3/switches)
+numbers: 56 of 101 real
+  real     resNumProofs  (8{,}423; from results/pilot3/pilot_report.json)
+  real     resNumSteps  (128{,}559; from results/pilot3/pilot_report.json)
+  real     resNumMicrostates  (200; from results/pilot3/msm)
+  real     resLag  (1; from results/pilot3/msm)
+  real     resNumMacrostates  (10; from results/pilot3/msm)
+  real     resSlowestTimescale  (735.8; from results/pilot3/msm)
+  real     resChecksFailed  (3; from results/pilot3/msm)
+  real     resNumLabelledSteps  (113{,}952; from results/pilot3/pilot_report.json)
+  real     resMacroNMI  (0.05; from results/pilot3/pilot_report.json)
+  real     resMacroARI  (0.00; from results/pilot3/pilot_report.json)
+  real     resFolderNMI  (0.56; from results/pilot3/pilot_report.json)
+  real     resFolderARI  (0.41; from results/pilot3/pilot_report.json)
+  real     resMacroNMILo  (0.04; from results/pilot3/significance/significance.json)
+  real     resMacroNMIHi  (0.06; from results/pilot3/significance/significance.json)
+  real     resNullRowNMI  (0.00; from results/pilot3/significance/significance.json)
+  real     resNullRowP  (0.001; from results/pilot3/significance/significance.json)
+  real     resNullWithinNMI  (0.05; from results/pilot3/significance/significance.json)
+  real     resNullWithinP  (0.918; from results/pilot3/significance/significance.json)
+  real     resGateOne  (failed; from results/pilot3/pilot_report.json)
+  real     resJudgeKappa  (0.71; from results/pilot3/pilot_report.json)
+  real     resJudgeAgreement  (73; from results/pilot3/pilot_report.json)
+  real     resFlowsShown  (10; from results/pilot3/judge/labels.parquet)
+  real     resFlowCoverage  (29; from results/pilot3/judge/labels.parquet)
+  real     resSearchSeeds  (1; from results/mac_smoke)
+  real     resSearchBaseMiniF  (60.0; from results/mac_smoke)
+  real     resSwitchJudgeProofs  (7{,}781; from results/pilot3/switches)
+  real     resSwitchJudgeHas  (35.9; from results/pilot3/switches)
+  real     resSwitchJudgeHasLo  (34.8; from results/pilot3/switches)
+  real     resSwitchJudgeHasHi  (37.0; from results/pilot3/switches)
+  real     resSwitchJudgeRate  (0.115; from results/pilot3/switches)
+  real     resSwitchJudgeDwell  (8.3; from results/pilot3/switches)
+  real     resSwitchJudgeOffMode  (10.7; from results/pilot3/switches)
+  real     resSwitchJudgeRateShuffle  (0.162; from results/pilot3/switches)
+  real     resSwitchJudgeRateShuffleP  (0.002; from results/pilot3/switches)
+  real     resSwitchJudgeHasMarkov  (49.3; from results/pilot3/switches)
+  real     resSwitchJudgeHasMarkovP  (0.002; from results/pilot3/switches)
+  real     resSwitchJudgeHasPooled  (88.1; from results/pilot3/switches)
+  real     resSwitchJudgeHasPooledP  (0.002; from results/pilot3/switches)
+  real     resSwitchJudgeOffModeNoise  (14.7; from results/pilot3/switches)
+  real     resSwitchJudgeOffModeNoiseP  (0.002; from results/pilot3/switches)
+  real     resSwitchMacroProofs  (8{,}423; from results/pilot3/switches)
+  real     resSwitchMacroHas  (0.5; from results/pilot3/switches)
+  real     resSwitchMacroHasLo  (0.4; from results/pilot3/switches)
+  real     resSwitchMacroHasHi  (0.7; from results/pilot3/switches)
+  real     resSwitchMacroRate  (0.001; from results/pilot3/switches)
+  real     resSwitchMacroDwell  (15.2; from results/pilot3/switches)
+  real     resSwitchMacroOffMode  (0.1; from results/pilot3/switches)
+  real     resSwitchMacroRateShuffle  (0.002; from results/pilot3/switches)
+  real     resSwitchMacroRateShuffleP  (0.002; from results/pilot3/switches)
+  real     resSwitchMacroHasMarkov  (0.9; from results/pilot3/switches)
+  real     resSwitchMacroHasMarkovP  (0.002; from results/pilot3/switches)
+  real     resSwitchMacroHasPooled  (27.5; from results/pilot3/switches)
+  real     resSwitchMacroHasPooledP  (0.002; from results/pilot3/switches)
+  real     resGoldProblems  (892; from results/gold/accuracy/judge_accuracy.json)
+  real     resGoldStrict  (546; from results/gold/accuracy/judge_accuracy.json)
+  real     resGoldFamily  (346; from results/gold/accuracy/judge_accuracy.json)
+  preview  resRandomNMI, resRandomARI, resMacroAMI, resFolderAMI, resNamespaceNMI, resNamespaceAMI, resKmeansNMI, resKmeansAMI, resNullProofNMI, resNullProofP, resJudgeCeilingNMI, resSyntheticNMI, resSearchAreaMiniF, resSearchGainMiniF, resSearchBasePutnam, resSearchAreaPutnam, resSearchGainPutnam, resSwitchMacroOffModeNoise, resSwitchMacroOffModeNoiseP, resSwitchPremiseProofs, resSwitchPremiseHas, resSwitchPremiseHasLo, resSwitchPremiseHasHi, resSwitchPremiseRate, resSwitchPremiseDwell, resSwitchPremiseOffMode, resSwitchPremiseRateShuffle, resSwitchPremiseRateShuffleP, resSwitchPremiseHasMarkov, resSwitchPremiseHasMarkovP, resSwitchPremiseHasPooled, resSwitchPremiseHasPooledP, resSwitchPremiseOffModeNoise, resSwitchPremiseOffModeNoiseP, resSwitchPremiseCoverage, resSwitchPremiseMinSteps, resGoldMajority, resGoldAccHaiku, resGoldAccHaikuLo, resGoldAccHaikuHi, resGoldFamAccHaiku, resGoldAccSonnet, resGoldAccSonnetLo, resGoldAccSonnetHi, resGoldFamAccSonnet
+extras: 5 of 5 real
+  real     bridges.pdf  (not used by the text yet; from results/pilot3/bridges/bridges.pdf)
+  real     search_by_area_gain.tex  (not used by the text yet; from results/mac_smoke/report/by_area_gain.tex)
+  real     search_paired.tex  (not used by the text yet; from results/mac_smoke/report/paired.tex)
+  real     search_pass_at_k.tex  (not used by the text yet; from results/mac_smoke/report/pass_at_k.tex)
+  real     search_search_stats.tex  (not used by the text yet; from results/mac_smoke/report/search_stats.tex)
+wrote paper/figures; rebuild the PDF with `make -C paper`
+no PDF: LaTeX is not installed here (brew install --cask mactex-no-gui), or PAPER_OUT is not paper/
+
+== zip the outputs for the chat
+67 files, 30.3 MB: /Users/someshmohapatra/markov_lean_results.zip
+
+== gate 1
+GATE 1 FAILED at k=10: macrostate NMI 0.050 vs folder baseline 0.560 (needs >= 0.15 and above the baseline)
+
+Some steps failed: cases. The zip still has the log; rerun this command to retry only those.
+
+>>> Drag /Users/someshmohapatra/markov_lean_results.zip into the Claude Duet chat.
+
+STOPPED at stage 5 (after_judges.sh and the results zip): scripts/after_judges.sh stopped or some of its steps failed (see above;
+  its log is results/pilot3/.after_judges/after_judges.log).
+Fix that and rerun scripts/mac_tonight.sh to resume here.
+To skip this stage for tonight: scripts/mac_tonight.sh --from 6
