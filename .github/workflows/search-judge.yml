@@ -1,0 +1,78 @@
+# Free NVIDIA judge labels for the proof-search windows of `markov_lean.search_paths` (draft appendix
+# "Area paths of proof-search attempts"): the first four expansions of every miniF2F search attempt still
+# open after them, one judge request per distinct window. The windows table is written locally by
+#   python -c "from markov_lean import search_paths as sp; ..."  (sp.window_steps)
+# and committed only on a run branch, never on main.
+#
+# Runs on a push to a branch named search-judge-run/<anything> holding data/search_windows/steps_k4.parquet.
+# Needs the repository secret NVIDIA_API_KEY; the NVIDIA API is free. Outputs: one artifact per judge
+# with labels.parquet and progress.jsonl (kept 14 days). Nothing is pushed back.
+name: Search windows (free NVIDIA judges)
+
+on:
+  push:
+    branches: ["search-judge-run/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: search-judge-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PYTHONUNBUFFERED: "1"
+  STEPS: data/search_windows/steps_k4.parquet
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        model: ["nvidia/nemotron-3.5-super-vl-120b-a12b", "stepfun-ai/step-5-preview", "z-ai/glm-5.3-flash"]
+    env:
+      MODEL: ${{ matrix.model }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Key present?
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          [ -n "$NVIDIA_API_KEY" ] || { echo "::error ::the repository secret NVIDIA_API_KEY is not set; nothing sent"; exit 1; }
+          [ -f "$STEPS" ] || { echo "::error ::$STEPS missing"; exit 1; }
+      - name: Slug
+        run: echo "SLUG=$(python -c 'import sys; from markov_lean.nim_judge import slug; print(slug(sys.argv[1]))' "$MODEL")" >> "$GITHUB_ENV"
+      - name: Label
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        timeout-minutes: 90
+        run: |
+          python -m markov_lean.nim_judge label --steps "$STEPS" --stratify-by none --all --prompt v1 --seed 0 \
+            --model "$MODEL" --rpm 12 --workers 6 --timeout 300 --out "out/$SLUG" || echo "::warning ::label stopped early"
+          python -m markov_lean.nim_judge label --steps "$STEPS" --stratify-by none --all --prompt v1 --seed 0 \
+            --model "$MODEL" --rpm 12 --workers 6 --timeout 300 --retry-failed --out "out/$SLUG" || true
+      - name: Export and status
+        if: always()
+        run: |
+          [ -f "out/$SLUG/progress.jsonl" ] || exit 0
+          python -m markov_lean.nim_judge export --out "out/$SLUG" || true
+          python -m markov_lean.nim_judge status --out "out/$SLUG" | tee -a "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: search-judge-${{ env.SLUG }}
+          path: out/${{ env.SLUG }}
+          if-no-files-found: ignore
+          retention-days: 14

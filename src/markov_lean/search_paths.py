@@ -275,6 +275,53 @@ def human_steps(leandojo_test: str | Path, model_dir, leandojo_train, *, min_p: 
     return d.reset_index(drop=True)
 
 
+# ----------------------------------------------------------------------------- judge windows
+
+
+def window_steps(T: pd.DataFrame, nodes: pd.DataFrame, S: pd.DataFrame, k: int = 4) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """The first ``k`` expansions of every miniF2F attempt still open after them, as a ``steps`` table for the
+    judges (``markov_lean.nim_judge label --steps``): one "proof" per distinct window (attempts whose ``k``
+    expanded states are identical, across priors and runs, share one), one step per expanded node in expansion
+    order. A node's tactic is the one the search tried from it with the highest language-model log-probability,
+    preferring tactics Lean accepted; the judge prompt labels the goal, not the tactic. Returns ``(steps, members)``:
+    ``members`` maps each ``window_id`` to the attempts that share it."""
+    nodes = nodes[nodes["bench"] == "minif2f"]
+    E = nodes[nodes["expanded"] & (nodes["rank"] < k)].sort_values(ATT + ["rank"])
+    first_close = nodes[nodes["closes"] & nodes["expanded"]].groupby(ATT)["rank"].min()
+    T = T[T["bench"] == "minif2f"].sort_values(ATT + ["node_id", "ok", "lm_logprob"], ascending=[True] * 6 + [False, False])
+    best = T.drop_duplicates(ATT + ["node_id"])[ATT + ["node_id", "tactic", "state_after", "theorem"]]
+    E = E.merge(best, on=ATT + ["node_id"], how="left")
+    steps, members, seen = [], [], {}
+    for key, g in E.groupby(ATT, sort=False):
+        if len(g) < k or first_close.get(key, 10 ** 9) < k:
+            continue
+        states = tuple(g["state"])
+        wid = seen.get(states)
+        if wid is None:
+            wid = seen[states] = f"w{len(seen):04d}"
+            for i, r in enumerate(g.itertuples(index=False)):
+                steps.append({"proof_id": wid, "step": i, "theorem": str(r.theorem), "tactic": str(r.tactic or ""),
+                              "state_before": r.state, "state_after": "" if pd.isna(r.state_after) else str(r.state_after),
+                              "source": "minif2f_search"})
+        members.append(dict(zip(ATT, key)) | {"window_id": wid})
+    return pd.DataFrame(steps), pd.DataFrame(members)
+
+
+def judge_node_labels(nodes: pd.DataFrame, members: pd.DataFrame, labels: pd.DataFrame, k: int = 4) -> pd.Series:
+    """Per node, the judge's area for nodes inside a judged window (``labels``: a judge's ``labels.parquet`` with
+    ``proof_id`` = window id, ``step`` = expansion rank, ``msc``); ``None`` elsewhere."""
+    lab = labels[labels["step"] >= 0][["proof_id", "step", "msc"]].copy()
+    lab["msc"] = [_none(x) if _none(x) not in ("", "unknown", "none") else None for x in lab["msc"].astype(object)]
+    lab = lab.rename(columns={"proof_id": "window_id", "step": "rank"})
+    lab["rank"] = lab["rank"].astype(int)
+    m = members.copy()
+    for c in ATT:
+        m[c] = m[c].astype(nodes[c].dtype)
+    x = nodes[ATT + ["rank"]].reset_index().merge(m, on=ATT, how="left").merge(lab, on=["window_id", "rank"], how="left")
+    x = x.set_index("index").reindex(nodes.index)
+    return pd.Series([_none(v) for v in x["msc"]], index=nodes.index, dtype=object)
+
+
 # ----------------------------------------------------------------------------- statistics
 
 
