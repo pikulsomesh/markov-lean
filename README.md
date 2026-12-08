@@ -18,6 +18,7 @@ This repo treats each proof as a trajectory of goal states, clusters the states 
 | `paper/` | the ICML 2027 submission (LaTeX source, figures, committed `main.pdf`; see `paper/README.md`) |
 | `skills/iclr-paper-writing/` | the paper-writing skill every edit to `paper/` follows (claim-to-evidence ledger, evidence-tied hedging, official venue style); MIT license and upstream credits inside |
 | `docs/nim_judge.md` | the same judge on NVIDIA's hosted API (build.nvidia.com), in parallel under its rate limit, and a model benchmark |
+| `docs/robustness_checks.md` | robustness and reviewer checks on the existing labels (spec curve, clustered intervals, judge-free label, shuffled-order control, every judge on the gold set, case studies); outputs in `results/robustness/` |
 
 ## Where things run
 
