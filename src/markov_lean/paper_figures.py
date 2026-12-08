@@ -700,6 +700,39 @@ def projects_from_claude(cases_root: Path, ai_human_json: Path | None = None,
     return pd.DataFrame(rows, columns=cols), pd.DataFrame(diffs, columns=["judge", "contrast", "diff", "lo", "hi"])
 
 
+def project_proofs_claude(cases_root: Path, judge: str = "Claude") -> pd.DataFrame:
+    """Per-proof judge-label switching of the Claude case runs (``<case>/switches/proofs.csv``, source judge)."""
+    out = []
+    for k, _, au in PROJECTS:
+        p = cases_root / k / "switches" / "proofs.csv"
+        if p.exists():
+            d = pd.read_csv(p)
+            d = d[d["source"] == "judge"] if "source" in d else d
+            out.append(d.assign(judge=judge, case=k, group=au))
+    return _proof_cols(out)
+
+
+def project_proofs_run(judge: str, run: Path) -> pd.DataFrame:
+    """Per-proof judge-label switching of one NIM judge's ``ai_cases`` run (``work_mixed/<case>/proofs_judge.csv``,
+    else ``work/<case>/proofs_judge.csv``; exact extraction)."""
+    base = run.parent if run.name.startswith("analysis") else run
+    out = []
+    for k, _, au in PROJECTS:
+        for w in ("work_mixed", "work"):
+            p = base / w / k / "proofs_judge.csv"
+            if p.exists():
+                out.append(pd.read_csv(p).assign(judge=judge, case=k, group=au))
+                break
+    return _proof_cols(out)
+
+
+def _proof_cols(frames: list[pd.DataFrame]) -> pd.DataFrame:
+    cols = ["judge", "case", "group", "proof_id", "length", "switch_rate", "shuffle_switch_rate"]
+    if not frames:
+        return pd.DataFrame(columns=cols)
+    return pd.concat(frames, ignore_index=True)[cols]
+
+
 def projects_from_report(judge: str, report: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     """The same rows parsed from an ``ai_cases`` judge REPORT.md (for a preview when only the report is at hand)."""
     key = {lab: k for k, lab, _ in PROJECTS}
@@ -721,7 +754,74 @@ def projects_from_report(judge: str, report: Path) -> tuple[pd.DataFrame, pd.Dat
     return pd.DataFrame(rows, columns=cols), pd.DataFrame(diffs, columns=["judge", "contrast", "diff", "lo", "hi"])
 
 
-def fig_projects(rows: pd.DataFrame, diffs: pd.DataFrame):
+PROJECT_BINS = [(2, 3, "2–3"), (4, 7, "4–7"), (8, 15, "8–15"), (16, 10_000, "16+")]
+GROUP_STYLE = {"human": (style.COLORS["gray_dark"], "o", "-"), "ai": (style.COLORS["gray"], "s", "--"),
+               "mixed": (style.COLORS["gray_dark"], "^", ":")}  # grays: red, blue and dark gray name the judges
+
+
+GROUP_SHORT = {"human": "Human", "ai": "AI", "mixed": "Mixed (RH)"}
+
+
+def _project_by_length(proofs: pd.DataFrame, n_boot: int = 2000, seed: int = 0) -> pd.DataFrame:
+    """Mean switch rate over mean shuffle rate per authorship group and length band, every judge's proofs
+    pooled; 95% interval from a bootstrap over proofs within each judge."""
+    rng = np.random.default_rng(seed)
+    rows = []
+    for g in GROUP_STYLE:
+        for lo_, hi_, lab in PROJECT_BINS:
+            d = proofs[(proofs["group"] == g) & proofs["length"].between(lo_, hi_)]
+            if len(d) < 10:
+                continue
+            parts = [(x["switch_rate"].to_numpy(float), x["shuffle_switch_rate"].to_numpy(float))
+                     for _, x in d.groupby("judge")]
+            obs = sum(a.sum() for a, _ in parts) / sum(b.sum() for _, b in parts)
+            boots = []
+            for _ in range(n_boot):
+                sa = sb = 0.0
+                for a, b in parts:
+                    i = rng.integers(0, len(a), len(a))
+                    sa += a[i].sum()
+                    sb += b[i].sum()
+                boots.append(sa / sb)
+            rows.append({"group": g, "bin": lab, "n_proofs": len(d), "ratio": obs,
+                         "lo": float(np.quantile(boots, 0.025)), "hi": float(np.quantile(boots, 0.975))})
+    return pd.DataFrame(rows, columns=["group", "bin", "n_proofs", "ratio", "lo", "hi"])
+
+
+def fig_project_gaps(diffs: pd.DataFrame):
+    """Appendix: the length-adjusted ratio differences between authorship groups (AI − human, RH − human,
+    RH − AI) under each judge, with 95% intervals."""
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+
+    judges = [j for j in JUDGE_STYLE if j in set(diffs["judge"])] + sorted(set(diffs["judge"]) - set(JUDGE_STYLE))
+    contrasts = [c for c in ("AI − human", "RH − human", "RH − AI") if c in set(diffs["contrast"])]
+    yc = {c: -i for i, c in enumerate(contrasts)}
+    nj = max(len(judges), 1)
+    offc = {j: (i - (nj - 1) / 2) * 0.2 for i, j in enumerate(judges)}
+    fig, ax = plt.subplots(figsize=(style.COLUMN_WIDTH, 0.75 + 0.5 * len(contrasts)), layout="constrained")
+    for r in diffs.itertuples():
+        if r.contrast not in yc:
+            continue
+        c, mk = JUDGE_STYLE.get(r.judge, (style.COLORS["gray"], "o"))
+        yy = yc[r.contrast] + offc.get(r.judge, 0)
+        if np.isfinite(r.lo):
+            ax.plot([r.lo, r.hi], [yy, yy], color=c, lw=1.0)
+        ax.plot([r.diff], [yy], marker=mk, color=c, ms=4.2, ls="", mec="white", mew=0.4)
+    ax.axvline(0.0, **style.REFERENCE_LINE)
+    ax.set_yticks(list(yc.values()), list(yc))
+    ax.set_ylim(-len(contrasts) + 0.5, 0.5)
+    ax.tick_params(axis="y", length=0)
+    ax.spines["left"].set_visible(False)
+    ax.set_xlabel("Ratio difference, length-adjusted")
+    ax.legend([Line2D([], [], marker=JUDGE_STYLE.get(j, ("k", "o"))[1], color=JUDGE_STYLE.get(j, ("k", "o"))[0],
+                      ls="-", lw=1.0, ms=4.2) for j in judges], judges, loc="lower center", bbox_to_anchor=(0.5, 1.0),
+              ncol=len(judges), frameon=False, handlelength=1.4, columnspacing=1.0, borderaxespad=0.1)
+    fig.meta = {"diffs": diffs.to_dict("records")}
+    return fig
+
+
+def fig_projects(rows: pd.DataFrame, proofs: pd.DataFrame):
     import matplotlib.pyplot as plt
 
     judges = [j for j in JUDGE_STYLE if j in set(rows["judge"])] + sorted(set(rows["judge"]) - set(JUDGE_STYLE))
@@ -749,7 +849,7 @@ def fig_projects(rows: pd.DataFrame, diffs: pd.DataFrame):
         return fig.add_axes([x / W, y / H, w / W, h / H])
 
     top = 2.2
-    axes = [box(1.0, 0.42, 1.75, top - 0.42), box(2.9, 0.42, 1.5, top - 0.42), box(5.15, 0.42, 1.38, top - 0.42)]
+    axes = [box(1.0, 0.42, 1.75, top - 0.42), box(2.9, 0.42, 1.5, top - 0.42), box(5.1, 0.42, 1.45, top - 0.42)]
     for ax, col, xlabel, lim in ((axes[0], "ratio", "Switch ratio (against shuffle)", (0.58, 1.04)),
                                  (axes[1], "rho", "Matched ratio", (0.58, 1.1))):
         for j in judges:
@@ -777,35 +877,38 @@ def fig_projects(rows: pd.DataFrame, diffs: pd.DataFrame):
         axes[0].text(-0.02, gy + 0.62, GROUP_NAME[au], transform=axes[0].get_yaxis_transform(), ha="right",
                      va="center", fontweight="bold")
     axes[1].set_yticks([p for p, _ in labels], [])
-    # C: contrasts between groups, length-adjusted
+    # C: the ratio by proof length in each authorship group, all judges pooled
     ax = axes[2]
-    contrasts = [c for c in ("AI − human", "RH − human", "RH − AI") if c in set(diffs["contrast"])]
-    yc = {c: -i for i, c in enumerate(contrasts)}
-    offc = {j: (i - (nj - 1) / 2) * 0.18 for i, j in enumerate(judges)}
-    for r in diffs.itertuples():
-        if r.contrast not in yc:
+    bl = _project_by_length(proofs)
+    xs = np.arange(len(PROJECT_BINS))
+    goff = {g: (i - 1) * 0.12 for i, g in enumerate(GROUP_STYLE)}
+    for g, (c, mk, ls) in GROUP_STYLE.items():
+        d = bl[bl["group"] == g].set_index("bin").reindex([b[2] for b in PROJECT_BINS])
+        if d["ratio"].notna().sum() == 0:
             continue
-        c, mk = JUDGE_STYLE.get(r.judge, (style.COLORS["gray"], "o"))
-        yy = yc[r.contrast] + offc.get(r.judge, 0)
-        if np.isfinite(r.lo):
-            ax.plot([r.lo, r.hi], [yy, yy], color=c, lw=1.0)
-        ax.plot([r.diff], [yy], marker=mk, color=c, ms=4.2, ls="", mec="white", mew=0.4)
-    ax.axvline(0.0, **style.REFERENCE_LINE)
-    ax.set_yticks(list(yc.values()), list(yc))
-    ax.set_ylim(-max(len(contrasts), 2) + 0.4, 0.6)
-    ax.tick_params(axis="y", length=0)
-    ax.spines["left"].set_visible(False)
-    hi = float(np.nanmax(np.abs(diffs[["lo", "hi"]].to_numpy()))) if len(diffs) else 0.1
-    lim = max(0.1, np.ceil(hi * 20) / 20 + 0.01)
-    ax.set_xlim(-lim, lim)
-    ax.set_xlabel("Length-adjusted gap")
+        x = xs + goff[g]
+        ax.plot(x, d["ratio"], color=c, ls=ls, lw=1.2)
+        ax.errorbar(x, d["ratio"], yerr=[d["ratio"] - d["lo"], d["hi"] - d["ratio"]], fmt=mk, ms=4.2, color=c,
+                    mfc="white" if g == "mixed" else c, mew=0.9, capsize=1.5, elinewidth=0.9, ls="none")
+    ax.axhline(1.0, **style.REFERENCE_LINE)
+    ax.set_xticks(xs, [b[2] for b in PROJECT_BINS])
+    ax.set_xlabel("Proof length (steps)")
+    ax.set_ylabel("Switch ratio", labelpad=2)
+    ax.set_xlim(-0.35, len(PROJECT_BINS) - 0.65)
+    ax.set_ylim(0.4, 1.08)
+    ax.set_yticks([0.4, 0.6, 0.8, 1.0])
+    ax.legend([Line2D([], [], color=c, ls=ls, marker=mk, ms=4.2, mfc="white" if g == "mixed" else c)
+               for g, (c, mk, ls) in GROUP_STYLE.items() if g in set(bl["group"])],
+              [GROUP_SHORT[g] for g in GROUP_STYLE if g in set(bl["group"])], loc="lower left", frameon=False,
+              handlelength=1.8, borderaxespad=0.1, labelspacing=0.25, handletextpad=0.4)
     handles = [Line2D([], [], marker=JUDGE_STYLE.get(j, ("k", "o"))[1], color=JUDGE_STYLE.get(j, ("k", "o"))[0],
                       ls="-", lw=1.0, ms=4.2) for j in judges]
     fig.legend(handles, [f"{j} judge" for j in judges], loc="upper left", bbox_to_anchor=(1.0 / W, 1.0),
                ncol=len(judges), frameon=False, handlelength=1.4, columnspacing=1.2, borderaxespad=0.1)
-    for xx, letter in ((0.0, "A"), (2.82, "B"), (4.48, "C")):
+    for xx, letter in ((0.0, "A"), (2.82, "B"), (4.5, "C")):
         fig.text(xx / W, (top + 0.12) / H, letter, fontweight="bold", fontsize=style.LETTER_PT, va="bottom")
-    fig.meta = {"rows": rows.to_dict("records"), "diffs": diffs.to_dict("records")}
+    fig.meta = {"rows": rows.to_dict("records"), "by_length": bl.to_dict("records"),
+                "proofs_per_judge": proofs.groupby(["judge", "group"]).size().reset_index().values.tolist()}
     return fig
 
 
@@ -869,22 +972,25 @@ def main(argv: list[str] | None = None) -> int:
         made += _save(fig_coherence(S, raw), out, "fig_coherence", checks)
         made += _save(fig_coherence_folders(S), out, "fig_coherence_folders", checks)
     if "projects" in which:
-        rs, ds = [], []
+        rs, ds, ps = [], [], []
         if a.claude_cases:
             r, dd = projects_from_claude(Path(a.claude_cases), Path(a.claude_ai_human) if a.claude_ai_human else None)
             rs.append(r)
             ds.append(dd)
+            ps.append(project_proofs_claude(Path(a.claude_cases)))
         for spec in a.judge_run:
             n, d = spec.split("=", 1)
             r, dd = projects_from_run(n, Path(d))
             rs.append(r)
             ds.append(dd)
+            ps.append(project_proofs_run(n, Path(d)))
         for spec in a.judge_report:
             n, d = spec.split("=", 1)
             r, dd = projects_from_report(n, Path(d))
             rs.append(r)
             ds.append(dd)
-        made += _save(fig_projects(pd.concat(rs), pd.concat(ds)), out, "fig_projects", checks)
+        made += _save(fig_projects(pd.concat(rs), pd.concat(ps)), out, "fig_projects", checks)
+        made += _save(fig_project_gaps(pd.concat(ds)), out, "fig_project_gaps", checks)
     ctx.__exit__(None, None, None)
     for p in made:
         print(p)

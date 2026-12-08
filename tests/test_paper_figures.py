@@ -86,9 +86,33 @@ def test_projects_from_report_and_render(tmp_path):
     rows, diffs = pf.projects_from_report("Step", report)
     assert set(rows["case"]) == {"carleson", "euler"}
     assert diffs.iloc[0][["diff", "lo", "hi"]].tolist() == pytest.approx([0.016, -0.032, 0.068])
+    rng = np.random.default_rng(0)
+    n = 400
+    proofs = pd.DataFrame({"judge": "Step", "case": np.where(np.arange(n) % 2, "euler", "carleson"),
+                           "group": np.where(np.arange(n) % 2, "ai", "human"), "proof_id": np.arange(n),
+                           "length": rng.integers(2, 30, n), "switch_rate": rng.uniform(0, 0.3, n),
+                           "shuffle_switch_rate": rng.uniform(0.2, 0.4, n)})
     with style.context():
-        pf._save(pf.fig_projects(rows, diffs), tmp_path, "fig_projects", None)
-    assert (tmp_path / "fig_projects.pdf").exists()
+        pf._save(pf.fig_projects(rows, proofs), tmp_path, "fig_projects", None)
+        pf._save(pf.fig_project_gaps(diffs), tmp_path, "fig_project_gaps", None)
+    assert (tmp_path / "fig_projects.pdf").exists() and (tmp_path / "fig_project_gaps.pdf").exists()
+    bl = pf._project_by_length(proofs, n_boot=50)
+    assert set(bl["group"]) == {"human", "ai"} and (bl["lo"] <= bl["ratio"]).all() and (bl["ratio"] <= bl["hi"]).all()
+
+
+def test_project_proofs_loaders(tmp_path):
+    run = tmp_path / "step"
+    (run / "work_mixed" / "euler").mkdir(parents=True)
+    pd.DataFrame({"proof_id": [1], "length": [5], "switch_rate": [0.1], "shuffle_switch_rate": [0.2]}).to_csv(
+        run / "work_mixed" / "euler" / "proofs_judge.csv", index=False)
+    d = pf.project_proofs_run("Step", run / "analysis")
+    assert d.iloc[0][["case", "group", "judge"]].tolist() == ["euler", "ai", "Step"]
+    sw = tmp_path / "cases" / "pnt" / "switches"
+    sw.mkdir(parents=True)
+    pd.DataFrame({"source": ["judge", "premise"], "proof_id": [1, 1], "length": [4, 4], "switch_rate": [0.1, 0.5],
+                  "shuffle_switch_rate": [0.2, 0.6]}).to_csv(sw / "proofs.csv", index=False)
+    c = pf.project_proofs_claude(tmp_path / "cases")
+    assert len(c) == 1 and c.iloc[0]["switch_rate"] == pytest.approx(0.1)
 
 
 def test_projects_from_claude(tmp_path):
