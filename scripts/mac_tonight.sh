@@ -177,7 +177,7 @@ stage4() {  # prover + Lean check, then the smoke search
     printf '%s' "$out" | grep -q 'lean ok: True' || stop "search --check did not print 'lean ok: True' (output above)."
     mkdir -p "$STATE"; touch "$STATE/check.ok"
   fi
-  local smoke=(-m markov_lean.cli search-eval --config configs/search_eval_mac.yaml --out "$SMOKE_OUT"
+  local smoke=(-m markov_lean.cli search-eval --config configs/search_eval_cpu.yaml --out "$SMOKE_OUT"
                --benchmark minif2f --limit 10 --condition lm --model-path "$MODEL")
   "${no_keys[@]}" "$PY" "${smoke[@]}" --estimate || stop "the smoke estimate failed."
   say "smoke search: 10 problems, at most about 30 minutes plus loading"

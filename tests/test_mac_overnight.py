@@ -22,7 +22,7 @@ from test_search import FAKE_REPL
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "mac_overnight.sh"
-CONFIG = ROOT / "configs" / "search_eval_mac_overnight.yaml"
+CONFIG = ROOT / "configs" / "search_eval_cpu_overnight.yaml"
 TESTS = Path(__file__).resolve().parent
 
 pytestmark = pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
@@ -86,7 +86,7 @@ def test_overnight_putnam_reads_the_pinned_gold_copy():
     fetch = (ROOT / "scripts" / "fetch_gold_sources.sh").read_text()
     assert "RAW=data/raw/gold" in fetch and "clone_at PutnamBench" in fetch
     assert spec["path"] == "data/raw/gold/PutnamBench"
-    for name in ("search_eval", "search_eval_mac_overnight"):   # the same budget both ways
+    for name in ("search_eval", "search_eval_cpu_overnight"):   # the same budget both ways
         assert yaml.safe_load((ROOT / "configs" / f"{name}.yaml").read_text())["benchmarks"]["putnam"]["format"] == "putnam"
 
 

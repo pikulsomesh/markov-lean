@@ -1,18 +1,15 @@
-# The classifier-prior condition of the 64-expansion miniF2F search on the Mac Mini (M2, 16 GB).
-# Everything but the conditions is configs/search_eval_mac_b64.yaml, copied unchanged (keep the two
-# in step): the same prover, sampling, budget, wall time, seed, problem order and benchmark. The
-# one condition here, classifier_l0.3, is area_l0.3 with the areas read from a classifier trained
-# on the judges' consensus step labels (src/markov_lean/classifier_prior.py) instead of the MSM's
-# macrostates, which agree poorly with the judges (NMI about 0.05).
+# Bigger-budget search comparison on the Mac Mini (M2, 16 GB): the same prover, conditions,
+# problems and sampling as configs/search_eval_cpu_overnight.yaml, at 64 expansions instead of 12.
+# It answers "the budget was tiny": the budget curve in search-report gives the solve rate and the
+# paired gain at 12, 24, 48 and 64 expansions from this one run, and its 12-expansion point should
+# match the first Mac run.
 #
-# It writes into the b64 run's folder, so its problems pair with that run's lm and random_l0.3:
-# every condition has its own <out>/<benchmark>/<condition>/seed0/, a resumed run skips the problems
-# its own summary already has, and the parquet rebuild and report touch only the conditions run
-# (the report reads every condition under OUT). Train the classifier first, then search:
-#   .venv/bin/python -m markov_lean.classifier_prior train --if-missing
-#   CONFIG=configs/search_eval_mac_classifier.yaml OUT=results/mac_overnight_b64 CONDITIONS=classifier_l0.3 HOURS=60 scripts/mac_overnight.sh
-# About 40 h for 244 problems (one condition at about 6 problems an hour), plus pauses. The queue
-# runs it as stage classifier_search (configs/mac_queue.yaml).
+# Run it after the first Mac runs, into its own folder (the name sorts after mac_overnight, so
+# `markov-lean paper` keeps reading results/mac_overnight until you point it here):
+#   CONFIG=configs/search_eval_cpu_b64.yaml OUT=results/mac_overnight_b64 HOURS=168 scripts/mac_overnight.sh --estimate
+#   CONFIG=configs/search_eval_cpu_b64.yaml OUT=results/mac_overnight_b64 HOURS=168 scripts/mac_overnight.sh
+# About 90 h of search for all 244 miniF2F problems under 3 conditions, plus pauses for runner jobs,
+# and about 1 GB of disk. Rerun the same command to resume. Plans: docs/search_eval.md.
 
 base_config: configs/search.yaml   # lean settings (project lean/, REPL in ~/repl)
 
@@ -52,9 +49,21 @@ benchmarks:
     glob: lean4/src/*.lean
 
 conditions:
-  classifier_l0.3:          # area_l0.3's settings; only the source of the areas differs
-    factory: markov_lean.prior_loader:build_classifier_prior
-    kwargs: {model_dir: results/pilot3/classifier_prior, lam: 0.3, use_T: true, diversity_alpha: 0.0, escape_strength: 0.0}
+  lm:
+    factory: lm
+  area_l0.3:
+    factory: markov_lean.prior_loader:build_area_prior
+    kwargs: {lam: 0.3, use_coarse_T: true, diversity_alpha: 0.0, escape_strength: 0.0}
+  random_l0.3:
+    factory: markov_lean.search_eval:RandomPrior
+    kwargs: {lam: 0.3}
+  # Extra mixing weights, for a third night or once the core comparison is done.
+  area_l0.1:
+    factory: markov_lean.prior_loader:build_area_prior
+    kwargs: {lam: 0.1, use_coarse_T: true, diversity_alpha: 0.0, escape_strength: 0.0}
+  area_l0.6:
+    factory: markov_lean.prior_loader:build_area_prior
+    kwargs: {lam: 0.6, use_coarse_T: true, diversity_alpha: 0.0, escape_strength: 0.0}
 
 cost:                       # local machine: no bill, so the estimate is in hours only
   hourly_usd: 0.0

@@ -91,7 +91,7 @@ CONDITION_LABELS = {
     "random_l0.3": (r"Random scores ($\lambda = 0.3$)", r"random, $\lambda$ = 0.3"),
     "classifier_l0.3": (r"Classifier areas ($\lambda = 0.3$)", r"classifier, $\lambda$ = 0.3"),
 }
-# The area prior with areas from a classifier of the judges' labels (configs/search_eval_mac_classifier.yaml),
+# The area prior with areas from a classifier of the judges' labels (configs/search_eval_cpu_classifier.yaml),
 # compared with the LM prior and with the random control at its weight when it ran.
 CLASSIFIER_CONDITION = "classifier_l0.3"
 # The conditions the paper reports, which the preview table lists.
@@ -113,7 +113,7 @@ def area_condition(conds, requested: str = "auto") -> str | None:
 
     A named condition is used only if it ran. ``auto`` takes ``full`` (all three terms)
     when it ran, else the dynamics-only ``area_l<lambda>`` closest to lambda = 0.3 (the
-    smaller on a tie), which is what the Mac runs (``configs/search_eval_mac_overnight.yaml``).
+    smaller on a tie), which is what the Mac runs (``configs/search_eval_cpu_overnight.yaml``).
     """
     conds = list(conds)
     if requested != "auto":

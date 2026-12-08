@@ -14,9 +14,9 @@ Mac can't: run the unquantized model.
 
 | run | where | config and folder | search time | cost |
 |---|---|---|---|---|
-| miniF2F, 12 expansions, 3 conditions | Mac | `search_eval_mac_overnight.yaml`, `results/mac_overnight` | done | none |
+| miniF2F, 12 expansions, 3 conditions | Mac | `search_eval_cpu_overnight.yaml`, `results/mac_overnight` | done | none |
 | PutnamBench 150, 12 expansions | Mac | same | about 23 h | none |
-| miniF2F, 64 expansions, 3 conditions | Mac | `search_eval_mac_b64.yaml`, `results/mac_overnight_b64` | about 90 h plus pauses, about 1 GB of disk | none |
+| miniF2F, 64 expansions, 3 conditions | Mac | `search_eval_cpu_b64.yaml`, `results/mac_overnight_b64` | about 90 h plus pauses, about 1 GB of disk | none |
 | miniF2F, 64 expansions, 3 conditions, unquantized | AWS | `search_eval_gpu.yaml`, `results/search_gpu` | about 13 h | about $12 expected, capped at $20 |
 
 The two 64-expansion runs share the budget, sampling (8 samples per expansion), conditions and
@@ -204,7 +204,7 @@ scripts/mac_overnight.sh --report       # a report from what has finished so far
 ```
 
 It runs miniF2F test under `lm`, `area_l0.3` and `random_l0.3`, interleaved per problem in the
-fixed order, with `configs/search_eval_mac_overnight.yaml`: 12 expansions of 8 samples and 180 s
+fixed order, with `configs/search_eval_cpu_overnight.yaml`: 12 expansions of 8 samples and 180 s
 per problem, one worker. It keeps the Mac awake with `caffeinate`, logs one line per finished
 problem to `results/mac_overnight/logs/`, and writes `results/mac_overnight/report/` at the end.
 It removes API and AWS credentials from the run's environment and never calls either.
@@ -240,13 +240,13 @@ problems are skipped.
 
 ### Bigger budget on the Mac
 
-`configs/search_eval_mac_b64.yaml` is the same run at 64 expansions (wall time 1200 s, depth 32).
+`configs/search_eval_cpu_b64.yaml` is the same run at 64 expansions (wall time 1200 s, depth 32).
 Start it after the PutnamBench run has finished, into its own folder:
 
 ```bash
-CONFIG=configs/search_eval_mac_b64.yaml OUT=results/mac_overnight_b64 HOURS=168 scripts/mac_overnight.sh --estimate
-CONFIG=configs/search_eval_mac_b64.yaml OUT=results/mac_overnight_b64 HOURS=168 scripts/mac_overnight.sh
-CONFIG=configs/search_eval_mac_b64.yaml OUT=results/mac_overnight_b64 scripts/mac_overnight.sh --status
+CONFIG=configs/search_eval_cpu_b64.yaml OUT=results/mac_overnight_b64 HOURS=168 scripts/mac_overnight.sh --estimate
+CONFIG=configs/search_eval_cpu_b64.yaml OUT=results/mac_overnight_b64 HOURS=168 scripts/mac_overnight.sh
+CONFIG=configs/search_eval_cpu_b64.yaml OUT=results/mac_overnight_b64 scripts/mac_overnight.sh --status
 ```
 
 About 90 h of search (a failing problem now takes about 16 minutes per condition), so about four

@@ -263,7 +263,7 @@ def eval_setup(tmp_path, monkeypatch):
         json.dumps({"name": f"mathd_algebra_{i}", "split": "test",
                     "formal_statement": f"theorem mathd_algebra_{i} : P :=", "header": "import Mathlib\n"}) + "\n"
         for i in range(4)))
-    raw = yaml.safe_load((ROOT / "configs" / "search_eval_mac.yaml").read_text())
+    raw = yaml.safe_load((ROOT / "configs" / "search_eval_cpu.yaml").read_text())
     raw["base_config"] = str(ROOT / "configs" / "search.yaml")
     raw["lean"] = {"command": [sys.executable, "-I", str(script)], "timeout": 5, "startup_timeout": 10}
     raw["benchmarks"]["minif2f"]["path"] = str(bench)
@@ -313,13 +313,13 @@ def test_runner_check_and_single_run_use_the_backend_flag(eval_setup):
 
 
 def test_mac_config_matches_the_ec2_conditions():
-    mac = yaml.safe_load((ROOT / "configs" / "search_eval_mac.yaml").read_text())
+    mac = yaml.safe_load((ROOT / "configs" / "search_eval_cpu.yaml").read_text())
     ec2 = yaml.safe_load((ROOT / "configs" / "search_eval.yaml").read_text())
     for name, spec in mac["conditions"].items():
         assert spec == ec2["conditions"][name]
     assert mac["subset_seed"] == ec2["subset_seed"] and mac["workers"] == 1
     assert mac["benchmarks"]["minif2f"] == ec2["benchmarks"]["minif2f"]
-    cfg = se.EvalConfig.load(ROOT / "configs" / "search_eval_mac.yaml")
+    cfg = se.EvalConfig.load(ROOT / "configs" / "search_eval_cpu.yaml")
     assert cfg.search_config["prover"]["backend"] == "llama_cpp"
 
 
