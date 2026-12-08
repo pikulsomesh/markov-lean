@@ -8,7 +8,7 @@
 * ``main_case_studies.tex``: a short main-text paragraph that points to it;
 * ``case_stats.csv`` and ``walkthrough_steps.csv``: the numbers behind both, ready for a figure.
 
-The LaTeX needs only ``booktabs`` and the paper's ``\\msc`` macro, and is safe for pdflatex.
+The LaTeX needs ``booktabs``, ``longtable`` and the paper's ``\\msc`` macro, and is safe for pdflatex.
 """
 from __future__ import annotations
 
@@ -54,6 +54,11 @@ def esc(text, breaks: str = "") -> str:
     for c in str(text):
         out.append(_EXTRA[c] if c in _EXTRA else tex_escape(c, breaks))
     return "".join(out).replace("$$", "{}")
+
+
+def path_tex(path: str) -> str:
+    """A file path in typewriter type, breakable after / . _ and between camel-case words."""
+    return re.sub(r"(?<=[a-z])(?=[A-Z])", r"\\allowbreak{}", esc(path, "/._"))
 
 
 def prose(text: str | None) -> str:
@@ -113,8 +118,9 @@ def step_table(case: dict, w: dict) -> str:
     primary = case["primary_judge"]
     cols = "r p{0.46\\textwidth} " + " ".join("c" for _ in judges) + (" c" if len(judges) > 1 else "")
     head = [r"\#", "Tactic"] + [JUDGE_SHORT[j] for j in judges] + (["Agr."] if len(judges) > 1 else [])
-    lines = [r"\begin{center}", r"\scriptsize", rf"\begin{{tabular}}{{{cols}}}", r"\toprule",
-             " & ".join(head) + r" \\", r"\midrule"]
+    hdr = [r"\toprule", " & ".join(head) + r" \\", r"\midrule"]
+    # A longtable, so a long proof breaks across pages with its header repeated.
+    lines = [r"{\scriptsize", rf"\begin{{longtable}}{{{cols}}}", *hdr, r"\endfirsthead", *hdr, r"\endhead"]
     ncol = len(head)
     for s in _rows_to_show(w["steps"]):
         if s is None:
@@ -135,7 +141,7 @@ def step_table(case: dict, w: dict) -> str:
         if len(judges) > 1:
             row.append(num(s.get("agreement"), 1) if s.get("n_judges") else "--")
         lines.append(" & ".join(row) + r" \\")
-    lines += [r"\bottomrule", r"\end{tabular}", r"\end{center}"]
+    lines += [r"\bottomrule", r"\end{longtable}}"]
     return "\n".join(lines)
 
 
@@ -143,7 +149,7 @@ def walkthrough_tex(case: dict, w: dict) -> str:
     primary = case["primary_judge"]
     name = w["theorem"].split(".")[-1] if ":anon@" not in w["theorem"] else w["theorem"]
     head = (rf"\paragraph{{{ROLE_NAME.get(w['role'], w['role'])}: \texttt{{{esc(name, '._')}}}.}}"
-            rf" From \texttt{{{esc(w.get('file_path') or '', '/._')}}}.")
+            rf" From \texttt{{{path_tex(w.get('file_path') or '')}}}.")
     facts = (f" The proof has {w['n_steps']} steps, {w['n_labelled']} of them labelled; {primary} switches area "
              f"{w['n_switches']} time{'s' if w['n_switches'] != 1 else ''}")
     if w.get("n_returns"):
@@ -184,7 +190,7 @@ def case_tex(case: dict) -> str:
              rf"\texttt{{{esc(repo.replace('https://github.com/', ''), '/-')}}}). "
              f"With {primary} as the judge, the {s.get('proofs', 0):,} labelled proofs switch area at "
              f"{num(s.get('switch_rate'))} per move against {num(s.get('shuffle'))} when each proof's own "
-             f"labels are shuffled, a ratio of {ratio_text(s)} (95\\% bootstrap interval over proofs). ")
+             f"labels are shuffled, a raw ratio $\\rho$ of {ratio_text(s)} (95\\% bootstrap interval over proofs). ")
     others = [(j, st) for j, st in case["stats"].items() if j != primary and not st.get("too_few") and st.get("ratio")]
     if others:
         intro += "The other judges give " + ", ".join(f"{esc(j)} {ratio_text(st)}" for j, st in others) + ". "
@@ -206,12 +212,12 @@ def case_tex(case: dict) -> str:
 
 def stats_table(built: dict) -> str:
     lines = [r"\begin{table}[h]", r"\centering", r"\small",
-             r"\caption{Case-study switch rates with the judge used for the walkthroughs. Ratio is the mean "
+             r"\caption{Case-study switch rates with the judge used for the walkthroughs. The raw ratio $\\rho$ is the mean "
              r"switch rate over the mean within-proof shuffled rate, with a 95\% bootstrap interval over proofs; "
              r"returns are the share of switches that go straight back to the area they left, observed and in "
              r"shuffled proofs.}",
              r"\label{tab:wt-stats}", r"\begin{tabular}{l l l r r r l r r}", r"\toprule",
-             r"Case & Written & Judge & Proofs & Switch & Shuffle & Ratio [95\% CI] & Returns & Shuffled \\",
+             r"Case & Written & Judge & Proofs & Switch & Shuffle & $\rho$ [95\% CI] & Returns & Shuffled \\",
              r"\midrule"]
     for c in CASE_ORDER:
         if c not in built:
@@ -230,7 +236,7 @@ def judge_table(built: dict) -> str:
     judges = [j for j in ["Step", "Nemotron", "GLM", "Claude Haiku", "Claude Sonnet", "Claude"]
               if any(j in built[c]["stats"] for c in built)]
     lines = [r"\begin{table}[h]", r"\centering", r"\scriptsize",
-             r"\caption{Switch-to-shuffle ratio of each case study under each judge, with 95\% bootstrap "
+             r"\caption{Raw ratio $\rho$ of each case study under each judge, with 95\% bootstrap "
              r"intervals over proofs. ``Claude'' is the steps where Claude Haiku and Claude Sonnet agree. A dash "
              r"means the judge labelled fewer than 50 proofs of the case.}",
              r"\label{tab:wt-judges}", r"\begin{tabular}{l " + "c " * len(judges) + "}", r"\toprule",
@@ -257,7 +263,7 @@ def appendix_tex(built: dict) -> str:
         r"each step and a short note on the mathematics at each switch. Table~\ref{tab:wt-stats} gives each "
         r"case's switch rate under the judge used for its walkthroughs (Step, the only judge that labelled every "
         r"project except PFR; for PFR, the steps where Claude Haiku and Claude Sonnet agree), and "
-        r"Table~\ref{tab:wt-judges} gives the same ratio under every judge.",
+        r"Table~\ref{tab:wt-judges} gives $\rho$ under every judge.",
         prose(rule),
         r"\emph{Reading the tables.} A row is one tactic step, and a label is the \textsc{msc} 2020 two-digit area "
         r"a judge gave the goal before the step. A $\triangleright$ marks a step where the main judge's label "
@@ -289,7 +295,8 @@ def main_tex(built: dict) -> str:
         "% Main-text paragraph pointing to the case-study appendix (generated by markov_lean.walkthroughs).\n"
         r"\paragraph{Case studies.} "
         f"In all seven case studies a proof switches area less often than its own steps would in random order: "
-        f"the switch-to-shuffle ratio runs from {lo:.2f} to {hi:.2f} (Table~\\ref{{tab:wt-stats}}). "
+        f"the raw ratio $\\rho$ (Equation~\\ref{{eq:shuffle-main}}) runs from {lo:.2f} to {hi:.2f} "
+        f"(Table~\\ref{{tab:wt-stats}}). "
         r"Appendix~\ref{app:walkthroughs} walks through five proofs from each, chosen by a fixed rule rather "
         r"than by hand: a typical proof, a typical proof that switches, a long coherent proof, the proof that "
         r"switches most often and the proof with the most immediate returns. "
@@ -307,7 +314,7 @@ def main_tex(built: dict) -> str:
         rmin = min(s["return_share"] for s in rest)
         rmax = max(s["return_share"] for s in rest)
         text += (
-            f"The Riemann hypothesis project, with the highest ratio ({ratio_text(rh)}), also goes back and forth "
+            f"The Riemann hypothesis project, with the highest $\\rho$ ({ratio_text(rh)}), also goes back and forth "
             f"more often: {100 * rh['return_share']:.0f}\\% of its switches return at once to "
             f"the area they left, against {100 * rmin:.0f}--{100 * rmax:.0f}\\% in the other projects. Its most "
             f"frequent pair is {_pair_name(rh)}, "

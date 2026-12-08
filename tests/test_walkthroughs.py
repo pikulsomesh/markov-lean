@@ -103,8 +103,10 @@ def test_export_writes_json_tex_and_csvs(bundle, tmp_path):
     assert r"\subsection{PNT+}" in app and r"\label{app:wt:pnt}" in app
     assert "?" not in app.replace("?_", "")   # every symbol escaped
     assert r"\texttt{linarith}" in app
+    assert app.count(r"\begin{longtable}") == 5 and app.count(r"\endhead") == 5   # long proofs break across pages
+    assert "switch-to-shuffle" not in app
     main = (tex / "main_case_studies.tex").read_text()
-    assert r"\ref{app:walkthroughs}" in main
+    assert r"\ref{app:walkthroughs}" in main and r"raw ratio $\rho$" in main
     rows = pd.read_csv(tex / "walkthrough_steps.csv")
     assert set(rows["role"]) == {w["role"] for w in built["pnt"]["walkthroughs"]}
     assert (tex / "case_stats.csv").exists()
@@ -114,6 +116,7 @@ def test_esc_covers_lean_symbols_and_merges_adjacent_math():
     out = wtex.esc("inst✝⁴ : ‖x‖⁻¹ ≤ 𝓝 ε")
     assert "?" not in out and "$$" not in out
     assert wtex.prose("use `field_simp` then 50%") == r"use \texttt{field\_simp} then 50\%"
+    assert wtex.path_tex("NavierStokes/A.lean") == r"Navier\allowbreak{}Stokes/\allowbreak{}A.\allowbreak{}lean"
 
 
 def test_long_proof_table_keeps_switch_windows():
