@@ -279,6 +279,8 @@ Status values:
 | `results/step-embed` | `python -m markov_lean.step_embed --steps data/processed/leandojo_train.parquet --labels data/repro/premise_labels.parquet --assignments <full_jump fit>/msm/assignments.parquet --out results/step-embed --figures paper/figures` | LeanDojo, premise labels, full_jump | about 15 min | committed (README, metrics.json) | step_embed (after msm_full_jump; needs `--leandojo data/processed`) |
 | `data/leandojo`, `data/processed` | `scripts/fetch_data.sh` | LeanDojo release | n/a | not in the repo (download) | input to msm_full_jump, step_embed, confound (LeanDojo part) |
 
+Added after this table was drawn up (Dec 8, from the robustness work merged to `main`): `results/robustness/headline/` (`python -m markov_lean.headline_checks --labels ... --steps ... --out results/robustness/headline`; the specification curve with median 0.849 and 99.8% of specs below 1, and the Mantel-Haenszel odds ratio 0.789) is rebuilt by stage `headline_checks` [spec_curve_median, spec_curve_share_below_1, headline_mh_odds_ratio]. `results/robustness/{judge,reviewer,case}/` need the gold and context-control labels (branch `mac-results`), LeanDojo, or the case judge labels, so the rebuild does not run them.
+
 ## 3. Gaps
 
 ### Untraceable or hand-derived numbers

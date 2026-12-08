@@ -101,6 +101,12 @@ STAGES: list[Stage] = [
           fast=["--n-boot", "200", "--n-perm", "200"],
           outputs="ai_human_source", inputs=["ai_human_source/", "results/cases/*/csv (in git)"],
           minutes="about 2"),
+    Stage("headline_checks", "robustness of the matched ratio: specification curve (5,760 specs), Mantel-Haenszel "
+          "odds ratio, lag profile, per-area and influence checks", "markov_lean.headline_checks",
+          PILOT + ["--out", "{out}/robustness/headline", "--figures", "{figs}"],
+          fast=["--n-boot", "200", "--n-boot-specs", "50", "--n-shuffle", "50"],
+          outputs="robustness/headline", inputs=["pilot_judge_labels.parquet", "pilot_steps.parquet"],
+          minutes="about 12 (fast about 8)"),
     Stage("calibration", "planted-effect calibration of the matched ratio (100 reps per cell)",
           "markov_lean.confound_sim",
           PILOT + ["--out", "{out}/review3/calibration", "--figures", "{figs}", "--reps", "100",

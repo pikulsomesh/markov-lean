@@ -32,6 +32,7 @@ CAL = "review3/calibration/summary.json"
 AVH = "review3/ai_vs_human/comparison.csv"
 AIH = "ai_human_source/ai_human.json"
 SE = "step-embed/metrics.json"
+HC = "robustness/headline/summary.json"
 POINT, CI = 1e-3, 1e-2
 HEADLINE = {"name": "Consensus (headline)"}
 LA = ["sources", "premise_proxy", "comparison", "length_adjusted"]
@@ -58,6 +59,10 @@ DENEST = ("committed row predates the Dec 4-6 change to the nested-parent heuris
 
 
 CHECKS = [
+    # --- robustness: specification curve (robustness thread, results/robustness/headline) ---------------
+    j("spec_curve_median", "0.849", "Sec. 4, App. review checks", HC, ["spec_summary", "median"]),
+    j("spec_curve_share_below_1", "99.8%", "Sec. 4, App. review checks", HC, ["spec_summary", "share_below_1"]),
+    j("headline_mh_odds_ratio", "0.789", "App. review checks", HC, ["checks", "headline", "mh_or"]),
     # --- headline coherence (confound) -------------------------------------------------------------
     j("coherence_rho_wp_all3", "0.90", "abstract, intro, Sec. 4, App. confound", CF,
       ["matched", "consensus@all3", "ratio_wp"]),
