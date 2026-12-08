@@ -65,8 +65,10 @@ JUDGES: dict[str, tuple[str, str, str]] = {
     "nim/mistralai/mistral-large-4-1t-a52b": ("Mistral", "Mistral", "Mistral AI"),
     "nim/minimaxai/minimax-m3.1-flash": ("MiniMax", "MiniMax", "MiniMax"),
     "nim/nvidia/nemotron-3.5-lightning-30b-a3b": ("Nemotron 30B", "Nemotron", "NVIDIA"),
-    "nim/meta/llama-3.3-70b-instruct": ("Llama 70B", "Llama", "Meta"),
-    "nim/meta/llama-3.1-8b-instruct": ("Llama 8B", "Llama", "Meta"),
+    "nim/nvidia/nemotron-3-ultra-550b-a55b": ("Nemotron 550B", "Nemotron", "NVIDIA"),
+    "nim/moonshotai/kimi-k3.1-pro": ("Kimi", "Kimi", "Moonshot AI"),
+    "nim/google/gemma-3-12b-it": ("Gemma 12B", "Gemma", "Google"),
+    "nim/google/gemma-3-4b-it": ("Gemma 4B", "Gemma", "Google"),
     "ollama/qwen2.5:7b-instruct@v2": ("Qwen 7B", "Qwen", "Alibaba"),
 }
 # models added by judge-families.yml are named from their id: family = the vendor prefix

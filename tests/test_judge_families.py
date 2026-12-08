@@ -48,6 +48,7 @@ def test_corruption_matrix_rows_sum_to_one():
 
 
 def test_judge_meta_for_new_models():
+    assert jf.family("nim/moonshotai/kimi-k3.1-pro") == "Kimi"
     assert jf.family("nim/meta/llama-3.3-70b-instruct") == "Llama"
     assert jf.family("nim/deepseek-ai/deepseek-v4") == "DeepSeek"
     assert jf.family("claude-sonnet-5-5") == "Claude"
