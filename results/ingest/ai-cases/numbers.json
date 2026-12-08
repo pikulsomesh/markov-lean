@@ -1,0 +1,922 @@
+{
+ "name": "ai-cases",
+ "source": "branch mac-results 0e7660f79c17df1766ea800cb6a66da6b7329b79",
+ "simulated": false,
+ "macros": {
+  "resACNemAIProjects": {
+   "value": "navier\\_stokes, euler",
+   "raw": "navier_stokes, euler",
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis: AI side"
+  },
+  "resACNemNAI": {
+   "value": "2",
+   "raw": 2,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis: AI projects"
+  },
+  "resACNemNHuman": {
+   "value": "3",
+   "raw": 3,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis: human projects"
+  },
+  "resACNemDiffPlain": {
+   "value": "\\ensuremath{+0.071}",
+   "raw": 0.07143428153912668,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis exact_denested:judge: AI - human switch-ratio difference, plain"
+  },
+  "resACNemDiffPlainLo": {
+   "value": "\\ensuremath{+0.025}",
+   "raw": 0.02478303712927564,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis exact_denested:judge: AI - human switch-ratio difference, plain (95% CI low)"
+  },
+  "resACNemDiffPlainHi": {
+   "value": "\\ensuremath{+0.111}",
+   "raw": 0.11119286056495961,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis exact_denested:judge: AI - human switch-ratio difference, plain (95% CI high)"
+  },
+  "resACNemDiffLenAdj": {
+   "value": "\\ensuremath{+0.028}",
+   "raw": 0.028438098411713297,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis exact_denested:judge: AI - human switch-ratio difference, length_adjusted"
+  },
+  "resACNemDiffLenAdjLo": {
+   "value": "\\ensuremath{-0.005}",
+   "raw": -0.004858034853451911,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis exact_denested:judge: AI - human switch-ratio difference, length_adjusted (95% CI low)"
+  },
+  "resACNemDiffLenAdjHi": {
+   "value": "\\ensuremath{+0.064}",
+   "raw": 0.06421980533866242,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis exact_denested:judge: AI - human switch-ratio difference, length_adjusted (95% CI high)"
+  },
+  "resACNemPermP": {
+   "value": "0.20",
+   "raw": 0.2,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis: project-permutation p"
+  },
+  "resACNemPermPMin": {
+   "value": "0.100",
+   "raw": 0.1,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis: smallest attainable p"
+  },
+  "resACNemNavierStokesRatio": {
+   "value": "0.828",
+   "raw": 0.82823,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis navier_stokes (ai): switch rate over shuffle"
+  },
+  "resACNemNavierStokesRatioLo": {
+   "value": "0.810",
+   "raw": 0.80984,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis navier_stokes (ai): switch rate over shuffle (95% CI low)"
+  },
+  "resACNemNavierStokesRatioHi": {
+   "value": "0.847",
+   "raw": 0.84701,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis navier_stokes (ai): switch rate over shuffle (95% CI high)"
+  },
+  "resACNemNavierStokesProofs": {
+   "value": "2{,}099",
+   "raw": 2099,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis navier_stokes: proofs"
+  },
+  "resACNemNavierStokesRhoAll": {
+   "value": "0.859",
+   "raw": 0.85946,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis navier_stokes: rho_wp all3"
+  },
+  "resACNemNavierStokesRhoAllLo": {
+   "value": "0.819",
+   "raw": 0.81874,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis navier_stokes: rho_wp all3 (95% CI low)"
+  },
+  "resACNemNavierStokesRhoAllHi": {
+   "value": "0.903",
+   "raw": 0.90293,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis navier_stokes: rho_wp all3 (95% CI high)"
+  },
+  "resACNemEulerRatio": {
+   "value": "0.852",
+   "raw": 0.85164,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis euler (ai): switch rate over shuffle"
+  },
+  "resACNemEulerRatioLo": {
+   "value": "0.821",
+   "raw": 0.82137,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis euler (ai): switch rate over shuffle (95% CI low)"
+  },
+  "resACNemEulerRatioHi": {
+   "value": "0.882",
+   "raw": 0.88216,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis euler (ai): switch rate over shuffle (95% CI high)"
+  },
+  "resACNemEulerProofs": {
+   "value": "868",
+   "raw": 868,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis euler: proofs"
+  },
+  "resACNemEulerRhoAll": {
+   "value": "0.892",
+   "raw": 0.89191,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis euler: rho_wp all3"
+  },
+  "resACNemEulerRhoAllLo": {
+   "value": "0.828",
+   "raw": 0.82798,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis euler: rho_wp all3 (95% CI low)"
+  },
+  "resACNemEulerRhoAllHi": {
+   "value": "0.967",
+   "raw": 0.96656,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis euler: rho_wp all3 (95% CI high)"
+  },
+  "resACNemCarlesonRatio": {
+   "value": "0.743",
+   "raw": 0.74295,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis carleson (human): switch rate over shuffle"
+  },
+  "resACNemCarlesonRatioLo": {
+   "value": "0.714",
+   "raw": 0.71388,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis carleson (human): switch rate over shuffle (95% CI low)"
+  },
+  "resACNemCarlesonRatioHi": {
+   "value": "0.771",
+   "raw": 0.7707,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis carleson (human): switch rate over shuffle (95% CI high)"
+  },
+  "resACNemCarlesonProofs": {
+   "value": "820",
+   "raw": 820,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis carleson: proofs"
+  },
+  "resACNemCarlesonRhoAll": {
+   "value": "0.849",
+   "raw": 0.84881,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis carleson: rho_wp all3"
+  },
+  "resACNemCarlesonRhoAllLo": {
+   "value": "0.815",
+   "raw": 0.81466,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis carleson: rho_wp all3 (95% CI low)"
+  },
+  "resACNemCarlesonRhoAllHi": {
+   "value": "0.888",
+   "raw": 0.88765,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis carleson: rho_wp all3 (95% CI high)"
+  },
+  "resACNemPntRatio": {
+   "value": "0.759",
+   "raw": 0.75921,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis pnt (human): switch rate over shuffle"
+  },
+  "resACNemPntRatioLo": {
+   "value": "0.726",
+   "raw": 0.72621,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis pnt (human): switch rate over shuffle (95% CI low)"
+  },
+  "resACNemPntRatioHi": {
+   "value": "0.791",
+   "raw": 0.79134,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis pnt (human): switch rate over shuffle (95% CI high)"
+  },
+  "resACNemPntProofs": {
+   "value": "610",
+   "raw": 610,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis pnt: proofs"
+  },
+  "resACNemPntRhoAll": {
+   "value": "0.889",
+   "raw": 0.88923,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis pnt: rho_wp all3"
+  },
+  "resACNemPntRhoAllLo": {
+   "value": "0.842",
+   "raw": 0.84175,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis pnt: rho_wp all3 (95% CI low)"
+  },
+  "resACNemPntRhoAllHi": {
+   "value": "0.944",
+   "raw": 0.94362,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis pnt: rho_wp all3 (95% CI high)"
+  },
+  "resACNemSpherePackingRatio": {
+   "value": "0.803",
+   "raw": 0.80278,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis sphere_packing (human): switch rate over shuffle"
+  },
+  "resACNemSpherePackingRatioLo": {
+   "value": "0.749",
+   "raw": 0.74939,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis sphere_packing (human): switch rate over shuffle (95% CI low)"
+  },
+  "resACNemSpherePackingRatioHi": {
+   "value": "0.853",
+   "raw": 0.85341,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis sphere_packing (human): switch rate over shuffle (95% CI high)"
+  },
+  "resACNemSpherePackingProofs": {
+   "value": "246",
+   "raw": 246,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis sphere_packing: proofs"
+  },
+  "resACNemSpherePackingRhoAll": {
+   "value": "0.853",
+   "raw": 0.85343,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis sphere_packing: rho_wp all3"
+  },
+  "resACNemSpherePackingRhoAllLo": {
+   "value": "0.760",
+   "raw": 0.76045,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis sphere_packing: rho_wp all3 (95% CI low)"
+  },
+  "resACNemSpherePackingRhoAllHi": {
+   "value": "0.973",
+   "raw": 0.97281,
+   "note": "nvidia_nemotron-3.5-super-vl-120b-a12b/analysis sphere_packing: rho_wp all3 (95% CI high)"
+  },
+  "resACStepAIProjects": {
+   "value": "navier\\_stokes, euler",
+   "raw": "navier_stokes, euler",
+   "note": "stepfun-ai_step-5-preview/analysis: AI side"
+  },
+  "resACStepNAI": {
+   "value": "2",
+   "raw": 2,
+   "note": "stepfun-ai_step-5-preview/analysis: AI projects"
+  },
+  "resACStepNHuman": {
+   "value": "3",
+   "raw": 3,
+   "note": "stepfun-ai_step-5-preview/analysis: human projects"
+  },
+  "resACStepDiffPlain": {
+   "value": "\\ensuremath{+0.052}",
+   "raw": 0.052270102109083116,
+   "note": "stepfun-ai_step-5-preview/analysis exact_denested:judge: AI - human switch-ratio difference, plain"
+  },
+  "resACStepDiffPlainLo": {
+   "value": "\\ensuremath{-0.001}",
+   "raw": -0.000980999155669368,
+   "note": "stepfun-ai_step-5-preview/analysis exact_denested:judge: AI - human switch-ratio difference, plain (95% CI low)"
+  },
+  "resACStepDiffPlainHi": {
+   "value": "\\ensuremath{+0.108}",
+   "raw": 0.10769063343679569,
+   "note": "stepfun-ai_step-5-preview/analysis exact_denested:judge: AI - human switch-ratio difference, plain (95% CI high)"
+  },
+  "resACStepDiffLenAdj": {
+   "value": "\\ensuremath{+0.016}",
+   "raw": 0.015618419568554698,
+   "note": "stepfun-ai_step-5-preview/analysis exact_denested:judge: AI - human switch-ratio difference, length_adjusted"
+  },
+  "resACStepDiffLenAdjLo": {
+   "value": "\\ensuremath{-0.032}",
+   "raw": -0.03197440993045366,
+   "note": "stepfun-ai_step-5-preview/analysis exact_denested:judge: AI - human switch-ratio difference, length_adjusted (95% CI low)"
+  },
+  "resACStepDiffLenAdjHi": {
+   "value": "\\ensuremath{+0.068}",
+   "raw": 0.06789795755786587,
+   "note": "stepfun-ai_step-5-preview/analysis exact_denested:judge: AI - human switch-ratio difference, length_adjusted (95% CI high)"
+  },
+  "resACStepPermP": {
+   "value": "0.70",
+   "raw": 0.7,
+   "note": "stepfun-ai_step-5-preview/analysis: project-permutation p"
+  },
+  "resACStepPermPMin": {
+   "value": "0.100",
+   "raw": 0.1,
+   "note": "stepfun-ai_step-5-preview/analysis: smallest attainable p"
+  },
+  "resACStepNavierStokesRatio": {
+   "value": "0.751",
+   "raw": 0.75089,
+   "note": "stepfun-ai_step-5-preview/analysis navier_stokes (ai): switch rate over shuffle"
+  },
+  "resACStepNavierStokesRatioLo": {
+   "value": "0.726",
+   "raw": 0.72612,
+   "note": "stepfun-ai_step-5-preview/analysis navier_stokes (ai): switch rate over shuffle (95% CI low)"
+  },
+  "resACStepNavierStokesRatioHi": {
+   "value": "0.776",
+   "raw": 0.77598,
+   "note": "stepfun-ai_step-5-preview/analysis navier_stokes (ai): switch rate over shuffle (95% CI high)"
+  },
+  "resACStepNavierStokesProofs": {
+   "value": "1{,}978",
+   "raw": 1978,
+   "note": "stepfun-ai_step-5-preview/analysis navier_stokes: proofs"
+  },
+  "resACStepNavierStokesRhoAll": {
+   "value": "0.863",
+   "raw": 0.86262,
+   "note": "stepfun-ai_step-5-preview/analysis navier_stokes: rho_wp all3"
+  },
+  "resACStepNavierStokesRhoAllLo": {
+   "value": "0.797",
+   "raw": 0.79682,
+   "note": "stepfun-ai_step-5-preview/analysis navier_stokes: rho_wp all3 (95% CI low)"
+  },
+  "resACStepNavierStokesRhoAllHi": {
+   "value": "0.928",
+   "raw": 0.92834,
+   "note": "stepfun-ai_step-5-preview/analysis navier_stokes: rho_wp all3 (95% CI high)"
+  },
+  "resACStepEulerRatio": {
+   "value": "0.769",
+   "raw": 0.76884,
+   "note": "stepfun-ai_step-5-preview/analysis euler (ai): switch rate over shuffle"
+  },
+  "resACStepEulerRatioLo": {
+   "value": "0.725",
+   "raw": 0.72502,
+   "note": "stepfun-ai_step-5-preview/analysis euler (ai): switch rate over shuffle (95% CI low)"
+  },
+  "resACStepEulerRatioHi": {
+   "value": "0.811",
+   "raw": 0.81088,
+   "note": "stepfun-ai_step-5-preview/analysis euler (ai): switch rate over shuffle (95% CI high)"
+  },
+  "resACStepEulerProofs": {
+   "value": "804",
+   "raw": 804,
+   "note": "stepfun-ai_step-5-preview/analysis euler: proofs"
+  },
+  "resACStepEulerRhoAll": {
+   "value": "0.782",
+   "raw": 0.78234,
+   "note": "stepfun-ai_step-5-preview/analysis euler: rho_wp all3"
+  },
+  "resACStepEulerRhoAllLo": {
+   "value": "0.674",
+   "raw": 0.67444,
+   "note": "stepfun-ai_step-5-preview/analysis euler: rho_wp all3 (95% CI low)"
+  },
+  "resACStepEulerRhoAllHi": {
+   "value": "0.895",
+   "raw": 0.89534,
+   "note": "stepfun-ai_step-5-preview/analysis euler: rho_wp all3 (95% CI high)"
+  },
+  "resACStepCarlesonRatio": {
+   "value": "0.666",
+   "raw": 0.66617,
+   "note": "stepfun-ai_step-5-preview/analysis carleson (human): switch rate over shuffle"
+  },
+  "resACStepCarlesonRatioLo": {
+   "value": "0.626",
+   "raw": 0.62591,
+   "note": "stepfun-ai_step-5-preview/analysis carleson (human): switch rate over shuffle (95% CI low)"
+  },
+  "resACStepCarlesonRatioHi": {
+   "value": "0.710",
+   "raw": 0.70953,
+   "note": "stepfun-ai_step-5-preview/analysis carleson (human): switch rate over shuffle (95% CI high)"
+  },
+  "resACStepCarlesonProofs": {
+   "value": "666",
+   "raw": 666,
+   "note": "stepfun-ai_step-5-preview/analysis carleson: proofs"
+  },
+  "resACStepCarlesonRhoAll": {
+   "value": "0.887",
+   "raw": 0.88748,
+   "note": "stepfun-ai_step-5-preview/analysis carleson: rho_wp all3"
+  },
+  "resACStepCarlesonRhoAllLo": {
+   "value": "0.808",
+   "raw": 0.80845,
+   "note": "stepfun-ai_step-5-preview/analysis carleson: rho_wp all3 (95% CI low)"
+  },
+  "resACStepCarlesonRhoAllHi": {
+   "value": "0.969",
+   "raw": 0.96873,
+   "note": "stepfun-ai_step-5-preview/analysis carleson: rho_wp all3 (95% CI high)"
+  },
+  "resACStepPntRatio": {
+   "value": "0.707",
+   "raw": 0.70731,
+   "note": "stepfun-ai_step-5-preview/analysis pnt (human): switch rate over shuffle"
+  },
+  "resACStepPntRatioLo": {
+   "value": "0.657",
+   "raw": 0.65659,
+   "note": "stepfun-ai_step-5-preview/analysis pnt (human): switch rate over shuffle (95% CI low)"
+  },
+  "resACStepPntRatioHi": {
+   "value": "0.756",
+   "raw": 0.75648,
+   "note": "stepfun-ai_step-5-preview/analysis pnt (human): switch rate over shuffle (95% CI high)"
+  },
+  "resACStepPntProofs": {
+   "value": "527",
+   "raw": 527,
+   "note": "stepfun-ai_step-5-preview/analysis pnt: proofs"
+  },
+  "resACStepPntRhoAll": {
+   "value": "0.883",
+   "raw": 0.8833,
+   "note": "stepfun-ai_step-5-preview/analysis pnt: rho_wp all3"
+  },
+  "resACStepPntRhoAllLo": {
+   "value": "0.784",
+   "raw": 0.7839,
+   "note": "stepfun-ai_step-5-preview/analysis pnt: rho_wp all3 (95% CI low)"
+  },
+  "resACStepPntRhoAllHi": {
+   "value": "0.983",
+   "raw": 0.98279,
+   "note": "stepfun-ai_step-5-preview/analysis pnt: rho_wp all3 (95% CI high)"
+  },
+  "resACStepSpherePackingRatio": {
+   "value": "0.739",
+   "raw": 0.73943,
+   "note": "stepfun-ai_step-5-preview/analysis sphere_packing (human): switch rate over shuffle"
+  },
+  "resACStepSpherePackingRatioLo": {
+   "value": "0.674",
+   "raw": 0.67361,
+   "note": "stepfun-ai_step-5-preview/analysis sphere_packing (human): switch rate over shuffle (95% CI low)"
+  },
+  "resACStepSpherePackingRatioHi": {
+   "value": "0.802",
+   "raw": 0.80155,
+   "note": "stepfun-ai_step-5-preview/analysis sphere_packing (human): switch rate over shuffle (95% CI high)"
+  },
+  "resACStepSpherePackingProofs": {
+   "value": "209",
+   "raw": 209,
+   "note": "stepfun-ai_step-5-preview/analysis sphere_packing: proofs"
+  },
+  "resACStepSpherePackingRhoAll": {
+   "value": "0.885",
+   "raw": 0.88547,
+   "note": "stepfun-ai_step-5-preview/analysis sphere_packing: rho_wp all3"
+  },
+  "resACStepSpherePackingRhoAllLo": {
+   "value": "0.718",
+   "raw": 0.71838,
+   "note": "stepfun-ai_step-5-preview/analysis sphere_packing: rho_wp all3 (95% CI low)"
+  },
+  "resACStepSpherePackingRhoAllHi": {
+   "value": "1.086",
+   "raw": 1.0862,
+   "note": "stepfun-ai_step-5-preview/analysis sphere_packing: rho_wp all3 (95% CI high)"
+  },
+  "resACStepMixedAIProjects": {
+   "value": "navier\\_stokes, euler",
+   "raw": "navier_stokes, euler",
+   "note": "stepfun-ai_step-5-preview/analysis_mixed: AI side"
+  },
+  "resACStepMixedNAI": {
+   "value": "2",
+   "raw": 2,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed: AI projects"
+  },
+  "resACStepMixedNHuman": {
+   "value": "3",
+   "raw": 3,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed: human projects"
+  },
+  "resACStepMixedDiffPlain": {
+   "value": "\\ensuremath{+0.052}",
+   "raw": 0.052270102109083116,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed exact_denested:judge: AI - human switch-ratio difference, plain"
+  },
+  "resACStepMixedDiffPlainLo": {
+   "value": "\\ensuremath{-0.001}",
+   "raw": -0.000980999155669368,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed exact_denested:judge: AI - human switch-ratio difference, plain (95% CI low)"
+  },
+  "resACStepMixedDiffPlainHi": {
+   "value": "\\ensuremath{+0.108}",
+   "raw": 0.10769063343679569,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed exact_denested:judge: AI - human switch-ratio difference, plain (95% CI high)"
+  },
+  "resACStepMixedDiffLenAdj": {
+   "value": "\\ensuremath{+0.016}",
+   "raw": 0.015618419568554698,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed exact_denested:judge: AI - human switch-ratio difference, length_adjusted"
+  },
+  "resACStepMixedDiffLenAdjLo": {
+   "value": "\\ensuremath{-0.032}",
+   "raw": -0.03197440993045366,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed exact_denested:judge: AI - human switch-ratio difference, length_adjusted (95% CI low)"
+  },
+  "resACStepMixedDiffLenAdjHi": {
+   "value": "\\ensuremath{+0.068}",
+   "raw": 0.06789795755786587,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed exact_denested:judge: AI - human switch-ratio difference, length_adjusted (95% CI high)"
+  },
+  "resACStepMixedPermP": {
+   "value": "0.70",
+   "raw": 0.7,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed: project-permutation p"
+  },
+  "resACStepMixedPermPMin": {
+   "value": "0.100",
+   "raw": 0.1,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed: smallest attainable p"
+  },
+  "resACStepMixedMixedVsHumanLenAdj": {
+   "value": "\\ensuremath{+0.105}",
+   "raw": 0.10517927432621454,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed: mixed vs human length-adjusted difference"
+  },
+  "resACStepMixedMixedVsHumanLenAdjLo": {
+   "value": "\\ensuremath{+0.057}",
+   "raw": 0.05734469057688782,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed: mixed vs human length-adjusted difference (95% CI low)"
+  },
+  "resACStepMixedMixedVsHumanLenAdjHi": {
+   "value": "\\ensuremath{+0.155}",
+   "raw": 0.15521510643175898,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed: mixed vs human length-adjusted difference (95% CI high)"
+  },
+  "resACStepMixedMixedVsAiLenAdj": {
+   "value": "\\ensuremath{+0.093}",
+   "raw": 0.09332266635763287,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed: mixed vs ai length-adjusted difference"
+  },
+  "resACStepMixedMixedVsAiLenAdjLo": {
+   "value": "\\ensuremath{+0.053}",
+   "raw": 0.052838038833778814,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed: mixed vs ai length-adjusted difference (95% CI low)"
+  },
+  "resACStepMixedMixedVsAiLenAdjHi": {
+   "value": "\\ensuremath{+0.130}",
+   "raw": 0.12983290258623073,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed: mixed vs ai length-adjusted difference (95% CI high)"
+  },
+  "resACStepMixedNavierStokesRatio": {
+   "value": "0.751",
+   "raw": 0.75089,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed navier_stokes (ai): switch rate over shuffle"
+  },
+  "resACStepMixedNavierStokesRatioLo": {
+   "value": "0.726",
+   "raw": 0.72612,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed navier_stokes (ai): switch rate over shuffle (95% CI low)"
+  },
+  "resACStepMixedNavierStokesRatioHi": {
+   "value": "0.776",
+   "raw": 0.77598,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed navier_stokes (ai): switch rate over shuffle (95% CI high)"
+  },
+  "resACStepMixedNavierStokesProofs": {
+   "value": "1{,}978",
+   "raw": 1978,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed navier_stokes: proofs"
+  },
+  "resACStepMixedNavierStokesRhoAll": {
+   "value": "0.863",
+   "raw": 0.86262,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed navier_stokes: rho_wp all3"
+  },
+  "resACStepMixedNavierStokesRhoAllLo": {
+   "value": "0.797",
+   "raw": 0.79682,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed navier_stokes: rho_wp all3 (95% CI low)"
+  },
+  "resACStepMixedNavierStokesRhoAllHi": {
+   "value": "0.928",
+   "raw": 0.92834,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed navier_stokes: rho_wp all3 (95% CI high)"
+  },
+  "resACStepMixedEulerRatio": {
+   "value": "0.769",
+   "raw": 0.76884,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed euler (ai): switch rate over shuffle"
+  },
+  "resACStepMixedEulerRatioLo": {
+   "value": "0.725",
+   "raw": 0.72502,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed euler (ai): switch rate over shuffle (95% CI low)"
+  },
+  "resACStepMixedEulerRatioHi": {
+   "value": "0.811",
+   "raw": 0.81088,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed euler (ai): switch rate over shuffle (95% CI high)"
+  },
+  "resACStepMixedEulerProofs": {
+   "value": "804",
+   "raw": 804,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed euler: proofs"
+  },
+  "resACStepMixedEulerRhoAll": {
+   "value": "0.782",
+   "raw": 0.78234,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed euler: rho_wp all3"
+  },
+  "resACStepMixedEulerRhoAllLo": {
+   "value": "0.674",
+   "raw": 0.67444,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed euler: rho_wp all3 (95% CI low)"
+  },
+  "resACStepMixedEulerRhoAllHi": {
+   "value": "0.895",
+   "raw": 0.89534,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed euler: rho_wp all3 (95% CI high)"
+  },
+  "resACStepMixedCarlesonRatio": {
+   "value": "0.666",
+   "raw": 0.66617,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed carleson (human): switch rate over shuffle"
+  },
+  "resACStepMixedCarlesonRatioLo": {
+   "value": "0.626",
+   "raw": 0.62591,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed carleson (human): switch rate over shuffle (95% CI low)"
+  },
+  "resACStepMixedCarlesonRatioHi": {
+   "value": "0.710",
+   "raw": 0.70953,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed carleson (human): switch rate over shuffle (95% CI high)"
+  },
+  "resACStepMixedCarlesonProofs": {
+   "value": "666",
+   "raw": 666,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed carleson: proofs"
+  },
+  "resACStepMixedCarlesonRhoAll": {
+   "value": "0.887",
+   "raw": 0.88748,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed carleson: rho_wp all3"
+  },
+  "resACStepMixedCarlesonRhoAllLo": {
+   "value": "0.808",
+   "raw": 0.80845,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed carleson: rho_wp all3 (95% CI low)"
+  },
+  "resACStepMixedCarlesonRhoAllHi": {
+   "value": "0.969",
+   "raw": 0.96873,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed carleson: rho_wp all3 (95% CI high)"
+  },
+  "resACStepMixedPntRatio": {
+   "value": "0.707",
+   "raw": 0.70731,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed pnt (human): switch rate over shuffle"
+  },
+  "resACStepMixedPntRatioLo": {
+   "value": "0.657",
+   "raw": 0.65659,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed pnt (human): switch rate over shuffle (95% CI low)"
+  },
+  "resACStepMixedPntRatioHi": {
+   "value": "0.756",
+   "raw": 0.75648,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed pnt (human): switch rate over shuffle (95% CI high)"
+  },
+  "resACStepMixedPntProofs": {
+   "value": "527",
+   "raw": 527,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed pnt: proofs"
+  },
+  "resACStepMixedPntRhoAll": {
+   "value": "0.883",
+   "raw": 0.8833,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed pnt: rho_wp all3"
+  },
+  "resACStepMixedPntRhoAllLo": {
+   "value": "0.784",
+   "raw": 0.7839,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed pnt: rho_wp all3 (95% CI low)"
+  },
+  "resACStepMixedPntRhoAllHi": {
+   "value": "0.983",
+   "raw": 0.98279,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed pnt: rho_wp all3 (95% CI high)"
+  },
+  "resACStepMixedSpherePackingRatio": {
+   "value": "0.739",
+   "raw": 0.73943,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed sphere_packing (human): switch rate over shuffle"
+  },
+  "resACStepMixedSpherePackingRatioLo": {
+   "value": "0.674",
+   "raw": 0.67361,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed sphere_packing (human): switch rate over shuffle (95% CI low)"
+  },
+  "resACStepMixedSpherePackingRatioHi": {
+   "value": "0.802",
+   "raw": 0.80155,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed sphere_packing (human): switch rate over shuffle (95% CI high)"
+  },
+  "resACStepMixedSpherePackingProofs": {
+   "value": "209",
+   "raw": 209,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed sphere_packing: proofs"
+  },
+  "resACStepMixedSpherePackingRhoAll": {
+   "value": "0.885",
+   "raw": 0.88547,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed sphere_packing: rho_wp all3"
+  },
+  "resACStepMixedSpherePackingRhoAllLo": {
+   "value": "0.718",
+   "raw": 0.71838,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed sphere_packing: rho_wp all3 (95% CI low)"
+  },
+  "resACStepMixedSpherePackingRhoAllHi": {
+   "value": "1.086",
+   "raw": 1.0862,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed sphere_packing: rho_wp all3 (95% CI high)"
+  },
+  "resACStepMixedRhRatio": {
+   "value": "0.846",
+   "raw": 0.84615,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed rh (mixed): switch rate over shuffle"
+  },
+  "resACStepMixedRhRatioLo": {
+   "value": "0.817",
+   "raw": 0.8172,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed rh (mixed): switch rate over shuffle (95% CI low)"
+  },
+  "resACStepMixedRhRatioHi": {
+   "value": "0.874",
+   "raw": 0.87388,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed rh (mixed): switch rate over shuffle (95% CI high)"
+  },
+  "resACStepMixedRhProofs": {
+   "value": "1{,}636",
+   "raw": 1636,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed rh: proofs"
+  },
+  "resACStepMixedRhRhoAll": {
+   "value": "0.892",
+   "raw": 0.89192,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed rh: rho_wp all3"
+  },
+  "resACStepMixedRhRhoAllLo": {
+   "value": "0.811",
+   "raw": 0.81097,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed rh: rho_wp all3 (95% CI low)"
+  },
+  "resACStepMixedRhRhoAllHi": {
+   "value": "0.974",
+   "raw": 0.97393,
+   "note": "stepfun-ai_step-5-preview/analysis_mixed rh: rho_wp all3 (95% CI high)"
+  }
+ },
+ "stats": {
+  "macros": 151,
+  "moved": [],
+  "filled": [],
+  "emptied": [],
+  "added": [
+   "resACNemAIProjects",
+   "resACNemNAI",
+   "resACNemNHuman",
+   "resACNemDiffPlain",
+   "resACNemDiffPlainLo",
+   "resACNemDiffPlainHi",
+   "resACNemDiffLenAdj",
+   "resACNemDiffLenAdjLo",
+   "resACNemDiffLenAdjHi",
+   "resACNemPermP",
+   "resACNemPermPMin",
+   "resACNemNavierStokesRatio",
+   "resACNemNavierStokesRatioLo",
+   "resACNemNavierStokesRatioHi",
+   "resACNemNavierStokesProofs",
+   "resACNemNavierStokesRhoAll",
+   "resACNemNavierStokesRhoAllLo",
+   "resACNemNavierStokesRhoAllHi",
+   "resACNemEulerRatio",
+   "resACNemEulerRatioLo",
+   "resACNemEulerRatioHi",
+   "resACNemEulerProofs",
+   "resACNemEulerRhoAll",
+   "resACNemEulerRhoAllLo",
+   "resACNemEulerRhoAllHi",
+   "resACNemCarlesonRatio",
+   "resACNemCarlesonRatioLo",
+   "resACNemCarlesonRatioHi",
+   "resACNemCarlesonProofs",
+   "resACNemCarlesonRhoAll",
+   "resACNemCarlesonRhoAllLo",
+   "resACNemCarlesonRhoAllHi",
+   "resACNemPntRatio",
+   "resACNemPntRatioLo",
+   "resACNemPntRatioHi",
+   "resACNemPntProofs",
+   "resACNemPntRhoAll",
+   "resACNemPntRhoAllLo",
+   "resACNemPntRhoAllHi",
+   "resACNemSpherePackingRatio",
+   "resACNemSpherePackingRatioLo",
+   "resACNemSpherePackingRatioHi",
+   "resACNemSpherePackingProofs",
+   "resACNemSpherePackingRhoAll",
+   "resACNemSpherePackingRhoAllLo",
+   "resACNemSpherePackingRhoAllHi",
+   "resACStepAIProjects",
+   "resACStepNAI",
+   "resACStepNHuman",
+   "resACStepDiffPlain",
+   "resACStepDiffPlainLo",
+   "resACStepDiffPlainHi",
+   "resACStepDiffLenAdj",
+   "resACStepDiffLenAdjLo",
+   "resACStepDiffLenAdjHi",
+   "resACStepPermP",
+   "resACStepPermPMin",
+   "resACStepNavierStokesRatio",
+   "resACStepNavierStokesRatioLo",
+   "resACStepNavierStokesRatioHi",
+   "resACStepNavierStokesProofs",
+   "resACStepNavierStokesRhoAll",
+   "resACStepNavierStokesRhoAllLo",
+   "resACStepNavierStokesRhoAllHi",
+   "resACStepEulerRatio",
+   "resACStepEulerRatioLo",
+   "resACStepEulerRatioHi",
+   "resACStepEulerProofs",
+   "resACStepEulerRhoAll",
+   "resACStepEulerRhoAllLo",
+   "resACStepEulerRhoAllHi",
+   "resACStepCarlesonRatio",
+   "resACStepCarlesonRatioLo",
+   "resACStepCarlesonRatioHi",
+   "resACStepCarlesonProofs",
+   "resACStepCarlesonRhoAll",
+   "resACStepCarlesonRhoAllLo",
+   "resACStepCarlesonRhoAllHi",
+   "resACStepPntRatio",
+   "resACStepPntRatioLo",
+   "resACStepPntRatioHi",
+   "resACStepPntProofs",
+   "resACStepPntRhoAll",
+   "resACStepPntRhoAllLo",
+   "resACStepPntRhoAllHi",
+   "resACStepSpherePackingRatio",
+   "resACStepSpherePackingRatioLo",
+   "resACStepSpherePackingRatioHi",
+   "resACStepSpherePackingProofs",
+   "resACStepSpherePackingRhoAll",
+   "resACStepSpherePackingRhoAllLo",
+   "resACStepSpherePackingRhoAllHi",
+   "resACStepMixedAIProjects",
+   "resACStepMixedNAI",
+   "resACStepMixedNHuman",
+   "resACStepMixedDiffPlain",
+   "resACStepMixedDiffPlainLo",
+   "resACStepMixedDiffPlainHi",
+   "resACStepMixedDiffLenAdj",
+   "resACStepMixedDiffLenAdjLo",
+   "resACStepMixedDiffLenAdjHi",
+   "resACStepMixedPermP",
+   "resACStepMixedPermPMin",
+   "resACStepMixedMixedVsHumanLenAdj",
+   "resACStepMixedMixedVsHumanLenAdjLo",
+   "resACStepMixedMixedVsHumanLenAdjHi",
+   "resACStepMixedMixedVsAiLenAdj",
+   "resACStepMixedMixedVsAiLenAdjLo",
+   "resACStepMixedMixedVsAiLenAdjHi",
+   "resACStepMixedNavierStokesRatio",
+   "resACStepMixedNavierStokesRatioLo",
+   "resACStepMixedNavierStokesRatioHi",
+   "resACStepMixedNavierStokesProofs",
+   "resACStepMixedNavierStokesRhoAll",
+   "resACStepMixedNavierStokesRhoAllLo",
+   "resACStepMixedNavierStokesRhoAllHi",
+   "resACStepMixedEulerRatio",
+   "resACStepMixedEulerRatioLo",
+   "resACStepMixedEulerRatioHi",
+   "resACStepMixedEulerProofs",
+   "resACStepMixedEulerRhoAll",
+   "resACStepMixedEulerRhoAllLo",
+   "resACStepMixedEulerRhoAllHi",
+   "resACStepMixedCarlesonRatio",
+   "resACStepMixedCarlesonRatioLo",
+   "resACStepMixedCarlesonRatioHi",
+   "resACStepMixedCarlesonProofs",
+   "resACStepMixedCarlesonRhoAll",
+   "resACStepMixedCarlesonRhoAllLo",
+   "resACStepMixedCarlesonRhoAllHi",
+   "resACStepMixedPntRatio",
+   "resACStepMixedPntRatioLo",
+   "resACStepMixedPntRatioHi",
+   "resACStepMixedPntProofs",
+   "resACStepMixedPntRhoAll",
+   "resACStepMixedPntRhoAllLo",
+   "resACStepMixedPntRhoAllHi",
+   "resACStepMixedSpherePackingRatio",
+   "resACStepMixedSpherePackingRatioLo",
+   "resACStepMixedSpherePackingRatioHi",
+   "resACStepMixedSpherePackingProofs",
+   "resACStepMixedSpherePackingRhoAll",
+   "resACStepMixedSpherePackingRhoAllLo",
+   "resACStepMixedSpherePackingRhoAllHi",
+   "resACStepMixedRhRatio",
+   "resACStepMixedRhRatioLo",
+   "resACStepMixedRhRatioHi",
+   "resACStepMixedRhProofs",
+   "resACStepMixedRhRhoAll",
+   "resACStepMixedRhRhoAllLo",
+   "resACStepMixedRhRhoAllHi"
+  ],
+  "dropped": []
+ }
+}
