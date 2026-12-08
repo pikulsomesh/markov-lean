@@ -51,13 +51,6 @@ def c(cid, paper, where, file, row, column, tol=POINT, fast=True, known_drift=No
     return e
 
 
-# The committed review3/ai_vs_human rows were written on Dec 1, before the nested-parent heuristic moved
-# into case_study.nested_parents (Dec 4-6).  The current code drops a slightly different set of steps, so
-# the denested AI rows come out a little different (NS 0.92 vs 0.90, Euler 0.94 vs 0.95).
-DENEST = ("committed row predates the Dec 4-6 change to the nested-parent heuristic; current code keeps "
-          "fewer denested proofs. Rerun ai_vs_human and update the paper, then make_expected.py")
-
-
 CHECKS = [
     # --- robustness: specification curve (robustness thread, results/robustness/headline) ---------------
     j("spec_curve_median", "0.849", "Sec. 4, App. review checks", HC, ["spec_summary", "median"]),
@@ -112,14 +105,14 @@ CHECKS = [
       ["attenuation", "premise", "judge_through_premise_confusion"]),
     j("pairs_auroc_within", "0.64", "App. review checks", CFR, ["pairs", "headline", "auroc_within"]),
     # --- AI-written vs human-written ------------------------------------------------------------------
-    c("ns_denested_rho_wp", "0.90", "App. judges and AI vs human", AVH,
-      {"case": "navier_stokes", "extraction": "exact_denested", "labels": "premise"}, "rho_wp_all3", known_drift=DENEST),
-    c("euler_denested_rho_wp", "0.95", "App. judges and AI vs human", AVH,
-      {"case": "euler", "extraction": "exact_denested", "labels": "premise"}, "rho_wp_all3", known_drift=DENEST),
+    c("ns_denested_rho_wp", "0.92", "App. judges and AI vs human", AVH,
+      {"case": "navier_stokes", "extraction": "exact_denested", "labels": "premise"}, "rho_wp_all3"),
+    c("euler_denested_rho_wp", "0.94", "App. judges and AI vs human", AVH,
+      {"case": "euler", "extraction": "exact_denested", "labels": "premise"}, "rho_wp_all3"),
     c("ns_denested_shuffle_ratio", "0.95", "App. judges and AI vs human", AVH,
-      {"case": "navier_stokes", "extraction": "exact_denested", "labels": "premise"}, "switch_ratio_shuffle", known_drift=DENEST),
-    c("euler_denested_shuffle_ratio", "0.95", "App. judges and AI vs human", AVH,
-      {"case": "euler", "extraction": "exact_denested", "labels": "premise"}, "switch_ratio_shuffle", known_drift=DENEST),
+      {"case": "navier_stokes", "extraction": "exact_denested", "labels": "premise"}, "switch_ratio_shuffle"),
+    c("euler_denested_shuffle_ratio", "0.96", "App. judges and AI vs human", AVH,
+      {"case": "euler", "extraction": "exact_denested", "labels": "premise"}, "switch_ratio_shuffle"),
     j("aih_ratio_ai", "0.96", "Sec. 4", AIH, LA + ["ai", "ratio"]),
     j("aih_ratio_human", "0.97", "Sec. 4", AIH, LA + ["human", "ratio"]),
     j("aih_difference", "-0.010", "Sec. 4", AIH, LA + ["ratio_difference"]),

@@ -1,0 +1,73 @@
+% DRAFT for the author to rewrite: placed from the Lean formalization thread's draft
+% (formal/ on main after PR 103; the lean-formal workflow builds it and checks its axioms).
+\section{A Lean formalization of the statistics}
+\label{app:lean}
+
+The supplementary code includes a Lean~4 project on Mathlib
+(\texttt{formal/}) that states the statistics of Appendix~\ref{app:formal} as
+definitions and proves the results the analysis relies on. It builds with no
+unproved steps and uses only Lean's three standard axioms (propositional
+extensionality, the axiom of choice and quotient soundness).
+
+\paragraph{Definitions.}
+A proof's labelled steps form a sequence $y : \{1,\dots,L\} \to \mathcal{A}$
+over any set of areas $\mathcal{A}$ in which equality can be decided. The
+project defines the switch count $S$, the switch rate $s = S/(L-1)$, the area
+counts $n_a$, the indicator $h = \mathbf{1}[S > 0]$, the shuffle as the
+uniform average over all $L!$ reorderings of $y$, the noise model of
+Appendix~\ref{app:formal-noise}, the within-proof matched ratio
+$\rho_{\mathrm{wp}}$ of Equation~\ref{eq:within-proof} over arbitrary
+strata, and a stay chain, the Markov chain over $K$ areas that stays in its
+area with probability $\theta$ and otherwise moves to another area at random.
+
+\paragraph{Theorems.}
+\begin{enumerate}
+  \item The shuffle fixes $n_a$ and $h$, and
+  $\mathbb{E}_{\mathrm{shuf}}[s] = 1 - \sum_a n_a(n_a-1)/(L(L-1))$
+  (Equation~\ref{eq:shuffle}) for every $L \ge 2$.
+  \item For every lag $k \ge 1$, the shuffle's share of same-area pairs
+  $(t, t+k)$ equals $\sum_a n_a(n_a-1)/(L(L-1))$, whatever $k$ is, so far
+  pairs and adjacent pairs have the same expectation under the shuffle.
+  \item Under independent per-step noise with error rate $\varepsilon$ over
+  $K$ areas, the agreement probabilities $q_{=}$ and $q_{\ne}$ take the values
+  of Appendix~\ref{app:formal-noise},
+  $\gamma = q_{=} - q_{\ne} = (1 - \varepsilon K/(K-1))^2$, and the affine law
+  (Equation~\ref{eq:affine}) holds for every true sequence and for its
+  shuffle.
+  \item Proposition~\ref{prop:noise} (Equation~\ref{eq:deatten}) holds, and
+  $\tilde\rho - 1 = \kappa(\rho - 1)$ for some $\kappa \in (0, 1]$ whenever
+  $c \ge 0$, $\gamma > 0$ and the mean shuffle rate is positive: independent
+  noise moves the ratio toward 1 and cannot make a ratio below 1 appear.
+  \item $\rho_{\mathrm{wp}}$ is a weighted mean of the stratum ratios, so it
+  lies between their minimum and maximum, and it equals 1 when every stratum
+  does. Under the stratified permutation null, the numerator and the
+  denominator of each stratum have the same expectation, $n_{\mathrm{adj}}m/N$
+  for a stratum of $N$ pairs with $m$ switches and $n_{\mathrm{adj}}$
+  adjacent pairs.
+  \item For the stay chain,
+  $(P^k)_{ab} = 1/K + (\mathbf{1}[a=b] - 1/K)\lambda^k$ with
+  $\lambda = \theta - (1-\theta)/(K-1)$, which gives the decay of lag-$k$
+  coherence stated in Appendix~\ref{app:formal-switch}.
+\end{enumerate}
+
+\paragraph{Certified values.}
+For the sphere-packing, prime-number-theorem and Carleson case studies, the
+project contains the consensus area sequences and proves, by evaluation in
+the Lean kernel (the small core that checks every proof), that the raw ratio
+$\rho$ of Equation~\ref{eq:rho} lies in $(0.7390, 0.7391)$,
+$(0.6876, 0.6877)$ and $(0.6682, 0.6683)$, together with bounds on the mean
+switch and shuffle rates. A proved lemma ties the computed ratio to the
+definitions above, so each certificate is a statement about the mean switch
+rate over the mean shuffle expectation. The values agree with the analysis
+code to every printed digit and with the ratios of
+Figure~\ref{fig:projects}A.
+
+\paragraph{Not formalized.}
+The area labels are judgements by language-model judges and enter as data.
+The Markov state models and the embedding analyses are numerical estimates
+with no exact statement to prove. Bootstrap intervals and Monte Carlo
+$p$-values depend on random draws; the project proves the expectations those
+draws estimate. The independence of judge errors is an assumption of the
+noise model, not a theorem. The cross-proof and calibrated ratios, and the
+construction of the matched cells from text similarity, are not formalized;
+the theorems on $\rho_{\mathrm{wp}}$ hold for any cells.

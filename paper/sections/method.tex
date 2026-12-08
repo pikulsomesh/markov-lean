@@ -60,8 +60,9 @@ are
 The raw coherence ratio $\rho = \bar s / \bar s_{\mathrm{shuf}}$, with bars
 averaging over proofs, is 1 when a proof's areas come in random order and
 below 1 when they come in runs. Label errors that are independent across
-steps pull $\rho$ toward 1 and cannot create runs
-(Proposition~\ref{prop:noise}).
+steps would pull $\rho$ toward 1 (Proposition~\ref{prop:noise}); the
+judges' errors are not independent (Appendix~\ref{app:formal-noise}), so
+this is a guide, not a guarantee.
 
 The raw ratio mixes order with content. Consecutive goals are near copies, so
 a labeller that reads one goal at a time also forms runs. The within-proof
@@ -108,9 +109,10 @@ same pairs, with a paired bootstrap over proofs. It is 1 if the judges order
 their labels no more than a labeller without context does. Table~\ref{tab:estimands} lists these quantities with their units and nulls.
 
 \begin{table*}[t]
-  \caption{The quantities we estimate. Each is an average over the
-  \resSwitchJudgeProofs{} Mathlib proofs of 8 or more tactics; intervals are
-  95\% bootstrap intervals over proofs.}
+  \caption{The quantities we estimate, on the \resSwitchJudgeProofs{} Mathlib
+  proofs of 8 or more tactics (\resSwitchPremiseProofs{} for the areas of cited lemmas),
+  averaged over the unit given; intervals are 95\% bootstrap intervals over
+  proofs.}
   \label{tab:estimands}
   \centering\small
   \begin{tabular}{@{}llll@{}}

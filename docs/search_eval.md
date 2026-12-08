@@ -30,8 +30,9 @@ or about $27 on AWS, for a handful of solved problems at most), and more conditi
 room: `CONDITIONS="lm area_l0.3 random_l0.3 area_l0.6"`; finished problems are skipped.
 
 Folder names matter: `markov-lean paper` reads `results/search_eval` if it holds runs, else the
-first folder under `results/` in name order that does. `mac_overnight_b64` and `search_gpu` sort
-after `mac_overnight`, so the paper keeps its current numbers until you point it at the new runs.
+folder under `results/` whose runs have the largest expansion budget (name order breaks ties), so
+`mac_overnight_b64` is reported in place of the 12-expansion `mac_overnight`. Pass `--search` to choose
+another.
 
 ## What one run is
 

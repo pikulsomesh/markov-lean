@@ -38,7 +38,7 @@ it (Appendix~\ref{app:msm}). Areas therefore have to be read from what a step
 is about, which today takes a judge checked against labels it did not make.
 
 \paragraph{Limitations.}
-Proof depth is a crude clock: one \texttt{simp} or \texttt{linarith} call can
+Proof depth is a crude clock: one automation tactic such as \texttt{simp} can
 close a goal that would take a person several steps, so switch rates per move
 reflect Mathlib's proof style as much as the mathematics. A judge labels all
 steps of a proof in one call and gives bookkeeping goals the surrounding
@@ -46,8 +46,8 @@ area, which shapes Haiku's runs but not the consensus
 (Section~\ref{sec:switches}). The
 gold set checks whole statements, not single steps inside a library proof,
 and both main judges come from one model family; judges from other families
-enter only if they meet a gold-accuracy and agreement check, which Nemotron,
-GLM and Step do and MiniMax does not (Appendix~\ref{app:third-judge}). The content-matched ratio
+enter only if they pass a gold-accuracy and agreement check
+(Appendix~\ref{app:third-judge}). The content-matched ratio
 depends on how finely similarity is matched (0.83 with cosine cells, 0.90
 with all three measures), and its permutation test rejects too often for a
 labeller that is a near-deterministic function of the goal, which is why we
