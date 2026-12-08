@@ -282,7 +282,7 @@ def window_steps(T: pd.DataFrame, nodes: pd.DataFrame, S: pd.DataFrame, k: int =
     """The first ``k`` expansions of every miniF2F attempt still open after them, as a ``steps`` table for the
     judges (``markov_lean.nim_judge label --steps``): one "proof" per distinct window (attempts whose ``k``
     expanded states are identical, across priors and runs, share one), one step per expanded node in expansion
-    order. A node's tactic is the one the search tried from it with the highest language-model log-probability,
+    order (and per theorem). A node's tactic is the one the search tried from it with the highest language-model log-probability,
     preferring tactics Lean accepted; the judge prompt labels the goal, not the tactic. Returns ``(steps, members)``:
     ``members`` maps each ``window_id`` to the attempts that share it."""
     nodes = nodes[nodes["bench"] == "minif2f"]
@@ -295,7 +295,7 @@ def window_steps(T: pd.DataFrame, nodes: pd.DataFrame, S: pd.DataFrame, k: int =
     for key, g in E.groupby(ATT, sort=False):
         if len(g) < k or first_close.get(key, 10 ** 9) < k:
             continue
-        states = tuple(g["state"])
+        states = (str(g["theorem"].iloc[0]),) + tuple(g["state"])
         wid = seen.get(states)
         if wid is None:
             wid = seen[states] = f"w{len(seen):04d}"
@@ -529,6 +529,50 @@ def early_signal(att: pd.DataFrame, k: int, *, n_boot: int, seed: int) -> dict:
     return out
 
 
+def judge_analysis(nodes: pd.DataFrame, S: pd.DataFrame, members: pd.DataFrame, label: str, *, k: int = 4,
+                   n_boot: int, seed: int) -> tuple[dict, pd.DataFrame]:
+    """The judged windows only: coverage, switch rate on edges that keep or change the target (both ends judged),
+    share of windows spanning 2+ areas (failed vs solved later), stall or wander and early signal over the ``k``
+    expansions."""
+    inw = nodes.merge(members[ATT], on=ATT, how="inner")
+    inw = inw[inw["expanded"] & (inw["rank"] < k)]
+    out: dict = {"windows": int(len(members)), "distinct_windows": int(members["window_id"].nunique()),
+                 "nodes": int(len(inw)), "labelled_share": float(inw[label].notna().mean()) if len(inw) else np.nan}
+    lab = dict(zip(zip(*[inw[c] for c in ATT + ["node_id"]]), inw[label]))
+    tgt = dict(zip(zip(*[inw[c] for c in ATT + ["node_id"]]), inw["target"]))
+    rows = []
+    for r in inw.rename(columns={label: "jlab"}).itertuples(index=False):
+        key = tuple(getattr(r, c) for c in ATT)
+        pl = lab.get(key + (r.parent,))
+        if r.parent < 0 or pl is None or r.jlab is None:
+            continue
+        rows.append({"proof_id": r.proof_id, "sw": float(pl != r.jlab),
+                     "keeps_target": tgt.get(key + (r.parent,)) == r.target})
+    e = pd.DataFrame(rows)
+    for kt, nm in ((True, "switch_keeps_target"), (False, "switch_changes_target")):
+        x = e[e["keeps_target"] == kt] if len(e) else e
+        out[nm] = _ci(*cluster_boot(x, lambda z: z["sw"].mean(), n_boot=n_boot, seed=seed)) | {"edges": int(len(x))}
+    att = attempt_table(nodes, S, label, ks=(k,))
+    att = att.merge(members[ATT], on=ATT, how="inner")
+    for solved, nm in ((False, "failed"), (True, "solved_later")):
+        d = att[(att["solved"] == solved) & att[f"n_areas_k{k}"].notna()]
+        out[f"multi_area_{nm}"] = _ci(*cluster_boot(d, lambda z: (z[f"n_areas_k{k}"] > 1).mean(), n_boot=n_boot,
+                                                    seed=seed)) | {"n": int(len(d))}
+    out["stall_or_wander"] = stall_or_wander(att, k, n_boot=n_boot, seed=seed)
+    out["early_signal"] = early_signal(att, k, n_boot=n_boot, seed=seed)
+    return out, att
+
+
+def majority(cols: Sequence[pd.Series]) -> pd.Series:
+    """Per node, the area a strict majority of judges gave (``None`` on a tie or with fewer than two labels)."""
+    out = []
+    for vals in zip(*cols):
+        v = [x for x in vals if x is not None]
+        c = Counter(v).most_common(2)
+        out.append(c[0][0] if c and len(v) >= 2 and c[0][1] > len(vals) / 2 else None)
+    return pd.Series(out, index=cols[0].index, dtype=object)
+
+
 # ----------------------------------------------------------------------------- figure
 
 
@@ -668,6 +712,28 @@ def report(s: dict) -> str:
                     continue
                 L.append(f"| {MEASURES.get(name, SEARCH_FEATS.get(name, name))} | "
                          f"{_f(v) if isinstance(v, dict) else v} |")
+    if s.get("judges"):
+        L += ["", "## 6. Judge labels on the four-expansion windows", "",
+              "Free NVIDIA judges, one request per distinct window (attempts with identical windows share one). "
+              "Majority = area a strict majority of judges gave.", "",
+              "| judge | windows (distinct) | judged share of nodes | switch, target kept | switch, target changed | "
+              "2+ areas, ends unsolved | 2+ areas, solved later |", "|---|---|---|---|---|---|---|"]
+        for j, v in s["judges"].items():
+            L.append(f"| {j} | {v['windows']} ({v['distinct_windows']}) | {v['labelled_share']:.3f} | "
+                     f"{_f(v['switch_keeps_target'])} ({v['switch_keeps_target']['edges']}) | "
+                     f"{_f(v['switch_changes_target'])} ({v['switch_changes_target']['edges']}) | "
+                     f"{_f(v['multi_area_failed'])} | {_f(v['multi_area_solved_later'])} |")
+        for j, v in s["judges"].items():
+            w = v["stall_or_wander"]
+            L += ["", f"### {j}: stall or wander and early signal (first 4 expansions)", "",
+                  "| measure | ends unsolved | solved later | difference | AUROC for ending unsolved |", "|---|---|---|---|---|"]
+            for mm, x in w["measures"].items():
+                L.append(f"| {MEASURES[mm]} | {x['failed']:.3f} | {x['solved']:.3f} | "
+                         f"{_f(x['failed_minus_solved'], '{:+.3f}')} | {_f(v['early_signal'].get(mm))} |")
+            for nm in ("search model", "search + area model", "gain from area features", "area features"):
+                if nm in v["early_signal"]:
+                    x = v["early_signal"][nm]
+                    L.append(f"| {nm} |  |  |  | {_f(x) if isinstance(x, dict) else x} |")
     return "\n".join(L) + "\n"
 
 
@@ -686,7 +752,8 @@ def _jsonable(o):
 
 
 def run(runs: Sequence[str], classifier: str, leandojo_train: str | None, leandojo_test: str, out: str,
-        figures: str | None, *, k: int = 8, min_p: float = 0.5, n_boot: int = 2000, seed: int = 0, log=print) -> dict:
+        figures: str | None, *, k: int = 8, min_p: float = 0.5, n_boot: int = 2000, seed: int = 0,
+        judges: dict[str, str] | None = None, log=print) -> dict:
     t0 = time.time()
     outp = Path(out)
     outp.mkdir(parents=True, exist_ok=True)
@@ -716,8 +783,21 @@ def run(runs: Sequence[str], classifier: str, leandojo_train: str | None, leando
                         "early_signal": {kk: early_signal(att, kk, n_boot=n_boot, seed=seed) for kk in ks}}
         atts.append(att.assign(label=lab))
         log(f"  {lab} labels done ({time.time() - t0:.0f}s)")
+    if judges:
+        _, members = window_steps(T, nodes, S, k=4)
+        cols = {}
+        for name, path in judges.items():
+            nodes[f"judge:{name}"] = cols[name] = judge_node_labels(nodes, members, pd.read_parquet(path), k=4)
+        if len(cols) >= 2:
+            nodes["judge:majority"] = majority(list(cols.values()))
+        summary["judges"] = {}
+        for c in [c for c in nodes.columns if c.startswith("judge:")]:
+            summary["judges"][c.removeprefix("judge:")], att = judge_analysis(nodes, S, members, c, k=4,
+                                                                             n_boot=n_boot, seed=seed)
+            atts.append(att.assign(label=c))
+        log(f"  judge labels done ({time.time() - t0:.0f}s)")
     pd.concat(atts).to_csv(outp / "attempts.csv", index=False)
-    E.drop(columns=["state", "target", "p_target"]).to_csv(outp / "edges.csv", index=False)
+    E.drop(columns=["state", "target", "p_target"], errors="ignore").to_csv(outp / "edges.csv", index=False)
     summary = _jsonable(summary)
     (outp / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     (outp / "REPORT.md").write_text(report(summary))
@@ -743,9 +823,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--min-p", type=float, default=0.5, help="classifier probability for a confident label")
     ap.add_argument("--n-boot", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--judge-labels", nargs="*", default=[], metavar="NAME=PATH",
+                    help="judge labels.parquet for the four-expansion windows (window_steps), e.g. nemotron=...")
     a = ap.parse_args(argv)
+    judges = dict(x.split("=", 1) for x in a.judge_labels)
     run(a.runs, a.classifier, a.leandojo_train or None, a.leandojo_test, a.out, a.figures, k=a.k, min_p=a.min_p,
-        n_boot=a.n_boot, seed=a.seed)
+        n_boot=a.n_boot, seed=a.seed, judges=judges)
     return 0
 
 

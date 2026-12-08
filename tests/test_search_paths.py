@@ -107,3 +107,28 @@ def test_auroc_and_boot():
     df = pd.DataFrame({"proof_id": [1, 1, 2, 2], "x": [1.0, 1.0, 0.0, 0.0]})
     est, lo, hi = sp.cluster_boot(df, lambda z: z["x"].mean(), n_boot=200, seed=1)
     assert est == 0.5 and lo == 0.0 and hi == 1.0  # whole theorems are resampled together
+
+
+def test_window_steps_and_judge_join(run_root):
+    T, S = sp.load([run_root])
+    nodes = sp.node_table(T)
+    steps, members = sp.window_steps(T, nodes, S, k=2)
+    # theorem 2 is open after 2 expansions under both priors with the same two states: one shared window;
+    # theorem 1 is open too (it closes at rank 2) and has the same states under both priors
+    assert len(members) == 4 and steps["proof_id"].nunique() == 2  # windows never cross theorems
+    w2 = members.loc[members["proof_id"] == 2, "window_id"].unique()
+    assert len(w2) == 1
+    s2 = steps[steps["proof_id"] == w2[0]].sort_values("step")
+    assert list(s2["step"]) == [0, 1] and s2["tactic"].iloc[0] == "tac0"  # accepted tactic preferred
+    labels = pd.DataFrame({"proof_id": [w2[0]] * 3, "step": [-1, 0, 1], "msc": ["11", "11", "26"]})
+    lab = sp.judge_node_labels(nodes, members, labels, k=2)
+    got = dict(zip(zip(nodes["cond"], nodes["proof_id"], nodes["node_id"]), lab))
+    assert got[("lm", 2, 0)] == "11" and got[("area_l0.3", 2, 1)] == "26"
+    assert got[("lm", 2, 2)] is None and got[("lm", 1, 0)] is None
+
+
+def test_majority():
+    a = pd.Series(["11", "11", None, "26"], dtype=object)
+    b = pd.Series(["11", "26", None, "26"], dtype=object)
+    c = pd.Series(["26", "34", "11", None], dtype=object)
+    assert list(sp.majority([a, b, c])) == ["11", None, None, "26"]
