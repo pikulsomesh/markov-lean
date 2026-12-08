@@ -104,6 +104,7 @@ def main(argv=None):
         for k in IDENTIFYING:
             cfg[k] = None
         cfg["venue"] = cfg.get("anon_venue") or "Under double-blind review"
+        cfg["ai_use"] = cfg.get("anon_ai_use") or cfg["ai_use"]
     out_root = a.out
     if out_root != OUT and (OUT / "data").exists():
         shutil.copytree(OUT / "data", out_root / "data", dirs_exist_ok=True)
