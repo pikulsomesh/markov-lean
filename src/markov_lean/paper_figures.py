@@ -45,20 +45,24 @@ from . import style
 PILOT_DIR = Path("/mnt/project-files/data/pilot3")
 CONSENSUS_JUDGES = ("claude-haiku-5-5", "claude-sonnet-5-5")
 LENGTH_BANDS = [(2, 7, "2–7"), (8, 15, "8–15"), (16, 31, "16–31"), (32, 10_000, "32+")]
-# Four proofs for Figure 1A: one that never leaves its area (the common case) and three that switch.  Chosen by
-# ``example_candidates`` (fully labelled, 10-16 steps, distinct Mathlib folders); the figure falls back to the
+# Three proofs for Figure 1A, each titled by what it proves in plain words (the reader need not know Lean): one
+# that never leaves its area (the common case), one that switches once and one that goes back and forth.  Chosen
+# from ``example_candidates`` (fully labelled, 8-12 steps, no nested tactic blocks); the figure falls back to the
 # first candidates if an id is missing from the labels.
-EXAMPLE_PROOFS: list[str] = [
-    "leandojo:FiniteField.roots_X_pow_card_sub_X",          # stays in fields and polynomials
-    "leandojo:discrim_le_zero",                             # polynomials, a detour through real functions, back
-    "leandojo:Complex.volume_sum_rpow_le",                  # three areas
-]
+EXAMPLE_PROOFS: dict[str, str] = {
+    "leandojo:Real.sin_arccos": "sin(arccos x) = √(1 − x²)",
+    "leandojo:Cardinal.mk_real": "The real numbers have the cardinality of the continuum",
+    "leandojo:IsPGroup.card_eq_or_dvd": "A finite p-group has order 1 or a multiple of p",
+}
+SHORT_AREA = {"03": "Logic, set theory"}  # MSC 03 covers set theory; "Logic" alone misleads
 
 
 # ------------------------------------------------------------------------------------------------ area labels
 def area_name(code: str) -> str:
     from . import msc
 
+    if code in SHORT_AREA:
+        return SHORT_AREA[code]
     return "Other" if code == "other" else msc.short_title(code, with_code=False)
 
 
@@ -154,38 +158,39 @@ def _short_theorem(name: str, width: int = 34) -> str:
 MONO = ["Liberation Mono", "DejaVu Sans Mono"]
 
 
-def _draw_strips(ax, examples: list[tuple[str, np.ndarray, list[str]]], colors: dict[str, str],
-                 cell_chars: int = 5) -> None:
-    """Each proof is a row of cells, one per tactic step: cell colour = the judges' area, cell text = the tactic,
-    a thick bar where the area changes, the MSC code under each run (the second cue beside colour), the
-    theorem's name above the row and its number of switches at the right."""
+def _draw_strips(ax, examples: list[tuple[str, np.ndarray]], colors: dict[str, str], cell_in: float) -> None:
+    """Each proof is a row of boxes, one per proof step: box colour = the area the judges gave the step, a thick
+    black bar where the area changes, the area's name (or, if the run is too short, its MSC code) under each run,
+    what the theorem says above the row and its number of switches at the right."""
     from matplotlib.patches import Rectangle
 
-    max_len = max(len(y) for _, y, _ in examples)
-    row_h, pitch = 1.0, 2.55
-    for r, (name, y, tactics) in enumerate(examples):
+    max_len = max(len(y) for _, y in examples)
+    row_h, pitch = 1.0, 2.6
+    for r, (title, y) in enumerate(examples):
         y0 = -r * pitch
         n_sw = int(np.sum(y[1:] != y[:-1]))
-        ax.text(0.04, y0 + row_h + 0.22, _short_theorem(name, 60), ha="left", va="bottom", fontsize=8,
-                family=MONO, color="black")
-        ax.text(max_len + 0.05, y0 + row_h + 0.22, f"{n_sw} switch" + ("" if n_sw == 1 else "es"), ha="right",
+        ax.text(0.04, y0 + row_h + 0.2, title, ha="left", va="bottom", fontsize=style.TICK_PT, color="black")
+        ax.text(max_len + 0.05, y0 + row_h + 0.2, f"{n_sw} switch" + ("" if n_sw == 1 else "es"), ha="right",
                 va="bottom", fontsize=8, color=style.HERO if n_sw else style.COLORS["gray"])
         for t, a in enumerate(y):
             c = colors.get(a, style.COLORS["gray_light"])
-            ax.add_patch(Rectangle((t + 0.03, y0), 0.94, row_h, facecolor=c, edgecolor="none"))
-            ax.text(t + 0.5, y0 + row_h / 2, _short_tactic(tactics[t], cell_chars), ha="center", va="center",
-                    fontsize=6, color=_text_color(c), family=MONO)
-        start = 0
+            ax.add_patch(Rectangle((t + 0.04, y0), 0.92, row_h, facecolor=c, edgecolor="none"))
+        start, named = 0, set()
         for t in range(1, len(y) + 1):
             if t == len(y) or y[t] != y[start]:
+                n = t - start
+                name = area_name(y[start])
+                fits = len(name) * 7 * 0.55 / 72 <= n * cell_in - 0.04  # 7 pt text, ~0.55 em per character
                 ax.plot([start + 0.1, t - 0.1], [y0 - 0.16, y0 - 0.16], color=style.COLORS["gray"], lw=0.6)
-                ax.text((start + t) / 2, y0 - 0.25, y[start], ha="center", va="top", fontsize=7,
-                        color=style.COLORS["gray_dark"])
+                if fits or y[start] not in named:  # a short run of an area already named in the row needs no label
+                    ax.text((start + t) / 2, y0 - 0.25, name if fits else y[start], ha="center", va="top",
+                            fontsize=7, color=style.COLORS["gray_dark"])
+                named.add(y[start])
                 if t < len(y):
-                    ax.plot([t, t], [y0 - 0.08, y0 + row_h + 0.08], color="black", lw=1.8, solid_capstyle="butt")
+                    ax.plot([t, t], [y0 - 0.08, y0 + row_h + 0.08], color="black", lw=2.0, solid_capstyle="butt")
                 start = t
     ax.set_xlim(-0.05, max_len + 0.1)
-    ax.set_ylim(-(len(examples) - 1) * pitch - 0.85, row_h + 0.75)
+    ax.set_ylim(-(len(examples) - 1) * pitch - 0.85, row_h + 0.7)
     ax.axis("off")
 
 
@@ -238,75 +243,96 @@ def _heatmap(ax, mc: pd.DataFrame, areas: list[str], cax=None) -> dict:
 
 
 def _network(ax, mc: pd.DataFrame, areas: list[str], steps_per_area: pd.Series, top_edges: int = 12) -> dict:
-    """Areas on a circle (node area = labelled steps), undirected links between them (width = moves both ways),
-    translucent, the strongest ``top_edges`` only.  No numbers on edges: a width key says what width means."""
-    areas = _circle_order(mc, areas)
-    k = len(areas)
-    ang = np.pi / 2 - 2 * np.pi * np.arange(k) / k
-    pos = {a: (np.cos(t), np.sin(t)) for a, t in zip(areas, ang)}
+    """Areas on a circle (circle area = labelled steps), undirected links between them (width = moves both ways),
+    translucent, the strongest ``top_edges`` only.  The circular order is the one with the fewest weighted
+    crossings, so strong links are short and rarely cross.  No numbers on edges: a width key says what width
+    means, and every name sits outside the circle where no link passes."""
+    import textwrap
+
+    from matplotlib.patches import Circle
+
     sw = mc[(mc["from"] != mc["to"]) & mc["from"].isin(areas) & mc["to"].isin(areas)].copy()
     sw["pair"] = [tuple(sorted(p)) for p in zip(sw["from"], sw["to"])]
     und = sw.groupby("pair")["n"].sum().sort_values(ascending=False)
     total_switches = int(mc.loc[mc["from"] != mc["to"], "n"].sum())
     shown = und.head(top_edges)
+    areas = _circle_order(shown, areas)
+    k = len(areas)
+    ang = np.pi / 2 - np.pi / k - 2 * np.pi * np.arange(k) / k  # no node straight up or down: names stay clear
+    pos = {a: np.array([np.cos(t), np.sin(t)]) for a, t in zip(areas, ang)}
     wmax = shown.max()
+    smax = steps_per_area.reindex(areas).max()
+    rad = {a: 0.08 + 0.12 * np.sqrt(steps_per_area.get(a, 0) / smax) for a in areas}  # circle radius, data units
 
     def width(n):
         return 0.6 + 5.4 * n / wmax
 
     for (a, b), n in shown.iloc[::-1].items():  # strongest drawn last, on top
-        (x1, y1), (x2, y2) = pos[a], pos[b]
-        # bow each chord slightly toward the centre so links that share a node fan out
-        mx, my = (x1 + x2) / 2 * 0.72, (y1 + y2) / 2 * 0.72
-        t = np.linspace(0, 1, 40)
-        bx = (1 - t) ** 2 * x1 + 2 * (1 - t) * t * mx + t ** 2 * x2
-        by = (1 - t) ** 2 * y1 + 2 * (1 - t) * t * my + t ** 2 * y2
-        ax.plot(bx, by, color=style.HERO, alpha=0.45, lw=width(n), solid_capstyle="round", zorder=2)
-    smax = steps_per_area.reindex(areas).max()
-    for a in areas:
+        p1, p2 = pos[a], pos[b]
+        ctrl = (p1 + p2) / 2 * 0.55  # bow toward the centre so links that share a node fan out
+        t = np.linspace(0, 1, 60)[:, None]
+        curve = (1 - t) ** 2 * p1 + 2 * (1 - t) * t * ctrl + t ** 2 * p2
+        keep = (np.hypot(*(curve - p1).T) > rad[a]) & (np.hypot(*(curve - p2).T) > rad[b])  # stop at the rims
+        ax.plot(curve[keep, 0], curve[keep, 1], color=style.HERO, alpha=0.5, lw=width(n), solid_capstyle="butt",
+                zorder=2)
+    for a, t in zip(areas, ang):
         x, y = pos[a]
-        s = steps_per_area.get(a, 0)
-        ax.scatter([x], [y], s=40 + 260 * s / smax, color=style.COLORS["gray_light"],
-                   edgecolor=style.COLORS["gray_dark"], lw=0.8, zorder=3)
-        import textwrap
-
+        ax.add_patch(Circle((x, y), rad[a], facecolor=style.COLORS["gray_bg"], edgecolor=style.COLORS["gray_dark"], lw=0.8, zorder=3))
         nm = "\n".join(textwrap.wrap(area_name(a), 12, break_long_words=False))
-        rad = np.sqrt(40 + 260 * s / smax) / 2 + 3  # marker radius in points, plus a gap
-        ax.annotate(nm, (x, y), xytext=(x / np.hypot(x, y) * rad, y / np.hypot(x, y) * rad),
-                    textcoords="offset points", ha="center" if abs(x) < 0.3 else ("left" if x > 0 else "right"),
-                    va="center" if abs(y) < 0.5 else ("bottom" if y > 0 else "top"), fontsize=style.TICK_PT,
-                    linespacing=0.95, bbox={"boxstyle": "square,pad=0.05", "fc": "white", "ec": "none", "alpha": 0.75})
-    # width key, in one row under the circle
+        r_lab = 1 + rad[a] + 0.07
+        c, sn = np.cos(t), np.sin(t)
+        ax.text(r_lab * c, r_lab * sn, nm, ha="center" if abs(c) < 0.3 else ("left" if c > 0 else "right"),
+                va="center" if abs(sn) < 0.5 else ("bottom" if sn > 0 else "top"), fontsize=style.TICK_PT,
+                linespacing=0.95, zorder=4)
+    # keys, in one row under the circle
     ref = [v for v in (100, 250, 500, 1000, 2000) if v <= wmax][-3:] or [int(wmax)]
-    ax.text(-2.25, -1.72, "Moves, both ways", va="center", fontsize=8, color=style.COLORS["gray_dark"])
+    ax.text(-2.25, -1.78, "Moves, both ways", va="center", fontsize=8, color=style.COLORS["gray_dark"])
     for i, v in enumerate(ref):
         x0 = -0.3 + 0.85 * i
-        ax.plot([x0, x0 + 0.3], [-1.72, -1.72], color=style.HERO, alpha=0.45, lw=width(v), solid_capstyle="butt")
-        ax.text(x0 + 0.36, -1.72, f"{v:,}", va="center", fontsize=8)
+        ax.plot([x0, x0 + 0.3], [-1.78, -1.78], color=style.HERO, alpha=0.5, lw=width(v), solid_capstyle="butt")
+        ax.text(x0 + 0.36, -1.78, f"{v:,}", va="center", fontsize=8)
     ax.set_xlim(-2.2, 2.2)
-    ax.set_ylim(-1.9, 1.5)
+    ax.set_ylim(-1.95, 1.55)
     ax.set_aspect("equal")
     ax.axis("off")
-    return {"edges": [[a, b, int(n)] for (a, b), n in shown.items()],
+    return {"order": areas, "edges": [[a, b, int(n)] for (a, b), n in shown.items()],
             "share_of_switches_shown": float(shown.sum() / max(total_switches, 1)),
             "switches_total": total_switches}
 
 
-def _circle_order(mc: pd.DataFrame, areas: list[str]) -> list[str]:
-    """A circular order that puts strongly linked areas next to each other (greedy nearest neighbour on the
-    undirected move counts, starting from the largest area), so that the strongest links are short chords."""
-    sw = mc[(mc["from"] != mc["to"]) & mc["from"].isin(areas) & mc["to"].isin(areas)]
-    w = {}
-    for r in sw.itertuples():
-        key = tuple(sorted((r[1], r[2])))
-        w[key] = w.get(key, 0) + r.n
-    order, left = [areas[0]], set(areas[1:])
-    while left:
-        cur = order[-1]
-        nxt = max(sorted(left), key=lambda b: w.get(tuple(sorted((cur, b))), 0))
-        order.append(nxt)
-        left.remove(nxt)
-    return order
+def _circle_order(links: pd.Series, areas: list[str]) -> list[str]:
+    """The circular order of ``areas`` with the least weighted crossing of the links drawn (``links``: moves per
+    unordered pair), ties broken by total chord length times weight, so strong links sit next to each other.
+    Exhaustive over the (k-1)!/2 orders for k <= 9 areas; greedy beyond."""
+    from itertools import permutations
+
+    w = {tuple(sorted(p)): float(n) for p, n in links.items()}
+    k = len(areas)
+    if k > 9:
+        return list(areas)
+
+    def cost(order):
+        idx = {a: i for i, a in enumerate(order)}
+        es = [(min(idx[a], idx[b]), max(idx[a], idx[b]), n) for (a, b), n in w.items() if a in idx and b in idx]
+        cross = 0.0
+        for i in range(len(es)):
+            a1, b1, n1 = es[i]
+            for j in range(i + 1, len(es)):
+                a2, b2, n2 = es[j]
+                if (a1 < a2 < b1 < b2) or (a2 < a1 < b2 < b1):
+                    cross += n1 * n2
+        length = sum(n * min(b - a, k - (b - a)) for a, b, n in es)
+        return cross, length
+
+    first, rest = areas[0], areas[1:]
+    best, best_cost = None, None
+    for perm in permutations(rest):
+        if perm and perm[0] > perm[-1]:  # a mirror image draws the same picture
+            continue
+        c = cost((first, *perm))
+        if best_cost is None or c < best_cost:
+            best, best_cost = (first, *perm), c
+    return list(best)
 
 
 def _by_length(ax, st: pd.DataFrame) -> dict:
@@ -345,20 +371,17 @@ def fig_area_moves(labels: pd.DataFrame, steps: pd.DataFrame, n_areas: int = 8, 
     steps_per_area = cons["area"].value_counts()
     areas = list(steps_per_area.index[:n_areas])
     # examples
-    ids = [p for p in (examples or EXAMPLE_PROOFS) if p in seqs]
+    titles = dict(EXAMPLE_PROOFS) if examples is None else dict(examples)
+    ids = [p for p in titles if p in seqs]
     if len(ids) < 3:
         cand = example_candidates(cons, steps)
         stay = cand[(cand["switches"] == 0)].head(1)["proof_id"].tolist()
         move = cand[(cand["switches"].between(1, 3)) & (cand["n_areas"].between(2, 3))]
         move = move.drop_duplicates("folder").head(3 - len(stay))["proof_id"].tolist()
         ids = (ids + stay + move)[:3]
-    tac = steps.set_index(["proof_id", "step"])["tactic"]
-    ex = []
-    for pid in ids:
-        g = cons[cons["proof_id"] == pid]
-        ex.append((steps.loc[steps["proof_id"] == pid, "theorem"].iloc[0], g["area"].to_numpy(),
-                   [tac.get((pid, s), "") for s in g["step"]]))
-    ex_areas = list(dict.fromkeys(a for _, y, _ in ex for a in y))
+    thm = steps.drop_duplicates("proof_id").set_index("proof_id")["theorem"]
+    ex = [(titles.get(pid) or thm.get(pid, pid), cons.loc[cons["proof_id"] == pid, "area"].to_numpy()) for pid in ids]
+    ex_areas = list(dict.fromkeys(a for _, y in ex for a in y))
     order = ["red", "blue", "gray_light", "red_light", "blue_light", "gray", "red_dark", "gray_dark"]
     colors = {a: style.COLORS[order[i % len(order)]] for i, a in enumerate(ex_areas)}
 
@@ -374,13 +397,11 @@ def fig_area_moves(labels: pd.DataFrame, steps: pd.DataFrame, n_areas: int = 8, 
     axB = box(1.76, 0.1, 1.82, 1.82)
     cax = box(3.66, 0.18, 0.07, 1.55)
     axC = box(4.3, 0.0, 2.4, 2.3)
-    # legend for A: colour, code and name of each area in the examples
-    from matplotlib.patches import Patch
-    fig.legend([Patch(color=colors[a]) for a in ex_areas], [f"{a} {area_name(a)}" for a in ex_areas],
-               loc="upper left", bbox_to_anchor=(0.3 / W, 1.0), ncol=2, frameon=False, fontsize=8,
-               handlelength=0.9, handleheight=0.9, columnspacing=1.0, handletextpad=0.35, borderaxespad=0,
-               labelspacing=0.25)
-    _draw_strips(axA, ex, colors)
+    # key for A: what a box, its colour and a bar mean
+    fig.text(0.3 / W, (H - 0.03) / H, "Box = one proof step, coloured by its area of mathematics; black bar = a switch",
+             ha="left", va="top", fontsize=8, color=style.COLORS["gray_dark"])
+    max_len = max(len(y) for _, y in ex)
+    _draw_strips(axA, ex, colors, cell_in=4.2 / (max_len + 0.15))
     hm = _heatmap(axB, mc, areas, cax=cax)
     net = _network(axC, mc, areas, steps_per_area, top_edges=top_edges)
     bl = _by_length(axD, st)
@@ -394,7 +415,7 @@ def fig_area_moves(labels: pd.DataFrame, steps: pd.DataFrame, n_areas: int = 8, 
         "switches_per_move": float(st["switch_rate"].mean()), "shuffle_per_move": float(st["shuffle"].mean()),
         "raw_ratio": [ratio, lo, hi], "share_proofs_with_switch": float((st["switches"] > 0).mean()),
         "areas_shown": areas, "share_steps_in_shown_areas": float(steps_per_area[areas].sum() / len(cons)),
-        "examples": ids, "heatmap": hm, "network": net, "by_length": bl,
+        "examples": {pid: t for pid, (t, _) in zip(ids, ex)}, "heatmap": hm, "network": net, "by_length": bl,
     }
     fig.meta = meta
     return fig
