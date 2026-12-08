@@ -286,8 +286,8 @@ def sample(steps_path: str = DEFAULT_STEPS, labels_path: str = DEFAULT_LABELS, o
                        "probability of one draw within its stratum."),
               "shown": "theorem name, statement (initial goal), tactic, goal before; random order; no judge labels"}
     (out / "design.json").write_text(json.dumps(design, indent=1))
-    log(f"{len(units)} pairs ({', '.join(f'{h} {info[h]['n']} of {info[h]['N']:,}' for h in STRATA)}), "
-        f"{len(items)} distinct steps to label -> {out}")
+    drawn = ", ".join("{} {} of {:,}".format(h, info[h]["n"], info[h]["N"]) for h in STRATA)
+    log(f"{len(units)} pairs ({drawn}), {len(items)} distinct steps to label -> {out}")
     return design
 
 
