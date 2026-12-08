@@ -8,7 +8,8 @@ Step-level search goes back to GPT-f \citep{polu2020generative}, ASTactic
 \citep{yang2019learning} and HyperTree Proof Search \citep{lample2022hypertree}.
 In Lean 4 \citep{demoura2021lean4}, LeanDojo traced Mathlib \citep{mathlib2020}
 into goal and tactic pairs \citep{yang2023leandojo}, and recent step-level
-provers guide best-first search with a critic or with plain likelihood
+provers guide best-first search, which expands the most promising partial
+proof first, with a critic or with plain likelihood
 \citep{wu2024internlm25stepprover,xin2025bfsprover}. Whole-proof provers
 train with reinforcement learning and tree search \citep{xin2025deepseekproverv15},
 subgoal decomposition \citep{ren2025deepseekproverv2} or self-correction
@@ -77,6 +78,8 @@ gold sample into valid intervals for population quantities
 \citep{angelopoulos2023prediction,egami2023using}. They need gold labels drawn
 from the same population as the model labels. Our gold set checks benchmark
 statements, not steps inside library proofs (Section~\ref{sec:method}), so it
-cannot anchor such a correction; a sample of expert-labelled steps would.
-Further related work, including Markov state models, is in
+cannot anchor such a correction. A first sample of expert-labelled steps
+(Appendix~\ref{app:expert}) gives such a correction for the switch rate. % DRAFT
+Further related work, including Markov state models (MSMs), which model
+jumps between clusters of goal states, is in
 Appendix~\ref{app:related}.

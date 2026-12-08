@@ -1,0 +1,274 @@
+% DRAFT for the author to rewrite (Dec 8). Every number here is copied from a report in results/ (named in each
+% section) and was computed from existing labels with no API call; the expert pass is the one exception (one author's
+% labels, PR 110).
+
+\section{How proofs move between areas}
+\label{app:dynamics}
+% results/robustness/area_dynamics/REPORT.md (PR 108) and results/robustness/home_model/REPORT.md (PR 114).
+All numbers in this section use the consensus labels of the 7{,}781 Mathlib proofs with two or more
+consensus-labelled steps: 83{,}269 moves between consecutive labelled steps, of which 9{,}069 (10.9\%) are
+switches. A switch away from area $a$ is a \emph{detour} when the proof later returns to $a$ and a \emph{lasting
+move} when it never does; an \emph{immediate return} is a detour that comes back at the next labelled step. The
+\emph{home area} of a proof is the area of its first labelled step in the descriptive tables, and a hidden state in
+the model of Section~\ref{app:home-model}. Intervals are 95\% bootstrap intervals over proofs; ``shuffle'' puts each
+proof's own areas in random order.
+
+\paragraph{Detours, dwell and return.}
+Table~\ref{tab:detours} gives the kinds of switch. Of the 2{,}791 proofs that switch, 60.5\% end in a different area
+from the one they start in. The chance of leaving an area falls with the time already spent in it, from 0.24 after
+one labelled step to 0.04 after ten, against 0.41 and 0.02 under the shuffle, so a proof that has settled in an area
+tends to stay. The chance of returning to the first area falls from 0.36 one step after leaving it to 0.29, 0.21,
+0.19 and 0.11 after two, three, four and five or more steps away (4{,}220 to 997 proofs at risk).
+
+\begin{table}[h]
+  \caption{Kinds of switch in Mathlib, observed and under a shuffle of each proof's own areas.}
+  \label{tab:detours}
+  \centering\small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Kind of switch & Observed [95\% CI] & Shuffle \\
+    \midrule
+    Detour (the proof later returns) & 59.6\% [58.6, 60.6] & 73.5\% \\
+    \quad immediate return & 25.8\% [24.9, 26.7] & 39.6\% \\
+    \quad later return & 33.8\% & 33.9\% \\
+    Lasting move (never returns) & 40.4\% [39.4, 41.4] & 26.5\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Memory.} A first-order area chain is a Markov chain on areas: the next area depends only on the current
+one, with one transition matrix $T$ pooled over proofs. A Chapman--Kolmogorov test checks whether $k$ steps of the
+data match $T^k$: if proofs followed the chain, the share of steps in the same area as the step $k$ labelled steps
+earlier would be the one $T^k$ gives. Table~\ref{tab:ck} compares the two. The observed share decays far more slowly, so
+proofs remember more than their current area. The gap holds for labels on which both judges report a confidence of at
+least 0.7 (0.969 observed against 0.886 predicted at lag 6, 4{,}995 proofs) and for Haiku alone (0.680 against
+0.331) and Sonnet alone (0.708 against 0.376). This memory also explains why the label-free Markov state model of
+Appendix~\ref{app:msm} found single proofs as its slowest sets: each proof has its own home.
+
+\begin{table}[h]
+  \caption{Share of labelled steps in the same area as the step $k$ labelled steps earlier.}
+  \label{tab:ck}
+  \centering\small
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    $k$ & 2 & 3 & 4 & 6 \\
+    \midrule
+    Observed & 0.855 & 0.842 & 0.832 & 0.819 \\
+    First-order chain & 0.799 & 0.724 & 0.660 & 0.559 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Direction and tactics.} Among area pairs with at least 50 moves either way, three run clearly one way after
+the Benjamini--Hochberg correction for the number of pairs ($q < 0.05$): measure and integration to real functions (503
+moves against 385), functional analysis to real functions (193 against 130) and probability to measure and
+integration (187 against 126). The tactic that carries a move predicts whether it switches. Against a base switch
+rate of 10.9\%, the rate is 17\% to 27\% for \texttt{exact}, \texttt{filter\_upwards}, \texttt{simpa},
+\texttt{positivity}, \texttt{linarith}, \texttt{convert}, \texttt{ring} and \texttt{norm\_num}, and 3\% to 5\% for
+\texttt{intro}, \texttt{rintro}, \texttt{constructor}, \texttt{by\_cases}, \texttt{ext} and \texttt{use}; areas
+change when a step closes a side goal or applies a lemma, not during setup.
+
+\paragraph{Next-area prediction.} Table~\ref{tab:next-area} scores models of the next area with five folds grouped by
+Mathlib file, so no file is in both the training and the test fold. Log loss is the average of minus the log
+probability given to the area that came next. Destination accuracy, for switches only, ranks the true destination
+among the areas other than the current one. The switch AUROC is the chance that a random switching move gets a higher
+switch probability than a random staying move. The goal-text model is a logistic regression on term frequency times
+inverse document frequency (TF-IDF) features of the goal's identifiers, with the current and home areas as further
+features. 59.6\% of switch destinations are areas the proof has already visited.
+
+\begin{table}[h]
+  \caption{Predicting the next area, held out by Mathlib file. ``New area'': destinations the proof has not visited.}
+  \label{tab:next-area}
+  \centering\small
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Model & Log loss & Switch AUROC & Dest.\ top-1 & Dest.\ top-3 & Top-3, new area \\
+    \midrule
+    Most common area & 2.878 & -- & 0.148 & 0.372 & 0.321 \\
+    First-order chain & 0.575 & 0.671 & 0.307 & 0.607 & 0.594 \\
+    Second-order chain & 0.526 & 0.742 & 0.454 & 0.686 & 0.590 \\
+    First-order chain, return-home boost & 0.533 & 0.760 & 0.500 & 0.732 & 0.588 \\
+    Home-and-excursion model (M2) & 0.459 & 0.778 & 0.552 & 0.793 & -- \\
+    Goal text, current and home area & -- & 0.770$^{*}$ & 0.597 & 0.838 & 0.754 \\
+    \bottomrule
+  \end{tabular}\\[2pt]
+  {\footnotesize The M2 row comes from the evaluation of Appendix~\ref{app:home-model}, where the second-order chain scores 0.527.\\ $^{*}$ A separate goal-text model of whether the next step switches, with the area and the time spent in it.}
+\end{table}
+
+\subsection{A home-and-excursion model}
+\label{app:home-model}
+The model (M2) gives each proof a hidden home area. When the current area is the home, the proof is at home;
+otherwise it is on an excursion. The chance of leaving home depends on how long the proof has been at home in this
+run, and the chances of returning, staying or moving to another area on an excursion depend on how long it has been
+away, one chance for each length from 1 to 10 steps (a semi-Markov model with discrete hazards). The excursion area
+depends on the home. A switch to a non-home area can instead be a lasting move that makes the destination the new
+home. The first home has a prior from the proof's Mathlib folder and its first labelled step. The model is fitted by
+expectation--maximisation over every possible history of homes. M3 is the same model with constant chances, a plain
+hidden Markov model.
+
+Held out by file, M2 lowers the log loss of the next area by 0.116 [0.111, 0.122] against the first-order chain and by
+0.068 [0.063, 0.074] against the second-order chain, and raises destination top-1 accuracy by 0.254 and 0.102 (paired
+bootstrap over proofs). Constant hazards (M3) cost 0.010 in log loss and 0.033 in switch AUROC, so the time spent in
+an area matters. Simulated forward with the observed proof lengths, M2 reproduces the same-area curve (0.799 against
+0.819 observed at lag 6) and the dwell hazards (Figure~\ref{fig:home-model}). It gives 42\% detours where the data give
+60\%: it reproduces detours that leave the first area (68\% against 64\%) but not those that leave a second area
+(14\% against 54\%), so proofs also return to areas other than their home. Its excursions last a median of two steps.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_home_model.pdf}
+  \caption{A model with a home area per proof reproduces how Mathlib proofs stay in and return to areas, and area
+  chains do not. Observed (95\% bootstrap band over proofs) against simulations of the first- and second-order area
+  chains and the home-and-excursion model, each run 20 times with the observed proof lengths. (A) Share of steps in
+  the same area as the step $k$ labelled steps earlier. (B) Chance of leaving the current area after $d$ steps in
+  it. (C) Chance of returning to the first area after $d$ steps away. (D) Share of switches that are detours, overall,
+  for switches that leave the first area and for those that leave another area, and immediate returns.}
+  \label{fig:home-model}
+\end{figure}
+
+\section{A first expert check of the step labels (provisional)}
+\label{app:expert}
+% results/calibration/expert/REPORT.md (PR 110); design in docs/calibration.md. The goal-only pass (PR 111) is pending.
+No gold label exists for a single step inside a library proof, so one author labelled a sample of steps. The sample
+draws 152 pairs of consensus-labelled steps that enter $\rho_{\mathrm{wp}}$ in four strata: adjacent pairs the judges
+call a switch (24 draws from 9{,}069) or a stay (52 from 74{,}200), and far pairs the judges call a switch (24 from
+29{,}426) or a stay (52 from 130{,}738), with more draws where the variance is. That gives 303 distinct steps. A local
+page showed one step at a time in random order, with the theorem's name and statement, the tactic and the goal before
+it, and no judge label or neighbouring step. The labeller labelled 301 steps (2 skipped, 47 marked unsure) in 18.8
+minutes, a median of 3.3 seconds a step.
+
+The consensus agrees with these labels on 77.1\% of steps (Cohen's $\kappa = 0.755$; 81.5\% on the 254 steps marked
+sure). Switches are where the two differ. The labeller gives the two steps of a sampled adjacent judge switch
+different areas in 26\% [9, 43] of 23 pairs, and of a judge stay in 2\% of 52 pairs. A difference (prediction-powered)
+estimator, which adds to the judges' population count a correction estimated on the sample
+\citep{angelopoulos2023prediction}, puts the adjacent switch rate at 0.046 [0.014, 0.089] against the judges' 0.109.
+The ratio $\rho_{\mathrm{wp}}$ cannot be estimated this way: the sample holds too few far switches, and its interval
+runs from near 0 past 2.
+
+We read this pass as provisional. Its labels nearly always give both steps of a pair one area, and three seconds a
+step fits labelling from the statement rather than from the goal; the judges were asked to label the goal. A second
+pass shows the 96 steps of the 48 sampled switch pairs with the tactic and the goal only, and a judge from another
+model family labels the same steps one goal per call. Until both are in, the prevalence and switch counts of
+Section~\ref{sec:switches} are the judges' and likely upper bounds, while the order statistics, which compare the
+judges' labels with themselves, stand as measured.
+
+\section{What cited lemmas carry}
+\label{app:lemma-kinds}
+% results/robustness/lemma_kinds/REPORT.md (PR 112).
+The retrieval count of Section~\ref{sec:premises} places a step's cited lemmas in Mathlib folders and asks whether a
+lemma from another area appears (33.1\% [31.9, 34.4] of the steps that cite at least one placed lemma). A reviewer may
+suspect that these are mostly library plumbing. We mark a citation as plumbing when its name matches a written list
+of patterns or it resolves into a glue folder (logic, sets, basic order and ring identities). The narrow list holds
+casts and coercions, scalar actions and algebra maps; the broad list adds homomorphism laws, unfolding and logic
+lemmas, membership and extensionality lemmas, basic ring and order identities and simp lemmas about trivial values.
+Narrow plumbing is 22.3\% [20.5, 24.2] of cross-area citations and broad plumbing 45.7\% [43.7, 47.5]. Without it, the
+share of steps that cite a lemma from another area is 26.9\% [25.8, 28.1] (narrow) and 19.3\% [18.4, 20.3] (broad).
+
+With broad plumbing removed, lasting moves cite another area on 24.3\% [21.1, 27.4] of steps, detours on 26.8\%
+[24.0, 29.5] and stays on 18.6\% [17.6, 19.7]. Among switches that cite a non-plumbing lemma, a lemma from the
+destination area appears at 15.9\% [12.6, 19.0] of lasting moves and 16.9\% [14.2, 19.8] of detours, 2.3 to 2.6 times
+the rate at which stays in the origin area cite that destination. No non-plumbing lemma separates lasting moves from
+detours in a weighted log-odds ranking \citep{monroe2008fightin}. When a proof changes field, the step that does it
+usually cites nothing the resolver can place or only plumbing; the move shows in the goal more than in a lemma that
+joins the two fields.
+
+\section{Premise retrieval with and without the area}
+\label{app:retrieval}
+% results/robustness/retrieval_check/REPORT.md (PR 115).
+The corpus is the 61{,}540 uniquely filed theorems of the LeanDojo Benchmark 4 Mathlib tables, each with its name and
+statement. The targets of a step are the lemmas it cites that the corpus holds (22.1\% of cited names; the rest are
+local hypotheses, definitions, instances and core names). Steps are split into five folds by hashed Mathlib file; fold 0
+tunes the two weights below and the other four give 15{,}322 evaluation steps from 4{,}889 proofs (1{,}172 switch
+steps). BM25 (Okapi best matching 25) scores a premise by the inverse document frequency of each goal term it holds,
+with saturation in term count and a length normalisation ($k_1 = 1.2$, $b = 0.75$). The stronger retriever adds to
+BM25 a weight $\gamma = 0.3$ times the premise's log citation count in the training folds. Recall@$k$ is the share of a
+step's cited lemmas among the $k$ ranked highest; recall@all under a filter is the share the filter lets through. The
+LeanDojo dense retriever could not be downloaded in our environment, so we report BM25 only.
+
+\begin{table}[h]
+  \caption{Premise recall of BM25 with a popularity prior, with and without area filters (15{,}322 steps; 95\%
+  intervals over proofs). The whitelist always allows infrastructure lemmas (glue folders, casts and coercions,
+  algebra maps and about 120 basic identities).}
+  \label{tab:retrieval}
+  \centering\small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Condition & Recall@10 & Recall@100 & Recall@all \\
+    \midrule
+    No filter & 28.6\% [27.6, 29.5] & 53.9\% [52.7, 54.9] & 100\% \\
+    Step's area only & 23.9\% [23.0, 24.8] & 43.9\% [42.8, 45.1] & 59.2\% [58.0, 60.4] \\
+    Step's area plus whitelist & $-3.2$ points & $-5.2$ points & 78.7\% [77.7, 79.7] \\
+    File's area only & $-1.4$ points & -- & 60.9\% [59.7, 62.1] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The filter costs less in the top ten than the share it removes because the unfiltered retriever already ranks
+premises from other areas low: 14.9\% of them reach its top ten, against 33.5\% of premises from the step's own area.
+At switch steps a hard filter lets through 49.3\% of cited premises against 61.6\% at stays. A soft bonus for the
+step's area ($\beta = 0.2$, tuned on fold 0) changes recall@10 by $+1.5$ [$+0.4$, $+2.7$] points on switch steps and
+by $-0.0$ [$-0.4$, $+0.3$] on stays. A bonus for the three predicted next areas did not help on the tuning fold; tuned
+on switch steps, an upper bound since a prover does not know which steps switch, it changes their recall@10 by $+0.2$
+[$-0.6$, $+0.9$] points.
+
+\section{The research projects under one rule}
+\label{app:projects-like}
+% results/robustness/projects_compare/REPORT.md (PR 113).
+Every number in Table~\ref{tab:projects-like} uses the Claude consensus, tactic steps only, nested tactic blocks
+counted once (the extractor for the research projects records a nested block both as its parent step and as each
+child), and proofs of 8 or more tactics, the threshold the Mathlib sample was drawn with. The Riemann hypothesis
+project has no Claude labels and is left out.
+
+\begin{table}[h]
+  \caption{Mathlib and the research projects under one rule (95\% intervals over proofs). Raw ratio: switch rate over
+  its shuffle expectation (the rate expected when the proof's own labels are shuffled). $\rho_{\mathrm{wp}}$: within-proof
+  matched ratio (adjacent steps against equally similar steps further apart in the same proof). Switching: share of proofs that change area at least once.}
+  \label{tab:projects-like}
+  \centering\small
+  \begin{tabular}{@{}llrrrrr@{}}
+    \toprule
+    Project & Author & Proofs & Raw ratio & $\rho_{\mathrm{wp}}$ & Switching & Detours \\
+    \midrule
+    Mathlib & human & 7{,}578 & 0.71 [0.70, 0.72] & 0.90 [0.87, 0.92] & 36.3\% & 59.6\% \\
+    PNT+ & human & 668 & 0.65 [0.63, 0.68] & 0.91 [0.86, 0.95] & 71.1\% & 61.9\% \\
+    Carleson & human & 855 & 0.63 [0.60, 0.65] & 0.83 [0.80, 0.87] & 69.1\% & 60.9\% \\
+    Sphere packing & human & 221 & 0.71 [0.67, 0.77] & 0.93 [0.85, 1.03] & 67.4\% & 58.2\% \\
+    PFR & human & 352 & 0.66 [0.63, 0.69] & 0.87 [0.83, 0.91] & 80.4\% & 60.8\% \\
+    Navier--Stokes & AI & 529 & 0.69 [0.65, 0.73] & 0.85 [0.78, 0.93] & 48.4\% & 52.0\% \\
+    Euler & AI & 205 & 0.70 [0.63, 0.76] & 0.85 [0.74, 0.97] & 54.6\% & 55.0\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The share of switching proofs grows with length in every corpus, but within tactic-count bins of 8 or more a project
+switches in more proofs than Mathlib in 23 of 24 bins, so the gap is not a length effect. Among proofs of 8 or more
+tactics, 64\% of Mathlib proofs never switch against 20\% to 52\% in the projects. The AI $-$ human difference in the
+raw ratio, projects weighted equally, is $+0.078$ [$+0.050$, $+0.106$] over all lengths and $+0.031$ [$-0.009$,
+$+0.075$] at 8 or more tactics, because the AI-written projects hold many more short proofs and proofs of 1 to 7
+tactics have raw ratios of 0.88 to 0.93. The AI-written projects still switch in fewer proofs ($-20.5$ points [$-25.0$,
+$-15.8$] at 8 or more tactics). Detours are rarer than under the shuffle in all seven corpora.
+
+Known bridges between fields appear as lasting moves where the two-digit codes can see them. In Carleson's theorem the
+pairs of harmonic analysis with measure theory and with real functions rank second and third among lasting moves; in
+PNT+ the pair of number theory and complex functions ranks fourth. Sphere packing's move from Fourier analysis to
+geometry does not show at this granularity: complex functions and number theory carry its modular forms and Fourier
+work.
+
+Figure~\ref{fig:projects} gives the earlier per-judge view: the raw ratio and $\rho_{\mathrm{wp}}$ for each project
+under each judge that passes the check of Appendix~\ref{app:third-judge}. It predates the rule above, so its rows mix
+length filters and are not comparable with Mathlib.
+
+\begin{figure*}[h]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_projects.pdf}
+  \caption{Every research formalization keeps its areas in runs under every judge. (A) Switch rate between adjacent
+  labelled steps over its shuffle expectation (the rate expected when the proof's own labels are shuffled), per project
+  and judge. Carleson, the prime number theorem and beyond
+  (PNT+) and sphere packing are human-written; Navier--Stokes and Euler are AI-written; the Riemann hypothesis
+  project (RH) mixes both and was labelled by the Step judge only. (B) Within-proof matched ratio
+  $\rho_{\mathrm{wp}}$ (adjacent steps against equally similar steps further apart in the same proof). (C) The ratio of A by proof length for each kind of author, all judges pooled. Judges: the
+  Claude consensus (the area both Claude judges give a step) and each judge from another model family that meets the judge check
+  (Appendix~\ref{app:third-judge}). Lines are 95\% bootstrap intervals over proofs; dashed lines at 1. Proof length
+  filters differ by project here; Table~\ref{tab:projects-like} uses one rule.}
+  \label{fig:projects}
+\end{figure*}
