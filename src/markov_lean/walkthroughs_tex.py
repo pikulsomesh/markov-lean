@@ -56,6 +56,13 @@ def esc(text, breaks: str = "") -> str:
     return "".join(out).replace("$$", "{}")
 
 
+def strip_comments(code: str) -> str:
+    """Lean source without its comments (``-- ...`` to end of line, ``/- ... -/`` blocks), so authors' notes
+    such as TODOs are not printed as if they were part of the proof."""
+    code = re.sub(r"/-.*?-/", " ", str(code), flags=re.S)
+    return re.sub(r"--[^\n]*", " ", code)
+
+
 def path_tex(path: str) -> str:
     """A file path in typewriter type, breakable after / . _ and between camel-case words."""
     return re.sub(r"(?<=[a-z])(?=[A-Z])", r"\\allowbreak{}", esc(path, "/._"))
@@ -126,7 +133,7 @@ def step_table(case: dict, w: dict) -> str:
         if s is None:
             lines.append(rf"\multicolumn{{{ncol}}}{{c}}{{\ldots}} \\")
             continue
-        tac = r"\raggedright\texttt{" + esc(_cut(s["tactic"], 110), " (,") + "}"
+        tac = r"\raggedright\texttt{" + esc(_cut(strip_comments(s["tactic"]), 110), " (,") + "}"
         if s.get("nested_parent"):
             tac += r" \textit{(nested; not labelled)}"
         cells = []
@@ -160,7 +167,7 @@ def walkthrough_tex(case: dict, w: dict) -> str:
     out = [head + facts]
     stmt = w.get("statement") or w.get("goal")
     if stmt:
-        out.append(r"\begin{quote}\raggedright\scriptsize\ttfamily " + esc(_cut(stmt, 700), " (,:") + r"\end{quote}")
+        out.append(r"\begin{quote}\raggedright\scriptsize\ttfamily " + esc(_cut(strip_comments(stmt), 700), " (,:") + r"\end{quote}")
     if w.get("summary"):
         out.append(prose(w["summary"]))
     out.append(step_table(case, w))

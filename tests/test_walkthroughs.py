@@ -119,6 +119,10 @@ def test_esc_covers_lean_symbols_and_merges_adjacent_math():
     assert wtex.path_tex("NavierStokes/A.lean") == r"Navier\allowbreak{}Stokes/\allowbreak{}A.\allowbreak{}lean"
 
 
+def test_comments_are_not_printed():
+    assert "TODO" not in wtex.strip_comments("exact h.comp <|\n  -- TODO: tidy\n  foo /- note -/ bar")
+
+
 def test_long_proof_table_keeps_switch_windows():
     steps = [{"step": i, "switch": i == 15} for i in range(40)]
     rows = wtex._rows_to_show(steps)
