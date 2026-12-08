@@ -634,88 +634,90 @@ FIG_GROUPS = ("Label source", "Confidence", "Granularity", "Labelled length", "G
 
 def draw(summary: dict):
     """Three panels at text width: (A) ratio across variants, (B) lag-k curve, (C) ratio per folder."""
-    import matplotlib
     import matplotlib.pyplot as plt
-    import seaborn as sns
 
-    from .figures import BASE_PT, SMALL_PT, TEXT_WIDTH, paper_rc
+    from . import style
+    from .figures import panel_letters
 
-    with matplotlib.rc_context(paper_rc()):
-        fig, axes = plt.subplots(1, 3, figsize=(TEXT_WIDTH, 2.9), layout="constrained",
-                                 gridspec_kw={"width_ratios": [1.25, 1.0, 1.0]})
-        pal = sns.color_palette(n_colors=7)
+    # one colour and marker per variant group (colour paired with a marker for grayscale readers)
+    group_look = dict(zip(FIG_GROUPS, [(style.HERO, "o"), (style.CONTRAST, "s"), (style.COLORS["gray_dark"], "D"),
+                                       (style.COLORS["red_light"], "^"), (style.COLORS["blue_light"], "v"),
+                                       (style.COLORS["gray"], "P")]))
+    rows = [v for v in summary["variants"] if v["group"] in FIG_GROUPS and v.get("figure", True)
+            and v["result"].get("n_proofs")]
+    fr = sorted(summary["per_folder"]["folders"], key=lambda r: r["ratio"])[::-1]
+    with style.context():   # 9 pt row labels need about 0.155 in per row
+        fig, axes = plt.subplots(1, 3, figsize=(style.TEXT_WIDTH, 0.75 + 0.155 * max(len(rows), len(fr), 12)),
+                                 layout="constrained", gridspec_kw={"width_ratios": [1.0, 0.8, 1.0]})
         # A: variants
         ax = axes[0]
-        rows = [v for v in summary["variants"] if v["group"] in FIG_GROUPS and v.get("figure", True)
-                and v["result"].get("n_proofs")]
         y = np.arange(len(rows))[::-1].astype(float)
-        gi = {g: i for i, g in enumerate(FIG_GROUPS)}
         for yy, v in zip(y, rows):
             r = v["result"]
-            c = pal[gi[v["group"]]]
+            c, mk = group_look[v["group"]]
             ax.errorbar(r["ratio"], yy, xerr=[[r["ratio"] - r["ratio_ci95"][0]], [r["ratio_ci95"][1] - r["ratio"]]],
-                        fmt="o", ms=2.8, color=c, capsize=1.5, elinewidth=0.9, mew=0.8)
-        ax.axvline(1.0, ls="--", lw=0.8, color="0.4")
+                        fmt=mk, ms=3.2, color=c, capsize=0, elinewidth=1.0, mew=0.8)
+        for a, b, yy in zip(rows[:-1], rows[1:], y[:-1]):   # thin rule between variant groups
+            if a["group"] != b["group"]:
+                ax.axhline(yy - 0.5, color=style.COLORS["gray_bg"], lw=0.8, zorder=0)
+        ax.axvline(1.0, **style.REFERENCE_LINE)
         hd = next((v["result"]["ratio"] for v in rows if v["name"] == "Consensus (headline)"), None)
         if hd:
-            ax.axvline(hd, ls=":", lw=0.7, color="0.6")
-        ax.set_yticks(y, [f"{v['name']}" for v in rows], fontsize=SMALL_PT)
+            ax.axvline(hd, ls=":", lw=0.8, color=style.HERO, alpha=0.6)
+        ax.set_yticks(y, [f"{v['name']}" for v in rows])
+        ax.tick_params(axis="y", length=0)
         ax.set_ylim(-0.7, len(rows) - 0.3)
-        ax.set_xlabel("Switch rate / shuffle")
-        ax.set_title("A  Sensitivity of the ratio", loc="left", fontsize=BASE_PT)
-        for lab, v in zip(ax.get_yticklabels(), rows):
-            lab.set_color(pal[gi[v["group"]]])
-        sns.despine(ax=ax)
+        ax.set_xlabel("Switch rate / shuffle", loc="right")
         # B: lag curve
         ax = axes[1]
-        curves = [("consensus", "Consensus", pal[0], "o"), ("sonnet_all_tactics", "Sonnet (k = tactics)", pal[3], "s")]
-        for key, lab, c, mk in curves:
+        curves = [("consensus", "Consensus", style.HERO, "o", "-"),
+                  ("sonnet_all_tactics", "Sonnet (k = tactics)", style.CONTRAST, "s", "--")]
+        for key, lab, c, mk, ls in curves:
             lc = summary["lag"].get(key) or {}
             if not lc.get("n_proofs"):
                 continue
             k = np.asarray(lc["lags"])
             ec = np.asarray(lc["excess_ci95"])
-            ax.fill_between(k, ec[:, 0], ec[:, 1], color=c, alpha=0.25, lw=0)
-            ax.plot(k, lc["excess"], marker=mk, ms=2.5, lw=1.0, color=c, label=lab)
-        ax.axhline(0.0, ls="--", lw=0.8, color="0.4")
+            ax.fill_between(k, ec[:, 0], ec[:, 1], color=c, alpha=0.2, lw=0)
+            ax.plot(k, lc["excess"], marker=mk, ms=3, lw=1.2, ls=ls, color=c, label=lab)
+        ax.axhline(0.0, **style.REFERENCE_LINE)
         ax.set_xlabel("Lag k (labelled steps)")
         ax.set_ylabel(r"$P(a_t = a_{t+k})$ $-$ shuffle")
-        ax.set_title("B  Lag-k coherence", loc="left", fontsize=BASE_PT)
-        ax.legend(frameon=False, fontsize=SMALL_PT, loc="lower left", handlelength=1.6)
         ax.set_xticks([1, 4, 8, 12, 16])
-        sns.despine(ax=ax)
         # C: folders
         ax = axes[2]
-        fr = sorted(summary["per_folder"]["folders"], key=lambda r: r["ratio"])[::-1]
         y = np.arange(len(fr)).astype(float)
         for yy, r in zip(y, fr):
-            c = pal[0] if r["holm"] < 0.05 else "0.55"
+            sig = r["holm"] < 0.05
+            c = style.HERO if sig else style.COLORS["gray"]
             ax.errorbar(r["ratio"], yy, xerr=[[r["ratio"] - r["ratio_ci95"][0]], [r["ratio_ci95"][1] - r["ratio"]]],
-                        fmt="o", ms=2.5, color=c, capsize=1.2, elinewidth=0.8, mew=0.8)
-        ax.axvline(1.0, ls="--", lw=0.8, color="0.4")
-        ax.set_yticks(y, [f"{r['folder']} ({r['n_proofs']})" for r in fr], fontsize=SMALL_PT)
+                        fmt="o", ms=3.2, color=c, mfc=c if sig else "white", capsize=0, elinewidth=1.0, mew=0.8)
+        ax.axvline(1.0, **style.REFERENCE_LINE)
+        ax.set_yticks(y, [f"{r['folder']} ({r['n_proofs']})" for r in fr])
+        ax.tick_params(axis="y", length=0)
         ax.set_ylim(-0.7, len(fr) - 0.3)
-        ax.set_xlabel("Switch rate / shuffle")
-        ax.set_title("C  Per Mathlib folder", loc="left", fontsize=BASE_PT)
-        sns.despine(ax=ax)
+        ax.set_xlabel("Switch rate / shuffle", loc="right")
+        # one legend for B and C, under the panels
+        hs = axes[1].get_legend_handles_labels()[0]
+        hs.append(plt.Line2D([], [], ls="", marker="o", ms=3.2, color=style.HERO, label="folder: Holm $p$ < 0.05"))
+        if any(r["holm"] >= 0.05 for r in fr):
+            hs.append(plt.Line2D([], [], ls="", marker="o", ms=3.2, color=style.COLORS["gray"], mfc="white",
+                                 label="folder: not significant"))
+        fig.legend(handles=hs, loc="outside lower right", ncols=2, frameon=False, handlelength=2.0,
+                   columnspacing=1.2)
+        panel_letters(fig, axes)
     return fig
 
 
 def figure(summary: dict, stems: list[Path]) -> list[Path]:
-    import matplotlib
     import matplotlib.pyplot as plt
 
-    from .figures import paper_rc
+    from . import style
 
     fig = draw(summary)
     out = []
-    with matplotlib.rc_context(paper_rc()):
-        for stem in stems:
-            stem.parent.mkdir(parents=True, exist_ok=True)
-            for suffix in (".pdf", ".png"):
-                p = stem.with_suffix(suffix)
-                fig.savefig(p, dpi=300)
-                out.append(p)
+    for stem in stems:
+        out += style.save(fig, stem)
     plt.close(fig)
     return out
 

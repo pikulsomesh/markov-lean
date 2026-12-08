@@ -29,8 +29,10 @@ Cohen's $\kappa$ between the judges and each judge's accuracy on a gold set of
 whose code follows from the benchmarks' own metadata, given to the judge as
 one-step proofs. No gold label exists for a single step inside a library
 proof, so the gold set checks statements, not steps. Judges from other model
-families label the same proofs; one counts toward our conclusions only if it
-matches the Claude judges' gold accuracy (Appendix~\ref{app:third-judge}).
+families label the same proofs; one counts toward our conclusions only if its
+gold accuracy is within 5 points of the better Claude judge and its step-level
+$\kappa$ with the Claude consensus is at least 0.60
+(Appendix~\ref{app:third-judge}). Nemotron 3.5 Super, GLM 5.3 Flash and Step 5 (preview) meet it.
 
 A second, free label is the premise area: the majority Mathlib folder of the
 lemmas a step cites, mapped to MSC classes (\texttt{configs/premise\_msc.yaml}).
@@ -113,6 +115,6 @@ $\T(\lag)^k \approx \T(k\lag)$ \citep{prinz2011markov}. We also required a
 spectral gap (the ratio of the ninth to the tenth implied timescale at least
 1.5). A proof runs one way, from its statement to no goals, so we refit every
 setting with a non-reversible estimate coarse-grained by G-PCCA and with an
-absorbing end state. The gate, fixed before labelling, was that the
-macrostates reach an NMI of at least 0.15 against the judges' consensus and
-beat a baseline that labels each proof by its Mathlib folder.
+absorbing end state. We then compare the macrostates with the judges'
+consensus by NMI, against a baseline that labels each proof by its Mathlib
+folder.

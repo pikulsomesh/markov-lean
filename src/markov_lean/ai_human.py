@@ -60,6 +60,8 @@ DEFAULT_PAPER = Path("paper/figures")
 SOURCES = ("judge", "premise", "premise_proxy")
 SOURCE_TITLES = {"judge": "judge areas", "premise": "premise areas (exact steps)",
                  "premise_proxy": "premise areas (source proxy)"}
+# the label source under each panel's x axis (short, at the axis label size)
+SOURCE_XLABELS = {"judge": "judge areas", "premise": "premise areas, exact", "premise_proxy": "premise areas, proxy"}
 BINS = [(2, 3), (4, 7), (8, 15), (16, 31), (32, 10 ** 9)]
 BIN_NAMES = ["2-3", "4-7", "8-15", "16-31", "32+"]
 GROUP_ORDER = ("ai", "human", "mixed")
@@ -568,7 +570,7 @@ def figure(rep: dict, cfg: dict):
     GROUP_STYLE = group_style()
     with S.context():
         width = S.TEXT_WIDTH if len(srcs) > 1 else S.COLUMN_WIDTH
-        height = 0.9 + 0.21 * max(len(rep["sources"][s]["projects"]) for s in srcs)
+        height = 1.15 + 0.21 * max(len(rep["sources"][s]["projects"]) for s in srcs)
         fig, axes = plt.subplots(1, len(srcs), figsize=(width, height), layout="constrained", squeeze=False,
                                  sharex=True)
         for k, (ax, s) in enumerate(zip(axes[0], srcs)):
@@ -589,19 +591,21 @@ def figure(rep: dict, cfg: dict):
                 a = comp["length_adjusted"]
                 lo, hi = a["ratio_difference_ci95"]
                 ax.text(0.97, 0.98, f"AI − human\n{a['ratio_difference']:+.3f}\n[{lo:+.3f}, {hi:+.3f}]",
-                        transform=ax.transAxes, fontsize=8, color=S.COLORS["gray_dark"], va="top", ha="right",
+                        transform=ax.transAxes, color=S.COLORS["gray_dark"], va="top", ha="right",
                         bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.0})
             ax.set_yticks(range(len(order)), [names.get(c, c) for c in order])
             ax.invert_yaxis()
-            ax.set_xlabel("Switch rate / shuffle")
-            ax.set_title(SOURCE_TITLES[s], fontsize=9, loc="left")
-            if len(srcs) > 1:
-                S.panel_labels([ax], "ABCDE"[k], x=-0.75 if k == 0 else -0.7, y=1.02)
+            ax.set_xlabel(f"Switch rate / shuffle\n({SOURCE_XLABELS.get(s, s)})", loc="right")
+            ax.tick_params(axis="y", length=0)
         present = {rep["sources"][s]["projects"][c].get("group") for s in srcs for c in rep["sources"][s]["projects"]}
         handles = [plt.Line2D([], [], color=GROUP_STYLE[g]["color"], marker=GROUP_STYLE[g]["marker"],
                               ls=GROUP_STYLE[g]["ls"], lw=1.2, ms=5, label=GROUP_STYLE[g]["label"])
                    for g in GROUP_ORDER if g in present]
         fig.legend(handles=handles, loc="outside lower center", ncols=len(handles), frameon=False)
+        if len(srcs) > 1:
+            from .figures import panel_letters
+
+            panel_letters(fig, axes[0])
     return fig
 
 

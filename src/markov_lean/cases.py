@@ -320,20 +320,29 @@ def area_colors(areas: Sequence[str]) -> dict[str, str]:
     return colors
 
 
+HEAD_CHARS = 8  # tactic names under the cells are cut to this many characters
+
+
 def case_strips(steps: pd.DataFrame, *, max_steps: int | None = None, area_names: dict | None = None,
-                width: float | None = None, row_height: float = 0.62):
-    """One strip per proof: a cell per step coloured by area, the tactic's first word under it.
+                width: float | None = None, row_height: float | None = None):
+    """One strip per proof: a cell per step coloured by area (its code written in the cell), the tactic's first
+    word under it.
 
     ``steps`` is :func:`case_steps` output for the chosen proofs, in the order
     they should appear.  Cells where a confident switch starts are outlined
-    and their tactic is bold.  Unconfident steps are gray with a ``?``.
+    and their tactic is bold.  Unconfident steps are pale or gray with a ``?``.
+    Drawn in inches at print size (``width``, default the text width): every
+    text is at the 9 pt tick size, the tactic names turned upright under their
+    cells so that they never run into each other; ``row_height`` (inches)
+    overrides the computed row height.
     """
-    from matplotlib.patches import Rectangle
+    from matplotlib.patches import Patch, Rectangle
 
-    from .figures import TEXT, TEXT_SECONDARY, TEXT_WIDTH, _new_ax, _themed
+    from .figures import SMALL_PT, TEXT, TEXT_SECONDARY, TEXT_WIDTH, _plt, _themed
 
     @_themed
     def draw():
+        _, plt = _plt()
         ids = list(dict.fromkeys(steps["proof_id"]))
         if not ids:
             raise ValueError("no case-study proofs to draw")
@@ -341,40 +350,47 @@ def case_strips(steps: pd.DataFrame, *, max_steps: int | None = None, area_names
         ncol = max(longest, max_steps or 0)
         colors = area_colors(steps["area"])
         names = area_names or {}
-        w = width or TEXT_WIDTH
-        fig, ax = _new_ax(None, (w, row_height * len(ids) + 0.45))
-        label_w = 2.2  # cell units kept on the left for the theorem name
-        cell, gap = 1.0, 0.08
-        for r, pid in enumerate(ids):
-            g = steps[steps["proof_id"] == pid].sort_values("step")
-            y = -r
-            ax.text(-0.25, y + 0.5, short_name(g["theorem"].iloc[0]), ha="right", va="center",
-                    fontsize="small", color=TEXT)
-            for i, s in enumerate(g.itertuples(index=False)):
-                x = i * cell
-                face = colors.get(s.area, colors[UNCERTAIN])
-                ax.add_patch(Rectangle((x + gap / 2, y + 0.15), cell - gap, 0.7, facecolor=face, lw=0,
-                                       alpha=1.0 if s.confident else 0.35))
-                if s.switch:
-                    ax.add_patch(Rectangle((x + gap / 2, y + 0.15), cell - gap, 0.7, fill=False,
-                                           edgecolor=TEXT, lw=1.0))
-                ax.text(x + cell / 2, y + 0.5, s.area if s.area != UNCERTAIN else "?", ha="center",
-                        va="center", fontsize=5.5, color="white" if s.confident and _dark(face) else TEXT)
-                ax.text(x + cell / 2, y + 0.07, tactic_head(s.tactic), ha="center", va="top", fontsize=4.5,
-                        color=TEXT if s.switch else TEXT_SECONDARY,
-                        fontweight="bold" if s.switch else "normal")
-        ax.set_xlim(-label_w, ncol * cell + 0.1)
-        ax.set_ylim(-len(ids) + 1 - 0.15, 1.0)
-        ax.axis("off")
+        W = width or TEXT_WIDTH
+        name_w = 1.45                      # inches kept on the left for the theorem name
+        cell = min(0.42, (W - name_w - 0.05) / ncol)
+        box_h, gap = 0.26, 0.03
+        heads = [tactic_head(t, HEAD_CHARS) for t in steps["tactic"]]
+        lab_h = 0.1 + max((len(h) for h in heads), default=4) * 0.64 * SMALL_PT / 72   # bold, upright
+        row = row_height or box_h + lab_h + 0.08
         shown = [a for a in colors if a != UNCERTAIN and a in set(steps["area"])]
-        from matplotlib.patches import Patch
-
         handles = [Patch(facecolor=colors[a], lw=0, label=f"{a} {names.get(a, _title(a))}") for a in shown]
         if (steps["area"] == UNCERTAIN).any() or (~steps["confident"]).any():
             handles.append(Patch(facecolor=colors[UNCERTAIN], alpha=0.35, lw=0, label="judges unsure"))
-        ax.legend(handles=handles, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=min(len(handles), 4),
-                  fontsize=5.5, handlelength=1.0, columnspacing=1.0, borderaxespad=0.1, frameon=False)
-        ax.text(ncol * cell, 1.0, "step →", ha="right", va="bottom", fontsize=5, color=TEXT_SECONDARY)
+        ncols_leg = 3
+        legend_h = 0.2 * -(-len(handles) // ncols_leg) + 0.12
+        H = legend_h + row * len(ids) + 0.04
+        fig = plt.figure(figsize=(W, H))
+        ax = fig.add_axes((0, 0, 1, 1))
+        for r, pid in enumerate(ids):
+            g = steps[steps["proof_id"] == pid].sort_values("step")
+            top = H - legend_h - r * row
+            ax.text(name_w - 0.08, top - box_h / 2, short_name(g["theorem"].iloc[0]), ha="right", va="center",
+                    fontsize=SMALL_PT, color=TEXT)
+            for i, s in enumerate(g.itertuples(index=False)):
+                x = name_w + i * cell
+                face = colors.get(s.area, colors[UNCERTAIN])
+                ax.add_patch(Rectangle((x + gap / 2, top - box_h), cell - gap, box_h, facecolor=face, lw=0,
+                                       alpha=1.0 if s.confident else 0.35))
+                if s.switch:
+                    ax.add_patch(Rectangle((x + gap / 2, top - box_h), cell - gap, box_h, fill=False,
+                                           edgecolor=TEXT, lw=1.2))
+                ax.text(x + cell / 2, top - box_h / 2, s.area if s.area != UNCERTAIN else "?", ha="center",
+                        va="center", fontsize=SMALL_PT, color="white" if s.confident and _dark(face) else TEXT)
+                ax.text(x + cell / 2, top - box_h - 0.05, tactic_head(s.tactic, HEAD_CHARS), ha="center", va="top",
+                        rotation=90, fontsize=SMALL_PT, color=TEXT if s.switch else TEXT_SECONDARY,
+                        fontweight="bold" if s.switch else "normal")
+        ax.set_xlim(0, W)
+        ax.set_ylim(0, H)
+        ax.axis("off")
+        ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.0, 1.0), ncol=ncols_leg,
+                  fontsize=SMALL_PT, handlelength=1.0, columnspacing=1.2, borderaxespad=0.1, frameon=False)
+        ax.text(name_w + ncol * cell, H - legend_h + 0.02, "step →", ha="right", va="bottom", fontsize=SMALL_PT,
+                color=TEXT_SECONDARY)
         fig.n_cases = len(ids)
         return fig
 

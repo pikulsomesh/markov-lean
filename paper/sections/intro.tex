@@ -7,12 +7,12 @@ reduce to a counting argument. Neural provers for Lean
 \citep{yang2023leandojo,xin2025deepseekproverv15} have no explicit notion of
 area: they sample tactics from a language model and expand the most likely
 branches. Whether a prover could gain from knowing where a proof is heading
-depends on a prior question that has not been measured: do single formal
+depends on a prior question that has not been measured. Do single formal
 proofs move between areas, and if they do, is the movement ordered?
 
 No Lean source records the area of a goal, so we measure it. Two LLM judges
 label the goal before every step of Mathlib proofs traced by LeanDojo with a
-top-level MSC 2020 code \citep{msc2020}, and we check the judges on benchmark
+top-level MSC 2020 code \citep{msc2020}. We check them on benchmark
 statements whose area the benchmark authors recorded. We then ask whether
 steps in one area come in runs. A plain shuffle of each proof's areas is the
 wrong comparison, because consecutive goals share most of their text and any
@@ -20,25 +20,41 @@ labeller that reads one goal at a time also produces runs. Our main statistic
 therefore compares adjacent steps with steps further apart in the same proof
 whose goals are equally similar.
 
-Proofs are area-coherent, but the effect is modest.
-\resSwitchJudgeHas\% of proofs change area at all. At matched goal
+Our answer is yes for about a third of proofs, and those moves come in runs.
+\resSwitchJudgeHas\% of Mathlib proofs of 8 or more steps change area at
+least once. At matched goal
 similarity, adjacent steps switch area at \resCoherenceWP{}
 [\resCoherenceWPLo, \resCoherenceWPHi] times the rate of far steps of the
 same proof, and calibrating against a goal-only classifier on the same pairs
 leaves \resCoherenceCal{} [\resCoherenceCalLo, \resCoherenceCalHi]. The
 lemmas that steps cite behave differently: their areas switch nearly as often
-as under a shuffle. We read this as a property of the library. Mathlib states
-cross-area facts as lemmas, so a proof crosses fields by citing a bridge lemma
-while its goal stays where it was.
+as under a shuffle. One reading is that Mathlib states cross-area facts as
+lemmas, so a proof crosses fields by citing a bridge lemma while its goal stays
+where it was; premise-label noise alone could also produce the null.
+Research formalizations outside Mathlib also move in runs, under the Claude
+judges and under judges from other model families, and they differ in
+degree: the switch ratio against a shuffle runs from \resPJClaudeCarleson{}
+for Carleson to \resPJClaudeEuler{} for Euler under the Claude judges, and a
+project of mixed AI and human authorship on the Riemann hypothesis is closest
+to a shuffle. Whether AI-written proofs move more than human-written ones is
+a maybe. The length-adjusted difference is \resPJClaudeAIH{}
+[\resPJClaudeAIHLo, \resPJClaudeAIHHi] under the Claude judges, with similar
+intervals under the other judges, but only two AI-written projects enter.
 
-We also report two negative results. Before collecting labels, we tried to
-find areas without them, with a Markov state model (MSM) over goal-state
-embeddings borrowed from molecular simulation
-\citep{prinz2011markov,husic2018markov}, and fixed a pass threshold in
-advance. The model fails it, because goal-state text differs far more between
-proofs than within one. And area priors added to best-first search, built
+The yes rests on the judges' labels. Premise areas, the one label that needs
+no judge, are too noisy to show order even on Mathlib, so we check the judges
+three ways: against benchmark metadata, against judges from three other
+model families, and against the same judges shown each proof in shuffled
+order (Section~\ref{sec:switches}).
+
+Two further analyses bound what areas can do without labels and inside a
+prover. Before collecting labels, we tried to find areas without them, with a
+Markov state model (MSM) over goal-state embeddings borrowed from molecular
+simulation \citep{prinz2011markov,husic2018markov}. Its macrostates agree
+with the judges' areas less than Mathlib's folders do, because goal-state
+text differs far more between proofs than within one. And area priors added to best-first search, built
 either from that model or from a classifier trained on the judges' labels,
-leave the solve rate on miniF2F unchanged.
+change the solve rate on miniF2F by less than this experiment can detect.
 
 \paragraph{Contributions.}
 \begin{itemize}
@@ -48,13 +64,17 @@ leave the solve rate on miniF2F unchanged.
   \citep{zheng2022minif2f,tsoukalas2024putnambench}.
   \item A within-proof, goal-matched switch ratio $\rho_{\mathrm{wp}}$ with a
   stratified permutation null and a calibration against goal-only labellers,
-  which shows that proofs are area-coherent beyond what goal similarity
-  explains and that the lemmas they cite are not.
-  \item The same measurement on four research formalizations, one of them a
-  single-field control, and on AI-written against human-written projects.
-  \item A negative result with its gate fixed in advance: an MSM over
-  goal-state embeddings does not recover areas, across microstate counts,
-  lags, and reversible, non-reversible and absorbing fits.
-  \item A paired test of two area priors in best-first search, which finds no
-  change in solve rate.
+  which shows that the order of a proof's areas goes beyond what goal
+  similarity explains, while the lemmas it cites show no such order.
+  \item The same measurement on four human-written research formalizations,
+  two AI-written ones and one of mixed authorship. Every project keeps its
+  areas in runs (switch ratios \resPJClaudeCarleson{} to \resPJClaudeEuler{}
+  under the Claude judges), with a length-adjusted AI $-$ human difference
+  whose 95\% interval is \resPJClaudeAIHLo{} to \resPJClaudeAIHHi{} under the
+  Claude judges.
+  \item Evidence that an MSM over goal-state embeddings does not recover
+  areas, across microstate counts, lags, and reversible, non-reversible and
+  absorbing fits.
+  \item A paired comparison of two area priors in best-first search, with the
+  smallest change in solve rate the design can resolve.
 \end{itemize}

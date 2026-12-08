@@ -550,14 +550,18 @@ def markdown(S: dict) -> str:
     return "\n".join(L) + "\n"
 
 
+# rows of panel B: the cell definition is in the label, or all three similarity measures (the headline) where the
+# run has them; the structural and goal-change rows and the pilot premise row exist only in cosine cells
 FIG_SETS = [("Consensus, cosine", "consensus", "result"), ("Consensus, Jaccard", "consensus@jaccard", "result"),
-            ("Consensus, all 3", "consensus@all3", "result"), ("Haiku", "haiku", "result"),
-            ("Sonnet", "sonnet", "result"), ("Structural moves", "real_moves:structural", "secondary"),
-            ("Goal change, J<.25", "real_moves:low_jaccard", "secondary"),
-            ("Structural, J<.25", "real_moves:structural_low_jaccard", "secondary"),
-            ("Premise, pilot", "premise_pilot", "control"),
-            ("Premise, LeanDojo", "premise_leandojo", "control"),
-            ("Classifier control", "control:classifier", "control"), ("Tactic control", "control:tactic", "control")]
+            ("Consensus, all 3", "consensus@all3", "result"), ("Haiku", "haiku@all3", "result"),
+            ("Sonnet", "sonnet@all3", "result"), ("Structural, cosine", "real_moves:structural", "secondary"),
+            ("Goal change, cosine", "real_moves:low_jaccard", "secondary"),
+            ("Struct. + change, cos.", "real_moves:structural_low_jaccard", "secondary"),
+            ("Premise, pilot, cosine", "premise_pilot", "control"),
+            ("Premise, LeanDojo", "premise_leandojo@all3", "control"),
+            ("Classifier control", "control:classifier@all3", "control"),
+            ("Tactic control", "control:tactic@all3", "control")]
+HEADLINE = "consensus@all3"
 
 
 def draw(S: dict, null: np.ndarray | None):
@@ -568,8 +572,8 @@ def draw(S: dict, null: np.ndarray | None):
     from . import style
 
     with style.context():
-        fig, ax_d = plt.subplot_mosaic("AB;CB", figsize=(style.TEXT_WIDTH, 4.3), layout="constrained",
-                                       gridspec_kw={"width_ratios": [1.15, 1.0]})
+        fig, ax_d = plt.subplot_mosaic("AC;BC", figsize=(style.TEXT_WIDTH, 4.8), layout="constrained",
+                                       gridspec_kw={"width_ratios": [1.1, 1.0], "height_ratios": [0.9, 1.45]})
         axes = [ax_d["A"], ax_d["B"], ax_d["C"]]
         # A: the review's bins, naive vs matched
         ax = axes[0]
@@ -604,23 +608,24 @@ def draw(S: dict, null: np.ndarray | None):
         ax.set_yticks(y, [lab for lab, _, _ in rows])
         ax.set_ylim(-0.7, len(rows) - 0.3)
         ax.set_xlabel("Matched switch ratio")
-        # C: permutation null
+        # C: matched ratio per Mathlib folder (cosine cells), filled where Holm-adjusted p < 0.05
         ax = axes[2]
-        if null is not None and len(null):
-            sns.histplot(null, ax=ax, color=style.COLORS["gray_light"], edgecolor=style.COLORS["gray"], bins=30,
-                         stat="count", lw=0.5)
-            obs = S["matched"]["consensus"]["ratio_wp"]
-            ax.axvline(obs, color=style.HERO, lw=1.5)
-            top = ax.get_ylim()[1] * 1.25
-            ax.set_ylim(0, top)
-            ax.annotate("observed", (obs, top * 0.97), xytext=(4, 0), textcoords="offset points",
-                        color=style.HERO, fontsize=style.TICK_PT, va="top")
-            ax.annotate(f"null, n={len(null)}", (np.median(null), top * 0.97), ha="center",
-                        color=style.COLORS["gray_dark"], fontsize=style.TICK_PT, va="top")
-            ax.set_xlim(min(obs, null.min()) - 0.03, max(null.max(), 1.0) + 0.03)
-        ax.set_xlabel("Switch ratio, consensus")
-        ax.set_ylabel("Permutations")
-        style.panel_labels(axes, letters="ABC", xs=[-0.2, -0.75, -0.2])
+        folders = [f for f in S.get("folders", []) if f.get("ratio_wp") is not None]
+        y = np.arange(len(folders))[::-1].astype(float)
+        c, mk = style.ROLE["result"]
+        for yy, f in zip(y, folders):
+            ci = f.get("ratio_wp_ci") or [np.nan, np.nan]
+            sig = (f.get("holm") is not None) and f["holm"] < 0.05
+            ax.errorbar(f["ratio_wp"], yy, xerr=[[f["ratio_wp"] - ci[0]], [ci[1] - f["ratio_wp"]]], fmt=mk, ms=4,
+                        color=c, capsize=2, elinewidth=1.0, mew=0.8, mfc=c if sig else "white")
+        ax.axvline(1.0, **style.REFERENCE_LINE)
+        names = [re.sub(r"(?<=[a-z])(?=[A-Z])", " ", f["folder"]).replace("other", "Other folders") for f in folders]
+        ax.set_yticks(y, names)
+        ax.set_ylim(-0.7, len(folders) - 0.3)
+        ax.set_xlabel("Matched ratio, cosine cells")
+        from .figures import panel_letters
+
+        panel_letters(fig, axes, "ABC")
     return fig
 
 
@@ -645,7 +650,7 @@ def redraw(out: str | Path, figures: str | Path | None = None) -> list[Path]:
     """Redraw the figure from a finished run's ``summary.json`` and saved permutation null."""
     out = Path(out)
     S = json.loads((out / "summary.json").read_text())
-    npy = out / "permutation_null_consensus.npy"
+    npy = out / "permutation_null_consensus_all3.npy"  # the headline's null; older runs saved only cosine cells
     return write_figure(S, np.load(npy) if npy.exists() else None, out, Path(figures) if figures else None)
 
 
@@ -733,6 +738,7 @@ def run(labels=DEFAULT_LABELS, steps=DEFAULT_STEPS, premise=DEFAULT_PREMISE, lea
         nulls[key] = nn
         log(f"permutation {key}: null {nn.mean():.3f} obs {obs:.3f} p {p:.4f}")
     np.save(out / "permutation_null_consensus.npy", nulls["consensus"])
+    np.save(out / "permutation_null_consensus_all3.npy", nulls["consensus@all3"])
     save()
 
     # 5. real moves

@@ -1,21 +1,25 @@
-% Written to the iclr-paper-writing skill (skills/iclr-paper-writing); every number is a macro filled by
+% DRAFT for the author to rewrite (research-paper-writing skill); every number is a macro filled by
 % `markov-lean paper`. ICML asks for one paragraph of 4-6 sentences.
-A Lean proof is a sequence of tactic steps, each of which turns one goal
-state into the next, and we ask whether a single proof moves between areas of
-mathematics as it goes. Two LLM judges label the goal before every step of
-\resSwitchJudgeProofs{} Mathlib proofs with a top-level MSC 2020 code, and
-reach \resGoldAccHaiku\% and \resGoldAccSonnet\% accuracy on benchmark
-statements whose area the benchmark authors recorded.
-Proofs are area-coherent, though less than a naive count suggests: adjacent
-steps switch area at \resCoherenceWP{} [\resCoherenceWPLo,
-\resCoherenceWPHi] times the rate of steps further apart in the same proof
-whose goals are equally similar, or \resCoherenceCal{}
-[\resCoherenceCalLo, \resCoherenceCalHi] of the same ratio for a classifier
-that reads one goal at a time, while the lemmas those steps cite switch areas about as
-often as a random order would.
-A label-free Markov state model over goal-state embeddings, tested against a
-threshold fixed before any label was seen, does not recover the areas
-(NMI \resMacroNMI{} against the required 0.15).
-Area priors built from that model or from a goal classifier leave the solve
-rate of best-first search with DeepSeek-Prover-V1.5 on miniF2F unchanged
-(\resSearchGainMiniF{} and \resSearchClassifierGainMiniF).
+A Lean proof is a sequence of tactic steps, and we ask whether a single proof
+moves between areas of mathematics as it goes. Our answer is yes for about a third of proofs of 8 or more
+steps, and those moves come in runs. Two LLM judges label the goals
+of \resSwitchJudgeProofs{} Mathlib proofs step by step with a top-level MSC
+2020 code, reaching \resGoldAccHaiku\% and \resGoldAccSonnet\% accuracy on
+benchmark statements whose area the benchmark authors recorded, and judges
+from other model families agree with them (Fleiss' $\kappa =
+\resThreeFleiss$). Under these labels \resSwitchJudgeHas\% of proofs change
+area, and adjacent steps switch at \resCoherenceWP{} [\resCoherenceWPLo,
+\resCoherenceWPHi] times the rate of equally similar steps further apart in
+the same proof, or \resCoherenceCal{} [\resCoherenceCalLo,
+\resCoherenceCalHi] after calibrating against a classifier that reads one
+goal at a time. Six research formalizations outside Mathlib also move in
+runs, to different degrees (switch ratios against a shuffle from
+\resPJClaudeCarleson{} to \resPJClaudeEuler{} under the Claude judges).
+Whether AI-written proofs move more than human-written ones is a maybe: after
+adjusting for proof length the difference is \resPJClaudeAIH{}
+[\resPJClaudeAIHLo, \resPJClaudeAIHHi] under the Claude judges, with similar intervals under two
+other model families, from only two AI-written projects. The lemmas that steps cite show no
+such order, a label-free Markov state model agrees with the judges' areas
+less than Mathlib's folders do (NMI \resMacroNMI{} against \resFolderNMI),
+and area priors change the miniF2F solve rate of best-first search by
+\resSearchGainMiniF{} and \resSearchClassifierGainMiniF{} points.

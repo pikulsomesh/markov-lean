@@ -26,24 +26,25 @@ similar far steps of the same proof (Figure~\ref{fig:confound}A): 0.94
 bins and 0.86 for identical targets (each permutation $p\le 0.001$). The
 1.07 of Appendix~\ref{app:coherence-robustness} is a comparison artefact; the effect does weaken as goals change
 more. Over all moves the within-proof ratio is 0.83 [0.80, 0.85] in the
-headline cosine cells (pooled across proofs, as in
+cosine cells (pooled across proofs, as in
 Equation~\ref{eq:content-matched}, \resCoherenceCM) and 0.90 [0.87, 0.92] when all three
-similarity measures are matched at once; the stratified null has mean 1.000
-[0.977, 1.022] and no permutation reaches the observed value
+similarity measures are matched at once; the stratified null of the latter
+has mean 1.000 [0.977, 1.024] and no permutation reaches the observed value
 (Figure~\ref{fig:confound}C). Matching covers 45--47\% of adjacent pairs, the
 ones with an equally similar far pair in their own proof.
 
 \paragraph{Calibration against goal-only labellers.}
 Two labellers that see one goal at a time show how far matching itself leaves
 a residue. A linear classifier trained on single goals to predict the judges'
-area (cross-fitted by file, accuracy 74\%) gives a within-proof ratio of 0.98
-[0.95, 1.01], and the true head tactic, a goal-local label, gives 0.98
-[0.98, 0.99]. Pooled matching is not calibrated: the classifier gives 1.09
+area (cross-fitted by file, accuracy 74\%) gives a within-proof ratio of 0.96
+[0.93, 0.99] with all three measures matched (0.98 [0.95, 1.01] in cosine
+cells), and the true head tactic, a goal-local label, gives 0.98
+[0.98, 0.99] in cosine cells. Pooled matching is not calibrated: the classifier gives 1.09
 under it. Dividing the judges' ratio by the classifier's on the same pairs
-gives 0.94 [0.90, 0.98] with all three measures matched (0.84 in the headline
+gives 0.94 [0.90, 0.98] with all three measures matched (0.84 in cosine
 cells); dividing by the tactic's gives 0.91 [0.88, 0.93]. We read this as the
 order effect beyond goal content: about 6--10\% fewer switches than goal
-similarity predicts, against 22\% in the headline.
+similarity predicts, against 22\% for the pooled ratio $\rho_{\mathrm{cm}}$.
 
 \paragraph{Robustness.}
 The ratio holds for each judge alone (Haiku 0.80, Sonnet 0.83; 0.85 and 0.87
@@ -98,8 +99,8 @@ permutation test rejects at 5\% in 14\%, 74\% and 0\% of replicates, so it is
 liberal when labels are a near-deterministic function of the full goal, but
 no labeller without an order effect comes near the judges' 0.90. Where
 $\tau=0.90$, $\rho_{\mathrm{wp}}$ is off by $-0.009$, $-0.042$ and $-0.007$;
-in the headline cosine cells the target labeller is off by $-0.068$. The
-pooled ratio (the earlier headline) is off by $+0.033$, $+0.040$ and
+in cosine cells the target labeller is off by $-0.068$. The
+pooled ratio $\rho_{\mathrm{cm}}$ is off by $+0.033$, $+0.040$ and
 $-0.083$, so its bias changes sign with the labeller, and the plain shuffle
 ratio by $-0.08$ to $-0.31$. Read back through these curves, the judges'
 0.90 corresponds to $\tau=0.905$, 0.934 and 0.903 (0.946 for the noise-free
@@ -120,6 +121,6 @@ $y=x$, dash-dotted line the judges' 0.90. (B) $\rho_{\mathrm{wp}}$ with no
 order effect ($\gamma=0$) and the share of replicates the stratified
 permutation test rejects at 5\%. (C) Bias (mean minus $\tau$) of each
 estimator where $\tau=0.90$: within-proof and pooled matched ratios in the
-all-three and headline cosine cells, and the plain shuffle ratio.}
+all-three and cosine cells, and the plain shuffle ratio.}
 \label{fig:confound-calibration}
 \end{figure*}

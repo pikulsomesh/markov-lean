@@ -22,19 +22,22 @@ same tactic samples at each node, so the comparison between priors is paired.
 An area prior reweights the same candidates by the area each one leads to.
 A goal state $s$ gets a distribution $a(s)$ over $m$ areas, and the target
 for the next step is $g(s) \propto a(s)\,\T_{\mathrm{c}}$, where
-$\T_{\mathrm{c}}$ is a coarse-grained transition matrix between areas. A
+$\T_{\mathrm{c}}$ is a transition matrix between areas. A
 candidate leading to state $s'$ scores $a(s')^{\top} g(s)$, and one that
 closes the goal scores 1. The scores are normalized to a distribution
 $p_{\mathrm{area}}$ and mixed with the language model,
 $\pi = (1-\lambda)\,p_{\mathrm{LM}} + \lambda\,p_{\mathrm{area}}$, with
 $\lambda = 0.3$ fixed before any search run (Algorithm~\ref{alg:search} in
 Appendix~\ref{app:search}). We compare two sources of $a(s)$. The MSM prior
-soft-assigns $s$ to its nearest microstates and pushes the weights through
-the PCCA+ memberships of Section~\ref{sec:msm}. That model puts most steps in
+soft-assigns $s$ to its nearest microstates, pushes the weights through
+the PCCA+ memberships of Section~\ref{sec:msm} and uses the coarse-grained
+matrix of Eq.~\ref{eq:coarse}. That model puts most steps in
 one macrostate, so its $a(s)$ differs little between candidates. The
 classifier prior reads $a(s)$ from a linear classifier trained on the judges'
-consensus step labels, so it tests whether knowing a goal's area, as the
-judges see it, helps search. A third condition keeps the mixing rule and
+consensus step labels, and its $\T_{\mathrm{c}}$ counts moves between the
+labelled areas of consecutive steps in those proofs, with a pseudocount of
+0.5 per cell, normalized by row. It tests whether knowing a goal's area, as
+the judges see it, helps search. A third condition keeps the mixing rule and
 weight with random scores in place of area scores.
 
 \paragraph{Results.}
@@ -43,26 +46,17 @@ On the \resSearchProblemsMiniF{} miniF2F test problems
 and the MSM prior \resSearchAreaMiniF\%, a paired change of
 \resSearchGainMiniF{} [\resSearchGainLoMiniF, \resSearchGainHiMiniF]; random
 scores at the same weight change it by \resSearchRandomGainMiniF{}
-(Table~\ref{tab:search}). The classifier prior solves
+(Table~\ref{tab:search} in Appendix~\ref{app:search}). The classifier prior solves
 \resSearchClassifierMiniF\% of the \resSearchClassifierSharedMiniF{} problems
 it shares with the language model, a change of
 \resSearchClassifierGainMiniF{} [\resSearchClassifierGainLoMiniF,
 \resSearchClassifierGainHiMiniF] (exact McNemar
 $p = \resSearchClassifierGainPMiniF$), and \resSearchClassifierVsRandomMiniF{}
-against random scores. Neither prior changes search at this budget, and the
-classifier prior failed the test we fixed in advance, a gain over the
-language model at Holm-adjusted $p < 0.05$. In an earlier run with 12
+against random scores. Both intervals contain 0, so neither prior changes
+search by more than the experiment resolves at this budget. In an earlier run with 12
 expansions per problem on PutnamBench \citep{tsoukalas2024putnambench}, every
 condition solved the same problems, a floor that cannot separate the priors.
-Areas, as far as these priors carry them, are not a useful search signal for
-this prover on these benchmarks.
+With one seed and 244 problems, the paired design detects changes of about
+6 points or more at 80\% power (Appendix~\ref{app:formal-prior}), so smaller
+gains from areas remain possible for this prover.
 
-\begin{table}[t]
-  \caption{Problems solved (\%) on the miniF2F test set under the same budget,
-  \resSearchSeeds{} seed. Area priors mix their scores with the language
-  model at $\lambda = 0.3$; random scores keeps the mixing rule and weight
-  with random scores in place of the area scores.}
-  \label{tab:search}
-  \centering\small
-  \resultstable{table_search}
-\end{table}

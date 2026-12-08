@@ -678,69 +678,69 @@ def _areas(steps: pd.DataFrame, mask: np.ndarray, values) -> pd.DataFrame:
 
 
 def draw(summary: dict, pairs: pd.DataFrame):
-    """(a) ratio against the within-proof shuffle, with CIs; (b) state change at judge switch and non-switch
-    moves; (c) label agreement against content distance for adjacent and far pairs."""
-    from .figures import TEXT_SECONDARY, TEXT_WIDTH, _plt, color_for, paper_rc
+    """(A) ratio against the within-proof shuffle, with CIs; (B) state change at judge switch and non-switch
+    moves; (C) label agreement against content distance for adjacent and far pairs."""
+    from . import style
+    from .figures import _plt, color_for, panel_letters
 
-    matplotlib, plt = _plt()
+    _, plt = _plt()
     rows = summary["figure_rows"]
-    with matplotlib.rc_context(paper_rc()):
-        fig, (ax, bx, cx) = plt.subplots(1, 3, figsize=(TEXT_WIDTH, 2.4), layout="constrained",
-                                         gridspec_kw={"width_ratios": [1.0, 0.75, 0.75]})
+    marker = {0: "o", 1: "s", 2: "D", 3: "^", None: "v"}   # a marker per colour, for grayscale readers
+    with style.context():
+        fig, (ax, bx, cx) = plt.subplots(1, 3, figsize=(style.TEXT_WIDTH, 2.9), layout="constrained",
+                                         gridspec_kw={"width_ratios": [0.62, 0.8, 0.8]})
         ys = np.arange(len(rows))[::-1]
         for yv, r in zip(ys, rows):
-            c = color_for(r["color"]) if r["color"] is not None else "#9c9c9c"
+            c = color_for(r["color"]) if r["color"] is not None else style.COLORS["gray"]
             lo, hi = r["ci"]
             ax.plot([lo, hi], [yv, yv], color=c, lw=1.6, solid_capstyle="butt")
-            ax.plot([r["ratio"]], [yv], "o", color=c, ms=3.6, mfc="white" if r.get("hollow") else c, mew=1.0)
-        ax.axvline(1.0, color=TEXT_SECONDARY, ls="--", lw=0.8)
-        ax.axvline(rows[0]["ratio"], color=color_for(0), ls=":", lw=0.7)
+            ax.plot([r["ratio"]], [yv], marker.get(r["color"], "o"), color=c, ms=4, mfc="white" if r.get("hollow")
+                    else c, mew=1.0)
+        ax.axvline(1.0, **style.REFERENCE_LINE)
+        ax.axvline(rows[0]["ratio"], color=style.HERO, ls=":", lw=0.8)
         ax.set_yticks(ys, [r["label"] for r in rows])
-        ax.set_xlabel("switch rate / shuffle")
+        ax.set_xlabel("Switch rate / shuffle", loc="right")
         ax.tick_params(axis="y", length=0)
         ax.set_xlim(min(0.55, min(r["ci"][0] for r in rows) - 0.03), 1.03)
-        ax.text(-0.02, 1.02, "a", transform=ax.transAxes, fontweight="bold", va="bottom", ha="right")
 
         p = pairs[pairs.gap == 1]
         bins = np.linspace(-3, 0, 25)
-        for lab, c, v in (("no switch", 1, 0), ("switch", 0, 1)):
+        for lab, c, v, ls in (("no switch", 1, 0, "--"), ("switch", 0, 1, "-")):
             x = np.log10(np.clip(p.loc[p.switch == v, "cos_full"].to_numpy(), 1e-3, 1))
-            bx.hist(x, bins=bins, density=True, histtype="step", color=color_for(c), lw=1.2, label=lab)
+            bx.hist(x, bins=bins, density=True, histtype="step", color=color_for(c), lw=1.2, ls=ls, label=lab)
         au = summary["pairs"]["headline"]
         bx.set_xticks([-3, -2, -1, 0], ["≤0.001", "0.01", "0.1", "1"])
-        bx.set_xlabel("goal change (cos. distance)")
-        bx.set_ylabel("density")
-        bx.legend(loc="upper right", handlelength=1.2, title="judges", title_fontsize=7)
-        bx.text(0.97, 0.60, f"AUROC {au['auroc_within']:.2f}\nwithin proof", transform=bx.transAxes,
-                ha="right", va="top", fontsize=7, color=TEXT_SECONDARY)
-        bx.text(-0.02, 1.02, "b", transform=bx.transAxes, fontweight="bold", va="bottom", ha="right")
+        bx.set_xlabel("Goal change (cos.)")
+        bx.set_ylabel("Density")
+        bx.legend(loc="upper right", handlelength=1.6, title="judges", frameon=False, alignment="left",
+                  borderaxespad=0.1)
+        bx.set_ylim(0, bx.get_ylim()[1] * 1.5)   # room above the histograms for the legend and the AUROC
+        bx.text(0.98, 0.66, f"AUROC {au['auroc_within']:.2f}\nwithin proof", transform=bx.transAxes,
+                ha="right", va="top", color=style.COLORS["gray_dark"])
 
         cur = pd.DataFrame(summary["order_content"]["curve"])
-        for k, c, lab in (("judge", 0, "judges"), ("clf_judge_full", 1, "classifier")):
+        for k, c, mk, lab in (("judge", 0, "o", "judges"), ("clf_judge_full", 1, "s", "classifier")):
             for pr, ls in (("adjacent", "-"), ("far", "--")):
                 g = cur[(cur.labeller == k) & (cur.pairs == pr)].sort_values("d_mid")
-                cx.plot(g.d_mid, g.agree, ls=ls, color=color_for(c), lw=1.1, marker="o", ms=2.0,
+                cx.plot(g.d_mid, g.agree, ls=ls, color=color_for(c), lw=1.1, marker=mk, ms=3,
+                        mfc=color_for(c) if pr == "adjacent" else "white",
                         label=f"{lab}, {'lag 1' if pr == 'adjacent' else 'lag 3+'}")
         cx.set_xscale("log")
-        cx.set_xlabel("pair distance (cos.)")
-        cx.set_ylabel("same area")
-        cx.legend(loc="lower left", handlelength=1.8, fontsize=6, borderaxespad=0.2)
-        cx.text(-0.02, 1.02, "c", transform=cx.transAxes, fontweight="bold", va="bottom", ha="right")
+        cx.set_xlabel("Distance (cos.)")
+        cx.set_ylabel("Same area")
+        fig.legend(*cx.get_legend_handles_labels(), loc="outside lower right", ncols=2, frameon=False,
+                   handlelength=2.2, columnspacing=1.2)
+        panel_letters(fig, [ax, bx, cx])
     return fig
 
 
 def write_figure(summary: dict, pairs: pd.DataFrame, out: Path, figures: Path | None) -> list[Path]:
-    from .figures import save_pdf
+    from . import style
 
     fig = draw(summary, pairs)
-    paths = [save_pdf(fig, out / "context_free.pdf")]
-    from .figures import _plt, paper_rc
-
-    with _plt()[0].rc_context(paper_rc()):
-        fig.savefig(out / "context_free.png", dpi=200)
-    paths.append(out / "context_free.png")
+    paths = style.save(fig, out / "context_free")
     if figures is not None:
-        paths.append(save_pdf(fig, Path(figures) / "context_free.pdf"))
+        paths += style.save(fig, Path(figures) / "context_free", png=False)
     import matplotlib.pyplot as plt
 
     plt.close(fig)
