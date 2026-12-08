@@ -1,0 +1,6138 @@
+{
+ "inputs": {
+  "gold_labels": [
+   "/tmp/work/data/results/gold"
+  ],
+  "gold_csv": "data/gold/msc_gold.csv",
+  "n_boot": 2000,
+  "seed": 0,
+  "coverage": {
+   "claude-haiku-5-5": 546,
+   "claude-sonnet-5-5": 546,
+   "nim/minimaxai/minimax-m3.1-flash": 176,
+   "nim/mistralai/mistral-large-4-1t-a52b": 160,
+   "nim/nvidia/nemotron-3.5-super-vl-120b-a12b": 176,
+   "nim/stepfun-ai/step-5-preview": 176,
+   "nim/z-ai/glm-5.3-flash": 176,
+   "ollama/qwen2.5:7b-instruct@v2": 261
+  }
+ },
+ "sets": {
+  "shared": {
+   "level": "statement",
+   "n_items": 160,
+   "judges": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5",
+    "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nim/z-ai/glm-5.3-flash",
+    "nim/stepfun-ai/step-5-preview",
+    "nim/mistralai/mistral-large-4-1t-a52b",
+    "nim/minimaxai/minimax-m3.1-flash"
+   ],
+   "note": "Every compared judge labelled these problems; the main comparison.",
+   "accuracy": [
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "n": 160,
+     "accuracy": 0.86875,
+     "accuracy_ci": [
+      0.8125,
+      0.91875
+     ],
+     "balanced_accuracy": 0.7858978834077649,
+     "balanced_ci": [
+      0.7286510996169308,
+      0.83285797914207
+     ],
+     "errors": 21,
+     "near_share": 0.6190476190476191
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "n": 160,
+     "accuracy": 0.875,
+     "accuracy_ci": [
+      0.825,
+      0.925
+     ],
+     "balanced_accuracy": 0.8016003627466077,
+     "balanced_ci": [
+      0.7409443146839713,
+      0.8483081228812389
+     ],
+     "errors": 20,
+     "near_share": 0.5
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "n": 160,
+     "accuracy": 0.825,
+     "accuracy_ci": [
+      0.7625,
+      0.88125
+     ],
+     "balanced_accuracy": 0.7240285406293311,
+     "balanced_ci": [
+      0.6356195684885524,
+      0.7951515190904577
+     ],
+     "errors": 28,
+     "near_share": 0.6071428571428571
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "n": 160,
+     "accuracy": 0.89375,
+     "accuracy_ci": [
+      0.84375,
+      0.9375
+     ],
+     "balanced_accuracy": 0.8182670294132744,
+     "balanced_ci": [
+      0.7584052242906731,
+      0.8625104062604062
+     ],
+     "errors": 17,
+     "near_share": 0.5294117647058824
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "n": 160,
+     "accuracy": 0.88125,
+     "accuracy_ci": [
+      0.825,
+      0.925
+     ],
+     "balanced_accuracy": 0.7991761203223654,
+     "balanced_ci": [
+      0.7370272771389259,
+      0.8478403775603325
+     ],
+     "errors": 19,
+     "near_share": 0.5789473684210527
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "n": 160,
+     "accuracy": 0.89375,
+     "accuracy_ci": [
+      0.84375,
+      0.9375
+     ],
+     "balanced_accuracy": 0.8058860770323222,
+     "balanced_ci": [
+      0.7423792759274219,
+      0.8512848137168789
+     ],
+     "errors": 17,
+     "near_share": 0.5882352941176471
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "n": 160,
+     "accuracy": 0.78125,
+     "accuracy_ci": [
+      0.7125,
+      0.84375
+     ],
+     "balanced_accuracy": 0.6755600328525229,
+     "balanced_ci": [
+      0.5891395558928647,
+      0.7487330959400338
+     ],
+     "errors": 35,
+     "near_share": 0.6
+    }
+   ],
+   "per_area": [
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "03",
+     "n_gold": 2,
+     "n_pred": 0,
+     "tpr": 0.0,
+     "tpr_ci": [
+      0.0,
+      0.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": NaN,
+     "precision_ci": [
+      NaN,
+      NaN
+     ],
+     "over": -0.0125,
+     "over_ci": [
+      -0.03125,
+      0.0
+     ]
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "05",
+     "n_gold": 20,
+     "n_pred": 21,
+     "tpr": 0.95,
+     "tpr_ci": [
+      0.8333333333333334,
+      1.0
+     ],
+     "fpr": 0.014285714285714285,
+     "fpr_ci": [
+      0.0,
+      0.0364963503649635
+     ],
+     "precision": 0.9047619047619048,
+     "precision_ci": [
+      0.75,
+      1.0
+     ],
+     "over": 0.00625,
+     "over_ci": [
+      -0.0125,
+      0.03125
+     ]
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "11",
+     "n_gold": 25,
+     "n_pred": 27,
+     "tpr": 0.96,
+     "tpr_ci": [
+      0.8666666666666667,
+      1.0
+     ],
+     "fpr": 0.022222222222222223,
+     "fpr_ci": [
+      0.0,
+      0.050724637681159424
+     ],
+     "precision": 0.8888888888888888,
+     "precision_ci": [
+      0.75,
+      1.0
+     ],
+     "over": 0.0125,
+     "over_ci": [
+      -0.0125,
+      0.0375
+     ]
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "12",
+     "n_gold": 7,
+     "n_pred": 8,
+     "tpr": 0.8571428571428571,
+     "tpr_ci": [
+      0.5,
+      1.0
+     ],
+     "fpr": 0.013071895424836602,
+     "fpr_ci": [
+      0.0,
+      0.033112582781456956
+     ],
+     "precision": 0.75,
+     "precision_ci": [
+      0.4,
+      1.0
+     ],
+     "over": 0.00625,
+     "over_ci": [
+      -0.0125,
+      0.03125
+     ]
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "15",
+     "n_gold": 20,
+     "n_pred": 17,
+     "tpr": 0.8,
+     "tpr_ci": [
+      0.6,
+      0.9565217391304348
+     ],
+     "fpr": 0.007142857142857143,
+     "fpr_ci": [
+      0.0,
+      0.022058823529411766
+     ],
+     "precision": 0.9411764705882353,
+     "precision_ci": [
+      0.8,
+      1.0
+     ],
+     "over": -0.01875,
+     "over_ci": [
+      -0.05,
+      0.00625
+     ]
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "20",
+     "n_gold": 24,
+     "n_pred": 22,
+     "tpr": 0.9166666666666666,
+     "tpr_ci": [
+      0.7857142857142857,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.0125,
+     "over_ci": [
+      -0.03125,
+      0.0
+     ]
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "26",
+     "n_gold": 12,
+     "n_pred": 16,
+     "tpr": 1.0,
+     "tpr_ci": [
+      1.0,
+      1.0
+     ],
+     "fpr": 0.02702702702702703,
+     "fpr_ci": [
+      0.006578947368421052,
+      0.05442176870748299
+     ],
+     "precision": 0.75,
+     "precision_ci": [
+      0.5,
+      0.9444444444444444
+     ],
+     "over": 0.025,
+     "over_ci": [
+      0.00625,
+      0.05
+     ]
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "30",
+     "n_gold": 12,
+     "n_pred": 9,
+     "tpr": 0.75,
+     "tpr_ci": [
+      0.4665384615384618,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.01875,
+     "over_ci": [
+      -0.04375,
+      0.0
+     ]
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "40",
+     "n_gold": 11,
+     "n_pred": 5,
+     "tpr": 0.45454545454545453,
+     "tpr_ci": [
+      0.14285714285714285,
+      0.7777777777777778
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.0375,
+     "over_ci": [
+      -0.06875,
+      -0.0125
+     ]
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "54",
+     "n_gold": 23,
+     "n_pred": 25,
+     "tpr": 0.9565217391304348,
+     "tpr_ci": [
+      0.8571428571428571,
+      1.0
+     ],
+     "fpr": 0.021897810218978103,
+     "fpr_ci": [
+      0.0,
+      0.050359712230215826
+     ],
+     "precision": 0.88,
+     "precision_ci": [
+      0.7272727272727273,
+      1.0
+     ],
+     "over": 0.0125,
+     "over_ci": [
+      -0.0125,
+      0.0375
+     ]
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "60",
+     "n_gold": 4,
+     "n_pred": 4,
+     "tpr": 1.0,
+     "tpr_ci": [
+      1.0,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": 0.0,
+     "over_ci": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "03",
+     "n_gold": 2,
+     "n_pred": 0,
+     "tpr": 0.0,
+     "tpr_ci": [
+      0.0,
+      0.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": NaN,
+     "precision_ci": [
+      NaN,
+      NaN
+     ],
+     "over": -0.0125,
+     "over_ci": [
+      -0.03125,
+      0.0
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "05",
+     "n_gold": 20,
+     "n_pred": 20,
+     "tpr": 0.9,
+     "tpr_ci": [
+      0.75,
+      1.0
+     ],
+     "fpr": 0.014285714285714285,
+     "fpr_ci": [
+      0.0,
+      0.0364963503649635
+     ],
+     "precision": 0.9,
+     "precision_ci": [
+      0.7333333333333333,
+      1.0
+     ],
+     "over": 0.0,
+     "over_ci": [
+      -0.025,
+      0.025
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "11",
+     "n_gold": 25,
+     "n_pred": 27,
+     "tpr": 0.96,
+     "tpr_ci": [
+      0.8666666666666667,
+      1.0
+     ],
+     "fpr": 0.022222222222222223,
+     "fpr_ci": [
+      0.0,
+      0.050724637681159424
+     ],
+     "precision": 0.8888888888888888,
+     "precision_ci": [
+      0.75,
+      1.0
+     ],
+     "over": 0.0125,
+     "over_ci": [
+      -0.0125,
+      0.0375
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "12",
+     "n_gold": 7,
+     "n_pred": 8,
+     "tpr": 0.8571428571428571,
+     "tpr_ci": [
+      0.5,
+      1.0
+     ],
+     "fpr": 0.013071895424836602,
+     "fpr_ci": [
+      0.0,
+      0.033112582781456956
+     ],
+     "precision": 0.75,
+     "precision_ci": [
+      0.4,
+      1.0
+     ],
+     "over": 0.00625,
+     "over_ci": [
+      -0.0125,
+      0.03125
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "15",
+     "n_gold": 20,
+     "n_pred": 16,
+     "tpr": 0.75,
+     "tpr_ci": [
+      0.55,
+      0.9333333333333333
+     ],
+     "fpr": 0.007142857142857143,
+     "fpr_ci": [
+      0.0,
+      0.022058823529411766
+     ],
+     "precision": 0.9375,
+     "precision_ci": [
+      0.7857142857142857,
+      1.0
+     ],
+     "over": -0.025,
+     "over_ci": [
+      -0.05625,
+      0.0
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "20",
+     "n_gold": 24,
+     "n_pred": 22,
+     "tpr": 0.9166666666666666,
+     "tpr_ci": [
+      0.7857142857142857,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.0125,
+     "over_ci": [
+      -0.03125,
+      0.0
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "26",
+     "n_gold": 12,
+     "n_pred": 12,
+     "tpr": 0.8333333333333334,
+     "tpr_ci": [
+      0.5714285714285714,
+      1.0
+     ],
+     "fpr": 0.013513513513513514,
+     "fpr_ci": [
+      0.0,
+      0.033783783783783786
+     ],
+     "precision": 0.8333333333333334,
+     "precision_ci": [
+      0.5714285714285714,
+      1.0
+     ],
+     "over": 0.0,
+     "over_ci": [
+      -0.025,
+      0.025
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "30",
+     "n_gold": 12,
+     "n_pred": 11,
+     "tpr": 0.9166666666666666,
+     "tpr_ci": [
+      0.7142857142857143,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.00625,
+     "over_ci": [
+      -0.01875,
+      0.0
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "40",
+     "n_gold": 11,
+     "n_pred": 10,
+     "tpr": 0.7272727272727273,
+     "tpr_ci": [
+      0.4166666666666667,
+      1.0
+     ],
+     "fpr": 0.013422818791946308,
+     "fpr_ci": [
+      0.0,
+      0.033783783783783786
+     ],
+     "precision": 0.8,
+     "precision_ci": [
+      0.5,
+      1.0
+     ],
+     "over": -0.00625,
+     "over_ci": [
+      -0.03125,
+      0.01875
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "54",
+     "n_gold": 23,
+     "n_pred": 25,
+     "tpr": 0.9565217391304348,
+     "tpr_ci": [
+      0.8571428571428571,
+      1.0
+     ],
+     "fpr": 0.021897810218978103,
+     "fpr_ci": [
+      0.0,
+      0.050359712230215826
+     ],
+     "precision": 0.88,
+     "precision_ci": [
+      0.7272727272727273,
+      1.0
+     ],
+     "over": 0.0125,
+     "over_ci": [
+      -0.0125,
+      0.0375
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "60",
+     "n_gold": 4,
+     "n_pred": 4,
+     "tpr": 1.0,
+     "tpr_ci": [
+      1.0,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": 0.0,
+     "over_ci": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "area": "03",
+     "n_gold": 2,
+     "n_pred": 0,
+     "tpr": 0.0,
+     "tpr_ci": [
+      0.0,
+      0.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": NaN,
+     "precision_ci": [
+      NaN,
+      NaN
+     ],
+     "over": -0.0125,
+     "over_ci": [
+      -0.03125,
+      0.0
+     ]
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "area": "05",
+     "n_gold": 20,
+     "n_pred": 17,
+     "tpr": 0.75,
+     "tpr_ci": [
+      0.5384615384615384,
+      0.9333333333333333
+     ],
+     "fpr": 0.014285714285714285,
+     "fpr_ci": [
+      0.0,
+      0.0364963503649635
+     ],
+     "precision": 0.8823529411764706,
+     "precision_ci": [
+      0.6998913043478262,
+      1.0
+     ],
+     "over": -0.01875,
+     "over_ci": [
+      -0.05625,
+      0.0125
+     ]
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "area": "11",
+     "n_gold": 25,
+     "n_pred": 34,
+     "tpr": 1.0,
+     "tpr_ci": [
+      1.0,
+      1.0
+     ],
+     "fpr": 0.06666666666666667,
+     "fpr_ci": [
+      0.029197080291970802,
+      0.11267605633802817
+     ],
+     "precision": 0.7352941176470589,
+     "precision_ci": [
+      0.5757575757575758,
+      0.8750762195121947
+     ],
+     "over": 0.05625,
+     "over_ci": [
+      0.025,
+      0.09375
+     ]
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "area": "12",
+     "n_gold": 7,
+     "n_pred": 6,
+     "tpr": 0.5714285714285714,
+     "tpr_ci": [
+      0.2,
+      1.0
+     ],
+     "fpr": 0.013071895424836602,
+     "fpr_ci": [
+      0.0,
+      0.03268511351909182
+     ],
+     "precision": 0.6666666666666666,
+     "precision_ci": [
+      0.25,
+      1.0
+     ],
+     "over": -0.00625,
+     "over_ci": [
+      -0.03125,
+      0.01875
+     ]
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "area": "15",
+     "n_gold": 20,
+     "n_pred": 16,
+     "tpr": 0.8,
+     "tpr_ci": [
+      0.6111111111111112,
+      0.9545454545454546
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.025,
+     "over_ci": [
+      -0.05,
+      -0.00625
+     ]
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "area": "20",
+     "n_gold": 24,
+     "n_pred": 20,
+     "tpr": 0.8333333333333334,
+     "tpr_ci": [
+      0.6666666666666666,
+      0.964316502463054
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.025,
+     "over_ci": [
+      -0.05,
+      -0.00625
+     ]
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "area": "26",
+     "n_gold": 12,
+     "n_pred": 16,
+     "tpr": 0.9166666666666666,
+     "tpr_ci": [
+      0.7142857142857143,
+      1.0
+     ],
+     "fpr": 0.033783783783783786,
+     "fpr_ci": [
+      0.006756756756756757,
+      0.06622516556291391
+     ],
+     "precision": 0.6875,
+     "precision_ci": [
+      0.4346273291925468,
+      0.9166666666666666
+     ],
+     "over": 0.025,
+     "over_ci": [
+      -0.00625,
+      0.05625
+     ]
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "area": "30",
+     "n_gold": 12,
+     "n_pred": 9,
+     "tpr": 0.75,
+     "tpr_ci": [
+      0.4665384615384618,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.01875,
+     "over_ci": [
+      -0.04375,
+      0.0
+     ]
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "area": "40",
+     "n_gold": 11,
+     "n_pred": 9,
+     "tpr": 0.6363636363636364,
+     "tpr_ci": [
+      0.3333333333333333,
+      0.923214285714285
+     ],
+     "fpr": 0.013422818791946308,
+     "fpr_ci": [
+      0.0,
+      0.034013605442176874
+     ],
+     "precision": 0.7777777777777778,
+     "precision_ci": [
+      0.44404761904761975,
+      1.0
+     ],
+     "over": -0.0125,
+     "over_ci": [
+      -0.04375,
+      0.01875
+     ]
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "area": "54",
+     "n_gold": 23,
+     "n_pred": 24,
+     "tpr": 0.9565217391304348,
+     "tpr_ci": [
+      0.8571428571428571,
+      1.0
+     ],
+     "fpr": 0.014598540145985401,
+     "fpr_ci": [
+      0.0,
+      0.03676470588235294
+     ],
+     "precision": 0.9166666666666666,
+     "precision_ci": [
+      0.7894736842105263,
+      1.0
+     ],
+     "over": 0.00625,
+     "over_ci": [
+      -0.0125,
+      0.025156249999999148
+     ]
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "area": "60",
+     "n_gold": 4,
+     "n_pred": 3,
+     "tpr": 0.75,
+     "tpr_ci": [
+      0.0,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.00625,
+     "over_ci": [
+      -0.01875,
+      0.0
+     ]
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "area": "03",
+     "n_gold": 2,
+     "n_pred": 0,
+     "tpr": 0.0,
+     "tpr_ci": [
+      0.0,
+      0.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": NaN,
+     "precision_ci": [
+      NaN,
+      NaN
+     ],
+     "over": -0.0125,
+     "over_ci": [
+      -0.03125,
+      0.0
+     ]
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "area": "05",
+     "n_gold": 20,
+     "n_pred": 21,
+     "tpr": 0.95,
+     "tpr_ci": [
+      0.8333333333333334,
+      1.0
+     ],
+     "fpr": 0.014285714285714285,
+     "fpr_ci": [
+      0.0,
+      0.0364963503649635
+     ],
+     "precision": 0.9047619047619048,
+     "precision_ci": [
+      0.75,
+      1.0
+     ],
+     "over": 0.00625,
+     "over_ci": [
+      -0.0125,
+      0.03125
+     ]
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "area": "11",
+     "n_gold": 25,
+     "n_pred": 26,
+     "tpr": 0.96,
+     "tpr_ci": [
+      0.8666666666666667,
+      1.0
+     ],
+     "fpr": 0.014814814814814815,
+     "fpr_ci": [
+      0.0,
+      0.037037037037037035
+     ],
+     "precision": 0.9230769230769231,
+     "precision_ci": [
+      0.8076923076923077,
+      1.0
+     ],
+     "over": 0.00625,
+     "over_ci": [
+      -0.0125,
+      0.025
+     ]
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "area": "12",
+     "n_gold": 7,
+     "n_pred": 8,
+     "tpr": 0.8571428571428571,
+     "tpr_ci": [
+      0.5,
+      1.0
+     ],
+     "fpr": 0.013071895424836602,
+     "fpr_ci": [
+      0.0,
+      0.033112582781456956
+     ],
+     "precision": 0.75,
+     "precision_ci": [
+      0.4,
+      1.0
+     ],
+     "over": 0.00625,
+     "over_ci": [
+      -0.0125,
+      0.03125
+     ]
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "area": "15",
+     "n_gold": 20,
+     "n_pred": 17,
+     "tpr": 0.8,
+     "tpr_ci": [
+      0.6,
+      0.9565217391304348
+     ],
+     "fpr": 0.007142857142857143,
+     "fpr_ci": [
+      0.0,
+      0.022058823529411766
+     ],
+     "precision": 0.9411764705882353,
+     "precision_ci": [
+      0.8,
+      1.0
+     ],
+     "over": -0.01875,
+     "over_ci": [
+      -0.05,
+      0.00625
+     ]
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "area": "20",
+     "n_gold": 24,
+     "n_pred": 22,
+     "tpr": 0.9166666666666666,
+     "tpr_ci": [
+      0.7857142857142857,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.0125,
+     "over_ci": [
+      -0.03125,
+      0.0
+     ]
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "area": "26",
+     "n_gold": 12,
+     "n_pred": 12,
+     "tpr": 0.9166666666666666,
+     "tpr_ci": [
+      0.7142857142857143,
+      1.0
+     ],
+     "fpr": 0.006756756756756757,
+     "fpr_ci": [
+      0.0,
+      0.020833333333333332
+     ],
+     "precision": 0.9166666666666666,
+     "precision_ci": [
+      0.7142857142857143,
+      1.0
+     ],
+     "over": 0.0,
+     "over_ci": [
+      -0.01875,
+      0.01875
+     ]
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "area": "30",
+     "n_gold": 12,
+     "n_pred": 11,
+     "tpr": 0.9166666666666666,
+     "tpr_ci": [
+      0.7142857142857143,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.00625,
+     "over_ci": [
+      -0.01875,
+      0.0
+     ]
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "area": "40",
+     "n_gold": 11,
+     "n_pred": 10,
+     "tpr": 0.7272727272727273,
+     "tpr_ci": [
+      0.4166666666666667,
+      1.0
+     ],
+     "fpr": 0.013422818791946308,
+     "fpr_ci": [
+      0.0,
+      0.034013605442176874
+     ],
+     "precision": 0.8,
+     "precision_ci": [
+      0.5,
+      1.0
+     ],
+     "over": -0.00625,
+     "over_ci": [
+      -0.0375,
+      0.01875
+     ]
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "area": "54",
+     "n_gold": 23,
+     "n_pred": 25,
+     "tpr": 0.9565217391304348,
+     "tpr_ci": [
+      0.8571428571428571,
+      1.0
+     ],
+     "fpr": 0.021897810218978103,
+     "fpr_ci": [
+      0.0,
+      0.050359712230215826
+     ],
+     "precision": 0.88,
+     "precision_ci": [
+      0.7272727272727273,
+      1.0
+     ],
+     "over": 0.0125,
+     "over_ci": [
+      -0.0125,
+      0.0375
+     ]
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "area": "60",
+     "n_gold": 4,
+     "n_pred": 4,
+     "tpr": 1.0,
+     "tpr_ci": [
+      1.0,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": 0.0,
+     "over_ci": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "area": "03",
+     "n_gold": 2,
+     "n_pred": 0,
+     "tpr": 0.0,
+     "tpr_ci": [
+      0.0,
+      0.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": NaN,
+     "precision_ci": [
+      NaN,
+      NaN
+     ],
+     "over": -0.0125,
+     "over_ci": [
+      -0.03125,
+      0.0
+     ]
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "area": "05",
+     "n_gold": 20,
+     "n_pred": 21,
+     "tpr": 0.95,
+     "tpr_ci": [
+      0.8333333333333334,
+      1.0
+     ],
+     "fpr": 0.014285714285714285,
+     "fpr_ci": [
+      0.0,
+      0.0364963503649635
+     ],
+     "precision": 0.9047619047619048,
+     "precision_ci": [
+      0.75,
+      1.0
+     ],
+     "over": 0.00625,
+     "over_ci": [
+      -0.0125,
+      0.03125
+     ]
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "area": "11",
+     "n_gold": 25,
+     "n_pred": 27,
+     "tpr": 1.0,
+     "tpr_ci": [
+      1.0,
+      1.0
+     ],
+     "fpr": 0.014814814814814815,
+     "fpr_ci": [
+      0.0,
+      0.037037037037037035
+     ],
+     "precision": 0.9259259259259259,
+     "precision_ci": [
+      0.8180976430976433,
+      1.0
+     ],
+     "over": 0.0125,
+     "over_ci": [
+      0.0,
+      0.03125
+     ]
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "area": "12",
+     "n_gold": 7,
+     "n_pred": 7,
+     "tpr": 0.8571428571428571,
+     "tpr_ci": [
+      0.5,
+      1.0
+     ],
+     "fpr": 0.006535947712418301,
+     "fpr_ci": [
+      0.0,
+      0.019867549668874173
+     ],
+     "precision": 0.8571428571428571,
+     "precision_ci": [
+      0.5,
+      1.0
+     ],
+     "over": 0.0,
+     "over_ci": [
+      -0.01875,
+      0.01875
+     ]
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "area": "15",
+     "n_gold": 20,
+     "n_pred": 17,
+     "tpr": 0.8,
+     "tpr_ci": [
+      0.6,
+      0.9565217391304348
+     ],
+     "fpr": 0.007142857142857143,
+     "fpr_ci": [
+      0.0,
+      0.022058823529411766
+     ],
+     "precision": 0.9411764705882353,
+     "precision_ci": [
+      0.8,
+      1.0
+     ],
+     "over": -0.01875,
+     "over_ci": [
+      -0.05,
+      0.00625
+     ]
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "area": "20",
+     "n_gold": 24,
+     "n_pred": 22,
+     "tpr": 0.9166666666666666,
+     "tpr_ci": [
+      0.7857142857142857,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.0125,
+     "over_ci": [
+      -0.03125,
+      0.0
+     ]
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "area": "26",
+     "n_gold": 12,
+     "n_pred": 13,
+     "tpr": 0.8333333333333334,
+     "tpr_ci": [
+      0.5714285714285714,
+      1.0
+     ],
+     "fpr": 0.02027027027027027,
+     "fpr_ci": [
+      0.0,
+      0.046357615894039736
+     ],
+     "precision": 0.7692307692307693,
+     "precision_ci": [
+      0.5,
+      1.0
+     ],
+     "over": 0.00625,
+     "over_ci": [
+      -0.01875,
+      0.03140624999999915
+     ]
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "area": "30",
+     "n_gold": 12,
+     "n_pred": 9,
+     "tpr": 0.75,
+     "tpr_ci": [
+      0.4665384615384618,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.01875,
+     "over_ci": [
+      -0.04375,
+      0.0
+     ]
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "area": "40",
+     "n_gold": 11,
+     "n_pred": 11,
+     "tpr": 0.7272727272727273,
+     "tpr_ci": [
+      0.4166666666666667,
+      1.0
+     ],
+     "fpr": 0.020134228187919462,
+     "fpr_ci": [
+      0.0,
+      0.04575915892672854
+     ],
+     "precision": 0.7272727272727273,
+     "precision_ci": [
+      0.42857142857142855,
+      1.0
+     ],
+     "over": 0.0,
+     "over_ci": [
+      -0.03125,
+      0.03125
+     ]
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "area": "54",
+     "n_gold": 23,
+     "n_pred": 25,
+     "tpr": 0.9565217391304348,
+     "tpr_ci": [
+      0.8571428571428571,
+      1.0
+     ],
+     "fpr": 0.021897810218978103,
+     "fpr_ci": [
+      0.0,
+      0.050359712230215826
+     ],
+     "precision": 0.88,
+     "precision_ci": [
+      0.7272727272727273,
+      1.0
+     ],
+     "over": 0.0125,
+     "over_ci": [
+      -0.0125,
+      0.0375
+     ]
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "area": "60",
+     "n_gold": 4,
+     "n_pred": 4,
+     "tpr": 1.0,
+     "tpr_ci": [
+      1.0,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": 0.0,
+     "over_ci": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "area": "03",
+     "n_gold": 2,
+     "n_pred": 0,
+     "tpr": 0.0,
+     "tpr_ci": [
+      0.0,
+      0.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": NaN,
+     "precision_ci": [
+      NaN,
+      NaN
+     ],
+     "over": -0.0125,
+     "over_ci": [
+      -0.03125,
+      0.0
+     ]
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "area": "05",
+     "n_gold": 20,
+     "n_pred": 22,
+     "tpr": 1.0,
+     "tpr_ci": [
+      1.0,
+      1.0
+     ],
+     "fpr": 0.014285714285714285,
+     "fpr_ci": [
+      0.0,
+      0.0364963503649635
+     ],
+     "precision": 0.9090909090909091,
+     "precision_ci": [
+      0.7647058823529411,
+      1.0
+     ],
+     "over": 0.0125,
+     "over_ci": [
+      0.0,
+      0.03125
+     ]
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "area": "11",
+     "n_gold": 25,
+     "n_pred": 28,
+     "tpr": 1.0,
+     "tpr_ci": [
+      1.0,
+      1.0
+     ],
+     "fpr": 0.022222222222222223,
+     "fpr_ci": [
+      0.0,
+      0.04966324812490424
+     ],
+     "precision": 0.8928571428571429,
+     "precision_ci": [
+      0.7619047619047619,
+      1.0
+     ],
+     "over": 0.01875,
+     "over_ci": [
+      0.0,
+      0.04375
+     ]
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "area": "12",
+     "n_gold": 7,
+     "n_pred": 6,
+     "tpr": 0.7142857142857143,
+     "tpr_ci": [
+      0.3333333333333333,
+      1.0
+     ],
+     "fpr": 0.006535947712418301,
+     "fpr_ci": [
+      0.0,
+      0.019867549668874173
+     ],
+     "precision": 0.8333333333333334,
+     "precision_ci": [
+      0.5,
+      1.0
+     ],
+     "over": -0.00625,
+     "over_ci": [
+      -0.03125,
+      0.0125
+     ]
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "area": "15",
+     "n_gold": 20,
+     "n_pred": 17,
+     "tpr": 0.8,
+     "tpr_ci": [
+      0.6,
+      0.9565217391304348
+     ],
+     "fpr": 0.007142857142857143,
+     "fpr_ci": [
+      0.0,
+      0.022058823529411766
+     ],
+     "precision": 0.9411764705882353,
+     "precision_ci": [
+      0.8,
+      1.0
+     ],
+     "over": -0.01875,
+     "over_ci": [
+      -0.05,
+      0.00625
+     ]
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "area": "20",
+     "n_gold": 24,
+     "n_pred": 22,
+     "tpr": 0.9166666666666666,
+     "tpr_ci": [
+      0.7857142857142857,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.0125,
+     "over_ci": [
+      -0.03125,
+      0.0
+     ]
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "area": "26",
+     "n_gold": 12,
+     "n_pred": 10,
+     "tpr": 0.8333333333333334,
+     "tpr_ci": [
+      0.5714285714285714,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.0125,
+     "over_ci": [
+      -0.03125,
+      0.0
+     ]
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "area": "30",
+     "n_gold": 12,
+     "n_pred": 11,
+     "tpr": 0.9166666666666666,
+     "tpr_ci": [
+      0.7142857142857143,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.00625,
+     "over_ci": [
+      -0.01875,
+      0.0
+     ]
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "area": "40",
+     "n_gold": 11,
+     "n_pred": 11,
+     "tpr": 0.7272727272727273,
+     "tpr_ci": [
+      0.4166666666666667,
+      1.0
+     ],
+     "fpr": 0.020134228187919462,
+     "fpr_ci": [
+      0.0,
+      0.04575915892672854
+     ],
+     "precision": 0.7272727272727273,
+     "precision_ci": [
+      0.42857142857142855,
+      1.0
+     ],
+     "over": 0.0,
+     "over_ci": [
+      -0.03125,
+      0.03125
+     ]
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "area": "54",
+     "n_gold": 23,
+     "n_pred": 25,
+     "tpr": 0.9565217391304348,
+     "tpr_ci": [
+      0.8571428571428571,
+      1.0
+     ],
+     "fpr": 0.021897810218978103,
+     "fpr_ci": [
+      0.0,
+      0.050359712230215826
+     ],
+     "precision": 0.88,
+     "precision_ci": [
+      0.7272727272727273,
+      1.0
+     ],
+     "over": 0.0125,
+     "over_ci": [
+      -0.0125,
+      0.0375
+     ]
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "area": "60",
+     "n_gold": 4,
+     "n_pred": 4,
+     "tpr": 1.0,
+     "tpr_ci": [
+      1.0,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": 0.0,
+     "over_ci": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "area": "03",
+     "n_gold": 2,
+     "n_pred": 1,
+     "tpr": 0.0,
+     "tpr_ci": [
+      0.0,
+      0.0
+     ],
+     "fpr": 0.006329113924050633,
+     "fpr_ci": [
+      0.0,
+      0.01948051948051948
+     ],
+     "precision": 0.0,
+     "precision_ci": [
+      0.0,
+      0.0
+     ],
+     "over": -0.00625,
+     "over_ci": [
+      -0.03125,
+      0.0125
+     ]
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "area": "05",
+     "n_gold": 20,
+     "n_pred": 20,
+     "tpr": 0.9,
+     "tpr_ci": [
+      0.75,
+      1.0
+     ],
+     "fpr": 0.014285714285714285,
+     "fpr_ci": [
+      0.0,
+      0.0364963503649635
+     ],
+     "precision": 0.9,
+     "precision_ci": [
+      0.7333333333333333,
+      1.0
+     ],
+     "over": 0.0,
+     "over_ci": [
+      -0.025,
+      0.025
+     ]
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "area": "11",
+     "n_gold": 25,
+     "n_pred": 31,
+     "tpr": 0.96,
+     "tpr_ci": [
+      0.8666666666666667,
+      1.0
+     ],
+     "fpr": 0.05185185185185185,
+     "fpr_ci": [
+      0.015869891263592055,
+      0.09420289855072464
+     ],
+     "precision": 0.7741935483870968,
+     "precision_ci": [
+      0.6127980364656384,
+      0.9130434782608695
+     ],
+     "over": 0.0375,
+     "over_ci": [
+      0.00625,
+      0.075
+     ]
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "area": "12",
+     "n_gold": 7,
+     "n_pred": 8,
+     "tpr": 0.42857142857142855,
+     "tpr_ci": [
+      0.0,
+      0.8333333333333334
+     ],
+     "fpr": 0.032679738562091505,
+     "fpr_ci": [
+      0.006578947368421052,
+      0.06493506493506493
+     ],
+     "precision": 0.375,
+     "precision_ci": [
+      0.0,
+      0.75
+     ],
+     "over": 0.00625,
+     "over_ci": [
+      -0.03125,
+      0.04375
+     ]
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "area": "15",
+     "n_gold": 20,
+     "n_pred": 13,
+     "tpr": 0.65,
+     "tpr_ci": [
+      0.4375,
+      0.8571428571428571
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.04375,
+     "over_ci": [
+      -0.075,
+      -0.0125
+     ]
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "area": "20",
+     "n_gold": 24,
+     "n_pred": 19,
+     "tpr": 0.7916666666666666,
+     "tpr_ci": [
+      0.6086956521739131,
+      0.95
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.03125,
+     "over_ci": [
+      -0.0625,
+      -0.00625
+     ]
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "area": "26",
+     "n_gold": 12,
+     "n_pred": 23,
+     "tpr": 1.0,
+     "tpr_ci": [
+      1.0,
+      1.0
+     ],
+     "fpr": 0.07432432432432433,
+     "fpr_ci": [
+      0.03424657534246575,
+      0.11921812330939272
+     ],
+     "precision": 0.5217391304347826,
+     "precision_ci": [
+      0.3076923076923077,
+      0.7308333333333329
+     ],
+     "over": 0.06875,
+     "over_ci": [
+      0.03125,
+      0.1125
+     ]
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "area": "30",
+     "n_gold": 12,
+     "n_pred": 7,
+     "tpr": 0.5833333333333334,
+     "tpr_ci": [
+      0.2727272727272727,
+      0.875
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.03125,
+     "over_ci": [
+      -0.0625,
+      -0.00625
+     ]
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "area": "40",
+     "n_gold": 11,
+     "n_pred": 5,
+     "tpr": 0.45454545454545453,
+     "tpr_ci": [
+      0.15357142857142905,
+      0.7692307692307693
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.0375,
+     "over_ci": [
+      -0.06875,
+      -0.0125
+     ]
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "area": "54",
+     "n_gold": 23,
+     "n_pred": 24,
+     "tpr": 0.9130434782608695,
+     "tpr_ci": [
+      0.7824879227053143,
+      1.0
+     ],
+     "fpr": 0.021897810218978103,
+     "fpr_ci": [
+      0.0,
+      0.050359712230215826
+     ],
+     "precision": 0.875,
+     "precision_ci": [
+      0.7142857142857143,
+      1.0
+     ],
+     "over": 0.00625,
+     "over_ci": [
+      -0.01875,
+      0.0375
+     ]
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "area": "60",
+     "n_gold": 4,
+     "n_pred": 3,
+     "tpr": 0.75,
+     "tpr_ci": [
+      0.0,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.00625,
+     "over_ci": [
+      -0.01875,
+      0.0
+     ]
+    }
+   ],
+   "overlap": {
+    "judges": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5",
+     "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "nim/z-ai/glm-5.3-flash",
+     "nim/stepfun-ai/step-5-preview",
+     "nim/mistralai/mistral-large-4-1t-a52b",
+     "nim/minimaxai/minimax-m3.1-flash"
+    ],
+    "n_items": 160,
+    "pairs": [
+     {
+      "a": "claude-haiku-5-5",
+      "b": "claude-sonnet-5-5",
+      "a_short": "Haiku",
+      "b_short": "Sonnet",
+      "same_family": true,
+      "both_wrong": 16,
+      "kappa_errors": 0.7482517482517482,
+      "kappa_errors_ci": [
+       0.5740895117029103,
+       0.8903252484850307
+      ],
+      "lift": 6.095238095238095,
+      "lift_ci": [
+       4.4137239650851265,
+       9.33376623376623
+      ],
+      "same_wrong_code": 0.9375,
+      "same_wrong_code_ci": [
+       0.7857142857142857,
+       1.0
+      ]
+     },
+     {
+      "a": "claude-haiku-5-5",
+      "b": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "a_short": "Haiku",
+      "b_short": "Nemotron",
+      "same_family": false,
+      "both_wrong": 16,
+      "kappa_errors": 0.5918367346938778,
+      "kappa_errors_ci": [
+       0.418420887071406,
+       0.7479900786862811
+      ],
+      "lift": 4.35374149659864,
+      "lift_ci": [
+       3.1723873357438923,
+       6.261210571184995
+      ],
+      "same_wrong_code": 0.6875,
+      "same_wrong_code_ci": [
+       0.4375,
+       0.9090909090909091
+      ]
+     },
+     {
+      "a": "claude-haiku-5-5",
+      "b": "nim/z-ai/glm-5.3-flash",
+      "a_short": "Haiku",
+      "b_short": "GLM",
+      "same_family": false,
+      "both_wrong": 15,
+      "kappa_errors": 0.7614610510622435,
+      "kappa_errors_ci": [
+       0.5639480474730506,
+       0.8987341772151897
+      ],
+      "lift": 6.722689075630252,
+      "lift_ci": [
+       4.786324786324786,
+       10.476190476190478
+      ],
+      "same_wrong_code": 0.8666666666666667,
+      "same_wrong_code_ci": [
+       0.6666666666666666,
+       1.0
+      ]
+     },
+     {
+      "a": "claude-haiku-5-5",
+      "b": "nim/stepfun-ai/step-5-preview",
+      "a_short": "Haiku",
+      "b_short": "Step",
+      "same_family": false,
+      "both_wrong": 16,
+      "kappa_errors": 0.771510174937522,
+      "kappa_errors_ci": [
+       0.5834191973969631,
+       0.9029506033182502
+      ],
+      "lift": 6.416040100250627,
+      "lift_ci": [
+       4.606060606060606,
+       9.955555555555556
+      ],
+      "same_wrong_code": 0.75,
+      "same_wrong_code_ci": [
+       0.5294117647058824,
+       0.9411764705882353
+      ]
+     },
+     {
+      "a": "claude-haiku-5-5",
+      "b": "nim/mistralai/mistral-large-4-1t-a52b",
+      "a_short": "Haiku",
+      "b_short": "Mistral",
+      "same_family": false,
+      "both_wrong": 14,
+      "kappa_errors": 0.7018263138278047,
+      "kappa_errors_ci": [
+       0.4942601446283745,
+       0.8607278256031989
+      ],
+      "lift": 6.2745098039215685,
+      "lift_ci": [
+       4.479607142857143,
+       9.698989898989888
+      ],
+      "same_wrong_code": 0.9285714285714286,
+      "same_wrong_code_ci": [
+       0.7647058823529411,
+       1.0
+      ]
+     },
+     {
+      "a": "claude-haiku-5-5",
+      "b": "nim/minimaxai/minimax-m3.1-flash",
+      "a_short": "Haiku",
+      "b_short": "MiniMax",
+      "same_family": false,
+      "both_wrong": 20,
+      "kappa_errors": 0.6582109479305742,
+      "kappa_errors_ci": [
+       0.503576212986773,
+       0.8049493851484476
+      ],
+      "lift": 4.353741496598639,
+      "lift_ci": [
+       3.3333333333333335,
+       6.112179487179482
+      ],
+      "same_wrong_code": 0.7,
+      "same_wrong_code_ci": [
+       0.5,
+       0.8947368421052632
+      ]
+     },
+     {
+      "a": "claude-sonnet-5-5",
+      "b": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "a_short": "Sonnet",
+      "b_short": "Nemotron",
+      "same_family": false,
+      "both_wrong": 15,
+      "kappa_errors": 0.5609756097560975,
+      "kappa_errors_ci": [
+       0.3552238805970154,
+       0.7170595292596714
+      ],
+      "lift": 4.285714285714286,
+      "lift_ci": [
+       3.0649763353617314,
+       6.153846153846153
+      ],
+      "same_wrong_code": 0.8666666666666667,
+      "same_wrong_code_ci": [
+       0.6666666666666666,
+       1.0
+      ]
+     },
+     {
+      "a": "claude-sonnet-5-5",
+      "b": "nim/z-ai/glm-5.3-flash",
+      "a_short": "Sonnet",
+      "b_short": "GLM",
+      "same_family": false,
+      "both_wrong": 17,
+      "kappa_errors": 0.9083969465648852,
+      "kappa_errors_ci": [
+       0.7854226566992524,
+       1.0
+      ],
+      "lift": 8.0,
+      "lift_ci": [
+       5.714285714285714,
+       13.333333333333334
+      ],
+      "same_wrong_code": 0.9411764705882353,
+      "same_wrong_code_ci": [
+       0.8,
+       1.0
+      ]
+     },
+     {
+      "a": "claude-sonnet-5-5",
+      "b": "nim/stepfun-ai/step-5-preview",
+      "a_short": "Sonnet",
+      "b_short": "Step",
+      "same_family": false,
+      "both_wrong": 17,
+      "kappa_errors": 0.8540145985401459,
+      "kappa_errors_ci": [
+       0.7008004467609831,
+       0.9632405213270143
+      ],
+      "lift": 7.157894736842105,
+      "lift_ci": [
+       5.102040816326531,
+       11.360946745562128
+      ],
+      "same_wrong_code": 0.9411764705882353,
+      "same_wrong_code_ci": [
+       0.8,
+       1.0
+      ]
+     },
+     {
+      "a": "claude-sonnet-5-5",
+      "b": "nim/mistralai/mistral-large-4-1t-a52b",
+      "a_short": "Sonnet",
+      "b_short": "Mistral",
+      "same_family": false,
+      "both_wrong": 16,
+      "kappa_errors": 0.8473282442748091,
+      "kappa_errors_ci": [
+       0.6874999999999998,
+       0.9595551061678464
+      ],
+      "lift": 7.529411764705883,
+      "lift_ci": [
+       5.326821810769491,
+       12.121212121212121
+      ],
+      "same_wrong_code": 0.875,
+      "same_wrong_code_ci": [
+       0.6875,
+       1.0
+      ]
+     },
+     {
+      "a": "claude-sonnet-5-5",
+      "b": "nim/minimaxai/minimax-m3.1-flash",
+      "a_short": "Sonnet",
+      "b_short": "MiniMax",
+      "same_family": false,
+      "both_wrong": 18,
+      "kappa_errors": 0.5891891891891892,
+      "kappa_errors_ci": [
+       0.40295810911841906,
+       0.7450526886719355
+      ],
+      "lift": 4.114285714285715,
+      "lift_ci": [
+       3.131877890841813,
+       5.714285714285714
+      ],
+      "same_wrong_code": 0.7777777777777778,
+      "same_wrong_code_ci": [
+       0.5625,
+       0.9523809523809523
+      ]
+     },
+     {
+      "a": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "b": "nim/z-ai/glm-5.3-flash",
+      "a_short": "Nemotron",
+      "b_short": "GLM",
+      "same_family": false,
+      "both_wrong": 14,
+      "kappa_errors": 0.5646606914212551,
+      "kappa_errors_ci": [
+       0.3583667517316807,
+       0.7314552613468415
+      ],
+      "lift": 4.705882352941177,
+      "lift_ci": [
+       3.4085213032581456,
+       6.84522536287242
+      ],
+      "same_wrong_code": 0.9285714285714286,
+      "same_wrong_code_ci": [
+       0.75,
+       1.0
+      ]
+     },
+     {
+      "a": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "b": "nim/stepfun-ai/step-5-preview",
+      "a_short": "Nemotron",
+      "b_short": "Step",
+      "same_family": false,
+      "both_wrong": 16,
+      "kappa_errors": 0.6282527881040894,
+      "kappa_errors_ci": [
+       0.43647741562221437,
+       0.7876947342611534
+      ],
+      "lift": 4.8120300751879705,
+      "lift_ci": [
+       3.4688133285273737,
+       6.9565217391304355
+      ],
+      "same_wrong_code": 0.9375,
+      "same_wrong_code_ci": [
+       0.7857142857142857,
+       1.0
+      ]
+     },
+     {
+      "a": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "b": "nim/mistralai/mistral-large-4-1t-a52b",
+      "a_short": "Nemotron",
+      "b_short": "Mistral",
+      "same_family": false,
+      "both_wrong": 14,
+      "kappa_errors": 0.5646606914212551,
+      "kappa_errors_ci": [
+       0.35559725327371455,
+       0.7154314415917692
+      ],
+      "lift": 4.705882352941177,
+      "lift_ci": [
+       3.368126610231874,
+       6.774114774114765
+      ],
+      "same_wrong_code": 0.8571428571428571,
+      "same_wrong_code_ci": [
+       0.6363636363636364,
+       1.0
+      ]
+     },
+     {
+      "a": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "b": "nim/minimaxai/minimax-m3.1-flash",
+      "a_short": "Nemotron",
+      "b_short": "MiniMax",
+      "same_family": false,
+      "both_wrong": 23,
+      "kappa_errors": 0.665024630541872,
+      "kappa_errors_ci": [
+       0.5158649830172428,
+       0.796908615631925
+      ],
+      "lift": 3.7551020408163267,
+      "lift_ci": [
+       2.9163501216079575,
+       5.079365079365079
+      ],
+      "same_wrong_code": 0.8695652173913043,
+      "same_wrong_code_ci": [
+       0.7142857142857143,
+       1.0
+      ]
+     },
+     {
+      "a": "nim/z-ai/glm-5.3-flash",
+      "b": "nim/stepfun-ai/step-5-preview",
+      "a_short": "GLM",
+      "b_short": "Step",
+      "same_family": false,
+      "both_wrong": 16,
+      "kappa_errors": 0.8748533437622212,
+      "kappa_errors_ci": [
+       0.7167026131532885,
+       0.9708029197080293
+      ],
+      "lift": 7.9256965944272455,
+      "lift_ci": [
+       5.494505494505495,
+       12.307692307692307
+      ],
+      "same_wrong_code": 1.0,
+      "same_wrong_code_ci": [
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "a": "nim/z-ai/glm-5.3-flash",
+      "b": "nim/mistralai/mistral-large-4-1t-a52b",
+      "a_short": "GLM",
+      "b_short": "Mistral",
+      "same_family": false,
+      "both_wrong": 15,
+      "kappa_errors": 0.8683669271904565,
+      "kappa_errors_ci": [
+       0.7157101179593147,
+       0.9679230152365679
+      ],
+      "lift": 8.304498269896195,
+      "lift_ci": [
+       5.818181818181818,
+       13.333333333333334
+      ],
+      "same_wrong_code": 0.9333333333333333,
+      "same_wrong_code_ci": [
+       0.7777777777777778,
+       1.0
+      ]
+     },
+     {
+      "a": "nim/z-ai/glm-5.3-flash",
+      "b": "nim/minimaxai/minimax-m3.1-flash",
+      "a_short": "GLM",
+      "b_short": "MiniMax",
+      "same_family": false,
+      "both_wrong": 16,
+      "kappa_errors": 0.5511921458625527,
+      "kappa_errors_ci": [
+       0.36667866138898886,
+       0.7072201245025004
+      ],
+      "lift": 4.302521008403361,
+      "lift_ci": [
+       3.2323232323232323,
+       6.002777777777762
+      ],
+      "same_wrong_code": 0.75,
+      "same_wrong_code_ci": [
+       0.5,
+       0.9473684210526315
+      ]
+     },
+     {
+      "a": "nim/stepfun-ai/step-5-preview",
+      "b": "nim/mistralai/mistral-large-4-1t-a52b",
+      "a_short": "Step",
+      "b_short": "Mistral",
+      "same_family": false,
+      "both_wrong": 16,
+      "kappa_errors": 0.8748533437622212,
+      "kappa_errors_ci": [
+       0.7226125020018149,
+       0.9714460721759992
+      ],
+      "lift": 7.9256965944272455,
+      "lift_ci": [
+       5.469979296066252,
+       12.451515151515112
+      ],
+      "same_wrong_code": 0.9375,
+      "same_wrong_code_ci": [
+       0.8,
+       1.0
+      ]
+     },
+     {
+      "a": "nim/stepfun-ai/step-5-preview",
+      "b": "nim/minimaxai/minimax-m3.1-flash",
+      "a_short": "Step",
+      "b_short": "MiniMax",
+      "same_family": false,
+      "both_wrong": 17,
+      "kappa_errors": 0.5622435020519836,
+      "kappa_errors_ci": [
+       0.3666666666666667,
+       0.7219993968198809
+      ],
+      "lift": 4.090225563909775,
+      "lift_ci": [
+       3.097582972582972,
+       5.714285714285714
+      ],
+      "same_wrong_code": 0.8235294117647058,
+      "same_wrong_code_ci": [
+       0.6153846153846154,
+       1.0
+      ]
+     },
+     {
+      "a": "nim/mistralai/mistral-large-4-1t-a52b",
+      "b": "nim/minimaxai/minimax-m3.1-flash",
+      "a_short": "Mistral",
+      "b_short": "MiniMax",
+      "same_family": false,
+      "both_wrong": 15,
+      "kappa_errors": 0.5063113604488081,
+      "kappa_errors_ci": [
+       0.3165185721765642,
+       0.6660694392173638
+      ],
+      "lift": 4.033613445378151,
+      "lift_ci": [
+       3.0065359477124183,
+       5.714285714285714
+      ],
+      "same_wrong_code": 0.7333333333333333,
+      "same_wrong_code_ci": [
+       0.5,
+       0.9444444444444444
+      ]
+     }
+    ],
+    "fleiss_kappa_errors": 0.6814625209172506,
+    "fleiss_kappa_errors_ci": [
+     0.5430559558000471,
+     0.7822655853786893
+    ],
+    "n_wrong_observed": [
+     0.7375,
+     0.075,
+     0.04375,
+     0.01875,
+     0.025,
+     0.0125,
+     0.0125,
+     0.075
+    ],
+    "n_wrong_observed_ci": [
+     [
+      0.66875,
+      0.80625
+     ],
+     [
+      0.0375,
+      0.11875
+     ],
+     [
+      0.01875,
+      0.08125
+     ],
+     [
+      0.0,
+      0.04375
+     ],
+     [
+      0.00625,
+      0.05
+     ],
+     [
+      0.0,
+      0.03125
+     ],
+     [
+      0.0,
+      0.03125
+     ],
+     [
+      0.0375,
+      0.11875
+     ]
+    ],
+    "n_wrong_independent": [
+     0.3448880042172968,
+     0.3995774132336677,
+     0.19472996959999206,
+     0.05184606327489019,
+     0.008158830028027295,
+     0.0007600221984088419,
+     3.8855496495962134e-05,
+     8.419512212276457e-07
+    ],
+    "n_wrong_independent_ci": [
+     [
+      0.2272191620044895,
+      0.48320056306610304
+     ],
+     [
+      0.36752558317902984,
+      0.4023061652767181
+     ],
+     [
+      0.11899444732091911,
+      0.2655817764661733
+     ],
+     [
+      0.020681245274970308,
+      0.1026143263067007
+     ],
+     [
+      0.0020988996349368253,
+      0.023514663486771274
+     ],
+     [
+      0.00012490209540724764,
+      0.003220733608572183
+     ],
+     [
+      3.850425513461233e-06,
+      0.0002420841416850686
+     ],
+     [
+      5.228368341922764e-08,
+      7.563234843313687e-06
+     ]
+    ],
+    "all_right": 0.7375,
+    "all_right_independent": 0.3448880042172968,
+    "errors_on_majority_missed": 0.7770700636942676,
+    "errors_on_majority_missed_ci": [
+     0.642820197044335,
+     0.876861592245352
+    ],
+    "errors_total": 157
+   },
+   "flows": [
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "03",
+     "pred": "05",
+     "n": 2
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "05",
+     "pred": "11",
+     "n": 1
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "11",
+     "pred": "12",
+     "n": 1
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "12",
+     "pred": "15",
+     "n": 1
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "12",
+     "n": 1
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "13",
+     "n": 1
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "16",
+     "n": 1
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "46",
+     "n": 1
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "20",
+     "pred": "11",
+     "n": 2
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "30",
+     "pred": "28",
+     "n": 3
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "40",
+     "pred": "26",
+     "n": 3
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "40",
+     "pred": "54",
+     "n": 3
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "54",
+     "pred": "26",
+     "n": 1
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "03",
+     "pred": "05",
+     "n": 2
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "05",
+     "pred": "11",
+     "n": 1
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "05",
+     "pred": "91",
+     "n": 1
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "11",
+     "pred": "12",
+     "n": 1
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "12",
+     "pred": "15",
+     "n": 1
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "12",
+     "n": 1
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "13",
+     "n": 1
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "16",
+     "n": 1
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "46",
+     "n": 1
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "47",
+     "n": 1
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "20",
+     "pred": "11",
+     "n": 2
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "26",
+     "pred": "40",
+     "n": 2
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "30",
+     "pred": "26",
+     "n": 1
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "40",
+     "pred": "54",
+     "n": 3
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "54",
+     "pred": "26",
+     "n": 1
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "gold": "03",
+     "pred": "05",
+     "n": 2
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "gold": "05",
+     "pred": "11",
+     "n": 1
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "gold": "05",
+     "pred": "91",
+     "n": 1
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "gold": "11",
+     "pred": "26",
+     "n": 1
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "gold": "12",
+     "pred": "11",
+     "n": 3
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "gold": "12",
+     "pred": "13",
+     "n": 1
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "gold": "15",
+     "pred": "12",
+     "n": 4
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "gold": "15",
+     "pred": "13",
+     "n": 1
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "gold": "15",
+     "pred": "46",
+     "n": 2
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "gold": "20",
+     "pred": "03",
+     "n": 1
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "gold": "20",
+     "pred": "11",
+     "n": 3
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "gold": "20",
+     "pred": "12",
+     "n": 1
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "gold": "30",
+     "pred": "26",
+     "n": 5
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "gold": "40",
+     "pred": "26",
+     "n": 3
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "gold": "40",
+     "pred": "54",
+     "n": 3
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "gold": "54",
+     "pred": "26",
+     "n": 2
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "gold": "60",
+     "pred": "28",
+     "n": 1
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "gold": "03",
+     "pred": "05",
+     "n": 2
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "gold": "12",
+     "pred": "11",
+     "n": 1
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "gold": "12",
+     "pred": "15",
+     "n": 1
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "gold": "15",
+     "pred": "12",
+     "n": 1
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "gold": "15",
+     "pred": "13",
+     "n": 1
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "gold": "15",
+     "pred": "16",
+     "n": 1
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "gold": "15",
+     "pred": "46",
+     "n": 1
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "gold": "20",
+     "pred": "11",
+     "n": 2
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "gold": "26",
+     "pred": "40",
+     "n": 2
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "gold": "30",
+     "pred": "28",
+     "n": 1
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "gold": "40",
+     "pred": "54",
+     "n": 3
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "gold": "54",
+     "pred": "40",
+     "n": 1
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "gold": "03",
+     "pred": "05",
+     "n": 2
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "gold": "05",
+     "pred": "11",
+     "n": 4
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "gold": "05",
+     "pred": "91",
+     "n": 1
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "gold": "12",
+     "pred": "11",
+     "n": 2
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "gold": "12",
+     "pred": "13",
+     "n": 1
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "gold": "15",
+     "pred": "12",
+     "n": 1
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "gold": "15",
+     "pred": "13",
+     "n": 2
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "gold": "15",
+     "pred": "16",
+     "n": 1
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "gold": "20",
+     "pred": "11",
+     "n": 3
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "gold": "20",
+     "pred": "12",
+     "n": 1
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "gold": "26",
+     "pred": "40",
+     "n": 1
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "gold": "30",
+     "pred": "26",
+     "n": 3
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "gold": "40",
+     "pred": "26",
+     "n": 2
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "gold": "40",
+     "pred": "54",
+     "n": 2
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "gold": "54",
+     "pred": "40",
+     "n": 1
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "gold": "60",
+     "pred": "28",
+     "n": 1
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "gold": "03",
+     "pred": "05",
+     "n": 2
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "gold": "05",
+     "pred": "91",
+     "n": 1
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "gold": "12",
+     "pred": "15",
+     "n": 1
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "gold": "15",
+     "pred": "12",
+     "n": 1
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "gold": "15",
+     "pred": "13",
+     "n": 1
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "gold": "15",
+     "pred": "16",
+     "n": 1
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "gold": "15",
+     "pred": "46",
+     "n": 1
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "gold": "20",
+     "pred": "11",
+     "n": 2
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "gold": "26",
+     "pred": "40",
+     "n": 2
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "gold": "30",
+     "pred": "26",
+     "n": 3
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "gold": "40",
+     "pred": "54",
+     "n": 3
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "gold": "54",
+     "pred": "40",
+     "n": 1
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "gold": "03",
+     "pred": "05",
+     "n": 2
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "gold": "05",
+     "pred": "91",
+     "n": 1
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "gold": "11",
+     "pred": "12",
+     "n": 1
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "gold": "12",
+     "pred": "15",
+     "n": 1
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "gold": "15",
+     "pred": "12",
+     "n": 1
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "gold": "15",
+     "pred": "13",
+     "n": 1
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "gold": "15",
+     "pred": "16",
+     "n": 1
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "gold": "15",
+     "pred": "46",
+     "n": 1
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "gold": "20",
+     "pred": "11",
+     "n": 2
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "gold": "26",
+     "pred": "40",
+     "n": 1
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "gold": "30",
+     "pred": "26",
+     "n": 1
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "gold": "40",
+     "pred": "54",
+     "n": 3
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "gold": "54",
+     "pred": "40",
+     "n": 1
+    }
+   ],
+   "gaps": [
+    {
+     "area": "03",
+     "n_gold": 2,
+     "group_tpr": 0.0,
+     "rest_tpr": 0.0,
+     "diff": 0.0,
+     "diff_ci": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "area": "05",
+     "n_gold": 20,
+     "group_tpr": 0.925,
+     "rest_tpr": 0.9099999999999999,
+     "diff": 0.014999999999999994,
+     "diff_ci": [
+      -0.07144285714285711,
+      0.08003124999999982
+     ]
+    },
+    {
+     "area": "11",
+     "n_gold": 25,
+     "group_tpr": 0.96,
+     "rest_tpr": 0.9840000000000001,
+     "diff": -0.024,
+     "diff_ci": [
+      -0.08,
+      0.0
+     ]
+    },
+    {
+     "area": "12",
+     "n_gold": 7,
+     "group_tpr": 0.8571428571428571,
+     "rest_tpr": 0.6857142857142858,
+     "diff": 0.1714285714285714,
+     "diff_ci": [
+      0.03621212121212134,
+      0.36
+     ]
+    },
+    {
+     "area": "15",
+     "n_gold": 20,
+     "group_tpr": 0.775,
+     "rest_tpr": 0.77,
+     "diff": 0.004999999999999999,
+     "diff_ci": [
+      -0.05000000000000001,
+      0.06666666666666667
+     ]
+    },
+    {
+     "area": "20",
+     "n_gold": 24,
+     "group_tpr": 0.9166666666666666,
+     "rest_tpr": 0.875,
+     "diff": 0.041666666666666664,
+     "diff_ci": [
+      0.0,
+      0.09335294117647049
+     ]
+    },
+    {
+     "area": "26",
+     "n_gold": 12,
+     "group_tpr": 0.9166666666666666,
+     "rest_tpr": 0.8999999999999999,
+     "diff": 0.016666666666666666,
+     "diff_ci": [
+      -0.02307692307692307,
+      0.0818181818181818
+     ]
+    },
+    {
+     "area": "30",
+     "n_gold": 12,
+     "group_tpr": 0.8333333333333334,
+     "rest_tpr": 0.7833333333333332,
+     "diff": 0.04999999999999999,
+     "diff_ci": [
+      0.009090909090909089,
+      0.09999999999999998
+     ]
+    },
+    {
+     "area": "40",
+     "n_gold": 11,
+     "group_tpr": 0.5909090909090909,
+     "rest_tpr": 0.6545454545454544,
+     "diff": -0.06363636363636363,
+     "diff_ci": [
+      -0.19090909090909092,
+      0.07500000000000001
+     ]
+    },
+    {
+     "area": "54",
+     "n_gold": 23,
+     "group_tpr": 0.9565217391304348,
+     "rest_tpr": 0.9478260869565218,
+     "diff": 0.008695652173913042,
+     "diff_ci": [
+      0.0,
+      0.028571428571428564
+     ]
+    },
+    {
+     "area": "60",
+     "n_gold": 4,
+     "group_tpr": 1.0,
+     "rest_tpr": 0.9,
+     "diff": 0.1,
+     "diff_ci": [
+      0.0,
+      0.4
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "id": "proofnet:Axler|exercise_4_4",
+     "gold": "15",
+     "n_wrong": 7,
+     "answers": "Haiku 12, Sonnet 12, Nemotron 12, GLM 12, Step 12, Mistral 12, MiniMax 12",
+     "statement": "p : \u2102[X] \u22a2 p.degree = \u2191(card \u2191(p.rootSet \u2102)) \u2194 Disjoint (card \u2191((derivative p).rootSet \u2102)) (card \u2191(p.rootSet \u2102"
+    },
+    {
+     "id": "proofnet:Dummit-Foote|exercise_1_1_3",
+     "gold": "20",
+     "n_wrong": 7,
+     "answers": "Haiku 11, Sonnet 11, Nemotron 11, GLM 11, Step 11, Mistral 11, MiniMax 11",
+     "statement": "n : \u2124 \u22a2 \u2200 (a b c : \u2124), a + b + c \u2261 a + (b + c) [ZMOD n]"
+    },
+    {
+     "id": "proofnet:Dummit-Foote|exercise_1_1_4",
+     "gold": "20",
+     "n_wrong": 7,
+     "answers": "Haiku 11, Sonnet 11, Nemotron 11, GLM 11, Step 11, Mistral 11, MiniMax 11",
+     "statement": "n : \u2115 \u22a2 \u2200 (a b c : \u2115), \u2191a * \u2191b * \u2191c \u2261 \u2191a * (\u2191b * \u2191c) [ZMOD \u2191n]"
+    },
+    {
+     "id": "proofnet:Herstein|exercise_4_2_5",
+     "gold": "15",
+     "n_wrong": 7,
+     "answers": "Haiku 16, Sonnet 16, Nemotron 16, GLM 16, Step 16, Mistral 16, MiniMax 12",
+     "statement": "R : Type u_1 inst\u271d : Ring R h : \u2200 (x : R), x ^ 3 = x \u22a2 CommRing R"
+    },
+    {
+     "id": "proofnet:Herstein|exercise_4_3_1",
+     "gold": "15",
+     "n_wrong": 7,
+     "answers": "Haiku 13, Sonnet 13, Nemotron 13, GLM 13, Step 13, Mistral 13, MiniMax 13",
+     "statement": "R : Type u_1 inst\u271d : CommRing R a : R \u22a2 \u2203 I, {x \\| x * a = 0} = \u2191I"
+    },
+    {
+     "id": "proofnet:Herstein|exercise_5_2_20",
+     "gold": "12",
+     "n_wrong": 7,
+     "answers": "Haiku 15, Sonnet 15, Nemotron 13, GLM 15, Step 15, Mistral 15, MiniMax 13",
+     "statement": "F : Type u_1 V : Type u_2 \u03b9 : Type u_3 inst\u271d\u00b3 : Infinite F inst\u271d\u00b2 : Field F inst\u271d\u00b9 : AddCommGroup V inst\u271d : Mo"
+    },
+    {
+     "id": "proofnet:Pugh|exercise_2_12a",
+     "gold": "54",
+     "n_wrong": 7,
+     "answers": "Haiku 26, Sonnet 26, Nemotron 40, GLM 40, Step 40, Mistral 40, MiniMax 26",
+     "statement": "f : \u2115 \u2192 \u2115 p : \u2115 \u2192 \u211d a : \u211d hf : Injective f hp : Tendsto p atTop (\ud835\udcdd a) \u22a2 Tendsto (fun n => p (f n)) atTop (\ud835\udcdd a)"
+    },
+    {
+     "id": "proofnet:Rudin|exercise_3_21",
+     "gold": "40",
+     "n_wrong": 7,
+     "answers": "Haiku 54, Sonnet 54, Nemotron 54, GLM 54, Step 54, Mistral 54, MiniMax 54",
+     "statement": "X : Type u_1 inst\u271d\u00b9 : MetricSpace X inst\u271d : CompleteSpace X E : \u2115 \u2192 Set X hE : \u2200 (n : \u2115), E n \u2283 E (n + 1) hE' "
+    }
+   ],
+   "features": [
+    {
+     "feature": "reals",
+     "n_with": 37,
+     "err_with": 0.1583011583011583,
+     "err_without": 0.13472706155632982,
+     "diff": 0.023574096744828466,
+     "diff_ci": [
+      -0.08439177323822086,
+      0.1423007854004317
+     ],
+     "claude_minus_others": -0.02023731048121291,
+     "claude_minus_others_ci": [
+      -0.073935773721606,
+      0.029372436974789928
+     ]
+    },
+    {
+     "feature": "complex",
+     "n_with": 15,
+     "err_with": 0.19047619047619044,
+     "err_without": 0.1349753694581281,
+     "diff": 0.055500821018062335,
+     "diff_ci": [
+      -0.09389479735556192,
+      0.23152938312783777
+     ],
+     "claude_minus_others": -0.018160919540229914,
+     "claude_minus_others_ci": [
+      -0.10217441373763761,
+      0.07133120116514789
+     ]
+    },
+    {
+     "feature": "integers",
+     "n_with": 77,
+     "err_with": 0.1595547309833024,
+     "err_without": 0.12220309810671255,
+     "diff": 0.03735163287658984,
+     "diff_ci": [
+      -0.05664851811527948,
+      0.13417757521301205
+     ],
+     "claude_minus_others": 0.00499139414802062,
+     "claude_minus_others_ci": [
+      -0.0404026530480171,
+      0.04791731047566892
+     ]
+    },
+    {
+     "feature": "finset_sum",
+     "n_with": 28,
+     "err_with": 0.08673469387755102,
+     "err_without": 0.15151515151515152,
+     "diff": -0.0647804576376005,
+     "diff_ci": [
+      -0.16110322917045605,
+      0.06058916506850173
+     ],
+     "claude_minus_others": -0.0055194805194805074,
+     "claude_minus_others_ci": [
+      -0.042116515456989224,
+      0.02786147186147183
+     ]
+    },
+    {
+     "feature": "matrix_linear",
+     "n_with": 16,
+     "err_with": 0.0982142857142857,
+     "err_without": 0.14484126984126983,
+     "diff": -0.04662698412698413,
+     "diff_ci": [
+      -0.16125940749863163,
+      0.09844059131882664
+     ],
+     "claude_minus_others": 0.011805555555555569,
+     "claude_minus_others_ci": [
+      -0.06041527061574573,
+      0.07456268678457698
+     ]
+    },
+    {
+     "feature": "group",
+     "n_with": 29,
+     "err_with": 0.0935960591133005,
+     "err_without": 0.15049073064340238,
+     "diff": -0.05689467153010187,
+     "diff_ci": [
+      -0.15513334755328034,
+      0.047733804934639384
+     ],
+     "claude_minus_others": 0.00797578310081598,
+     "claude_minus_others_ci": [
+      -0.047303526832241934,
+      0.056266821946169776
+     ]
+    },
+    {
+     "feature": "ring_field",
+     "n_with": 15,
+     "err_with": 0.30476190476190473,
+     "err_without": 0.12315270935960589,
+     "diff": 0.18160919540229886,
+     "diff_ci": [
+      -0.016936767594662328,
+      0.4063943758050301
+     ],
+     "claude_minus_others": -0.040229885057471354,
+     "claude_minus_others_ci": [
+      -0.18708529565672416,
+      0.08975754310344819
+     ]
+    },
+    {
+     "feature": "topology",
+     "n_with": 48,
+     "err_with": 0.15773809523809523,
+     "err_without": 0.1326530612244898,
+     "diff": 0.02508503401360543,
+     "diff_ci": [
+      -0.07023400893538193,
+      0.13595475086013586
+     ],
+     "claude_minus_others": 0.0002976190476190327,
+     "claude_minus_others_ci": [
+      -0.040292911305842304,
+      0.04011141636141635
+     ]
+    },
+    {
+     "feature": "limits",
+     "n_with": 29,
+     "err_with": 0.29064039408867,
+     "err_without": 0.10687022900763359,
+     "diff": 0.18377016508103639,
+     "diff_ci": [
+      0.03727290067089993,
+      0.34465553012249667
+     ],
+     "claude_minus_others": -0.004659120821268736,
+     "claude_minus_others_ci": [
+      -0.05829300262149626,
+      0.045947189072189074
+     ]
+    },
+    {
+     "feature": "sets_functions",
+     "n_with": 67,
+     "err_with": 0.11513859275053305,
+     "err_without": 0.15821812596006143,
+     "diff": -0.043079533209528384,
+     "diff_ci": [
+      -0.13198335394763966,
+      0.052939391239667996
+     ],
+     "claude_minus_others": 0.003354196758144759,
+     "claude_minus_others_ci": [
+      -0.03464179610555027,
+      0.046420883680762894
+     ]
+    },
+    {
+     "feature": "long statement",
+     "n_with": 77,
+     "err_with": 0.08163265306122448,
+     "err_without": 0.19449225473321857,
+     "diff": -0.11285960167199409,
+     "diff_ci": [
+      -0.1990847415746873,
+      -0.02230154696131703
+     ],
+     "claude_minus_others": 0.004991394148020661,
+     "claude_minus_others_ci": [
+      -0.036876426610208714,
+      0.05022777729952996
+     ]
+    },
+    {
+     "feature": "source minif2f",
+     "n_with": 12,
+     "err_with": 0.0,
+     "err_without": 0.15154440154440155,
+     "diff": -0.15154440154440155,
+     "diff_ci": [
+      -0.20535714285714285,
+      -0.10546384765431284
+     ],
+     "claude_minus_others": 0.01824324324324325,
+     "claude_minus_others_ci": [
+      -0.005443108750349454,
+      0.04178205300384995
+     ]
+    },
+    {
+     "feature": "source proofnet",
+     "n_with": 105,
+     "err_with": 0.17551020408163265,
+     "err_without": 0.07272727272727272,
+     "diff": 0.10278293135435992,
+     "diff_ci": [
+      0.01563860343904886,
+      0.18221792026007666
+     ],
+     "claude_minus_others": -0.006320346320346296,
+     "claude_minus_others_ci": [
+      -0.047633284862779346,
+      0.03438760525039676
+     ]
+    },
+    {
+     "feature": "source putnam",
+     "n_with": 43,
+     "err_with": 0.09302325581395349,
+     "err_without": 0.1575091575091575,
+     "diff": -0.06448590169520402,
+     "diff_ci": [
+      -0.14918640980452824,
+      0.031394408798381665
+     ],
+     "claude_minus_others": 0.0008149473265752355,
+     "claude_minus_others_ci": [
+      -0.04229854710701483,
+      0.047263126959247635
+     ]
+    }
+   ],
+   "error_kinds": [
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "errors": 21,
+     "private": 2,
+     "shared": 18,
+     "on_contested": 15
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "errors": 20,
+     "private": 1,
+     "shared": 18,
+     "on_contested": 17
+    },
+    {
+     "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "short": "Nemotron",
+     "family": "Nemotron",
+     "errors": 28,
+     "private": 9,
+     "shared": 17,
+     "on_contested": 15
+    },
+    {
+     "judge": "nim/z-ai/glm-5.3-flash",
+     "short": "GLM",
+     "family": "GLM",
+     "errors": 17,
+     "private": 0,
+     "shared": 17,
+     "on_contested": 16
+    },
+    {
+     "judge": "nim/stepfun-ai/step-5-preview",
+     "short": "Step",
+     "family": "Step",
+     "errors": 19,
+     "private": 0,
+     "shared": 18,
+     "on_contested": 16
+    },
+    {
+     "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+     "short": "Mistral",
+     "family": "Mistral",
+     "errors": 17,
+     "private": 0,
+     "shared": 15,
+     "on_contested": 15
+    },
+    {
+     "judge": "nim/minimaxai/minimax-m3.1-flash",
+     "short": "MiniMax",
+     "family": "MiniMax",
+     "errors": 35,
+     "private": 14,
+     "shared": 19,
+     "on_contested": 16
+    }
+   ],
+   "contested": [
+    {
+     "id": "proofnet:Axler|exercise_4_4",
+     "gold": "15",
+     "majority": "12",
+     "votes": 7
+    },
+    {
+     "id": "proofnet:Axler|exercise_6_7",
+     "gold": "15",
+     "majority": "46",
+     "votes": 6
+    },
+    {
+     "id": "proofnet:Dummit-Foote|exercise_1_1_3",
+     "gold": "20",
+     "majority": "11",
+     "votes": 7
+    },
+    {
+     "id": "proofnet:Dummit-Foote|exercise_1_1_4",
+     "gold": "20",
+     "majority": "11",
+     "votes": 7
+    },
+    {
+     "id": "proofnet:Herstein|exercise_4_2_5",
+     "gold": "15",
+     "majority": "16",
+     "votes": 6
+    },
+    {
+     "id": "proofnet:Herstein|exercise_4_3_1",
+     "gold": "15",
+     "majority": "13",
+     "votes": 7
+    },
+    {
+     "id": "proofnet:Herstein|exercise_5_2_20",
+     "gold": "12",
+     "majority": "15",
+     "votes": 5
+    },
+    {
+     "id": "proofnet:Pugh|exercise_2_12a",
+     "gold": "54",
+     "majority": "40",
+     "votes": 4
+    },
+    {
+     "id": "proofnet:Pugh|exercise_3_63a",
+     "gold": "26",
+     "majority": "40",
+     "votes": 5
+    },
+    {
+     "id": "proofnet:Rudin|exercise_3_20",
+     "gold": "40",
+     "majority": "54",
+     "votes": 6
+    },
+    {
+     "id": "proofnet:Rudin|exercise_3_21",
+     "gold": "40",
+     "majority": "54",
+     "votes": 7
+    },
+    {
+     "id": "proofnet:Rudin|exercise_3_22",
+     "gold": "40",
+     "majority": "54",
+     "votes": 7
+    },
+    {
+     "id": "proofnet:Shakarchi|exercise_3_9",
+     "gold": "30",
+     "majority": "26",
+     "votes": 5
+    },
+    {
+     "id": "putnam:putnam_1974_b6",
+     "gold": "03",
+     "majority": "05",
+     "votes": 7
+    },
+    {
+     "id": "putnam:putnam_2013_b3",
+     "gold": "03",
+     "majority": "05",
+     "votes": 7
+    },
+    {
+     "id": "putnam:putnam_2025_a3",
+     "gold": "05",
+     "majority": "91",
+     "votes": 5
+    },
+    {
+     "id": "putnam:putnam_2025_a5",
+     "gold": "05",
+     "majority": "11",
+     "votes": 4
+    }
+   ],
+   "level_agreement": {
+    "claude-haiku-5-5": 0.9596412556053812,
+    "claude-sonnet-5-5": 0.9977578475336323,
+    "nim/minimaxai/minimax-m3.1-flash": 1.0,
+    "nim/mistralai/mistral-large-4-1t-a52b": 1.0,
+    "nim/nvidia/nemotron-3.5-super-vl-120b-a12b": 1.0,
+    "nim/stepfun-ai/step-5-preview": 1.0,
+    "nim/z-ai/glm-5.3-flash": 1.0
+   }
+  },
+  "all strict": {
+   "level": "statement",
+   "n_items": 546,
+   "judges": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "note": "All strict problems, the judges that labelled (almost) all of them.",
+   "accuracy": [
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "n": 546,
+     "accuracy": 0.8882783882783882,
+     "accuracy_ci": [
+      0.8608058608058609,
+      0.9120879120879121
+     ],
+     "balanced_accuracy": 0.8041971853455678,
+     "balanced_ci": [
+      0.728742351547489,
+      0.8715134215151297
+     ],
+     "errors": 61,
+     "near_share": 0.5573770491803278
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "n": 546,
+     "accuracy": 0.8754578754578755,
+     "accuracy_ci": [
+      0.8461538461538461,
+      0.9010989010989011
+     ],
+     "balanced_accuracy": 0.7688251798366004,
+     "balanced_ci": [
+      0.6846518889283986,
+      0.8428732159134346
+     ],
+     "errors": 68,
+     "near_share": 0.4411764705882353
+    }
+   ],
+   "per_area": [
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "03",
+     "n_gold": 4,
+     "n_pred": 2,
+     "tpr": 0.5,
+     "tpr_ci": [
+      0.0,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.003663003663003663,
+     "over_ci": [
+      -0.009157509157509158,
+      0.0
+     ]
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "05",
+     "n_gold": 20,
+     "n_pred": 28,
+     "tpr": 0.95,
+     "tpr_ci": [
+      0.8333333333333334,
+      1.0
+     ],
+     "fpr": 0.017110266159695818,
+     "fpr_ci": [
+      0.007532956685499058,
+      0.02862595419847328
+     ],
+     "precision": 0.6785714285714286,
+     "precision_ci": [
+      0.5,
+      0.848522727272727
+     ],
+     "over": 0.014652014652014652,
+     "over_ci": [
+      0.003663003663003663,
+      0.02564102564102564
+     ]
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "11",
+     "n_gold": 223,
+     "n_pred": 224,
+     "tpr": 0.9596412556053812,
+     "tpr_ci": [
+      0.9308755760368663,
+      0.9836098893775823
+     ],
+     "fpr": 0.030959752321981424,
+     "fpr_ci": [
+      0.013239640183791023,
+      0.049689440993788817
+     ],
+     "precision": 0.9553571428571429,
+     "precision_ci": [
+      0.9279534776499517,
+      0.980102943779128
+     ],
+     "over": 0.0018315018315018315,
+     "over_ci": [
+      -0.01282051282051282,
+      0.016483516483516484
+     ]
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "12",
+     "n_gold": 7,
+     "n_pred": 15,
+     "tpr": 0.8571428571428571,
+     "tpr_ci": [
+      0.5,
+      1.0
+     ],
+     "fpr": 0.016697588126159554,
+     "fpr_ci": [
+      0.007296412740954617,
+      0.027985074626865673
+     ],
+     "precision": 0.4,
+     "precision_ci": [
+      0.14285714285714285,
+      0.6504166666666644
+     ],
+     "over": 0.014652014652014652,
+     "over_ci": [
+      0.003663003663003663,
+      0.027472527472527472
+     ]
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "15",
+     "n_gold": 78,
+     "n_pred": 54,
+     "tpr": 0.6794871794871795,
+     "tpr_ci": [
+      0.573170731707317,
+      0.7763523391812863
+     ],
+     "fpr": 0.002136752136752137,
+     "fpr_ci": [
+      0.0,
+      0.006535947712418301
+     ],
+     "precision": 0.9814814814814815,
+     "precision_ci": [
+      0.9347826086956522,
+      1.0
+     ],
+     "over": -0.04395604395604396,
+     "over_ci": [
+      -0.06227106227106227,
+      -0.027472527472527472
+     ]
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "20",
+     "n_gold": 93,
+     "n_pred": 88,
+     "tpr": 0.9354838709677419,
+     "tpr_ci": [
+      0.8829787234042553,
+      0.9791666666666666
+     ],
+     "fpr": 0.002207505518763797,
+     "fpr_ci": [
+      0.0,
+      0.00683371298405467
+     ],
+     "precision": 0.9886363636363636,
+     "precision_ci": [
+      0.9615384615384616,
+      1.0
+     ],
+     "over": -0.009157509157509158,
+     "over_ci": [
+      -0.020146520146520148,
+      0.0
+     ]
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "26",
+     "n_gold": 13,
+     "n_pred": 22,
+     "tpr": 1.0,
+     "tpr_ci": [
+      1.0,
+      1.0
+     ],
+     "fpr": 0.016885553470919325,
+     "fpr_ci": [
+      0.007407407407407408,
+      0.02830322431073224
+     ],
+     "precision": 0.5909090909090909,
+     "precision_ci": [
+      0.37488425925925944,
+      0.8
+     ],
+     "over": 0.016483516483516484,
+     "over_ci": [
+      0.007326007326007326,
+      0.027472527472527472
+     ]
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "30",
+     "n_gold": 16,
+     "n_pred": 10,
+     "tpr": 0.5625,
+     "tpr_ci": [
+      0.29411764705882354,
+      0.8001923076923066
+     ],
+     "fpr": 0.0018867924528301887,
+     "fpr_ci": [
+      0.0,
+      0.005681818181818182
+     ],
+     "precision": 0.9,
+     "precision_ci": [
+      0.6666666666666666,
+      1.0
+     ],
+     "over": -0.01098901098901099,
+     "over_ci": [
+      -0.02197802197802198,
+      -0.0018315018315018315
+     ]
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "40",
+     "n_gold": 11,
+     "n_pred": 10,
+     "tpr": 0.45454545454545453,
+     "tpr_ci": [
+      0.14285714285714285,
+      0.75
+     ],
+     "fpr": 0.009345794392523364,
+     "fpr_ci": [
+      0.0018726591760299626,
+      0.018726591760299626
+     ],
+     "precision": 0.5,
+     "precision_ci": [
+      0.16666666666666666,
+      0.8333333333333334
+     ],
+     "over": -0.0018315018315018315,
+     "over_ci": [
+      -0.01282051282051282,
+      0.009157509157509158
+     ]
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "54",
+     "n_gold": 76,
+     "n_pred": 75,
+     "tpr": 0.9473684210526315,
+     "tpr_ci": [
+      0.8933333333333333,
+      0.9885057471264368
+     ],
+     "fpr": 0.006382978723404255,
+     "fpr_ci": [
+      0.0,
+      0.014830508474576272
+     ],
+     "precision": 0.96,
+     "precision_ci": [
+      0.9107076226012794,
+      1.0
+     ],
+     "over": -0.0018315018315018315,
+     "over_ci": [
+      -0.01098901098901099,
+      0.007326007326007326
+     ]
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "area": "60",
+     "n_gold": 5,
+     "n_pred": 5,
+     "tpr": 1.0,
+     "tpr_ci": [
+      1.0,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": 0.0,
+     "over_ci": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "03",
+     "n_gold": 4,
+     "n_pred": 1,
+     "tpr": 0.25,
+     "tpr_ci": [
+      0.0,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.005494505494505495,
+     "over_ci": [
+      -0.01282051282051282,
+      0.0
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "05",
+     "n_gold": 20,
+     "n_pred": 29,
+     "tpr": 0.9,
+     "tpr_ci": [
+      0.75,
+      1.0
+     ],
+     "fpr": 0.02091254752851711,
+     "fpr_ci": [
+      0.00946969696969697,
+      0.033089778341275654
+     ],
+     "precision": 0.6206896551724138,
+     "precision_ci": [
+      0.43478260869565216,
+      0.8
+     ],
+     "over": 0.016483516483516484,
+     "over_ci": [
+      0.003663003663003663,
+      0.029304029304029304
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "11",
+     "n_gold": 223,
+     "n_pred": 219,
+     "tpr": 0.9461883408071748,
+     "tpr_ci": [
+      0.9141596916085682,
+      0.9741407059345863
+     ],
+     "fpr": 0.02476780185758514,
+     "fpr_ci": [
+      0.009345068787368667,
+      0.04180401410642048
+     ],
+     "precision": 0.9634703196347032,
+     "precision_ci": [
+      0.9383870597323424,
+      0.9863029265255292
+     ],
+     "over": -0.007326007326007326,
+     "over_ci": [
+      -0.02197802197802198,
+      0.009157509157509158
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "12",
+     "n_gold": 7,
+     "n_pred": 13,
+     "tpr": 0.8571428571428571,
+     "tpr_ci": [
+      0.5,
+      1.0
+     ],
+     "fpr": 0.012987012987012988,
+     "fpr_ci": [
+      0.003738317757009346,
+      0.02247191011235955
+     ],
+     "precision": 0.46153846153846156,
+     "precision_ci": [
+      0.18181818181818182,
+      0.7337499999999977
+     ],
+     "over": 0.01098901098901099,
+     "over_ci": [
+      0.0018315018315018315,
+      0.02197802197802198
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "15",
+     "n_gold": 78,
+     "n_pred": 49,
+     "tpr": 0.6153846153846154,
+     "tpr_ci": [
+      0.507231884057971,
+      0.7228962001853568
+     ],
+     "fpr": 0.002136752136752137,
+     "fpr_ci": [
+      0.0,
+      0.006535947712418301
+     ],
+     "precision": 0.9795918367346939,
+     "precision_ci": [
+      0.9285714285714286,
+      1.0
+     ],
+     "over": -0.05311355311355311,
+     "over_ci": [
+      -0.07142857142857142,
+      -0.034752747252747504
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "20",
+     "n_gold": 93,
+     "n_pred": 90,
+     "tpr": 0.956989247311828,
+     "tpr_ci": [
+      0.9125,
+      0.98989898989899
+     ],
+     "fpr": 0.002207505518763797,
+     "fpr_ci": [
+      0.0,
+      0.00683371298405467
+     ],
+     "precision": 0.9888888888888889,
+     "precision_ci": [
+      0.9626139018691589,
+      1.0
+     ],
+     "over": -0.005494505494505495,
+     "over_ci": [
+      -0.01282051282051282,
+      0.0018315018315018315
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "26",
+     "n_gold": 13,
+     "n_pred": 19,
+     "tpr": 0.7692307692307693,
+     "tpr_ci": [
+      0.5,
+      1.0
+     ],
+     "fpr": 0.016885553470919325,
+     "fpr_ci": [
+      0.007476635514018692,
+      0.02830322431073224
+     ],
+     "precision": 0.5263157894736842,
+     "precision_ci": [
+      0.2857142857142857,
+      0.75
+     ],
+     "over": 0.01098901098901099,
+     "over_ci": [
+      -0.0018315018315018315,
+      0.023809523809523808
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "30",
+     "n_gold": 16,
+     "n_pred": 12,
+     "tpr": 0.6875,
+     "tpr_ci": [
+      0.4375,
+      0.9166666666666666
+     ],
+     "fpr": 0.0018867924528301887,
+     "fpr_ci": [
+      0.0,
+      0.005681818181818182
+     ],
+     "precision": 0.9166666666666666,
+     "precision_ci": [
+      0.7272727272727273,
+      1.0
+     ],
+     "over": -0.007326007326007326,
+     "over_ci": [
+      -0.016483516483516484,
+      0.0
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "40",
+     "n_gold": 11,
+     "n_pred": 17,
+     "tpr": 0.7272727272727273,
+     "tpr_ci": [
+      0.42857142857142855,
+      1.0
+     ],
+     "fpr": 0.016822429906542057,
+     "fpr_ci": [
+      0.0074211502782931356,
+      0.029574861367837338
+     ],
+     "precision": 0.47058823529411764,
+     "precision_ci": [
+      0.23076923076923078,
+      0.7084821428571421
+     ],
+     "over": 0.01098901098901099,
+     "over_ci": [
+      -0.0018315018315018315,
+      0.023809523809523808
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "54",
+     "n_gold": 76,
+     "n_pred": 75,
+     "tpr": 0.9473684210526315,
+     "tpr_ci": [
+      0.8947368421052632,
+      0.9876543209876543
+     ],
+     "fpr": 0.006382978723404255,
+     "fpr_ci": [
+      0.0,
+      0.014830508474576272
+     ],
+     "precision": 0.96,
+     "precision_ci": [
+      0.9104477611940298,
+      1.0
+     ],
+     "over": -0.0018315018315018315,
+     "over_ci": [
+      -0.01098901098901099,
+      0.007326007326007326
+     ]
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "area": "60",
+     "n_gold": 5,
+     "n_pred": 4,
+     "tpr": 0.8,
+     "tpr_ci": [
+      0.3333333333333333,
+      1.0
+     ],
+     "fpr": 0.0,
+     "fpr_ci": [
+      0.0,
+      0.0
+     ],
+     "precision": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "over": -0.0018315018315018315,
+     "over_ci": [
+      -0.005494505494505495,
+      0.0
+     ]
+    }
+   ],
+   "overlap": {
+    "judges": [
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5"
+    ],
+    "n_items": 546,
+    "pairs": [
+     {
+      "a": "claude-haiku-5-5",
+      "b": "claude-sonnet-5-5",
+      "a_short": "Haiku",
+      "b_short": "Sonnet",
+      "same_family": true,
+      "both_wrong": 51,
+      "kappa_errors": 0.7627538704174577,
+      "kappa_errors_ci": [
+       0.6778177801338722,
+       0.8460221180323392
+      ],
+      "lift": 6.713114754098361,
+      "lift_ci": [
+       5.539500609510044,
+       8.293222670579603
+      ],
+      "same_wrong_code": 0.9215686274509803,
+      "same_wrong_code_ci": [
+       0.84,
+       0.9821428571428571
+      ]
+     }
+    ],
+    "fleiss_kappa_errors": 0.7626602912410344,
+    "fleiss_kappa_errors_ci": [
+     0.6742293394647108,
+     0.8438097506301304
+    ],
+    "n_wrong_observed": [
+     0.8571428571428571,
+     0.04945054945054945,
+     0.09340659340659341
+    ],
+    "n_wrong_observed_ci": [
+     [
+      0.8278388278388278,
+      0.8846153846153846
+     ],
+     [
+      0.03296703296703297,
+      0.06776556776556776
+     ],
+     [
+      0.0695970695970696,
+      0.11904761904761904
+     ]
+    ],
+    "n_wrong_independent": [
+     0.7776503106173436,
+     0.2084356425015766,
+     0.013914046881079849
+    ],
+    "n_wrong_independent_ci": [
+     [
+      0.7331027184049161,
+      0.8202700458881778
+     ],
+     [
+      0.17086100712474342,
+      0.24624877564438005
+     ],
+     [
+      0.008793473010505981,
+      0.020649679990339332
+     ]
+    ],
+    "all_right": 0.8571428571428571,
+    "all_right_independent": 0.7776503106173436,
+    "errors_on_majority_missed": 0.7906976744186046,
+    "errors_on_majority_missed_ci": [
+     0.7090627514078842,
+     0.8636454545454545
+    ],
+    "errors_total": 129
+   },
+   "flows": [
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "03",
+     "pred": "05",
+     "n": 2
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "05",
+     "pred": "11",
+     "n": 1
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "11",
+     "pred": "05",
+     "n": 4
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "11",
+     "pred": "12",
+     "n": 1
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "11",
+     "pred": "26",
+     "n": 2
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "11",
+     "pred": "40",
+     "n": 2
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "12",
+     "pred": "15",
+     "n": 1
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "05",
+     "n": 3
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "11",
+     "n": 4
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "12",
+     "n": 8
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "13",
+     "n": 1
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "16",
+     "n": 3
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "20",
+     "n": 1
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "30",
+     "n": 1
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "46",
+     "n": 3
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "47",
+     "n": 1
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "20",
+     "pred": "08",
+     "n": 1
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "20",
+     "pred": "11",
+     "n": 5
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "30",
+     "pred": "26",
+     "n": 1
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "30",
+     "pred": "28",
+     "n": 3
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "30",
+     "pred": "40",
+     "n": 3
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "40",
+     "pred": "26",
+     "n": 3
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "40",
+     "pred": "54",
+     "n": 3
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "54",
+     "pred": "22",
+     "n": 1
+    },
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "gold": "54",
+     "pred": "26",
+     "n": 3
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "03",
+     "pred": "05",
+     "n": 3
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "05",
+     "pred": "11",
+     "n": 1
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "05",
+     "pred": "91",
+     "n": 1
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "11",
+     "pred": "05",
+     "n": 5
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "11",
+     "pred": "12",
+     "n": 1
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "11",
+     "pred": "26",
+     "n": 3
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "11",
+     "pred": "40",
+     "n": 3
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "12",
+     "pred": "15",
+     "n": 1
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "05",
+     "n": 2
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "11",
+     "n": 3
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "12",
+     "n": 6
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "13",
+     "n": 2
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "16",
+     "n": 4
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "20",
+     "n": 1
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "26",
+     "n": 1
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "30",
+     "n": 1
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "46",
+     "n": 4
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "15",
+     "pred": "47",
+     "n": 6
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "20",
+     "pred": "11",
+     "n": 4
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "26",
+     "pred": "40",
+     "n": 3
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "30",
+     "pred": "26",
+     "n": 2
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "30",
+     "pred": "40",
+     "n": 3
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "40",
+     "pred": "54",
+     "n": 3
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "54",
+     "pred": "22",
+     "n": 1
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "54",
+     "pred": "26",
+     "n": 3
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "gold": "60",
+     "pred": "05",
+     "n": 1
+    }
+   ],
+   "gaps": [],
+   "hard": [
+    {
+     "id": "minif2f:numbertheory_nckeqnm1ckpnm1ckm1",
+     "gold": "11",
+     "n_wrong": 2,
+     "answers": "Haiku 05, Sonnet 05",
+     "statement": "n k : \u2115 h\u2080 : 0 < n \u2227 0 < k h\u2081 : k \u2264 n \u22a2 n.choose k = (n - 1).choose k + (n - 1).choose (k - 1)"
+    },
+    {
+     "id": "minif2f:numbertheory_sumkmulnckeqnmul2pownm1",
+     "gold": "11",
+     "n_wrong": 2,
+     "answers": "Haiku 05, Sonnet 05",
+     "statement": "n : \u2115 h\u2080 : 0 < n \u22a2 \u2211 k \u2208 Finset.Icc 1 n, k * n.choose k = n * 2 ^ (n - 1)"
+    },
+    {
+     "id": "proofnet:Artin|exercise_3_2_7",
+     "gold": "15",
+     "n_wrong": 2,
+     "answers": "Haiku 12, Sonnet 12",
+     "statement": "F : Type u_1 inst\u271d\u00b9 : Field F G : Type u_2 inst\u271d : Field G \u03c6 : F \u2192+* G \u22a2 Injective \u21d1\u03c6"
+    },
+    {
+     "id": "proofnet:Axler|exercise_1_2",
+     "gold": "15",
+     "n_wrong": 2,
+     "answers": "Haiku 30, Sonnet 30",
+     "statement": "\u22a2 { re := -1 / 2, im := \u221a3 / 2 } ^ 3 = -1"
+    },
+    {
+     "id": "proofnet:Axler|exercise_4_4",
+     "gold": "15",
+     "n_wrong": 2,
+     "answers": "Haiku 12, Sonnet 12",
+     "statement": "p : \u2102[X] \u22a2 p.degree = \u2191(card \u2191(p.rootSet \u2102)) \u2194 Disjoint (card \u2191((derivative p).rootSet \u2102)) (card \u2191(p.rootSet \u2102"
+    },
+    {
+     "id": "proofnet:Axler|exercise_6_13",
+     "gold": "15",
+     "n_wrong": 2,
+     "answers": "Haiku 46, Sonnet 46",
+     "statement": "V : Type u_1 inst\u271d\u00b9 : NormedAddCommGroup V inst\u271d : InnerProductSpace \u2102 V n : \u2115 e : Fin n \u2192 V he : Orthonormal "
+    },
+    {
+     "id": "proofnet:Axler|exercise_6_2",
+     "gold": "15",
+     "n_wrong": 2,
+     "answers": "Haiku 46, Sonnet 46",
+     "statement": "V : Type u_1 inst\u271d\u00b2 : NormedAddCommGroup V inst\u271d\u00b9 : Module \u2102 V inst\u271d : InnerProductSpace \u2102 V u v : V \u22a2 \u27eau, v\u27eb_"
+    },
+    {
+     "id": "proofnet:Axler|exercise_6_7",
+     "gold": "15",
+     "n_wrong": 2,
+     "answers": "Haiku 46, Sonnet 46",
+     "statement": "V : Type u_1 inst\u271d\u00b9 : NormedAddCommGroup V inst\u271d : InnerProductSpace \u2102 V u v : V \u22a2 \u27eau, v\u27eb_\u2102 = (\u2191\u2016u + v\u2016 ^ 2 - "
+    }
+   ],
+   "features": [
+    {
+     "feature": "reals",
+     "n_with": 82,
+     "err_with": 0.21951219512195122,
+     "err_without": 0.10021551724137931,
+     "diff": 0.11929667788057191,
+     "diff_ci": [
+      0.037542242928582596,
+      0.2022462652494763
+     ]
+    },
+    {
+     "feature": "complex",
+     "n_with": 26,
+     "err_with": 0.36538461538461536,
+     "err_without": 0.10576923076923077,
+     "diff": 0.2596153846153846,
+     "diff_ci": [
+      0.09237779532795747,
+      0.4284236093375197
+     ]
+    },
+    {
+     "feature": "integers",
+     "n_with": 284,
+     "err_with": 0.13028169014084506,
+     "err_without": 0.1049618320610687,
+     "diff": 0.025319858079776367,
+     "diff_ci": [
+      -0.023880650765522395,
+      0.07353554727675317
+     ]
+    },
+    {
+     "feature": "finset_sum",
+     "n_with": 87,
+     "err_with": 0.16666666666666666,
+     "err_without": 0.10893246187363835,
+     "diff": 0.05773420479302831,
+     "diff_ci": [
+      -0.01570210750979957,
+      0.14074808064691757
+     ]
+    },
+    {
+     "feature": "matrix_linear",
+     "n_with": 61,
+     "err_with": 0.19672131147540983,
+     "err_without": 0.10824742268041238,
+     "diff": 0.08847388879499746,
+     "diff_ci": [
+      0.0010258156596075238,
+      0.18189408292413223
+     ]
+    },
+    {
+     "feature": "group",
+     "n_with": 112,
+     "err_with": 0.08482142857142858,
+     "err_without": 0.12672811059907835,
+     "diff": -0.04190668202764977,
+     "diff_ci": [
+      -0.09326286486758922,
+      0.009423657455706466
+     ]
+    },
+    {
+     "feature": "ring_field",
+     "n_with": 29,
+     "err_with": 0.29310344827586204,
+     "err_without": 0.10831721470019343,
+     "diff": 0.18478623357566862,
+     "diff_ci": [
+      0.025457726562025548,
+      0.36761000829928975
+     ]
+    },
+    {
+     "feature": "topology",
+     "n_with": 100,
+     "err_with": 0.155,
+     "err_without": 0.10986547085201794,
+     "diff": 0.045134529147982064,
+     "diff_ci": [
+      -0.026173442218815766,
+      0.11967617096525615
+     ]
+    },
+    {
+     "feature": "limits",
+     "n_with": 40,
+     "err_with": 0.4,
+     "err_without": 0.0958498023715415,
+     "diff": 0.3041501976284585,
+     "diff_ci": [
+      0.17098577070557722,
+      0.46494437149164525
+     ]
+    },
+    {
+     "feature": "sets_functions",
+     "n_with": 181,
+     "err_with": 0.12430939226519337,
+     "err_without": 0.11506849315068493,
+     "diff": 0.009240899114508441,
+     "diff_ci": [
+      -0.050154227542964856,
+      0.06304347125605876
+     ]
+    },
+    {
+     "feature": "long statement",
+     "n_with": 271,
+     "err_with": 0.11808118081180811,
+     "err_without": 0.11818181818181818,
+     "diff": -0.0001006373700100649,
+     "diff_ci": [
+      -0.04942580127995293,
+      0.047312603030110166
+     ]
+    },
+    {
+     "feature": "source minif2f",
+     "n_with": 136,
+     "err_with": 0.014705882352941176,
+     "err_without": 0.1524390243902439,
+     "diff": -0.13773314203730272,
+     "diff_ci": [
+      -0.17518873559574205,
+      -0.09824677472188277
+     ]
+    },
+    {
+     "feature": "source proofnet",
+     "n_with": 282,
+     "err_with": 0.16843971631205673,
+     "err_without": 0.06439393939393939,
+     "diff": 0.10404577691811734,
+     "diff_ci": [
+      0.058275522983787714,
+      0.15259460612738743
+     ]
+    },
+    {
+     "feature": "source putnam",
+     "n_with": 128,
+     "err_with": 0.1171875,
+     "err_without": 0.11842105263157894,
+     "diff": -0.0012335526315789408,
+     "diff_ci": [
+      -0.06021903681545122,
+      0.055320948421202
+     ]
+    }
+   ],
+   "error_kinds": [
+    {
+     "judge": "claude-haiku-5-5",
+     "short": "Haiku",
+     "family": "Claude",
+     "errors": 61,
+     "private": 61,
+     "shared": 51,
+     "on_contested": 47
+    },
+    {
+     "judge": "claude-sonnet-5-5",
+     "short": "Sonnet",
+     "family": "Claude",
+     "errors": 68,
+     "private": 68,
+     "shared": 51,
+     "on_contested": 47
+    }
+   ],
+   "contested": [
+    {
+     "id": "minif2f:numbertheory_nckeqnm1ckpnm1ckm1",
+     "gold": "11",
+     "majority": "05",
+     "votes": 2
+    },
+    {
+     "id": "minif2f:numbertheory_sumkmulnckeqnmul2pownm1",
+     "gold": "11",
+     "majority": "05",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Artin|exercise_3_2_7",
+     "gold": "15",
+     "majority": "12",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Axler|exercise_1_2",
+     "gold": "15",
+     "majority": "30",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Axler|exercise_4_4",
+     "gold": "15",
+     "majority": "12",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Axler|exercise_6_13",
+     "gold": "15",
+     "majority": "46",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Axler|exercise_6_2",
+     "gold": "15",
+     "majority": "46",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Axler|exercise_6_7",
+     "gold": "15",
+     "majority": "46",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Axler|exercise_7_14",
+     "gold": "15",
+     "majority": "47",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Dummit-Foote|exercise_1_1_3",
+     "gold": "20",
+     "majority": "11",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Dummit-Foote|exercise_1_1_4",
+     "gold": "20",
+     "majority": "11",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Dummit-Foote|exercise_3_2_16",
+     "gold": "20",
+     "majority": "11",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Herstein|exercise_2_4_36",
+     "gold": "20",
+     "majority": "11",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Herstein|exercise_4_1_34",
+     "gold": "15",
+     "majority": "20",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Herstein|exercise_4_2_5",
+     "gold": "15",
+     "majority": "16",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Herstein|exercise_4_2_6",
+     "gold": "15",
+     "majority": "16",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Herstein|exercise_4_2_9",
+     "gold": "15",
+     "majority": "11",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Herstein|exercise_4_3_1",
+     "gold": "15",
+     "majority": "13",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Herstein|exercise_4_3_25",
+     "gold": "15",
+     "majority": "16",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Herstein|exercise_4_4_9",
+     "gold": "15",
+     "majority": "11",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Herstein|exercise_4_5_23",
+     "gold": "15",
+     "majority": "12",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Herstein|exercise_4_5_25",
+     "gold": "15",
+     "majority": "12",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Herstein|exercise_4_6_2",
+     "gold": "15",
+     "majority": "12",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Herstein|exercise_4_6_3",
+     "gold": "15",
+     "majority": "12",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Herstein|exercise_5_2_20",
+     "gold": "12",
+     "majority": "15",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Ireland-Rosen|exercise_12_12",
+     "gold": "11",
+     "majority": "12",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Ireland-Rosen|exercise_2_27a",
+     "gold": "11",
+     "majority": "40",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Munkres|exercise_21_6b",
+     "gold": "54",
+     "majority": "26",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Munkres|exercise_25_9",
+     "gold": "54",
+     "majority": "22",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Pugh|exercise_2_12a",
+     "gold": "54",
+     "majority": "26",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Rudin|exercise_3_20",
+     "gold": "40",
+     "majority": "54",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Rudin|exercise_3_21",
+     "gold": "40",
+     "majority": "54",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Rudin|exercise_3_22",
+     "gold": "40",
+     "majority": "54",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Shakarchi|exercise_1_19a",
+     "gold": "30",
+     "majority": "40",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Shakarchi|exercise_1_19b",
+     "gold": "30",
+     "majority": "40",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Shakarchi|exercise_1_19c",
+     "gold": "30",
+     "majority": "40",
+     "votes": 2
+    },
+    {
+     "id": "proofnet:Shakarchi|exercise_2_2",
+     "gold": "30",
+     "majority": "26",
+     "votes": 2
+    },
+    {
+     "id": "putnam:putnam_1974_b6",
+     "gold": "03",
+     "majority": "05",
+     "votes": 2
+    },
+    {
+     "id": "putnam:putnam_1986_a4",
+     "gold": "15",
+     "majority": "05",
+     "votes": 2
+    },
+    {
+     "id": "putnam:putnam_1999_a4",
+     "gold": "11",
+     "majority": "40",
+     "votes": 2
+    },
+    {
+     "id": "putnam:putnam_2004_a3",
+     "gold": "15",
+     "majority": "11",
+     "votes": 2
+    },
+    {
+     "id": "putnam:putnam_2008_b6",
+     "gold": "11",
+     "majority": "05",
+     "votes": 2
+    },
+    {
+     "id": "putnam:putnam_2009_b3",
+     "gold": "11",
+     "majority": "05",
+     "votes": 2
+    },
+    {
+     "id": "putnam:putnam_2013_b3",
+     "gold": "03",
+     "majority": "05",
+     "votes": 2
+    },
+    {
+     "id": "putnam:putnam_2018_a3",
+     "gold": "11",
+     "majority": "26",
+     "votes": 2
+    },
+    {
+     "id": "putnam:putnam_2024_a6",
+     "gold": "15",
+     "majority": "05",
+     "votes": 2
+    },
+    {
+     "id": "putnam:putnam_2025_a5",
+     "gold": "05",
+     "majority": "11",
+     "votes": 2
+    }
+   ]
+  }
+ },
+ "confidence": [
+  {
+   "judge": "claude-haiku-5-5",
+   "short": "Haiku",
+   "n": 546,
+   "auroc": 0.7727902653371641,
+   "conf_right": 0.8313814432989691,
+   "conf_wrong": 0.7172131147540984
+  },
+  {
+   "judge": "claude-sonnet-5-5",
+   "short": "Sonnet",
+   "n": 546,
+   "auroc": 0.8891982525227665,
+   "conf_right": 0.9211924686192469,
+   "conf_wrong": 0.7480882352941177
+  },
+  {
+   "judge": "nim/minimaxai/minimax-m3.1-flash",
+   "short": "MiniMax",
+   "n": 176,
+   "auroc": 0.73948540326571,
+   "conf_right": 0.9494573643410852,
+   "conf_wrong": 0.8580851063829785
+  },
+  {
+   "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+   "short": "Mistral",
+   "n": 160,
+   "auroc": 0.8317564788153022,
+   "conf_right": 0.9495104895104897,
+   "conf_wrong": 0.9129411764705884
+  },
+  {
+   "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "short": "Nemotron",
+   "n": 176,
+   "auroc": 0.673531655225019,
+   "conf_right": 0.9210144927536233,
+   "conf_wrong": 0.8842105263157893
+  },
+  {
+   "judge": "nim/stepfun-ai/step-5-preview",
+   "short": "Step",
+   "n": 176,
+   "auroc": 0.8216894977168949,
+   "conf_right": 0.9277397260273972,
+   "conf_wrong": 0.8599999999999999
+  },
+  {
+   "judge": "nim/z-ai/glm-5.3-flash",
+   "short": "GLM",
+   "n": 176,
+   "auroc": 0.8179685667370397,
+   "conf_right": 0.8942176870748298,
+   "conf_wrong": 0.7413793103448277
+  }
+ ],
+ "expert": {
+  "items_sure": 254,
+  "judges": {
+   "claude-haiku-5-5": {
+    "short": "Haiku",
+    "family": "Claude",
+    "n": 254,
+    "agreement": 0.8149606299212598,
+    "agreement_ci": [
+     0.7637795275590551,
+     0.8622047244094488
+    ]
+   },
+   "claude-sonnet-5-5": {
+    "short": "Sonnet",
+    "family": "Claude",
+    "n": 254,
+    "agreement": 0.8149606299212598,
+    "agreement_ci": [
+     0.7637795275590551,
+     0.8622047244094488
+    ]
+   }
+  },
+  "common": {
+   "n": 254,
+   "judges": {
+    "claude-haiku-5-5": {
+     "short": "Haiku",
+     "agreement": 0.8149606299212598,
+     "agreement_ci": [
+      0.7677165354330708,
+      0.8622047244094488
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "short": "Sonnet",
+     "agreement": 0.8149606299212598,
+     "agreement_ci": [
+      0.7677165354330708,
+      0.8622047244094488
+     ]
+    }
+   }
+  }
+ },
+ "switch_sim": {
+  "base": 0.8965773756456749,
+  "base_ci": [
+   0.874587158734099,
+   0.9175874501902196
+  ],
+  "rows": [
+   {
+    "judge": "claude-haiku-5-5",
+    "short": "Haiku",
+    "error_rate": 0.13125,
+    "step": "0.961 [0.951, 0.976]",
+    "proof": "0.894 [0.890, 0.898]",
+    "uniform": "0.967 [0.957, 0.975]"
+   },
+   {
+    "judge": "claude-sonnet-5-5",
+    "short": "Sonnet",
+    "error_rate": 0.125,
+    "step": "0.965 [0.957, 0.972]",
+    "proof": "0.894 [0.892, 0.896]",
+    "uniform": "0.970 [0.962, 0.978]"
+   },
+   {
+    "judge": "nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "short": "Nemotron",
+    "error_rate": 0.175,
+    "step": "0.971 [0.961, 0.980]",
+    "proof": "0.895 [0.889, 0.902]",
+    "uniform": "0.977 [0.965, 0.985]"
+   },
+   {
+    "judge": "nim/z-ai/glm-5.3-flash",
+    "short": "GLM",
+    "error_rate": 0.10625,
+    "step": "0.960 [0.947, 0.979]",
+    "proof": "0.894 [0.891, 0.898]",
+    "uniform": "0.961 [0.948, 0.970]"
+   },
+   {
+    "judge": "nim/stepfun-ai/step-5-preview",
+    "short": "Step",
+    "error_rate": 0.11875,
+    "step": "0.964 [0.948, 0.972]",
+    "proof": "0.895 [0.892, 0.899]",
+    "uniform": "0.970 [0.961, 0.974]"
+   },
+   {
+    "judge": "nim/mistralai/mistral-large-4-1t-a52b",
+    "short": "Mistral",
+    "error_rate": 0.10625,
+    "step": "0.961 [0.955, 0.970]",
+    "proof": "0.896 [0.892, 0.899]",
+    "uniform": "0.966 [0.946, 0.978]"
+   },
+   {
+    "judge": "nim/minimaxai/minimax-m3.1-flash",
+    "short": "MiniMax",
+    "error_rate": 0.21875,
+    "step": "0.972 [0.963, 0.980]",
+    "proof": "0.893 [0.885, 0.902]",
+    "uniform": "0.981 [0.966, 0.988]"
+   }
+  ]
+ },
+ "seconds": 63.32173180580139
+}

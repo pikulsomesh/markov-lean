@@ -41,8 +41,8 @@ import json
 import re
 import sys
 import time
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Sequence
 
 import numpy as np
 import pandas as pd
@@ -75,6 +75,7 @@ VENDOR_FAMILY = {"meta": "Llama", "qwen": "Qwen", "deepseek-ai": "DeepSeek", "nv
                  "openai": "GPT-OSS", "mistralai": "Mistral", "z-ai": "GLM", "stepfun-ai": "Step",
                  "minimaxai": "MiniMax"}
 LEVELS = {-1: "statement", 0: "goal"}
+PREVIEW = Path(DEFAULT_OUT) / "preview"   # grayscale and deuteranopia previews of the figures
 
 # coarse neighbourhoods of MSC top-level classes, for "near" vs "far" errors (MSC 2020's own grouping of the
 # classes into foundations, discrete, algebra, analysis, geometry and topology, applied)
@@ -468,7 +469,7 @@ def expert_steps(items_csv: str | Path, label_paths: Sequence[str | Path], W_see
         return None
     lab = JA.clean_labels(pd.concat(parts, ignore_index=True)).drop_duplicates(["judge", "proof_id", "step"], keep="last")
     m = it.merge(lab, on=["proof_id", "step"], how="inner")
-    out = {"items_sure": int(len(it)), "judges": {}}
+    out = {"items_sure": len(it), "judges": {}}
     W = boot_weights(len(it), n_boot, W_seed)
     key = it.proof_id + "#" + it.step.astype(str)
     for j, d in m.groupby("judge"):
@@ -487,7 +488,7 @@ def expert_steps(items_csv: str | Path, label_paths: Sequence[str | Path], W_see
     if len(piv) >= 30 and piv.shape[1] >= 2:
         ex = it.set_index(["proof_id", "step"]).expert.loc[piv.index].to_numpy(object)
         Wc = boot_weights(len(piv), n_boot, W_seed + 1)
-        out["common"] = {"n": int(len(piv)), "judges": {}}
+        out["common"] = {"n": len(piv), "judges": {}}
         for j in piv.columns:
             ok = (piv[j].to_numpy(object) == ex).astype(float)
             a = wratio(ok, np.ones(len(ok)), Wc)
@@ -602,6 +603,7 @@ def switch_sim(cms: dict[str, pd.DataFrame], labels_path: str, steps_path: str, 
 
 def figure_areas(pa: pd.DataFrame, acc: pd.DataFrame, judges: list[str], stem: Path, n_items: int) -> list[Path]:
     import matplotlib.pyplot as plt
+
     from markov_lean import style
 
     areas = sorted(pa.area.unique())
@@ -614,7 +616,7 @@ def figure_areas(pa: pd.DataFrame, acc: pd.DataFrame, judges: list[str], stem: P
         for ax, M, title, fmt, cmap, vmax in ((axes[0], T, "True positive rate (recall)", "{:.2f}", style.seq_cmap(), 1),
                                               (axes[1], Fp, "False positive rate (%)", "{:.1f}", style.seq_cmap(), None)):
             v = M.to_numpy(float)
-            im = ax.imshow(v if vmax else v, aspect="auto", cmap=cmap, vmin=0, vmax=vmax or max(np.nanmax(v), 1))
+            ax.imshow(v, aspect="auto", cmap=cmap, vmin=0, vmax=vmax or max(np.nanmax(v), 1))
             for (r, c), x in np.ndenumerate(v):
                 if np.isfinite(x):
                     dark = x > (0.6 * (vmax or np.nanmax(v)))
@@ -630,13 +632,14 @@ def figure_areas(pa: pd.DataFrame, acc: pd.DataFrame, judges: list[str], stem: P
         axes[1].set_yticklabels([])
         style.panel_labels(axes, xs=[-0.2, -0.04])
         out = style.save(fig, stem)
-        style.check(fig, stem)
+        style.check(fig, PREVIEW / Path(stem).name)
         plt.close(fig)
     return out
 
 
 def figure_errors(ov: dict, gaps: pd.DataFrame, stem: Path) -> list[Path]:
     import matplotlib.pyplot as plt
+
     from markov_lean import style
 
     J = ov["judges"]
@@ -649,7 +652,7 @@ def figure_errors(ov: dict, gaps: pd.DataFrame, stem: Path) -> list[Path]:
         fig, axes = plt.subplots(1, 3, figsize=(style.TEXT_WIDTH, 2.4), layout="constrained",
                                  gridspec_kw={"width_ratios": [1.15, 1, 1]})
         ax = axes[0]
-        im = ax.imshow(K, cmap=style.div_cmap(), vmin=-1, vmax=1)
+        ax.imshow(K, cmap=style.div_cmap(), vmin=-1, vmax=1)
         for (r, c), x in np.ndenumerate(K):
             if np.isfinite(x):
                 ax.text(c, r, f"{x:.2f}".replace("0.", "."), ha="center", va="center", fontsize=6,
@@ -664,8 +667,8 @@ def figure_errors(ov: dict, gaps: pd.DataFrame, stem: Path) -> list[Path]:
         x = np.arange(k + 1)
         obs, exp = np.array(ov["n_wrong_observed"]), np.array(ov["n_wrong_independent"])
         oc = np.array(ov["n_wrong_observed_ci"])
-        c_obs, m_obs = style.ROLE["result"]
-        c_exp, m_exp = style.ROLE["baseline"]
+        c_obs = style.ROLE["result"][0]
+        c_exp = style.ROLE["baseline"][0]
         ax.bar(x - 0.2, obs, width=0.4, color=c_obs, label="observed")
         ax.errorbar(x - 0.2, obs, yerr=[obs - oc[:, 0], oc[:, 1] - obs], fmt="none", ecolor=style.COLORS["gray_dark"], lw=0.8)
         ax.bar(x + 0.2, exp, width=0.4, color=style.COLORS["blue_light"], hatch="///", edgecolor=c_exp, lw=0.5,
@@ -687,13 +690,14 @@ def figure_errors(ov: dict, gaps: pd.DataFrame, stem: Path) -> list[Path]:
         ax.set_xlabel("Claude minus other\nfamilies, recall")
         style.panel_labels(axes, xs=[-0.35, -0.3, -0.45])
         out = style.save(fig, stem)
-        style.check(fig, stem)
+        style.check(fig, PREVIEW / Path(stem).name)
         plt.close(fig)
     return out
 
 
 def figure_switch(sim: pd.DataFrame, stem: Path, judges: list[str]) -> list[Path]:
     import matplotlib.pyplot as plt
+
     from markov_lean import style
 
     base = float(sim[sim.model == "none"].ratio_wp.iloc[0])
@@ -718,7 +722,7 @@ def figure_switch(sim: pd.DataFrame, stem: Path, judges: list[str]) -> list[Path
         ax.set_ylim(len(judges) - 0.4, -1.4)
         fig.legend(*ax.get_legend_handles_labels(), frameon=False, fontsize=6.5, loc="outside lower center", ncol=1)
         out = style.save(fig, stem)
-        style.check(fig, stem)
+        style.check(fig, PREVIEW / Path(stem).name)
         plt.close(fig)
     return out
 
@@ -912,7 +916,6 @@ def run(gold_labels: Sequence[str], gold_csv: str = G.DEFAULT_GOLD if hasattr(G,
     go_ = lab[lab.level == "goal"].set_index(["judge", "proof_id"]).pred
     both = st_.to_frame("s").join(go_.rename("g"), how="inner")
     S0["level_agreement"] = {j: float((d.s == d.g).mean()) for j, d in both.groupby(level=0) if j in S0["judges"]}
-    golds0 = pd.Series(S0["_golds"], index=S0["_preds"].index)
     conf = confidence_auc(lab, gold.set_index("id").msc.loc[sorted(strict_ids)], "statement")
     res["confidence"] = conf[conf.judge.isin(S0["judges"])].to_dict("records") if len(conf) else []
 
@@ -933,7 +936,9 @@ def run(gold_labels: Sequence[str], gold_csv: str = G.DEFAULT_GOLD if hasattr(G,
             d = sim[sim.judge == j]
             if d.empty:
                 continue
-            f = lambda m: (lambda s: f"{s.mean():.3f} [{s.min():.3f}, {s.max():.3f}]")(d[d.model == m].ratio_wp)
+            def f(m, d=d):
+                s = d[d.model == m].ratio_wp
+                return f"{s.mean():.3f} [{s.min():.3f}, {s.max():.3f}]"
             rows.append({"judge": j, "short": short(j), "error_rate": float(d.error_rate.iloc[0]), "step": f("step"),
                          "proof": f("proof"), "uniform": f("step, uniform errors")})
         res["switch_sim"] = {"base": float(b.ratio_wp), "base_ci": b.ratio_wp_ci, "rows": rows}
@@ -947,6 +952,8 @@ def run(gold_labels: Sequence[str], gold_csv: str = G.DEFAULT_GOLD if hasattr(G,
         pd.DataFrame(S["flows"]).to_csv(outp / f"confusions_{tag}.csv", index=False)
         S["_preds"].assign(gold=S["_golds"]).to_csv(outp / f"predictions_{tag}.csv")
     if figures is not None:
+        global PREVIEW
+        PREVIEW = outp / "preview"
         figp = Path(figures)
         pa = pd.DataFrame(S0["per_area"])
         figure_areas(pa, pd.DataFrame(S0["accuracy"]), S0["judges"], figp / "judge_families_areas", S0["n_items"])

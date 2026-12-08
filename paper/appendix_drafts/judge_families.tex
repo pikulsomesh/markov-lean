@@ -1,0 +1,148 @@
+% DRAFT for the author's wording. Generated numbers: results/judge_families/analysis/REPORT.md
+% (python -m markov_lean.judge_families run). Not \input from main.tex.
+% Numbers below are from 160 shared strict gold problems and seven judges; the NVIDIA-hosted run in
+% .github/workflows/judge-families.yml adds the other 386 strict problems for the five NVIDIA-hosted
+% judges, a smaller Nemotron, two Llama sizes, and every judge's labels of the expert-labelled proofs.
+% Rerun the analysis after that run and update the numbers marked \tbd.
+
+\section{Do judge families err differently by area?}
+\label{app:judge-families}
+
+\textcolor{red}{[DRAFT: wording to be revised by the author.]}
+
+The area of each proof step comes from language-model judges.
+A judge could be accurate overall and still favour some areas over others, and two judges from different
+model families (models trained by different developers) could share that preference or not.
+If the preferences were specific to a family, the transition statistics in the main text could change with
+the judge.
+This appendix measures each judge's accuracy area by area on problems whose area is known, asks whether the
+judges make the same mistakes, and estimates what those mistakes do to the within-proof matched ratio
+$\rho_{\mathrm{wp}}$ (Section~\ref{sec:coherence-def}, Eq.~\ref{eq:within-proof}).
+
+\paragraph{Data and judges.}
+The gold set is the \emph{strict} part of the benchmark gold set
+(Section~\ref{sec:method}): problems from miniF2F, ProofNet and PutnamBench whose benchmark metadata
+names a single top-level class of the Mathematics Subject Classification (MSC~2020).
+Seven judges labelled the same 160 strict problems: two Claude models (Haiku and Sonnet) and five models
+served by NVIDIA's hosted API, each from a different family (Nemotron, GLM, Step, Mistral and MiniMax).
+Each judge gives one MSC code per problem from the Lean statement, with the prompt of the main labelling run.
+The 160 problems hold 11 gold areas with 2 to 25 problems each (Figure~\ref{fig:judge-families-areas}).
+For each judge and gold area $c$ we report the true positive rate
+$\mathrm{TPR}_c = P(\text{judge says } c \mid \text{gold } c)$, also called recall, and the false positive rate
+$\mathrm{FPR}_c = P(\text{judge says } c \mid \text{gold} \neq c)$.
+Intervals are 95\% percentile bootstrap intervals over problems (2{,}000 resamples); a difference between
+judges resamples the same problems for both.
+
+\paragraph{Accuracy by area.}
+Overall accuracy ranges from 0.78 [0.71, 0.84] (MiniMax) to 0.89 [0.84, 0.94] (GLM and Mistral); Haiku has
+0.87 [0.81, 0.92], Sonnet 0.88 [0.83, 0.93] and Nemotron 0.83 [0.76, 0.88].
+Sequences and series (MSC~40) is the weakest area for every judge (recall 0.45 to 0.73 on 11 problems), and no
+judge labels either of the two logic problems (MSC~03) as logic; all seven call them combinatorics.
+Two judges also have errors of their own: Nemotron gives number theory (11) to 6.7\% of problems from other
+areas and finds 0.57 of the fields-and-polynomials problems (12, 7 problems); MiniMax gives real functions (26)
+to 7.4\% of other problems and finds 0.43 of area 12 and 0.58 of complex analysis (30).
+The other five judges have false positive rates of at most 2.7\% in every area.
+
+\begin{figure*}[t]
+  \centering
+  \maybefigure{judge_families_areas}{\textwidth}
+  \caption{\textcolor{red}{[DRAFT]} Per-area accuracy of seven judges on 160 strict gold problems.
+  (A)~True positive rate (recall) per gold area; the number of problems of each area is under its code.
+  (B)~False positive rate, the percentage of problems from other areas that the judge gives this code.
+  All judges miss the two logic problems (03) and half of the sequences-and-series problems (40); the lower
+  rows (Nemotron, MiniMax) add errors the other judges do not make.}
+  \label{fig:judge-families-areas}
+\end{figure*}
+
+\paragraph{The judges mostly make the same mistakes.}
+If each judge erred independently at its own rate, all seven would be right on 34\% of the problems; they are
+all right on 74\% (Figure~\ref{fig:judge-families-errors}B).
+The agreement of the error indicators (one if the judge is wrong on a problem) across all seven judges,
+measured by Fleiss' kappa, is 0.68 [0.54, 0.78]; between pairs of judges, Cohen's kappa of the error
+indicators ranges from 0.51 to 0.91 (panel A), and when two judges are both wrong they give the same wrong code
+in 69\% to 100\% of cases.
+Of the 157 wrong answers, 78\% [64\%, 88\%] fall on problems that a majority of the judges miss.
+Pairs within the Claude family are not closer than pairs across families: Haiku and Sonnet have a kappa of
+0.75 [0.57, 0.90], while Sonnet and GLM have 0.91 [0.80, 1.00].
+
+The shared errors concentrate on 17 \emph{contested} problems, where a majority of the judges agree on one code
+that is not the gold code; 110 of the 157 wrong answers are on them.
+Thirteen are ProofNet textbook exercises whose gold area is the textbook's subject while the Lean statement is
+about something else: two exercises from the first chapter of an abstract algebra textbook (gold: group theory)
+state facts about congruences of integers, which every judge labels number theory; two exercises from the
+sequences chapter of an analysis textbook (gold: 40) state the Baire category theorem for complete metric
+spaces, which every judge labels general topology (54).
+On these problems the gold label records where the exercise sits in the book, and the judges record what the
+statement is about; we read most shared errors as disagreements about the label's definition rather than as
+judge mistakes.
+Statements that use limits, derivatives or integrals have a higher error rate, averaged over judges, than those
+that do not (+0.18 [0.04, 0.35]); ProofNet problems have a higher error rate than miniF2F problems (0.18 against
+0.00), and no judge errs on the 12 miniF2F problems.
+
+\paragraph{Where Claude differs from the other families.}
+We compare the mean recall of the two Claude judges with the mean recall of the five other judges on the same
+problems (Figure~\ref{fig:judge-families-errors}C).
+In nine of the eleven areas the difference lies between $-0.06$ and $+0.05$; Claude is higher on fields and
+polynomials (+0.17 [0.04, 0.36], 7 problems) and complex analysis (+0.05 [0.01, 0.10], 12 problems).
+Both gaps come mostly from the lower recall of Nemotron and MiniMax in those areas; GLM and Step match the
+Claude judges there.
+None of the statement features above (notation, length, source) changes the error rate of the Claude judges
+differently from the other judges: every interaction lies within $\pm 0.04$ with intervals that include zero.
+Each judge also states a confidence with its label. Sonnet's confidence separates its right from its wrong
+answers best (area under the ROC curve 0.89); Haiku's (0.77) lies within the range of the other judges
+(0.67 for Nemotron to 0.83 for Mistral).
+
+\begin{figure*}[t]
+  \centering
+  \maybefigure{judge_families_errors}{\textwidth}
+  \caption{\textcolor{red}{[DRAFT]} The judges' errors are shared across families (160 strict gold problems).
+  (A)~Cohen's kappa of the error indicators for each pair of judges.
+  (B)~Share of problems by the number of judges wrong on them, observed (solid) and expected if each judge
+  erred independently at its own rate (hatched); bars, 95\% bootstrap intervals over problems.
+  (C)~Recall of the two Claude judges minus the mean recall of the five other judges, per gold area (problems in
+  brackets), paired over the same problems.}
+  \label{fig:judge-families-errors}
+\end{figure*}
+
+\paragraph{What the errors do to the switch ratio.}
+An area switch is a change of label between two steps of a proof; $\rho_{\mathrm{wp}}$ is the switch rate of
+adjacent steps divided by the switch rate of far-apart steps with matched content, within the same proof.
+To see how a judge's errors would move it, we take the Claude consensus labels of the pilot proofs, replace
+each label with a draw from the judge's gold confusion matrix (the probability of each answer given the true
+area), and recompute $\rho_{\mathrm{wp}}$ on the same step pairs.
+We draw the errors in two ways.
+\emph{Errors per step} draws a new error at every step, so a wrong label can come and go between neighbouring
+steps.
+\emph{Errors per proof and area} draws one answer for each area in each proof and uses it at every step of that
+area, as a judge would that always reads one kind of goal the same wrong way.
+A third, control, draw keeps each judge's error rate but spreads its wrong answers over areas in proportion to
+their frequency, removing the judge's area preferences.
+From 0.90 [0.88, 0.92] as read, errors per step raise $\rho_{\mathrm{wp}}$ to between 0.96 and 0.97 for every
+judge, and the control draw gives 0.96 to 0.98; errors per proof and area leave it at 0.893 to 0.896
+(Figure~\ref{fig:judge-families-switch}).
+The family's pattern of confusions therefore moves the ratio far less than how often the judge errs and whether
+its errors persist along a proof.
+Neither kind of corruption lowers $\rho_{\mathrm{wp}}$ by more than 0.005: judge errors move it toward 1 or leave it
+where it was,
+in line with the calibration in Appendix~\ref{app:confound-calibration}, where synthetic labels without an
+order effect give ratios between 0.96 and 1.00.
+
+\begin{figure}[t]
+  \centering
+  \maybefigure{judge_families_switch}{\columnwidth}
+  \caption{\textcolor{red}{[DRAFT]} Within-proof matched ratio $\rho_{\mathrm{wp}}$ of the pilot proofs after
+  their Claude consensus labels are corrupted with each judge's gold confusion matrix (mean and range over 10
+  draws; dashed line, the labels as read).
+  Red: a new error at every step.
+  Blue: one error per proof and area, kept along the proof.
+  Grey: the judge's error rate without its area preferences.}
+  \label{fig:judge-families-switch}
+\end{figure}
+
+\paragraph{Limits.}
+The comparison rests on 160 problems, with fewer than 15 problems in six of the eleven areas; the per-area
+intervals in those areas are wide.
+The gold label is a problem's area, while the paper labels proof steps; on the 254 expert-labelled steps
+where the author was sure, the Claude consensus agrees with the author on 0.815 [0.77, 0.86] of steps, and
+the other families' agreement on these steps is \tbd.
+The expert steps were drawn where Haiku and Sonnet agree, so they cannot separate the two Claude judges.
