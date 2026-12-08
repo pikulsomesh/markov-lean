@@ -1,0 +1,229 @@
+% DRAFT for the authors' wording. Not yet \input by main.tex; the paper loop
+% decides where it goes. Numbers come from results/robustness/transition_structure/
+% (REPORT.md, summary.json, areas.csv, clusters.csv, mixing.csv), made by
+%   python -m markov_lean.transition_structure
+% from existing labels only (no API call). Interpretive sentences marked
+% "(speculative)" are readings of the numbers, not tested claims.
+\section{Structure of the area transition matrix}
+\label{app:transition-structure}
+
+The main text asks whether a proof moves between areas. This appendix looks at
+the shape of those moves: how much the order of steps tells beyond the mix of
+areas a proof uses, whether moves have a preferred direction, which areas group
+together, how fast a proof forgets where it was, and which areas carry the
+traffic between groups. Everything here reuses the existing judge labels.
+
+\paragraph{Terms.}
+An \emph{area} is the two-digit Mathematics Subject Classification (MSC 2020)
+code a judge gives to a proof step's goal. A \emph{move} is a pair of
+consecutive labelled steps of one proof, and a \emph{switch} is a move between
+two different areas. $N(a\to b)$ counts moves from area $a$ to area $b$, and the
+\emph{transition matrix} $P$ has entries $P_{ab}=N(a\to b)/\sum_c N(a\to c)$.
+The \emph{shuffle control} puts each proof's own labelled steps in a random
+order, so it keeps which areas a proof uses and how often, and loses only their
+order; ``minus shuffle'' is the part of a quantity that the order of steps
+carries. \emph{Core areas} are those with at least 0.5\% of labelled steps (22
+in Mathlib). Unless we say otherwise, the corpus is the Mathlib sample with the
+Claude consensus label (steps where Haiku~5.5 and Sonnet~5.5 agree), proofs of
+eight or more tactics, and intervals are 95\% bias-corrected percentile
+intervals from 1{,}000 bootstrap resamples of proofs, with 10 shuffles per
+resample for the control. Research projects are grouped as human-written (PNT+,
+Carleson, sphere packing, PFR) and AI-written (Navier--Stokes, Euler), as in
+Section~\ref{sec:projects}.
+
+\subsection{Order carries information beyond the mix of areas}
+\label{app:ts-order}
+
+The \emph{mutual information} (MI) between the area of a step and the area of
+the next step measures, in bits, how much the current area tells about the next
+one. Much of it comes from a proof staying inside the few areas it uses, which
+the shuffle control keeps. We call MI minus its shuffle value the \emph{order
+information}. In Mathlib it is 0.32 [0.31, 0.34] bits per move with the
+consensus label, 0.47 [0.45, 0.48] with Haiku and 0.43 [0.42, 0.45] with Sonnet
+(Table~\ref{tab:ts-scalars}, Figure~\ref{fig:ts-dynamics}B). It is above zero
+in every corpus and judge we have, from 0.13 [0.09, 0.17] (GLM on AI-written
+projects, a judge that rarely switches) to 0.72 [0.69, 0.74] (Haiku on
+human-written projects).
+
+The human-written projects carry more order information than Mathlib (0.56
+[0.53, 0.59] with consensus), and the gap stays when we reweight the projects to
+Mathlib's mix of proof lengths (0.49 [0.47, 0.52]). The AI-written projects sit
+below the human-written ones with four of five judges (consensus 0.36 [0.32,
+0.41]; Haiku 0.59 against 0.72; Sonnet 0.41 against 0.64; Nemotron 0.41 against
+0.53), while Step gives 0.40 for both. Two projects make up the AI-written
+group, so this difference may reflect those two projects more than how they
+were written (speculative).
+
+The \emph{effective number of destinations}, $2^{H}$ with $H$ the entropy of
+where a switch goes given where it starts, is 8.3 [8.0, 8.5] in Mathlib, 5.9
+[5.7, 6.1] in the human-written projects and 4.0 [3.7, 4.4] in the AI-written
+ones: a switch out of an area in a research project has fewer likely targets.
+
+\begin{table*}[t]
+\centering
+\caption{Order information, irreversibility and relaxation time
+(Section~\ref{app:ts-order}--\ref{app:ts-mixing}). Proofs of eight or more
+tactics; 95\% intervals from 1{,}000 bootstrap resamples of proofs. Order
+information is MI minus its value with each proof's steps shuffled;
+irreversibility is shown minus its shuffle value. All judges and views are in
+\texttt{results/robustness/transition\_structure/REPORT.md}.}
+\label{tab:ts-scalars}
+\small
+\begin{tabular}{llcccc}
+\toprule
+Corpus & Judge & Order information (bits) & Irreversibility & Effective destinations & Relaxation time (steps)\\
+\midrule
+Mathlib & Consensus & 0.32 [0.31, 0.34] & 0.094 [0.083, 0.104] & 8.3 [8.0, 8.5] & 67 [47, 102]\\
+Mathlib & Haiku & 0.47 [0.45, 0.48] & 0.057 [0.050, 0.064] & 10.9 [10.7, 11.1] & 17 [13, 24]\\
+Mathlib & Sonnet & 0.43 [0.42, 0.45] & 0.067 [0.061, 0.073] & 9.9 [9.7, 10.2] & 21 [18, 24]\\
+Human-written & Consensus & 0.56 [0.53, 0.59] & 0.075 [0.062, 0.088] & 5.9 [5.7, 6.1] & 9 [6, 17]\\
+AI-written & Consensus & 0.36 [0.32, 0.41] & 0.111 [0.079, 0.142] & 4.0 [3.7, 4.4] & 17 [5, 51]\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Moves have a direction}
+\label{app:ts-direction}
+
+A process with no preferred direction (a \emph{reversible} one) makes as many
+moves from $a$ to $b$ as from $b$ to $a$ on average. We measure
+\emph{irreversibility} as the share of switches that are net flow,
+$\sum_{a<b}|N(a\to b)-N(b\to a)|$ over all switches. Finite samples give some
+net flow even for a reversible process, so we subtract the shuffle value. In
+Mathlib irreversibility is 0.127 [0.118, 0.138] against 0.036 under the
+shuffle, a difference of 0.094 [0.083, 0.104]. The difference is above zero in
+every corpus and judge (smallest lower end 0.018, Nemotron on human-written
+projects).
+
+To summarize the direction by area, we fit a \emph{potential} $\phi_a$ to each
+area so that $\phi_b-\phi_a$ approximates the log-odds
+$\log N(a\to b)/N(b\to a)$, by weighted least squares over the 83 area pairs
+with at least 20 switches. This is the gradient part of a Hodge decomposition of
+the pairwise flows; what the potential does not explain is circulation around
+cycles. A high potential marks an area that proofs move into more than out of.
+The potential explains 74\% [66\%, 82\%] of the pairwise asymmetry (weighted
+$R^2$), and its Spearman correlation with the ratio of an area's share of proof
+ends to its share of proof starts is 0.81.
+
+The areas proofs move toward are 03 Logic ($\phi=0.21$ [0.14, 0.28]), 06 Order
+and lattices (0.18), 26 Real functions (0.16) and 11 Number theory (0.12). The
+areas they move away from are 60 Probability ($-0.44$ [$-0.55$, $-0.34$];
+proofs end in it 0.42 times as often as they start in it), 14 Algebraic
+geometry ($-0.34$), 18 Category theory and 13 Commutative algebra ($-0.20$ and
+$-0.19$), 28 Measure and integration ($-0.14$) and 46 Functional analysis
+($-0.11$) (Figure~\ref{fig:ts-structure}B). One reading is that a proof starts
+in the area of its statement and moves toward the logic, order and real-number
+facts that close goals (speculative).
+
+The ordering of areas is stable within Mathlib: its Spearman correlation with
+the consensus potential is 0.86 with Sonnet labels, 0.68 with Haiku labels,
+0.93 and 0.97 for proofs of 8--15 and of 16 or more tactics, and 0.96 when we
+drop the first and last two labelled steps of each proof. It carries over
+partly to the human-written projects (0.75 over 13 shared areas) and not to the
+AI-written ones (0.14 over 6 areas) or the Riemann hypothesis project with Step
+($-0.96$ over 7 areas). Those comparisons rest on few areas.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/transition_structure.pdf}
+  \caption{Structure of area switches in Mathlib (consensus label, proofs of
+  eight or more tactics). \textbf{A}~Where switches go: each row is the share
+  of that area's switches going to each column (log color scale, stays left
+  out), areas ordered by cluster and then by potential; lines separate the two
+  clusters of Section~\ref{app:ts-clusters}. \textbf{B}~Potential of each core
+  area with 95\% bootstrap intervals; proofs move from low to high potential
+  more often than back. Color and marker give the cluster.}
+  \label{fig:ts-structure}
+\end{figure*}
+
+\subsection{Two groups of areas, set by which areas share a proof}
+\label{app:ts-clusters}
+
+We cluster the core areas by spectral clustering of the symmetric switch counts
+and choose the number of clusters $k$ with the highest \emph{modularity}, the
+share of switches inside clusters minus the share expected from each area's
+total switches alone (0 for no structure). The best split has two clusters
+(modularity 0.264): an analysis group \{26, 28, 30, 40, 46, 54, 60\} and a
+group with everything else, from 03 Logic to 68 Computer science. Of all
+switches, 77.2\% stay inside a cluster, against 41.8\% inside the five sections
+of the MSC itself (foundations and discrete; algebra and number theory;
+analysis; geometry and topology; probability and applied). The split agrees
+with the MSC sections only in part (adjusted Rand index, ARI, 0.35, where 0 is
+chance and 1 is identical). It is stable: median ARI 1.00 [0.65, 1.00] over 200
+bootstrap resamples, 1.00 with Sonnet labels, 0.65 with Haiku labels (51
+Geometry and 52 Convex geometry move to the analysis group), and 1.00 for both
+length bins and for interior steps.
+
+The same two clusters come out of the shuffled proofs (ARI 1.00, modularity
+0.251). So the two groups reflect which areas appear together in one proof, not
+the order in which a proof visits them. Order adds structure at a finer
+grain: with five clusters modularity is 0.203 against 0.114 under the shuffle.
+The research projects do not reproduce the Mathlib split (ARI from $-0.15$ to
+0.43 across corpora and judges, modularity at most 0.20); each project works in
+a narrower set of areas.
+
+\subsection{How fast a proof forgets its area}
+\label{app:ts-mixing}
+
+For a lag $k$ we compare the distribution of the area $k$ labelled steps later,
+given the current area, with the overall mix of areas, by total-variation
+distance averaged over steps (0 means the current area tells nothing about the
+area $k$ steps on). A first-order chain, which uses $P^k$, predicts that the
+distance falls from 0.82 at lag 1 to 0.46 at lag 10. The observed distance falls
+only to 0.74 [0.72, 0.75], close to the shuffle (0.75)
+(Figure~\ref{fig:ts-dynamics}A). The observed curve is above the shuffle for
+the first three lags and within or slightly below it from lag 4 on. A proof
+therefore does not drift toward the corpus-wide mix of areas: it stays in its
+own areas for its whole length, and memory of the order of steps fades within
+about four labelled steps. This matches the home-area analysis
+(\texttt{results/robustness/area\_dynamics})\todo{link to its section once in the paper}:
+a first-order chain over areas forgets far faster than proofs do.
+
+The \emph{relaxation time}, $-1/\ln|\lambda_2|$ with $\lambda_2$ the
+second-largest eigenvalue of $P$ on the core areas, is 67 [47, 102] labelled
+steps in Mathlib and 4 to 17 in the research projects with consensus labels. In
+Mathlib the slowest modes come from sticky areas: a run in 68 Computer science
+lasts 69 labelled steps on average (the \emph{dwell}, $1/(1-P_{aa})$), in 18
+Category theory 43 and in 17 Nonassociative rings 39, against 3 to 6 in 26, 40
+and 60. When we keep only switches (the jump chain), the slowest mode separates
+\{60, 28, 46, 40\} from \{13, 17, 14, 16\} and decays within about two
+switches.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/transition_dynamics.pdf}
+  \caption{Dynamics of area switches. \textbf{A}~Total-variation distance
+  between the area $k$ labelled steps ahead and the overall mix of areas, in
+  Mathlib (consensus): observed with 95\% band, predicted by a first-order
+  chain, and with each proof's steps shuffled. \textbf{B}~Order information
+  (MI minus shuffle) per corpus and judge, proofs of eight or more tactics,
+  with 95\% intervals. \textbf{C}~Hubs and bridges in Mathlib: share of switch
+  endpoints at each area against its betweenness on most-probable switch
+  paths.}
+  \label{fig:ts-dynamics}
+\end{figure*}
+
+\subsection{Hubs and bridges}
+\label{app:ts-hubs}
+
+Three analysis areas carry most of the switching: 26 Real functions (16.6\% of
+switch endpoints), 28 Measure and integration (13.9\%) and 54 General topology
+(12.4\%). We define the \emph{betweenness} of an area as the share of
+most-probable switch paths between two other areas that pass through it, with
+path length $-\log$ of the switch probabilities. 26 Real functions has the
+highest betweenness (0.138), followed by 11 Number theory (0.107) and 15 Linear
+algebra (0.095), which carry fewer switches (8.0\% and 4.1\%) but sit on many
+of the routes between the two groups (Figure~\ref{fig:ts-dynamics}C). The
+\emph{relay rate}, the share of an area's runs that sit between runs in two
+different clusters, is above its shuffle value for 06 Order and lattices (0.084
+against 0.041), 51 Geometry (0.077 against 0.031), 46 Functional analysis
+(0.109 against 0.083) and 28 Measure and integration (0.107 against 0.083), and
+below it for 60 Probability (0.070 against 0.099). We have no intervals for
+the relay rate, so we read these as descriptive (speculative).
+
+\paragraph{Limits.}
+All quantities depend on the judges: Haiku and Sonnet switch more often than
+the consensus and give shorter relaxation times and more order information.
+Interior steps and length bins change little in Mathlib. Projects have few core
+areas (12 to 16), so cluster and potential comparisons across corpora rest on
+small sets of areas.
