@@ -25,14 +25,18 @@ intervals are about 12 points wide, so the accuracies of the first four
 judges cannot be told apart. GLM's run on the
 research projects is incomplete, because most of its requests on the
 human-written projects timed out at NVIDIA's service, so GLM does not enter
-the project comparison below. Table~\ref{tab:three-judges} and
-Figure~\ref{fig:three-judges} give their agreement with the Claude judges and
-with each other: Fleiss' $\kappa$ over all \resThreeJudges{} judges is
-\resThreeFleiss{} [\resThreeFleissLo, \resThreeFleissHi] on steps, against
-$\kappa = \resJudgeKappa$ between the two Claude judges.
+the project comparison below. On the 1{,}365 steps of 96 Mathlib proofs that
+the two Claude judges and GLM all labelled, Cohen's $\kappa$ is 0.754
+[0.688, 0.811] between Haiku and Sonnet, 0.681 [0.591, 0.760] between Haiku
+and GLM and 0.737 [0.646, 0.815] between Sonnet and GLM, and Fleiss' $\kappa$
+over the \resThreeJudges{} judges is \resThreeFleiss{} [\resThreeFleissLo,
+\resThreeFleissHi], against $\kappa = \resJudgeKappa$ between the two
+Claude judges on all labelled steps. The per-project ratios of each judge are
+in Figure~\ref{fig:projects}.
 
-Table~\ref{tab:ai-human} and Figure~\ref{fig:ai-human} compare AI-written and
-human-written projects under each label source. On the AI side, Navier--Stokes
+Figure~\ref{fig:project-gaps} gives the length-adjusted differences between
+the groups under each judge, and Figure~\ref{fig:ai-vs-human} compares
+AI-written and human-written projects under premise labels. On the AI side, Navier--Stokes
 and Euler were written by one model in one field (partial differential
 equations), and Math Inc's completion of sphere packing, a separate repository
 from the human-written project of Section~\ref{sec:projects}, was written
@@ -53,42 +57,34 @@ and 0.95 [0.90, 1.01] (Euler), against 1.02 for premise areas on all LeanDojo
 proofs, so on this measure the AI-written proofs are, if anything, more
 ordered than Mathlib's.
 
-\begin{table}[t]
-  \centering
-  \caption{Agreement between the two Claude judges and judges from other model families: pairwise Cohen's $\kappa$ (agreement corrected for chance) at step and proof level and Fleiss' $\kappa$, the extension to more than two raters, over all judges, with 95\% proof-level
-  bootstrap intervals, and gold-set accuracy on the strict problems.}
-  \label{tab:three-judges}
-  \maybetable{table_three_judges}
-\end{table}
+The Riemann hypothesis project (RH) has a raw Step-judge ratio of
+\resPJStepRH. A bootstrap over its proofs gives no interval at the project
+level, since it is one project. The Step judge labelled only part of the
+2{,}319 sampled proofs, and \resPJStepRHProofs{} of them enter the analysis.
+The requests it did not answer timed out or ran past the output limit, which
+may favour the longer proofs, and a length adjustment cannot recover proofs
+that are missing. Reweighting the analysed proofs to the length mix of the
+whole sample moves the RH ratio from 0.85 to 0.80 [0.77, 0.83], so if the
+missing proofs behave like analysed proofs of the same length, RH is more
+coherent than reported, not less.
 
-\begin{figure*}[t]
+\begin{figure}[t]
   \centering
-  \maybefigure{three_judges}{\textwidth}
-  \caption{Agreement and gold accuracy of the judges whose labels we use. (A) Step-level Cohen's $\kappa$ (agreement corrected for chance) for each pair of judges. (B) $\kappa$ per pair at
-  step level (filled) and proof level (hollow) with 95\% proof-level bootstrap intervals; dashed line at
-  0.6. (C) Gold-set accuracy on the strict problems with 95\% problem-level intervals; dashed line: always
-  answering the majority class.}
-  \label{fig:three-judges}
-\end{figure*}
-
-\begin{table}[t]
-  \centering
-  \caption{Area switching in AI-written and human-written projects: ratio of the switch rate to its
-  within-proof shuffle expectation (below 1 = ordered), and the length-adjusted AI $-$ human difference
-  with a 95\% two-level bootstrap interval and an exact project-label permutation $p$.}
-  \label{tab:ai-human}
-  \maybetable{table_ai_human}
-\end{table}
-
-\begin{figure*}[t]
-  \centering
-  \maybefigure{ai_human}{\textwidth}
-  \caption{Under premise labels (the areas of the lemmas a step cites) read from the source text, AI-written and human-written projects order
-  their areas to a similar degree. Each project's switch rate divided by its shuffle expectation (the rate if the proof's own labels were in random order), with 95\%
-  proof-level bootstrap intervals, one panel per label source. Dotted lines: group means; dashed line: no
-  ordering (ratio 1). The Riemann hypothesis project has mixed authorship and is not in either group.}
-  \label{fig:ai-human}
-\end{figure*}
+  \includegraphics[width=\columnwidth]{figures/fig_project_gaps.pdf}
+  \caption{Under every judge the AI $-$ human difference is small and its
+  interval includes 0 but reaches past the $\pm 0.05$ margin, so the design
+  can neither find a gap nor rule one out; the mixed-authorship Riemann
+  hypothesis project (RH) is less coherent than both groups. Differences in the
+  switch ratio (switch rate between adjacent labelled steps over its
+  shuffle expectation, the rate if the proof's own labels were in random
+  order) after reweighting each project's proofs
+  to a common mix of labelled lengths: AI $-$ human under each judge, and
+  RH $-$ human and RH $-$ AI under the Step judge, the only judge that
+  labelled RH. Positive means fewer runs. Lines are 95\% bootstrap intervals
+  over proofs within projects, which understate the uncertainty about
+  authorship with two AI-written projects; dashed line at 0.}
+  \label{fig:project-gaps}
+\end{figure}
 
 \begin{figure*}[t]
   \centering
