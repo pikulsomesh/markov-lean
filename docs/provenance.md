@@ -6,7 +6,7 @@ Values "as printed" are from the committed `paper/main.pdf` (text extracted with
 
 **Where the files live.**
 - Committed: tracked on `main`, plus `results/review2/{coherence_checks,context_free,bridge_lemmas}/` and the saved-input bundle `data/repro/`.
-- Branch `mac-results`: the snapshot of the Mac's `results/` (commit 0e7660f, "Mac results snapshot 2026-12-08-1020"). Read a file with `git show origin/mac-results:<path>`. Rows give these paths as `<path>` (branch `mac-results`).
+- Branch `mac-results`: the snapshot of the Mac's `results/` (one snapshot commit, "Mac results snapshot 2026-12-08-1020"). Read a file with `git show origin/mac-results:<path>`. Rows give these paths as `<path>` (branch `mac-results`).
 - Not in the repo: outputs that exist only in a cloud results folder outside git. Rows give their repo-relative path and say "not in the repo".
 
 **How macros reach the PDF.** Every `\res...` macro and every `\resultstable{table_*}` or `\maybefigure{...}` without a committed file comes from one build step, `markov-lean paper --results results --paper paper` (`src/markov_lean/paper.py`). It writes `paper/figures/results_macros.tex`, `paper/figures/table_*.tex` and `paper/figures/*.pdf`. None of these outputs is committed, and the snapshot on `mac-results` does not hold them either. Only `paper/figures/preview/` (synthetic previews and red dashes) and 8 real PDFs are committed (see Producers). In the table, "then paper" means this build step reads the upstream file named in the row.

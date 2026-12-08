@@ -140,7 +140,7 @@ skips any `#condition` judge).
 with proof-bootstrap CIs and the paired difference, and the content-matched ratio of
 `context_free.order_excess`. It adds each condition's kappa with Haiku, Sonnet and their consensus
 (production labels), the Claude consensus's own rho on the same proofs, and a table of every context control
-on disk (Qwen, Claude, NIM). The within-proof matched ratio rho_wp (`confound.py`, PR 83) is not on main yet;
+on disk (Qwen, Claude, NIM). The within-proof matched ratio rho_wp (`confound.py`) is not on main yet;
 `comparison.json` carries `rho_wp: null` and a note where it goes.
 
 On the Mac, with the model the gold-set check picked (`NIM_MODEL` is the same variable `thursday.sh` reads):

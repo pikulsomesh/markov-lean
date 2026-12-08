@@ -28,7 +28,7 @@ paired difference (``context_control.paired_switching``), and the content-matche
 ``context_free.order_excess`` (``claude_context_control.content_matched``). It adds the agreement of each
 condition with the Claude judges' production labels, the Claude consensus's own rho on the same proofs,
 and a table of every context control on disk (Qwen, Claude, NIM). The within-proof matched ratio
-rho_wp (``confound.py``, PR 83) is not on main yet; ``RHO_WP_NOTE`` marks where it goes.
+rho_wp (``confound.py``) is not on main yet; ``RHO_WP_NOTE`` marks where it goes.
 
 The key is read from ``NVIDIA_API_KEY`` and never printed or written. ``estimate``, ``export``,
 ``compare`` and ``status`` make no request and need no key. Only public Mathlib proofs are sent.
@@ -62,7 +62,7 @@ DEFAULT_ROOT = ROOT / "nim"
 CONDITIONS = cc.CONDITIONS  # ("ordered", "shuffled")
 FREE_TIER_RPM = 40.0
 STATS = nj.STATS
-RHO_WP_NOTE = ("rho_wp (within-proof matched ratio, confound.py) is not on main yet (PR 83); once it is, "
+RHO_WP_NOTE = ("rho_wp (within-proof matched ratio, confound.py) is not on main yet; once it is, "
                "add it per condition next to rho and the content-matched ratio in compare()")
 
 

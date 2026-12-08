@@ -1,6 +1,6 @@
 # Where the draft disagrees with the repo or the data
 
-Checked on Nov 25, 2026 against `main` (with PR 41 merged) and the real LeanDojo runs in the project folder
+Checked on Nov 25, 2026 against `main` and the real LeanDojo runs in the project folder
 (`results/real-labelfree`, `results/real-switches`). Line numbers are in `paper/sections/` and refer to the
 draft before the fixes. **Fixed** rows were edited to match the code and data, changing only the wrong
 sentence or number; **Left** rows wait on the author or on a result.
@@ -27,7 +27,7 @@ sentence or number; **Left** rows wait on the author or on a result.
 |---|---|---|---|
 | `method.tex:47-49` | the lag is "the smallest lag at which [the slow timescales] stop changing" | `configs/full.yaml` fixes `lag: 1` ("the lag the pilot's timescale check picked"); on the real fit the implied-timescale convergence check fails (max change 0.56 from lag 1 to 2) | **Fixed:** the pilot picked the lag with this check, the full fit fixes it at $\lag = $ \resLag, and the paper reports whether the $t_i$ have stopped changing there. Whether they have is a result for the author's text. |
 | `method.tex:29-30` | keep the largest strongly connected set | `MSMConfig.disconnected = "nearest"`: steps in dropped microstates get the macrostate of the nearest kept centroid | **Fixed:** adds that clause. |
-| `method.tex:61-62`, `experiments.tex:15`, `experiments.tex:71`, `related.tex:54` | each judge's accuracy on statements whose MSC code is known; Lean Workbook "contributes goal states for judge validation" | since PR 41, `gold-set` builds the known-code set from miniF2F, PutnamBench and ProofNet metadata (strict, family and excluded rows) and `judge-accuracy` scores a judge on it; Workbook is not part of it | **Fixed:** method names the gold set (\resGoldProblems{} problems) and its three sources; Workbook "contributes no transitions" and is a projection row in Table 1; the experiments TODO carries the new red `\resGoldAcc...` macros, which `markov-lean paper --accuracy` fills from a `judge-accuracy` run. `related.tex:54` already matches. |
+| `method.tex:61-62`, `experiments.tex:15`, `experiments.tex:71`, `related.tex:54` | each judge's accuracy on statements whose MSC code is known; Lean Workbook "contributes goal states for judge validation" | `gold-set` now builds the known-code set from miniF2F, PutnamBench and ProofNet metadata (strict, family and excluded rows) and `judge-accuracy` scores a judge on it; Workbook is not part of it | **Fixed:** method names the gold set (\resGoldProblems{} problems) and its three sources; Workbook "contributes no transitions" and is a projection row in Table 1; the experiments TODO carries the new red `\resGoldAcc...` macros, which `markov-lean paper --accuracy` fills from a `judge-accuracy` run. `related.tex:54` already matches. |
 | `abstract.tex:8-11`, `intro.tex:30`, `method.tex:58` | the comparison uses "two LLM judges" | still true for the reported comparison; a third local judge (`local-judge`, Qwen 2.5 7B through Ollama) exists for agreement checks | **No change needed:** true as written. |
 
 ## Claims the data does not support yet
@@ -44,7 +44,7 @@ sentence or number; **Left** rows wait on the author or on a result.
 - `configs/full.yaml` says the pilot picked 200 microstates; the real fit picked 100. A comment only, left alone
   (configs are out of scope here).
 - `scripts/paper_assets.py` called Lean Workbook "judge validation"; it now says projection, matching Table 1.
-  `docs/data_card.md` says the same and is left alone here, because open PR 44 edits the next line.
+  `docs/data_card.md` says the same and is left alone here, because an open change edits the next line.
 
 ## Checked and consistent
 

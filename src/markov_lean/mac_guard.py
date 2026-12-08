@@ -2,7 +2,7 @@
 
 ``python -m markov_lean.mac_guard [options] -- <command> [args...]``
 
-The Mac Mini (16 GB) also hosts self-hosted GitHub Actions runners. The search
+The 16 GB machine may also run GitHub Actions runner jobs. The search
 evaluation holds about 9 GB (the 4-bit prover, its KV cache and Lean with Mathlib) and
 the local judge about 7 GB, so a runner job starting next to either could push macOS
 into swap or kill something. This guard runs the job as a child process and, every few
