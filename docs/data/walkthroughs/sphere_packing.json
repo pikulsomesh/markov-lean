@@ -1,0 +1,2474 @@
+{
+ "schema": "markov-lean/case-walkthrough/v1",
+ "case": "sphere_packing",
+ "title": "Sphere packing",
+ "long_title": "Sphere packing in dimension 8",
+ "authorship": "human",
+ "repo": "https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean",
+ "rev": "03cb63c9bf51a7c879f5ace0d88fc784c6e84121",
+ "judges": [
+  "Step",
+  "Nemotron",
+  "GLM",
+  "Claude Haiku",
+  "Claude Sonnet"
+ ],
+ "stat_judges": [
+  "Step",
+  "Nemotron",
+  "GLM",
+  "Claude Haiku",
+  "Claude Sonnet",
+  "Claude"
+ ],
+ "primary_judge": "Step",
+ "pool": "proofs labelled by all 4 covering judges (Step, Nemotron, Claude Haiku, Claude Sonnet)",
+ "pool_size": 215,
+ "case_summary": "This project, written by human contributors, formalizes Viazovska's solution of the sphere packing problem in dimension 8, with modular forms, Jacobi theta functions and the radial integrals that build the magic function. In the walkthroughs the proofs sit in number theory (11), functions of a complex variable (30) and special functions (33); switches go to sequences and series (40) when a theta series is summed, to group theory (20) when generators of a modular group are used, and to real functions (26) for a limit of a real exponential. The judges disagree often about whether theta-function identities are number theory or complex analysis.",
+ "selection_rule": "Proofs are chosen by a fixed rule on the Step judge's labels, never by hand. A proof's length is its number of labelled steps and its switch rate is switches per move between consecutive labelled steps. The pool is the proofs of 4 to 60 labelled steps (and at most 100 steps in all) that every judge covering the case labelled, falling back to two judges, then one, when fewer than 30 qualify. From it we take, in order: the proof of 6 to 20 labelled steps whose switch rate is nearest the case's median (typical); the same among proofs with at least one switch, against the median of switching proofs (typical switching); the least-switching, then longest, proof of at least max(12, the pool's 90th percentile) labelled steps (long, coherent); the proof of 10 to 40 labelled steps with the highest switch rate (frequent switcher); and the proof of 8 to 40 labelled steps with the most immediate returns, a switch from area A to B followed at once by B back to A (back and forth). Each proof is used once and remaining ties go to the smallest SHA-1 hash of the proof's name.",
+ "stats": {
+  "Step": {
+   "proofs": 209,
+   "labelled_steps": 1426,
+   "switch_rate": 0.1351,
+   "shuffle": 0.1826,
+   "ratio": 0.7397,
+   "ratio_ci": [
+    0.6687,
+    0.8035
+   ],
+   "median_proof_switch_rate": 0.0,
+   "median_length": 5.0,
+   "share_with_switch": 0.3301,
+   "return_share": 0.1565,
+   "return_share_shuffled": 0.3756,
+   "top_pairs": [
+    {
+     "areas": [
+      "26",
+      "30"
+     ],
+     "count": 16,
+     "share": 0.1088
+    },
+    {
+     "areas": [
+      "30",
+      "33"
+     ],
+     "count": 14,
+     "share": 0.0952
+    },
+    {
+     "areas": [
+      "26",
+      "40"
+     ],
+     "count": 12,
+     "share": 0.0816
+    },
+    {
+     "areas": [
+      "30",
+      "40"
+     ],
+     "count": 11,
+     "share": 0.0748
+    },
+    {
+     "areas": [
+      "06",
+      "52"
+     ],
+     "count": 9,
+     "share": 0.0612
+    }
+   ]
+  },
+  "Nemotron": {
+   "proofs": 246,
+   "labelled_steps": 2183,
+   "switch_rate": 0.1808,
+   "shuffle": 0.225,
+   "ratio": 0.8037,
+   "ratio_ci": [
+    0.7502,
+    0.8572
+   ],
+   "median_proof_switch_rate": 0.0,
+   "median_length": 5.0,
+   "share_with_switch": 0.3699,
+   "return_share": 0.2444,
+   "return_share_shuffled": 0.3111,
+   "top_pairs": [
+    {
+     "areas": [
+      "00",
+      "26"
+     ],
+     "count": 32,
+     "share": 0.0717
+    },
+    {
+     "areas": [
+      "00",
+      "30"
+     ],
+     "count": 29,
+     "share": 0.065
+    },
+    {
+     "areas": [
+      "00",
+      "11"
+     ],
+     "count": 28,
+     "share": 0.0628
+    },
+    {
+     "areas": [
+      "03",
+      "28"
+     ],
+     "count": 22,
+     "share": 0.0493
+    },
+    {
+     "areas": [
+      "11",
+      "40"
+     ],
+     "count": 20,
+     "share": 0.0448
+    }
+   ]
+  },
+  "GLM": {
+   "proofs": 1,
+   "too_few": true
+  },
+  "Claude Haiku": {
+   "proofs": 591,
+   "labelled_steps": 5741,
+   "switch_rate": 0.2744,
+   "shuffle": 0.3595,
+   "ratio": 0.7633,
+   "ratio_ci": [
+    0.7342,
+    0.7909
+   ],
+   "median_proof_switch_rate": 0.2128,
+   "median_length": 6.0,
+   "share_with_switch": 0.6227,
+   "return_share": 0.2313,
+   "return_share_shuffled": 0.3409,
+   "top_pairs": [
+    {
+     "areas": [
+      "11",
+      "30"
+     ],
+     "count": 244,
+     "share": 0.1645
+    },
+    {
+     "areas": [
+      "26",
+      "30"
+     ],
+     "count": 167,
+     "share": 0.1126
+    },
+    {
+     "areas": [
+      "26",
+      "28"
+     ],
+     "count": 75,
+     "share": 0.0506
+    },
+    {
+     "areas": [
+      "30",
+      "40"
+     ],
+     "count": 63,
+     "share": 0.0425
+    },
+    {
+     "areas": [
+      "26",
+      "40"
+     ],
+     "count": 51,
+     "share": 0.0344
+    }
+   ]
+  },
+  "Claude Sonnet": {
+   "proofs": 591,
+   "labelled_steps": 5741,
+   "switch_rate": 0.2307,
+   "shuffle": 0.3058,
+   "ratio": 0.7543,
+   "ratio_ci": [
+    0.7206,
+    0.7876
+   ],
+   "median_proof_switch_rate": 0.1429,
+   "median_length": 6.0,
+   "share_with_switch": 0.5601,
+   "return_share": 0.2454,
+   "return_share_shuffled": 0.3508,
+   "top_pairs": [
+    {
+     "areas": [
+      "26",
+      "30"
+     ],
+     "count": 197,
+     "share": 0.1435
+    },
+    {
+     "areas": [
+      "11",
+      "30"
+     ],
+     "count": 160,
+     "share": 0.1165
+    },
+    {
+     "areas": [
+      "26",
+      "28"
+     ],
+     "count": 95,
+     "share": 0.0692
+    },
+    {
+     "areas": [
+      "26",
+      "40"
+     ],
+     "count": 80,
+     "share": 0.0583
+    },
+    {
+     "areas": [
+      "30",
+      "40"
+     ],
+     "count": 76,
+     "share": 0.0554
+    }
+   ]
+  },
+  "Claude": {
+   "proofs": 495,
+   "labelled_steps": 3950,
+   "switch_rate": 0.1774,
+   "shuffle": 0.2401,
+   "ratio": 0.739,
+   "ratio_ci": [
+    0.6995,
+    0.7768
+   ],
+   "median_proof_switch_rate": 0.0,
+   "median_length": 5.0,
+   "share_with_switch": 0.4566,
+   "return_share": 0.2139,
+   "return_share_shuffled": 0.3692,
+   "top_pairs": [
+    {
+     "areas": [
+      "26",
+      "30"
+     ],
+     "count": 117,
+     "share": 0.1762
+    },
+    {
+     "areas": [
+      "11",
+      "30"
+     ],
+     "count": 106,
+     "share": 0.1596
+    },
+    {
+     "areas": [
+      "26",
+      "28"
+     ],
+     "count": 59,
+     "share": 0.0889
+    },
+    {
+     "areas": [
+      "26",
+      "40"
+     ],
+     "count": 39,
+     "share": 0.0587
+    },
+    {
+     "areas": [
+      "30",
+      "40"
+     ],
+     "count": 39,
+     "share": 0.0587
+    }
+   ]
+  }
+ },
+ "areas": {
+  "00": "General",
+  "03": "Logic",
+  "06": "Order, lattices",
+  "11": "Number theory",
+  "12": "Fields, polynomials",
+  "20": "Group theory",
+  "26": "Real functions",
+  "28": "Measure, integration",
+  "30": "Complex functions",
+  "33": "Special functions",
+  "40": "Sequences, series",
+  "52": "Convex geometry"
+ },
+ "area_titles": {
+  "00": "General and overarching topics; collections",
+  "03": "Mathematical logic and foundations",
+  "06": "Order, lattices, ordered algebraic structures",
+  "11": "Number theory",
+  "12": "Field theory and polynomials",
+  "20": "Group theory and generalizations",
+  "26": "Real functions",
+  "28": "Measure and integration",
+  "30": "Functions of a complex variable",
+  "33": "Special functions",
+  "40": "Sequences, series, summability",
+  "52": "Convex and discrete geometry"
+ },
+ "walkthroughs": [
+  {
+   "role": "typical",
+   "role_label": "Typical proof (switch rate nearest the case median)",
+   "proof_id": "sphere_packing:MagicFunction.b.RadialFunctions.J₅'_eq₀",
+   "theorem": "MagicFunction.b.RadialFunctions.J₅'_eq₀",
+   "file_path": "SpherePacking/MagicFunction/b/Basic.lean",
+   "url": "https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean/blob/03cb63c9bf51a7c879f5ace0d88fc784c6e84121/SpherePacking/MagicFunction/b/Basic.lean",
+   "statement": "r : ℝ\n⊢ J₅' r = -2 * ∫ (t : ℝ) in 0..1, I * ψS' (-1 / z₅' t) * z₅' t ^ 2 * cexp (↑π * I * ↑r * z₅' t)",
+   "statement_truncated": false,
+   "goal": "J₅' r = -2 * ∫ (t : ℝ) in 0..1, I * ψS' (-1 / z₅' t) * z₅' t ^ 2 * cexp (↑π * I * ↑r * z₅' t)",
+   "n_steps": 8,
+   "n_labelled": 8,
+   "n_switches": 0,
+   "n_returns": 0,
+   "switch_rate": 0.0,
+   "shuffle_rate": 0.0,
+   "areas_visited": [
+    "33"
+   ],
+   "case_median_switch_rate": 0.0,
+   "mean_agreement": 0.5938,
+   "summary": "The lemma rewrites a radial integral J₅' used in the construction of the magic function as minus twice an explicit integral over the unit interval involving the modular form ψS evaluated at −1/z. The proof unfolds the definitions, compares the integrands at every point and uses an explicit slash-action formula, so every step stays in special functions (33) for the primary judge, while other judges call the same steps complex analysis (30) or measure and integration (28).",
+   "steps": [
+    {
+     "step": 0,
+     "tactic": "rw [J₅', Ψ₅_def r, Ψ₅'_def r]",
+     "tactic_truncated": false,
+     "goal": "J₅' r = -2 * ∫ (t : ℝ) in 0..1, I * ψS' (-1 / z₅' t) * z₅' t ^ 2 * cexp (↑π * I * ↑r * z₅' t)",
+     "state": "r : ℝ\n⊢ J₅' r = -2 * ∫ (t : ℝ) in 0..1, I * ψS' (-1 / z₅' t) * z₅' t ^ 2 * cexp (↑π * I * ↑r * z₅' t)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "33",
+      "Nemotron": "30",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "33"
+     },
+     "primary_area": "33",
+     "area": "33",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 1,
+     "tactic": "congr 1",
+     "tactic_truncated": false,
+     "goal": "-2 * ∫ (t : ℝ) in 0..1, (fun t => I * (fun z => ψI' z * cexp (↑π * I * ↑r * z)) (z₅' t)) t = -2 * ∫ (t : ℝ) in 0..1, I * ψS' (-1 / z₅' t) * z₅' t ^ 2 * cexp (↑π * I * ↑r * z₅' t)",
+     "state": "r : ℝ\n⊢ -2 * ∫ (t : ℝ) in 0..1, (fun t => I * (fun z => ψI' z * cexp (↑π * I * ↑r * z)) (z₅' t)) t =\n    -2 * ∫ (t : ℝ) in 0..1, I * ψS' (-1 / z₅' t) * z₅' t ^ 2 * cexp (↑π * I * ↑r * z₅' t)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "33",
+      "Nemotron": "30",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "33"
+     },
+     "primary_area": "33",
+     "area": "33",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 2,
+     "tactic": "apply integral_congr_ae",
+     "tactic_truncated": false,
+     "goal": "∫ (t : ℝ) in 0..1, (fun t => I * (fun z => ψI' z * cexp (↑π * I * ↑r * z)) (z₅' t)) t = ∫ (t : ℝ) in 0..1, I * ψS' (-1 / z₅' t) * z₅' t ^ 2 * cexp (↑π * I * ↑r * z₅' t)",
+     "state": "case e_a\nr : ℝ\n⊢ ∫ (t : ℝ) in 0..1, (fun t => I * (fun z => ψI' z * cexp (↑π * I * ↑r * z)) (z₅' t)) t =\n    ∫ (t : ℝ) in 0..1, I * ψS' (-1 / z₅' t) * z₅' t ^ 2 * cexp (↑π * I * ↑r * z₅' t)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "33",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "33",
+     "area": "28",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 3,
+     "tactic": "apply MeasureTheory.ae_of_all",
+     "tactic_truncated": false,
+     "goal": "∀ᵐ (x : ℝ), x ∈ uIoc 0 1 → I * (fun z => ψI' z * cexp (↑π * I * ↑r * z)) (z₅' x) = I * ψS' (-1 / z₅' x) * z₅' x ^ 2 * cexp (↑π * I * ↑r * z₅' x)",
+     "state": "case e_a\nr : ℝ\n⊢ ∀ᵐ (x : ℝ),\n    x ∈ uIoc 0 1 →\n      I * (fun z => ψI' z * cexp (↑π * I * ↑r * z)) (z₅' x) =\n        I * ψS' (-1 / z₅' x) * z₅' x ^ 2 * cexp (↑π * I * ↑r * z₅' x)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "33",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "33",
+     "area": "28",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 4,
+     "tactic": "intro t ht",
+     "tactic_truncated": false,
+     "goal": "∀ a ∈ uIoc 0 1, I * (fun z => ψI' z * cexp (↑π * I * ↑r * z)) (z₅' a) = I * ψS' (-1 / z₅' a) * z₅' a ^ 2 * cexp (↑π * I * ↑r * z₅' a)",
+     "state": "case e_a\nr : ℝ\n⊢ ∀ a ∈ uIoc 0 1,\n    I * (fun z => ψI' z * cexp (↑π * I * ↑r * z)) (z₅' a) =\n      I * ψS' (-1 / z₅' a) * z₅' a ^ 2 * cexp (↑π * I * ↑r * z₅' a)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "33",
+      "Nemotron": "03",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "33",
+     "area": "28",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 5,
+     "tactic": "rw [uIoc_of_le zero_le_one] at ht",
+     "tactic_truncated": false,
+     "goal": "I * (fun z => ψI' z * cexp (↑π * I * ↑r * z)) (z₅' t) = I * ψS' (-1 / z₅' t) * z₅' t ^ 2 * cexp (↑π * I * ↑r * z₅' t)",
+     "state": "case e_a\nr t : ℝ\nht : t ∈ uIoc 0 1\n⊢ I * (fun z => ψI' z * cexp (↑π * I * ↑r * z)) (z₅' t) = I * ψS' (-1 / z₅' t) * z₅' t ^ 2 * cexp (↑π * I * ↑r * z₅' t)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "33",
+      "Nemotron": "03",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "33",
+     "area": "28",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 6,
+     "tactic": "simp only [ψS_slash_S_explicit₅ ht]",
+     "tactic_truncated": false,
+     "goal": "I * (fun z => ψI' z * cexp (↑π * I * ↑r * z)) (z₅' t) = I * ψS' (-1 / z₅' t) * z₅' t ^ 2 * cexp (↑π * I * ↑r * z₅' t)",
+     "state": "case e_a\nr t : ℝ\nht : t ∈ Ioc 0 1\n⊢ I * (fun z => ψI' z * cexp (↑π * I * ↑r * z)) (z₅' t) = I * ψS' (-1 / z₅' t) * z₅' t ^ 2 * cexp (↑π * I * ↑r * z₅' t)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "33",
+      "Nemotron": "30",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": "33",
+     "area": "30",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 7,
+     "tactic": "ac_rfl",
+     "tactic_truncated": false,
+     "goal": "I * (ψS' (-1 / z₅' t) * z₅' t ^ 2 * cexp (↑π * I * ↑r * z₅' t)) = I * ψS' (-1 / z₅' t) * z₅' t ^ 2 * cexp (↑π * I * ↑r * z₅' t)",
+     "state": "case e_a\nr t : ℝ\nht : t ∈ Ioc 0 1\n⊢ I * (ψS' (-1 / z₅' t) * z₅' t ^ 2 * cexp (↑π * I * ↑r * z₅' t)) =\n    I * ψS' (-1 / z₅' t) * z₅' t ^ 2 * cexp (↑π * I * ↑r * z₅' t)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "33",
+      "Nemotron": "30",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "33",
+     "area": "30",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    }
+   ]
+  },
+  {
+   "role": "typical_switching",
+   "role_label": "Typical proof among those that switch",
+   "proof_id": "sphere_packing:Θ₂_tendsto_atImInfty",
+   "theorem": "Θ₂_tendsto_atImInfty",
+   "file_path": "SpherePacking/ModularForms/JacobiTheta/Basic.lean",
+   "url": "https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean/blob/03cb63c9bf51a7c879f5ace0d88fc784c6e84121/SpherePacking/ModularForms/JacobiTheta/Basic.lean",
+   "statement": "⊢ Tendsto Θ₂ atImInfty (𝓝 0)",
+   "statement_truncated": false,
+   "goal": "Tendsto Θ₂ atImInfty (𝓝 0)",
+   "n_steps": 8,
+   "n_labelled": 7,
+   "n_switches": 2,
+   "n_returns": 0,
+   "switch_rate": 0.3333,
+   "shuffle_rate": 0.5238,
+   "areas_visited": [
+    "26",
+    "30",
+    "33"
+   ],
+   "case_median_switch_rate": 0.0,
+   "mean_agreement": 0.9062,
+   "summary": "The lemma says that the theta function Θ₂ tends to 0 as the imaginary part of its argument tends to infinity. The proof writes Θ₂ as an exponential factor times a Jacobi theta function, uses a known limit for the theta factor, and shows the norm of the exponential factor, a real exponential of −π Im z / 4, tends to 0, moving from special functions (33) to functions of a complex variable (30) and then to real functions (26).",
+   "steps": [
+    {
+     "step": 0,
+     "tactic": "rw [funext Θ₂_as_jacobiTheta₂, ← zero_mul (2 : ℂ)]",
+     "tactic_truncated": false,
+     "goal": "Tendsto Θ₂ atImInfty (𝓝 0)",
+     "state": "⊢ Tendsto Θ₂ atImInfty (𝓝 0)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "33",
+      "Nemotron": "11",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": "33",
+     "area": "11",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 1,
+     "tactic": "refine Tendsto.mul ?_ jacobiTheta₂_half_mul_apply_tendsto_atImInfty",
+     "tactic_truncated": false,
+     "goal": "Tendsto (fun x => cexp (↑π * I * ↑x / 4) * jacobiTheta₂ (↑x / 2) ↑x) atImInfty (𝓝 (0 * 2))",
+     "state": "⊢ Tendsto (fun x => cexp (↑π * I * ↑x / 4) * jacobiTheta₂ (↑x / 2) ↑x) atImInfty (𝓝 (0 * 2))",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "30",
+      "Nemotron": "11",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": "30",
+     "area": "11",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "33",
+     "agreed_switch": false,
+     "note": "The proof splits the limit of the product into the limit of the exponential factor and a known limit for the Jacobi theta factor, `jacobiTheta₂_half_mul_apply_tendsto_atImInfty`. Reasoning about a complex exponential fits functions of a complex variable (30), though the other judges label both this step and the previous one number theory (11)."
+    },
+    {
+     "step": 2,
+     "tactic": "apply tendsto_zero_iff_norm_tendsto_zero.mpr",
+     "tactic_truncated": false,
+     "goal": "Tendsto (fun x => cexp (↑π * I * ↑x / 4)) atImInfty (𝓝 0)",
+     "state": "⊢ Tendsto (fun x => cexp (↑π * I * ↑x / 4)) atImInfty (𝓝 0)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "30",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "30",
+     "area": "30",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 3,
+     "tactic": "have (z : ℍ) : ‖cexp (π * I * z / 4)‖ = rexp (-π * z.im / 4) := by\n    rw [mul_right_comm, mul_div_right_comm, norm_exp_mul_I]\n    simp [neg_div]",
+     "tactic_truncated": false,
+     "goal": "Tendsto (fun x => ‖cexp (↑π * I * ↑x / 4)‖) atImInfty (𝓝 0)",
+     "state": "⊢ Tendsto (fun x => ‖cexp (↑π * I * ↑x / 4)‖) atImInfty (𝓝 0)",
+     "state_truncated": false,
+     "nested_parent": true,
+     "labels": {
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": null,
+     "area": "30",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 4,
+     "tactic": "rw [mul_right_comm, mul_div_right_comm, norm_exp_mul_I]",
+     "tactic_truncated": false,
+     "goal": "‖cexp (↑π * I * ↑z / 4)‖ = rexp (-π * z.im / 4)",
+     "state": "z : ℍ\n⊢ ‖cexp (↑π * I * ↑z / 4)‖ = rexp (-π * z.im / 4)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "30",
+      "Nemotron": "30",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "30",
+     "area": "30",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 5,
+     "tactic": "simp [neg_div]",
+     "tactic_truncated": false,
+     "goal": "rexp (-(↑π * ↑z / 4).im) = rexp (-π * z.im / 4)",
+     "state": "z : ℍ\n⊢ rexp (-(↑π * ↑z / 4).im) = rexp (-π * z.im / 4)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "30",
+      "Nemotron": "30",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "30",
+     "area": "30",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 6,
+     "tactic": "simp_rw [this]",
+     "tactic_truncated": false,
+     "goal": "Tendsto (fun x => ‖cexp (↑π * I * ↑x / 4)‖) atImInfty (𝓝 0)",
+     "state": "this : ∀ (z : ℍ), ‖cexp (↑π * I * ↑z / 4)‖ = rexp (-π * z.im / 4)\n⊢ Tendsto (fun x => ‖cexp (↑π * I * ↑x / 4)‖) atImInfty (𝓝 0)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "30",
+      "Nemotron": "30",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "30",
+     "area": "30",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 7,
+     "tactic": "exact (Real.tendsto_exp_atBot).comp <|\n    -- TODO: tendsto_div_const_atBot_of_pos and its friends should be aliased under Tendsto.\n    (tendsto_div_const_atBot_of_pos zero_lt_four).mpr\n      (tendsto_im_atImInfty.const_mul_atTop_of_neg (neg_lt_zero.mpr Real.pi_pos))",
+     "tactic_truncated": false,
+     "goal": "Tendsto (fun x => rexp (-π * x.im / 4)) atImInfty (𝓝 0)",
+     "state": "this : ∀ (z : ℍ), ‖cexp (↑π * I * ↑z / 4)‖ = rexp (-π * z.im / 4)\n⊢ Tendsto (fun x => rexp (-π * x.im / 4)) atImInfty (𝓝 0)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "26",
+      "Nemotron": "26",
+      "Claude Haiku": "26",
+      "Claude Sonnet": "26"
+     },
+     "primary_area": "26",
+     "area": "26",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "30",
+     "agreed_switch": true,
+     "note": "With the norm rewritten as the real exponential of −π Im z / 4, the proof composes `Real.tendsto_exp_atBot` with the divergence of the imaginary part to finish. This is a limit of a real function, so real functions (26) reflects the method, and all judges agree."
+    }
+   ]
+  },
+  {
+   "role": "long_coherent",
+   "role_label": "Long proof that stays in few areas",
+   "proof_id": "sphere_packing:H₂_S_action",
+   "theorem": "H₂_S_action",
+   "file_path": "SpherePacking/ModularForms/JacobiTheta/Basic.lean",
+   "url": "https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean/blob/03cb63c9bf51a7c879f5ace0d88fc784c6e84121/SpherePacking/ModularForms/JacobiTheta/Basic.lean",
+   "statement": "⊢ H₂ ∣[2] S = -H₄",
+   "statement_truncated": false,
+   "goal": "H₂ ∣[2] S = -H₄",
+   "n_steps": 41,
+   "n_labelled": 38,
+   "n_switches": 0,
+   "n_returns": 0,
+   "switch_rate": 0.0,
+   "shuffle_rate": 0.0,
+   "areas_visited": [
+    "11"
+   ],
+   "case_median_switch_rate": 0.0,
+   "mean_agreement": 0.5976,
+   "summary": "The lemma says that the weight-2 slash action of the inversion S sends the modular form H₂ to minus H₄. The proof expresses both sides through Jacobi theta functions, applies the theta functional equation and then spends many steps on rewriting complex powers and exponentials. The primary judge keeps all 41 steps in number theory (11), while Claude Haiku and Claude Sonnet label most of the rewriting as functions of a complex variable (30), which shows how much the area depends on the judge.",
+   "steps": [
+    {
+     "step": 0,
+     "tactic": "ext ⟨x, hx⟩",
+     "tactic_truncated": false,
+     "goal": "H₂ ∣[2] S = -H₄",
+     "state": "⊢ H₂ ∣[2] S = -H₄",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 1,
+     "tactic": "have hx' : x ≠ 0 := by simp [Complex.ext_iff, hx.ne.symm]",
+     "tactic_truncated": false,
+     "goal": "(H₂ ∣[2] S) { coe := x, coe_im_pos := hx } = (-H₄) { coe := x, coe_im_pos := hx }",
+     "state": "x : ℂ\nhx : 0 < x.im\n⊢ (H₂ ∣[2] S) { coe := x, coe_im_pos := hx } = (-H₄) { coe := x, coe_im_pos := hx }",
+     "state_truncated": false,
+     "nested_parent": true,
+     "labels": {
+      "Claude Haiku": "11",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": null,
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 2,
+     "tactic": "simp [Complex.ext_iff, hx.ne.symm]",
+     "tactic_truncated": false,
+     "goal": "x ≠ 0",
+     "state": "x : ℂ\nhx : 0 < x.im\n⊢ x ≠ 0",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 3,
+     "tactic": "calc\n  _ = cexp (-π * I / x) * jacobiTheta₂ (-1 / (2 * x)) (-1 / x) ^ 4 * x ^ (-2 : ℤ) := by\n    rw [modular_slash_S_apply, H₂, Θ₂_as_jacobiTheta₂]\n    simp only [inv_neg, mul_neg, mul_pow, ← Complex.exp_natCast_mul, Nat.cast_ofNat, Int.reduceNeg,\n      _root_.zpow_neg, neg_mul, mul_eq_mul_right_iff, inv_eq_zero]\n    rw [mul_comm 4, div_mul_cancel₀ _ (by norm_num)]\n    left\n    congr 3\n    · rw [← div_eq_mul_inv, neg_div]\n    · rw [← one_div, neg_div, div_div, mul_comm, neg_div]\n    · rw [← one_div, neg_div]\n  _ = cexp (-π * I / x) * x ^ (-2 : ℤ)\n        * (1 / (I / x) ^ ((1 : ℂ) / 2) * cexp (π * I / (4 * x)) * jacobiTheta₂ (1 / 2) x) ^ 4 := by\n    rw [mul_right_comm, jacobiTheta₂_functional_equation]\n    congr 4\n    · ring_nf\n    · congr 1\n      rw [neg_mul, neg_div, one_div, neg_div, div_neg, neg_mul, neg_div, neg_neg]\n      ring_nf\n      simp [sq, ← mul_assoc, inv_mul_cancel_right₀ hx']\n    · ring_nf; simp [hx']\n    · ring_nf; simp [inv_inv]\n  _ = cexp (-π * I / x) * x ^ (-2 : ℤ)\n        * ((1 / (I / x) ^ ((1 : ℂ) / 2)) ^ 4 * cexp (π * I / (4 * x)) ^ 4\n          * jacobiTheta₂ (1 / 2) x ^ 4) := by\n    simp [mul_pow]\n  _ = cexp (-π * I / x) * x ^ (-2 : ℤ)\n        * ((1 / (I / x) ^ (2 : ℂ)) * cexp (π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4) := by\n    congr 3\n    simp only [div_pow, one_pow, ← cpow_mul_nat]\n    ring_nf\n  _ = cexp (-π * I / x) * (x ^ (-2 : ℤ) * (-x ^ (2 : ℤ)))\n        * cexp (π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4 := by\n    repeat rw [← mul_assoc]\n    congr 4\n    rw [cpow_ofNat, div_pow, one_div_div, I_sq, div_neg, div_one]\n    rfl\n  _ = -cexp (-π * I / x) * cexp (π * I / x) * jacobiTheta₂ (1 / 2) x ^ 4 := by\n    rw [mul_neg, ← zpow_add₀ hx', neg_add_cancel, mul_neg, zpow_zero, mul_one]\n    congr 2\n    rw [← Complex.exp_natCast_mul]\n    ring_nf\n  _ = -jacobiTheta₂ (1 / 2) x ^ 4 := by\n    rw [neg_mul, ← Complex.exp_add, neg_mul (π : ℂ), neg_div, neg_add_cancel, Complex.exp_zero,\n      neg_one_mul]\n  _ = -H₄ ⟨x, hx⟩ := by\n    simp […",
+     "tactic_truncated": true,
+     "goal": "(H₂ ∣[2] S) { coe := x, coe_im_pos := hx } = (-H₄) { coe := x, coe_im_pos := hx }",
+     "state": "x : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ (H₂ ∣[2] S) { coe := x, coe_im_pos := hx } = (-H₄) { coe := x, coe_im_pos := hx }",
+     "state_truncated": false,
+     "nested_parent": true,
+     "labels": {
+      "Claude Haiku": "11",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": null,
+     "area": "11",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 4,
+     "tactic": "rw [modular_slash_S_apply, H₂, Θ₂_as_jacobiTheta₂]",
+     "tactic_truncated": false,
+     "goal": "(H₂ ∣[2] S) { coe := x, coe_im_pos := hx } = cexp (-↑π * I / x) * jacobiTheta₂ (-1 / (2 * x)) (-1 / x) ^ 4 * x ^ (-2)",
+     "state": "x : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ (H₂ ∣[2] S) { coe := x, coe_im_pos := hx } = cexp (-↑π * I / x) * jacobiTheta₂ (-1 / (2 * x)) (-1 / x) ^ 4 * x ^ (-2)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 5,
+     "tactic": "simp only [inv_neg, mul_neg, mul_pow, ← Complex.exp_natCast_mul, Nat.cast_ofNat, Int.reduceNeg,\n      _root_.zpow_neg, neg_mul, mul_eq_mul_right_iff, inv_eq_zero]",
+     "tactic_truncated": false,
+     "goal": "(cexp (↑π * I * ↑{ coe := (-↑{ coe := x, coe_im_pos := hx })⁻¹, coe_im_pos := ⋯ } / 4) * jacobiTheta₂ (↑{ coe := (-↑{ coe := x, coe_im_pos := hx })⁻¹, coe_im_pos := ⋯ } / 2) ↑{ coe := (-↑{ coe := x, coe_im_pos := hx })⁻¹, coe_im_pos := ⋯ }) ^ 4 * ↑{ coe := x, coe_im_pos := hx } ^ (-2) = cexp (-↑π * I / x) * jacobiTheta₂ (-1 / (2 * x)) (-1 / x) ^ 4 * x ^ (-2)",
+     "state": "x : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ (cexp (↑π * I * ↑{ coe := (-↑{ coe := x, coe_im_pos := hx })⁻¹, coe_im_pos := ⋯ } / 4) *\n          jacobiTheta₂ (↑{ coe := (-↑{ coe := x, coe_im_pos := hx })⁻¹, coe_im_pos := ⋯ } / 2)\n            ↑{ coe := (-↑{ coe := x, coe_im_pos := hx })⁻¹, coe_im_pos := ⋯ }) ^\n        4 *\n      ↑{ coe := x, coe_im_pos := hx } ^ (-2) =\n    cexp (-↑π * I / x) * jacobiTheta₂ (-1 / (2 * x)) (-1 / x) ^ 4 * x ^ (-2)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 6,
+     "tactic": "rw [mul_comm 4, div_mul_cancel₀ _ (by norm_num)]",
+     "tactic_truncated": false,
+     "goal": "cexp (4 * (-(↑π * I * x⁻¹) / 4)) * jacobiTheta₂ (-x⁻¹ / 2) (-x⁻¹) ^ 4 = cexp (-(↑π * I) / x) * jacobiTheta₂ (-1 / (2 * x)) (-1 / x) ^ 4 ∨ x ^ 2 = 0",
+     "state": "x : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ cexp (4 * (-(↑π * I * x⁻¹) / 4)) * jacobiTheta₂ (-x⁻¹ / 2) (-x⁻¹) ^ 4 =\n      cexp (-(↑π * I) / x) * jacobiTheta₂ (-1 / (2 * x)) (-1 / x) ^ 4 ∨\n    x ^ 2 = 0",
+     "state_truncated": false,
+     "nested_parent": true,
+     "labels": {
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": null,
+     "area": "30",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 7,
+     "tactic": "norm_num",
+     "tactic_truncated": false,
+     "goal": "4 ≠ 0",
+     "state": "x : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ 4 ≠ 0",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "12"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 8,
+     "tactic": "left",
+     "tactic_truncated": false,
+     "goal": "cexp (-(↑π * I * x⁻¹)) * jacobiTheta₂ (-x⁻¹ / 2) (-x⁻¹) ^ 4 = cexp (-(↑π * I) / x) * jacobiTheta₂ (-1 / (2 * x)) (-1 / x) ^ 4 ∨ x ^ 2 = 0",
+     "state": "x : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ cexp (-(↑π * I * x⁻¹)) * jacobiTheta₂ (-x⁻¹ / 2) (-x⁻¹) ^ 4 =\n      cexp (-(↑π * I) / x) * jacobiTheta₂ (-1 / (2 * x)) (-1 / x) ^ 4 ∨\n    x ^ 2 = 0",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 9,
+     "tactic": "congr 3",
+     "tactic_truncated": false,
+     "goal": "cexp (-(↑π * I * x⁻¹)) * jacobiTheta₂ (-x⁻¹ / 2) (-x⁻¹) ^ 4 = cexp (-(↑π * I) / x) * jacobiTheta₂ (-1 / (2 * x)) (-1 / x) ^ 4",
+     "state": "x : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ cexp (-(↑π * I * x⁻¹)) * jacobiTheta₂ (-x⁻¹ / 2) (-x⁻¹) ^ 4 =\n    cexp (-(↑π * I) / x) * jacobiTheta₂ (-1 / (2 * x)) (-1 / x) ^ 4",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 10,
+     "tactic": "rw [← div_eq_mul_inv, neg_div]",
+     "tactic_truncated": false,
+     "goal": "-(↑π * I * x⁻¹) = -(↑π * I) / x",
+     "state": "case e_a\nx : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ -(↑π * I * x⁻¹) = -(↑π * I) / x",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 11,
+     "tactic": "rw [← one_div, neg_div, div_div, mul_comm, neg_div]",
+     "tactic_truncated": false,
+     "goal": "-x⁻¹ / 2 = -1 / (2 * x)",
+     "state": "case e_a.e_a.e_z\nx : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ -x⁻¹ / 2 = -1 / (2 * x)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 12,
+     "tactic": "rw [← one_div, neg_div]",
+     "tactic_truncated": false,
+     "goal": "-x⁻¹ = -1 / x",
+     "state": "case e_a.e_a.e_τ\nx : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ -x⁻¹ = -1 / x",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 13,
+     "tactic": "rw [mul_right_comm, jacobiTheta₂_functional_equation]",
+     "tactic_truncated": false,
+     "goal": "cexp (-↑π * I / x) * jacobiTheta₂ (-1 / (2 * x)) (-1 / x) ^ 4 * x ^ (-2) = cexp (-↑π * I / x) * x ^ (-2) * (1 / (I / x) ^ (1 / 2) * cexp (↑π * I / (4 * x)) * jacobiTheta₂ (1 / 2) x) ^ 4",
+     "state": "x : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ cexp (-↑π * I / x) * jacobiTheta₂ (-1 / (2 * x)) (-1 / x) ^ 4 * x ^ (-2) =\n    cexp (-↑π * I / x) * x ^ (-2) * (1 / (I / x) ^ (1 / 2) * cexp (↑π * I / (4 * x)) * jacobiTheta₂ (1 / 2) x) ^ 4",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "33"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 14,
+     "tactic": "congr 4",
+     "tactic_truncated": false,
+     "goal": "cexp (-↑π * I / x) * x ^ (-2) * (1 / (-I * (-1 / x)) ^ (1 / 2) * cexp (-↑π * I * (-1 / (2 * x)) ^ 2 / (-1 / x)) * jacobiTheta₂ (-1 / (2 * x) / (-1 / x)) (-1 / (-1 / x))) ^ 4 = cexp (-↑π * I / x) * x ^ (-2) * (1 / (I / x) ^ (1 / 2) * cexp (↑π * I / (4 * x)) * jacobiTheta₂ (1 / 2) x) ^ 4",
+     "state": "x : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ cexp (-↑π * I / x) * x ^ (-2) *\n      (1 / (-I * (-1 / x)) ^ (1 / 2) * cexp (-↑π * I * (-1 / (2 * x)) ^ 2 / (-1 / x)) *\n          jacobiTheta₂ (-1 / (2 * x) / (-1 / x)) (-1 / (-1 / x))) ^\n        4 =\n    cexp (-↑π * I / x) * x ^ (-2) * (1 / (I / x) ^ (1 / 2) * cexp (↑π * I / (4 * x)) * jacobiTheta₂ (1 / 2) x) ^ 4",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "33"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 15,
+     "tactic": "ring_nf",
+     "tactic_truncated": false,
+     "goal": "1 / (-I * (-1 / x)) ^ (1 / 2) = 1 / (I / x) ^ (1 / 2)",
+     "state": "case e_a.e_a.e_a.e_a\nx : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ 1 / (-I * (-1 / x)) ^ (1 / 2) = 1 / (I / x) ^ (1 / 2)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 16,
+     "tactic": "congr 1",
+     "tactic_truncated": false,
+     "goal": "cexp (-↑π * I * (-1 / (2 * x)) ^ 2 / (-1 / x)) = cexp (↑π * I / (4 * x))",
+     "state": "case e_a.e_a.e_a.e_a\nx : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ cexp (-↑π * I * (-1 / (2 * x)) ^ 2 / (-1 / x)) = cexp (↑π * I / (4 * x))",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 17,
+     "tactic": "rw [neg_mul, neg_div, one_div, neg_div, div_neg, neg_mul, neg_div, neg_neg]",
+     "tactic_truncated": false,
+     "goal": "-↑π * I * (-1 / (2 * x)) ^ 2 / (-1 / x) = ↑π * I / (4 * x)",
+     "state": "case e_a.e_a.e_a.e_a\nx : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ -↑π * I * (-1 / (2 * x)) ^ 2 / (-1 / x) = ↑π * I / (4 * x)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 18,
+     "tactic": "ring_nf",
+     "tactic_truncated": false,
+     "goal": "↑π * I * (-(2 * x)⁻¹) ^ 2 / (1 / x) = ↑π * I / (4 * x)",
+     "state": "case e_a.e_a.e_a.e_a\nx : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ ↑π * I * (-(2 * x)⁻¹) ^ 2 / (1 / x) = ↑π * I / (4 * x)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 19,
+     "tactic": "simp [sq, ← mul_assoc, inv_mul_cancel_right₀ hx']",
+     "tactic_truncated": false,
+     "goal": "↑π * I * x⁻¹ ^ 2 * x⁻¹⁻¹ * (1 / 4) = ↑π * I * x⁻¹ * (1 / 4)",
+     "state": "case e_a.e_a.e_a.e_a\nx : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ ↑π * I * x⁻¹ ^ 2 * x⁻¹⁻¹ * (1 / 4) = ↑π * I * x⁻¹ * (1 / 4)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 20,
+     "tactic": "ring_nf",
+     "tactic_truncated": false,
+     "goal": "-1 / (2 * x) / (-1 / x) = 1 / 2",
+     "state": "case e_a.e_a.e_a.e_z\nx : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ -1 / (2 * x) / (-1 / x) = 1 / 2",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 21,
+     "tactic": "simp [hx']",
+     "tactic_truncated": false,
+     "goal": "x⁻¹ * x⁻¹⁻¹ * (1 / 2) = 1 / 2",
+     "state": "case e_a.e_a.e_a.e_z\nx : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ x⁻¹ * x⁻¹⁻¹ * (1 / 2) = 1 / 2",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 22,
+     "tactic": "ring_nf",
+     "tactic_truncated": false,
+     "goal": "-1 / (-1 / x) = x",
+     "state": "case e_a.e_a.e_a.e_τ\nx : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ -1 / (-1 / x) = x",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 23,
+     "tactic": "simp [inv_inv]",
+     "tactic_truncated": false,
+     "goal": "x⁻¹⁻¹ = x",
+     "state": "case e_a.e_a.e_a.e_τ\nx : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ x⁻¹⁻¹ = x",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 24,
+     "tactic": "simp [mul_pow]",
+     "tactic_truncated": false,
+     "goal": "cexp (-↑π * I / x) * x ^ (-2) * (1 / (I / x) ^ (1 / 2) * cexp (↑π * I / (4 * x)) * jacobiTheta₂ (1 / 2) x) ^ 4 = cexp (-↑π * I / x) * x ^ (-2) * ((1 / (I / x) ^ (1 / 2)) ^ 4 * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4)",
+     "state": "x : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ cexp (-↑π * I / x) * x ^ (-2) * (1 / (I / x) ^ (1 / 2) * cexp (↑π * I / (4 * x)) * jacobiTheta₂ (1 / 2) x) ^ 4 =\n    cexp (-↑π * I / x) * x ^ (-2) *\n      ((1 / (I / x) ^ (1 / 2)) ^ 4 * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "33"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 25,
+     "tactic": "congr 3",
+     "tactic_truncated": false,
+     "goal": "cexp (-↑π * I / x) * x ^ (-2) * ((1 / (I / x) ^ (1 / 2)) ^ 4 * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4) = cexp (-↑π * I / x) * x ^ (-2) * (1 / (I / x) ^ 2 * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4)",
+     "state": "x : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ cexp (-↑π * I / x) * x ^ (-2) *\n      ((1 / (I / x) ^ (1 / 2)) ^ 4 * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4) =\n    cexp (-↑π * I / x) * x ^ (-2) * (1 / (I / x) ^ 2 * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "33"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 26,
+     "tactic": "simp only [div_pow, one_pow, ← cpow_mul_nat]",
+     "tactic_truncated": false,
+     "goal": "(1 / (I / x) ^ (1 / 2)) ^ 4 = 1 / (I / x) ^ 2",
+     "state": "case e_a.e_a.e_a\nx : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ (1 / (I / x) ^ (1 / 2)) ^ 4 = 1 / (I / x) ^ 2",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 27,
+     "tactic": "ring_nf",
+     "tactic_truncated": false,
+     "goal": "1 / (I / x) ^ (1 / 2 * ↑4) = 1 / (I / x) ^ 2",
+     "state": "case e_a.e_a.e_a\nx : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ 1 / (I / x) ^ (1 / 2 * ↑4) = 1 / (I / x) ^ 2",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 28,
+     "tactic": "repeat rw [← mul_assoc]",
+     "tactic_truncated": false,
+     "goal": "cexp (-↑π * I / x) * x ^ (-2) * (1 / (I / x) ^ 2 * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4) = cexp (-↑π * I / x) * (x ^ (-2) * -x ^ 2) * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4",
+     "state": "x : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ cexp (-↑π * I / x) * x ^ (-2) * (1 / (I / x) ^ 2 * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4) =\n    cexp (-↑π * I / x) * (x ^ (-2) * -x ^ 2) * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 29,
+     "tactic": "rw [← mul_assoc]",
+     "tactic_truncated": false,
+     "goal": "cexp (-↑π * I / x) * x ^ (-2) * (1 / (I / x) ^ 2 * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4) = cexp (-↑π * I / x) * (x ^ (-2) * -x ^ 2) * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4",
+     "state": "x : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ cexp (-↑π * I / x) * x ^ (-2) * (1 / (I / x) ^ 2 * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4) =\n    cexp (-↑π * I / x) * (x ^ (-2) * -x ^ 2) * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 30,
+     "tactic": "rw [← mul_assoc]",
+     "tactic_truncated": false,
+     "goal": "cexp (-↑π * I / x) * x ^ (-2) * (1 / (I / x) ^ 2 * cexp (↑π * I / (4 * x)) ^ 4) * jacobiTheta₂ (1 / 2) x ^ 4 = cexp (-↑π * I / x) * (x ^ (-2) * -x ^ 2) * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4",
+     "state": "x : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ cexp (-↑π * I / x) * x ^ (-2) * (1 / (I / x) ^ 2 * cexp (↑π * I / (4 * x)) ^ 4) * jacobiTheta₂ (1 / 2) x ^ 4 =\n    cexp (-↑π * I / x) * (x ^ (-2) * -x ^ 2) * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 31,
+     "tactic": "rw [← mul_assoc]",
+     "tactic_truncated": false,
+     "goal": "cexp (-↑π * I / x) * x ^ (-2) * (1 / (I / x) ^ 2) * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4 = cexp (-↑π * I / x) * (x ^ (-2) * -x ^ 2) * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4",
+     "state": "x : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ cexp (-↑π * I / x) * x ^ (-2) * (1 / (I / x) ^ 2) * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4 =\n    cexp (-↑π * I / x) * (x ^ (-2) * -x ^ 2) * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 32,
+     "tactic": "congr 4",
+     "tactic_truncated": false,
+     "goal": "cexp (-↑π * I / x) * x ^ (-2) * (1 / (I / x) ^ 2) * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4 = cexp (-↑π * I / x) * x ^ (-2) * -x ^ 2 * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4",
+     "state": "x : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ cexp (-↑π * I / x) * x ^ (-2) * (1 / (I / x) ^ 2) * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4 =\n    cexp (-↑π * I / x) * x ^ (-2) * -x ^ 2 * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 33,
+     "tactic": "rw [cpow_ofNat, div_pow, one_div_div, I_sq, div_neg, div_one]",
+     "tactic_truncated": false,
+     "goal": "1 / (I / x) ^ 2 = -x ^ 2",
+     "state": "case e_a.e_a.e_a\nx : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ 1 / (I / x) ^ 2 = -x ^ 2",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 34,
+     "tactic": "rfl",
+     "tactic_truncated": false,
+     "goal": "-x ^ 2 = -x ^ 2",
+     "state": "case e_a.e_a.e_a\nx : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ -x ^ 2 = -x ^ 2",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 35,
+     "tactic": "rw [mul_neg, ← zpow_add₀ hx', neg_add_cancel, mul_neg, zpow_zero, mul_one]",
+     "tactic_truncated": false,
+     "goal": "cexp (-↑π * I / x) * (x ^ (-2) * -x ^ 2) * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4 = -cexp (-↑π * I / x) * cexp (↑π * I / x) * jacobiTheta₂ (1 / 2) x ^ 4",
+     "state": "x : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ cexp (-↑π * I / x) * (x ^ (-2) * -x ^ 2) * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4 =\n    -cexp (-↑π * I / x) * cexp (↑π * I / x) * jacobiTheta₂ (1 / 2) x ^ 4",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 36,
+     "tactic": "congr 2",
+     "tactic_truncated": false,
+     "goal": "-cexp (-↑π * I / x) * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4 = -cexp (-↑π * I / x) * cexp (↑π * I / x) * jacobiTheta₂ (1 / 2) x ^ 4",
+     "state": "x : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ -cexp (-↑π * I / x) * cexp (↑π * I / (4 * x)) ^ 4 * jacobiTheta₂ (1 / 2) x ^ 4 =\n    -cexp (-↑π * I / x) * cexp (↑π * I / x) * jacobiTheta₂ (1 / 2) x ^ 4",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 37,
+     "tactic": "rw [← Complex.exp_natCast_mul]",
+     "tactic_truncated": false,
+     "goal": "cexp (↑π * I / (4 * x)) ^ 4 = cexp (↑π * I / x)",
+     "state": "case e_a.e_a\nx : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ cexp (↑π * I / (4 * x)) ^ 4 = cexp (↑π * I / x)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 38,
+     "tactic": "ring_nf",
+     "tactic_truncated": false,
+     "goal": "cexp (↑4 * (↑π * I / (4 * x))) = cexp (↑π * I / x)",
+     "state": "case e_a.e_a\nx : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ cexp (↑4 * (↑π * I / (4 * x))) = cexp (↑π * I / x)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 39,
+     "tactic": "rw [neg_mul, ← Complex.exp_add, neg_mul (π : ℂ), neg_div, neg_add_cancel, Complex.exp_zero,\n      neg_one_mul]",
+     "tactic_truncated": false,
+     "goal": "-cexp (-↑π * I / x) * cexp (↑π * I / x) * jacobiTheta₂ (1 / 2) x ^ 4 = -jacobiTheta₂ (1 / 2) x ^ 4",
+     "state": "x : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ -cexp (-↑π * I / x) * cexp (↑π * I / x) * jacobiTheta₂ (1 / 2) x ^ 4 = -jacobiTheta₂ (1 / 2) x ^ 4",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 40,
+     "tactic": "simp [H₄, Θ₄_as_jacobiTheta₂]",
+     "tactic_truncated": false,
+     "goal": "-jacobiTheta₂ (1 / 2) x ^ 4 = -H₄ { coe := x, coe_im_pos := hx }",
+     "state": "x : ℂ\nhx : 0 < x.im\nhx' : x ≠ 0\n⊢ -jacobiTheta₂ (1 / 2) x ^ 4 = -H₄ { coe := x, coe_im_pos := hx }",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    }
+   ]
+  },
+  {
+   "role": "frequent_switcher",
+   "role_label": "Proof that switches often",
+   "proof_id": "sphere_packing:Θ₂_imag_axis_real",
+   "theorem": "Θ₂_imag_axis_real",
+   "file_path": "SpherePacking/ModularForms/JacobiTheta/Basic.lean",
+   "url": "https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean/blob/03cb63c9bf51a7c879f5ace0d88fc784c6e84121/SpherePacking/ModularForms/JacobiTheta/Basic.lean",
+   "statement": "t : ℝ\nht : 0 < t\n⊢ 0 < (I * ↑t).im",
+   "statement_truncated": false,
+   "goal": "0 < (I * ↑t).im",
+   "n_steps": 12,
+   "n_labelled": 10,
+   "n_switches": 6,
+   "n_returns": 2,
+   "switch_rate": 0.6667,
+   "shuffle_rate": 0.7333,
+   "areas_visited": [
+    "30",
+    "33",
+    "40"
+   ],
+   "case_median_switch_rate": 0.0,
+   "mean_agreement": 0.6458,
+   "summary": "The lemma says that Θ₂ takes real values on the imaginary axis. The proof unfolds Θ₂ as a sum over the integers, proves the sum converges, and reduces to showing every term is real. Its switches cycle among special functions (33), functions of a complex variable (30) and sequences and series (40); several are caused by side goals that the imaginary part of it is positive, and Nemotron labels every step number theory (11).",
+   "steps": [
+    {
+     "step": 0,
+     "tactic": "simp [ht]",
+     "tactic_truncated": false,
+     "goal": "0 < (I * ↑t).im",
+     "state": "t : ℝ\nht : 0 < t\n⊢ 0 < (I * ↑t).im",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "30",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "30",
+     "area": "30",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 1,
+     "tactic": "unfold Θ₂",
+     "tactic_truncated": false,
+     "goal": "(Θ₂ { coe := I * ↑t, coe_im_pos := ⋯ }).im = 0",
+     "state": "t : ℝ\nht : 0 < t\n⊢ (Θ₂ { coe := I * ↑t, coe_im_pos := ⋯ }).im = 0",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "33",
+      "Nemotron": "11",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "33",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "30",
+     "agreed_switch": false,
+     "note": "The proof unfolds Θ₂ into its defining series of terms over the integers, so the goal becomes that the imaginary part of the series vanishes. Unfolding a theta function is plausibly special functions (33), but the other judges choose 11 or 30, and the step is a definition unfolding."
+    },
+    {
+     "step": 2,
+     "tactic": "let z : ℍ := ⟨I * t, by simp [ht]⟩",
+     "tactic_truncated": false,
+     "goal": "(∑' (n : ℤ), Θ₂_term n { coe := I * ↑t, coe_im_pos := ⋯ }).im = 0",
+     "state": "t : ℝ\nht : 0 < t\n⊢ (∑' (n : ℤ), Θ₂_term n { coe := I * ↑t, coe_im_pos := ⋯ }).im = 0",
+     "state_truncated": false,
+     "nested_parent": true,
+     "labels": {
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": null,
+     "area": "30",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 3,
+     "tactic": "simp [ht]",
+     "tactic_truncated": false,
+     "goal": "0 < (I * ↑t).im",
+     "state": "t : ℝ\nht : 0 < t\n⊢ 0 < (I * ↑t).im",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "30",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "30",
+     "area": "30",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "33",
+     "agreed_switch": false,
+     "note": "`simp` proves the imaginary part of it is positive, the condition for it to lie in the upper half-plane. The step is bookkeeping about a complex number, which is why the label returns to functions of a complex variable (30)."
+    },
+    {
+     "step": 4,
+     "tactic": "have hsum : Summable fun n : ℤ ↦ Θ₂_term n z := by\n    simp_rw [Θ₂_term_as_jacobiTheta₂_term]\n    apply Summable.mul_left\n    rw [summable_jacobiTheta₂_term_iff]\n    exact z.im_pos",
+     "tactic_truncated": false,
+     "goal": "(∑' (n : ℤ), Θ₂_term n { coe := I * ↑t, coe_im_pos := ⋯ }).im = 0",
+     "state": "t : ℝ\nht : 0 < t\nz : ℍ := { coe := I * ↑t, coe_im_pos := ⋯ }\n⊢ (∑' (n : ℤ), Θ₂_term n { coe := I * ↑t, coe_im_pos := ⋯ }).im = 0",
+     "state_truncated": false,
+     "nested_parent": true,
+     "labels": {
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": null,
+     "area": "30",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 5,
+     "tactic": "simp_rw [Θ₂_term_as_jacobiTheta₂_term]",
+     "tactic_truncated": false,
+     "goal": "Summable fun n => Θ₂_term n z",
+     "state": "t : ℝ\nht : 0 < t\nz : ℍ := { coe := I * ↑t, coe_im_pos := ⋯ }\n⊢ Summable fun n => Θ₂_term n z",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "40",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "40",
+     "area": "30",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "30",
+     "agreed_switch": false,
+     "note": "Inside the summability claim, the proof rewrites each Θ₂ term as an exponential factor times a Jacobi theta term. The primary judge reads the summability goal as sequences and series (40), while the other judges keep 30 or 11."
+    },
+    {
+     "step": 6,
+     "tactic": "apply Summable.mul_left",
+     "tactic_truncated": false,
+     "goal": "Summable fun n => cexp (↑π * I * ↑z / 4) * jacobiTheta₂_term n (↑z / 2) ↑z",
+     "state": "t : ℝ\nht : 0 < t\nz : ℍ := { coe := I * ↑t, coe_im_pos := ⋯ }\n⊢ Summable fun n => cexp (↑π * I * ↑z / 4) * jacobiTheta₂_term n (↑z / 2) ↑z",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "40",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "40"
+     },
+     "primary_area": "40",
+     "area": "40",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 7,
+     "tactic": "rw [summable_jacobiTheta₂_term_iff]",
+     "tactic_truncated": false,
+     "goal": "Summable fun i => jacobiTheta₂_term i (↑z / 2) ↑z",
+     "state": "t : ℝ\nht : 0 < t\nz : ℍ := ⋯\n⊢ Summable fun i => jacobiTheta₂_term i (↑z / 2) ↑z",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "40",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "40",
+     "area": "30",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 8,
+     "tactic": "exact z.im_pos",
+     "tactic_truncated": false,
+     "goal": "0 < (↑z).im",
+     "state": "t : ℝ\nht : 0 < t\nz : ℍ := { coe := I * ↑t, coe_im_pos := ⋯ }\n⊢ 0 < (↑z).im",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "30",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "30",
+     "area": "30",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "40",
+     "agreed_switch": false,
+     "note": "The summability criterion for Jacobi theta terms reduces to the imaginary part of z being positive, which `z.im_pos` supplies. This is a side condition about the upper half-plane, so the switch to functions of a complex variable (30) follows the goal rather than a new method."
+    },
+    {
+     "step": 9,
+     "tactic": "apply Complex.im_tsum_eq_zero_of_im_eq_zero _ hsum",
+     "tactic_truncated": false,
+     "goal": "(∑' (n : ℤ), Θ₂_term n { coe := I * ↑t, coe_im_pos := ⋯ }).im = 0",
+     "state": "t : ℝ\nht : 0 < t\nz : ℍ := { coe := I * ↑t, coe_im_pos := ⋯ }\nhsum : Summable fun n => Θ₂_term n z\n⊢ (∑' (n : ℤ), Θ₂_term n { coe := I * ↑t, coe_im_pos := ⋯ }).im = 0",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "40",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "40"
+     },
+     "primary_area": "40",
+     "area": "40",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "30",
+     "agreed_switch": false,
+     "note": "`Complex.im_tsum_eq_zero_of_im_eq_zero` reduces the claim that the series has zero imaginary part to the same claim for each term, using summability. This is a statement about series, so sequences and series (40) fits, and Claude Sonnet agrees."
+    },
+    {
+     "step": 10,
+     "tactic": "intro n",
+     "tactic_truncated": false,
+     "goal": "∀ (n : ℤ), (Θ₂_term n z).im = 0",
+     "state": "t : ℝ\nht : 0 < t\nz : ℍ := ⋯\nhsum : Summable fun n => Θ₂_term n z\n⊢ ∀ (n : ℤ), (Θ₂_term n z).im = 0",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "33",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "33",
+     "area": "30",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "40",
+     "agreed_switch": false,
+     "note": "The proof introduces the index n for the termwise claim. The step is bookkeeping; the return to special functions (33) follows the theta term in the goal, and the remaining step cites `Θ₂_term_imag_axis_real`."
+    },
+    {
+     "step": 11,
+     "tactic": "exact Θ₂_term_imag_axis_real n t ht",
+     "tactic_truncated": false,
+     "goal": "(Θ₂_term n z).im = 0",
+     "state": "t : ℝ\nht : 0 < t\nz : ℍ := { coe := I * ↑t, coe_im_pos := ⋯ }\nhsum : Summable fun n => Θ₂_term n z\nn : ℤ\n⊢ (Θ₂_term n z).im = 0",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "33",
+      "Nemotron": "11",
+      "Claude Haiku": "30",
+      "Claude Sonnet": "30"
+     },
+     "primary_area": "33",
+     "area": "30",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    }
+   ]
+  },
+  {
+   "role": "back_and_forth",
+   "role_label": "Proof that moves back and forth between two areas",
+   "proof_id": "sphere_packing:slashaction_generators'",
+   "theorem": "slashaction_generators'",
+   "file_path": "SpherePacking/ModularForms/SlashActionAuxil.lean",
+   "url": "https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean/blob/03cb63c9bf51a7c879f5ace0d88fc784c6e84121/SpherePacking/ModularForms/SlashActionAuxil.lean",
+   "statement": "f : ℍ → ℂ\nG : Subgroup SL(2, ℤ)\ns : Set ↥G\nhG : ⊤ = Subgroup.closure s\nk : ℤ\n⊢ (∀ (γ : ↥G), f ∣[k] ↑γ = f) ↔ ∀ γ ∈ s, f ∣[k] ↑γ = f",
+   "statement_truncated": false,
+   "goal": "(∀ (γ : ↥G), f ∣[k] ↑γ = f) ↔ ∀ γ ∈ s, f ∣[k] ↑γ = f",
+   "n_steps": 18,
+   "n_labelled": 18,
+   "n_switches": 6,
+   "n_returns": 3,
+   "switch_rate": 0.3529,
+   "shuffle_rate": 0.4706,
+   "areas_visited": [
+    "11",
+    "20"
+   ],
+   "case_median_switch_rate": 0.0,
+   "mean_agreement": 0.8333,
+   "summary": "The lemma says that a function is invariant under the slash action of a subgroup of SL(2, ℤ) if and only if it is invariant under a generating set. The proof uses induction on the subgroup closure, handling products and inverses with the multiplicativity of the slash action. Its labels alternate between number theory (11), for steps that manipulate the slash action, and group theory (20), for steps about the subgroup, which is a fair reading of the two ingredients, though some switches fall on `intro` and `simp`.",
+   "steps": [
+    {
+     "step": 0,
+     "tactic": "constructor <;> intro h",
+     "tactic_truncated": false,
+     "goal": "(∀ (γ : ↥G), f ∣[k] ↑γ = f) ↔ ∀ γ ∈ s, f ∣[k] ↑γ = f",
+     "state": "f : ℍ → ℂ\nG : Subgroup SL(2, ℤ)\ns : Set ↥G\nhG : ⊤ = Subgroup.closure s\nk : ℤ\n⊢ (∀ (γ : ↥G), f ∣[k] ↑γ = f) ↔ ∀ γ ∈ s, f ∣[k] ↑γ = f",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "03",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 1,
+     "tactic": "constructor",
+     "tactic_truncated": false,
+     "goal": "(∀ (γ : ↥G), f ∣[k] ↑γ = f) ↔ ∀ γ ∈ s, f ∣[k] ↑γ = f",
+     "state": "f : ℍ → ℂ\nG : Subgroup SL(2, ℤ)\ns : Set ↥G\nhG : ⊤ = Subgroup.closure s\nk : ℤ\n⊢ (∀ (γ : ↥G), f ∣[k] ↑γ = f) ↔ ∀ γ ∈ s, f ∣[k] ↑γ = f",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "03",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 2,
+     "tactic": "intro h",
+     "tactic_truncated": false,
+     "goal": "(∀ (γ : ↥G), f ∣[k] ↑γ = f) → ∀ γ ∈ s, f ∣[k] ↑γ = f",
+     "state": "case mp\nf : ℍ → ℂ\nG : Subgroup SL(2, ℤ)\ns : Set ↥G\nhG : ⊤ = Subgroup.closure s\nk : ℤ\n⊢ (∀ (γ : ↥G), f ∣[k] ↑γ = f) → ∀ γ ∈ s, f ∣[k] ↑γ = f",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "03",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 3,
+     "tactic": "intro h",
+     "tactic_truncated": false,
+     "goal": "(∀ γ ∈ s, f ∣[k] ↑γ = f) → ∀ (γ : ↥G), f ∣[k] ↑γ = f",
+     "state": "case mpr\nf : ℍ → ℂ\nG : Subgroup SL(2, ℤ)\ns : Set ↥G\nhG : ⊤ = Subgroup.closure s\nk : ℤ\n⊢ (∀ γ ∈ s, f ∣[k] ↑γ = f) → ∀ (γ : ↥G), f ∣[k] ↑γ = f",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "03",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 4,
+     "tactic": "intro γ _",
+     "tactic_truncated": false,
+     "goal": "∀ γ ∈ s, f ∣[k] ↑γ = f",
+     "state": "case mp\nf : ℍ → ℂ\nG : Subgroup SL(2, ℤ)\ns : Set ↥G\nhG : ⊤ = Subgroup.closure s\nk : ℤ\nh : ∀ (γ : ↥G), f ∣[k] ↑γ = f\n⊢ ∀ γ ∈ s, f ∣[k] ↑γ = f",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 5,
+     "tactic": "exact h _",
+     "tactic_truncated": false,
+     "goal": "f ∣[k] ↑γ = f",
+     "state": "case mp\nf : ℍ → ℂ\nG : Subgroup SL(2, ℤ)\ns : Set ↥G\nhG : ⊤ = Subgroup.closure s\nk : ℤ\nh : ∀ (γ : ↥G), f ∣[k] ↑γ = f\nγ : ↥G\na✝ : γ ∈ s\n⊢ f ∣[k] ↑γ = f",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 6,
+     "tactic": "intro ⟨γ, hγ⟩",
+     "tactic_truncated": false,
+     "goal": "∀ (γ : ↥G), f ∣[k] ↑γ = f",
+     "state": "case mpr\nf : ℍ → ℂ\nG : Subgroup SL(2, ℤ)\ns : Set ↥G\nhG : ⊤ = Subgroup.closure s\nk : ℤ\nh : ∀ γ ∈ s, f ∣[k] ↑γ = f\n⊢ ∀ (γ : ↥G), f ∣[k] ↑γ = f",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "20"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 7,
+     "tactic": "apply Subgroup.closure_induction (G := G) (p := fun γ _ ↦ f ∣[k] γ.1 = f) (k := s) ?_ ?_",
+     "tactic_truncated": false,
+     "goal": "f ∣[k] ↑⟨γ, hγ⟩ = f",
+     "state": "case mpr\nf : ℍ → ℂ\nG : Subgroup SL(2, ℤ)\ns : Set ↥G\nhG : ⊤ = Subgroup.closure s\nk : ℤ\nh : ∀ γ ∈ s, f ∣[k] ↑γ = f\nγ : SL(2, ℤ)\nhγ : γ ∈ G\n⊢ f ∣[k] ↑⟨γ, hγ⟩ = f",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "20",
+      "Nemotron": "11",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "20"
+     },
+     "primary_area": "20",
+     "area": "20",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "11",
+     "agreed_switch": false,
+     "note": "The proof applies `Subgroup.closure_induction`, reducing invariance for all elements to invariance for generators, closure under products and closure under inverses. Induction over a generated subgroup is a group-theoretic argument, so group theory (20) fits; Claude Sonnet agrees and the others keep 11."
+    },
+    {
+     "step": 8,
+     "tactic": "intro _ _ _ _ hf₁ hf₂",
+     "tactic_truncated": false,
+     "goal": "∀ (x y : ↥G), x ∈ Subgroup.closure s → y ∈ Subgroup.closure s → f ∣[k] ↑x = f → f ∣[k] ↑y = f → f ∣[k] ↑(x * y) = f",
+     "state": "case mpr.mul\nf : ℍ → ℂ\nG : Subgroup SL(2, ℤ)\ns : Set ↥G\nhG : ⊤ = Subgroup.closure s\nk : ℤ\nh : ∀ γ ∈ s, f ∣[k] ↑γ = f\nγ : SL(2, ℤ)\nhγ : γ ∈ G\n⊢ ∀ (x y : ↥G), x ∈ Subgroup.closure s → y ∈ Subgroup.closure s → f ∣[k] ↑x = f → f ∣[k] ↑y = f → f ∣[k] ↑(x * y) = f",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "20",
+      "Nemotron": "11",
+      "Claude Haiku": "20",
+      "Claude Sonnet": "20"
+     },
+     "primary_area": "20",
+     "area": "20",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 9,
+     "tactic": "rw [@Subgroup.coe_mul]",
+     "tactic_truncated": false,
+     "goal": "f ∣[k] ↑(x✝ * y✝) = f",
+     "state": "case mpr.mul\nf : ℍ → ℂ\nG : Subgroup SL(2, ℤ)\ns : Set ↥G\nhG : ⊤ = Subgroup.closure s\nk : ℤ\nh : ∀ γ ∈ s, f ∣[k] ↑γ = f\nγ : SL(2, ℤ)\nhγ : γ ∈ G\nx✝ y✝ : ↥G\nhx✝ : x✝ ∈ Subgroup.closure s\nhy✝ : y✝ ∈ Subgroup.closure s\nhf₁ : f ∣[k] ↑x✝ = f\nhf₂ : f ∣[k] ↑y✝ = f\n⊢ f ∣[k] ↑(x✝ * y✝) = f",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "20",
+      "Nemotron": "11",
+      "Claude Haiku": "20",
+      "Claude Sonnet": "20"
+     },
+     "primary_area": "20",
+     "area": "20",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 10,
+     "tactic": "rw [SlashAction.slash_mul, hf₁, hf₂]",
+     "tactic_truncated": false,
+     "goal": "f ∣[k] (↑x✝ * ↑y✝) = f",
+     "state": "case mpr.mul\nf : ℍ → ℂ\nG : Subgroup SL(2, ℤ)\ns : Set ↥G\nhG : ⊤ = Subgroup.closure s\nk : ℤ\nh : ∀ γ ∈ s, f ∣[k] ↑γ = f\nγ : SL(2, ℤ)\nhγ : γ ∈ G\nx✝ y✝ : ↥G\nhx✝ : x✝ ∈ Subgroup.closure s\nhy✝ : y✝ ∈ Subgroup.closure s\nhf₁ : f ∣[k] ↑x✝ = f\nhf₂ : f ∣[k] ↑y✝ = f\n⊢ f ∣[k] (↑x✝ * ↑y✝) = f",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "20",
+     "agreed_switch": true,
+     "note": "For a product, the proof rewrites the slash action of x·y as the action of x followed by y and uses invariance of each. The step manipulates the slash action of modular forms, so number theory (11) is reasonable, and all judges agree."
+    },
+    {
+     "step": 11,
+     "tactic": "intro x _ hf",
+     "tactic_truncated": false,
+     "goal": "∀ x ∈ Subgroup.closure s, f ∣[k] ↑x = f → f ∣[k] ↑x⁻¹ = f",
+     "state": "case mpr.inv\nf : ℍ → ℂ\nG : Subgroup SL(2, ℤ)\ns : Set ↥G\nhG : ⊤ = Subgroup.closure s\nk : ℤ\nh : ∀ γ ∈ s, f ∣[k] ↑γ = f\nγ : SL(2, ℤ)\nhγ : γ ∈ G\n⊢ ∀ x ∈ Subgroup.closure s, f ∣[k] ↑x = f → f ∣[k] ↑x⁻¹ = f",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "20",
+      "Nemotron": "11",
+      "Claude Haiku": "20",
+      "Claude Sonnet": "20"
+     },
+     "primary_area": "20",
+     "area": "20",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "11",
+     "agreed_switch": true,
+     "note": "The proof introduces an element x of the closure and its invariance hypothesis for the inverse case. The step is bookkeeping, though the goal mentions the group inverse, which is why group theory (20) is assigned."
+    },
+    {
+     "step": 12,
+     "tactic": "rw [← hf, ← SlashAction.slash_mul]",
+     "tactic_truncated": false,
+     "goal": "f ∣[k] ↑x⁻¹ = f",
+     "state": "case mpr.inv\nf : ℍ → ℂ\nG : Subgroup SL(2, ℤ)\ns : Set ↥G\nhG : ⊤ = Subgroup.closure s\nk : ℤ\nh : ∀ γ ∈ s, f ∣[k] ↑γ = f\nγ : SL(2, ℤ)\nhγ : γ ∈ G\nx : ↥G\nhx✝ : x ∈ Subgroup.closure s\nhf : f ∣[k] ↑x = f\n⊢ f ∣[k] ↑x⁻¹ = f",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "20",
+     "agreed_switch": true,
+     "note": "The proof rewrites f as its own image under x and combines the two slash actions into the action of x times its inverse. This again uses the multiplicativity of the slash action, so number theory (11) fits."
+    },
+    {
+     "step": 13,
+     "tactic": "simp [hf]",
+     "tactic_truncated": false,
+     "goal": "f ∣[k] (↑x * ↑x⁻¹) = f ∣[k] ↑x",
+     "state": "case mpr.inv\nf : ℍ → ℂ\nG : Subgroup SL(2, ℤ)\ns : Set ↥G\nhG : ⊤ = Subgroup.closure s\nk : ℤ\nh : ∀ γ ∈ s, f ∣[k] ↑γ = f\nγ : SL(2, ℤ)\nhγ : γ ∈ G\nx : ↥G\nhx✝ : x ∈ Subgroup.closure s\nhf : f ∣[k] ↑x = f\n⊢ f ∣[k] (↑x * ↑x⁻¹) = f ∣[k] ↑x",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "20",
+      "Nemotron": "11",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": "20",
+     "area": "11",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "11",
+     "agreed_switch": false,
+     "note": "`simp` closes the goal by cancelling x with its inverse and using invariance under x. The primary judge labels it group theory (20); the other judges keep 11, and the step is simplification."
+    },
+    {
+     "step": 14,
+     "tactic": "simp [← hG]",
+     "tactic_truncated": false,
+     "goal": "⟨γ, hγ⟩ ∈ Subgroup.closure s",
+     "state": "case mpr.hx\nf : ℍ → ℂ\nG : Subgroup SL(2, ℤ)\ns : Set ↥G\nhG : ⊤ = Subgroup.closure s\nk : ℤ\nh : ∀ γ ∈ s, f ∣[k] ↑γ = f\nγ : SL(2, ℤ)\nhγ : γ ∈ G\n⊢ ⟨γ, hγ⟩ ∈ Subgroup.closure s",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "20",
+      "Nemotron": "11",
+      "Claude Haiku": "20",
+      "Claude Sonnet": "20"
+     },
+     "primary_area": "20",
+     "area": "20",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 15,
+     "tactic": "intro γ hγ",
+     "tactic_truncated": false,
+     "goal": "∀ x ∈ s, f ∣[k] ↑x = f",
+     "state": "f : ℍ → ℂ\nG : Subgroup SL(2, ℤ)\ns : Set ↥G\nhG : ⊤ = Subgroup.closure s\nk : ℤ\nh : ∀ γ ∈ s, f ∣[k] ↑γ = f\nγ : SL(2, ℤ)\nhγ : γ ∈ G\n⊢ ∀ x ∈ s, f ∣[k] ↑x = f",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "20",
+     "agreed_switch": true,
+     "note": "For the reverse direction the proof introduces a generator γ in s and its membership. The step is bookkeeping, and the label returns to number theory (11) with the slash-action goal."
+    },
+    {
+     "step": 16,
+     "tactic": "exact h γ hγ",
+     "tactic_truncated": false,
+     "goal": "f ∣[k] ↑γ = f",
+     "state": "f : ℍ → ℂ\nG : Subgroup SL(2, ℤ)\ns : Set ↥G\nhG : ⊤ = Subgroup.closure s\nk : ℤ\nh : ∀ γ ∈ s, f ∣[k] ↑γ = f\nγ✝ : SL(2, ℤ)\nhγ✝ : γ✝ ∈ G\nγ : ↥G\nhγ : γ ∈ s\n⊢ f ∣[k] ↑γ = f",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 17,
+     "tactic": "exact SlashAction.slash_one k f",
+     "tactic_truncated": false,
+     "goal": "f ∣[k] ↑1 = f",
+     "state": "f : ℍ → ℂ\nG : Subgroup SL(2, ℤ)\ns : Set ↥G\nhG : ⊤ = Subgroup.closure s\nk : ℤ\nh : ∀ γ ∈ s, f ∣[k] ↑γ = f\nγ : SL(2, ℤ)\nhγ : γ ∈ G\n⊢ f ∣[k] ↑1 = f",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "11",
+      "Nemotron": "11",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": "11",
+     "area": "11",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    }
+   ]
+  }
+ ]
+}
