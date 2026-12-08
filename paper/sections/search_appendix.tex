@@ -1,6 +1,6 @@
 \section{Area priors in proof search}
 \label{sec:search}
-% Matches configs/search_eval_mac_b64.yaml, configs/search_eval_mac_classifier.yaml,
+% Matches configs/search_eval_cpu_b64.yaml, configs/search_eval_cpu_classifier.yaml,
 % src/markov_lean/search/best_first.py, area_prior.py and classifier_prior.py.
 
 \paragraph{Search.}
@@ -54,10 +54,15 @@ it shares with the language model, a change of
 \resSearchClassifierGainMiniF{} [\resSearchClassifierGainLoMiniF,
 \resSearchClassifierGainHiMiniF] (exact McNemar
 $p = \resSearchClassifierGainPMiniF$), and \resSearchClassifierVsRandomMiniF{}
-against random scores. Both intervals contain 0, so neither prior changes
-search by more than the experiment resolves at this budget. In an earlier run with 12
-expansions per problem on PutnamBench \citep{tsoukalas2024putnambench}, every
-condition solved the same problems, a floor that cannot separate the priors.
+against random scores. The language model and the three reweighted
+conditions disagree on at most 2 of the 244 problems: the MSM prior solves 2
+problems the language model misses and loses none, the classifier prior and
+random scores 1 each (Holm-adjusted $p = 1.000$ for all three). Neither prior
+changes search by more than random reweighting does at this budget. In an
+earlier run with 12 expansions per problem, the MSM prior changed the miniF2F
+solve rate by $-0.4$ points [$-1.2$, 0.0], and on PutnamBench
+\citep{tsoukalas2024putnambench} every condition solved the same problems, a
+floor that cannot separate the priors.
 With one seed and 244 problems, the paired design detects changes of about
 6 points or more at 80\% power (Appendix~\ref{app:formal-prior}), so smaller
 gains from areas remain possible for this prover.

@@ -862,3 +862,13 @@ def test_confound_summary_feeds_the_headline_macros(tmp_path):
     assert vals["resCoherenceWP"] == "0.90" and vals["resCoherenceWPLo"] == "0.87"
     assert vals["resCoherenceCal"] == "0.94" and vals["resCoherenceCM"] == "0.78" and vals["resCoherenceCMHi"] == "0.81"
     assert all(n in P.MACROS for n in vals)
+
+
+def test_discover_prefers_largest_search_budget(tmp_path):
+    from markov_lean.paper import discover
+    for name, budget in (("a_small", 12), ("b_big", 64), ("c_small", 12)):
+        d = tmp_path / name / "minif2f" / "lm" / "seed0"
+        d.mkdir(parents=True)
+        (d / "summary.jsonl").write_text(json.dumps({"proof_id": "x", "solved": False,
+                                                     "max_expansions": budget}) + "\n")
+    assert discover(tmp_path).search == tmp_path / "b_big"

@@ -13,19 +13,20 @@ runs through the same pipeline as a check of the code.
 The two judges agree on steps at $\kappa = \resJudgeKappa$. On the gold set
 they reach \resGoldAccHaiku\% [\resGoldAccHaikuLo, \resGoldAccHaikuHi] and
 \resGoldAccSonnet\% [\resGoldAccSonnetLo, \resGoldAccSonnetHi] exact
-accuracy (\resGoldFamAccHaiku\% and \resGoldFamAccSonnet\% when a
-neighbouring class counts), against \resGoldMajority\% for always answering
-the majority class. Judges from other model families agree with the two at
-Fleiss' $\kappa = \resThreeFleiss$, the extension of Cohen's $\kappa$ to
-more than two raters, over all \resThreeJudges{} judges; their
-gold accuracy and pairwise agreement are in Appendix~\ref{app:third-judge}.
+accuracy (\resGoldFamAccHaiku\% and \resGoldFamAccSonnet\% on the
+\resGoldFamily{} problems with a neighbouring class), against \resGoldMajority\% for always answering
+the majority class; on 176 problems balanced across areas they reach 83.0\%
+and 81.8\%. On 1{,}365 steps of 96 proofs, the two judges and GLM
+agree at Fleiss' $\kappa = \resThreeFleiss$, the extension of Cohen's
+$\kappa$ to more than two raters; the other judges' gold accuracy is in
+Appendix~\ref{app:third-judge}.
 
 \subsection{Proofs are area-coherent at fixed goal similarity}
 \label{sec:switches}
 % Floats and captions from `markov-lean switches` and `python -m markov_lean.confound`.
 Most proofs stay in one area. \resSwitchJudgeHas\%
 [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] of the \resSwitchJudgeProofs{}
-labelled proofs change area at least once, against \resSwitchJudgeHasMarkov\%
+proofs with two or more consensus-labelled steps change area at least once, against \resSwitchJudgeHasMarkov\%
 under a first-order Markov chain fit per Mathlib folder and
 \resSwitchJudgeHasPooled\% when each folder's areas are dealt to its proofs at
 random (Table~\ref{tab:switches} in Appendix~\ref{app:area-chord}). The share
@@ -33,11 +34,7 @@ depends on how finely areas are cut and how sure the judges are: it is
 22.6\% with six coarse MSC groups on the same steps and 6.6\% of the 3{,}437
 proofs on which both judges report a confidence of at least 0.7, and it rises to 62.0\% for proofs of 32 or more tactics (Table~\ref{tab:prevalence}).
 Counting a switch only when the new area lasts at least two labelled steps
-gives 30.6\%. The share of steps off a proof's main area,
-\resSwitchJudgeOffMode\%, is below the \resSwitchJudgeOffModeNoise\% that
-independent judge disagreement would give a proof that never moves, but
-disagreements are correlated along a proof (Appendix~\ref{app:formal-noise}), so
-this comparison bounds nothing. Averaged over proofs, consecutive steps
+gives 30.6\%. Averaged over proofs, consecutive steps
 change area \resSwitchJudgeRate{} times per move against \resSwitchJudgeRateShuffle{} under a shuffle of the proof's own areas
 (Figure~\ref{fig:area-moves}B).
 
@@ -81,19 +78,19 @@ content-only labeller; the calibrated ratio makes that second comparison.
 The ratio does not rest on one analysis choice. Resampling Mathlib files
 instead of proofs gives [0.873, 0.920] around \resCoherenceWP; over 5{,}760
 specifications (label source, granularity of areas, step filter, similarity
-cells and far lags) the median is 0.849 and 99.8\% lie below 1; and a second
+cells and far lags) the median is 0.849 and 99.8\% lie below 1; only
+consecutive tactics as neighbours give 0.820 [0.792, 0.848]; and a second
 content-only labeller that uses no judge, the area of the Mathlib files that
 declare the constants in a goal, calibrates the ratio to 0.933 [0.872, 0.997]
 (Appendix~\ref{app:spec-curve}).
 
 A judge reads the whole proof in one call, so having labelled step 5 as
 analysis it may label step 6 the same way for that reason alone. To measure
-this, both judges labelled \resCtlProofs{} proofs again with the steps in
+this, both judges labelled up to 300 proofs again with the steps in
 random order and their positions hidden. If the runs came from reading in
 order, the ratios of these labels would rise toward 1. For the consensus
-labels they do not: the matched ratio moves from \resCtlMatchedOrdered{} to
-\resCtlMatchedShuffled, a change of $-0.028$ [$-0.068$, 0.013] on the steps
-labelled in all three conditions. Haiku's own ratio rises by 0.090 [0.011,
+labels they do not: on the 257 proofs labelled in all three conditions, $\rho_{\mathrm{wp}}$ moves from 0.94 to 0.91, a change of
+$-0.028$ [$-0.068$, 0.013], too wide to exclude an effect of that size. Haiku's own ratio rises by 0.090 [0.011,
 0.175] while Sonnet's does not move, so part of Haiku's runs come from its
 reading order (Appendices~\ref{app:context-free} and~\ref{app:spec-curve}).
 They are too few to compare with the goal-only classifier; the calibrated
@@ -121,15 +118,15 @@ ratio does that.
   other cells, for each judge alone and by proof length.
   Consensus labels are the areas both judges give a step; every row uses
   them except the one-judge rows. Intervals are 95\% bootstrap intervals over the
-  \resSwitchJudgeProofs{} proofs; dotted lines at 0.9, dashed at 1.}
+  \resSwitchJudgeProofs{} proofs (\resSwitchPremiseProofs{} for the cited-lemma row); dotted lines at 0.9, dashed at 1.}
   \label{fig:coherence}
 \end{figure*}
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_projects.pdf}
-  \caption{Every research formalization keeps its areas in runs, under every
-  judge and whoever wrote it. A switch ratio below 1 means steps in one area
+  \caption{Every research formalization keeps its areas in runs, whoever
+  wrote it. A switch ratio below 1 means steps in one area
   come in runs. (A) Switch rate between adjacent labelled steps over its
   shuffle expectation (the rate if the proof's own labels were in random
   order), per project and judge. Carleson, the prime number theorem and beyond
@@ -139,7 +136,7 @@ ratio does that.
   $\rho_{\mathrm{wp}}$, which compares adjacent steps with equally similar
   far steps of the same proof.
   (C) The ratio of A by proof length for each kind of author, all judges
-  pooled; longer proofs are more coherent in every group. Judges: the Claude
+  pooled. Judges: the Claude
   consensus (the area both Claude judges give a step) and each judge from
   another model family that meets the judge check
   (Appendix~\ref{app:third-judge}). Lines are 95\% bootstrap intervals over
@@ -197,7 +194,7 @@ carry the goal-similarity confound of Section~\ref{sec:switches}. At matched
 goal similarity the Step labels give $\rho_{\mathrm{wp}}$ from
 \resPJStepEulerRho{} for Euler to \resPJStepPNTRho{} for PNT+
 (Figure~\ref{fig:projects}B), at or below the Mathlib estimate of
-\resCoherenceWP{}; these, not the raw ratios, are the comparable numbers. The
+\resCoherenceWP{} under the Claude judges; these, not the raw ratios, are the comparable numbers. The
 intervals are wide, and only the interval for sphere
 packing, the smallest project (\resPJStepSphereProofs{} proofs), reaches 1.
 
@@ -245,5 +242,6 @@ embedding does carry area signal; coarse-graining it into slowly mixing sets
 loses that signal, because goal text changes far more between proofs than
 within one. Area priors in best-first search, built from that model or from
 a classifier trained on the judges' labels, change the solve rate on miniF2F by
-\resSearchGainMiniF{} and \resSearchClassifierGainMiniF{} points, with 95\%
-intervals that contain 0 (Appendix~\ref{sec:search}).
+\resSearchGainMiniF{} and \resSearchClassifierGainMiniF, at most two of
+\resSearchProblemsMiniF{} problems and no more than random scores do
+(Appendix~\ref{sec:search}).

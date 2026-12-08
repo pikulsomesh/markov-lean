@@ -474,6 +474,19 @@ def _has_search_runs(d: Path) -> bool:
     return d.is_dir() and any(d.glob("*/*/seed*/summary.jsonl"))
 
 
+def _search_max_budget(d: Path) -> int:
+    """Largest ``max_expansions`` in the first line of any run summary under ``d`` (0 when none says)."""
+    best = 0
+    for f in d.glob("*/*/seed*/summary.jsonl"):
+        try:
+            with f.open() as fh:
+                line = fh.readline()
+            best = max(best, int(json.loads(line).get("max_expansions") or 0))
+        except (OSError, ValueError, TypeError, AttributeError):
+            continue
+    return best
+
+
 def discover(results: str | Path, **override: str | Path | None) -> Sources:
     """Find every input folder under ``results``; ``override`` sets any of them by hand."""
     results = Path(results)
@@ -492,7 +505,9 @@ def discover(results: str | Path, **override: str | Path | None) -> Sources:
         if _has_search_runs(results / "search_eval"):
             src.search = results / "search_eval"
         else:
-            src.search = next((d for d in sorted(results.iterdir()) if _has_search_runs(d)), None)
+            # the run with the largest expansion budget; name order breaks ties
+            runs = [d for d in sorted(results.iterdir()) if _has_search_runs(d)]
+            src.search = max(runs, key=_search_max_budget) if runs else None
     for k, v in override.items():
         if v is not None:
             setattr(src, k, Path(v))

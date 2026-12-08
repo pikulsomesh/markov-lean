@@ -1,5 +1,7 @@
 # AI-written Navier–Stokes and Euler against the human case studies (free labels, Dec 1 2026)
 
+_No-nesting rows regenerated on Dec 8 with the current nested-parent heuristic (`case_study.nested_parents`); other rows unchanged._
+
 `python -m markov_lean.ai_cases run` on the exact cloud extractions `results/cases/{navier_stokes,euler}/csv`
 (both from openai/NavierStokesAndEuler `f9e8bc5`, Lean written by OpenAI's model, one field: PDE), against the
 source-proxy human cases (`results/cases/source`, `python -m markov_lean.source_cases run`) and the earlier
@@ -31,12 +33,12 @@ extractor, so they share the artefact.
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Navier–Stokes | ai | exact | premise | 8,417 | 37,762 | 0.378 [0.370, 0.386] | 0.424 | 0.891 [0.885, 0.898] | 0.002 | 0.793 [0.770, 0.819] | 0.815 |
 | Navier–Stokes | ai | exact | premise_own | 16,165 | 85,892 | 0.339 [0.334, 0.345] | 0.363 | 0.935 [0.930, 0.940] | 0.002 | 0.832 [0.813, 0.853] | 0.843 |
-| Navier–Stokes | ai | exact, no nesting | premise | 6,922 | 26,722 | 0.461 [0.452, 0.471] | 0.487 | 0.948 [0.942, 0.954] | 0.002 | 0.904 [0.867, 0.940] | 0.906 |
-| Navier–Stokes | ai | exact, no nesting | premise_own | 15,106 | 69,321 | 0.365 [0.359, 0.371] | 0.375 | 0.972 [0.967, 0.977] | 0.002 | 0.914 [0.887, 0.941] | 0.935 |
+| Navier–Stokes | ai | exact, no nesting | premise | 6,768 | 25,759 | 0.470 [0.460, 0.480] | 0.493 | 0.954 [0.948, 0.959] | 0.002 | 0.921 [0.881, 0.963] | 0.904 |
+| Navier–Stokes | ai | exact, no nesting | premise_own | 15,073 | 68,131 | 0.367 [0.361, 0.374] | 0.378 | 0.972 [0.968, 0.977] | 0.002 | 0.915 [0.890, 0.941] | 0.933 |
 | Euler | ai | exact | premise | 4,105 | 18,615 | 0.456 [0.445, 0.467] | 0.500 | 0.912 [0.904, 0.920] | 0.002 | 0.825 [0.790, 0.865] | 0.858 |
 | Euler | ai | exact | premise_own | 6,824 | 36,090 | 0.409 [0.400, 0.418] | 0.436 | 0.939 [0.932, 0.946] | 0.002 | 0.830 [0.805, 0.857] | 0.848 |
-| Euler | ai | exact, no nesting | premise | 3,490 | 13,005 | 0.531 [0.518, 0.544] | 0.556 | 0.954 [0.947, 0.962] | 0.002 | 0.952 [0.896, 1.005] | 0.944 |
-| Euler | ai | exact, no nesting | premise_own | 6,250 | 27,653 | 0.445 [0.435, 0.455] | 0.462 | 0.964 [0.957, 0.970] | 0.002 | 0.885 [0.848, 0.924] | 0.904 |
+| Euler | ai | exact, no nesting | premise | 3,424 | 12,499 | 0.539 [0.526, 0.553] | 0.564 | 0.956 [0.948, 0.963] | 0.002 | 0.938 [0.883, 0.992] | 0.933 |
+| Euler | ai | exact, no nesting | premise_own | 6,223 | 27,057 | 0.447 [0.438, 0.458] | 0.464 | 0.964 [0.957, 0.971] | 0.002 | 0.890 [0.854, 0.927] | 0.900 |
 | Navier–Stokes | ai | source proxy | premise | 5,133 | 17,187 | 0.470 | 0.490 | 0.959 [0.953, 0.966] | | – | – |
 | Euler | ai | source proxy | premise | 2,219 | 7,181 | 0.493 | 0.506 | 0.974 [0.965, 0.983] | | – | – |
 | Sphere packing (Math Inc) | ai | source proxy | premise | 506 | 5,662 | 0.574 [0.543, 0.605] | 0.605 | 0.948 [0.930, 0.968] | 0.002 | – | – |
