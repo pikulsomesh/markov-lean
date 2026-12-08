@@ -60,3 +60,44 @@ With one seed and 244 problems, the paired design detects changes of about
 6 points or more at 80\% power (Appendix~\ref{app:formal-prior}), so smaller
 gains from areas remain possible for this prover.
 
+\subsection{Search details}
+\label{app:search}
+
+\begin{table}[t]
+  \caption{Problems solved (\%) on the miniF2F test set under the same budget,
+  \resSearchSeeds{} seed. Area priors mix their scores with the language
+  model at $\lambda = 0.3$; random scores keeps the mixing rule and weight
+  with random scores in place of the area scores.}
+  \label{tab:search}
+  \centering\small
+  \resultstable{table_search}
+\end{table}
+
+
+Algorithm~\ref{alg:search} gives the search loop. The code also has two
+further factors for the target, a count of visits to each area and a term
+that pushes the search out of an area where it has stalled; both are off in
+every run reported here, so $g(s)$ is the first factor alone.
+
+\begin{algorithm}[t]
+  \caption{Best-first search with an area prior.}
+  \label{alg:search}
+  \begin{algorithmic}[1]
+    \REQUIRE theorem $s_0$, prover $p_{\mathrm{LM}}$, coarse matrix $\T_{\mathrm{c}}$, mix $\lambda$
+    \STATE $Q \gets \{(s_0, 0)\}$
+    \WHILE{$Q \neq \emptyset$ and budget remains}
+      \STATE pop the highest-scoring $(s, c)$ from $Q$
+      \STATE $g \gets a(s)\,\T_{\mathrm{c}}$, normalized
+      \FORALL{tactic $t$ among 8 samples from $p_{\mathrm{LM}}(\cdot \mid s)$}
+        \STATE run $t$ in Lean; skip it on error or a repeated state
+        \IF{$t$ closes the goal}
+          \STATE \textbf{return} the proof
+        \ENDIF
+        \STATE $\pi(t) \gets (1-\lambda)\,p_{\mathrm{LM}}(t \mid s) + \lambda\,p_{\mathrm{area}}(t)$, with $p_{\mathrm{area}} \propto a(s')^{\top} g$
+        \STATE push $(s', c + \log \pi(t))$ onto $Q$
+      \ENDFOR
+    \ENDWHILE
+    \STATE \textbf{return} failure
+  \end{algorithmic}
+\end{algorithm}
+

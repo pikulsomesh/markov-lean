@@ -11,7 +11,7 @@ one proof to the start of the next. Trajectories come from the
 \texttt{random} split of LeanDojo Benchmark 4 \citep{yang2023leandojo}, which
 records the goal before and after every tactic of each traced Mathlib
 theorem. Most traced proofs are one to four tactics long, too short to change
-area, so we keep proofs with at least 8 steps
+area, so we keep proofs with at least 8 tactics
 (Table~\ref{tab:data}).
 
 \subsection{Area labels}
@@ -32,7 +32,7 @@ proof, so the gold set checks statements, not steps. Judges from other model
 families label the same proofs; one counts toward our conclusions only if its
 gold accuracy is within 5 points of the better Claude judge and its step-level
 $\kappa$ with the Claude consensus is at least 0.60
-(Appendix~\ref{app:third-judge}). Nemotron 3.5 Super, GLM 5.3 Flash and Step 5 (preview) meet it.
+(Appendix~\ref{app:third-judge}). Of the five other-family judges we ran, three meet it: Nemotron 3.5 Super, GLM 5.3 Flash and Step 5 (preview).
 
 A second, free label is the premise area: the majority Mathlib folder of the
 lemmas a step cites, mapped to MSC classes (\texttt{configs/premise\_msc.yaml}).
@@ -61,7 +61,11 @@ steps pull $\rho$ toward 1 and cannot create runs
 The raw ratio mixes order with content. Consecutive goals are near copies, so
 a labeller that reads one goal at a time also forms runs. The within-proof
 matched ratio compares adjacent steps only with steps of the same proof whose
-goals are equally similar. Take the pairs $(t,u)$ of labelled steps of proof
+goals are equally similar. Positions count labelled steps. A proof longer than 48 tactics
+shows the judges an even sample of 48 steps (167 of the
+\resSwitchJudgeProofs{} proofs), and steps where the judges disagree are
+dropped, so two steps are adjacent when no labelled step lies between them.
+Take the pairs $(t,u)$ of labelled steps of proof
 $p$ at most 10 labelled positions apart, and place each pair in a cell $c$
 defined by three similarity measures of its two goals: the token Jaccard
 similarity of their targets (five bins, one for identical targets) and the
@@ -94,27 +98,23 @@ trained on the judges' labels and cross-fitted over Mathlib files, and the
 same classifier trained to predict the next tactic. The calibrated ratio
 divides the judges' $\rho_{\mathrm{wp}}$ by the goal-only classifier's on the
 same pairs, with a paired bootstrap over proofs. It is 1 if the judges order
-their labels no more than a labeller without context does.
+their labels no more than a labeller without context does. Table~\ref{tab:estimands} lists these quantities with their units and nulls.
 
-\subsection{Label-free areas}
-\label{sec:msm}
-Before collecting any labels we asked whether areas could be found without
-them. We map each goal state to a vector with TF-IDF over Lean identifiers
-(full names, their namespace prefixes and their parts), a truncated SVD to 128
-dimensions and $\ell_2$ normalization, and cluster the vectors into
-$n \in \{100, 200, 400\}$ microstates with mini-batch $k$-means, choosing $n$
-by the VAMP-2 score on held-out proofs. At lag $\lag$ we count transitions
-between microstates within each proof, keep the largest strongly connected
-set, and estimate a reversible maximum-likelihood transition matrix $\T(\lag)$
-with deeptime \citep{hoffmann2022deeptime}. PCCA+
-\citep{deuflhard2005pcca,roblitz2013fuzzy} groups the microstates into $m=10$
-metastable sets, fixed before any label was seen. The implied timescales
-$t_i(\lag) = -\lag/\ln |\lambda_i(\lag)|$ should stop changing with $\lag$
-if the dynamics are Markovian, and the Chapman--Kolmogorov test checks that
-$\T(\lag)^k \approx \T(k\lag)$ \citep{prinz2011markov}. We also required a
-spectral gap (the ratio of the ninth to the tenth implied timescale at least
-1.5). A proof runs one way, from its statement to no goals, so we refit every
-setting with a non-reversible estimate coarse-grained by G-PCCA and with an
-absorbing end state. We then compare the macrostates with the judges'
-consensus by NMI, against a baseline that labels each proof by its Mathlib
-folder.
+\begin{table*}[t]
+  \caption{The quantities we estimate. Each is an average over the
+  \resSwitchJudgeProofs{} Mathlib proofs of 8 or more tactics; intervals are
+  95\% bootstrap intervals over proofs.}
+  \label{tab:estimands}
+  \centering\small
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Quantity & Unit & No-order value & Moves with \\
+    \midrule
+    Prevalence & proof: changes area at least once & none & label granularity, judge confidence, proof length \\
+    Raw ratio $\rho$ & proof (Eq.~\ref{eq:shuffle-main}) & 1 & goal similarity of neighbours; label noise pulls it to 1 \\
+    Matched ratio $\rho_{\mathrm{wp}}$ & step pair in a cell (Eq.~\ref{eq:within-proof}) & 1 & how finely content is matched \\
+    Calibrated ratio & judges' over goal-only $\rho_{\mathrm{wp}}$ & 1 & content that the cells miss \\
+    Premise ratio & $\rho$ or $\rho_{\mathrm{wp}}$ on premise areas & 1 & premise-label noise pulls it to 1 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}

@@ -21,60 +21,56 @@ therefore compares adjacent steps with steps further apart in the same proof
 whose goals are equally similar.
 
 Our answer is yes for about a third of proofs, and those moves come in runs.
-\resSwitchJudgeHas\% of Mathlib proofs of 8 or more steps change area at
-least once. At matched goal
-similarity, adjacent steps switch area at \resCoherenceWP{}
-[\resCoherenceWPLo, \resCoherenceWPHi] times the rate of far steps of the
-same proof, and calibrating against a goal-only classifier on the same pairs
-leaves \resCoherenceCal{} [\resCoherenceCalLo, \resCoherenceCalHi]. The
+\resSwitchJudgeHas\% of Mathlib proofs of 8 or more tactics change area at
+least once. At matched goal similarity, adjacent steps switch area at 0.83 to
+0.90 times the rate of far steps of the same proof, depending on how finely
+similarity is matched. Calibrating against a goal-only classifier on the same
+pairs leaves \resCoherenceCal{} [\resCoherenceCalLo, \resCoherenceCalHi]. The
 lemmas that steps cite behave differently: their areas switch nearly as often
-as under a shuffle. One reading is that Mathlib states cross-area facts as
-lemmas, so a proof crosses fields by citing a bridge lemma while its goal stays
-where it was; premise-label noise alone could also produce the null.
-Research formalizations outside Mathlib also move in runs, under the Claude
-judges and under judges from other model families, and they differ in
-degree: the switch ratio against a shuffle runs from \resPJClaudeCarleson{}
-for Carleson to \resPJClaudeEuler{} for Euler under the Claude judges, and a
-project of mixed AI and human authorship on the Riemann hypothesis is closest
-to a shuffle. Whether AI-written proofs move more than human-written ones is
-a maybe. The length-adjusted difference is \resPJClaudeAIH{}
-[\resPJClaudeAIHLo, \resPJClaudeAIHHi] under the Claude judges, with similar
-intervals under the other judges, but only two AI-written projects enter.
+as under a shuffle. For provers, this places cross-area knowledge in premise
+retrieval rather than in the goal state. Research formalizations outside
+Mathlib also move in runs, to different degrees, and a project of mixed AI
+and human authorship on the Riemann hypothesis is closest to a shuffle.
+Whether AI-written proofs move more than human-written ones is a maybe: with
+two AI-written projects from one system, this design cannot tell.
 
-The yes rests on the judges' labels. Premise areas, the one label that needs
-no judge, are too noisy to show order even on Mathlib, so we check the judges
-three ways: against benchmark metadata, against judges from three other
-model families, and against the same judges shown each proof in shuffled
-order (Section~\ref{sec:switches}).
+\paragraph{What could make this wrong.}
+% DRAFT (Claude) for the author to rewrite.
+The yes rests on the judges' labels, and five threats could undo it.
+First, a judge reads the whole proof and may smooth its labels into runs; a
+control relabels proofs with their steps shuffled, with the reading fixed in
+advance (Section~\ref{sec:switches}). Second, consecutive goals share text, so
+any goal-only labeller forms runs; the matched and calibrated ratios address
+this (Section~\ref{sec:coherence-def}). Third, the gold set checks statements,
+not steps, so the precision of a single detected switch is unmeasured; judges
+from three other model families give the same picture
+(Appendix~\ref{app:third-judge}). Fourth, our intervals resample proofs, not
+Mathlib files, so they may be too narrow. Fifth, the prevalence depends on
+label granularity, judge confidence and proof length
+(Table~\ref{tab:prevalence}).
 
-Two further analyses bound what areas can do without labels and inside a
-prover. Before collecting labels, we tried to find areas without them, with a
-Markov state model (MSM) over goal-state embeddings borrowed from molecular
-simulation \citep{prinz2011markov,husic2018markov}. Its macrostates agree
-with the judges' areas less than Mathlib's folders do, because goal-state
-text differs far more between proofs than within one. And area priors added to best-first search, built
-either from that model or from a classifier trained on the judges' labels,
-change the solve rate on miniF2F by less than this experiment can detect.
+Two further analyses, in the appendix, bound what areas do without labels and
+inside a prover (Section~\ref{sec:bounds}). A Markov state model over
+goal-state embeddings \citep{prinz2011markov,husic2018markov} does not recover
+the judges' areas, and area priors in best-first search leave the miniF2F
+solve rate unchanged within what the experiment resolves.
 
 \paragraph{Contributions.}
 \begin{itemize}
   \item Step-level MSC 2020 labels for \resSwitchJudgeProofs{} traced Mathlib
-  proofs from two LLM judges, with their agreement and their accuracy on a
-  gold set built only from benchmark metadata
-  \citep{zheng2022minif2f,tsoukalas2024putnambench}.
+  proofs from two LLM judges, with their agreement, their accuracy on a gold
+  set built only from benchmark metadata
+  \citep{zheng2022minif2f,tsoukalas2024putnambench}, and five judges from
+  other model families.
   \item A within-proof, goal-matched switch ratio $\rho_{\mathrm{wp}}$ with a
-  stratified permutation null and a calibration against goal-only labellers,
-  which shows that the order of a proof's areas goes beyond what goal
-  similarity explains, while the lemmas it cites show no such order.
+  calibration against goal-only labellers. It shows that the order of a
+  proof's areas goes modestly beyond what goal similarity explains, while the
+  lemmas it cites show no such order.
   \item The same measurement on four human-written research formalizations,
-  two AI-written ones and one of mixed authorship. Every project keeps its
-  areas in runs (switch ratios \resPJClaudeCarleson{} to \resPJClaudeEuler{}
-  under the Claude judges), with a length-adjusted AI $-$ human difference
-  whose 95\% interval is \resPJClaudeAIHLo{} to \resPJClaudeAIHHi{} under the
-  Claude judges.
-  \item Evidence that an MSM over goal-state embeddings does not recover
-  areas, across microstate counts, lags, and reversible, non-reversible and
-  absorbing fits.
-  \item A paired comparison of two area priors in best-first search, with the
-  smallest change in solve rate the design can resolve.
+  two AI-written ones and one of mixed authorship, with matched ratios from
+  \resPJStepEulerRho{} to \resPJStepPNTRho{} under one judge and an
+  authorship comparison that this design cannot resolve.
+  \item In the appendix, evidence that a Markov state model over goal-state
+  embeddings loses area signal in coarse-graining, and a paired comparison of
+  two area priors in best-first search.
 \end{itemize}

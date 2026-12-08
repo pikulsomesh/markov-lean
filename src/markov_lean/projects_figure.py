@@ -9,8 +9,8 @@ RH - AI, length adjusted).  ``draw(data)`` makes one atlas-style 1x3 figure at f
 
 * A: switch rate over its shuffle expectation per project, one marker per judge;
 * B: within-proof matched ratio rho_wp (all three similarity measures) per project, where a judge has it;
-* C: length-adjusted group differences per judge, 95% (thin) and 90% (thick) intervals, the +-0.05
-  equivalence band shaded.
+* C: length-adjusted group differences per judge with 95% intervals (no equivalence band: with two
+  AI-written projects the comparison is descriptive).
 
 ``macros(data)`` gives the numbers the text quotes, as ``\\resPJ<Judge><Project>`` and friends.
 
@@ -265,7 +265,6 @@ def draw(data: dict):
                      color=style.COLORS["gray"])
         # C: contrasts
         cks = [c for c in CONTRASTS if any(c in data["judges"][j]["contrasts"] for j in judges)]
-        axC.axvspan(-EQUIVALENCE_MARGIN, EQUIVALENCE_MARGIN, color=style.COLORS["gray_bg"], lw=0, zorder=0)
         axC.axvline(0.0, **style.REFERENCE_LINE, zorder=1)
         for k, ck in enumerate(cks):
             here = [j for j in judges if data["judges"][j]["contrasts"].get(ck)]
@@ -274,12 +273,10 @@ def draw(data: dict):
                 col, mk = JUDGES[j][2], JUDGES[j][3]
                 yy = k + (i - (len(here) - 1) / 2) * 0.22
                 if math.isfinite(c["lo"]):
-                    axC.plot([c["lo"], c["hi"]], [yy, yy], color=col, lw=0.9, solid_capstyle="butt", zorder=2)
-                if math.isfinite(c["lo90"]):
-                    axC.plot([c["lo90"], c["hi90"]], [yy, yy], color=col, lw=2.4, solid_capstyle="butt", zorder=2)
+                    axC.plot([c["lo"], c["hi"]], [yy, yy], color=col, lw=1.2, solid_capstyle="butt", zorder=2)
                 axC.plot(c["diff"], yy, mk, color=col, ms=4.2, mec="white", mew=0.4, zorder=3)
         hi_x = max([c[k] for j in judges for c in data["judges"][j]["contrasts"].values()
-                    for k in ("diff", "hi") if math.isfinite(c[k])] + [EQUIVALENCE_MARGIN])
+                    for k in ("diff", "hi") if math.isfinite(c[k])] + [0.0])
         axC.set_xlim(right=hi_x + 0.025)
         axC.set_yticks(range(len(cks)))
         axC.set_yticklabels([CONTRASTS[c][1] for c in cks])

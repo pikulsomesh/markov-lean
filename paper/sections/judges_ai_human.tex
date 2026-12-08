@@ -7,11 +7,22 @@ Both main judges are Claude models, so their agreement could reflect a shared
 reading rather than the steps. We ran judges from other model families on the
 same balanced gold problems and on the pilot proofs, and count a judge only
 if its exact gold accuracy is within 5 points of the best Claude judge and
-its step-level $\kappa$ with the Claude consensus is at least 0.60. On the 176 gold
-problems Haiku reaches 83.0\%, GLM 83.5\%, Step 83.0\% and Nemotron
-78.4\%, so all three meet the accuracy half; MiniMax (73.3\%) does not.
-Nemotron, GLM and Step also meet the agreement half and count; a Mistral
-judge has no agreement measure yet and does not count. GLM's run on the
+its step-level $\kappa$ with the Claude consensus is at least 0.60. We report every
+judge we ran, before selection, on the same 176 balanced strict gold problems
+that the other-family judges labelled: Haiku 83.0\%, Sonnet 81.8\%, GLM
+83.5\%, Step 83.0\%, Nemotron 78.4\% and MiniMax 73.3\%. A Mistral judge
+labelled 160 of the 176 (89.4\%) before its run stopped, and it has no
+agreement measure, so it does not count. On all \resGoldProblems{} gold
+problems the Claude judges reach \resGoldAccHaiku\% and
+\resGoldAccSonnet\%; those figures are not comparable with the 176-problem
+ones. Nemotron, GLM and Step meet both halves and count; MiniMax fails the
+accuracy half.
+% TODO(author): confirm the timing sentence below against your records.
+The 5-point and $\kappa$ thresholds date from when the comparison was first
+built. Comparing on the same 176 problems, rather than each judge on its own
+problems, was adopted later, after Nemotron's gold accuracy was known. Against
+Haiku on all problems Nemotron would fall 10.4 points short and would not
+count. GLM's run on the
 research projects is incomplete, because most of its requests on the
 human-written projects timed out at NVIDIA's service, so GLM does not enter
 the project comparison below. Table~\ref{tab:three-judges} and
