@@ -1,0 +1,648 @@
+{
+ "macros": {
+  "resNumProofs": "8{,",
+  "resNumSteps": "128{,",
+  "resNumMicrostates": "100",
+  "resLag": "1",
+  "resNumMacrostates": "10",
+  "resSlowestTimescale": "78.8",
+  "resChecksFailed": "3",
+  "resSwitchJudgeProofs": "7{,",
+  "resSwitchJudgeHas": "35.9",
+  "resSwitchJudgeHasLo": "34.8",
+  "resSwitchJudgeHasHi": "37.0",
+  "resSwitchJudgeRate": "0.115",
+  "resSwitchJudgeDwell": "8.3",
+  "resSwitchJudgeOffMode": "10.7",
+  "resSwitchJudgeRateShuffle": "0.162",
+  "resSwitchJudgeRateShuffleP": "0.002",
+  "resSwitchJudgeHasMarkov": "49.3",
+  "resSwitchJudgeHasMarkovP": "0.002",
+  "resSwitchJudgeHasPooled": "88.1",
+  "resSwitchJudgeHasPooledP": "0.002",
+  "resSwitchJudgeOffModeNoise": "14.7",
+  "resSwitchJudgeOffModeNoiseP": "0.002",
+  "resSwitchMacroProofs": "8{,",
+  "resSwitchMacroHas": "0.5",
+  "resSwitchMacroHasLo": "0.4",
+  "resSwitchMacroHasHi": "0.7",
+  "resSwitchMacroRate": "0.001",
+  "resSwitchMacroDwell": "15.2",
+  "resSwitchMacroOffMode": "0.1",
+  "resSwitchMacroRateShuffle": "0.002",
+  "resSwitchMacroRateShuffleP": "0.002",
+  "resSwitchMacroHasMarkov": "0.9",
+  "resSwitchMacroHasMarkovP": "0.002",
+  "resSwitchMacroHasPooled": "27.5",
+  "resSwitchMacroHasPooledP": "0.002",
+  "resSwitchPremiseProofs": "6{,",
+  "resSwitchPremiseHas": "65.4",
+  "resSwitchPremiseHasLo": "64.3",
+  "resSwitchPremiseHasHi": "66.5",
+  "resSwitchPremiseRate": "0.421",
+  "resSwitchPremiseDwell": "2.4",
+  "resSwitchPremiseOffMode": "26.7",
+  "resSwitchPremiseRateShuffle": "0.431",
+  "resSwitchPremiseRateShuffleP": "0.002",
+  "resSwitchPremiseHasMarkov": "73.8",
+  "resSwitchPremiseHasMarkovP": "0.002",
+  "resSwitchPremiseHasPooled": "88.6",
+  "resSwitchPremiseHasPooledP": "0.002",
+  "resSwitchPremiseOffModeNoise": "24.1",
+  "resSwitchPremiseOffModeNoiseP": "0.002",
+  "resSwitchPremiseCoverage": "32.6",
+  "resSwitchPremiseMinSteps": "8",
+  "resCoherenceWP": "0.90",
+  "resCoherenceWPLo": "0.87",
+  "resCoherenceWPHi": "0.92",
+  "resCoherenceCal": "0.94",
+  "resCoherenceCalLo": "0.90",
+  "resCoherenceCalHi": "0.98",
+  "resCoherenceWPCos": "0.83",
+  "resCoherenceWPCosLo": "0.80",
+  "resCoherenceWPCosHi": "0.85",
+  "resCoherenceCM": "0.78",
+  "resCoherenceCMLo": "0.75",
+  "resCoherenceCMHi": "0.81",
+  "resAIHJudgeDiff": "$+0.031$",
+  "resAIHJudgeDiffLo": "$-0.001$",
+  "resAIHJudgeDiffHi": "$+0.065$",
+  "resAIHJudgeP": "0.07",
+  "resAIHPremiseAI": "0.96",
+  "resAIHPremiseHuman": "0.97",
+  "resAIHPremiseDiff": "$-0.010$",
+  "resAIHPremiseDiffLo": "$-0.034$",
+  "resAIHPremiseDiffHi": "$+0.012$",
+  "resAIHPremiseP": "0.46",
+  "resPJClaudeCarleson": "0.67",
+  "resPJClaudePNT": "0.69",
+  "resPJClaudeSphere": "0.74",
+  "resPJClaudePFR": "0.69",
+  "resPJClaudeNS": "0.80",
+  "resPJClaudeEuler": "0.83",
+  "resPJClaudeAIH": "+0.031",
+  "resPJClaudeAIHLo": "$-$0.001",
+  "resPJClaudeAIHHi": "+0.065",
+  "resPJClaudeAIHLoNinety": "+0.004",
+  "resPJClaudeAIHHiNinety": "+0.060",
+  "resPJClaudeAIHP": "0.067",
+  "resPJNemotronAIH": "+0.028",
+  "resPJNemotronAIHLo": "$-$0.005",
+  "resPJNemotronAIHHi": "+0.064",
+  "resPJNemotronAIHP": "0.2",
+  "resPJStepCarleson": "0.67",
+  "resPJStepCarlesonLo": "0.62",
+  "resPJStepCarlesonHi": "0.71",
+  "resPJStepCarlesonRho": "0.88",
+  "resPJStepCarlesonRhoLo": "0.80",
+  "resPJStepCarlesonRhoHi": "0.96",
+  "resPJStepCarlesonProofs": "666",
+  "resPJStepPNT": "0.71",
+  "resPJStepPNTLo": "0.66",
+  "resPJStepPNTHi": "0.75",
+  "resPJStepPNTRho": "0.88",
+  "resPJStepPNTRhoLo": "0.78",
+  "resPJStepPNTRhoHi": "0.99",
+  "resPJStepPNTProofs": "527",
+  "resPJStepSphere": "0.74",
+  "resPJStepSphereLo": "0.67",
+  "resPJStepSphereHi": "0.80",
+  "resPJStepSphereRho": "0.87",
+  "resPJStepSphereRhoLo": "0.71",
+  "resPJStepSphereRhoHi": "1.05",
+  "resPJStepSphereProofs": "209",
+  "resPJStepNS": "0.75",
+  "resPJStepNSLo": "0.73",
+  "resPJStepNSHi": "0.77",
+  "resPJStepNSRho": "0.86",
+  "resPJStepNSRhoLo": "0.80",
+  "resPJStepNSRhoHi": "0.93",
+  "resPJStepNSProofs": "1{,",
+  "resPJStepEuler": "0.77",
+  "resPJStepEulerLo": "0.73",
+  "resPJStepEulerHi": "0.81",
+  "resPJStepEulerRho": "0.77",
+  "resPJStepEulerRhoLo": "0.66",
+  "resPJStepEulerRhoHi": "0.90",
+  "resPJStepEulerProofs": "804",
+  "resPJStepRH": "0.85",
+  "resPJStepRHRho": "0.91",
+  "resPJStepRHProofs": "1{,",
+  "resPJStepAIH": "+0.016",
+  "resPJStepAIHLo": "$-$0.032",
+  "resPJStepAIHHi": "+0.068",
+  "resPJStepAIHP": "0.7",
+  "resPJStepRHH": "+0.107",
+  "resPJStepRHA": "+0.095",
+  "resPJJudges": "2"
+ },
+ "quoted": {
+  "headline": {
+   "source": "results/review3/confound/summary.json and the pilot switches run (data/pilot3/switches_a.json)",
+   "proofs": 7781,
+   "share_with_switch": [
+    35.9,
+    34.8,
+    37.0
+   ],
+   "switch_rate": 0.115,
+   "shuffle_rate": 0.162,
+   "raw_ratio": 0.71,
+   "within_proof": [
+    0.9,
+    0.87,
+    0.92
+   ],
+   "within_proof_cosine": [
+    0.83,
+    0.8,
+    0.85
+   ],
+   "calibrated": [
+    0.94,
+    0.9,
+    0.98
+   ],
+   "premise": [
+    1.02,
+    1.0,
+    1.04
+   ],
+   "permutation_p": 0.0005
+  },
+  "judges": {
+   "source": "three_judges agreement report (Mac, Dec 5 to 8)",
+   "claude_kappa": 0.71,
+   "fleiss_kappa": 0.617,
+   "gold": {
+    "haiku": 88.8,
+    "sonnet": 87.5,
+    "n": 892
+   },
+   "admitted": [
+    "Claude Haiku 5.5",
+    "Claude Sonnet 5.5",
+    "Nemotron 3.5 Super",
+    "GLM 5.3 Flash",
+    "Step 5 (preview)"
+   ]
+  },
+  "cases": {
+   "rh": {
+    "step": {
+     "ratio": 0.846,
+     "note": "1,658 of 2,319 sampled proofs labelled",
+     "rho_wp": [
+      0.91
+     ]
+    },
+    "step_vs_human_len_adj": 0.107,
+    "step_vs_ai_len_adj": 0.095
+   },
+   "navier_stokes": {
+    "step": {
+     "ratio": 0.751,
+     "lo": 0.727,
+     "hi": 0.774,
+     "proofs": 1978,
+     "steps": 12134,
+     "rho_wp": [
+      0.864,
+      0.803,
+      0.93
+     ]
+    },
+    "claude": {
+     "ratio": 0.8
+    }
+   },
+   "euler": {
+    "step": {
+     "ratio": 0.769,
+     "lo": 0.726,
+     "hi": 0.809,
+     "proofs": 804,
+     "steps": 5064,
+     "rho_wp": [
+      0.773,
+      0.66,
+      0.901
+     ]
+    },
+    "claude": {
+     "ratio": 0.83
+    }
+   },
+   "sphere_packing": {
+    "step": {
+     "ratio": 0.739,
+     "lo": 0.668,
+     "hi": 0.803,
+     "proofs": 209,
+     "steps": 1426,
+     "rho_wp": [
+      0.872,
+      0.714,
+      1.054
+     ]
+    },
+    "claude": {
+     "ratio": 0.74
+    }
+   },
+   "pnt": {
+    "step": {
+     "ratio": 0.707,
+     "lo": 0.655,
+     "hi": 0.754,
+     "proofs": 527,
+     "steps": 4864,
+     "rho_wp": [
+      0.884,
+      0.78,
+      0.99
+     ]
+    },
+    "claude": {
+     "ratio": 0.69
+    }
+   },
+   "carleson": {
+    "step": {
+     "ratio": 0.666,
+     "lo": 0.624,
+     "hi": 0.708,
+     "proofs": 666,
+     "steps": 6328,
+     "rho_wp": [
+      0.882,
+      0.799,
+      0.965
+     ]
+    },
+    "claude": {
+     "ratio": 0.67
+    }
+   },
+   "pfr": {
+    "claude": {
+     "ratio": 0.69,
+     "note": "p = 0.002 against the shuffle"
+    }
+   },
+   "mathlib": {
+    "claude": {
+     "ratio": 0.71
+    }
+   }
+  },
+  "ai_vs_human": {
+   "source": "ai_human length-adjusted ratio difference (AI minus human), two-level bootstrap; 2 AI projects vs 4 human",
+   "margin": 0.05,
+   "rows": [
+    {
+     "judge": "Claude",
+     "est": 0.031,
+     "lo": -0.001,
+     "hi": 0.065
+    },
+    {
+     "judge": "Nemotron",
+     "est": 0.028,
+     "lo": -0.005,
+     "hi": 0.064
+    },
+    {
+     "judge": "Step",
+     "est": 0.016,
+     "lo": -0.032,
+     "hi": 0.068
+    }
+   ]
+  }
+ },
+ "confound_verdict": "Coherence survives at fixed goal similarity but is about half as large as the headline. Within-proof matched ratio 0.83 [0.80, 0.85] (headline cosine cells) and 0.90 [0.87, 0.92] (all three similarity measures); calibrated against a goal-only classifier on the same pairs 0.94 [0.90, 0.98]. The review's 1.07 for the least similar moves is a comparison artefact (matched within proof: 0.94 [0.92, 0.97]). Logit with proof fixed effects: 0.83 [0.81, 0.86]. Premise-folder labels show no effect (1.00 pilot, 1.01 LeanDojo): no judge-free replication.",
+ "families": {
+  "alg": "Algebra and number theory",
+  "ana": "Analysis",
+  "geo": "Geometry and topology",
+  "dis": "Combinatorics, probability and logic"
+ },
+ "areas": {
+  "00": {
+   "short": "General",
+   "name": "General and overarching topics; collections",
+   "family": "dis"
+  },
+  "01": {
+   "short": "History",
+   "name": "History and biography",
+   "family": "dis"
+  },
+  "03": {
+   "short": "Logic",
+   "name": "Mathematical logic and foundations",
+   "family": "dis"
+  },
+  "05": {
+   "short": "Combinatorics",
+   "name": "Combinatorics",
+   "family": "dis"
+  },
+  "06": {
+   "short": "Order, lattices",
+   "name": "Order, lattices, ordered algebraic structures",
+   "family": "alg"
+  },
+  "08": {
+   "short": "General algebra",
+   "name": "General algebraic systems",
+   "family": "alg"
+  },
+  "11": {
+   "short": "Number theory",
+   "name": "Number theory",
+   "family": "alg"
+  },
+  "12": {
+   "short": "Fields, polynomials",
+   "name": "Field theory and polynomials",
+   "family": "alg"
+  },
+  "13": {
+   "short": "Commutative algebra",
+   "name": "Commutative algebra",
+   "family": "alg"
+  },
+  "14": {
+   "short": "Algebraic geometry",
+   "name": "Algebraic geometry",
+   "family": "alg"
+  },
+  "15": {
+   "short": "Linear algebra",
+   "name": "Linear and multilinear algebra; matrix theory",
+   "family": "alg"
+  },
+  "16": {
+   "short": "Associative rings",
+   "name": "Associative rings and algebras",
+   "family": "alg"
+  },
+  "17": {
+   "short": "Nonassociative rings",
+   "name": "Nonassociative rings and algebras",
+   "family": "alg"
+  },
+  "18": {
+   "short": "Category theory",
+   "name": "Category theory; homological algebra",
+   "family": "alg"
+  },
+  "19": {
+   "short": "K-theory",
+   "name": "K-theory",
+   "family": "alg"
+  },
+  "20": {
+   "short": "Group theory",
+   "name": "Group theory and generalizations",
+   "family": "alg"
+  },
+  "22": {
+   "short": "Topological groups",
+   "name": "Topological groups, Lie groups",
+   "family": "alg"
+  },
+  "26": {
+   "short": "Real functions",
+   "name": "Real functions",
+   "family": "ana"
+  },
+  "28": {
+   "short": "Measure, integration",
+   "name": "Measure and integration",
+   "family": "ana"
+  },
+  "30": {
+   "short": "Complex functions",
+   "name": "Functions of a complex variable",
+   "family": "ana"
+  },
+  "31": {
+   "short": "Potential theory",
+   "name": "Potential theory",
+   "family": "ana"
+  },
+  "32": {
+   "short": "Several complex var.",
+   "name": "Several complex variables and analytic spaces",
+   "family": "ana"
+  },
+  "33": {
+   "short": "Special functions",
+   "name": "Special functions",
+   "family": "ana"
+  },
+  "34": {
+   "short": "ODEs",
+   "name": "Ordinary differential equations",
+   "family": "ana"
+  },
+  "35": {
+   "short": "PDEs",
+   "name": "Partial differential equations",
+   "family": "ana"
+  },
+  "37": {
+   "short": "Dynamical systems",
+   "name": "Dynamical systems and ergodic theory",
+   "family": "ana"
+  },
+  "39": {
+   "short": "Difference equations",
+   "name": "Difference and functional equations",
+   "family": "ana"
+  },
+  "40": {
+   "short": "Sequences, series",
+   "name": "Sequences, series, summability",
+   "family": "ana"
+  },
+  "41": {
+   "short": "Approximation",
+   "name": "Approximations and expansions",
+   "family": "ana"
+  },
+  "42": {
+   "short": "Harmonic analysis",
+   "name": "Harmonic analysis on Euclidean spaces",
+   "family": "ana"
+  },
+  "43": {
+   "short": "Abstract harmonic",
+   "name": "Abstract harmonic analysis",
+   "family": "ana"
+  },
+  "44": {
+   "short": "Integral transforms",
+   "name": "Integral transforms, operational calculus",
+   "family": "ana"
+  },
+  "45": {
+   "short": "Integral equations",
+   "name": "Integral equations",
+   "family": "ana"
+  },
+  "46": {
+   "short": "Functional analysis",
+   "name": "Functional analysis",
+   "family": "ana"
+  },
+  "47": {
+   "short": "Operator theory",
+   "name": "Operator theory",
+   "family": "ana"
+  },
+  "49": {
+   "short": "Optimization",
+   "name": "Calculus of variations and optimal control; optimization",
+   "family": "ana"
+  },
+  "51": {
+   "short": "Geometry",
+   "name": "Geometry",
+   "family": "geo"
+  },
+  "52": {
+   "short": "Convex geometry",
+   "name": "Convex and discrete geometry",
+   "family": "geo"
+  },
+  "53": {
+   "short": "Differential geometry",
+   "name": "Differential geometry",
+   "family": "geo"
+  },
+  "54": {
+   "short": "General topology",
+   "name": "General topology",
+   "family": "geo"
+  },
+  "55": {
+   "short": "Algebraic topology",
+   "name": "Algebraic topology",
+   "family": "geo"
+  },
+  "57": {
+   "short": "Manifolds",
+   "name": "Manifolds and cell complexes",
+   "family": "geo"
+  },
+  "58": {
+   "short": "Global analysis",
+   "name": "Global analysis, analysis on manifolds",
+   "family": "ana"
+  },
+  "60": {
+   "short": "Probability",
+   "name": "Probability theory and stochastic processes",
+   "family": "dis"
+  },
+  "62": {
+   "short": "Statistics",
+   "name": "Statistics",
+   "family": "dis"
+  },
+  "65": {
+   "short": "Numerical analysis",
+   "name": "Numerical analysis",
+   "family": "ana"
+  },
+  "68": {
+   "short": "Computer science",
+   "name": "Computer science",
+   "family": "dis"
+  },
+  "70": {
+   "short": "Mechanics",
+   "name": "Mechanics of particles and systems",
+   "family": "dis"
+  },
+  "74": {
+   "short": "Solid mechanics",
+   "name": "Mechanics of deformable solids",
+   "family": "dis"
+  },
+  "76": {
+   "short": "Fluid mechanics",
+   "name": "Fluid mechanics",
+   "family": "dis"
+  },
+  "78": {
+   "short": "Optics, EM",
+   "name": "Optics, electromagnetic theory",
+   "family": "dis"
+  },
+  "80": {
+   "short": "Thermodynamics",
+   "name": "Classical thermodynamics, heat transfer",
+   "family": "dis"
+  },
+  "81": {
+   "short": "Quantum theory",
+   "name": "Quantum theory",
+   "family": "dis"
+  },
+  "82": {
+   "short": "Statistical mechanics",
+   "name": "Statistical mechanics, structure of matter",
+   "family": "dis"
+  },
+  "83": {
+   "short": "Relativity",
+   "name": "Relativity and gravitational theory",
+   "family": "dis"
+  },
+  "85": {
+   "short": "Astronomy",
+   "name": "Astronomy and astrophysics",
+   "family": "dis"
+  },
+  "86": {
+   "short": "Geophysics",
+   "name": "Geophysics",
+   "family": "dis"
+  },
+  "90": {
+   "short": "Operations research",
+   "name": "Operations research, mathematical programming",
+   "family": "dis"
+  },
+  "91": {
+   "short": "Game theory, econ.",
+   "name": "Game theory, economics, finance, and other social and behavioral sciences",
+   "family": "dis"
+  },
+  "92": {
+   "short": "Biology",
+   "name": "Biology and other natural sciences",
+   "family": "dis"
+  },
+  "93": {
+   "short": "Systems, control",
+   "name": "Systems theory; control",
+   "family": "dis"
+  },
+  "94": {
+   "short": "Information theory",
+   "name": "Information and communication theory, circuits",
+   "family": "dis"
+  },
+  "97": {
+   "short": "Math education",
+   "name": "Mathematics education",
+   "family": "dis"
+  }
+ }
+}

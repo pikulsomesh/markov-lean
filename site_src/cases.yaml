@@ -1,0 +1,102 @@
+# Case-study pages. Text is HTML; numbers in the text are checked against docs/data when the data change.
+- page: riemann-hypothesis
+  slug: rh
+  name: Riemann hypothesis
+  description: How the Lean proof of the Riemann hypothesis moves between number theory, algebra and geometry.
+  kicker: The largest project here, and the one that moves the most. Its steps stay in runs, but less tightly than in any other project.
+  repo: https://github.com/leanprover-community/riemann-hypothesis
+  intro: |
+    <p>This project proves the Riemann hypothesis and the generalized Riemann hypothesis for Dirichlet L-functions in Lean, about 479,000 lines on top of Mathlib. Its notice describes it as a readable rewriting of Levent Alpöge's Lean proof, which was written by a mathematician working with an AI model, so we treat its authorship as mixed.</p>
+    <p>The proof builds a lot of theory that Mathlib lacks (in <code>src/Lib</code>) before the argument itself (in <code>src/New</code>). We traced all 16,175 proofs and labelled a random sample with the Step 5 judge; 1,658 of 2,319 sampled proofs came back fully labelled.</p>
+    <p>Nearly half of the labelled steps are number theory. Linear algebra, commutative algebra, group theory and algebraic geometry make up most of the rest: the algebra that a modern analytic number theory argument rests on.</p>
+  story: |
+    <p>The most common move is from number theory into linear algebra and back (<span class="chip-inline">11 → 15 → 11</span>): a statement about L-functions or characters is reduced to a fact about a matrix or a module, settled there, and the proof returns. Number theory into commutative algebra and into group theory follow.</p>
+    <p>Its switch ratio, about 0.85 against a shuffle, is the highest of the projects. Matched against equally similar far steps it is about 0.91, close to Mathlib's 0.90. The proofs still change area in runs; the runs are just shorter, which fits an argument that keeps returning to its number-theoretic core.</p>
+    <p>Against the length-adjusted average of the human-written projects, the ratio is higher by about 0.11, and higher than the AI-written ones by about 0.10. With one project these are descriptions of this case, not estimates of a group.</p>
+  caveats: |
+    <ul><li>The labels are from one judge (Step 5) on a sample; the Claude judges were not run on this project.</li>
+    <li>Proofs in <code>src/Lib</code> are background theory, often short; the argument's own proofs are in <code>src/New</code>. Search the example proofs by file to compare them.</li>
+    <li>The project's mixed authorship is why it is a case study and not part of the AI-versus-human comparison.</li></ul>
+
+- page: navier-stokes
+  slug: navier_stokes
+  name: Navier–Stokes
+  description: How an AI-written Lean formalization of finite-time blow-up for the Navier–Stokes equations moves between areas.
+  kicker: An AI-written formalization in one field, partial differential equations, that still switches areas in runs, most often from a PDE statement down to a real-variable estimate.
+  repo: https://github.com/openai/NavierStokesAndEuler
+  intro: |
+    <p>This project formalizes a finite-time blow-up result for the Navier–Stokes equations. Its authors state that the Lean code was produced by an AI system, which makes it one of the two AI-written projects in the study; it is sorry-free for its main results.</p>
+    <p>Its proofs work in real functions more than in PDEs: 41% of labelled steps are real-variable estimates and 23% are statements about the equations themselves, with fluid mechanics, functional analysis and measure theory behind them. We labelled 1,978 proofs with the Step 5 judge and also ran the Claude judges.</p>
+  story: |
+    <p>One move dominates: a step whose goal is about the equation (35, PDEs) is followed by a step whose goal is a plain inequality between real functions (26). It accounts for about 15% of all switches, and 71 proofs follow exactly this route. The reverse move is half as common, so many proofs end in real analysis rather than returning.</p>
+    <p>The switch ratio is 0.75 [0.73, 0.77] against a shuffle and 0.86 [0.80, 0.93] at matched similarity, both clearly below 1. The Claude judges give 0.80.</p>
+  caveats: |
+    <ul><li>Two Claude judges agree less on this project than on Mathlib (Cohen's κ about 0.48), mostly on where the line between PDEs and real functions falls. The Step judge is the main label here.</li>
+    <li>Both AI-written projects come from one system and one field, so this page describes one project, not AI-written Lean in general.</li></ul>
+
+- page: euler
+  slug: euler
+  name: Euler
+  description: How an AI-written Lean formalization of blow-up for the Euler equations moves between areas.
+  kicker: The second AI-written project, from the same release as Navier–Stokes, which leans on functional analysis.
+  repo: https://github.com/openai/NavierStokesAndEuler
+  intro: |
+    <p>The Euler part of the same formalization proves blow-up for the incompressible Euler equations. Its authors state it was produced by the same AI system. Functional analysis carries 35% of its labelled steps, real functions 25% and PDEs 15%.</p>
+    <p>We labelled 804 proofs with the Step 5 judge and also ran the Claude judges.</p>
+  story: |
+    <p>Its proofs move most between functional analysis and measure theory, often leaving a function-space statement for an integral bound and coming back (46 → 28 → 46). The switch ratio is 0.77 [0.73, 0.81] against a shuffle and 0.77 [0.66, 0.90] at matched similarity; the Claude judges give 0.83.</p>
+  caveats: |
+    <ul><li>The smallest of the AI-written projects; intervals are wider than for Navier–Stokes.</li></ul>
+
+- page: sphere-packing
+  slug: sphere_packing
+  name: Sphere packing
+  description: How the Lean proof of optimal sphere packing in dimension 8 moves between areas.
+  kicker: A human-written proof that uses modular forms and Fourier analysis to settle a question in discrete geometry, and the clearest picture of areas meeting.
+  repo: https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean
+  intro: |
+    <p>Viazovska's proof that the E8 lattice packs spheres best in dimension 8 builds a "magic function" from modular forms and checks it with Fourier analysis. Its labelled steps split across number theory (22%), complex functions (17%), convex and discrete geometry (16%) and real functions (15%).</p>
+    <p>It is small: 209 proofs labelled by the Step 5 judge.</p>
+  story: |
+    <p>Switches run between complex functions, real functions and series, and from number theory into commutative algebra. The switch ratio is 0.74 [0.67, 0.80] against a shuffle and 0.87 at matched similarity, with an interval that reaches 1.05; the Claude judges give 0.74.</p>
+  caveats: |
+    <ul><li>With 209 proofs the matched estimate cannot rule out no order; the shuffle estimate can.</li></ul>
+
+- page: pnt
+  slug: pnt
+  name: PNT+
+  description: How the Lean proof of the prime number theorem (PNT+) moves between number theory, real and complex analysis.
+  kicker: Analytic number theory by the classical route, where complex and real analysis prove a statement about primes.
+  repo: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+  intro: |
+    <p>PrimeNumberTheoremAnd, led by Kontorovich and Tao, proves the prime number theorem through complex analysis and Fourier analysis. Real functions (32%), complex functions (24%) and number theory (23%) carry most of its labelled steps. We labelled 527 proofs with the Step 5 judge.</p>
+  story: |
+    <p>The commonest move is from number theory into real functions and back (11 → 26 → 11): a bound on a sum over primes becomes an inequality between real functions. The switch ratio is 0.71 [0.66, 0.75] against a shuffle and 0.88 [0.78, 0.99] at matched similarity; the Claude judges give 0.69.</p>
+  caveats: |
+    <ul><li>The explicit-estimates folder, which is moving to another repository, is left out.</li></ul>
+
+- page: carleson
+  slug: carleson
+  name: Carleson
+  description: How the Lean proof of Carleson's theorem moves between areas.
+  kicker: One long harmonic-analysis proof, chosen as a single-field control, and the project with the longest runs.
+  repo: https://github.com/fpvandoorn/carleson
+  intro: |
+    <p>The Carleson project formalizes the pointwise convergence of Fourier series, in a generalized form on doubling metric measure spaces. It is one argument in one field, so we expected long runs. Measure theory (39%), order theory (15%), harmonic analysis (14%) and real functions (11%) carry its labelled steps. We labelled 666 proofs with the Step 5 judge.</p>
+  story: |
+    <p>Most switches are between measure theory and order theory (28 → 06 and back), and between harmonic analysis and measure theory. Its switch ratio, 0.67 [0.62, 0.71] against a shuffle, is the lowest of any project; at matched similarity it is 0.88 [0.80, 0.96]. The Claude judges give 0.67.</p>
+  caveats: |
+    <ul><li>Many steps the judge files under order theory are manipulations of inequalities and sums; a reader might file them under analysis.</li></ul>
+
+- page: pfr
+  slug: pfr
+  name: PFR
+  description: How the Lean proof of the polynomial Freiman–Ruzsa conjecture moves between probability, information theory and measure theory.
+  kicker: Additive combinatorics proved with entropy, the project that switches most often and still keeps runs.
+  repo: https://github.com/teorth/pfr
+  intro: |
+    <p>The PFR project formalized Gowers, Green, Manners and Tao's proof of the polynomial Freiman–Ruzsa conjecture within weeks of the paper. The argument is about sets of integers but works with entropy of random variables, so probability (32%), information theory (24%) and measure theory (23%) carry most labelled steps. We labelled 636 proofs with the Claude judges; the Step judge was not run on it.</p>
+  story: |
+    <p>PFR proofs switch far more than any other project, on about a quarter of their moves, because entropy, probability and measure are woven together. A shuffle would switch even more often, so the ratio is 0.69 [0.66, 0.72]: the areas still come in runs.</p>
+  caveats: |
+    <ul><li>Labels here are from the Claude judges only, so its ratio is not directly comparable with the Step rows.</li></ul>

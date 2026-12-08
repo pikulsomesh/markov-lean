@@ -1,0 +1,36 @@
+<!--
+title: Case studies
+nav: cases
+path: cases/index.html
+description: Seven Lean formalizations outside Mathlib, from the Riemann hypothesis to Navier–Stokes, and how their proofs move between areas.
+-->
+<h1>Case studies</h1>
+<p class="lede">Seven formalizations outside Mathlib, traced and labelled the same way. Each page shows where the project's proofs spend their steps, how they move between areas, and example proofs to read.</p>
+<div id="cases-grid" class="cases"></div>
+<figure><div id="cases-forest"></div><figcaption><b>All projects switch area in runs.</b> Switch ratio against a within-proof shuffle with 95% intervals; 1 is random order. <span class="key"><span class="mk result"></span> Step 5 judge <span class="mk baseline"></span> Claude judges <span class="mk context"></span> Mathlib</span></figcaption></figure>
+<p class="meta">The authorship labels follow each project's own statement. "Human with AI" marks the Riemann hypothesis project, which we keep out of the AI-versus-human comparison.</p>
+<script>
+Site.onNumbers((n) => {
+  const S = Site, q = n.quoted;
+  const PAGE = { rh: "riemann-hypothesis", navier_stokes: "navier-stokes", euler: "euler", sphere_packing: "sphere-packing", pnt: "pnt", carleson: "carleson", pfr: "pfr" };
+  const AUTH = { ai: "AI-written", human: "Human-written", mixed: "Human with AI" };
+  S.json("data/projects.json").then((projects) => {
+    const cs = projects.filter((p) => PAGE[p.slug]);
+    document.getElementById("cases-grid").innerHTML = cs.map((p) => `<a class="case card" href="${PAGE[p.slug]}.html">
+      <span class="badge">${AUTH[p.authorship]}</span><h3>${S.esc(p.name)}</h3><p class="meta">${S.esc(p.field)}</p>
+      <div class="num"><b>${p.ratio.toFixed(2)}</b> <span class="meta">switch ratio · ${S.fmt.int(p.n_proofs)} proofs</span></div></a>`).join("");
+    const rows = [];
+    projects.forEach((o) => {
+      const r = q.cases[o.slug] || {};
+      if (o.slug === "mathlib") return;
+      if (o.labels.judge === "step") rows.push({ label: `${o.name} · Step`, est: o.ratio, lo: o.ratio_lo, hi: o.ratio_hi, role: "result", slug: o.slug });
+      if (r.claude) rows.push({ label: `${o.name} · Claude`, est: r.claude.ratio, role: "baseline", slug: o.slug });
+    });
+    rows.push({ label: "Mathlib · Claude", est: q.cases.mathlib.claude.ratio, role: "context" });
+    S.toggle(document.getElementById("cases-forest"), (el) => {
+      S.forest(el, rows, { domain: [0.6, 1.05], ref: 1, refLabel: "random order", xlabel: "Switch ratio against a shuffle (lower = longer runs)", left: 230 });
+      d3.select(el).selectAll("g g").style("cursor", (d) => (d && PAGE[d.slug] ? "pointer" : null)).on("click", (ev, d) => { if (PAGE[d.slug]) location.href = `${PAGE[d.slug]}.html`; });
+    }, (el) => S.forestTable(el, rows, { head: "Project · judge" }));
+  });
+});
+</script>

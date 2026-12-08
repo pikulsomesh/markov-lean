@@ -1,0 +1,39 @@
+<!--
+title: Questions
+nav: questions
+description: Plain answers to common questions about how Lean proofs move between areas of mathematics.
+-->
+<h1>Questions</h1>
+<p class="lede">Short answers to what readers ask most. The paper has the details.</p>
+
+<div class="faq">
+<details open><summary>What does "a proof moves between areas" mean?</summary>
+<p>Before each tactic step, Lean shows the goal still to prove. We label each goal with an area of mathematics (a two-digit class of the Mathematics Subject Classification). A proof moves when one step's goal is in a different area from the step before, for instance when a statement about prime numbers is reduced to an inequality between real functions.</p></details>
+
+<details><summary>Who decides the area of a goal?</summary>
+<p>Language models acting as judges. Two Claude judges label every step, and a step counts only where they agree. Judges from three other model families were run on the same proofs as a check. The <a href="method.html#checks">Method</a> page explains how they were tested.</p></details>
+
+<details><summary>Why not use Mathlib's folders as areas?</summary>
+<p>Folders say where a lemma is stored, not what a goal is about, and a single step often cites lemmas from several folders. Labelling steps by the folders of the lemmas they cite gives a switch ratio of about 1, no order at all, so this cheaper label is too noisy for the question.</p></details>
+
+<details><summary>Isn't the order just neighbouring goals looking alike?</summary>
+<p>Partly, and that is why the headline is not the plain shuffle ratio (0.71). Neighbouring goals share most of their text. The main estimate compares neighbours with steps further apart in the same proof whose goals are just as similar, and still finds fewer switches between neighbours: <span class="num" data-n="headline.within_proof" data-f="ci">–</span>. Calibrating against a classifier that reads one goal at a time gives <span class="num" data-n="headline.calibrated" data-f="ci">–</span>.</p></details>
+
+<details><summary>So what is the answer: yes, no or maybe?</summary>
+<p>Yes, proofs move, in runs. About a third of long Mathlib proofs change area, and steps keep their area more than equally similar steps elsewhere in the proof do. The effect is moderate, not dramatic. Whether AI-written proofs move more is a maybe: at most a small difference, from too few AI-written projects to say more.</p></details>
+
+<details><summary>Why are the research projects labelled by a different judge?</summary>
+<p>The Step 5 judge labelled all six research projects that it was run on, including the Riemann hypothesis project, so one judge gives comparable numbers across them. The Claude judges were also run on five of them and on PFR; both judges put every project below 1, in the same rough order.</p></details>
+
+<details><summary>Is the Riemann hypothesis project human-written or AI-written?</summary>
+<p>Its notice describes a mathematician's Lean proof written with an AI model and then rewritten for readability, so we call it mixed and keep it out of the AI-versus-human comparison. It is still the most interesting single case: it moves the most of any project.</p></details>
+
+<details><summary>Can I check a single proof?</summary>
+<p>Yes. On <a href="explore.html">Explore</a> or any case study, open an example proof to see every step's tactic, its goal and the area it was given. Thick marks show where the area changes.</p></details>
+
+<details><summary>Where are the code and data?</summary>
+<p><!--named-->On <a href="{{repo}}">GitHub</a>.<!--/named--><!--anon-->In the anonymized code repository linked from the submission.<!--/anon--> This site is built from the repository's result files by <code>site_src/build_data.py</code> and <code>site_src/build_pages.py</code>; the numbers here and in the paper come from the same files.</p></details>
+
+<details><summary>How was AI used in this work?</summary>
+<p>{{ai_use}}</p></details>
+</div>

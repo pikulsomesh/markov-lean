@@ -1,0 +1,37 @@
+<p class="crumbs meta"><a href="index.html">Case studies</a> / {{name}}</p>
+<h1>{{name}}</h1>
+<p class="lede">{{kicker}}</p>
+<div id="case-badges" class="badges"></div>
+
+<div class="tiles" id="case-tiles"></div>
+
+<div class="grid2 wide-left">
+  <div class="prose">{{intro}}</div>
+  <figure><div id="case-occ"></div><figcaption><b>Where the proofs spend their steps.</b> Share of labelled steps by area. Each of the eight largest areas keeps its colour in every chart on this page; smaller areas are light gray.</figcaption></figure>
+</div>
+
+<h2>How its proofs move</h2>
+<div class="prose">{{story}}</div>
+<figure>
+  <div id="case-chord"><p class="meta">Loading the chart…</p></div>
+  <figcaption><b>Switches between areas in {{name}}.</b> Each arc is an area; each see-through ribbon is a switch from one step's area to the next, coloured by where it starts and pointing to where it lands. Hover or tab to an area to light its flows and read them in the panel. Steps that stay in their area are not drawn.</figcaption>
+</figure>
+
+<div class="grid2 even">
+  <figure><div id="case-matrix"></div><figcaption><b>What follows a step in each area.</b> Each row gives, for steps in one area, the share of next steps in each area (percent). The diagonal, staying put, is left unshaded so the switches stand out; darker red is a more common switch.</figcaption></figure>
+  <div><h3 style="margin-top:0">Common routes through a proof</h3><p class="meta">Sequences of areas (runs collapsed) shared by the most proofs that switch at least once.</p><ol id="case-paths" class="paths"></ol></div>
+</div>
+
+<h2>Compared with the other projects</h2>
+<figure><div id="case-forest"></div><figcaption><b>Switch ratio against a within-proof shuffle,</b> with 95% intervals over proofs; 1 means random order, lower means longer runs. {{name}} is in bold. <span class="key"><span class="mk result"></span> Step 5 judge <span class="mk baseline"></span> Claude judges <span class="mk context"></span> Mathlib</span></figcaption></figure>
+
+<section id="case-walk" hidden><h2>Walkthroughs</h2><p class="meta">Proofs chosen and annotated to show a typical move, step by step.</p><div class="walks"></div></section>
+
+<h2>Example proofs</h2>
+<p class="meta">A random sample of labelled proofs from this project. Filter by the areas a proof visits or by how often it switches; open a proof to read each step's tactic and goal.</p>
+<div id="case-proofs"></div>
+
+<h2>Read with care</h2>
+<div class="prose">{{caveats}}</div>
+<p class="meta">Source: <a href="{{repo}}">{{repo}}</a>, built at the commit pinned in <code>configs/cases/{{slug}}.yaml</code>.</p>
+<script>window.CASE = {slug: "{{slug}}", name: "{{name}}"};</script>

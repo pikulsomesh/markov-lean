@@ -1,0 +1,99 @@
+<!--
+title: Method
+nav: method
+description: How the areas of Lean proof steps are labelled, checked, and compared with shuffled and matched baselines.
+-->
+<h1>Method</h1>
+<p class="lede">Four parts: proofs as sequences of goals, an area for every goal, a count of switches against a fair baseline, and checks on the labels. The paper gives the formal definitions; this page explains them in plain words.</p>
+<nav class="toc" aria-label="On this page"><a href="#data">Proofs and data</a><a href="#areas">Area labels</a><a href="#checks">Checking the judges</a><a href="#switch">Switches and the shuffle</a><a href="#matched">Matched baseline</a><a href="#limits">What it cannot tell</a></nav>
+
+<h2 id="data">1. Proofs as sequences of goals</h2>
+<p>A Lean proof is a list of tactic steps. Before each step there is a goal: the statement still left to prove, printed as text. We treat a proof as the sequence of its goals and ask which area of mathematics each goal belongs to. Time is counted in steps inside one proof; nothing is counted across proofs.</p>
+<div class="grid2 even">
+  <div class="card"><h3 style="margin-top:0">Mathlib</h3>
+  <p>Proofs traced by LeanDojo (Benchmark 4, random split), which records the goal before and after every tactic. Most traced proofs are one to four steps long, too short to change area, so the main analysis keeps proofs of 8 or more steps: <b class="num" data-n="headline.proofs" data-f="int">–</b> proofs carry judge labels on at least two steps.</p></div>
+  <div class="card"><h3 style="margin-top:0">Research formalizations</h3>
+  <p>Seven projects outside Mathlib, each built at a pinned commit and traced with the same extractor: the Riemann hypothesis project, the Navier–Stokes and Euler blow-up formalizations, sphere packing in dimension 8, the prime number theorem and more (PNT+), Carleson's theorem, and polynomial Freiman–Ruzsa (PFR). <a href="cases/index.html">Case studies →</a></p></div>
+</div>
+<p class="meta">Some tactics contain a nested block (<code>have h : T := by simp</code>), which the extractor records twice. The case-study numbers use de-nested steps, so no step is counted twice.</p>
+
+<h2 id="areas">2. An area for every goal</h2>
+<p>An area is a two-digit class of the Mathematics Subject Classification 2020, the scheme journals use to file papers: 11 Number theory, 26 Real functions, 35 Partial differential equations, 46 Functional analysis, and so on, 63 classes in all. No Lean file records the area of a goal, so we ask language models to read the proof and label it.</p>
+<ul>
+  <li><b>The judges.</b> Two judges, Claude Haiku 5.5 and Claude Sonnet 5.5, each see the theorem and all its steps in one call and label the goal before every step. Bookkeeping goals, such as introducing variables, get the area of the surrounding argument.</li>
+  <li><b>Consensus.</b> A step's area is the code both judges give it. Steps where they disagree are left out, and a proof enters once it has two or more labelled steps.</li>
+  <li><b>A free second label.</b> The premise area is the Mathlib folder of the lemmas a step cites, mapped to MSC classes. It needs no judge, but it measures what a step uses, not what its goal is about, and it turns out too noisy to show order (<a href="results.html#premises">results</a>).</li>
+</ul>
+<figure>
+  <div id="method-occ"></div>
+  <figcaption><b>Which areas Mathlib's long proofs work in,</b> as the share of judge-labelled steps. Each of the eight largest areas has its own colour, used for it in every Mathlib chart on this site; smaller areas are light gray.</figcaption>
+</figure>
+
+<h2 id="checks">3. Checking the judges</h2>
+<p>No one has labelled single steps inside library proofs, so there is no gold answer at the step level. We check the judges three ways.</p>
+<ol>
+  <li><b>Against benchmark metadata.</b> miniF2F, PutnamBench and ProofNet record the subject of each statement. Given these statements as one-step proofs, the judges' codes are compared with the recorded ones. This checks statements, not steps.</li>
+  <li><b>Against other model families.</b> Judges from three other families (Nemotron 3.5 Super, GLM 5.3 Flash and Step 5 preview) label the same proofs. A judge counts only if its benchmark accuracy is within 5 points of the better Claude judge and its step-level agreement with the Claude consensus reaches Cohen's κ of 0.60. The two Claude judges agree with κ = <span class="num" data-n="judges.claude_kappa" data-f="r">–</span>; across all admitted judges Fleiss' κ is <span class="num" data-n="judges.fleiss_kappa" data-f="r3">–</span>.</li>
+  <li><b>Against themselves in shuffled order.</b> The same judges see each proof with its steps in random order. If runs came from the judge reading neighbours together, they would shrink in this control.</li>
+</ol>
+
+<h2 id="switch">4. Switches and the shuffle</h2>
+<p>A <b>switch</b> is a step whose area differs from the step before. A proof's switch rate is its number of switches over its number of moves (steps minus one). To ask whether areas come in runs, we compare with the same proof's areas put in random order, which keeps how much of each area the proof has and throws away the order.</p>
+<div class="card">
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">Try it on a real proof</h3>
+      <div id="toy"></div>
+      <div class="btns"><button class="btn primary small" id="shuf">Shuffle the steps</button><button class="btn small" id="reset">Back to the proof's order</button><button class="btn small" id="another">Another proof</button></div>
+    </div>
+    <div id="toy-stats" class="num"></div>
+  </div>
+</div>
+<p>For a proof with <i>L</i> labelled steps of which <i>n<sub>a</sub></i> are in area <i>a</i>, the expected switch rate after a shuffle is</p>
+<p style="text-align:center;font-size:1.1rem">E<sub>shuffle</sub> = 1 − Σ<sub>a</sub> <i>n<sub>a</sub></i>(<i>n<sub>a</sub></i> − 1) / (<i>L</i>(<i>L</i> − 1)).</p>
+<p>The <b>switch ratio</b> divides the mean switch rate over proofs by the mean of this expectation. It is 1 when a proof's areas come in random order and below 1 when they come in runs. Label errors that are independent across steps push it towards 1, so they cannot create runs.</p>
+
+<h2 id="matched">5. A fairer baseline: equally similar steps</h2>
+<p>A plain shuffle is too easy to beat. Neighbouring goals share most of their text, so any labeller that reads one goal at a time also gives neighbours the same area. The main statistic therefore compares neighbouring steps with steps <b>further apart in the same proof whose goals are just as similar</b> (matched on three similarity measures). If areas were only a by-product of shared text, the ratio would be 1.</p>
+<div class="grid2 even">
+  <div class="tile"><div class="q">Matched within-proof ratio</div><div class="big"><span data-n="headline.within_proof" data-f="ci">–</span></div><p>Neighbours switch at 0.90 times the rate of equally similar far steps (95% interval, bootstrap over proofs).</p></div>
+  <div class="tile"><div class="q">Calibrated against a goal-only classifier</div><div class="big"><span data-n="headline.calibrated" data-f="ci">–</span></div><p>The same ratio divided by that of a classifier that reads one goal at a time, on the same pairs.</p></div>
+</div>
+
+<h2 id="limits">6. What this cannot tell</h2>
+<ul>
+  <li>The labels are model judgements. The checks bound how far they can be off for statements, not for single steps inside a proof; a step-level human check is still open.</li>
+  <li>The research projects are few and differ in field as well as in authorship, so differences between them are case studies, not general laws.</li>
+  <li>The two AI-written projects come from one system and one field (partial differential equations), so the AI-versus-human comparison is a bounded estimate, not a verdict.</li>
+</ul>
+
+<script>
+Site.onNumbers(() => {
+  Site.json("data/projects/mathlib.json").then((p) => {
+    Site.occupancy(document.getElementById("method-occ"), p, 12);
+    const pool = p.examples.filter((e) => e.steps.length >= 10 && e.steps.length <= 18 && Site.runs(e.steps).length >= 3 && e.steps.every((s) => Site.pal.map[s.area]));
+    let k = 0, cur, steps;
+    const stats = (st, orig) => {
+      const L = st.length, sw = st.slice(1).filter((s, i) => s.area !== st[i].area).length;
+      const cnt = {}; st.forEach((s) => (cnt[s.area] = (cnt[s.area] || 0) + 1));
+      const E = 1 - Object.values(cnt).reduce((a, n) => a + n * (n - 1), 0) / (L * (L - 1));
+      return { L, sw, rate: sw / (L - 1), E };
+    };
+    const draw = (shuffled) => {
+      const st = steps; const s = stats(st); const o = stats(cur.steps);
+      document.getElementById("toy").innerHTML = Site.proofCard({ ...cur, steps: st });
+      document.getElementById("toy-stats").innerHTML = `<dl class="kv">
+        <dt>Labelled steps</dt><dd>${s.L}</dd>
+        <dt>Switches ${shuffled ? "after this shuffle" : "in the proof's order"}</dt><dd><b>${s.sw}</b> of ${s.L - 1} moves = ${s.rate.toFixed(2)}</dd>
+        <dt>Expected after a shuffle</dt><dd>${o.E.toFixed(2)}</dd>
+        <dt>This proof's ratio</dt><dd><b>${(o.rate / o.E).toFixed(2)}</b> <span class="meta">(proof's order over shuffle)</span></dd></dl>
+        <p class="meta">Shuffling keeps how many steps the proof spends in each area and breaks up its runs, so the switch count usually rises.</p>`;
+    };
+    const load = () => { cur = pool[k % pool.length]; steps = cur.steps.slice(); draw(false); };
+    document.getElementById("shuf").onclick = () => { steps = d3.shuffle(cur.steps.slice()); draw(true); };
+    document.getElementById("reset").onclick = () => { steps = cur.steps.slice(); draw(false); };
+    document.getElementById("another").onclick = () => { k++; load(); };
+    load();
+  });
+});
+</script>

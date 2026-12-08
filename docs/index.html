@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do Lean proofs move between areas of mathematics?</title>
+<meta name="description" content="An analysis of whether formal Lean proofs move between areas of mathematics step by step, in Mathlib and in research formalizations such as the Riemann hypothesis and Navier–Stokes.">
+<meta property="og:title" content="Do Lean proofs move between areas of mathematics?">
+<meta property="og:description" content="An analysis of whether formal Lean proofs move between areas of mathematics step by step, in Mathlib and in research formalizations such as the Riemann hypothesis and Navier–Stokes.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/d3.min.js" defer></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in"><a class="brand" href="index.html">Lean proofs <span>across areas</span></a>
+<nav class="main" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="method.html">Method</a><a href="results.html">Results</a><a href="cases/index.html">Case studies</a><a href="explore.html">Explore</a><a href="questions.html">Questions</a></nav></div></header>
+<main id="main">
+
+<section class="hero">
+  <div class="kicker">Analysis paper · Lean 4 · Mathlib and seven research formalizations</div>
+  <h1>Do Lean proofs move between areas of mathematics?</h1>
+  <p class="answer"><strong>Yes, in runs.</strong> About a third of long Mathlib proofs change area at least once, and their areas stay together: a proof switches area less often than the same steps would in shuffled order.</p>
+  <div class="btns">
+    <a class="btn primary" href="results.html">See the results</a>
+    <a class="btn" href="cases/index.html">Case studies</a>
+    <a class="btn" href="explore.html">Explore the proofs</a>
+  </div>
+</section>
+
+<div class="tiles">
+  <div class="tile"><div class="q">Do proofs change area?</div>
+    <div class="big"><span data-n="headline.share_with_switch.0" data-f="raw">–</span>%</div>
+    <p>of <span data-n="headline.proofs" data-f="int">–</span> Mathlib proofs with 8 or more steps change area at least once (95% interval <span data-n="headline.share_with_switch.1" data-f="raw"></span> to <span data-n="headline.share_with_switch.2" data-f="raw"></span>%).</p></div>
+  <div class="tile"><div class="q">In runs, or at random?</div>
+    <div class="big"><span data-n="headline.within_proof" data-f="est">–</span> <small>[<span data-n="headline.within_proof.1" data-f="raw"></span>, <span data-n="headline.within_proof.2" data-f="raw"></span>]</small></div>
+    <p>Neighbouring steps switch area at 0.90 times the rate of equally similar steps further apart in the same proof. A ratio of 1 would mean no order.</p></div>
+  <div class="tile"><div class="q">Does it differ by project?</div>
+    <div class="big">0.67 <small>to</small> 0.85</div>
+    <p>Switch ratio against a shuffle across six research formalizations, all labelled by one judge (Step 5). All stay below 1. Carleson keeps its areas most tightly; the Riemann hypothesis project moves the most.</p></div>
+  <div class="tile"><div class="q">Do AI-written proofs move more?</div>
+    <div class="big">Maybe <small><span data-n="ai_vs_human.rows.0.est" data-f="signed"></span></small></div>
+    <p>Length-adjusted difference, AI minus human, under the Claude judges: 95% interval <span data-n="ai_vs_human.rows.0.lo" data-f="signed"></span> to <span data-n="ai_vs_human.rows.0.hi" data-f="signed"></span>. At most a small excess, from only two AI-written projects.</p></div>
+</div>
+
+<h2>How a Mathlib proof moves</h2>
+<figure>
+  <div id="home-chord"><p class="meta">Loading the chart…</p></div>
+  <figcaption><b>Where Mathlib proofs go when they switch.</b> Each arc is an area (top-level MSC 2020 class); each ribbon is a switch from one step's area to the next step's, coloured by where it starts and pointing to where it lands. Ribbons are see-through so overlaps stay readable. Hover, tab to or click an area to light only its flows. Steps that stay in their area are not drawn; the panel gives how often each area keeps the next step.</figcaption>
+</figure>
+<h3>One proof, step by step</h3>
+<p class="meta">Each square is one step of the proof, coloured by the area its goal belongs to. A thick edge marks a switch.</p>
+<div id="home-proof"></div>
+<p><a href="explore.html">Browse more proofs →</a></p>
+
+<h2>What we did</h2>
+<ol class="steps4">
+  <li><b>Proofs as sequences of goals.</b> A Lean proof is a list of tactic steps, each with the goal it acts on. We take every Mathlib proof of 8 or more steps traced by LeanDojo, and the goals of seven research formalizations extracted the same way.</li>
+  <li><b>An area for every goal.</b> LLM judges give each goal a two-digit MSC 2020 code, such as 11 Number theory or 46 Functional analysis. We check them on benchmark statements whose area is recorded, and against judges from three other model families.</li>
+  <li><b>Switches against a fair baseline.</b> We count how often the next step's area differs, and compare with the same proof's steps shuffled, and with pairs of steps that are just as similar but further apart, since neighbouring goals share text.</li>
+  <li><b>Across projects and authors.</b> We repeat the count on research projects from Carleson's theorem to the Riemann hypothesis, and compare proofs written by AI systems with proofs written by people.</li>
+</ol>
+<p><a href="method.html">Read the method →</a></p>
+
+<h2>Case studies</h2>
+<p class="lede">Seven research formalizations outside Mathlib, from a one-field control to projects that cross several fields. Every one keeps its areas in runs, to different degrees.</p>
+<div class="cases" id="home-cases"></div>
+
+<h2 id="paper">Paper, code and data</h2>
+<div class="grid2 even">
+  <div>
+    <p>The paper, the analysis code and every number on this site are in the repository. The site's data is exported from the same result files by <code>site_src/build_data.py</code>.</p>
+    <div class="btns">
+      <a class="btn" aria-disabled="true" title="The PDF link appears here with the preprint">Paper (PDF), coming soon</a>
+      <a class="btn" href="https://github.com/pikulsomesh/markov-lean">Code on GitHub</a>
+      
+      <a class="btn" href="questions.html">Questions and answers</a>
+    </div>
+    <p class="meta">AI was used to code and draft the manuscript, and all material was reviewed and authorized by the author.</p>
+  </div>
+  <div>
+    <h3 style="margin-top:0">Cite</h3>
+<pre class="bib">@misc{mohapatra2026leanareas,
+  title  = {Do Lean Proofs Move Between Areas of Mathematics?},
+  author = {Somesh Mohapatra},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://pikulsomesh.github.io/markov-lean/}
+}</pre>
+  </div>
+</div>
+
+<script type="module">
+Site.onNumbers((N) => {
+  Site.json("data/projects/mathlib.json").then((p) => {
+    Site.chord(document.getElementById("home-chord"), p, { size: 520, min: 0.5 });
+    const inPal = (e) => e.steps.every((s) => Site.pal.map[s.area]);
+    const pick = p.examples.find((e) => e.steps.length >= 9 && e.steps.length <= 16 && Site.runs(e.steps).length === 3 && inPal(e) && e.steps.some((s) => s.goal)) || p.examples[0];
+    document.getElementById("home-proof").innerHTML = Site.proofCard(pick);
+  });
+  Site.json("data/projects.json").then((ps) => {
+    const q = N.quoted.cases;
+    const order = ["rh", "navier_stokes", "euler", "sphere_packing", "pnt", "carleson", "pfr"];
+    const pages = { rh: "riemann-hypothesis", navier_stokes: "navier-stokes", euler: "euler", sphere_packing: "sphere-packing", pnt: "pnt", carleson: "carleson", pfr: "pfr" };
+    document.getElementById("home-cases").innerHTML = order.map((s) => {
+      const p = ps.find((x) => x.slug === s); if (!p) return "";
+      const r = q[s] || {}; const v = r.step ? r.step.ratio : r.claude ? r.claude.ratio : null;
+      const who = r.step ? "Step judge" : "Claude judges";
+      return `<a class="case" href="cases/${pages[s]}.html"><div class="who">${p.authorship === "ai" ? "AI-written" : p.authorship === "mixed" ? "Mixed authorship" : "Human-written"}</div>
+        <h3>${p.name}</h3><div class="meta">${Site.esc(p.field)}</div>
+        <div style="margin-top:8px"><span class="r">${v != null ? v.toFixed(2) : "–"}</span> <span class="meta">switch ratio vs shuffle (${who})</span></div></a>`;
+    }).join("");
+  });
+});
+</script>
+
+</main>
+<footer class="site"><div class="in">
+<div>Somesh Mohapatra · Under review · <span>Paper PDF: link coming with the preprint</span> · <a href="https://github.com/pikulsomesh/markov-lean">Code and data on GitHub</a></div>
+<div>AI was used to code and draft the manuscript, and all material was reviewed and authorized by the author.</div>
+<div>Lean proofs shown here come from public repositories under their own licenses; area labels are model judgements, not ground truth. Built from the repository's results by <code>site_src/</code>.</div>
+</div></footer>
+
+</body>
+</html>
