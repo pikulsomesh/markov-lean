@@ -3,6 +3,8 @@
     python -m markov_lean.expert_labels sample     # draw the design (cloud or Mac; writes data/expert/)
     python -m markov_lean.expert_labels serve      # the labelling page on http://127.0.0.1:8765 (Mac)
     python -m markov_lean.expert_labels status     # how many items are labelled
+    python -m markov_lean.expert_labels sample-goal  # the goal-only second pass (data/expert/goal_only/)
+    python -m markov_lean.expert_labels serve --goal # ... and its page; status --goal likewise
 
 Why pairs.  The paper's estimands are about pairs of labelled steps of one proof: the switch rate per
 move (adjacent pairs) and the within-proof matched ratio ``rho_wp`` (adjacent pairs against far pairs,
@@ -58,6 +60,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DIR = Path("data") / "expert"
+GOAL_DIR = DEFAULT_DIR / "goal_only"   # the goal-only second pass (``sample-goal``)
+GOAL_STRATA = ("A1", "F1")             # the pairs where the judges switch area
 DEFAULT_STEPS = "data/pilot3/sample_steps.parquet"
 DEFAULT_LABELS = "data/pilot3/judge_labels.parquet"
 ASSET = Path(__file__).resolve().parent / "assets" / "expert_labeller.html"
@@ -203,6 +207,28 @@ def _clip(x, limit: int = MAX_CHARS) -> str:
     return _truncate(x, limit)
 
 
+def _spread(pids: list[str], seed: int = 0, gap: int = 6) -> list[int]:
+    """A random order of ``range(len(pids))`` where no two positions of one proof are fewer than ``gap``
+    apart, when that can be arranged (otherwise the order with fewest such near pairs)."""
+    rng = random.Random(seed)
+    order = list(range(len(pids)))
+    best = None
+    for _ in range(2000):
+        rng.shuffle(order)
+        last: dict[str, int] = {}
+        bad = 0
+        for pos, i in enumerate(order):
+            pid = pids[i]
+            if pid in last and pos - last[pid] < gap:
+                bad += 1
+            last[pid] = pos
+        if best is None or bad < best[0]:
+            best = (bad, list(order))
+        if bad == 0:
+            break
+    return best[1]
+
+
 def items_for(units: pd.DataFrame, pop: dict, steps_full: pd.DataFrame, seed: int = 0, gap: int = 6) -> list[dict]:
     """One item per distinct step of the sampled pairs, in a random order where no two steps of one proof
     are fewer than ``gap`` positions apart (when that can be arranged)."""
@@ -215,23 +241,7 @@ def items_for(units: pd.DataFrame, pop: dict, steps_full: pd.DataFrame, seed: in
     first = first.rename(columns={"state_before": "statement"})
     info = full[["proof_id", "step", "theorem", "tactic", "state_before"]].drop_duplicates(["proof_id", "step"])
     key = key.merge(info, on=["proof_id", "step"], how="left").merge(first, on="proof_id", how="left")
-    rng = random.Random(seed)
-    order = list(range(len(key)))
-    best = None
-    for _ in range(2000):
-        rng.shuffle(order)
-        pids = key.proof_id.to_numpy()[order]
-        last: dict[str, int] = {}
-        bad = 0
-        for pos, pid in enumerate(pids):
-            if pid in last and pos - last[pid] < gap:
-                bad += 1
-            last[pid] = pos
-        if best is None or bad < best[0]:
-            best = (bad, list(order))
-        if bad == 0:
-            break
-    order = best[1]
+    order = _spread(key.proof_id.tolist(), seed, gap)
     items = []
     for k, i in enumerate(order):
         r = key.iloc[i]
@@ -289,6 +299,36 @@ def sample(steps_path: str = DEFAULT_STEPS, labels_path: str = DEFAULT_LABELS, o
     drawn = ", ".join("{} {} of {:,}".format(h, info[h]["n"], info[h]["N"]) for h in STRATA)
     log(f"{len(units)} pairs ({drawn}), {len(items)} distinct steps to label -> {out}")
     return design
+
+
+# --------------------------------------------------------------------------- goal-only second pass
+
+
+def sample_goal(design_dir: str | Path = DEFAULT_DIR, out: str | Path = GOAL_DIR,
+                strata: tuple[str, ...] = GOAL_STRATA, seed: int = 1, log=print) -> list[dict]:
+    """The second, goal-only pass: every distinct step of the sampled pairs in ``strata`` (by default the
+    pairs where the judges switch area), shown with only the tactic and the goal before it.  No theorem
+    name and no statement, so a label cannot come from the proof's own area; the one-goal judge's
+    ``--view goal`` sees the same.  New item ids (``g001``...) in a new random order, each with the
+    first-pass item it repeats (``source_item``), so the two passes stay separate files."""
+    design_dir, out = Path(design_dir), Path(out)
+    units = pd.read_csv(design_dir / "design.csv", dtype={"item_i": str, "item_j": str, "proof_id": str})
+    first = {it["item"]: it for it in json.loads((design_dir / "items.json").read_text())["items"]}
+    sel = units[units["stratum"].isin(strata)]
+    src = sorted(set(sel["item_i"]) | set(sel["item_j"]))
+    order = _spread([first[i]["proof_id"] for i in src], seed)
+    items = []
+    for k, i in enumerate(order):
+        it = first[src[i]]
+        items.append({"item": f"g{k + 1:03d}", "source_item": it["item"], "proof_id": it["proof_id"],
+                      "step": it["step"], "tactic": it["tactic"], "goal": it["goal"]})
+    out.mkdir(parents=True, exist_ok=True)
+    meta = {"version": 1, "mode": "goal", "seed": seed, "strata": list(strata), "pairs": int(len(sel)),
+            "shown": "tactic and goal before only; no theorem name, no statement; random order",
+            "items": items}
+    (out / "items.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
+    log(f"{len(sel)} pairs in {'/'.join(strata)}, {len(items)} distinct steps to label -> {out / 'items.json'}")
+    return items
 
 
 # --------------------------------------------------------------------------- labels file
@@ -378,7 +418,8 @@ def make_handler(items_path: Path, labels_path: Path):
             if self.path in ("/", "/index.html"):
                 self._send(200, ASSET.read_bytes(), "text/html; charset=utf-8")
             elif self.path == "/api/items":
-                self._json({"items": data["items"], "codes": codes})
+                self._json({"items": data["items"], "codes": codes, "mode": data.get("mode", "full"),
+                            "labels_file": str(labels_path)})
             elif self.path == "/api/labels":
                 with lock:
                     self._json(read_labels(labels_path))
@@ -451,17 +492,31 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--seed", type=int, default=0)
     for h in STRATA:
         s.add_argument(f"--n-{h.lower()}", type=int, default=DEFAULT_N[h], help=f"draws in stratum {h}")
+    g = sub.add_parser("sample-goal", help="write the goal-only second pass (data/expert/goal_only/items.json)")
+    g.add_argument("--design", default=str(DEFAULT_DIR))
+    g.add_argument("--out", default=str(GOAL_DIR))
+    g.add_argument("--strata", default=",".join(GOAL_STRATA), help="comma-separated strata (default A1,F1)")
+    g.add_argument("--seed", type=int, default=1)
     v = sub.add_parser("serve", help="the labelling page on a local port (labels saved to the repo)")
     v.add_argument("--items", default=str(DEFAULT_DIR / "items.json"))
     v.add_argument("--labels-out", default=str(DEFAULT_DIR / "labels.csv"))
     v.add_argument("--port", type=int, default=8765)
     v.add_argument("--no-browser", action="store_true")
+    v.add_argument("--goal", action="store_true", help="the goal-only pass (data/expert/goal_only/)")
     t = sub.add_parser("status", help="how many items are labelled")
     t.add_argument("--items", default=str(DEFAULT_DIR / "items.json"))
     t.add_argument("--labels-out", default=str(DEFAULT_DIR / "labels.csv"))
+    t.add_argument("--goal", action="store_true", help="the goal-only pass (data/expert/goal_only/)")
     a = ap.parse_args(argv)
+    if getattr(a, "goal", False):
+        if a.items == str(DEFAULT_DIR / "items.json"):
+            a.items = str(GOAL_DIR / "items.json")
+        if a.labels_out == str(DEFAULT_DIR / "labels.csv"):
+            a.labels_out = str(GOAL_DIR / "labels.csv")
     if a.cmd == "sample":
         sample(a.steps, a.labels, a.out, {h: getattr(a, f"n_{h.lower()}") for h in STRATA}, a.seed)
+    elif a.cmd == "sample-goal":
+        sample_goal(a.design, a.out, tuple(h.strip() for h in a.strata.split(",") if h.strip()), a.seed)
     elif a.cmd == "serve":
         serve(a.items, a.labels_out, a.port, not a.no_browser)
     else:

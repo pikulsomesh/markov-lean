@@ -6,6 +6,12 @@
 #   scripts/expert_labels.sh status     # how many are done
 #   scripts/expert_labels.sh push       # push data/expert/labels.csv to the expert-labels branch
 #
+# Goal-only second pass (the 96 steps of the pairs where the judges switch area; no theorem, no statement):
+#
+#   scripts/expert_labels.sh goal         # open its page (same address); saves to data/expert/goal_only/labels.csv
+#   scripts/expert_labels.sh goal-status  # how many are done
+#   scripts/expert_labels.sh goal-push    # push it to the expert-labels-goal branch
+#
 # Every answer is saved at once to data/expert/labels.csv, so you can stop and come back any time. The page
 # runs only on this Mac, sends nothing anywhere and uses no API.
 set -euo pipefail
@@ -19,5 +25,10 @@ case "${1:-label}" in
   push)
     "${nokeys[@]}" "$PY" -m markov_lean.expert_labels status
     bash scripts/push_branch.sh expert-labels data/expert/labels.csv ;;
-  *) echo "usage: $0 [label|status|push]" >&2; exit 2 ;;
+  goal) "${nokeys[@]}" "$PY" -m markov_lean.expert_labels serve --goal ;;
+  goal-status) "${nokeys[@]}" "$PY" -m markov_lean.expert_labels status --goal ;;
+  goal-push)
+    "${nokeys[@]}" "$PY" -m markov_lean.expert_labels status --goal
+    bash scripts/push_branch.sh expert-labels-goal data/expert/goal_only/labels.csv ;;
+  *) echo "usage: $0 [label|status|push|goal|goal-status|goal-push]" >&2; exit 2 ;;
 esac
