@@ -359,9 +359,43 @@ def _by_length(ax, st: pd.DataFrame) -> dict:
     return {"series": out, "n_proofs": ns}
 
 
+
+def _home_panel(ax, sim: pd.DataFrame, detours: dict | None = None, max_lag: int = 8) -> dict:
+    """Same area k labelled steps later: observed, a first-order area chain, and the home-and-excursion model."""
+    rows = sim[sim["statistic"].str.startswith("same area at lag")].copy()
+    rows["lag"] = rows["statistic"].str.extract(r"lag (\d+)").astype(int)
+    rows = rows[rows["lag"] <= max_lag].sort_values("lag")
+    k = rows["lag"].to_numpy()
+    out = {"lag": k.tolist()}
+    series = (("observed", "result", "Observed", "-"),
+              ("M0 first-order chain", "baseline", "First-order area chain", "--"),
+              ("M2 home and excursion", "control", "Home-area model", ":"))
+    for col, role, lab, ls in series:
+        c, mk = style.ROLE[role]
+        y = rows[col].to_numpy()
+        lo, hi = rows[f"{col} lo"].to_numpy(), rows[f"{col} hi"].to_numpy()
+        if role == "result":
+            ax.fill_between(k, lo, hi, color=c, alpha=0.18, lw=0)
+        ax.plot(k, y, ls=ls, marker=mk, color=c, ms=4, lw=1.3, label=lab,
+                mfc=c if role == "result" else "white", mew=1.0)
+        out[col] = np.round(y, 4).tolist()
+    ax.set_xlabel("Labelled steps later")
+    ax.set_ylabel("Same area as now")
+    ax.set_xticks(range(1, max_lag + 1))
+    ax.set_ylim(0.2, 0.95)
+    ax.legend(frameon=False, loc="lower left", handlelength=1.8, borderaxespad=0.1, labelspacing=0.25)
+    if detours:
+        o, sh = detours["observed"], detours["shuffle"]
+        ax.text(0.98, 0.98, f"switches that later return\n{o['detour']:.0%} (shuffled {sh['detour']:.0%})",
+                transform=ax.transAxes, ha="right", va="top", fontsize=8, color=style.COLORS["gray_dark"])
+        out["detours"] = {"observed": o, "shuffle": sh}
+    return out
+
+
 # ------------------------------------------------------------------------------------------------ Figure 1
 def fig_area_moves(labels: pd.DataFrame, steps: pd.DataFrame, n_areas: int = 8, top_edges: int = 10,
-                   examples: list[str] | None = None):
+                   examples: list[str] | None = None, home_sim: pd.DataFrame | None = None,
+                   detours: dict | None = None):
     import matplotlib.pyplot as plt
 
     cons = consensus_steps(labels)
@@ -403,7 +437,11 @@ def fig_area_moves(labels: pd.DataFrame, steps: pd.DataFrame, n_areas: int = 8, 
     max_len = max(len(y) for _, y in ex)
     _draw_strips(axA, ex, colors, cell_in=4.2 / (max_len + 0.15))
     hm = _heatmap(axB, mc, areas, cax=cax)
-    net = _network(axC, mc, areas, steps_per_area, top_edges=top_edges)
+    if home_sim is not None:  # panel D: memory of a home area (results/robustness/home_model, area_dynamics)
+        axC.set_position([4.85 / W, 0.42 / H, 1.82 / W, 1.82 / H])
+        net = _home_panel(axC, home_sim, detours)
+    else:
+        net = _network(axC, mc, areas, steps_per_area, top_edges=top_edges)
     bl = _by_length(axD, st)
     axD.text(0.97, 0.05, f"observed / shuffle\n{ratio:.2f} [{lo:.2f}, {hi:.2f}]", transform=axD.transAxes,
              ha="right", va="bottom", fontsize=8, color=style.HERO)
@@ -415,7 +453,8 @@ def fig_area_moves(labels: pd.DataFrame, steps: pd.DataFrame, n_areas: int = 8, 
         "switches_per_move": float(st["switch_rate"].mean()), "shuffle_per_move": float(st["shuffle"].mean()),
         "raw_ratio": [ratio, lo, hi], "share_proofs_with_switch": float((st["switches"] > 0).mean()),
         "areas_shown": areas, "share_steps_in_shown_areas": float(steps_per_area[areas].sum() / len(cons)),
-        "examples": {pid: t for pid, (t, _) in zip(ids, ex)}, "heatmap": hm, "network": net, "by_length": bl,
+        "examples": {pid: t for pid, (t, _) in zip(ids, ex)}, "heatmap": hm,
+        ("home" if home_sim is not None else "network"): net, "by_length": bl,
     }
     fig.meta = meta
     return fig
@@ -936,6 +975,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--checks", default=None, help="grayscale/deuteranopia previews and the numbers JSON")
     ap.add_argument("--pilot", default=str(PILOT_DIR), help="judge_labels.parquet and sample_steps.parquet")
     ap.add_argument("--confound", default="results/review3/confound/summary.json")
+    ap.add_argument("--home-model", default="results/robustness/home_model",
+                    help="Figure 1D: simulation.csv of the home-and-excursion models ('' for the area network)")
+    ap.add_argument("--area-dynamics", default="results/robustness/area_dynamics",
+                    help="Figure 1D: summary.json with the detour shares")
     ap.add_argument("--judge-run", action="append", default=[], metavar="NAME=DIR",
                     help="an ai_cases judge run folder (comparison.csv, ai_cases.json), e.g. Step=results/"
                          "ai_vs_human_nim/step; repeat per judge")
@@ -962,7 +1005,12 @@ def main(argv: list[str] | None = None) -> int:
         if "area_moves" in which:
             steps = pd.read_parquet(Path(a.pilot) / "sample_steps.parquet",
                                     columns=["proof_id", "step", "theorem", "file_path", "tactic"])
-            made += _save(fig_area_moves(labels, steps), out, "fig_area_moves", checks)
+            home = Path(a.home_model) / "simulation.csv" if a.home_model else None
+            dyn = Path(a.area_dynamics) / "summary.json" if a.area_dynamics else None
+            made += _save(fig_area_moves(labels, steps,
+                                         home_sim=pd.read_csv(home) if home and home.exists() else None,
+                                         detours=json.loads(dyn.read_text())["detours"] if dyn and dyn.exists()
+                                         else None), out, "fig_area_moves", checks)
         if "area_matrix" in which:
             made += _save(fig_area_matrix(labels), out, "fig_area_matrix", checks)
     if "coherence" in which:

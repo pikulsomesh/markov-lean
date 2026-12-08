@@ -1,41 +1,35 @@
 \section{Discussion}
 \label{sec:discussion}
 
-Do Lean proofs move between areas of mathematics? Yes: about a third of
-Mathlib proofs of 8 or more tactics do, and the order of their steps adds a
-modest amount of coherence beyond what their goals already share. For machine
-learning, the main consequence is where cross-area knowledge sits. A step's
-goal tends to stay in one area while the lemmas it cites come from several,
-so a prover meets other fields through premise retrieval, not through the
-shape of its goal. Restricting retrieval to the goal's own area loses a cited
-premise on a third of steps, and step-level areas do no better there than the
-area of the theorem's file.
+% DRAFT for the author to rewrite (Dec 8).
+Do Lean proofs move between areas of mathematics? Yes. About a third of
+Mathlib proofs of 8 or more tactics change area under the judges, a share
+that a first expert check suggests is an upper bound, and the moves have a
+shape. A proof keeps a home area and leaves it mostly on short detours, often
+to settle a side condition with a closing tactic, while four in ten switches
+are lasting changes of subject. At matched goal similarity, adjacent steps
+switch area about 5 to 10\% less often than far steps of the same proof, the
+range of the calibrated ratio and of the simulation in
+Appendix~\ref{app:confound-calibration}, while the raw comparison with a
+shuffle suggests 29\%. Most of the apparent coherence of a proof is therefore
+the similarity of consecutive goals; what the order adds is the return home.
 
-At matched goal similarity, adjacent steps switch area about 6 to 17\% less
-often than far steps of the same proof, the range between the calibrated
-ratio and the coarsest matching, while the raw comparison with a shuffle
-suggests 29\%. Most of the apparent coherence of a proof is therefore the
-similarity of consecutive goals. One explanation is that Mathlib states facts
-that join fields as lemmas, so a proof crosses fields by citing a bridge lemma,
-a lemma whose statement joins two fields, while its goal stays where it was. Premise-label noise alone could also put
-the premise ratio near 1, so this reading is open. The most frequent
-cross-area citations are casts, scalar actions and algebra maps rather than
-theorems that join two fields (Appendix~\ref{app:bridge}).
+For machine learning, two consequences follow. The next area is predictable
+from the goal and the home area, well beyond an area chain. A hard filter to
+the step's area is the wrong way to use it: the lemmas a step cites come from
+several areas, only partly through library plumbing, and filtering costs
+retrieval recall, while a soft bonus helps a little on switch steps. Our
+earlier test of area priors inside best-first search, the strategy that
+expands the most promising partial proof first, changed at most two of 244
+miniF2F problems; it reweighted tactic candidates rather than premises, and
+we report it in Appendix~\ref{sec:search}. Using the predicted area to suggest
+lemmas at a likely switch is the natural next test.
 
-Research formalizations move in runs too, to different degrees. For
-authorship, this design cannot tell: with two AI-written projects from one
-system and one field, the project permutation cannot go below
-$p = \resPJClaudeAIHP$, so the answer for AI-written proofs is a maybe. A
-sharper test needs AI-written projects from more than one system and in fields
-that overlap the human ones. The RH project is the one outlier: under the Step
-judge its ratio is closer to 1 than that of any other project. With one
-project and partial labels, we read it as a case to follow rather than an
-effect of mixed authorship.
-
-A label-free model over goal states does not recover areas, although the goal
-embedding carries area signal; coarse-graining into slowly mixing sets loses
-it (Appendix~\ref{app:msm}). Areas therefore have to be read from what a step
-is about, which today takes a judge checked against labels it did not make.
+Research formalizations keep their areas in runs about as Mathlib does, but
+more of their proofs touch several areas. For authorship this design cannot
+tell: with two AI-written projects from one system and one field, the project
+permutation cannot go below $p = \resPJClaudeAIHP$. A sharper test needs
+AI-written projects from more systems and fields.
 
 \paragraph{Limitations.}
 Proof depth is a crude clock: one automation tactic such as \texttt{simp} can
@@ -44,10 +38,9 @@ reflect Mathlib's proof style as much as the mathematics. A judge labels all
 steps of a proof in one call and gives bookkeeping goals the surrounding
 area, which shapes Haiku's runs but not the consensus
 (Section~\ref{sec:switches}). The
-gold set checks whole statements, not single steps inside a library proof,
-and both main judges come from one model family; judges from other families
-enter only if they pass a gold-accuracy and agreement check
-(Appendix~\ref{app:third-judge}). The content-matched ratio
+gold set checks whole statements, the first expert pass is one labeller on
+301 steps who mostly labelled the statement, and both main judges come from
+one model family. The content-matched ratio
 depends on how finely similarity is matched (0.83 with cosine cells, 0.90
 with all three measures), and its permutation test rejects too often for a
 labeller that is a near-deterministic function of the goal, which is why we

@@ -1,0 +1,65 @@
+% DRAFT for the author to rewrite (Dec 8). Every number here is copied from a report in results/ (named in each
+% section) and was computed from existing labels with no API call; the expert pass is the one exception (one author's
+% labels, PR 110).
+
+\section{The research projects under one rule}
+\label{app:projects-like}
+% results/robustness/projects_compare/REPORT.md (PR 113).
+Every number in Table~\ref{tab:projects-like} uses the Claude consensus, tactic steps only, nested tactic blocks
+counted once (the extractor for the research projects records a nested block both as its parent step and as each
+child), and proofs of 8 or more tactics, the threshold the Mathlib sample was drawn with. The Riemann hypothesis
+project has no Claude labels and is left out.
+
+\begin{table}[h]
+  \caption{Mathlib and the research projects under one rule (95\% intervals over proofs). Raw ratio: switch rate over
+  its shuffle expectation (the rate expected when the proof's own labels are shuffled). $\rho_{\mathrm{wp}}$: within-proof
+  matched ratio (adjacent steps against equally similar steps further apart in the same proof). Switching: share of proofs that change area at least once.}
+  \label{tab:projects-like}
+  \centering\small
+  \begin{tabular}{@{}llrrrrr@{}}
+    \toprule
+    Project & Author & Proofs & Raw ratio & $\rho_{\mathrm{wp}}$ & Switching & Detours \\
+    \midrule
+    Mathlib & human & 7{,}578 & 0.71 [0.70, 0.72] & 0.90 [0.87, 0.92] & 36.3\% & 59.6\% \\
+    PNT+ & human & 668 & 0.65 [0.63, 0.68] & 0.91 [0.86, 0.95] & 71.1\% & 61.9\% \\
+    Carleson & human & 855 & 0.63 [0.60, 0.65] & 0.83 [0.80, 0.87] & 69.1\% & 60.9\% \\
+    Sphere packing & human & 221 & 0.71 [0.67, 0.77] & 0.93 [0.85, 1.03] & 67.4\% & 58.2\% \\
+    PFR & human & 352 & 0.66 [0.63, 0.69] & 0.87 [0.83, 0.91] & 80.4\% & 60.8\% \\
+    Navier--Stokes & AI & 529 & 0.69 [0.65, 0.73] & 0.85 [0.78, 0.93] & 48.4\% & 52.0\% \\
+    Euler & AI & 205 & 0.70 [0.63, 0.76] & 0.85 [0.74, 0.97] & 54.6\% & 55.0\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The share of switching proofs grows with length in every corpus, but within tactic-count bins of 8 or more a project
+switches in more proofs than Mathlib in 23 of 24 bins, so the gap is not a length effect. Among proofs of 8 or more
+tactics, 64\% of Mathlib proofs never switch against 20\% to 52\% in the projects. The AI $-$ human difference in the
+raw ratio, projects weighted equally, is $+0.078$ [$+0.050$, $+0.106$] over all lengths and $+0.031$ [$-0.009$,
+$+0.075$] at 8 or more tactics, because the AI-written projects hold many more short proofs and proofs of 1 to 7
+tactics have raw ratios of 0.88 to 0.93. The AI-written projects still switch in fewer proofs ($-20.5$ points [$-25.0$,
+$-15.8$] at 8 or more tactics). Detours are rarer than under the shuffle in all seven corpora.
+
+Known bridges between fields appear as lasting moves where the two-digit codes can see them. In Carleson's theorem the
+pairs of harmonic analysis with measure theory and with real functions rank second and third among lasting moves; in
+PNT+ the pair of number theory and complex functions ranks fourth. Sphere packing's move from Fourier analysis to
+geometry does not show at this granularity: complex functions and number theory carry its modular forms and Fourier
+work.
+
+Figure~\ref{fig:projects} gives the earlier per-judge view: the raw ratio and $\rho_{\mathrm{wp}}$ for each project
+under each judge that passes the check of Appendix~\ref{app:third-judge}. It predates the rule above, so its rows mix
+length filters and are not comparable with Mathlib.
+
+\begin{figure*}[h]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_projects.pdf}
+  \caption{Every research formalization keeps its areas in runs under every judge. (A) Switch rate between adjacent
+  labelled steps over its shuffle expectation (the rate expected when the proof's own labels are shuffled), per project
+  and judge. Carleson, the prime number theorem and beyond
+  (PNT+) and sphere packing are human-written; Navier--Stokes and Euler are AI-written; the Riemann hypothesis
+  project (RH) mixes both and was labelled by the Step judge only. (B) Within-proof matched ratio
+  $\rho_{\mathrm{wp}}$ (adjacent steps against equally similar steps further apart in the same proof). (C) The ratio of A by proof length for each kind of author, all judges pooled. Judges: the
+  Claude consensus (the area both Claude judges give a step) and each judge from another model family that meets the judge check
+  (Appendix~\ref{app:third-judge}). Lines are 95\% bootstrap intervals over proofs; dashed lines at 1. Proof length
+  filters differ by project here; Table~\ref{tab:projects-like} uses one rule.}
+  \label{fig:projects}
+\end{figure*}

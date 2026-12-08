@@ -1,0 +1,127 @@
+% DRAFT for the author to rewrite (Dec 8). Every number here is copied from a report in results/ (named in each
+% section) and was computed from existing labels with no API call; the expert pass is the one exception (one author's
+% labels, PR 110).
+
+\section{How proofs move between areas}
+\label{app:dynamics}
+% results/robustness/area_dynamics/REPORT.md (PR 108) and results/robustness/home_model/REPORT.md (PR 114).
+All numbers in this section use the consensus labels of the 7{,}781 Mathlib proofs with two or more
+consensus-labelled steps: 83{,}269 moves between consecutive labelled steps, of which 9{,}069 (10.9\%) are
+switches. A switch away from area $a$ is a \emph{detour} when the proof later returns to $a$ and a \emph{lasting
+move} when it never does; an \emph{immediate return} is a detour that comes back at the next labelled step. The
+\emph{home area} of a proof is the area of its first labelled step in the descriptive tables, and a hidden state in
+the model of Section~\ref{app:home-model}. Intervals are 95\% bootstrap intervals over proofs; ``shuffle'' puts each
+proof's own areas in random order.
+
+\paragraph{Detours, dwell and return.}
+Table~\ref{tab:detours} gives the kinds of switch. Of the 2{,}791 proofs that switch, 60.5\% end in a different area
+from the one they start in. The chance of leaving an area falls with the time already spent in it, from 0.24 after
+one labelled step to 0.04 after ten, against 0.41 and 0.02 under the shuffle, so a proof that has settled in an area
+tends to stay. The chance of returning to the first area falls from 0.36 one step after leaving it to 0.29, 0.21,
+0.19 and 0.11 after two, three, four and five or more steps away (4{,}220 to 997 proofs at risk).
+
+\begin{table}[h]
+  \caption{Kinds of switch in Mathlib, observed and under a shuffle of each proof's own areas.}
+  \label{tab:detours}
+  \centering\small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Kind of switch & Observed [95\% CI] & Shuffle \\
+    \midrule
+    Detour (the proof later returns) & 59.6\% [58.6, 60.6] & 73.5\% \\
+    \quad immediate return & 25.8\% [24.9, 26.7] & 39.6\% \\
+    \quad later return & 33.8\% & 33.9\% \\
+    Lasting move (never returns) & 40.4\% [39.4, 41.4] & 26.5\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Memory.} A first-order area chain is a Markov chain on areas: the next area depends only on the current
+one, with one transition matrix $T$ pooled over proofs. A Chapman--Kolmogorov test checks whether $k$ steps of the
+data match $T^k$: if proofs followed the chain, the share of steps in the same area as the step $k$ labelled steps
+earlier would be the one $T^k$ gives. Table~\ref{tab:ck} compares the two. The observed share decays far more slowly, so
+proofs remember more than their current area. The gap holds for labels on which both judges report a confidence of at
+least 0.7 (0.969 observed against 0.886 predicted at lag 6, 4{,}995 proofs) and for Haiku alone (0.680 against
+0.331) and Sonnet alone (0.708 against 0.376). This memory also explains why the label-free Markov state model of
+Appendix~\ref{app:msm} found single proofs as its slowest sets: each proof has its own home.
+
+\begin{table}[h]
+  \caption{Share of labelled steps in the same area as the step $k$ labelled steps earlier.}
+  \label{tab:ck}
+  \centering\small
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    $k$ & 2 & 3 & 4 & 6 \\
+    \midrule
+    Observed & 0.855 & 0.842 & 0.832 & 0.819 \\
+    First-order chain & 0.799 & 0.724 & 0.660 & 0.559 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Direction and tactics.} Among area pairs with at least 50 moves either way, three run clearly one way after
+the Benjamini--Hochberg correction for the number of pairs ($q < 0.05$): measure and integration to real functions (503
+moves against 385), functional analysis to real functions (193 against 130) and probability to measure and
+integration (187 against 126). The tactic that carries a move predicts whether it switches. Against a base switch
+rate of 10.9\%, the rate is 17\% to 27\% for \texttt{exact}, \texttt{filter\_upwards}, \texttt{simpa},
+\texttt{positivity}, \texttt{linarith}, \texttt{convert}, \texttt{ring} and \texttt{norm\_num}, and 3\% to 5\% for
+\texttt{intro}, \texttt{rintro}, \texttt{constructor}, \texttt{by\_cases}, \texttt{ext} and \texttt{use}; areas
+change when a step closes a side goal or applies a lemma, not during setup.
+
+\paragraph{Next-area prediction.} Table~\ref{tab:next-area} scores models of the next area with five folds grouped by
+Mathlib file, so no file is in both the training and the test fold. Log loss is the average of minus the log
+probability given to the area that came next. Destination accuracy, for switches only, ranks the true destination
+among the areas other than the current one. The switch AUROC is the chance that a random switching move gets a higher
+switch probability than a random staying move. The goal-text model is a logistic regression on term frequency times
+inverse document frequency (TF-IDF) features of the goal's identifiers, with the current and home areas as further
+features. 59.6\% of switch destinations are areas the proof has already visited.
+
+\begin{table}[h]
+  \caption{Predicting the next area, held out by Mathlib file. ``New area'': destinations the proof has not visited.}
+  \label{tab:next-area}
+  \centering\small
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Model & Log loss & Switch AUROC & Dest.\ top-1 & Dest.\ top-3 & Top-3, new area \\
+    \midrule
+    Most common area & 2.878 & -- & 0.148 & 0.372 & 0.321 \\
+    First-order chain & 0.575 & 0.671 & 0.307 & 0.607 & 0.594 \\
+    Second-order chain & 0.526 & 0.742 & 0.454 & 0.686 & 0.590 \\
+    First-order chain, return-home boost & 0.533 & 0.760 & 0.500 & 0.732 & 0.588 \\
+    Home-and-excursion model (M2) & 0.459 & 0.778 & 0.552 & 0.793 & -- \\
+    Goal text, current and home area & -- & 0.770$^{*}$ & 0.597 & 0.838 & 0.754 \\
+    \bottomrule
+  \end{tabular}\\[2pt]
+  {\footnotesize The M2 row comes from the evaluation of Appendix~\ref{app:home-model}, where the second-order chain scores 0.527.\\ $^{*}$ A separate goal-text model of whether the next step switches, with the area and the time spent in it.}
+\end{table}
+
+\subsection{A home-and-excursion model}
+\label{app:home-model}
+The model (M2) gives each proof a hidden home area. When the current area is the home, the proof is at home;
+otherwise it is on an excursion. The chance of leaving home depends on how long the proof has been at home in this
+run, and the chances of returning, staying or moving to another area on an excursion depend on how long it has been
+away, one chance for each length from 1 to 10 steps (a semi-Markov model with discrete hazards). The excursion area
+depends on the home. A switch to a non-home area can instead be a lasting move that makes the destination the new
+home. The first home has a prior from the proof's Mathlib folder and its first labelled step. The model is fitted by
+expectation--maximisation over every possible history of homes. M3 is the same model with constant chances, a plain
+hidden Markov model.
+
+Held out by file, M2 lowers the log loss of the next area by 0.116 [0.111, 0.122] against the first-order chain and by
+0.068 [0.063, 0.074] against the second-order chain, and raises destination top-1 accuracy by 0.254 and 0.102 (paired
+bootstrap over proofs). Constant hazards (M3) cost 0.010 in log loss and 0.033 in switch AUROC, so the time spent in
+an area matters. Simulated forward with the observed proof lengths, M2 reproduces the same-area curve (0.799 against
+0.819 observed at lag 6) and the dwell hazards (Figure~\ref{fig:home-model}). It gives 42\% detours where the data give
+60\%: it reproduces detours that leave the first area (68\% against 64\%) but not those that leave a second area
+(14\% against 54\%), so proofs also return to areas other than their home. Its excursions last a median of two steps.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_home_model.pdf}
+  \caption{A model with a home area per proof reproduces how Mathlib proofs stay in and return to areas, and area
+  chains do not. Observed (95\% bootstrap band over proofs) against simulations of the first- and second-order area
+  chains and the home-and-excursion model, each run 20 times with the observed proof lengths. (A) Share of steps in
+  the same area as the step $k$ labelled steps earlier. (B) Chance of leaving the current area after $d$ steps in
+  it. (C) Chance of returning to the first area after $d$ steps away. (D) Share of switches that are detours, overall,
+  for switches that leave the first area and for those that leave another area, and immediate returns.}
+  \label{fig:home-model}
+\end{figure}

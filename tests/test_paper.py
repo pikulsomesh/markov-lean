@@ -872,3 +872,19 @@ def test_discover_prefers_largest_search_budget(tmp_path):
         (d / "summary.jsonl").write_text(json.dumps({"proof_id": "x", "solved": False,
                                                      "max_expansions": budget}) + "\n")
     assert discover(tmp_path).search == tmp_path / "b_big"
+
+
+def test_appendix_toc_is_current(tmp_path, monkeypatch):
+    """paper/sections/appendix_toc.tex matches what paper/tools/appendix_toc.py writes."""
+    import importlib.util
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("appendix_toc", root / "paper" / "tools" / "appendix_toc.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    committed = mod.OUT.read_text()
+    out = tmp_path / "appendix_toc.tex"
+    monkeypatch.setattr(mod, "OUT", out)
+    mod.main()
+    assert out.read_text() == committed, "run: python paper/tools/appendix_toc.py"
