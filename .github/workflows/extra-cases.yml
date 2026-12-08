@@ -155,6 +155,24 @@ jobs:
             n=$(ls "$out/raw" | grep -c '\.jsonl$' || true)
             echo "$c: $n module files"
             if [ "$n" = 0 ]; then echo "::warning title=$c::no extracted module"; rm -rf "$out"; continue; fi
+            ex="configs/provenance/$c.exclude.txt"
+            if [ -f "$ex" ]; then
+              python - "$ex" "$out/raw" "counts/$c.provenance.json" <<'EOF'
+          import glob, json, sys
+          ex, raw, rep = sys.argv[1:]
+          drop = {l.strip() for l in open(ex) if l.strip() and not l.startswith("#")}
+          kept, dropped = set(), set()
+          for f in glob.glob(f"{raw}/*.jsonl"):
+              rows = [json.loads(l) for l in open(f) if l.strip()]
+              keep = [r for r in rows if r["theorem"] not in drop]
+              kept |= {r["theorem"] for r in keep}; dropped |= {r["theorem"] for r in rows} - kept
+              with open(f, "w") as h:
+                  h.writelines(json.dumps(r) + "\n" for r in keep)
+          json.dump({"exclude_list": ex, "theorems_kept": len(kept), "theorems_dropped": len(dropped)},
+                    open(rep, "w"), indent=1)
+          print(f"provenance filter: kept {len(kept)} theorems, dropped {len(dropped)} human-origin")
+          EOF
+            fi
             python -m markov_lean.case_study convert --config "configs/cases/$c.yaml" --raw "$out/raw" --out "$out"
             python scripts/export_case_csv.py --case "$c" --out "$out"
             python - "$c" "$out" <<'EOF'
