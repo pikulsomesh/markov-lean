@@ -25,6 +25,13 @@
 % The ICML template loads hyperref before the style. For a build without
 % hyperref, drop this line and use \usepackage[nohyperref]{icml2027} below.
 \usepackage{hyperref}
+% Anonymous build: no dates or included-file paths in the PDF, no author.
+\ifanonymous
+  \pdfinfoomitdate=1
+  \pdftrailerid{}
+  \pdfsuppressptexinfo=-1
+  \hypersetup{pdfauthor={Anonymous Authors}}
+\fi
 
 \ificmlstyle
   % Needed by the template's algorithm package when hyperref is loaded.
@@ -35,7 +42,9 @@
     \ifanonymous
     \usepackage{icml2027}
   \else
+    % named-build-only: begin
     \usepackage[preprint]{icml2027}
+    % named-build-only: end
   \fi
 \else
   \usepackage[margin=1in]{geometry}
@@ -43,12 +52,7 @@
 \fi
 
 \input{macros}
-% Code and results: an anonymous mirror for review, the repository for arXiv.
-\ifanonymous
-  \newcommand{\codeurl}{\url{https://anonymous.4open.science/r/markov-lean-ANON}}
-\else
-  \newcommand{\codeurl}{\url{https://github.com/pikulsomesh/markov-lean}}
-\fi
+\input{links}
 \input{results}
 
 \newcommand{\papertitle}{Do Lean Proofs Move Between Areas of Mathematics?}
@@ -69,12 +73,14 @@
       \icmlaffiliation{anon}{Anonymous Institution}
       \icmlcorrespondingauthor{Anonymous Authors}{anon.email@example.com}
     \else
+      % named-build-only: begin
       \begin{icmlauthorlist}
         \icmlauthor{Somesh Mohapatra}{ind}
       \end{icmlauthorlist}
       \icmlaffiliation{ind}{Independent researcher}
       % Put the correspondence e-mail here before the arXiv release.
       \icmlcorrespondingauthor{Somesh Mohapatra}{e-mail for the camera-ready}
+      % named-build-only: end
     \fi
     \icmlkeywords{theorem proving, Lean, Markov state models, proof search}
     \vskip 0.3in
@@ -83,7 +89,10 @@
 \else
   \title{\papertitle}
     \ifanonymous\author{Anonymous Authors}\else
-    \author{Somesh Mohapatra\\Independent researcher}\fi
+    % named-build-only: begin
+    \author{Somesh Mohapatra\\Independent researcher}
+    % named-build-only: end
+    \fi
   \date{Draft, \today}
   \maketitle
 \fi

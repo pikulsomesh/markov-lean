@@ -176,7 +176,7 @@ bash scripts/thursday.sh
 
 ## Figures
 
-Both figures use the shared style in `src/markov_lean/style.py` (atlas-figures guide, shared with the goal-similarity figures): drawn at ICML print
+Both figures use the shared style in `src/markov_lean/style.py` (shared with the goal-similarity figures): drawn at ICML print
 width (6.75 in), 9 pt ticks and 11 pt labels, TrueType fonts embedded, red for the result and blue for the
 contrast with a second cue for every color (AI-written ▲, human-written ●, mixed ■ dashed; step-level
 filled, proof-level hollow), bold panel letters A, B, C.
