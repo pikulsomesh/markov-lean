@@ -1,6 +1,16 @@
 \section{Reproducibility}
 \label{app:repro}
 
+\begin{table}[t]
+  \caption{Data. Proof counts are after filtering to at least 8 steps;
+  benchmark sets contribute statements only.}
+  \label{tab:data}
+  \centering\small
+  \setlength{\tabcolsep}{5pt}
+  \resultstable{table_data}
+\end{table}
+
+
 All settings are in the code's configuration files: \texttt{configs/pilot.yaml}
 for the data filter and the Markov state model, \texttt{configs/judge.yaml}
 for the judge models and prompt limits, \texttt{configs/search.yaml} for the
@@ -15,7 +25,7 @@ Anthropic Message Batches API, and the judges from other families through
 hosted inference endpoints. Every table, figure and number in the paper is
 written by one command from the saved results, so a number in the text
 cannot drift from its source. The code, configurations and result tables
-are in the supplementary material, released without the author's name.
+are in the supplementary material, released anonymously.
 
 \section{Model checks}
 \label{app:checks}
@@ -51,19 +61,34 @@ judges' consensus areas.
 
 \begin{figure*}[t]
   \centering
-  \maybefigure{implied_timescales}{\columnwidth}\hfill
-  \maybefigure{transition_matrix}{\columnwidth}
+  \lettered{A}{implied_timescales}\hfill
+  \lettered{B}{transition_matrix}
   \caption{The slow timescales do not settle with the lag, and one macrostate
-  takes almost every step. Left: implied timescales against the lag $\lag$,
+  takes almost every step. (A) Implied timescales against the lag $\lag$,
   both in proof steps; bands are bootstrap intervals over proofs, and the gray
-  region marks processes faster than the lag. Right: transition matrix
+  region marks processes faster than the lag. (B) Transition matrix
   between the \resNumMacrostates{} macrostates at lag \resLag.}
   \label{fig:its}
 \end{figure*}
 
+\begin{figure*}[t]
+  \centering
+  \lettered{A}{judge_confusion}\hfill
+  \lettered{B}{area_network}
+  \caption{The label-free macrostates do not track areas, and the moves
+  between areas concentrate in a few pairs. (A) Macrostates (rows) against
+  the judges' consensus MSC code (columns), row-normalized; NMI $=$
+  \resMacroNMI. (B) The \resNetFlows{} largest flows between the
+  \resNetAreas{} areas with the most area changes within proofs, covering
+  \resNetCoverage\% of area changes; the number on each arrow, and its width
+  and opacity, give the probability that a proof leaving the source area moves
+  next to the target, and node area is proportional to the number of steps.}
+  \label{fig:areas}
+\end{figure*}
+
 \begin{figure}[t]
   \centering
-  \maybefigure{chapman_kolmogorov_diagonal}{\columnwidth}
+  \maybefigure{chapman_kolmogorov_diagonal}{3.25in}
   \caption{Chapman--Kolmogorov test, probability of staying in each
   macrostate. Lines show the model's prediction $\T(\lag)^k$; points show
   $\T(k\lag)$ estimated directly from the data, with bootstrap error bars.}
@@ -83,27 +108,55 @@ judges' consensus areas.
 \section{Area switching}
 \label{app:area-chord}
 
-Figure~\ref{fig:switches} draws each statistic of Table~\ref{tab:switches}
-against its nulls, and Figure~\ref{fig:area-chord} shows which areas the
-switches connect.
+Table~\ref{tab:switches} gives every switch statistic with its nulls,
+Figure~\ref{fig:switches} draws each of them against its nulls, and
+Figure~\ref{fig:area-chord} shows which areas the switches connect.
+
+\begin{table*}[t]
+  \caption{Within-proof area switching, each proof weighted equally.
+  Observed values carry 95\% bootstrap intervals over proofs; each null gives
+  its mean, with the two-sided permutation $p$ in parentheses. A switch is a
+  change of area between consecutive labelled steps; switches per move divide
+  a proof's switches by its length minus one; dwell is the number of steps
+  spent in one area before a switch. The shuffle null reorders each proof's
+  own areas, so it fixes the share of proofs with a switch and the share of
+  steps off the proof's main area; the Markov null draws from a first-order
+  chain fit per Mathlib folder and started at the proof's first area; the
+  folder pool deals each folder's areas out to its proofs at random; the noise
+  floor keeps each proof in its main area and moves each step to another
+  area with a probability set by the two judges' step agreement for judge
+  rows and by the mean share of a step's premises outside its main area for
+  premise rows; macrostate rows have no such rate. Premise rows label a step by
+  the Mathlib folders of the lemmas it cites, mapped to MSC classes, and use
+  train proofs with at least \resSwitchPremiseMinSteps{} tactic steps
+  (\resSwitchPremiseCoverage\% of LeanDojo steps get such a label). Judge rows
+  cover \resSwitchJudgeProofs{} proofs, macrostate rows
+  \resSwitchMacroProofs{} and premise rows \resSwitchPremiseProofs{}
+  proofs with at least two labelled steps.}
+  \label{tab:switches}
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \resultstable{table_switches}
+\end{table*}
+
 
 \begin{figure*}[t]
   \centering
   \maybefigure{switches}{\textwidth}
   \caption{Judge areas switch less often than every null, and premise areas
-  about as often as a shuffle. Top: each statistic of Table~\ref{tab:switches},
+  about as often as a shuffle. (A--D) Each statistic of Table~\ref{tab:switches},
   observed (points, 95\% bootstrap intervals over proofs) and the mean under
-  each null (bars). Bottom left, one panel per area source: the distribution
+  each null (bars). (E, F) One panel per area source: the distribution
   of dwell, the steps a proof stays in one area, observed and under each null,
   on a log scale; runs at the ends of a proof are censored, under the nulls as
-  well. Bottom right: switches per move by proof length, observed and under
+  well. (G) Switches per move by proof length, observed and under
   the shuffle null.}
   \label{fig:switches}
 \end{figure*}
 
 \begin{figure}[t]
   \centering
-  \maybefigure{area_chord}{\columnwidth}
+  \maybefigure{area_chord}{3.25in}
   \caption{Moves between areas within proofs, as a directed chord diagram.
   The \resChordAreas{} busiest areas have their own arc and the rest are
   pooled as Other; the ribbons cover \resChordCoverage\% of area changes
@@ -117,6 +170,17 @@ switches connect.
 
 \section{Search details}
 \label{app:search}
+
+\begin{table}[t]
+  \caption{Problems solved (\%) on the miniF2F test set under the same budget,
+  \resSearchSeeds{} seed. Area priors mix their scores with the language
+  model at $\lambda = 0.3$; random scores keeps the mixing rule and weight
+  with random scores in place of the area scores.}
+  \label{tab:search}
+  \centering\small
+  \resultstable{table_search}
+\end{table}
+
 
 Algorithm~\ref{alg:search} gives the search loop. The code also has two
 further factors for the target, a count of visits to each area and a term

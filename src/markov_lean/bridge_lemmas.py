@@ -821,32 +821,31 @@ def run(premise: str | Path = DEFAULT_PREMISE, labels: str | Path = DEFAULT_LABE
 
 
 def draw_figure(curves: dict, variants: dict):
-    """(a) Share of citations carried by the top lemmas (``curves``: the strict variant in ``run``), cross-area
-    against same-area and the thinning null; (b) steps losing a cited premise under area-restricted retrieval, by
+    """(A) Share of citations carried by the top lemmas (``curves``: the strict variant in ``run``), cross-area
+    against same-area and the thinning null; (B) steps losing a cited premise under area-restricted retrieval, by
     the number k of neighbouring areas allowed."""
-    import matplotlib
     import matplotlib.pyplot as plt
 
-    from .figures import CATEGORICAL, COLUMN_WIDTH, OTHER, paper_rc
+    from . import style
+    from .figures import CATEGORICAL, COLUMN_WIDTH, panel_letters
 
-    with matplotlib.rc_context(paper_rc()):
-        fig, axes = plt.subplots(1, 2, figsize=(COLUMN_WIDTH, 1.75), layout="constrained")
+    with style.context():
+        fig, axes = plt.subplots(1, 2, figsize=(COLUMN_WIDTH, 2.75), layout="constrained")
         ax = axes[0]
         for key, lab, col, ls in (("cross", "Cross-area", CATEGORICAL[1], "-"),
-                                  ("within", "Same-area", CATEGORICAL[0], "-"),
-                                  ("null", "Cross, null", OTHER, "--")):
+                                  ("within", "Same-area", CATEGORICAL[0], "-."),
+                                  ("null", "Cross, null", style.COLORS["gray"], "--")):
             if key in curves:
                 d = curves[key]
-                ax.plot(d["top_lemmas"], d["share"], color=col, ls=ls, lw=1.2, label=lab)
+                ax.plot(d["top_lemmas"], d["share"], color=col, ls=ls, lw=1.3, label=lab)
         ax.set_xscale("log")
         ax.set_xlim(1e-3, 1)
-        ax.set_xticks([1e-3, 1e-2, 1e-1, 1], ["0.1%", "1%", "10%", "100%"])
+        ax.set_xticks([1e-3, 1e-2, 1e-1, 1], ["0.1", "1", "10", "100"])
         ax.set_yticks([0, 0.5, 1], ["0", "50%", "100%"])
         ax.set_ylim(0, 1.02)
-        ax.set_xlabel("Top lemmas")
-        ax.set_ylabel("Share of citations")
-        ax.legend(frameon=False, loc="upper left", handlelength=1.4, borderaxespad=0.0, labelspacing=0.25)
-        ax.text(-0.3, 1.04, "a", transform=ax.transAxes, fontweight="bold", va="bottom", ha="right")
+        ax.set_xlabel("Top lemmas (%)")
+        ax.set_ylabel("Citation share")
+
         ax = axes[1]
         series = [("main", "goal", "Goal, all tiers", CATEGORICAL[1], "-", "o"),
                   ("strict", "goal", "Goal, strict", CATEGORICAL[1], "--", "s"),
@@ -859,30 +858,29 @@ def draw_figure(curves: dict, variants: dict):
             e = [x["share_steps_losing_premise"] for _, x in items]
             y = np.array([x["est"] for x in e])
             lo, hi = np.array([x["lo"] for x in e]), np.array([x["hi"] for x in e])
-            ax.errorbar(ks, y, yerr=[y - lo, hi - y], color=col, ls=ls, marker=mk, ms=3, lw=1.0, capsize=1.5,
+            ax.errorbar(ks, y, yerr=[y - lo, hi - y], color=col, ls=ls, marker=mk, ms=3.5, lw=1.2, capsize=0,
                         label=lab)
         ax.set_xticks(range(4))
-        ax.set_xlabel("Areas added, $k$")
-        ax.set_ylabel("Steps losing a premise")
+        ax.set_xlabel("Areas added, $k$", loc="right")
+        ax.set_ylabel("Steps losing\na premise")
         ax.set_ylim(0, 0.62)
         ax.set_yticks([0, 0.2, 0.4, 0.6], ["0", "20%", "40%", "60%"])
-        ax.legend(frameon=False, loc="upper right", handlelength=1.8, borderaxespad=0.0, labelspacing=0.25)
-        ax.text(-0.3, 1.04, "b", transform=ax.transAxes, fontweight="bold", va="bottom", ha="right")
+        # a legend under each panel (the colours mean different things in A and B)
+        for k, where in enumerate(("outside lower left", "outside lower right")):
+            fig.legend(*axes[k].get_legend_handles_labels(), loc=where, frameon=False, handlelength=2.2,
+                       labelspacing=0.25, handletextpad=0.4)
+        panel_letters(fig, axes)
     return fig
 
 
 def _save(fig, stem: Path, figures_dir: str | Path | None) -> list[Path]:
-    import matplotlib
     import matplotlib.pyplot as plt
 
-    from .figures import paper_rc, save_pdf
+    from . import style
 
-    paths = [save_pdf(fig, stem.with_suffix(".pdf"))]
-    with matplotlib.rc_context(paper_rc()):
-        fig.savefig(stem.with_suffix(".png"), dpi=300)
-    paths.append(stem.with_suffix(".png"))
+    paths = style.save(fig, stem)
     if figures_dir is not None:
-        paths.append(save_pdf(fig, Path(figures_dir) / f"{stem.name}.pdf"))
+        paths += style.save(fig, Path(figures_dir) / stem.name, png=False)
     plt.close(fig)
     return paths
 

@@ -35,32 +35,26 @@ from typing import Iterable, Sequence
 import numpy as np
 import pandas as pd
 
-# Validated categorical order, light surface (dataviz reference palette).
-CATEGORICAL = (
-    "#257de0",  # blue
-    "#f47230",  # orange
-    "#00b894",  # aqua
-    "#f2a600",  # yellow
-    "#ee7fac",  # magenta
-    "#008a17",  # green
-    "#6a4ce2",  # violet
-    "#ec4647",  # red
-)
-OTHER = "#9c9c9c"
+# Atlas palette from the shared style module (deep red hero, blue contrast, grays for context).
+from .style import COLORS as _ATLAS, PALETTE as _PALETTE, SANS_SERIF as _SANS, TICK_PT as _TICK, LABEL_PT as _LABEL
+
+CATEGORICAL = tuple(_PALETTE)
+# second cues that go with the categorical colours (grayscale and colour-blind readers)
+MARKERS = ("o", "s", "D", "^", "v", "P", "X", "*")
+HATCHES = ("", "////", "....", "xxxx", "\\\\\\\\", "++++")
+OTHER = _ATLAS["gray_light"]
 TEXT = "#191919"
-TEXT_SECONDARY = "#666666"
-GRID = "#e5e5e5"
-# One-hue blue ramp, light to dark, for heatmaps.
-BLUE_RAMP = ("#f4f8fe", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e")
-# Arial first; the rest are metric-compatible or close stand-ins for machines without it.
-SANS_SERIF = ("Arial", "Helvetica", "Liberation Sans", "Nimbus Sans", "DejaVu Sans")
+TEXT_SECONDARY = _ATLAS["gray_dark"]
+GRID = _ATLAS["gray_bg"]
+# Sequential ramp for heatmaps: atlas gray_bg -> red_light -> red -> red_dark.
+BLUE_RAMP = (_ATLAS["gray_bg"], _ATLAS["red_light"], _ATLAS["red"], _ATLAS["red_dark"])
+SANS_SERIF = tuple(_SANS)
 # ICML 2027 two-column layout, inches.
 COLUMN_WIDTH = 3.25
 TEXT_WIDTH = 6.75
-# Printed text sizes in points: labels, titles and legend titles at BASE_PT,
-# tick labels, legends and annotations at SMALL_PT (the floor for printed text).
-BASE_PT = 8.0
-SMALL_PT = 7.0
+# Printed text sizes in points (atlas guide): axis labels at BASE_PT, ticks, legends and annotations at SMALL_PT.
+BASE_PT = float(_LABEL)
+SMALL_PT = float(_TICK)
 
 __all__ = [
     "CATEGORICAL",
@@ -82,6 +76,7 @@ __all__ = [
     "area_network",
     "search_ablation",
     "search_paired",
+    "panel_letters",
     "save_pdf",
     "save_all",
 ]
@@ -198,6 +193,14 @@ def _area_label(a, area_names: dict | None = None) -> str:
     return short_title(a)
 
 
+def _flow_label(a, area_names: dict | None = None, width: int = 15) -> str:
+    """:func:`_area_label` broken into lines of at most ``width`` characters (flow plots at column width)."""
+    import textwrap
+
+    text = _area_label(a, area_names)
+    return "\n".join(textwrap.wrap(text, width)) or text
+
+
 def _natural_key(x) -> list:
     import re
 
@@ -207,7 +210,7 @@ def _natural_key(x) -> list:
 def _blue_cmap():
     from matplotlib.colors import LinearSegmentedColormap
 
-    return LinearSegmentedColormap.from_list("ml_blue", BLUE_RAMP)
+    return LinearSegmentedColormap.from_list("atlas_seq", BLUE_RAMP)
 
 
 def _style_colorbar(ax) -> None:
@@ -292,7 +295,7 @@ def implied_timescales(
     *,
     lag_unit: str = "proof steps",
     ax=None,
-    figsize=(COLUMN_WIDTH, 2.2),
+    figsize=(COLUMN_WIDTH, 2.4),
 ):
     """Implied timescales against lag time.
 
@@ -326,16 +329,17 @@ def implied_timescales(
         for k in range(n):
             ax.fill_between(lags, lo[:, k], hi[:, k], color=color_for(k), alpha=0.18, lw=0)
     sns.lineplot(
-        data=long, x="lag", y="timescale", hue="process", hue_order=names,
+        data=long, x="lag", y="timescale", hue="process", hue_order=names, style="process", style_order=names,
         palette={nm: color_for(k) for k, nm in enumerate(names)},
-        marker="o", markersize=3.5, markeredgewidth=0, linewidth=1.5, ax=ax, legend=n > 1,
+        markers={nm: MARKERS[k % len(MARKERS)] for k, nm in enumerate(names)}, dashes=False,
+        markersize=4, markeredgewidth=0, linewidth=1.5, ax=ax, legend=n > 1,
     )
     ax.set_yscale("log")
     positive = ts[np.isfinite(ts) & (ts > 0)]
     if positive.size:
         ax.set_ylim(min(lags.min(), positive.min()) * 0.7, positive.max() * 1.5)
     ax.set_xlabel(f"lag $\\tau$ ({lag_unit})")
-    ax.set_ylabel(f"implied timescale ({lag_unit})")
+    ax.set_ylabel("implied timescale" if len(lag_unit) > 6 else f"implied timescale ({lag_unit})")
     ax.grid(axis="y")
     if n > 1:  # above the plot, where it cannot sit on a line; at most 6 per row so 7 pt fits the column
         ax.legend(title=None, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=min(n, 6),
@@ -446,7 +450,7 @@ def chapman_kolmogorov_diagonal(
             ax.set_visible(False)
             continue
         _ck_panel(ax, lags, pred, est, err, k, k)
-        ax.set_title(f"{labels[k]}$\\to${labels[k]}", fontsize=SMALL_PT, pad=2)
+        ax.set_title(labels[k], fontsize=SMALL_PT, pad=2)   # the y label says these are stays
     fig.supxlabel(f"lag $k\\tau$ ({lag_unit})")
     fig.supylabel("P(stay)")
     handles, names = axes[0, 0].get_legend_handles_labels()
@@ -488,6 +492,8 @@ def transition_heatmap(
     )
     ax.tick_params(length=0)
     ax.set_yticklabels(ax.get_yticklabels(), rotation=0)
+    if m > 8:  # 9 pt labels such as "M10" would touch side by side
+        ax.set_xticklabels(ax.get_xticklabels(), rotation=90)
     _style_colorbar(ax)
     return fig
 
@@ -499,7 +505,6 @@ def judge_cluster_confusion(
     *,
     normalize: str | None = "row",
     annotate: bool | None = None,
-    show_nmi: bool = False,
     cluster_name: str = "macrostate",
     judge_name: str = "judge MSC",
     area_names: dict | None = None,
@@ -509,8 +514,7 @@ def judge_cluster_confusion(
     """Contingency of macrostates (rows) against judge MSC codes (columns).
 
     The NMI between the two labelings is attached as ``fig.nmi`` for the
-    caption; ``show_nmi=True`` also writes it above the plot (for slides and
-    drafts, since ICML wants no titles inside figures).
+    caption (the figure draws no title).
 
     ``normalize`` is ``"row"`` (each macrostate sums to 1), ``"all"`` or
     ``None`` (raw counts). Pass the ``macrostate`` column of ``assignments``
@@ -554,8 +558,6 @@ def judge_cluster_confusion(
     ax.set_xticklabels(ax.get_xticklabels(), rotation=90)
     ax.set_xlabel(judge_name)
     ax.set_ylabel(cluster_name)
-    if show_nmi:
-        ax.set_title(f"NMI = {score:.2f}", loc="left")
     ax.tick_params(length=0)
     ax.set_yticklabels(ax.get_yticklabels(), rotation=0)
     _style_colorbar(ax)
@@ -570,7 +572,6 @@ def area_flow(
     top: int | None = 12,
     area_names: dict | None = None,
     gap: float = 0.02,
-    show_summary: bool = False,
     ax=None,
     figsize=(COLUMN_WIDTH, 2.8),
 ):
@@ -579,9 +580,8 @@ def area_flow(
     ``transitions`` has columns ``from_area``, ``to_area``, ``count`` (see
     :func:`area_transitions`). Only the ``top`` largest flows are drawn. For
     the caption, ``fig.flows_shown``, ``fig.moves_shown`` and ``fig.moves_total``
-    say how much of the table that covers; ``show_summary=True`` also writes it
-    above the plot. Band color follows the source area. Areas that are MSC
-    codes are labelled "code short name" (:func:`markov_lean.msc.short_title`);
+    say how much of the table that covers (the figure draws no title). Band
+    color follows the source area. Areas that are MSC codes are labelled "code short name" (:func:`markov_lean.msc.short_title`);
     ``area_names`` (area -> label) overrides that, and other labels such as
     macrostates are left as they are.
     seaborn has no flow plot, so this one is drawn with matplotlib patches in
@@ -623,10 +623,12 @@ def area_flow(
     xl, xr, w = 0.0, 1.0, 0.05
     for a, (b, t, _) in left.items():
         ax.add_patch(Rectangle((xl - w, b), w, t - b, color=color[a], lw=0))
-        ax.text(xl - w - 0.02, (b + t) / 2, _area_label(a, area_names), ha="right", va="center", fontsize=SMALL_PT)
+        ax.text(xl - w - 0.02, (b + t) / 2, _flow_label(a, area_names), ha="right", va="center", fontsize=SMALL_PT,
+                linespacing=1.0)
     for a, (b, t, _) in right.items():
         ax.add_patch(Rectangle((xr, b), w, t - b, color=color[a], lw=0))
-        ax.text(xr + w + 0.02, (b + t) / 2, _area_label(a, area_names), ha="left", va="center", fontsize=SMALL_PT)
+        ax.text(xr + w + 0.02, (b + t) / 2, _flow_label(a, area_names), ha="left", va="center", fontsize=SMALL_PT,
+                linespacing=1.0)
     for _, row in df.iterrows():
         h = row["count"] * scale
         lt = left[row["from_area"]][2]
@@ -641,14 +643,11 @@ def area_flow(
         codes = [MPath.MOVETO, MPath.CURVE4, MPath.CURVE4, MPath.CURVE4,
                  MPath.LINETO, MPath.CURVE4, MPath.CURVE4, MPath.CURVE4, MPath.CLOSEPOLY]
         ax.add_patch(PathPatch(MPath(verts, codes), facecolor=color[row["from_area"]], alpha=0.35, lw=0))
-    ax.set_xlim(-0.62, 1.62)  # room for "28 Measure, integration" at 7 pt on both sides
+    ax.set_xlim(-1.0, 2.0)  # room for two-line labels ("28 Measure," / "integration") at 9 pt on both sides
     ax.set_ylim(-0.08, 1.02)
     ax.axis("off")
     ax.text(xl - w / 2, -0.03, "from", ha="center", va="top", fontsize=SMALL_PT, color=TEXT_SECONDARY)
     ax.text(xr + w / 2, -0.03, "to", ha="center", va="top", fontsize=SMALL_PT, color=TEXT_SECONDARY)
-    if show_summary:
-        ax.set_title(f"top {len(df)} flows, {shown / total:.0%} of {int(total)} moves", loc="left",
-                     fontsize=SMALL_PT, color=TEXT_SECONDARY)
     fig.flows_shown, fig.moves_shown, fig.moves_total = len(df), int(shown), int(total)
     return fig
 
@@ -998,6 +997,13 @@ def search_ablation(
                     continue
                 ax.errorbar(xc, bar.get_height(), yerr=float(lookup[(meth, g)]), fmt="none",
                             ecolor=TEXT_SECONDARY, elinewidth=1, capsize=2)
+    from matplotlib.container import BarContainer
+
+    for k, container in enumerate(c for c in ax.containers if isinstance(c, BarContainer)):
+        for bar in container:  # a hatch per method, so the bars read in grayscale too
+            bar.set_hatch(HATCHES[k % len(HATCHES)])
+            bar.set_edgecolor("white")
+            bar.set_linewidth(0.5)
     ax.set_xlabel("")
     ax.set_ylabel(metric_label)
     if group_col is None:
@@ -1007,7 +1013,10 @@ def search_ablation(
     legend = ax.get_legend()
     if len(methods) > 1:  # above the bars, where it cannot cover one
         sns.move_legend(ax, "lower left", bbox_to_anchor=(0, 1.0), title=None,
-                        ncol=min(len(methods), 3), borderaxespad=0.2, handlelength=1.0, columnspacing=1.0)
+                        ncol=min(len(methods), 2), borderaxespad=0.2, handlelength=1.6, columnspacing=1.0)
+        for k, h in enumerate(ax.get_legend().legend_handles):
+            h.set_hatch(HATCHES[k % len(HATCHES)])
+            h.set_edgecolor("white")
     elif legend is not None:
         legend.remove()
     return fig
@@ -1103,6 +1112,32 @@ def search_paired(
     axes[-1][1].set_xlabel(f"change from {baseline} (pts)")
     fig.methods = methods
     return fig
+
+
+def panel_letters(fig, axes, letters: str = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", y: float = 1.02, pad_pt: float = 1.0) -> list:
+    """Atlas panel letters (bold uppercase, 12 pt, :func:`markov_lean.style.panel_labels`) placed at the left edge
+    of each panel's own labels, so they line up with the tick labels whatever their length.
+
+    Draws the figure a few times under the atlas rc to measure the panels (constrained layout moves them when
+    the letters are added); returns the letter texts.
+    """
+    from . import style
+
+    matplotlib, _ = _plt()
+    axes = list(np.ravel(axes))
+    style.panel_labels(axes, letters, x=0.0, y=y)
+    texts = [ax.texts[-1] for ax in axes]
+    with matplotlib.rc_context(style.rc()):
+        for _ in range(3):
+            fig.canvas.draw()
+            r = fig.canvas.get_renderer()
+            for ax, t in zip(axes, texts):
+                t.set_visible(False)
+                left = ax.get_tightbbox(r).x0 - pad_pt * fig.dpi / 72
+                t.set_visible(True)
+                box = ax.get_window_extent(r)
+                t.set_x((left - box.x0) / box.width)
+    return texts
 
 
 def save_pdf(fig, path: str | Path, **kwargs) -> Path:

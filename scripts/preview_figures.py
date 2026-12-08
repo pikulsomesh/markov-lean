@@ -112,6 +112,9 @@ def make_all(rng) -> list[tuple[str, object]]:
 
     from markov_lean import ai_cases as AC
     out.append(("ai_vs_human", AC.figure(*AC.synthetic(), stem=None)))
+
+    from markov_lean import projects_figure as PJ
+    out.append(("projects", PJ.draw(PJ.synthetic())))
     return [(name, stamp(fig)) for name, fig in out]
 
 

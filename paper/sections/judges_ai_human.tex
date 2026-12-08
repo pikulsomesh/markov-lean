@@ -5,12 +5,16 @@
 
 Both main judges are Claude models, so their agreement could reflect a shared
 reading rather than the steps. We ran judges from other model families on the
-same balanced gold problems and counted one only if its exact accuracy
-matched the Claude judges' on that set. On those 176 problems Haiku reaches
-83.0\%, GLM 83.5\% and Step 83.0\%, so GLM and Step pass; Nemotron
-(78.4\%) and MiniMax (73.3\%) do not. Judges that pass label the same pilot
-proofs as the Claude judges, and the table reports every judge whose
-labels cover them. Table~\ref{tab:three-judges} and
+same balanced gold problems and on the pilot proofs, and count a judge only
+if its exact gold accuracy is within 5 points of the best Claude judge and
+its step-level $\kappa$ with the Claude consensus is at least 0.60. On the 176 gold
+problems Haiku reaches 83.0\%, GLM 83.5\%, Step 83.0\% and Nemotron
+78.4\%, so all three meet the accuracy half; MiniMax (73.3\%) does not.
+Nemotron, GLM and Step also meet the agreement half and count; a Mistral
+judge has no agreement measure yet and does not count. GLM's run on the
+research projects is incomplete, because most of its requests on the
+human-written projects timed out at NVIDIA's service, so GLM does not enter
+the project comparison below. Table~\ref{tab:three-judges} and
 Figure~\ref{fig:three-judges} give their agreement with the Claude judges and
 with each other: Fleiss' $\kappa$ over all \resThreeJudges{} judges is
 \resThreeFleiss{} [\resThreeFleissLo, \resThreeFleissHi] on steps, against
@@ -19,7 +23,10 @@ $\kappa = \resJudgeKappa$ between the two Claude judges.
 Table~\ref{tab:ai-human} and Figure~\ref{fig:ai-human} compare AI-written and
 human-written projects under each label source. On the AI side, Navier--Stokes
 and Euler were written by one model in one field (partial differential
-equations) and the sphere-packing project by another system; the Riemann
+equations), and Math Inc's completion of sphere packing, a separate repository
+from the human-written project of Section~\ref{sec:projects}, was written
+largely by its own system. FLT regular, sphere eversion and LeanAPAP add
+human-written projects that have premise labels only; the Riemann
 hypothesis project mixes AI and human authorship and sits in neither group.
 Exact extraction records a nested tactic block twice, once as the parent step
 and once per child, which makes consecutive steps look alike: parent--child
