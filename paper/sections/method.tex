@@ -21,20 +21,25 @@ a two-digit MSC 2020 code \citep{msc2020} to each proof and to each of its
 steps (an even sample of 48 steps for the few longer proofs). A judge sees the
 theorem and all its steps in one call, labels the goal before each step, and
 gives bookkeeping goals, such as introducing variables or splitting a
-conjunction, the area of the surrounding argument. A step's area is the code
-both judges give it; steps where they disagree are left unlabelled. We report
-Cohen's $\kappa$ between the judges and each judge's accuracy on a gold set of
-\resGoldProblems{} miniF2F, PutnamBench and ProofNet problems
-\citep{zheng2022minif2f,tsoukalas2024putnambench,azerbayev2023proofnet}
-whose code follows from the benchmarks' own metadata, given to the judge as
-one-step proofs. No gold label exists for a single step inside a library
+conjunction, the area of the surrounding argument. A step's consensus label,
+the code both judges give it, is its area; steps where they disagree are left
+unlabelled. We report Cohen's $\kappa$, the agreement between the judges
+corrected for chance (0 is chance, 1 is perfect), and each judge's accuracy
+on a gold set of \resGoldProblems{} problems from the miniF2F, PutnamBench and
+ProofNet benchmarks of competition and textbook problems
+\citep{zheng2022minif2f,tsoukalas2024putnambench,azerbayev2023proofnet}.
+Each problem's code follows from the benchmark's own metadata, and the judge
+sees it as a one-step proof. No gold label exists for a single step inside a library
 proof, so the gold set checks statements, not steps. Judges from other model
 families label the same proofs; we use a judge's labels only if its
 gold accuracy is within 5 points of the better Claude judge and its step-level
 $\kappa$ with the Claude consensus is at least 0.60
-(Appendix~\ref{app:third-judge}). Of the five other-family judges we ran, three meet it: Nemotron 3.5 Super, GLM 5.3 Flash and Step 5 (preview).
+(Appendix~\ref{app:third-judge}). We ran five such judges, Nemotron 3.5
+Super, GLM 5.3 Flash, Step 5 (preview), MiniMax M3.1 Flash and Mistral Large
+4, and the first three meet this check.
 
-A second, free label is the premise area: the majority Mathlib folder of the
+A second, free label is the premise area: the premises of a step are the
+lemmas it cites, and its premise area is the majority Mathlib folder of the
 lemmas a step cites, mapped to MSC classes (\texttt{configs/premise\_msc.yaml}).
 It measures what a step uses, not what its goal is about.
 
@@ -67,10 +72,12 @@ shows the judges an even sample of 48 steps (167 of the
 dropped, so two steps are adjacent when no labelled step lies between them.
 Take the pairs $(t,u)$ of labelled steps of proof
 $p$ at most 10 labelled positions apart, and place each pair in a cell $c$
-defined by three similarity measures of its two goals: the token Jaccard
-similarity of their targets (five bins, one for identical targets) and the
-TF-IDF cosine distances of the full goals and of their targets (10 and 5
-quantiles). Let
+defined by three similarity measures of its two goals. A goal's target is
+the statement after its hypotheses. The measures are the Jaccard similarity
+(shared tokens over all distinct tokens) of the two targets, in five bins with
+one for identical targets, and the cosine distances between term
+frequency--inverse document frequency (TF-IDF) vectors of the full goals and of
+their targets, in 10 and 5 quantiles. Let
 $A_{pc}$ be the adjacent pairs ($|t-u|=1$) and $F_{pc}$ the far pairs
 ($|t-u|\ge 3$) of proof $p$ in cell $c$, over the strata $(p,c)$ that hold
 both. Then
@@ -88,7 +95,7 @@ an area more often than equally similar steps further apart. We test it with
 an exact permutation of the adjacent tag within strata and give 95\%
 intervals from a bootstrap over proofs. Matching within the proof removes
 differences between proofs; matching only on goal distances pooled over
-proofs gives the earlier cross-proof ratio $\rho_{\mathrm{cm}}$
+proofs gives the cross-proof ratio $\rho_{\mathrm{cm}}$
 (Appendix~\ref{app:context-free}).
 
 The cells use TF-IDF features, which can miss content a labeller reads. We

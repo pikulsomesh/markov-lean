@@ -7,6 +7,13 @@
 \newif\ificmlstyle
 \IfFileExists{icml2027.sty}{\icmlstyletrue}{\icmlstylefalse}
 
+% Two builds from one source. `make` builds the anonymous ICML submission
+% (main.pdf); `make arxiv` defines \namedbuild and builds the named arXiv
+% version (main-arxiv.pdf). Names, affiliation and repository links appear
+% only in the named build.
+\newif\ifanonymous
+\ifdefined\namedbuild \anonymousfalse \else \anonymoustrue \fi
+
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -24,13 +31,23 @@
   % Anonymous submission by default.
   %   [preprint]  non-anonymous arXiv version (no "under review" notice)
   %   [accepted]  camera-ready, after acceptance
-  \usepackage{icml2027}
+    \ifanonymous
+    \usepackage{icml2027}
+  \else
+    \usepackage[preprint]{icml2027}
+  \fi
 \else
   \usepackage[margin=1in]{geometry}
   \usepackage[round,authoryear]{natbib}
 \fi
 
 \input{macros}
+% Code and results: an anonymous mirror for review, the repository for arXiv.
+\ifanonymous
+  \newcommand{\codeurl}{\url{https://anonymous.4open.science/r/markov-lean-ANON}}
+\else
+  \newcommand{\codeurl}{\url{https://github.com/pikulsomesh/markov-lean}}
+\fi
 \input{results}
 
 \newcommand{\papertitle}{Do Lean Proofs Move Between Areas of Mathematics?}
@@ -44,20 +61,28 @@
 \ificmlstyle
   \twocolumn[
     \icmltitle{\papertitle}
-    \begin{icmlauthorlist}
-      \icmlauthor{Somesh Mohapatra}{ind}
-    \end{icmlauthorlist}
-    \icmlaffiliation{ind}{Independent researcher}
-    % The anonymous submission prints no author block; put the correspondence
-    % e-mail here before building the [preprint] or [accepted] version.
-    \icmlcorrespondingauthor{Somesh Mohapatra}{e-mail for the camera-ready}
+        \ifanonymous
+      \begin{icmlauthorlist}
+        \icmlauthor{Anonymous Authors}{anon}
+      \end{icmlauthorlist}
+      \icmlaffiliation{anon}{Anonymous Institution}
+      \icmlcorrespondingauthor{Anonymous Authors}{anon.email@example.com}
+    \else
+      \begin{icmlauthorlist}
+        \icmlauthor{Somesh Mohapatra}{ind}
+      \end{icmlauthorlist}
+      \icmlaffiliation{ind}{Independent researcher}
+      % Put the correspondence e-mail here before the arXiv release.
+      \icmlcorrespondingauthor{Somesh Mohapatra}{e-mail for the camera-ready}
+    \fi
     \icmlkeywords{theorem proving, Lean, Markov state models, proof search}
     \vskip 0.3in
   ]
   \printAffiliationsAndNotice{}
 \else
   \title{\papertitle}
-  \author{Somesh Mohapatra\\Independent researcher}
+    \ifanonymous\author{Anonymous Authors}\else
+    \author{Somesh Mohapatra\\Independent researcher}\fi
   \date{Draft, \today}
   \maketitle
 \fi
