@@ -43,7 +43,10 @@ for the first term (as the headline interval does) and the draws within each str
 report gives `rho_wp` by the judges, calibrated, and by the expert alone; the calibrated / judges ratio; the
 adjacent switch rate with the judges' switch precision and recall; step agreement, kappa and accuracy over moves
 of the consensus (and of the one-goal judge when its labels are there); area prevalence; and the same without
-steps marked unsure.  Haiku and Sonnet agree on every sampled step, since the population is where they agree,
+steps marked unsure, with agreement on sure and unsure answers reported apart.  A ratio is marked not
+estimable when the lower end of the calibrated count of far switches (its denominator) is under a quarter of
+the judges' count: the interval then runs through zero or far past 1.  The labels of Dec 8, 2026 are in
+`results/calibration/expert/labels.csv` (`--labels results/calibration/expert/labels.csv`).  Haiku and Sonnet agree on every sampled step, since the population is where they agree,
 so the consensus speaks for both; steps where they disagree (29%) are outside this calibration.
 
 How precise it can be depends on how the expert disagrees.  On simulated answers: if the expert matches the

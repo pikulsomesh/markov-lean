@@ -184,7 +184,12 @@ def expert_estimates(D: dict, u: pd.DataFrame, B: int = B_DEFAULT, seed: int = 0
             "calibrated_over_judge": float(cal_r[k] / judge_r[k]),
             "calibrated_over_judge_ci": interval(cal_rB[k] / judge_rB[k]),
             "p_calibrated_ge_1": float((np.sum(cal_rB[k] >= 1) + 1) / (B + 1)),
+            # the ratio is only as good as its denominator: far switches the expert sees
+            "calibrated_far_switches": float(cal[f"den_{k}"]), "calibrated_far_switches_ci": interval(calB[f"den_{k}"]),
+            "judge_far_switches": float(Tf[f"den_{k}"]),
         }
+        lo = out["rho_wp"][k]["calibrated_far_switches_ci"][0]
+        out["rho_wp"][k]["estimable"] = bool(np.isfinite(lo) and lo > 0.25 * Tf[f"den_{k}"])
     out["switch_rate"] = {"judge": Tf["sw"] / n_moves, "judge_ci": interval(TfB["sw"] / MB),
                           "calibrated": cal["sw"] / n_moves, "calibrated_ci": interval(calB["sw"] / MB)}
     # precision / recall of the judges' adjacent switches (A strata are uniform draws)
@@ -201,6 +206,13 @@ def expert_estimates(D: dict, u: pd.DataFrame, B: int = B_DEFAULT, seed: int = 0
         out["switch_precision"] = {"estimate": prec, "ci": interval(pb), "n": int(len(a1))}
         out["switch_recall"] = {"estimate": float(tp / (tp + fn)) if tp + fn > 0 else float("nan"),
                                 "ci": interval(rec_b), "expert_switch_share_in_judge_stays": q, "n_stays": int(len(a0))}
+    sure = (u["unsure_i"] == 0) & (u["unsure_j"] == 0)
+    out["expert_switch_share"] = {
+        h: {"pairs": int(((u["stratum"] == h) & u["usable"]).sum()),
+            "share": float(u.loc[(u["stratum"] == h) & u["usable"], "g"].mean()),
+            "pairs_both_sure": int(((u["stratum"] == h) & u["usable"] & sure).sum()),
+            "share_both_sure": float(u.loc[(u["stratum"] == h) & u["usable"] & sure, "g"].mean())}
+        for h in st}
     out["usable_pairs"] = {h: {"usable": int(((u["stratum"] == h) & u["usable"]).sum()),
                                "drawn": int((u["stratum"] == h).sum())} for h in st}
     return out
@@ -242,6 +254,11 @@ def accuracy(steps: pd.DataFrame, labellers: list[str]) -> dict:
         out[name] = {"items": k["n"], "agreement_all_items": k["agreement"], "kappa_all_items": k["kappa"],
                      "accuracy_over_moves": float(np.average(hit, weights=w)) if len(a) and w.sum() > 0 else float("nan"),
                      "accuracy_over_moves_ci": interval(bs)}
+        # unsure answers as their own stratum
+        for tag, part in (("sure", one[one["unsure"] == 0]), ("unsure", one[one["unsure"] == 1])):
+            kk = kappa(part["expert"], part[name])
+            out[name][f"{tag}_items"], out[name][f"{tag}_agreement"], out[name][f"{tag}_kappa"] = \
+                kk["n"], kk["agreement"], kk["kappa"]
     return out
 
 
@@ -305,6 +322,7 @@ def run_expert(design_dir: str | Path = E.DEFAULT_DIR, labels: str | Path | None
                  "items_skipped": int(expert["skip"].sum()), "items_unsure": int(expert["unsure"].sum()),
                  "items_in_sample": int(len(json.loads((Path(design_dir) / "items.json").read_text())["items"])),
                  "minutes_spent": round(float(expert["seconds"].fillna(0).sum()) / 60, 1),
+                 "median_seconds_per_item": round(float(expert["seconds"].median()), 1),
                  "one_goal_labels": str(one_goal_labels) if og is not None else None}
     u = attach(D["units"], expert, extra=extra)
     res["all"] = expert_estimates(D, u, B)
@@ -332,16 +350,24 @@ def expert_report(res: dict, prev: pd.DataFrame) -> str:
     a = res["all"]
     L = ["# Expert step labels: calibrating the judges", "",
          f"{res['items_labelled']} of {res['items_in_sample']} sampled steps labelled ({res['items_skipped']} "
-         f"skipped, {res['items_unsure']} marked unsure; {res['minutes_spent']} min).  Population: the "
+         f"skipped, {res['items_unsure']} marked unsure; {res['minutes_spent']} min, median {res.get('median_seconds_per_item', float('nan'))} s per step).  Population: the "
          "consensus-labelled steps of the pilot (7,781 proofs).  95% intervals: proofs and draws resampled.", "",
          "## Within-proof matched ratio (rho_wp)", "",
          "| cells | judges | calibrated (difference estimator) | expert only | calibrated / judges |",
          "|---|---|---|---|---|"]
     for k, name in (("all3", "all three (headline 0.90)"), ("head", "cosine")):
         r = a["rho_wp"][k]
+        if not r.get("estimable", True):
+            name += " (not estimable)"
         L.append(f"| {name} | {r['judge']:.3f} {_ci(r['judge_ci'])} | {r['calibrated']:.3f} {_ci(r['calibrated_ci'])} "
                  f"| {r['expert_only']:.3f} {_ci(r['expert_only_ci'])} | {r['calibrated_over_judge']:.3f} "
                  f"{_ci(r['calibrated_over_judge_ci'])} |")
+    notes = [k for k in ("all3", "head") if not a["rho_wp"][k].get("estimable", True)]
+    if notes:
+        r = a["rho_wp"]["all3"]
+        L += ["", f"Not estimable: the expert sees too few far switches for a ratio (calibrated far switches "
+              f"{r['calibrated_far_switches']:.0f} {_ci(r['calibrated_far_switches_ci'], 0)} against the judges' "
+              f"{r['judge_far_switches']:.0f}, all-three cells), so the interval runs through zero or past 2."]
     s = a["switch_rate"]
     L += ["", "## Switches", "",
           f"- Adjacent switch rate: judges {s['judge']:.3f}, calibrated {s['calibrated']:.3f} {_ci(s['calibrated_ci'])}."]
@@ -350,15 +376,26 @@ def expert_report(res: dict, prev: pd.DataFrame) -> str:
         L += [f"- Precision of a judge switch: {p['estimate']:.2f} {_ci(p['ci'], 2)} (n = {p['n']}).",
               f"- Recall of expert switches: {r['estimate']:.2f} {_ci(r['ci'], 2)}; the expert sees a switch in "
               f"{r['expert_switch_share_in_judge_stays']:.2f} of the judges' stays (n = {r['n_stays']})."]
-    L += ["", "## Step labels against the expert", "", "| labeller | items | agreement | kappa | accuracy over moves |",
-          "|---|---|---|---|---|"]
+    L += ["", "Share of drawn pairs the expert labels as a switch, all pairs and pairs with both answers sure:", "",
+          "| stratum | pairs | expert switch | both sure | expert switch |", "|---|---|---|---|---|"]
+    for h, v in a["expert_switch_share"].items():
+        L.append(f"| {h} | {v['pairs']} | {v['share']:.2f} | {v['pairs_both_sure']} | {v['share_both_sure']:.2f} |")
+    L += ["", "## Step labels against the expert", "",
+          "| labeller | items | agreement | kappa | sure: n, agreement, kappa | unsure: n, agreement, kappa | accuracy over moves |",
+          "|---|---|---|---|---|---|---|"]
     for n, v in a["step_accuracy"].items():
         L.append(f"| {n} | {v['items']} | {v['agreement_all_items']:.3f} | {v['kappa_all_items']:.3f} | "
+                 f"{v['sure_items']}, {v['sure_agreement']:.3f}, {v['sure_kappa']:.3f} | "
+                 f"{v['unsure_items']}, {v['unsure_agreement']:.3f}, {v['unsure_kappa']:.3f} | "
                  f"{v['accuracy_over_moves']:.3f} {_ci(v['accuracy_over_moves_ci'])} |")
     w = res["without_unsure"]["rho_wp"]
+    ws = res["without_unsure"]["switch_rate"]
     L += ["", "## Without the steps marked unsure", "",
-          f"rho_wp calibrated: all three {w['all3']['calibrated']:.3f} {_ci(w['all3']['calibrated_ci'])}, cosine "
-          f"{w['head']['calibrated']:.3f} {_ci(w['head']['calibrated_ci'])}.", "",
+          f"Adjacent switch rate calibrated {ws['calibrated']:.3f} {_ci(ws['calibrated_ci'])}.  rho_wp calibrated: all "
+          f"three {w['all3']['calibrated']:.3f} {_ci(w['all3']['calibrated_ci'])}"
+          + ("" if w["all3"].get("estimable", True) else " (not estimable)")
+          + f", cosine {w['head']['calibrated']:.3f} {_ci(w['head']['calibrated_ci'])}"
+          + ("" if w["head"].get("estimable", True) else " (not estimable)") + ".", "",
           "## Area prevalence over move endpoints (top 10)", "", "| area | judges | calibrated |", "|---|---|---|"]
     for _, r in prev.head(10).iterrows():
         L.append(f"| {r['area']} | {r['judge_share']:.3f} | {r['calibrated_share']:.3f} "
