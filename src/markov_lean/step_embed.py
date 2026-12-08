@@ -270,30 +270,86 @@ def _draw_path(ax, P, codes, *, label_steps=False):
     fill = ["white" if c is None or c != c else "black" for c in codes]
     ax.scatter(P[:, 0], P[:, 1], s=9, zorder=4, facecolor=fill, edgecolor="black", lw=0.5)
     if label_steps:
-        ax.annotate("start", P[0], xytext=(-4, 5), textcoords="offset points", ha="right", fontsize=7, zorder=5)
+        x0, x1 = ax.get_xlim()
+        right = P[0, 0] > (x0 + x1) / 2  # keep the label inside the panel
+        ax.annotate("start", P[0], xytext=(-3 if right else 3, -5), textcoords="offset points",
+                    ha="right" if right else "left", va="top", zorder=5)
+
+
+def _area_look():
+    """Atlas colours for the five largest areas (each also labelled on the map by its code); the rest gray."""
+    from . import style
+
+    cols = [style.HERO, style.CONTRAST, style.COLORS["gray_dark"], style.COLORS["red_light"],
+            style.COLORS["blue_light"]]
+    return dict(zip(list(MAP_AREAS)[:len(cols)], cols)), style.COLORS["gray_light"]
+
+
+def _direct_labels(ax, Y, groups, names, colors, min_share: float = 0.25) -> None:
+    """Write each group's name at the densest part of its points (median of the points nearest its median),
+    in its colour with a white outline, so the colour is never the only cue."""
+    import matplotlib.patheffects as pe
+
+    spots = {}
+    for g, nm in names.items():
+        P = Y[groups == g]
+        if len(P) < 20:
+            continue
+        m = np.median(P, 0)
+        near = P[np.argsort(((P - m) ** 2).sum(1))[: max(20, int(len(P) * min_share))]]
+        spots[g] = np.median(near, 0)
+    if not spots:
+        return
+    # push labels apart so no two overlap (distance in units of the map's span), with a leader line if moved
+    keys = list(spots)
+    span = np.ptp(Y, axis=0).max() or 1.0
+    pos = np.array([spots[g] for g in keys], dtype=float)
+    gap = 0.13 * span
+    for _ in range(200):
+        moved = False
+        for i in range(len(keys)):
+            for j in range(i + 1, len(keys)):
+                d = pos[i] - pos[j]
+                r = np.hypot(*d)
+                if r < gap:
+                    u = d / r if r > 1e-9 else np.array([1.0, 0.0])
+                    step = (gap - r) / 2 + 1e-6
+                    pos[i] += u * step; pos[j] -= u * step
+                    moved = True
+        if not moved:
+            break
+    for (g, (x, y)) in zip(keys, pos):
+        sx, sy = spots[g]
+        if np.hypot(x - sx, y - sy) > 0.02 * span:
+            ax.plot([sx, x], [sy, y], color=colors[g], lw=0.5, zorder=5)
+        ax.text(x, y, names[g], color=colors[g], fontweight="bold", ha="center", va="center", zorder=6,
+                path_effects=[pe.withStroke(linewidth=2.0, foreground="white")])
 
 
 def draw_maps(maps: dict[str, np.ndarray], df: pd.DataFrame, proof: str | None, label: str = "premise"):
     """One panel per layout, the traced proof on each, and a last panel zoomed on the proof in the first layout."""
-    from .figures import OTHER, TEXT_WIDTH, _plt, color_for, paper_rc
+    from . import style
+    from .figures import _plt, panel_letters
 
     _, plt = _plt()
-    top = list(MAP_AREAS)
-    col = np.array([color_for(top.index(a)) if a in top else OTHER for a in df.area])
-    order = np.argsort([a in top for a in df.area], kind="stable")
+    look, other = _area_look()
+    col = np.array([look.get(a, other) for a in df.area])
+    hot = np.array([a in look for a in df.area])
     path = df[df.proof_id == proof].sort_values("step") if proof else df.iloc[:0]
     codes = path[label].to_numpy(dtype=object) if label in path else np.full(len(path), None)
-    letters = "ABCD"
-    titles = {"plain": "UMAP", "proof_edges": "+ proof-order edges", "supervised": "Supervised (area-guided)"}
+    names = {"plain": "UMAP", "proof_edges": "Proof-order edges", "supervised": "Area-guided UMAP"}
     zoom = len(path) > 0
     n = len(maps) + zoom
-    with plt.rc_context(paper_rc()):
-        fig, axes = plt.subplots(1, n, figsize=(TEXT_WIDTH, 2.35))
+    with style.context():
+        fig, axes = plt.subplots(1, n, figsize=(style.TEXT_WIDTH, 2.55), layout="constrained")
         axes = np.atleast_1d(axes)
+        area = df.area.to_numpy(dtype=object)
         for i, (ax, (name, Y)) in enumerate(zip(axes, maps.items())):
-            ax.scatter(Y[order, 0], Y[order, 1], s=0.3, c=col[order], alpha=0.45, linewidths=0, rasterized=True)
+            ax.scatter(Y[~hot, 0], Y[~hot, 1], s=0.3, c=other, alpha=0.35, linewidths=0, rasterized=True)
+            ax.scatter(Y[hot, 0], Y[hot, 1], s=0.8, c=col[hot], alpha=0.7, linewidths=0, rasterized=True)
             _draw_path(ax, Y[path.index.to_numpy()], codes)
-            ax.set_title(f"{letters[i]}  {titles.get(name, name)}", loc="left")
+            _direct_labels(ax, Y, area, {a: a for a in look}, look)
+            ax.set_xlabel(names.get(name, name))
             _clean(ax)
         if zoom:
             ax, Y = axes[-1], next(iter(maps.values()))
@@ -301,40 +357,72 @@ def draw_maps(maps: dict[str, np.ndarray], df: pd.DataFrame, proof: str | None, 
             c0, half = P.mean(0), max(np.ptp(P, axis=0).max() * 0.8, 1e-3)
             box = (np.abs(Y - c0) <= half).all(1)
             ax.scatter(Y[box, 0], Y[box, 1], s=3, c=col[box], alpha=0.6, linewidths=0, rasterized=True)
-            _draw_path(ax, P, codes, label_steps=True)
             ax.set_xlim(c0[0] - half, c0[0] + half); ax.set_ylim(c0[1] - half, c0[1] + half)
-            ax.set_title(f"{letters[n - 1]}  Zoom on the proof in A", loc="left")
+            _draw_path(ax, P, codes, label_steps=True)
+            ax.set_xlabel("Zoom on the proof in A")
             _clean(ax)
             for sp in ax.spines.values():
                 sp.set_visible(True); sp.set_linewidth(0.5)
-        hs = [plt.Line2D([], [], ls="", marker="o", ms=3, color=color_for(i), label=f"{a} {nm}") for i, (a, nm) in enumerate(MAP_AREAS.items())]
-        hs.append(plt.Line2D([], [], ls="", marker="o", ms=3, color=OTHER, label="other areas"))
+        hs = [plt.Line2D([], [], ls="", marker="o", ms=4, color=c, label=f"{a} {MAP_AREAS[a]}") for a, c in look.items()]
+        hs.append(plt.Line2D([], [], ls="", marker="o", ms=4, color=other, label="other areas"))
         hs.append(plt.Line2D([], [], color="black", lw=0.8, marker="o", ms=3, mfc="black", label="one proof's steps"))
-        fig.legend(handles=hs, loc="lower center", ncol=5, bbox_to_anchor=(0.5, 0.0), handletextpad=0.2, columnspacing=0.8)
-        fig.tight_layout(rect=(0, 0.16, 1, 1), w_pad=0.6)
+        fig.legend(handles=hs, loc="outside lower center", ncols=4, handletextpad=0.2, columnspacing=1.0,
+                   frameon=False)
+        panel_letters(fig, axes)
     return fig
 
 
+def _callouts(ax, Y, groups, names, colors) -> None:
+    """Name each group in a column right of the map, in its colour, ordered by the height of its densest part,
+    with a thin line to that point: the colour is never the only cue, and the names never overlap."""
+    if not names:
+        return
+    spots = {}
+    for g in names:
+        P = Y[groups == g]
+        if len(P):
+            m = np.median(P, 0)
+            spots[g] = np.median(P[np.argsort(((P - m) ** 2).sum(1))[: max(10, len(P) // 4)]], 0)
+    order = sorted(spots, key=lambda g: -spots[g][1])
+    ys = np.linspace(0.85, 0.15, len(order)) if len(order) > 1 else [0.5]
+    for g, yy in zip(order, ys):
+        ax.annotate(names[g], spots[g], xytext=(1.03, yy), textcoords="axes fraction", color=colors[g],
+                    fontweight="bold", ha="left", va="center", annotation_clip=False,
+                    arrowprops=dict(arrowstyle="-", lw=0.6, color=colors[g], shrinkA=0, shrinkB=1))
+
+
 def draw_subfields(Y: np.ndarray, df: pd.DataFrame, areas: Iterable[str] = ("28", "26")):
-    from .figures import OTHER, TEXT_WIDTH, _plt, color_for, paper_rc
+    """Steps of each area in ``areas`` on the plain map (its central 98%), the area's five largest Mathlib
+    subfolders coloured and named beside the map; every other step in light gray."""
+    from . import style
+    from .figures import _plt, panel_letters
     from .msc import MSC2020_TOP
 
     _, plt = _plt()
     areas = list(areas)
-    with plt.rc_context(paper_rc()):
-        fig, axes = plt.subplots(1, len(areas), figsize=(TEXT_WIDTH, 2.9))
-        for ax, a in zip(np.atleast_1d(axes), areas):
+    cols = [style.HERO, style.CONTRAST, style.COLORS["gray_dark"], style.COLORS["red_light"],
+            style.COLORS["blue_light"]]
+    lo, hi = np.quantile(Y, 0.01, axis=0), np.quantile(Y, 0.99, axis=0)
+    pad = 0.04 * (hi - lo)
+    with style.context():
+        fig, axes = plt.subplots(1, len(areas), figsize=(style.TEXT_WIDTH, 2.9), layout="constrained")
+        axes = np.atleast_1d(axes)
+        sub = df["sub"].to_numpy(dtype=object)
+        for ax, a in zip(axes, areas):
             m = (df.area == a).to_numpy()
-            subs = df["sub"][m].value_counts().index[:5].tolist()
-            ax.scatter(Y[~m, 0], Y[~m, 1], s=0.3, c="#e3e3e3", linewidths=0, rasterized=True)
-            c = np.array([color_for(subs.index(x)) if x in subs else OTHER for x in df["sub"][m]])
-            ax.scatter(Y[m, 0], Y[m, 1], s=1.0, c=c, alpha=0.7, linewidths=0, rasterized=True)
-            ax.set_title(f"{a} {MSC2020_TOP.get(a, '')}: Mathlib subfolders", loc="left")
+            subs = df["sub"][m].value_counts().index[:len(cols)].tolist()
+            look = dict(zip(subs, cols))
+            top = np.isin(sub, subs) & m
+            ax.scatter(Y[~m, 0], Y[~m, 1], s=0.3, c=style.COLORS["gray_bg"], linewidths=0, rasterized=True)
+            ax.scatter(Y[m & ~top, 0], Y[m & ~top, 1], s=0.8, c=style.COLORS["gray"], alpha=0.5, linewidths=0,
+                       rasterized=True)
+            ax.scatter(Y[top, 0], Y[top, 1], s=1.5, c=[look[x] for x in sub[top]], alpha=0.8, linewidths=0,
+                       rasterized=True)
+            _callouts(ax, Y[top], sub[top], {x: x.split("/", 1)[-1].removesuffix(".lean") for x in subs}, look)
+            ax.set_xlim(lo[0] - pad[0], hi[0] + pad[0]); ax.set_ylim(lo[1] - pad[1], hi[1] + pad[1])
+            ax.set_xlabel(f"{a} {MSC2020_TOP.get(a, '')}")
             _clean(ax)
-            hs = [plt.Line2D([], [], ls="", marker="o", ms=3, color=color_for(i),
-                             label=x.split("/", 1)[-1].removesuffix(".lean")) for i, x in enumerate(subs)]
-            ax.legend(handles=hs, loc="upper left", bbox_to_anchor=(0, -0.01), ncol=3, handletextpad=0.2, columnspacing=0.6)
-        fig.tight_layout()
+        panel_letters(fig, axes)
     return fig
 
 
@@ -428,14 +516,10 @@ def draw(out, figures=None, proof=None) -> None:
     if proof is None and (out / "metrics.json").exists():
         proof = json.loads((out / "metrics.json").read_text()).get("traced_proof")
     f1, f2 = draw_maps(L, df, proof), draw_subfields(L["plain"], df)
-    # TrueType fonts in the PDFs: the font type is read when the file is written, after the style context of
-    # the drawing functions has closed, so without this rc the PDFs fall back to Type 3 fonts
-    import matplotlib.pyplot as plt
-    with plt.rc_context({"pdf.fonttype": 42, "ps.fonttype": 42}):
-        for d in [out] + ([Path(figures)] if figures else []):
-            d.mkdir(parents=True, exist_ok=True)
-            f1.savefig(d / "step_embedding.pdf"); f2.savefig(d / "step_embedding_subfields.pdf")
-        f1.savefig(out / "step_embedding.png", dpi=220); f2.savefig(out / "step_embedding_subfields.png", dpi=220)
+    from . import style
+    for d in [out] + ([Path(figures)] if figures else []):
+        for f, name in ((f1, "step_embedding"), (f2, "step_embedding_subfields")):
+            style.save(f, Path(d) / name, png=d == out)
 
 
 def main(argv: list[str] | None = None) -> int:

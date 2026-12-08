@@ -358,6 +358,7 @@ def figure(tab: pd.DataFrame, lt: pd.DataFrame, rho: dict | None, stem: Path | N
     import matplotlib.pyplot as plt
 
     from . import style
+    from .figures import panel_letters
 
     t = tab[tab["labels"] == "premise"].copy()
     ex, ai = t["extraction"], t["authorship"] == "ai"
@@ -367,39 +368,47 @@ def figure(tab: pd.DataFrame, lt: pd.DataFrame, rho: dict | None, stem: Path | N
                           "human")
     order = {"ai_exact": 0, "ai_denested": 1, "human_exact": 2, "human_denested": 3, "ai_proxy": 4, "mixed": 5,
              "human": 6, "mathlib": 7}
-    t = t.assign(_o=t["kind"].map(order)).sort_values(["_o", "switch_ratio_shuffle"])
+    # rows by kind; a "no nesting" row sits right under its exact row, labelled only "– no nesting"
+    t = t.assign(_o=t["kind"].map(order).replace({1: 0, 3: 2}),
+                 _d=t["kind"].isin(["ai_denested", "human_denested"]).astype(int))
+    exact_ratio = t[t["kind"].isin(["ai_exact", "human_exact"])].set_index("case")["switch_ratio_shuffle"]
+    t["_r"] = [exact_ratio.get(c, v) if d else v for c, v, d in zip(t["case"], t["switch_ratio_shuffle"], t["_d"])]
+    t = t.sort_values(["_o", "_r", "case", "_d"])
     look = {"ai_exact": (style.HERO, "o", "AI, exact steps"),
-            "ai_denested": (style.COLORS["red_dark"], "^", "AI, exact, nested parents dropped"),
+            "ai_denested": (style.COLORS["red_dark"], "^", "AI, exact, no nesting"),
             "human_exact": (style.CONTRAST, "o", "human, exact steps"),
-            "human_denested": (style.COLORS["blue_light"], "^", "human, exact, nested parents dropped"),
+            "human_denested": (style.COLORS["blue_light"], "^", "human, exact, no nesting"),
             "ai_proxy": (style.COLORS["red_light"], "v", "AI, source proxy"),
             "mixed": (style.COLORS["gray"], "P", "mixed (RH), source proxy"),
             "human": (style.CONTRAST, "s", "human, source proxy"),
             "mathlib": (style.COLORS["gray_dark"], "D", "Mathlib, source proxy")}
-    suffix = {"ai_denested": " (no nesting)", "human_denested": " (no nesting)", "ai_proxy": " (proxy)",
-              "human": " (proxy)", "human_exact": " (exact)"}
+    exact_cases = set(t.loc[t["extraction"].str.startswith("exact"), "case"])
+
+    def row_label(case, kind):
+        if kind in ("ai_denested", "human_denested"):
+            return "– no nesting"
+        return NAMES.get(case, case) + (" (proxy)" if case in exact_cases and kind in ("ai_proxy", "human")
+                                        else "")
+
     with style.context():
         ncol = 3 if rho else 2
-        fig, axes = plt.subplots(1, ncol, figsize=(style.TEXT_WIDTH, 3.0), layout="constrained",
-                                 gridspec_kw={"width_ratios": [1.1, 1.2, 0.85][:ncol]})
+        fig, axes = plt.subplots(1, ncol, figsize=(style.TEXT_WIDTH, 0.95 + 0.155 * len(t)), layout="constrained",
+                                 gridspec_kw={"width_ratios": [1.0, 1.25, 0.75][:ncol]})
         ax = axes[0]
-        seen = set()
         for i, r in enumerate(t.itertuples(index=False)):
             c, mk, lb = look[r.kind]
             v = r.switch_ratio_shuffle
             ax.errorbar(v, i, xerr=[[v - r.switch_ratio_shuffle_ci95_lo], [r.switch_ratio_shuffle_ci95_hi - v]],
-                        fmt=mk, color=c, ms=4, lw=1, capsize=0, label=None if r.kind in seen else lb)
-            seen.add(r.kind)
+                        fmt=mk, color=c, ms=4, lw=1, capsize=0)
         ax.axvline(1.0, **style.REFERENCE_LINE)
-        ax.set_yticks(range(len(t)), [NAMES.get(c, c) + suffix.get(k, "") for c, k in zip(t["case"], t["kind"])],
-                      fontsize=7)
+        ax.set_yticks(range(len(t)), [row_label(c, k) for c, k in zip(t["case"], t["kind"])])
+        ax.tick_params(axis="y", length=0)
         ax.invert_yaxis()
-        ax.set_xlabel("switch rate / shuffle")
-        ax.legend(fontsize=6, frameon=False, loc="upper center", bbox_to_anchor=(0.3, -0.27), ncol=1,
-                  handletextpad=0.2)
+        ax.set_xlabel("Switch rate / shuffle", loc="right")
         ax = axes[1]
         lp = lt[lt["n_proofs"] >= 10].copy()
         lp["x"] = lp["length_bin"].map({b: i for i, b in enumerate(BIN_ORDER)})
+        human_exact = (lp["extraction"].str.startswith("exact") & (lp["authorship"] == "human")).any()
         for (nm, ex, au), g in lp.groupby(["case", "extraction", "authorship"]):
             g = g.sort_values("x")
             if ex == "exact" and au == "ai":
@@ -408,26 +417,15 @@ def figure(tab: pd.DataFrame, lt: pd.DataFrame, rho: dict | None, stem: Path | N
                 c, mk, lw, z = style.COLORS["red_dark"], "^", 1.0, 3
             elif ex.startswith("exact"):
                 c, mk, lw, z = (style.CONTRAST, "o", 1.5, 2) if ex == "exact" else (style.COLORS["blue_light"], "^", 1.0, 2)
-            elif nm in ("carleson", "pnt", "sphere_packing") and not (lp["extraction"].str.startswith("exact")
-                                                                       & (lp["authorship"] == "human")).any():
+            elif nm in ("carleson", "pnt", "sphere_packing") and not human_exact:
                 c, mk, lw, z = style.CONTRAST, "s", 1.0, 2
             else:
                 continue
-            ax.plot(g["x"], g["switch_rate"], marker=mk, ms=3, lw=lw, color=c, zorder=z)
+            ax.plot(g["x"], g["switch_rate"], marker=mk, ms=3.5, lw=lw, color=c, zorder=z)
             ax.plot(g["x"], g["shuffle"], ls="--", lw=0.8, color=c, alpha=0.7, zorder=z)
-        ax.plot([], [], color=style.HERO, marker="o", ms=3, label="NS, Euler (exact)")
-        if (lp["extraction"] == "exact_denested").any():
-            ax.plot([], [], color=style.COLORS["red_dark"], marker="^", ms=3, label="same, no nesting")
-        if (lp["extraction"].str.startswith("exact") & (lp["authorship"] == "human")).any():
-            ax.plot([], [], color=style.CONTRAST, marker="o", ms=3, label="human (exact)")
-        else:
-            ax.plot([], [], color=style.CONTRAST, marker="s", ms=3, label="Carleson, PNT+, SP (proxy)")
-        ax.plot([], [], ls="--", color=style.COLORS["gray"], lw=0.8, label="shuffle")
-        ax.set_xticks(range(len(BIN_ORDER)), BIN_ORDER, fontsize=7, rotation=45)
-        ax.set_xlabel("labelled steps in proof")
-        ax.set_ylabel("switches per move")
-        ax.legend(fontsize=6, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=2,
-                  handletextpad=0.3, columnspacing=0.8)
+        ax.set_xticks(range(len(BIN_ORDER)), BIN_ORDER)
+        ax.set_xlabel("Labelled steps in proof")
+        ax.set_ylabel("Switches per move")
         if rho:
             ax = axes[2]
             labels, i = [], 0
@@ -441,17 +439,24 @@ def figure(tab: pd.DataFrame, lt: pd.DataFrame, rho: dict | None, stem: Path | N
                     ((style.CONTRAST, "o") if not ex else (style.COLORS["blue_light"], "^"))
                 v, (lo, hi) = e["ratio_wp"], e["ratio_wp_ci"]
                 ax.errorbar(v, i, xerr=[[v - lo], [hi - v]], fmt=mk, color=c, ms=4, lw=1)
-                labels.append(NAMES.get(nm, nm) + (" (no nesting)" if ex else ""))
+                labels.append("– no nesting" if ex else NAMES.get(nm, nm))
                 i += 1
             for lb, (v, c, mk) in (rho_ref or {}).items():
                 ax.errorbar(v[0], i, xerr=[[v[0] - v[1]], [v[2] - v[0]]], fmt=mk, color=c, ms=4, lw=1)
                 labels.append(lb)
                 i += 1
             ax.axvline(1.0, **style.REFERENCE_LINE)
-            ax.set_yticks(range(len(labels)), labels, fontsize=7)
+            ax.set_yticks(range(len(labels)), labels)
+            ax.tick_params(axis="y", length=0)
             ax.invert_yaxis()
-            ax.set_xlabel(r"$\rho_{\mathrm{wp}}$ (goal-matched)")
-        style.panel_labels(axes, xs=[-0.62, -0.22, -0.95][:ncol])
+            ax.set_xlabel(r"$\rho_{\mathrm{wp}}$, goal-matched", loc="right")
+        # one legend for the figure: the kinds of rows (A, and the same marks in B and C) and B's shuffle lines
+        kinds = [k for k in look if k in set(t["kind"])]
+        hs = [plt.Line2D([], [], ls="", marker=look[k][1], ms=4, color=look[k][0], label=look[k][2]) for k in kinds]
+        hs.append(plt.Line2D([], [], ls="--", lw=0.8, color=style.COLORS["gray"], label="shuffle (B)"))
+        fig.legend(handles=hs, loc="outside lower center", ncols=3, frameon=False, handletextpad=0.3,
+                   columnspacing=1.2)
+        panel_letters(fig, axes)
         if stem is None:
             return fig
         paths = style.save(fig, stem)

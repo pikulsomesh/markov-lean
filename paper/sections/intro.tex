@@ -3,58 +3,87 @@
 
 Proofs often borrow from more than one area of mathematics. An inequality in
 analysis may close with an algebraic identity, and a number theory goal may
-reduce to a counting argument. Neural provers for Lean
-\citep{yang2023leandojo,xin2025deepseekproverv15} have no explicit notion of
-area: they sample tactics from a language model and expand the most likely
+reduce to a counting argument. In the Lean proof assistant
+\citep{demoura2021lean4}, a proof is a sequence of tactics, commands that each
+turn the current goal, the proposition still to be proved, into new goals.
+Neural provers for Lean
+\citep{yang2023leandojo,xin2025deepseekproverv15} do not represent which area
+of mathematics a goal belongs to: they sample tactics from a language model and expand the most likely
 branches. Whether a prover could gain from knowing where a proof is heading
-depends on a prior question that has not been measured: do single formal
-proofs move between areas, and if they do, is the movement ordered?
+depends on a prior question that has not been measured. Do single formal
+proofs move between areas of mathematics, and if they do, is the movement ordered?
 
-No Lean source records the area of a goal, so we measure it. Two LLM judges
-label the goal before every step of Mathlib proofs traced by LeanDojo with a
-top-level MSC 2020 code \citep{msc2020}, and we check the judges on benchmark
-statements whose area the benchmark authors recorded. We then ask whether
-steps in one area come in runs. A plain shuffle of each proof's areas is the
-wrong comparison, because consecutive goals share most of their text and any
-labeller that reads one goal at a time also produces runs. Our main statistic
-therefore compares adjacent steps with steps further apart in the same proof
-whose goals are equally similar.
+No Lean source records which area of mathematics a goal is about, so we
+measure it. A goal's area
+is its top-level code in the Mathematics Subject Classification (MSC 2020)
+\citep{msc2020}, such as 11 for number theory or 26 for real functions. Two
+large language model (LLM) judges, models that read a proof and name the area
+of each goal, label the goal before every step of proofs from Mathlib, Lean's
+community mathematics library \citep{mathlib2020}. The goals come from
+LeanDojo, a tool that records the goal before and after every tactic
+\citep{yang2023leandojo}. We check the judges on a gold set of benchmark
+statements whose area the benchmark authors recorded. A proof switches area
+when two consecutive labelled steps have different areas, and we ask whether
+steps in one area come in runs. Shuffling each proof's areas is the wrong
+comparison, because consecutive goals share most of their text and any
+labeller that reads one goal at a time also produces runs. Our main statistic,
+the within-proof matched ratio, therefore compares adjacent steps with steps
+further apart in the same proof whose goals are equally similar.
 
-Proofs are area-coherent, but the effect is modest.
-\resSwitchJudgeHas\% of proofs change area at all. At matched goal
-similarity, adjacent steps switch area at \resCoherenceWP{}
-[\resCoherenceWPLo, \resCoherenceWPHi] times the rate of far steps of the
-same proof, and calibrating against a goal-only classifier on the same pairs
-leaves \resCoherenceCal{} [\resCoherenceCalLo, \resCoherenceCalHi]. The
-lemmas that steps cite behave differently: their areas switch nearly as often
-as under a shuffle. We read this as a property of the library. Mathlib states
-cross-area facts as lemmas, so a proof crosses fields by citing a bridge lemma
-while its goal stays where it was.
+Our answer is yes for about a third of proofs, and those moves come in runs.
+\resSwitchJudgeHas\% of Mathlib proofs of 8 or more tactics change area at
+least once (the prevalence). At matched goal similarity, adjacent steps switch area at 0.83 to
+0.90 times the rate of far steps of the same proof, depending on how finely
+similarity is matched. Calibrating against a classifier that labels each goal
+on its own, without the rest of the proof, leaves \resCoherenceCal{} [\resCoherenceCalLo, \resCoherenceCalHi]. The
+lemmas that steps cite (their premises) behave differently: their areas switch nearly as often
+as under a shuffle. For provers, this places cross-area knowledge in premise
+retrieval rather than in the goal state. Research formalizations outside
+Mathlib also move in runs, to different degrees, and a project of mixed AI
+and human authorship on the Riemann hypothesis is closest to a shuffle.
+Whether AI-written proofs move more than human-written ones is a maybe: with
+two AI-written projects from one system, this design cannot tell.
 
-We also report two negative results. Before collecting labels, we tried to
-find areas without them, with a Markov state model (MSM) over goal-state
-embeddings borrowed from molecular simulation
-\citep{prinz2011markov,husic2018markov}, and fixed a pass threshold in
-advance. The model fails it, because goal-state text differs far more between
-proofs than within one. And area priors added to best-first search, built
-either from that model or from a classifier trained on the judges' labels,
-leave the solve rate on miniF2F unchanged.
+\paragraph{What could make this wrong.}
+% DRAFT (Claude) for the author to rewrite.
+The yes rests on the judges' labels, and five threats could undo it.
+First, a judge reads the whole proof and may smooth its labels into runs; a
+control relabels proofs with their steps shown in random order
+(Section~\ref{sec:switches}). Second, consecutive goals share text, so
+any labeller that reads one goal at a time forms runs; the matched and calibrated ratios address
+this (Section~\ref{sec:coherence-def}). Third, the gold set checks statements,
+not steps, so the precision of a single detected switch is unmeasured; judges
+from three other model families give the same picture
+(Appendix~\ref{app:third-judge}). Fourth, our intervals resample proofs, not
+Mathlib files, so they may be too narrow. Fifth, the prevalence depends on
+label granularity, judge confidence and proof length
+(Table~\ref{tab:prevalence}).
+
+Two further analyses, in the appendix, bound what areas do without labels and
+inside a prover (Section~\ref{sec:bounds}). A Markov state model, which groups
+goal-state embeddings into sets that the proofs rarely leave
+\citep{prinz2011markov,husic2018markov}, does not recover the judges' areas.
+Area priors in best-first search, which expands the most promising partial
+proof first, leave the solve rate on the miniF2F benchmark of competition
+problems \citep{zheng2022minif2f} unchanged within what the experiment
+resolves.
 
 \paragraph{Contributions.}
 \begin{itemize}
   \item Step-level MSC 2020 labels for \resSwitchJudgeProofs{} traced Mathlib
-  proofs from two LLM judges, with their agreement and their accuracy on a
-  gold set built only from benchmark metadata
-  \citep{zheng2022minif2f,tsoukalas2024putnambench}.
+  proofs from two LLM judges, with their agreement, their accuracy on a gold
+  set built only from benchmark metadata
+  \citep{zheng2022minif2f,tsoukalas2024putnambench}, and five judges from
+  other model families.
   \item A within-proof, goal-matched switch ratio $\rho_{\mathrm{wp}}$ with a
-  stratified permutation null and a calibration against goal-only labellers,
-  which shows that proofs are area-coherent beyond what goal similarity
-  explains and that the lemmas they cite are not.
-  \item The same measurement on four research formalizations, one of them a
-  single-field control, and on AI-written against human-written projects.
-  \item A negative result with its gate fixed in advance: an MSM over
-  goal-state embeddings does not recover areas, across microstate counts,
-  lags, and reversible, non-reversible and absorbing fits.
-  \item A paired test of two area priors in best-first search, which finds no
-  change in solve rate.
+  calibration against goal-only labellers. It shows that the order of a
+  proof's areas goes modestly beyond what goal similarity explains, while the
+  lemmas it cites show no such order.
+  \item The same measurement on four human-written research formalizations,
+  two AI-written ones and one of mixed authorship, with matched ratios from
+  \resPJStepEulerRho{} to \resPJStepPNTRho{} under one judge and an
+  authorship comparison that this design cannot resolve.
+  \item In the appendix, evidence that a Markov state model over goal-state
+  embeddings loses area signal in coarse-graining, and a paired comparison of
+  two area priors in best-first search.
 \end{itemize}

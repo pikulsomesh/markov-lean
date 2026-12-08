@@ -108,6 +108,15 @@ def make_results(root: Path, *, search: bool = True, switches: bool = True) -> P
         S.run(pilot, n_perm=19, n_boot=20, verbose=False)
     (root / "bridges").mkdir()
     shutil.copyfile(REPO / "paper" / "figures" / "preview" / "area_flow.pdf", root / "bridges" / "bridges.pdf")
+    # Claude judge ratios on the research projects (`markov-lean ai-human`), for the projects figure
+    (root / "ai_human").mkdir()
+    proj = {k: {"ratio": r, "ratio_ci95": [r - 0.04, r + 0.04], "proofs": 300}
+            for k, r in (("carleson", 0.67), ("pnt", 0.69), ("navier_stokes", 0.80), ("euler", 0.83))}
+    (root / "ai_human" / "ai_human.json").write_text(json.dumps({"sources": {"judge": {
+        "projects": proj, "comparison": {
+            "length_adjusted": {"ratio_difference": 0.031, "ratio_difference_ci95": [-0.001, 0.065],
+                                "ratio_difference_ci90": [0.004, 0.060]},
+            "project_permutation": {"p_two_sided": 0.067}}}}}))
     if search:
         _write_search(root / "search_eval")
         rep = root / "search_eval" / "report"  # what `markov-lean search-report` leaves next to the runs
@@ -564,7 +573,7 @@ def test_mac_search_run_draws_figure_5(tmp_path, paper_dir):
     assert v["resSearchSharedMiniF"] == "20"
     assert v["resSearchGainPutnam"] == r"\tbd"  # no Putnam run
     rows = (paper_dir / "figures" / "table_search.tex").read_text()
-    assert "dynamics term only ($\\lambda = 0.3$) & 40.0" in rows and "Random scores" in rows
+    assert "MSM areas ($\\lambda = 0.3$) & 40.0" in rows and "Random scores" in rows
     assert v["resSearchClassifierGainMiniF"] == r"\tbd"  # no classifier run: the macros wait, nothing breaks
 
 

@@ -4,8 +4,8 @@
 % `python -m markov_lean.step_embed` (results/step-embed/metrics.json).
 
 We embed each tactic step by the goal it acts on and project the embeddings
-with \textsc{umap}. The sample is 60{,}601 steps of 4{,}000 random LeanDojo
-proofs with eight or more steps (1{,}609 Mathlib files, 29 areas). A step's text
+with uniform manifold approximation and projection (\textsc{umap}). The sample is 60{,}601 steps of 4{,}000 random LeanDojo
+proofs with eight or more tactics (1{,}609 Mathlib files, 29 areas). A step's text
 is its full goal state and, separately, the target of its first goal; each is
 embedded with a 256-dimensional TF-IDF and truncated-SVD model fitted on the
 sample, and the two are concatenated. A step's area is the \textsc{msc} area of
@@ -32,20 +32,20 @@ microstates do (NMI 0.34 for 100 $k$-means clusters on the combined embedding,
 \begin{figure*}[t]
   \centering
   % committed real figure, not a \maybefigure (no synthetic preview)
-  \IfFileExists{figures/step_embedding.pdf}{\includegraphics[width=\textwidth]{figures/step_embedding.pdf}}{\fbox{\scriptsize\texttt{\detokenize{step_embedding}} not rendered yet}}
-  \caption{Proof steps embedded by their goal and projected with \textsc{umap},
-  coloured by the area of the theorem's file. (A)~Plain \textsc{umap}. (B)~The
+  \IfFileExists{figures/step_embedding.pdf}{\includegraphics{figures/step_embedding.pdf}}{\fbox{\scriptsize\texttt{\detokenize{step_embedding}} not rendered yet}}
+  \caption{Proof steps embedded by their goal and projected with uniform manifold approximation and projection (\textsc{umap}),
+  coloured by the area of the theorem's file; the five largest areas have their
+  own colour and the rest are gray. (A)~Plain \textsc{umap}. (B)~The
   neighbour graph also links each step to the steps before and after it in its
   proof. (C)~Supervised \textsc{umap}, guided by area. The black path is one
-  proof whose steps cite many areas (filled points: steps with a premise
-  label); (D)~zooms in on it in~(A).}
+  proof whose steps cite many areas (filled points: steps with a premise label, the area of a lemma the step cites); (D)~zooms in on it in~(A).}
   \label{fig:embed}
 \end{figure*}
 
 \begin{figure*}[t]
   \centering
   % committed real figure, not a \maybefigure (no synthetic preview)
-  \IfFileExists{figures/step_embedding_subfields.pdf}{\includegraphics[width=\textwidth]{figures/step_embedding_subfields.pdf}}{\fbox{\scriptsize\texttt{\detokenize{step_embedding_subfields}} not rendered yet}}
+  \IfFileExists{figures/step_embedding_subfields.pdf}{\includegraphics{figures/step_embedding_subfields.pdf}}{\fbox{\scriptsize\texttt{\detokenize{step_embedding_subfields}} not rendered yet}}
   \caption{Steps from two areas in the map of Figure~\ref{fig:embed}A, coloured
   by Mathlib subfolder; other steps in gray.}
   \label{fig:embed-sub}

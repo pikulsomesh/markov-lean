@@ -9,7 +9,7 @@ For a proof with $L$ labelled steps and area counts $n_i$, the expected switch
 rate under a within-proof shuffle is $e = 1 - \sum_i n_i(n_i-1)/(L(L-1))$; we
 summarise coherence by $\rho = \overline{r}/\overline{e}$, the mean observed
 switch rate over the mean shuffle expectation (proofs weighted equally).
-The headline $\rho = 0.71$ [0.70, 0.72] barely moves with the label source
+The raw ratio $\rho = 0.71$ [0.70, 0.72] barely moves with the label source
 (Haiku alone 0.72, Sonnet alone 0.71, a full-coverage tie-break consensus
 0.69), with the MSC granularity (merging the ten most-confused code pairs 0.69;
 six coarse groups 0.70), or when the 0.85\% of steps with several open goals
@@ -29,23 +29,102 @@ target differs from the last kept one (Jaccard $<0.5$) raises $\rho$ to 0.88
 0.88 when both judges report confidence $\ge 0.7$ and $\ge 0.8$), where
 switches become rare. For scale, the two judges agree at step level with NMI
 0.62 and $\kappa = 0.71$, the Mathlib folder reaches NMI 0.45--0.49 against a
-single judge, and the gate's macrostates reach 0.05. Two other facts bound the
+single judge, and the Markov state model's macrostates reach 0.05. Two other facts bound the
 claim: 79.5\% of agreed step labels equal the judge's own label for the whole
 proof, and the folder-pool null gives 0.545 switches per move against 0.115
 observed, so a proof's mix of areas matters far more than their order.
 
 \begin{figure*}[t]\centering
 \IfFileExists{figures/coherence_checks.pdf}%
-  {\includegraphics[width=\textwidth]{figures/coherence_checks.pdf}}%
+  {\includegraphics{figures/coherence_checks.pdf}}%
   {\fbox{\scriptsize coherence\_checks not rendered yet}}
 \caption{Robustness of area coherence. (A) $\rho$ with 95\% bootstrap
-intervals across label sources, confidence filters, MSC granularities,
+intervals across label sources, confidence filters, granularities of the Mathematics Subject Classification (MSC),
 labelled lengths, goal counts and goal-similarity thinning (dashed: $\rho=1$;
-dotted: headline). (B) Excess of $P(a_t=a_{t+k})$ over the within-proof
+dotted: the raw ratio of the consensus labels, the areas both judges give a step). (B) Excess of $P(a_t=a_{t+k})$ over the within-proof
 shuffle; the pair-weighted excess sums to zero in each proof, so it must turn
 negative at long lags. (C) $\rho$ per Mathlib folder ($\geq$100 proofs).}
 \label{fig:coherence-robustness}
 \end{figure*}
+
+\subsection{Specification curve and resampling unit}
+\label{app:spec-curve}
+The within-proof matched ratio $\rho_{\mathrm{wp}}$ involves several choices.
+A specification is one combination of them: the label source (consensus, Haiku
+alone, Sonnet alone, a tie-break that labels every step, or the consensus at
+confidence $\ge 0.7$), the granularity of areas (two-digit MSC codes, the ten
+most-confused pairs merged, or six coarse groups), the step filter (none, nested
+parents dropped, or also steps that repeat the previous goal), the similarity
+cells (eight variants), the smallest lag counted as far (2 to 5) and the largest
+lag (6 to 20). All 5{,}760 combinations, each with a 95\% bootstrap interval over
+proofs, have a median ratio of 0.849; 95\% of them lie between 0.770 and 0.918,
+99.8\% lie below 1, 89.7\% have an interval entirely below 1 and none has an
+interval entirely above 1 (Table~\ref{tab:spec-curve}). The ratio we report,
+0.897 [0.874, 0.919], sits above the median, so the choices made for it are
+conservative rather than favourable. The Mantel--Haenszel common odds ratio of a
+switch at adjacent against far pairs, pooled over strata of proof and
+similarity cell, is 0.789 [0.745, 0.836].
+
+\begin{table}[h]
+\centering\small
+\caption{The within-proof matched ratio, which compares adjacent steps with
+equally similar far steps in the same proof by their switch rates, across 5{,}760
+specifications (combinations of analysis choices). Each row fixes one choice
+and varies all others: the median over specifications and the range that
+holds 95\% of them. A value below 1 means adjacent steps switch area less
+often.}
+\label{tab:spec-curve}
+\begin{tabular}{l l r c}
+\toprule
+Choice & Level & Median & Middle 95\% \\
+\midrule
+Label source & consensus & 0.874 & 0.795--0.928 \\
+ & Haiku & 0.837 & 0.785--0.878 \\
+ & Sonnet & 0.860 & 0.801--0.903 \\
+ & tie-break & 0.840 & 0.779--0.887 \\
+ & consensus, confidence $\ge 0.7$ & 0.839 & 0.708--0.954 \\
+Areas & two-digit MSC & 0.849 & 0.770--0.917 \\
+ & ten pairs merged & 0.842 & 0.775--0.914 \\
+ & six coarse groups & 0.856 & 0.758--0.922 \\
+Smallest far lag & 2 & 0.857 & 0.809--0.906 \\
+ & 5 & 0.845 & 0.745--0.936 \\
+Largest far lag & 6 & 0.859 & 0.789--0.937 \\
+ & 20 & 0.844 & 0.765--0.909 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Resampling unit.} Proofs from one Mathlib file or namespace share
+definitions, so an interval that resamples proofs may be too narrow. Resampling
+2{,}116 files gives [0.873, 0.920] for the matched ratio and [0.899, 0.980] for
+the calibrated ratio (0.937); resampling 2{,}387 namespaces gives [0.874,
+0.919] and [0.900, 0.973]; resampling the 30 top-level Mathlib folders gives
+[0.861, 0.929] and [0.889, 0.978]. The share of proofs that switch area,
+35.9\%, has the interval [34.1, 37.8] when files are resampled.
+
+\paragraph{Which steps count.} Dropping goal states longer than 1{,}500
+characters, which the judges saw cut in the middle, gives 0.893 [0.871, 0.917];
+dropping the long proofs shown to the judges as a sample of 48 steps gives
+0.894 [0.870, 0.919]. Counting only consecutive tactics as neighbours gives
+0.820 [0.792, 0.848]. Of the step pairs both judges labelled, 27.3\% disagree;
+a disagreement sits between two consecutive agreed steps in 34.3\% of consensus
+switches and in 8.7\% of stays, so switches tend to lie where the area is
+ambiguous.
+
+\paragraph{A label that uses no judge.} Each identifier in a goal, other than
+names bound in the goal itself, is placed in the Mathlib file that declares it,
+and the step takes the most common MSC code of those files. This labels 85.6\%
+of steps and agrees with the consensus on 60.8\% of them (Cohen's $\kappa$
+0.58). As a content-only labeller it gives a matched ratio of 0.969 [0.921,
+1.020], and the judges' ratio on the same pairs divided by it is 0.933 [0.872,
+0.997], close to the 0.937 calibrated against the goal-only classifier.
+
+\paragraph{Shuffled-order control by judge.} On the 257 to 300 control proofs,
+with the matching of the main analysis, the matched ratio of labels made with
+the steps shuffled minus that of labels made in order is $-0.028$ [$-0.068$,
+0.013] for the consensus, $+0.000$ [$-0.061$, 0.065] for Sonnet and $+0.090$
+[0.011, 0.175] for Haiku. Haiku's labels are partly shaped by the order in
+which it reads the steps; the consensus labels are not detectably shaped by it.
 
 \subsection{Is coherence made by the judge's context?}
 \label{app:context-free}
@@ -113,13 +192,11 @@ errors are themselves correlated along a proof, which weakens this argument.
 \begin{figure*}[t]
 \centering
 \IfFileExists{figures/context_free.pdf}%
-  {\includegraphics[width=\textwidth]{figures/context_free.pdf}}%
+  {\includegraphics{figures/context_free.pdf}}%
   {\fbox{\scriptsize context\_free not rendered yet}}
-\caption{Context-free controls. (a) Switch rate over the within-proof shuffle
-expectation, with 95\% bootstrap intervals over proofs; hollow markers:
-target-only input, judges on premise-labelled steps, true tactic sequence;
-grey: negative controls. (b) Full-state cosine distance between consecutive
-goals at judge switch and non-switch moves. (c) Share of pairs with the same
+\caption{Context-free controls. (A) Switch rate over the within-proof shuffle expectation (the rate if the proof's own labels were in random order), with 95\% bootstrap intervals over proofs; hollow markers: target-only input (the target is the statement after a goal's hypotheses), judges on premise-labelled steps (steps whose cited lemmas, their premises, have a known area), true tactic sequence;
+grey: negative controls. (B) Full-state cosine distance between consecutive
+goals at judge switch and non-switch moves. (C) Share of pairs with the same
 area against the pair's goal distance, for adjacent (lag 1) and far
 (lag $\geq 3$) pairs.}
 \label{fig:context-free}
@@ -176,12 +253,12 @@ rather than theorems joining two fields.
 \begin{figure}[t]
   \centering
   \IfFileExists{figures/bridge_lemmas.pdf}%
-    {\includegraphics[width=0.6\textwidth]{figures/bridge_lemmas.pdf}}%
+    {\includegraphics{figures/bridge_lemmas.pdf}}%
     {\fbox{\scriptsize bridge\_lemmas not rendered yet}}
-  \caption{(a)~Share of citations carried by the most-cited lemmas, for
+  \caption{(A)~Share of citations carried by the most-cited lemmas (premises), for
   cross-area citations (lemma area differs from the goal's), same-area
   citations, and cross-area citations under a null with one cross-area rate
-  for every lemma (strict resolver). (b)~Share of steps that lose a cited
+  for every lemma (strict resolver). (B)~Share of steps that lose a cited
   premise when retrieval is restricted to the goal's area plus its $k$ most
   co-cited areas; 95\% bootstrap intervals over proofs.}
   \label{fig:bridge}

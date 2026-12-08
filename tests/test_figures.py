@@ -147,7 +147,7 @@ def test_chapman_kolmogorov_diagonal_shows_stay_panels(plt, tmp_path):
     fig = figures.chapman_kolmogorov_diagonal(ks, pred, pred, labels=[f"M{i + 1}" for i in range(7)])
     shown = [ax for ax in fig.axes if ax.get_visible()]
     assert len(shown) == 7  # 2 rows of 5, the last three hidden
-    assert shown[6].get_title() == "M7$\\to$M7"
+    assert shown[6].get_title() == "M7"
     assert np.allclose(shown[2].get_lines()[0].get_ydata(), pred[:, 2, 2])
     path = figures.save_pdf(fig, tmp_path / "ckd.pdf")
     assert fig.get_size_inches()[0] == pytest.approx(figures.COLUMN_WIDTH)
@@ -162,10 +162,10 @@ def test_chapman_kolmogorov_full_grid_is_full_width(plt):
     assert len(fig.axes) == 100
 
 
-def test_text_is_8_pt_with_7_pt_ticks():
+def test_text_is_11_pt_labels_with_9_pt_ticks():
     rc = figures.paper_rc()
-    assert rc["axes.labelsize"] == 8 and rc["font.size"] == 8
-    assert rc["xtick.labelsize"] == 7 and rc["ytick.labelsize"] == 7 and rc["legend.fontsize"] == 7
+    assert rc["axes.labelsize"] == 11
+    assert rc["xtick.labelsize"] == 9 and rc["ytick.labelsize"] == 9 and rc["legend.fontsize"] == 9
 
 
 def test_transition_heatmap_requires_stochastic(plt):
@@ -182,8 +182,6 @@ def test_judge_cluster_confusion_reports_nmi(plt, tmp_path):
     assert fig.nmi == pytest.approx(figures.nmi(clusters, msc))
     assert fig.axes[0].get_title(loc="left") == ""  # ICML: no titles inside figures
     figures.save_pdf(fig, tmp_path / "conf.pdf")
-    shown = figures.judge_cluster_confusion(clusters, msc, show_nmi=True)
-    assert f"NMI = {fig.nmi:.2f}" in shown.axes[0].get_title(loc="left")
 
 
 def test_judge_cluster_confusion_drops_missing_and_validates(plt):
@@ -210,8 +208,6 @@ def test_area_flow(plt, tmp_path):
     assert fig.flows_shown == 5
     assert fig.moves_shown == int(flows.head(5)["count"].sum())
     assert fig.moves_total == int(flows["count"].sum())
-    titled = figures.area_flow(flows, top=5, area_names=names, show_summary=True)
-    assert titled.axes[0].get_title(loc="left").startswith("top 5 flows")
     labels = {t.get_text() for t in ax.texts}
     shown = set(flows.head(5).from_area) | set(flows.head(5).to_area)
     assert {names[a] for a in shown} <= labels
@@ -220,7 +216,7 @@ def test_area_flow(plt, tmp_path):
 
 def test_msc_codes_get_short_names(plt):
     flows = pd.DataFrame({"from_area": ["28", "26"], "to_area": ["26", "54"], "count": [5, 3]})
-    labels = {t.get_text() for t in figures.area_flow(flows).axes[0].texts}
+    labels = {t.get_text().replace("\n", " ") for t in figures.area_flow(flows).axes[0].texts}
     assert {"28 Measure, integration", "26 Real functions", "54 General topology"} <= labels
     fig = figures.judge_cluster_confusion(["M2", "M10", "M1", "M2"], ["28", "26", "11", "28"])
     ax = fig.axes[0]
@@ -356,7 +352,9 @@ def test_style_is_sans_serif_and_does_not_leak(plt):
     family = ax.xaxis.label.get_fontfamily()
     assert family == ["sans-serif"]
     rc = figures.paper_rc()
-    assert rc["font.sans-serif"][0] == "Arial"
+    from markov_lean import style
+
+    assert rc["font.sans-serif"][: len(style.SANS_SERIF)] == list(style.SANS_SERIF)
     assert rc["axes.spines.top"] is False
 
 

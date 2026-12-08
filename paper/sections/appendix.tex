@@ -1,6 +1,16 @@
 \section{Reproducibility}
 \label{app:repro}
 
+\begin{table}[t]
+  \caption{Data. Proof counts are after filtering to at least 8 tactics;
+  benchmark sets contribute statements only.}
+  \label{tab:data}
+  \centering\small
+  \setlength{\tabcolsep}{5pt}
+  \resultstable{table_data}
+\end{table}
+
+
 All settings are in the code's configuration files: \texttt{configs/pilot.yaml}
 for the data filter and the Markov state model, \texttt{configs/judge.yaml}
 for the judge models and prompt limits, \texttt{configs/search.yaml} for the
@@ -8,146 +18,180 @@ prover, and \texttt{configs/search\_eval\_mac\_b64.yaml} and
 \texttt{configs/search\_eval\_mac\_classifier.yaml} for the search budget and
 conditions. The proof sample, the clustering, the permutations and the
 bootstraps use fixed seeds. The model fit, the gold check and the search ran
-on an Apple M2 Mac Mini with 16 GB of memory; the stability sweep, the
+on a computer with 16 GB of memory and no GPU; the stability sweep, the
 non-reversible fits, the content-matched analysis and its calibration ran on
 4-core cloud machines without a GPU. The Claude judges ran through the
 Anthropic Message Batches API, and the judges from other families through
 hosted inference endpoints. Every table, figure and number in the paper is
 written by one command from the saved results, so a number in the text
-cannot drift from its source. The code, configurations and result tables
-are in the supplementary material, released without the author's name.
+cannot drift from its source. The code, configurations and result tables are at \codelink.
 
-\section{Model checks}
-\label{app:checks}
+\subsection{Judge prompt and output}
+\label{app:judge-prompt}
+Each judge gets one request per proof through the Anthropic Message Batches
+API, at effort \texttt{low} with at most 4{,}096 output tokens. A proof with
+more than 48 tactics shows an even sample of 48 steps. Goal states longer than
+1{,}500 characters are cut in the middle, which keeps the hypotheses at the
+start and the target at the end, and tactics are cut at 400 characters. The
+answer must follow a JSON schema in which the step labels come before the
+whole-proof label. The judges from other model families get the same system
+prompt, user message and schema through hosted inference endpoints. The
+system prompt, with the list of codes elided, is:
+{\small
+\begin{verbatim}
+You label Lean 4 proofs with areas of mathematics from the Mathematics Subject
+Classification 2020 (MSC 2020), using its two-digit top-level codes only.
 
-The Markov state model of Section~\ref{sec:msm} uses lag $\lag =
-\resLag$ and $m = \resNumMacrostates$ macrostates. Figure~\ref{fig:its} gives
-its implied timescales and transition matrix, Figure~\ref{fig:ck} the
-Chapman--Kolmogorov test for staying in each macrostate, and
-Figure~\ref{fig:ck-full} the test for every pair. The nine small macrostates
-are single microstates made slow by a few long proofs, not areas, and
-detailed balance on the macrostate chain is never rejected.
-Table~\ref{tab:areas} scores the macrostates and the baselines against the
-judges' consensus areas.
+For each proof step you are shown the tactic and the goal state it acts on. Give the
+area that the mathematics of that goal state belongs to, as a working mathematician
+would classify it. Classify the mathematical content of the goal, not the tactic:
+`simp`, `ring` or `omega` say nothing about the area by themselves. A step can sit in
+a different area from the theorem, for example a real-analysis estimate inside a
+number-theory proof; label what the step is about. Goals that are pure logic or
+bookkeeping (introducing variables, splitting conjunctions) take the area of the
+surrounding argument, not 03, unless the goal itself is about logic or set theory.
 
-\begin{table}[t]
-  \caption{Agreement with the judges' consensus MSC codes. Brackets are
-  95\% bootstrap intervals over proofs; AMI corrects NMI for the number of
-  groups. The rows above the second rule are scored on the same labelled
-  steps. The folder and namespace rows label each step by its Mathlib folder
-  or the first components of its theorem name; the $k$-means rows cluster the
-  same goal-state features, or the same microstate centers, into $m$ groups
-  with no dynamics; the judges' proof label gives every step the judges'
-  own whole-proof label, an oracle; the random partition keeps the
-  macrostate sizes. The null rows give the macrostates' mean score when
-  their labels are shuffled over all steps, swapped between proofs of the
-  same length, or shuffled within each proof, with $p = $ \resNullRowP,
-  \resNullProofP{} and \resNullWithinP{} for the observed NMI. The last row
-  scores the synthetic set against its planted areas.}
-  \label{tab:areas}
-  \centering\small
-  \resultstable{table_areas}
-\end{table}
+Then give one area for the whole proof: the area of the theorem's statement.
 
-\begin{figure*}[t]
-  \centering
-  \maybefigure{implied_timescales}{\columnwidth}\hfill
-  \maybefigure{transition_matrix}{\columnwidth}
-  \caption{The slow timescales do not settle with the lag, and one macrostate
-  takes almost every step. Left: implied timescales against the lag $\lag$,
-  both in proof steps; bands are bootstrap intervals over proofs, and the gray
-  region marks processes faster than the lag. Right: transition matrix
-  between the \resNumMacrostates{} macrostates at lag \resLag.}
-  \label{fig:its}
-\end{figure*}
+For every label give a confidence between 0 and 1 for how sure you are of the area.
+Use the full range: about 0.9 when the area is unmistakable, about 0.5 when two areas
+are equally plausible.
 
-\begin{figure}[t]
-  \centering
-  \maybefigure{chapman_kolmogorov_diagonal}{\columnwidth}
-  \caption{Chapman--Kolmogorov test, probability of staying in each
-  macrostate. Lines show the model's prediction $\T(\lag)^k$; points show
-  $\T(k\lag)$ estimated directly from the data, with bootstrap error bars.}
-  \label{fig:ck}
-\end{figure}
+MSC 2020 top-level classes:
+[one line per two-digit code with its name, 63 lines]
+\end{verbatim}}
+\noindent The user message is:
+{\small
+\begin{verbatim}
+Theorem: <theorem name>
 
-\begin{figure*}[t]
-  \centering
-  \maybefigure{chapman_kolmogorov}{\textwidth}
-  \caption{Chapman--Kolmogorov test for every pair of macrostates: panel
-  (row $i$, column $j$) is the probability of moving from $i$ to $j$. Lines
-  show the model's prediction $\T(\lag)^k$; points show $\T(k\lag)$
-  estimated directly from the data, with bootstrap error bars.}
-  \label{fig:ck-full}
-\end{figure*}
+Statement (initial goal):
+<goal before the first tactic>
+
+The proof has <n> steps; 48 of them are shown.      [only when n > 48]
+Proof steps. Label each one, using the step numbers given:
+[step 0] tactic: <tactic, cut at 400 characters>
+goal before:
+<goal state, cut in the middle at 1,500 characters>
+...
+State after the last shown step:
+<goal state>
+\end{verbatim}}
+\noindent The output schema, with every field required and no others allowed, is:
+{\small
+\begin{verbatim}
+{"steps": [{"step": <int>, "msc": <two-digit code>, "confidence": <number>}, ...],
+ "proof_msc": <two-digit code>,
+ "proof_confidence": <number>}
+\end{verbatim}}
+
 
 \section{Area switching}
 \label{app:area-chord}
 
-Figure~\ref{fig:switches} draws each statistic of Table~\ref{tab:switches}
-against its nulls, and Figure~\ref{fig:area-chord} shows which areas the
-switches connect.
+Table~\ref{tab:prevalence} shows how the share of proofs that change area
+moves with the choices behind it. Merging codes before the consensus turns
+some disagreements into agreed steps, so the coarse rows cover more proofs.
+The raw ratio barely moves with granularity, rises toward 1 when only
+confident steps count, and falls for longer proofs.
+
+\begin{table}[t]
+  \caption{The share of proofs that change area depends on label granularity,
+  judge confidence and proof length. Raw ratios are switch rates over the within-proof shuffle expectation (the rate if the proof's own labels were in random order), with 95\% bootstrap intervals over
+  proofs. Each confidence row keeps the steps on which both judges report at
+  least that confidence, and the proofs with two or more such steps. The
+  coarse rows merge codes of the Mathematics Subject Classification (MSC) into six groups, or merge the ten most frequent disagreement pairs, before forming the consensus label (the area both judges give a step). A single judge labels
+  every step, so its rows include the steps the consensus drops. }
+  \label{tab:prevalence}
+  \centering\small
+  \begin{tabular}{@{}lrrl@{}}
+    \toprule
+    Variant & Proofs & Change area & Raw ratio [95\% CI] \\
+    \midrule
+    Consensus, 8+ tactics (headline) & 7{,}781 & 35.9\% & 0.710 [0.699, 0.720] \\
+    Haiku alone, every step & 8{,}423 & 60.3\% & 0.722 [0.714, 0.729] \\
+    Sonnet alone, every step & 8{,}423 & 54.3\% & 0.711 [0.703, 0.719] \\
+    \midrule
+    Six coarse groups, headline steps & 7{,}781 & 22.6\% & 0.709 [0.693, 0.725] \\
+    Six coarse groups & 8{,}185 & 23.5\% & 0.696 [0.682, 0.711] \\
+    Ten most confused pairs merged & 8{,}143 & 30.1\% & 0.691 [0.679, 0.706] \\
+    \midrule
+    Both judges, confidence $\ge 0.5$ & 7{,}404 & 30.6\% & 0.715 [0.702, 0.728] \\
+    Both judges, confidence $\ge 0.7$ & 3{,}437 & 6.6\% & 0.792 [0.753, 0.829] \\
+    Both judges, confidence $\ge 0.8$ & 1{,}873 & 1.8\% & 0.881 [0.806, 0.945] \\
+    \midrule
+    12+ tactics & 4{,}112 & 44.3\% & 0.670 [0.656, 0.683] \\
+    16+ tactics & 2{,}451 & 51.0\% & 0.644 [0.630, 0.660] \\
+    24+ tactics & 1{,}021 & 58.4\% & 0.602 [0.583, 0.622] \\
+    32+ tactics & 510 & 62.0\% & 0.586 [0.559, 0.609] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:switches} gives every switch statistic with its nulls,
+Figure~\ref{fig:switches} draws each of them against its nulls, and
+Figure~\ref{fig:area-chord} shows which areas the switches connect.
+
+\begin{table*}[t]
+  \caption{Within-proof area switching, each proof weighted equally.
+  Observed values carry 95\% bootstrap intervals over proofs; each null gives
+  its mean, with the two-sided permutation $p$ in parentheses. A switch is a
+  change of area between consecutive labelled steps; switches per move divide
+  a proof's switches by its length minus one; dwell is the number of steps
+  spent in one area before a switch. The shuffle null reorders each proof's
+  own areas, so it fixes the share of proofs with a switch and the share of
+  steps off the proof's main area; the Markov null draws from a first-order
+  chain fit per Mathlib folder and started at the proof's first area; the
+  folder pool deals each folder's areas out to its proofs at random; the noise
+  floor keeps each proof in its main area and moves each step to another
+  area with a probability set by the two judges' step agreement for judge
+  rows and by the mean share of a step's premises outside its main area for
+  premise rows; macrostate rows (sets of goal states that a label-free Markov state model, a model of jumps between clusters of goal states in Appendix~\ref{app:msm}, treats as one) have no such rate. Premise rows label a step by the Mathlib folders of the lemmas it cites (its premises), mapped to classes of the Mathematics Subject Classification (MSC), and use
+  train proofs with at least \resSwitchPremiseMinSteps{} tactic steps
+  (\resSwitchPremiseCoverage\% of LeanDojo steps get such a label). Judge rows
+  cover \resSwitchJudgeProofs{} proofs, macrostate rows
+  \resSwitchMacroProofs{} and premise rows \resSwitchPremiseProofs{}
+  proofs with at least two labelled steps.}
+  \label{tab:switches}
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \resultstable{table_switches}
+\end{table*}
+
 
 \begin{figure*}[t]
   \centering
   \maybefigure{switches}{\textwidth}
-  \caption{Judge areas switch less often than every null, and premise areas
-  about as often as a shuffle. Top: each statistic of Table~\ref{tab:switches},
+  \caption{Judge areas switch less often than every null, and premise areas (the areas of the lemmas a step cites) about as often as a shuffle. (A--D) Each statistic of Table~\ref{tab:switches},
   observed (points, 95\% bootstrap intervals over proofs) and the mean under
-  each null (bars). Bottom left, one panel per area source: the distribution
+  each null (bars). (E, F) One panel per area source: the distribution
   of dwell, the steps a proof stays in one area, observed and under each null,
   on a log scale; runs at the ends of a proof are censored, under the nulls as
-  well. Bottom right: switches per move by proof length, observed and under
+  well. (G) Switches per move by proof length, observed and under
   the shuffle null.}
   \label{fig:switches}
 \end{figure*}
 
 \begin{figure}[t]
   \centering
-  \maybefigure{area_chord}{\columnwidth}
+  \maybefigure{area_chord}{3.25in}
   \caption{Moves between areas within proofs, as a directed chord diagram.
   The \resChordAreas{} busiest areas have their own arc and the rest are
   pooled as Other; the ribbons cover \resChordCoverage\% of area changes
   (moves within Other are not drawn). Arc length and the percentage under each
   label give the area's share of move ends (out plus in); a tick marks 1\%.
-  Each ribbon leaves its source flat, in the source's color, and ends in a
-  point at its target; its width and opacity grow with the number of moves.}
+  Each ribbon leaves its source flat, in the source's color, and ends in a point at its destination area; its width and opacity grow with the number of moves.}
   \label{fig:area-chord}
 \end{figure}
 
 
-\section{Search details}
-\label{app:search}
-
-Algorithm~\ref{alg:search} gives the search loop. The code also has two
-further factors for the target, a count of visits to each area and a term
-that pushes the search out of an area where it has stalled; both are off in
-every run reported here, so $g(s)$ is the first factor alone.
-
-\begin{algorithm}[t]
-  \caption{Best-first search with an area prior.}
-  \label{alg:search}
-  \begin{algorithmic}[1]
-    \REQUIRE theorem $s_0$, prover $p_{\mathrm{LM}}$, coarse matrix $\T_{\mathrm{c}}$, mix $\lambda$
-    \STATE $Q \gets \{(s_0, 0)\}$
-    \WHILE{$Q \neq \emptyset$ and budget remains}
-      \STATE pop the highest-scoring $(s, c)$ from $Q$
-      \STATE $g \gets a(s)\,\T_{\mathrm{c}}$, normalized
-      \FORALL{tactic $t$ among 8 samples from $p_{\mathrm{LM}}(\cdot \mid s)$}
-        \STATE run $t$ in Lean; skip it on error or a repeated state
-        \IF{$t$ closes the goal}
-          \STATE \textbf{return} the proof
-        \ENDIF
-        \STATE $\pi(t) \gets (1-\lambda)\,p_{\mathrm{LM}}(t \mid s) + \lambda\,p_{\mathrm{area}}(t)$, with $p_{\mathrm{area}} \propto a(s')^{\top} g$
-        \STATE push $(s', c + \log \pi(t))$ onto $Q$
-      \ENDFOR
-    \ENDWHILE
-    \STATE \textbf{return} failure
-  \end{algorithmic}
-\end{algorithm}
-
-\input{sections/projects}
-\input{sections/review_checks}
 \input{sections/confound}
+\input{sections/review_checks}
 \input{sections/judges_ai_human}
+\input{sections/projects}
+\IfFileExists{sections/case_studies_appendix.tex}{\input{sections/case_studies_appendix}}{}
+\input{sections/msm_appendix}
+\input{sections/search_appendix}
 \input{sections/step_embedding}
 \input{sections/formal}
+\input{sections/related_extended}

@@ -710,80 +710,82 @@ def markdown(rep: dict, results: dict[str, dict]) -> str:
 
 def draw(results: dict[str, dict], dwell: pd.DataFrame):
     """The figure as a matplotlib Figure: statistics against nulls (top), dwell and switch rate by length (bottom)."""
-    import matplotlib
     import matplotlib.pyplot as plt
     import seaborn as sns
 
-    from .figures import BASE_PT, SMALL_PT, TEXT_WIDTH, paper_rc
+    from . import style
+    from .figures import SMALL_PT, TEXT_WIDTH, panel_letters
 
-    with matplotlib.rc_context(paper_rc()):  # drawn at the full text width it prints at
-        fig = plt.figure(figsize=(TEXT_WIDTH, 4.3), layout="constrained")
-        top, bottom = fig.subfigures(2, 1, height_ratios=[1, 1.05])
+    C = style.COLORS
+    # observed in the hero red; each null a gray or blue with its own line style (dwell) and offset (top)
+    pal = {"observed": style.HERO, "shuffle": style.CONTRAST, "markov": C["gray_dark"], "pooled": C["gray"],
+           "noise": C["blue_light"]}
+    dash = {"observed": "", "shuffle": (4, 1.5), "markov": (1, 1), "pooled": (6, 1.5, 1, 1.5), "noise": (2, 2)}
+    src_look = [(style.HERO, "o"), (style.CONTRAST, "s"), (C["gray_dark"], "D"), (C["red_light"], "^")]
+    with style.context():  # drawn at the full text width it prints at
+        fig = plt.figure(figsize=(TEXT_WIDTH, 4.6), layout="constrained")
+        top, bottom = fig.subfigures(2, 1, height_ratios=[1, 1.1])
         axes = top.subplots(1, len(STATS))
         srcs = list(results)
-        pal = dict(zip(["observed", *NULLS], sns.color_palette(n_colors=1 + len(NULLS))))
         seen: set[str] = set()  # label each series once, at its first appearance (macrostates have no noise null)
         for ax, st in zip(axes, STATS):
             for i, src in enumerate(srcs):
                 v = _overall(results[src])["statistics"][st]
                 ax.errorbar([i], [v["observed"]], yerr=[[v["observed"] - v["ci95"][0]], [v["ci95"][1] - v["observed"]]],
-                            fmt="o", color=pal["observed"], ms=4, capsize=2, zorder=3,
+                            fmt="o", color=pal["observed"], ms=4, capsize=0, zorder=3,
                             label="Observed" if i == 0 else None)
                 for k, n in enumerate(results[src]["nulls"]):
                     d = v["nulls"][n]
-                    ax.plot([i + 0.12 * (k + 1)], [d["null_mean"]], marker="_", ms=8, mew=1.5, color=pal[n],
+                    ax.plot([i + 0.14 * (k + 1)], [d["null_mean"]], marker="_", ms=8, mew=1.8, color=pal[n],
                             ls="none", label=NULL_LABELS[n] if n not in seen else None)
                     seen.add(n)
             # one word per line, so two or three sources fit under a quarter-width panel
-            ax.set_xticks(range(len(srcs)), [SOURCE_LABELS.get(s, s).replace(" ", "\n") for s in srcs], rotation=0,
-                          fontsize=SMALL_PT)
+            ax.set_xticks(range(len(srcs)), [SOURCE_LABELS.get(s, s).replace(" ", "\n") for s in srcs], rotation=0)
+            ax.tick_params(axis="x", length=0)
             ax.set_xlim(-0.4, len(srcs) - 0.2)
-            ax.set_title(STAT_LABELS[st], fontsize=BASE_PT)
-            sns.despine(ax=ax)
-        handles, labels = [], []
-        for ax in axes:
-            for h, l in zip(*ax.get_legend_handles_labels()):
-                if l not in labels:
-                    handles.append(h)
-                    labels.append(l)
-        top.legend(handles, labels, loc="outside lower center", ncol=len(labels))
+            ax.set_title(STAT_LABELS[st], fontsize=SMALL_PT, pad=4)   # a short header, the caption names panels
+        # one legend for the top row and the dwell panels: colour, and the line style the dwell panels use
+        shown = ["observed"] + [n for n in NULLS if n in seen]
+        handles = [plt.Line2D([], [], color=pal[h], lw=1.4, dashes=dash[h] or (None, None),
+                              marker="o" if h == "observed" else None, ms=4,
+                              label="Observed" if h == "observed" else NULL_LABELS[h]) for h in shown]
+        top.legend(handles=handles, loc="outside lower center", ncol=len(handles), frameon=False, handlelength=2.8)
 
         bax = bottom.subplots(1, len(srcs) + 1)
         bax = np.atleast_1d(bax)
         for ax, src in zip(bax, srcs):
             d = dwell[(dwell["source"] == src) & (dwell["dwell"] <= 30) & (dwell["share"] > 0)]
-            sns.lineplot(data=d, x="dwell", y="share", hue="series", ax=ax, palette=pal, marker="o", ms=3,
-                         hue_order=[h for h in ["observed", *NULLS] if h in set(d["series"])], legend=False)
+            order = [h for h in ["observed", *NULLS] if h in set(d["series"])]
+            sns.lineplot(data=d, x="dwell", y="share", hue="series", style="series", ax=ax, palette=pal,
+                         dashes={h: dash[h] for h in order}, hue_order=order, style_order=order, legend=False,
+                         lw=1.2)
             ax.set_yscale("log")
-            ax.set_xlabel("Dwell (steps)")
+            ax.set_xlabel(f"Dwell, {SOURCE_LABELS.get(src, src)}")
             ax.set_ylabel("Share of runs")
-            ax.set_title(f"{SOURCE_LABELS.get(src, src)}: dwell", fontsize=BASE_PT)
-            sns.despine(ax=ax)
         ax = bax[-1]
-        rows = []
-        for src in srcs:
-            for e in results[src]["strata"]:
-                if e["kind"] != "length":
-                    continue
-                v = e["statistics"]["switch_rate"]
-                rows.append({"source": SOURCE_LABELS.get(src, src), "length": e["stratum"], "series": "Observed",
-                             "rate": v["observed"]})
-                if "shuffle" in v["nulls"]:
-                    rows.append({"source": SOURCE_LABELS.get(src, src), "length": e["stratum"], "series": "Shuffle",
-                                 "rate": v["nulls"]["shuffle"]["null_mean"]})
-        if rows:
-            df = pd.DataFrame(rows)
-            order = list(length_bin(np.asarray(LENGTH_EDGES)))  # 2-3, 4-7, ... whichever source comes first
-            df["length"] = pd.Categorical(df["length"], categories=[o for o in order if o in set(df["length"])],
-                                          ordered=True)
-            df = df.sort_values("length", kind="stable")
-            sns.lineplot(data=df, x="length", y="rate", hue="source", style="series", marker="o", ms=3, ax=ax,
-                         sort=False)
-            ax.legend(fontsize=SMALL_PT, frameon=False, handlelength=1.5, labelspacing=0.3)
-        ax.set_xlabel("Proof length (labelled steps)")
+        for k, src in enumerate(srcs):
+            col, mk = src_look[k % len(src_look)]
+            rows = [(e["stratum"], e["statistics"]["switch_rate"]) for e in results[src]["strata"]
+                    if e["kind"] == "length"]
+            if not rows:
+                continue
+            order = [o for o in length_bin(np.asarray(LENGTH_EDGES))]
+            rows.sort(key=lambda r: order.index(r[0]) if r[0] in order else len(order))
+            x = [order.index(r[0]) for r in rows]
+            ax.plot(x, [r[1]["observed"] for r in rows], marker=mk, ms=3.5, color=col, lw=1.3)
+            sh = [r[1]["nulls"].get("shuffle", {}).get("null_mean", np.nan) for r in rows]
+            ax.plot(x, sh, ls="--", lw=1.0, color=col)
+        order = list(length_bin(np.asarray(LENGTH_EDGES)))
+        ax.set_xticks(range(len(order)), order)
+        ax.set_xlabel("Labelled steps")
         ax.set_ylabel("Switches per move")
-        ax.set_title("Switch rate by length", fontsize=BASE_PT)
-        sns.despine(ax=ax)
+        hs = [plt.Line2D([], [], color=src_look[k % len(src_look)][0], marker=src_look[k % len(src_look)][1], ms=3.5,
+                         lw=1.3, label=SOURCE_LABELS.get(s, s)) for k, s in enumerate(srcs)]
+        panels = list(axes) + list(bax)
+        len_letter = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[len(panels) - 1]
+        hs.append(plt.Line2D([], [], color=C["gray_dark"], ls="--", lw=1.0, label=f"shuffle ({len_letter})"))
+        bottom.legend(handles=hs, loc="outside lower right", ncol=len(hs), frameon=False)
+        panel_letters(fig, panels, y=1.06)
     return fig
 
 
@@ -792,11 +794,11 @@ def figure(results: dict[str, dict], dwell: pd.DataFrame, path_stem: Path) -> li
     import matplotlib
     import matplotlib.pyplot as plt
 
-    from .figures import paper_rc
+    from . import style
 
     fig = draw(results, dwell)
     written = []
-    with matplotlib.rc_context(paper_rc()):  # font families resolve when the figure is drawn
+    with matplotlib.rc_context(style.rc()):  # font families resolve when the figure is drawn
         for suffix in (".pdf", ".png"):
             p = path_stem.with_suffix(suffix)
             fig.savefig(p)

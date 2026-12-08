@@ -16,7 +16,7 @@
         {\tiny\textcolor{red}{synthetic preview, not a result}}\end{minipage}}%
       {\fbox{\parbox[c][0.45\linewidth][c]{#2}{\centering\scriptsize\texttt{\detokenize{#1}}\\not rendered yet}}}}}
 % Placeholder for a number that waits on a run.
-\newcommand{\tbd}{\textcolor{red}{--}}
+\newcommand{\tbd}{\textcolor{red}{\textnormal{--}}}
 % Input a generated table fragment from figures/ if it exists; else its
 % synthetic preview from figures/preview/ with a red note; else a labelled box.
 \newcommand{\maybetable}[1]{%
@@ -26,3 +26,7 @@
       {\input{figures/preview/#1.tex}\par\vspace{1pt}%
         {\tiny\textcolor{red}{synthetic preview, not a result}}}%
       {\fbox{\scriptsize\texttt{\detokenize{#1}} not rendered yet}}}}
+% A column-width (3.25 in) figure drawn on its own, with a bold sans panel letter at its top-left corner,
+% for two such figures set side by side as panels A and B of one float.
+\newcommand{\lettered}[2]{\begin{minipage}[t]{3.25in}\vspace{0pt}%
+  {\fontsize{12}{12}\selectfont\sffamily\bfseries #1}\\[1pt]\maybefigure{#2}{3.25in}\end{minipage}}

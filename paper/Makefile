@@ -4,11 +4,20 @@
 MAIN := main
 LATEXMK := $(shell command -v latexmk 2>/dev/null)
 
-.PHONY: all pdf clean style
+.PHONY: all pdf anon arxiv clean style
 
 all: pdf
 
+# Anonymous ICML submission: `make` writes main.pdf, `make anon` also main-anon.pdf.
 pdf: $(MAIN).pdf
+
+anon: $(MAIN).pdf
+	cp $(MAIN).pdf $(MAIN)-anon.pdf
+
+# Named arXiv version: same source with \namedbuild defined.
+arxiv:
+	latexmk -pdf -interaction=nonstopmode -halt-on-error -jobname=$(MAIN)-arxiv -usepretex='\def\namedbuild{}' $(MAIN).tex
+
 
 $(MAIN).pdf: $(MAIN).tex macros.tex refs.bib $(wildcard *.sty) $(wildcard *.bst) $(wildcard sections/*.tex) $(wildcard figures/*.pdf)
 ifdef LATEXMK

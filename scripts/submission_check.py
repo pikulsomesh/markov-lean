@@ -194,8 +194,15 @@ def _rel(p: Path, root: Path) -> str:
 INPUT_RE = re.compile(r"\\(?:input|include)\s*\{([^}]+)\}")
 
 
+NAMED_ONLY_RE = re.compile(r"\s*%\s*named-build-only:\s*(begin|end)\b")
+
+
 def flatten(paper: Path, main: str = "main.tex") -> list["TexLine"]:
     """Lines of main.tex in document order, each \\input file spliced in after its line.
+
+    Lines between ``% named-build-only: begin`` and ``% named-build-only: end`` belong to
+    the named arXiv build (``make arxiv``) and are blanked, since the anonymous build
+    never prints them.
 
     Every existing file is read once; ``#`` arguments (macro definitions) are not followed.
     """
@@ -206,7 +213,14 @@ def flatten(paper: Path, main: str = "main.tex") -> list["TexLine"]:
         if p in seen or not p.is_file():
             return
         seen.add(p)
+        named_only = False  # lines between the markers print only in the named arXiv build
         for i, raw in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            marker = NAMED_ONLY_RE.match(raw)
+            if marker:
+                named_only = marker.group(1) == "begin"
+            if named_only or marker:
+                out.append(TexLine(p, i, raw, ""))
+                continue
             code = _blank_hidden_args(strip_comments(raw))
             out.append(TexLine(p, i, raw, code))
             for m in INPUT_RE.finditer(strip_comments(raw)):

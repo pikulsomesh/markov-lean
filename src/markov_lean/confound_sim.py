@@ -453,9 +453,11 @@ def draw(S: dict, C: pd.DataFrame, grid: pd.DataFrame, noise: float = MAIN_NOISE
 
     from . import style
 
+    from .figures import panel_letters
+
     CS = _content_style(style)
     with style.context():
-        fig, axes = plt.subplots(1, 3, figsize=(style.TEXT_WIDTH, 2.5), layout="constrained")
+        fig, axes = plt.subplots(1, 3, figsize=(style.TEXT_WIDTH, 2.75), layout="constrained")
         ax = axes[0]                                   # A: rho_wp against the true effect
         lo = 0.6
         ax.plot([lo, 1.02], [lo, 1.02], **style.REFERENCE_LINE)
@@ -468,13 +470,12 @@ def draw(S: dict, C: pd.DataFrame, grid: pd.DataFrame, noise: float = MAIN_NOISE
                         lw=1.2, capsize=0, mfc=col if fill else "white", label=CONTENT_NAME[content])
         obs = S["real"]["rho_wp_all3"]
         ax.axhline(obs, color=style.COLORS["gray"], lw=0.8, ls="-.")
-        ax.text(lo + 0.015, obs - 0.012, f"judges {obs:.2f}", fontsize=style.TICK_PT - 1,
-                color=style.COLORS["gray_dark"], ha="left", va="top")
+        ax.text(lo + 0.015, obs - 0.012, f"judges {obs:.2f}", color=style.COLORS["gray_dark"], ha="left",
+                va="top")
         ax.set_xlim(lo, 1.02)
         ax.set_ylim(lo, 1.02)
         ax.set_xlabel(r"true effect $\tau$")
         ax.set_ylabel(r"$\rho_{\mathrm{wp}}$ (all three measures)")
-        ax.legend(frameon=False, fontsize=style.TICK_PT - 2, loc="upper left", handlelength=2.2)
 
         ax = axes[1]                                   # B: rho_wp with no order effect
         z = grid[np.isclose(grid.noise, noise) & (grid.gamma == 0)]
@@ -489,12 +490,12 @@ def draw(S: dict, C: pd.DataFrame, grid: pd.DataFrame, noise: float = MAIN_NOISE
             fpr = float((d.perm_p_all3 < 0.05).mean())
             ax.hist(d.rho_wp_all3, bins=bins, color=col, alpha=0.7 if fill else 1.0,
                     histtype="stepfilled" if fill else "step", lw=1.2, ls="-" if fill else ls,
-                    label=f"{CONTENT_NAME[content]}: {fpr:.0%}")
+                    label=f"{fpr:.0%}")
         ax.axvline(1.0, **style.REFERENCE_LINE)
         ax.set_xlabel(r"$\rho_{\mathrm{wp}}$ at $\gamma=0$ (no order effect)")
         ax.set_ylabel("replicates")
-        ax.legend(frameon=False, fontsize=style.TICK_PT - 2, loc="upper left", title="rejected at 5%",
-                  title_fontsize=style.TICK_PT - 2, alignment="left")
+        ax.legend(frameon=False, loc="upper left", title="rejected at 5%", alignment="left", handlelength=1.6,
+                  borderaxespad=0.1)
         ax.set_ylim(top=ax.get_ylim()[1] * 2.0)
 
         ax = axes[2]                                   # C: bias of each estimator at tau = 0.90
@@ -514,7 +515,10 @@ def draw(S: dict, C: pd.DataFrame, grid: pd.DataFrame, noise: float = MAIN_NOISE
         ax.invert_yaxis()
         ax.set_xlabel(r"bias at $\tau=%.2f$" % S["bias_at_tau"]["tau"])
         ax.tick_params(axis="y", length=0)
-        style.panel_labels(axes, xs=[-0.24, -0.22, -0.42])
+        # one legend for the three content models (same colour, marker and line in every panel)
+        fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=3, frameon=False,
+                   handlelength=2.4, columnspacing=1.5)
+        panel_letters(fig, axes)
     return fig
 
 

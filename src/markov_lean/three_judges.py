@@ -496,23 +496,21 @@ def figure(rep: dict):
                     xticklabels=names, yticklabels=names, annot_kws={"size": 9}, linewidths=0.5, linecolor="white")
         ax.tick_params(axis="both", rotation=0, length=0)
         fl = ag.get("step", {}).get("common", {}).get("fleiss_kappa")
-        ax.set_title("Step-level $\\kappa$" + (f" (Fleiss {fl:.2f})" if fl is not None and np.isfinite(fl) else ""),
-                     fontsize=9, loc="left")
-        S.panel_labels([ax], "A", x=-0.36, y=1.04)
+        ax.set_xlabel("Step-level $\\kappa$" + (f" (Fleiss {fl:.2f})" if fl is not None and np.isfinite(fl) else ""))
 
         ax = axes[1]
         labels = []
         for i, p in enumerate(step_pw):
             labels.append(f"{disp[p['a']]}–{disp[p['b']]}")
             nim_pair = p["a"].startswith(NIM_PREFIX) or p["b"].startswith(NIM_PREFIX)
-            col = S.COLORS["blue"] if nim_pair else S.COLORS["red"]
+            col, mk = (S.COLORS["blue"], "s") if nim_pair else (S.COLORS["red"], "o")
             lo, hi = p["kappa_ci95"]
-            ax.errorbar(p["kappa"], i - 0.12, xerr=[[p["kappa"] - lo], [hi - p["kappa"]]], fmt="o", color=col,
+            ax.errorbar(p["kappa"], i - 0.12, xerr=[[p["kappa"] - lo], [hi - p["kappa"]]], fmt=mk, color=col,
                         ms=4.5, capsize=2, elinewidth=1)
             q = proof_pw.get((p["a"], p["b"]))
             if q is not None and np.isfinite(q["kappa"]):
                 lo, hi = q["kappa_ci95"]
-                ax.errorbar(q["kappa"], i + 0.12, xerr=[[q["kappa"] - lo], [hi - q["kappa"]]], fmt="o", mfc="white",
+                ax.errorbar(q["kappa"], i + 0.12, xerr=[[q["kappa"] - lo], [hi - q["kappa"]]], fmt=mk, mfc="white",
                             color=col, ms=4.5, capsize=2, elinewidth=1, ls="none")
         ax.set_yticks(range(len(labels)), labels)
         ax.invert_yaxis()
@@ -520,8 +518,7 @@ def figure(rep: dict):
         ax.set_xlabel("Cohen's $\\kappa$")
         ax.set_ylim(len(labels) - 0.5, -0.5)
         ax.axvline(0.6, **S.REFERENCE_LINE)
-        ax.text(0.59, len(labels) - 0.55, "substantial ", fontsize=8, color=S.COLORS["gray"], ha="right", va="bottom")
-        S.panel_labels([ax], "B", x=-0.52, y=1.04)
+        ax.text(0.59, len(labels) - 0.55, "substantial ", color=S.COLORS["gray_dark"], ha="right", va="bottom")
 
         ax = axes[2]
         if g:
@@ -534,12 +531,12 @@ def figure(rep: dict):
                 hi = 100 * c[1] - a if np.isfinite(c[1]) else 0
                 ax.errorbar(a, i, xerr=[[lo], [hi]], fmt=js[j]["marker"], color=js[j]["color"], ms=5.5,
                             capsize=2, elinewidth=1)
-                ax.text(a, i - 0.18, f"{a:.1f}", ha="center", va="bottom", fontsize=8, color=S.COLORS["gray_dark"])
+                ax.text(a, i - 0.18, f"{a:.1f}", ha="center", va="bottom", color=S.COLORS["gray_dark"])
             base = [100 * float(g["judges"][j]["strict"].get("majority_baseline_accuracy", np.nan))
                     for j in judges if j in g["judges"]]
             if base and np.isfinite(base[0]):
                 ax.axvline(base[0], **S.REFERENCE_LINE)
-                ax.text(base[0], n - 0.45, " majority class", fontsize=8, color=S.COLORS["gray"], va="bottom")
+                ax.text(base[0], n - 0.45, " majority class", color=S.COLORS["gray_dark"], va="bottom")
             ax.set_yticks(range(n), names)
             ax.invert_yaxis()
             ax.set_ylim(n - 0.4, -0.75)
@@ -550,19 +547,20 @@ def figure(rep: dict):
             ax.axis("off")
             msg = ("No gold-set labels yet." if not c else
                    f"NIM vs Claude consensus\n$\\kappa$ = {c.get('kappa', float('nan')):.2f}\non {c.get('n', 0):,} steps")
-            ax.text(0.5, 0.5, msg, ha="center", va="center", fontsize=9, color=S.COLORS["gray_dark"],
-                    transform=ax.transAxes)
-        S.panel_labels([ax], "C", x=-0.36, y=1.04)
+            ax.text(0.5, 0.5, msg, ha="center", va="center", color=S.COLORS["gray_dark"], transform=ax.transAxes)
         nim = [j for j in judges if j.startswith(NIM_PREFIX)]
         R = S.COLORS
         handles = [plt.Line2D([], [], color=R["gray_dark"], marker="o", ls="none", ms=4.5, label="step level"),
                    plt.Line2D([], [], color=R["gray_dark"], marker="o", mfc="white", ls="none", ms=4.5,
                               label="proof level"),
-                   plt.Line2D([], [], color=R["red"], lw=4, label="Claude judges"),
-                   plt.Line2D([], [], color=R["blue"], lw=4,
+                   plt.Line2D([], [], color=R["red"], marker="o", ms=4.5, lw=1, label="Claude judges"),
+                   plt.Line2D([], [], color=R["blue"], marker="s", ms=4.5, lw=1,
                               label="NIM judge" + (f" ({nim[0][len(NIM_PREFIX):]})" if nim else ""))]
-        fig.legend(handles=handles, loc="outside lower center", ncols=4, frameon=False, handlelength=1.2,
+        fig.legend(handles=handles, loc="outside lower center", ncols=4, frameon=False, handlelength=1.6,
                    columnspacing=1.2)
+        from .figures import panel_letters
+
+        panel_letters(fig, axes)
     return fig
 
 

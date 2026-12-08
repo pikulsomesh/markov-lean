@@ -1,4 +1,4 @@
-"""Shared figure style for the markov-lean paper (Somesh's atlas-figures guide, minus the Atlas-only parts).
+"""Shared figure style for the markov-lean paper (one style for every figure).
 
 Import it in every new figure instead of setting fonts, sizes or colours by hand::
 
@@ -58,7 +58,9 @@ def rc() -> dict:
         "axes.linewidth": 0.8, "lines.linewidth": 1.5,
         "axes.spines.top": False, "axes.spines.right": False,
         "savefig.dpi": 300, "savefig.bbox": "tight", "savefig.pad_inches": 0.02,
-        "mathtext.fontset": "dejavusans",
+        # math in the same sans-serif as the text; symbols it lacks fall back to STIX Sans
+        "mathtext.fontset": "custom", "mathtext.rm": "sans", "mathtext.it": "sans:italic",
+        "mathtext.bf": "sans:bold", "mathtext.fallback": "stixsans",
     }
 
 
@@ -107,7 +109,8 @@ def save(fig, stem: str | Path, png: bool = True) -> list[Path]:
     import matplotlib
 
     kw = {"bbox_inches": "tight", "pad_inches": 0.02}
-    with matplotlib.rc_context({"pdf.fonttype": 42, "ps.fonttype": 42}):
+    # the whole rc, because a text's font family ("sans-serif") is resolved against the rc at draw time
+    with matplotlib.rc_context(rc()):
         fig.savefig(out[0], **kw)
         if png:
             out.append(stem.with_suffix(".png"))
@@ -132,9 +135,11 @@ def _to_srgb(c):
 def check(fig, stem: str | Path) -> list[Path]:
     """Write ``<stem>_gray.png`` and ``<stem>_deutan.png`` previews of a drawn figure to look at before
     committing (legible in grayscale, distinguishable for deuteranopia)."""
+    import matplotlib
     import matplotlib.pyplot as plt
 
-    fig.canvas.draw()
+    with matplotlib.rc_context(rc()):   # fonts resolve at draw time
+        fig.canvas.draw()
     rgb = np.asarray(fig.canvas.buffer_rgba(), dtype=float)[..., :3] / 255.0
     gray = rgb @ np.array([0.2126, 0.7152, 0.0722])
     deu = _to_srgb(_to_linear(rgb) @ _DEUTAN.T)
