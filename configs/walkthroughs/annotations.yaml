@@ -1,0 +1,654 @@
+# Plain-language annotations for the case-study walkthroughs (markov_lean.walkthroughs).
+# Keyed by case, then proof_id; `steps` keys are the step numbers where the primary judge switches area.
+# Drafted Dec 8, 2026 by Claude from each step's tactic and goal states; the author reviews and edits them.
+# `_case` is a short description of the project. An entry whose proof is no longer picked is ignored.
+
+rh:
+  _case: This project formalizes the Riemann hypothesis and the generalized Riemann hypothesis for Dirichlet L-functions,
+    with supporting libraries on CM fields, adeles, lattices and perfect rings. In the walkthroughs most labelled
+    steps sit in number theory (11) or commutative algebra (13); the switches are short excursions into measure
+    and integration (28), real functions (26) or linear algebra (15) when an analytic bound or dimension count is
+    needed, plus several moves that follow the notation of `ring`, `field` or `simp` rather than a change of method.
+  rh:New.Lift.KummerChart.PairingSide.jump_le_of_fitsWindows:
+    summary: The lemma says that every jump index in a pairing side of a Kummer chart is at most a window bound
+      η, given that the jumps fit the prescribed windows and a sign condition holds. The proof unpacks the window
+      hypothesis into cases and closes each with `omega` or `decide`, so every labelled step stays in number theory
+      (11); the label reflects the setting, while the actual reasoning is integer arithmetic.
+    steps: {}
+  rh:New.Rows.tsum_inv_norm_realCoord_pow_le:
+    summary: The lemma shows that nonzero points of a scaled lattice in the real coordinates of a CM field have
+      norm at least m, that the sum of their inverse norms raised to the power 2q converges, and that it is at most
+      (5/m) to the power 2q. Most steps stay in number theory (11); the proof leaves it once, for a dimension count
+      labelled linear algebra (15), before closing with a packing estimate for separated points.
+    steps:
+      5: Inside the auxiliary claim `h_dim`, `simpa` with `finrank_real_of_complex` shows that the real dimension
+        of the complex Euclidean space indexed by infinite places times ι, plus 2, is at most 2q, using the bound
+        on q. This is a genuine dimension computation, so the move to linear algebra (15) matches what the step
+        does, though it is a one-line side condition.
+      6: The proof closes the main goal with `tsum_inv_pow_le_of_separated`, a summation bound for points that are
+        pairwise separated and bounded away from zero, fed by the distance facts and the dimension bound. The label
+        returns to number theory (11) because the goal is phrased in terms of the lattice; the lemma itself is a
+        geometric packing estimate, so the area is a judgement about notation.
+  rh:New.Variety.exists_perfect_valuationRing_factor:
+    summary: The lemma factors a composite of algebra maps between perfect rings, whose images have totally ordered
+      divisibility, through a perfect algebra that is a valuation domain. The proof shows the kernel is prime, that
+      the quotient and a saturated subalgebra are perfect, and that divisibility in the subalgebra is total, so
+      all 52 steps remain in commutative algebra (13) without a switch.
+    steps: {}
+  rh:New.norm_mul_mollifier_sub_le:
+    summary: On the line Re z = 2 the lemma bounds the difference between a Gaussian Mellin factor times a Dirichlet
+      L-function times a mollifier and the squared Gaussian factor by 9/T. The proof alternates between number theory
+      (11), where it uses Mellin identities for theta series and nonvanishing of L, and measure and integration
+      (28), where it proves integrability and evaluates integrals; the last few switches to fields (12) come from
+      `field` and `ring` and look like artefacts.
+    steps:
+      3: The proof records that 3 times the exponential of minus u is integrable on the positive half-line, by scaling
+        `integrableOn_exp_neg_Ioi`. This is a dominating function prepared for later use, so the label measure and
+        integration (28) fits what the step establishes.
+      4: The proof defines the integrand F(u), a complex power of u times a theta series whose coefficients are
+        the character times the Möbius function. Setting up this Möbius-twisted theta series is arithmetic in content,
+        which is why the label returns to number theory (11), although the step itself is only a definition.
+      6: The proof shows F is integrable on the positive half-line by dominating it with the exponential bound from
+        step 3 and checking measurability of the power and the theta series. This is a dominated-integrability argument,
+        so the move back to measure and integration (28) reflects the method.
+      8: Inside the claim `h_head`, the proof rewrites the quotient of the Gaussian factor by the L-function, minus
+        the mollifier, as the integral of F over the interval from 0 to 1/T, using `mellin_thetaSeries_moebius`
+        and splitting the half-line integral with `setIntegral_sdiff`. The step mixes a number-theoretic Mellin
+        identity with an integral decomposition; the judge chose number theory (11), which is defensible but not
+        the only reading.
+      11: This `simp` closes a side goal saying that 3 times the Lebesgue measure of the interval from 0 to 1/T
+        equals 3/T. The fact is about Lebesgue measure, so measure and integration (28) is accurate, but the step
+        is bookkeeping rather than a new line of argument.
+      12: The proof bounds the norm of F(u) by 3 on that interval, using the earlier bound by 3 times the exponential
+        of minus u and the fact that this exponential is at most 1 for nonnegative u. This is an elementary inequality
+        for a real exponential, which plausibly explains the label real functions (26).
+      14: Inside the claim `h_prod`, the proof rewrites the L-function as its Dirichlet series for real part above
+        1 and the product with the Gaussian factor as the Mellin transform of a theta series. These are identities
+        about L-functions, so the return to number theory (11) matches the content.
+      15: The proof evaluates the integral of 3 times the exponential of minus u over the positive half-line as
+        3, with `integral_const_mul` and `integral_exp_neg_Ioi_zero`. This is a direct integral computation, so
+        measure and integration (28) is a natural label.
+      16: The proof records that the Dirichlet L-function does not vanish at z, citing the nonvanishing theorem
+        for real part at least 1. Nonvanishing of L-functions is a central number-theoretic input, so the switch
+        to number theory (11) reflects a real change of topic.
+      18: The `field` tactic verifies that the original expression equals the product of the Gaussian factor, the
+        L-function and the mollifier minus the quotient, using that L is nonzero. The step is algebraic normalization;
+        the label fields and polynomials (12) follows the tactic's name and the division in the goal rather than
+        a change of method.
+      19: With `grw`, the proof splits the norm of the product and substitutes the integral identity and the two
+        bounds of 3 and 3/T, reducing the goal to 3 times 3/T. This assembles the analytic estimate; the judge labels
+        it number theory (11), following the L-function in the goal.
+      20: '`ring` checks that 3 times 3/T equals 9/T. The step itself is arithmetic bookkeeping; the label fields
+        and polynomials (12) follows the tactic rather than a change of method.'
+  rh:Lib.Weil.MixedModel.SchwartzBruhat:anon@488:
+    summary: The lemma shows that the Schrödinger action by a vector y sends a Schwartz–Bruhat function on finite
+      adeles to another Schwartz–Bruhat function, checking continuity of the phase, invariance under an idempotent
+      and compact support. The labels shuttle between number theory (11), general topology (54) and commutative
+      algebra (13), but most switches come from `fun_prop`, `intro` and `simp` steps that unfold the action or simplify
+      idempotent scalars, so the movement is largely a labelling artefact.
+    steps:
+      2: '`fun_prop` proves that the phase map, a dot product of y with an idempotent multiple of a sum of vectors,
+        is continuous. Continuity is a topological fact, so general topology (54) fits, though the step is automatic.'
+      3: The proof introduces x for the invariance condition, that the action applied to an idempotent multiple
+        of x agrees with the action at x. The step is bookkeeping; the return to number theory (11) follows the
+        adelic notation of the goal.
+      5: Inside the claim `h_vec`, `simp` with `smul_add`, `smul_smul` and `idem_mul_self` shows that multiplying
+        by an idempotent twice is the same as once. The label commutative algebra (13) follows the idempotent identity
+        in the goal; the step is routine simplification.
+      6: The proof unfolds the Schrödinger action on both sides with `schrodingerAct_apply`, substitutes the vector
+        identity and uses the idempotent invariance of the original function. The label goes back to number theory
+        (11), following the additive character and adelic function in the goal.
+      7: The same `simp` with idempotent rules finishes the invariance goal. As at step 5, commutative algebra (13)
+        is a reading of the idempotent notation rather than a new method.
+      8: For the compact support condition, `simp` unfolds the action in the goal so that it reads as a character
+        value times the shifted function. The step is unfolding; the label returns to number theory (11) with the
+        adelic notation.
+
+navier_stokes:
+  _case: This project, written largely by an AI system, formalizes a construction for the Navier–Stokes equations,
+    with many lemmas about axisymmetric profiles, jet bounds, wave classes and correction cycles. In the walkthroughs
+    the proofs live mostly in partial differential equations (35), real functions (26) and fluid mechanics (76);
+    the switches are short excursions to real-function or order (06) labels when a side inequality is closed by
+    `linarith` or `nlinarith`, so many of them track the goal's notation more than a change of method. The five
+    judges often disagree here, with Nemotron in particular preferring fluid mechanics (76) or other codes.
+  navier_stokes:NavierStokes.ReferenceBounds.sourceN_model:
+    summary: The lemma says that the axial source term of a family of radial profiles agrees with a model function
+      evaluated on the jets of the profile and the pressure. The proof unfolds the definitions, clears the nonzero
+      parameter Λ with `field_simp` and finishes with `ring`, so every step stays in fluid mechanics (76) for the
+      primary judge; Claude Sonnet reads the same steps as partial differential equations (35).
+    steps: {}
+  navier_stokes:NavierStokes.CorrectionInitializationNoOptions.MovingInitialization.zeroMean_gr_smooth:
+    summary: The lemma shows that a quantity built from the covariance of a state with zero mean is smooth on the
+      slow domain of a region, for every index n. The proof establishes a support condition for each covariance
+      entry, rewrites the quantity as a combination of radial divergence, axial derivative and inverse-radius terms,
+      and concludes smoothness; it moves once from partial differential equations (35) to real functions (26) and
+      back, and the judges disagree throughout.
+    steps:
+      4: The step proves that the radial coordinate x.1 lies in an interval from a₀ to b₀, chaining the reference
+        bounds on the length function with the support hypothesis. This is an interval inequality on real numbers,
+        so real functions (26) is reasonable; GLM and both Claude judges agree, while Nemotron keeps fluid mechanics
+        (76).
+      6: Inside the claim `hgr`, the proof rewrites the quantity with `zeroMean_gr`, turning it into minus the sum
+        of a radial divergence, an axial derivative and an inverse-radius term of covariance entries. Expressing
+        it through differential operators fits partial differential equations (35), but the judges split across
+        35, 76, 26 and 76, so the area is uncertain.
+  navier_stokes:NavierStokes.ModulatedHistories.density_perturbation_jet_bound:
+    summary: The lemma bounds the n-th derivative of the change in a density vector when two smooth functions are
+      perturbed by small functions, giving a bound linear in the perturbation size eps. The proof combines product
+      and sum bounds for iterated derivatives, an explicit formula for the difference computed componentwise with
+      `ring`, and a series of `nlinarith` constant estimates, all within real functions (26) for the primary judge.
+      Other judges sometimes label the componentwise algebra as general (00), mechanics (70) or commutative algebra
+      (13), which reflects notation rather than method.
+    steps: {}
+  navier_stokes:NavierStokes.CorrectionStep.CycleParameters.finalBlock_increment_bounds:
+    summary: 'The lemma shows that the increment of the final correction block, for both velocity and pressure coefficients,
+      belongs to a uniform wave class with a lowered exponent, given such bounds for the particular and signed blocks.
+      The proof runs the same pattern twice: weaken an exponent with `linarith`, then check a pointwise identity
+      with `change` and `ring`; the switches to order (06) and commutative algebra (13) follow those small arithmetic
+      and algebraic side goals rather than a change of method.'
+    steps:
+      3: '`linarith` proves that 1/2 + σ − κ is at most 1/2 + σ, using κ ≥ 0, so that the exponent of the particular
+        block can be lowered. The step is an inequality between real numbers; the primary judge calls it order (06),
+        while Nemotron and both Claude judges say real functions (26), and either way it is bookkeeping.'
+      4: The proof introduces the block index, n, the point x and its membership in the domain to check that the
+        two expressions agree pointwise. This is bookkeeping, and the return to partial differential equations (35)
+        follows the wave-class setting in the goal.
+      5: '`change` restates the pointwise goal as an explicit identity between sums and differences of velocity
+        coefficients. Only the primary judge calls this commutative algebra (13); GLM and both Claude judges keep
+        partial differential equations (35), so the switch looks like a labelling artefact of an additive identity.'
+      7: Having finished the velocity part, the proof introduces the frequency j for the pressure part. The step
+        is bookkeeping and the label returns to partial differential equations (35) with the wave-class goal.
+      9: As at step 3, `linarith` shows 1 + σ − κ is at most 1 + σ in order to lower the pressure exponent. The
+        primary judge again labels the inequality order (06), others choose real functions (26); the step is arithmetic
+        bookkeeping.
+      10: The proof introduces the block index, n and x for the pressure identity. The return to partial differential
+        equations (35) follows the goal and is not a change of method.
+      11: '`change` restates the pressure identity as an explicit sum and difference of coefficients, which `ring`
+        then closes. As at step 5, commutative algebra (13) is the primary judge''s reading of a linear identity;
+        most other judges keep 35.'
+  navier_stokes:NavierStokes.PulseCone.derivativeCoefficient_le:
+    summary: The lemma bounds a derivative coefficient of a tail profile by 2001/1000 when two small parameters
+      are tiny. The proof collects numerical inequalities about decay rates and a geometric source term, then clears
+      the denominator and closes with `nlinarith`. Its labels alternate between real functions (26) and partial
+      differential equations (35) almost every time an auxiliary `have` is stated against the main goal or a side
+      inequality is closed, so the back-and-forth is a pattern of goal notation, not of method; Nemotron labels
+      every step number theory (11).
+    steps:
+      7: The proof records that the geometric source term is nonnegative, via `geometricSource_nonneg`. The fact
+        is used in later inequalities; the move to partial differential equations (35) follows the main goal, which
+        mentions the derivative coefficient, rather than any differential reasoning in the step.
+      9: '`linarith` with the bound h < 1/2 proves that 1/2 − h is nonnegative. This is an elementary real inequality,
+        so real functions (26) fits; the switch reflects that the side goal no longer mentions the PDE quantity.'
+      18: The proof multiplies the earlier numerical inequality `hbase` by the positive parameter λ. The step is
+        an algebraic manipulation of inequalities; the primary judge labels it partial differential equations (35)
+        because the main goal is in view, while both Claude judges keep real functions (26).
+      20: '`nlinarith` proves that λ is at most 2001/1000 times the squared decay rate. This is a polynomial inequality,
+        so real functions (26) is the natural reading; the switch is caused by the side goal''s notation.'
+      21: The proof multiplies the inequality just proved by the nonnegative geometric source term. As at step 18,
+        the label partial differential equations (35) follows the main goal rather than the method, and both Claude
+        judges disagree.
+      23: '`positivity` shows that 2001/1000 times the squared decay rate is nonnegative. The step is bookkeeping;
+        real functions (26) follows the side goal.'
+      24: The proof unfolds the derivative coefficient into a quotient whose numerator and denominator involve λ,
+        h, the source term, the decay rate and an equilibrium numerator. Unfolding the definition of a PDE quantity
+        is a plausible reason for partial differential equations (35), but the step itself does no analysis.
+      26: After `div_le_iff₀` clears the positive denominator, `nlinarith` combines the collected inequalities to
+        prove the polynomial bound. This is real-number inequality reasoning, so real functions (26) fits, and most
+        judges agree with the label.
+
+euler:
+  _case: This project, written largely by an AI system, formalizes constructions for the incompressible Euler equations,
+    including operators on cylinder L² spaces, wave packets and scale sequences. In the walkthroughs the proofs
+    live in functional analysis (46), real functions (26) and sequences and series (40); the switches mostly move
+    to order (06) or real functions (26) when a positivity or linear-arithmetic side goal is closed, and back when
+    the main goal returns, so many of them are labelling artefacts rather than changes of method.
+  euler:EulerLpCylinderRectangular.fullPathMap_norm:
+    summary: The lemma says that the full path map, a continuous linear map built from a periodic operator family,
+      has operator norm at most 1. The proof applies the operator-norm bound criterion, reduces to a pointwise bound
+      for continuous functions on a compact space and uses the norm bound of the underlying operator, so every step
+      stays in functional analysis (46).
+    steps: {}
+  euler:EulerLpCylinderTranslation.translate_mem:
+    summary: The lemma says that translating a function supported in a set S on the cylinder gives a function supported
+      in Ω, when the shifted set lies inside Ω. The proof restates support as an almost-everywhere vanishing condition,
+      transports it along the measure-preserving translation and then checks the pointwise implication, moving from
+      functional analysis (46) to measure and integration (28) and back.
+    steps:
+      1: The proof extracts from membership of u in the supported space the statement that u vanishes almost everywhere
+        outside the spatial set of S. Working with almost-everywhere statements for a measure fits measure and integration
+        (28), and four of five judges agree.
+      3: After `filter_upwards` has fixed a point x, `rw [hx]` replaces the translated function's value at x by
+        the value of u at the shifted point. The return to functional analysis (46) is the primary judge's reading;
+        GLM and both Claude judges keep measure and integration (28), and the step is a rewrite rather than a new
+        method.
+  euler:EulerPacketFrameStability.frame_cross_numerator_error:
+    summary: The lemma bounds the difference between a perturbed frame cross numerator and its ideal value by an
+      explicit combination of the perturbation sizes times the fourth power of Θ. The proof introduces auxiliary
+      coefficients, bounds each perturbed product with triangle inequalities and `abs_product_difference`, and assembles
+      the estimate with `nlinarith`, so all 85 steps remain in real functions (26). Claude Haiku and Claude Sonnet
+      sometimes label the `let` and `ring` steps fields and polynomials (12), which follows notation rather than
+      method.
+    steps: {}
+  euler:EulerPacketPhysicalLowBounds.good_step_bounds:
+    summary: The lemma bounds the norms of two matrices A and H and the quadratic form of H, given that they differ
+      from reference matrices by a shear term and a pressure term up to small errors. The proof bounds the shear
+      and pressure terms and combines them with triangle inequalities and an upper quadratic-form estimate. Its
+      switches alternate between functional analysis (46) and order (06) whenever a scalar side goal is closed by
+      `nlinarith` or `positivity`, and the judges disagree widely, so the movement reflects goal notation.
+    steps:
+      2: '`nlinarith` proves that size is nonnegative from the hypothesis bounding amp times the norms of r and
+        w by δ times size. This is a real inequality, and only the primary judge calls it order (06); the others
+        choose real functions (26) or linear algebra (15), so the switch is a labelling artefact.'
+      3: The proof records that V is nonnegative because it bounds the norm of M. The label returns to functional
+        analysis (46) because the main goal with matrix norms is in view; the step is a one-line fact.
+      5: Inside the bound on the shear term, `nlinarith` checks that amp times the norms of r and w is at most size
+        times δ. This is scalar arithmetic labelled order (06) by the primary judge and real functions (26) by most
+        others; it is bookkeeping either way.
+      11: '`linarith` combines the bound on the norm of B with the shear-term bound to finish the first norm estimate
+        for A. The goal is a sum of operator norms, which is why the label returns to functional analysis (46),
+        and both Claude judges agree.'
+      18: '`positivity` shows that 2 times the norm of M is nonnegative, a side condition for multiplying inequalities.
+        The step is bookkeeping and the label order (06) follows the inequality''s form.'
+      20: The proof bounds the quadratic form of the pressure term on z by 2Vδ·size times the squared norm of z,
+        chaining the upper bound `pressureTerm_upper` with the cost estimate. A quadratic-form bound for an operator
+        fits functional analysis (46); Claude Sonnet and two other judges prefer linear algebra (15).
+  euler:EulerPacketInitialScale.mean_summable:
+    summary: The lemma shows that a majorant sequence built from a scale sequence, with polynomial and exponential
+      factors, is summable. The proof compares it term by term with a known summable sequence via `Summable.of_nonneg_of_le`
+      and shows the comparison with exponential monotonicity. It alternates between sequences and series (40) for
+      the comparison and real functions (26) whenever a `positivity` side goal appears, so the back-and-forth follows
+      side goals.
+    steps:
+      5: '`positivity` shows that K times C to the power N is positive, a side condition for the summable comparison
+        sequence. The step is bookkeeping; real functions (26) follows the inequality in the goal, and GLM keeps
+        sequences and series (40).'
+      6: The proof applies the comparison test `of_nonneg_of_le`, reducing summability of the majorant to nonnegativity
+        and a termwise bound by the known summable sequence. This is the central series argument, and all judges
+        except Nemotron label it sequences and series (40).
+      11: '`positivity` shows that the n-th term of the majorant, a product of exponentials and powers, is nonnegative.
+        The step is a positivity check; the label real functions (26) follows the exponential expression.'
+      12: The proof introduces n for the termwise comparison. The step is bookkeeping, and the label returns to
+        sequences and series (40) because the goal again ranges over the index of the series.
+      19: '`positivity` shows a prefactor of powers is nonnegative so that it can be cancelled from both sides.
+        The step is bookkeeping, labelled real functions (26); the remaining comparison of exponents also stays
+        in 26.'
+
+sphere_packing:
+  _case: This project, written by human contributors, formalizes Viazovska's solution of the sphere packing problem
+    in dimension 8, with modular forms, Jacobi theta functions and the radial integrals that build the magic function.
+    In the walkthroughs the proofs sit in number theory (11), functions of a complex variable (30) and special functions
+    (33); switches go to sequences and series (40) when a theta series is summed, to group theory (20) when generators
+    of a modular group are used, and to real functions (26) for a limit of a real exponential. The judges disagree
+    often about whether theta-function identities are number theory or complex analysis.
+  sphere_packing:MagicFunction.b.RadialFunctions.J₅'_eq₀:
+    summary: The lemma rewrites a radial integral J₅' used in the construction of the magic function as minus twice
+      an explicit integral over the unit interval involving the modular form ψS evaluated at −1/z. The proof unfolds
+      the definitions, compares the integrands at every point and uses an explicit slash-action formula, so every
+      step stays in special functions (33) for the primary judge, while other judges call the same steps complex
+      analysis (30) or measure and integration (28).
+    steps: {}
+  sphere_packing:Θ₂_tendsto_atImInfty:
+    summary: The lemma says that the theta function Θ₂ tends to 0 as the imaginary part of its argument tends to
+      infinity. The proof writes Θ₂ as an exponential factor times a Jacobi theta function, uses a known limit for
+      the theta factor, and shows the norm of the exponential factor, a real exponential of −π Im z / 4, tends to
+      0, moving from special functions (33) to functions of a complex variable (30) and then to real functions (26).
+    steps:
+      1: The proof splits the limit of the product into the limit of the exponential factor and a known limit for
+        the Jacobi theta factor, `jacobiTheta₂_half_mul_apply_tendsto_atImInfty`. Reasoning about a complex exponential
+        fits functions of a complex variable (30), though the other judges label both this step and the previous
+        one number theory (11).
+      7: With the norm rewritten as the real exponential of −π Im z / 4, the proof composes `Real.tendsto_exp_atBot`
+        with the divergence of the imaginary part to finish. This is a limit of a real function, so real functions
+        (26) reflects the method, and all judges agree.
+  sphere_packing:H₂_S_action:
+    summary: The lemma says that the weight-2 slash action of the inversion S sends the modular form H₂ to minus
+      H₄. The proof expresses both sides through Jacobi theta functions, applies the theta functional equation and
+      then spends many steps on rewriting complex powers and exponentials. The primary judge keeps all 41 steps
+      in number theory (11), while Claude Haiku and Claude Sonnet label most of the rewriting as functions of a
+      complex variable (30), which shows how much the area depends on the judge.
+    steps: {}
+  sphere_packing:Θ₂_imag_axis_real:
+    summary: The lemma says that Θ₂ takes real values on the imaginary axis. The proof unfolds Θ₂ as a sum over
+      the integers, proves the sum converges, and reduces to showing every term is real. Its switches cycle among
+      special functions (33), functions of a complex variable (30) and sequences and series (40); several are caused
+      by side goals that the imaginary part of it is positive, and Nemotron labels every step number theory (11).
+    steps:
+      1: The proof unfolds Θ₂ into its defining series of terms over the integers, so the goal becomes that the
+        imaginary part of the series vanishes. Unfolding a theta function is plausibly special functions (33), but
+        the other judges choose 11 or 30, and the step is a definition unfolding.
+      3: '`simp` proves the imaginary part of it is positive, the condition for it to lie in the upper half-plane.
+        The step is bookkeeping about a complex number, which is why the label returns to functions of a complex
+        variable (30).'
+      5: Inside the summability claim, the proof rewrites each Θ₂ term as an exponential factor times a Jacobi theta
+        term. The primary judge reads the summability goal as sequences and series (40), while the other judges
+        keep 30 or 11.
+      8: The summability criterion for Jacobi theta terms reduces to the imaginary part of z being positive, which
+        `z.im_pos` supplies. This is a side condition about the upper half-plane, so the switch to functions of
+        a complex variable (30) follows the goal rather than a new method.
+      9: '`Complex.im_tsum_eq_zero_of_im_eq_zero` reduces the claim that the series has zero imaginary part to the
+        same claim for each term, using summability. This is a statement about series, so sequences and series (40)
+        fits, and Claude Sonnet agrees.'
+      10: The proof introduces the index n for the termwise claim. The step is bookkeeping; the return to special
+        functions (33) follows the theta term in the goal, and the remaining step cites `Θ₂_term_imag_axis_real`.
+  sphere_packing:slashaction_generators':
+    summary: The lemma says that a function is invariant under the slash action of a subgroup of SL(2, ℤ) if and
+      only if it is invariant under a generating set. The proof uses induction on the subgroup closure, handling
+      products and inverses with the multiplicativity of the slash action. Its labels alternate between number theory
+      (11), for steps that manipulate the slash action, and group theory (20), for steps about the subgroup, which
+      is a fair reading of the two ingredients, though some switches fall on `intro` and `simp`.
+    steps:
+      7: The proof applies `Subgroup.closure_induction`, reducing invariance for all elements to invariance for
+        generators, closure under products and closure under inverses. Induction over a generated subgroup is a
+        group-theoretic argument, so group theory (20) fits; Claude Sonnet agrees and the others keep 11.
+      10: For a product, the proof rewrites the slash action of x·y as the action of x followed by y and uses invariance
+        of each. The step manipulates the slash action of modular forms, so number theory (11) is reasonable, and
+        all judges agree.
+      11: The proof introduces an element x of the closure and its invariance hypothesis for the inverse case. The
+        step is bookkeeping, though the goal mentions the group inverse, which is why group theory (20) is assigned.
+      12: The proof rewrites f as its own image under x and combines the two slash actions into the action of x
+        times its inverse. This again uses the multiplicativity of the slash action, so number theory (11) fits.
+      13: '`simp` closes the goal by cancelling x with its inverse and using invariance under x. The primary judge
+        labels it group theory (20); the other judges keep 11, and the step is simplification.'
+      15: For the reverse direction the proof introduces a generator γ in s and its membership. The step is bookkeeping,
+        and the label returns to number theory (11) with the slash-action goal.
+
+pnt:
+  _case: This project, written by human contributors, formalizes the prime number theorem and related results, including
+    the Brun–Titchmarsh bound via the Selberg sieve, smoothed Chebyshev functions with Mellin transforms, and Hadamard
+    factorization of entire functions. In the walkthroughs the proofs live in number theory (11) or functions of
+    a complex variable (30); most switches go to real functions (26) or order (06) whenever a side inequality is
+    closed by `linarith`, and the analytic proofs move through measure and integration (28) and integral transforms
+    (44).
+  pnt:BrunTitchmarsh.primesBetween_one:
+    summary: The lemma says that the number of primes between 1 and n, as defined in the project, equals the number
+      of primes in the range from 0 to n. The proof unfolds the definition, reduces to membership of a single p
+      and finishes with `omega`, so every step stays in number theory (11) and all judges agree.
+    steps: {}
+  pnt:BrunTitchmarsh.siftedSum_le:
+    summary: The lemma bounds a sifted sum over an interval of length y by 2y divided by log z plus an error term
+      of order z times a power of log z. The proof applies the simple Selberg sieve bound and checks its three inputs,
+      staying in number theory (11) except for one switch to real functions (26) to show log z / 2 is positive.
+    steps:
+      4: '`linarith` with `Real.log_pos` shows that log z divided by 2 is positive when z exceeds 1, a side condition
+        for `gcongr`. This is a real inequality about the logarithm, so real functions (26) fits, and all judges
+        agree; the step is a side condition rather than a change of method.'
+      5: '`rfl` closes the goal that the total mass of the prime sieve is at most y, which holds by definition.
+        The return to number theory (11) follows the sieve object in the goal, and all judges agree.'
+  pnt:Complex.Hadamard.exists_entire_nonzero_hadamardQuotient:
+    summary: The lemma says that an entire function that is not identically zero, whose zeros have a summable power
+      of inverse moduli, equals a nowhere-vanishing entire function times a power of z times a canonical product
+      over its zeros. The proof divides by the canonical product, passes to a meromorphic normal form, shows the
+      divisor vanishes so the quotient is entire and zero-free, and extends the identity from a neighbourhood by
+      the identity theorem. All 79 steps stay in functions of a complex variable (30); Nemotron labels a few `simp`
+      and `intro` steps as logic (03).
+    steps: {}
+  pnt:SmoothedChebyshevDirichlet_aux_integrable:
+    summary: The lemma shows that the Mellin transform of a smoothed bump function is integrable along the vertical
+      line with real part σ between 1 and 2. The proof dominates it by a constant times 1/(1+t²), proving continuity
+      for measurability and a pointwise decay bound. Most of its switches alternate between functions of a complex
+      variable (30), when `simp` computes real parts of σ + it, and real functions (26), when `linarith` closes
+      the resulting inequality, so they track side goals rather than method.
+    steps:
+      4: To prove measurability, the proof reduces continuity of the Mellin transform along the line to continuity
+        at each point. The primary judge calls this functions of a complex variable (30), the Claude judges general
+        topology (54) and Nemotron real functions (26), so the area is uncertain; the step itself is a standard
+        reduction.
+      8: '`linarith` shows σ is positive, needed for the differentiability of the Mellin transform at σ + ix. This
+        is a real inequality, so real functions (26) fits, and all judges agree.'
+      9: '`fun_prop` proves continuity at x of the Mellin transform along the line from its differentiability. The
+        primary judge returns to functions of a complex variable (30); the others choose general topology (54),
+        integral transforms (44) or real functions (26), and the step is automatic.'
+      10: '`filter_upwards` reduces the almost-everywhere bound to a bound at every t. The primary judge labels
+        this integral transforms (44) because of the Mellin transform in the goal, while the Claude judges say measure
+        and integration (28); the step is bookkeeping for an almost-everywhere statement.'
+      13: '`linarith` shows σ/2 is positive, a hypothesis of the Mellin decay bound `hc`. The step is a real inequality
+        labelled real functions (26) by all judges.'
+      14: '`simp` computes the real part of σ + it as σ, reducing the goal to σ/2 ≤ σ. Computing a real part is
+        why the label returns to functions of a complex variable (30), though the step is simplification.'
+      15: '`linarith` proves σ is nonnegative. This is bookkeeping, labelled real functions (26).'
+      16: '`simp` again computes the real part of σ + it, reducing the goal to σ ≤ 2. The switch to functions of
+        a complex variable (30) follows the complex expression rather than a new method.'
+      17: '`linarith` closes σ ≤ 2 from the hypothesis. This is bookkeeping, labelled real functions (26).'
+      18: '`simp` rewrites the squared norm of σ + it as σ² + t², so that the bound from `hc` matches the target.
+        The primary judge and Claude Haiku call this functions of a complex variable (30), Nemotron linear algebra
+        (15); the step is a norm computation.'
+      19: '`ring_nf` normalizes both sides of the identity between the two expressions for c/(ε(σ² + t²)). The step
+        is algebraic bookkeeping; the label real functions (26) follows the real expressions, and the judges split.'
+  pnt:prime_between:
+    summary: The theorem says that for every ε > 0 and all sufficiently large x there is a prime strictly between
+      x and (1+ε)x. The proof uses that the ratio of prime counts tends to 1 + ε/2 to show the prime count increases
+      between b and (1 + ε/2)b, then extracts a prime from the gap. Its labels alternate between number theory (11)
+      and order (06) each time a `linarith` closes a side inequality, and the other judges usually call those steps
+      real functions (26), so the back-and-forth reflects the primary judge's reading of inequalities.
+    steps:
+      2: The proof rewrites the convergence statement for the prime-count ratio as eventual membership in every
+        neighbourhood. The label number theory (11) follows the prime-counting statement, and all judges agree.
+      4: '`exact Ici_mem_atTop 1` shows the half-line from 1 belongs to the filter at infinity. The primary judge
+        calls this order (06), the others general topology (54); either way it is a filter bookkeeping fact.'
+      5: '`simp` turns the eventual statement into an explicit threshold a beyond which the ratio is at least 1.
+        The return to number theory (11) follows the prime-counting context; Nemotron and Claude Haiku disagree,
+        and the step is unfolding.'
+      13: '`linarith` shows that the prime count at b is smaller than the prime count at (1 + ε/2)b, from the ratio
+        bound. The inequality is about prime counts, so the label order (06) undersells it; Nemotron and Claude
+        Sonnet keep number theory (11).'
+      14: '`norm_cast` moves the strict inequality between prime counts from the reals to the naturals. This is
+        coercion bookkeeping, and the label returns to number theory (11).'
+      16: '`linarith` proves b is positive, a hypothesis of `prime_in_gap`. The step is a real inequality; the primary
+        judge calls it order (06), the Claude judges real functions (26).'
+      17: The proof extracts a prime p with b < p ≤ (1 + ε/2)b from the gap lemma. Producing a prime is a number-theoretic
+        step, and all judges label it number theory (11).
+      19: '`linarith` shows p < (1 + ε)b from p ≤ (1 + ε/2)b and b > 0. The step is a real inequality, labelled
+        order (06) by the primary judge and real functions (26) by the Claude judges.'
+      20: The proof supplies p as the witness. The step is bookkeeping, and the label returns to number theory (11)
+        with the prime in the goal.
+
+carleson:
+  _case: This project, written by human contributors, formalizes Carleson's theorem on the almost-everywhere convergence
+    of Fourier series, through a long argument with tiles, forests, maximal functions and doubling measures. In
+    the walkthroughs the proofs live in harmonic analysis (42) and measure and integration (28), with excursions
+    to general topology (54) when a ball inclusion is checked; most switches are between 42 and 28 inside single
+    chains of integral estimates, where the boundary between the two areas is genuinely blurred.
+  carleson:NNReal.toReal_Ioo_eq_Ioo:
+    summary: The lemma says that the image of an open interval of nonnegative reals under the inclusion into the
+      reals is the corresponding open interval of reals. The proof is set extensionality followed by simplification
+      and a comparison of the two orders, so every step stays in order and lattices (06) for the primary judge;
+      Nemotron and both Claude judges call the same steps real functions (26).
+    steps: {}
+  carleson:dens'_pos_of_mem_𝔓pos:
+    summary: The lemma says that a tile in the positive part of the tile collection has positive density. The proof
+      unfolds the density as a supremum, picks a witness scale where a certain set has positive volume, and checks
+      positivity of the ratio and a ball inclusion. The primary judge opens with convex geometry (52), which looks
+      like a misreading since the other judges say measure and integration (28), then moves to 28 and to general
+      topology (54).
+    steps:
+      3: '`simp_rw` with `ENNReal.div_pos_iff` splits positivity of the quotient into positivity of a power, positivity
+        of a volume and finiteness of the denominator. Reasoning about volumes of sets fits measure and integration
+        (28), and all judges agree; the earlier label convex geometry (52) is the odd one out.'
+      8: '`change` restates an inclusion between tile components as an inclusion between two balls of different
+        radii around the same centre in the frequency space. An inclusion of metric balls is plausibly general topology
+        (54), and Nemotron and Claude Sonnet agree, while Claude Haiku keeps 28.'
+  carleson:MeasureTheory.measure_enorm_mem_eq_volume_rearrangement_mem_of_support_finite':
+    summary: The lemma says that a function with finite-measure support and its decreasing rearrangement assign
+      the same measure to every measurable set of nonzero values. The proof uses induction on a generating π-system
+      of measurable sets, handling intervals through distribution functions, complements through `measure_sdiff`
+      and countable disjoint unions through `measure_iUnion₀`. All 82 steps stay in measure and integration (28);
+      only Claude Haiku occasionally labels `intro` or `exfalso` steps as logic (03).
+    steps: {}
+  carleson:TileStructure.Forest.L7_1_4_laverage_le_MB:
+    summary: The lemma bounds the average of |g| over a ball attached to a tile by the value at x' of a discrete
+      maximal function. The proof shows the ball is one of the balls in the maximal function's index set, that x'
+      lies in it, and that the average matches one term of the supremum. Its switches go from harmonic analysis
+      (42) to general topology (54) for the ball membership and to measure and integration (28) for rewriting the
+      average, and the judges often disagree.
+    steps:
+      5: Inside the claim that x' lies in the chosen ball, `simp_rw` unfolds the centre and radius to the grid centre
+        and 2⁴ times D to the scale. Membership in a metric ball is plausibly general topology (54), and Nemotron
+        and Claude Sonnet agree.
+      6: The proof records that x' lies in the grid cube of the tile, using that the cube of the forest contains
+        it. The primary judge labels this harmonic analysis (42), but the others keep general topology (54), and
+        the goal has not changed, so the brief return to 42 looks like an artefact.
+      7: '`Metric.ball_subset_ball` with `Grid_subset_ball` reduces membership to comparing radii 4 times D to the
+        scale and 2⁴ times D to the scale. A ball inclusion fits general topology (54), and all judges agree.'
+      8: '`linarith` with positivity of D to the scale proves 4 times that quantity is at most 16 times it. The
+        step is a real inequality; the primary judge labels it harmonic analysis (42), the Claude judges real functions
+        (26) and Nemotron number theory (11), so the label is unreliable.'
+      14: The proof evaluates the indicator at x', rewrites centre and radius, and turns the average into an integral
+        divided by the volume with `setLAverage_eq`. Rewriting a set average as an integral over measure fits measure
+        and integration (28), and all judges agree.
+      15: '`simp` unfolds the maximal function with exponent 1 into the supremum of ball averages over the index
+        set. A Hardy–Littlewood type maximal function is a harmonic-analysis object, so the return to harmonic analysis
+        (42) reflects the content, with both Claude judges agreeing.'
+  carleson:estimate_10_1_2:
+    summary: The lemma bounds the integral of the kernel times g over the annulus between radii r and 2r around
+      x by a power of 2 times the global maximal function of g at x. The proof bounds the kernel outside the ball,
+      enlarges the domain to the ball of radius 2r, compares the average with the maximal function and uses the
+      doubling property of the measure. The primary judge alternates between harmonic analysis (42) and measure
+      and integration (28), while the Claude judges call almost every step 28, so much of the back-and-forth is
+      a judge-specific reading.
+    steps:
+      3: '`fun_prop` proves almost-everywhere measurability of the constant times the norm of g, a side condition
+        for comparing integrals. Measurability is a measure-theory fact, so measure and integration (28) fits, though
+        the step is automatic.'
+      4: The proof introduces the integration variable y for the pointwise comparison of the kernel bound. The step
+        is bookkeeping, and the return to harmonic analysis (42) follows the kernel in the goal; both Claude judges
+        keep 28.
+      13: '`lintegral_mono_set` enlarges the integration domain from the annulus to the ball of radius 2r. Monotonicity
+        of an integral in its domain is measure and integration (28), and all judges agree.'
+      14: The proof rewrites the integral over the ball as the average times the volume, so that the average can
+        be compared with the maximal function. The primary judge labels it harmonic analysis (42) because averages
+        over balls feed the maximal function; the other judges keep measure and integration (28).
+      22: The proof inserts an intermediate bound, replacing the volume of the ball of radius 2r by the doubling
+        constant times the volume of the ball of radius r. This sets up a use of the doubling property, which fits
+        measure and integration (28).
+      23: '`gcongr` reduces the inequality to comparing the two volumes, cancelling the common factor. The step
+        is congruence bookkeeping; the primary judge''s return to harmonic analysis (42) is not shared by the Claude
+        judges.'
+      24: '`measure_ball_two_le_same` applies the doubling property: the ball of radius 2r has volume at most the
+        doubling constant times that of the ball of radius r. This is a property of doubling measures, so measure
+        and integration (28) reflects the content.'
+      25: '`le_of_eq` turns the remaining inequality into an equation for the constant, which the proof then closes
+        by cancelling the volume and computing with `ring`. The step is bookkeeping; the label returns to harmonic
+        analysis (42) for the primary judge while the Claude judges keep 28.'
+
+pfr:
+  _case: This project, written by human contributors, formalizes the proof of the polynomial Freiman–Ruzsa conjecture
+    over finite fields of characteristic 2, which runs through entropy of random variables, Ruzsa distance and a
+    covering argument for sets with small doubling. Its proofs move often between probability (60), measure and
+    integration (28), information theory (94), combinatorics (05) and real functions (26), because the argument
+    translates a combinatorial hypothesis into entropy, works there and translates back; but many individual switches
+    land on `fun_prop`, `norm_num` or `positivity` side goals. Labels in this case come only from Claude judges.
+  pfr:tau_minimizer_exists:
+    summary: The lemma says that there exist random variables X₁ and X₂ on some probability space that minimize
+      the functional τ attached to a reference package. The proof takes the minimizing pair of measures, puts the
+      product measure on G × G and uses the two coordinate projections, staying in probability (60) except for one
+      step about the product measure.
+    steps:
+      3: The proof records that the product of the two chosen probability measures is again a probability measure,
+        which `infer_instance` supplies. This is a fact about product measures, so measure and integration (28)
+        fits, though the step is routine.
+      6: The proof supplies G × G with the product measure and the two coordinate projections as the required random
+        variables, leaving only the minimality of τ. Constructing random variables on a probability space is probability
+        (60), and both judges agree.
+  pfr:sum_condMutual_le:
+    summary: The lemma bounds the sum of three conditional mutual informations I₁, I₂ and I₃ for a τ-minimizing
+      pair and independent copies by an expression in η and the Ruzsa distance k. The proof identifies I₃ with I₂,
+      invokes the second estimate and solves the resulting linear inequality. Its information-theory (94) steps
+      are interrupted by measurability side goals labelled probability (60) and an inequality labelled real functions
+      (26), so most switches are side-goal bookkeeping.
+    steps:
+      1: '`fun_prop` proves that the random variable W is measurable, a side condition for commuting the conditional
+        mutual information. The step is bookkeeping; probability (60) follows the measurability goal rather than
+        a change of method.'
+      3: The proof rewrites I₃ as I₂ using `I₃_eq` and the symmetry just proved, so the target becomes I₁ + I₂ +
+        I₂. This manipulates conditional mutual informations, so information theory (94) fits.
+      5: '`simpa` discharges measurability of X₁, one of several side goals left by the rewrite. The step is bookkeeping,
+        labelled probability (60) because of the measurability goal.'
+      11: The proof invokes `second_estimate`, an upper bound on I₂ in terms of η, k and I₁ for the minimizing pair.
+        This is the main entropy input, so the return to information theory (94) reflects the content.
+      12: The proof shows 1 − η is positive using the bound on η, needed to clear the denominator. This is a real
+        inequality, so real functions (26) fits, and the remaining `field_simp` and `linarith` finish the algebra.
+  pfr:Submodule.exists_equiv_fst_sndModFst:
+    summary: The lemma says that a subspace E of a product B × F is linearly isomorphic to the product of its projection
+      to B and a complementary piece of F, via a shear map x ↦ (x₁, x₂ − φ(x₁)) for a linear map φ. The proof builds
+      a right inverse of the projection, shows the two kernels are complementary and assembles the isomorphism,
+      so all 40 steps stay in linear algebra (15).
+    steps: {}
+  pfr:ProbabilityTheory.IndepFun.map_add_eq_sum:
+    summary: 'The lemma gives the distribution of X + Z for independent random variables in a finite group: the
+      probability of a set S is a convolution sum over the values of Z. The proof writes the preimage as a disjoint
+      union, applies countable additivity and factorizes each term by independence. Its switches move between probability
+      (60) and measure and integration (28) as the argument alternates between distributions and set measures, with
+      one step labelled logic (03).'
+    steps:
+      1: '`fun_prop` proves that X + Z is measurable, a side condition for evaluating the pushforward measure on
+        S. Measurability is measure and integration (28), but the step is bookkeeping.'
+      2: The proof states that the preimage of S under X + Z is the union over s of the events that X lies in S
+        − s and Z equals s. Decomposing an event by the value of a random variable is a probabilistic move, so probability
+        (60) fits.
+      12: The proof substitutes the decomposition and applies `measure_iUnion` and `tsum_fintype`, turning the measure
+        of the union into a finite sum. Countable additivity of a measure is measure and integration (28).
+      20: Within the disjointness argument, `exact hij rfl` derives a contradiction from i ≠ j and i = j. The step
+        is pure logic, so logic (03) is accurate, though it is a one-line contradiction.
+      22: The proof shows each piece of the union is measurable, as the intersection of preimages of measurable
+        sets. This is a measurability fact, labelled measure and integration (28).
+      24: The proof factorizes the probability of each intersection with `measure_inter_preimage_eq_mul` from independence
+        and rewrites both factors as values of the distributions. Independence is a probabilistic notion, so probability
+        (60) reflects the content.
+  pfr:PFR_conjecture_aux:
+    summary: The theorem says that a set A of doubling at most K in an elementary abelian 2-group is covered by
+      a bounded number of translates of a subgroup H of comparable size. The proof turns A into a uniform random
+      variable, applies the entropic PFR theorem to get H, converts entropy bounds back into cardinality bounds
+      and finishes with Ruzsa covering. Its labels cycle through combinatorics (05), probability (60), information
+      theory (94) and real functions (26), which matches the real structure of the argument, although many individual
+      switches are triggered by `norm_num`, `positivity` or rewriting steps.
+    steps:
+      7: The proof obtains positivity of the size of A, of A − A and of K from the doubling hypothesis. These are
+        facts about finite sets, so combinatorics (05) is reasonable.
+      13: After building a uniform random variable UA on A, the proof rewrites its uniformity statement from the
+        finite set A' to A. The step is a rewrite, labelled probability (60) because the hypothesis concerns a random
+        variable.
+      15: The proof rewrites A − A back to A + A in the doubling hypothesis, which agree in characteristic 2. The
+        step is bookkeeping about sumsets, labelled combinatorics (05).
+      17: '`norm_num` checks 0 < 1/9, one of the side conditions on η for the reference package. This is arithmetic
+        bookkeeping; the label real functions (26) follows the inequality.'
+      19: The proof applies `entropic_PFR_conjecture`, obtaining a subgroup H and a uniform random variable on H
+        whose Ruzsa distance to UA is controlled by the distance of UA to itself. This is the central entropy result,
+        so information theory (94) fits.
+      20: '`norm_num` checks that the parameter η of the package equals 1/9. The step is arithmetic bookkeeping,
+        labelled real functions (26).'
+      22: The proof makes independent copies VA and VH of the uniform variables on A and H with `independent_copies_two`.
+        Constructing independent random variables is probability (60).
+      28: The proof records that the finite set H' equals H as a set. The step is bookkeeping, labelled combinatorics
+        (05) because it concerns finite sets.
+      30: The proof rewrites the uniformity of VH to refer to the finite set H'. This is a rewrite of a probabilistic
+        hypothesis, labelled probability (60).
+      31: The proof bounds the Ruzsa distance between VA and VH by 11/2 times log K, transferring the earlier bound
+        through identical distributions. Ruzsa distance is an entropy quantity, so information theory (94) fits.
+      35: Inside the proof that H has positive size, the proof notes that the cardinality of a nonempty subgroup
+        is positive. This is a counting fact, labelled combinatorics (05).
+      37: The proof computes the entropy of VA as the logarithm of the size of A, because VA is uniform on A. This
+        links entropy to cardinality, so information theory (94) is reasonable.
+      43: The proof derives |A| ≤ K¹¹ |H| from the logarithmic bound by exponentiating both sides. Exponentiating
+        a real inequality fits real functions (26).
+      56: Inside the claim `J`, the proof rewrites the probability that VA − VH takes the value x₀ as a ratio of
+        the size of A ∩ (H + x₀) to |A| |H|, using uniformity and independence. This probabilistic identity fits
+        probability (60), and both Claude judges agree.
+      57: The proof combines the entropy bound with the exponential inequality to get a lower bound on that probability.
+        This is monotonicity of the real exponential, so real functions (26) fits.
+      59: '`simp` checks that the finite set A'' has the same cardinality as A. The step is bookkeeping, labelled
+        combinatorics (05).'
+      63: '`positivity` shows |A| |H| is positive so the inequality can be multiplied out. This is bookkeeping,
+        labelled real functions (26).'
+      68: '`simp` identifies the cardinality of A ∩ (H + x₀) computed as a set with that computed as a finite set.
+        The step is bookkeeping, labelled combinatorics (05).'
+      72: In the argument that A ∩ (H + x₀) is nonempty, `positivity` shows the lower bound K^(−11/2) |A|^(1/2)
+        |H|^(1/2) is positive. The step is bookkeeping about real powers, labelled real functions (26).
+      74: The proof bounds the size of A + (A ∩ (H + x₀)) by the size of A + A, hence by K|A|, and rewrites it as
+        a multiple of the size of A ∩ (H + x₀). This is a sumset estimate, so combinatorics (05) fits.
+      80: '`gcongr` reduces the final comparison to the lower bound `J` on the size of A ∩ (H + x₀). The step is
+        congruence bookkeeping with real powers, labelled real functions (26).'
+      81: The proof applies `Set.ruzsa_covering_add`, which covers A by few translates of (A ∩ (H + x₀)) − (A ∩
+        (H + x₀)). Ruzsa covering is an additive-combinatorics tool, so combinatorics (05) reflects the content.
+      85: Inside the covering claim, the proof simplifies (H + x₀) − (H + x₀) to H − H + {0}. Rewriting sums and
+        differences of cosets is group-theoretic, so group theory (20) is reasonable, though the step is algebraic
+        simplification.

@@ -1,0 +1,3800 @@
+{
+ "schema": "markov-lean/case-walkthrough/v1",
+ "case": "carleson",
+ "title": "Carleson",
+ "long_title": "Carleson's theorem",
+ "authorship": "human",
+ "repo": "https://github.com/fpvandoorn/carleson",
+ "rev": "f7487cc9da4d1e73f009dc0280cd5b958f3e2c78",
+ "judges": [
+  "Step",
+  "Nemotron",
+  "GLM",
+  "Claude Haiku",
+  "Claude Sonnet"
+ ],
+ "stat_judges": [
+  "Step",
+  "Nemotron",
+  "GLM",
+  "Claude Haiku",
+  "Claude Sonnet",
+  "Claude"
+ ],
+ "primary_judge": "Step",
+ "pool": "proofs labelled by all 4 covering judges (Step, Nemotron, Claude Haiku, Claude Sonnet)",
+ "pool_size": 672,
+ "case_summary": "This project, written by human contributors, formalizes Carleson's theorem on the almost-everywhere convergence of Fourier series, through a long argument with tiles, forests, maximal functions and doubling measures. In the walkthroughs the proofs live in harmonic analysis (42) and measure and integration (28), with excursions to general topology (54) when a ball inclusion is checked; most switches are between 42 and 28 inside single chains of integral estimates, where the boundary between the two areas is genuinely blurred.",
+ "selection_rule": "Proofs are chosen by a fixed rule on the Step judge's labels, never by hand. A proof's length is its number of labelled steps and its switch rate is switches per move between consecutive labelled steps. The pool is the proofs of 4 to 60 labelled steps (and at most 100 steps in all) that every judge covering the case labelled, falling back to two judges, then one, when fewer than 30 qualify. From it we take, in order: the proof of 6 to 20 labelled steps whose switch rate is nearest the case's median (typical); the same among proofs with at least one switch, against the median of switching proofs (typical switching); the least-switching, then longest, proof of at least max(12, the pool's 90th percentile) labelled steps (long, coherent); the proof of 10 to 40 labelled steps with the highest switch rate (frequent switcher); and the proof of 8 to 40 labelled steps with the most immediate returns, a switch from area A to B followed at once by B back to A (back and forth). Each proof is used once and remaining ties go to the smallest SHA-1 hash of the proof's name.",
+ "stats": {
+  "Step": {
+   "proofs": 666,
+   "labelled_steps": 6328,
+   "switch_rate": 0.0948,
+   "shuffle": 0.1423,
+   "ratio": 0.6662,
+   "ratio_ci": [
+    0.6212,
+    0.708
+   ],
+   "median_proof_switch_rate": 0.0,
+   "median_length": 6.0,
+   "share_with_switch": 0.3003,
+   "return_share": 0.2131,
+   "return_share_shuffled": 0.4107,
+   "top_pairs": [
+    {
+     "areas": [
+      "06",
+      "28"
+     ],
+     "count": 128,
+     "share": 0.2393
+    },
+    {
+     "areas": [
+      "28",
+      "42"
+     ],
+     "count": 90,
+     "share": 0.1682
+    },
+    {
+     "areas": [
+      "26",
+      "28"
+     ],
+     "count": 40,
+     "share": 0.0748
+    },
+    {
+     "areas": [
+      "28",
+      "46"
+     ],
+     "count": 36,
+     "share": 0.0673
+    },
+    {
+     "areas": [
+      "06",
+      "54"
+     ],
+     "count": 32,
+     "share": 0.0598
+    }
+   ]
+  },
+  "Nemotron": {
+   "proofs": 820,
+   "labelled_steps": 10430,
+   "switch_rate": 0.1786,
+   "shuffle": 0.2403,
+   "ratio": 0.743,
+   "ratio_ci": [
+    0.715,
+    0.7704
+   ],
+   "median_proof_switch_rate": 0.0,
+   "median_length": 7.0,
+   "share_with_switch": 0.4341,
+   "return_share": 0.2444,
+   "return_share_shuffled": 0.3274,
+   "top_pairs": [
+    {
+     "areas": [
+      "26",
+      "28"
+     ],
+     "count": 235,
+     "share": 0.1029
+    },
+    {
+     "areas": [
+      "03",
+      "28"
+     ],
+     "count": 195,
+     "share": 0.0854
+    },
+    {
+     "areas": [
+      "00",
+      "28"
+     ],
+     "count": 192,
+     "share": 0.0841
+    },
+    {
+     "areas": [
+      "00",
+      "26"
+     ],
+     "count": 113,
+     "share": 0.0495
+    },
+    {
+     "areas": [
+      "00",
+      "54"
+     ],
+     "count": 105,
+     "share": 0.046
+    }
+   ]
+  },
+  "GLM": {
+   "proofs": 140,
+   "labelled_steps": 953,
+   "switch_rate": 0.0208,
+   "shuffle": 0.0272,
+   "ratio": 0.7645,
+   "ratio_ci": [
+    0.453,
+    1.0731
+   ],
+   "median_proof_switch_rate": 0.0,
+   "median_length": 5.0,
+   "share_with_switch": 0.0643,
+   "return_share": 0.2667,
+   "return_share_shuffled": 0.4002,
+   "top_pairs": [
+    {
+     "areas": [
+      "28",
+      "42"
+     ],
+     "count": 7,
+     "share": 0.4667
+    },
+    {
+     "areas": [
+      "26",
+      "28"
+     ],
+     "count": 4,
+     "share": 0.2667
+    },
+    {
+     "areas": [
+      "06",
+      "28"
+     ],
+     "count": 1,
+     "share": 0.0667
+    },
+    {
+     "areas": [
+      "26",
+      "42"
+     ],
+     "count": 1,
+     "share": 0.0667
+    },
+    {
+     "areas": [
+      "26",
+      "46"
+     ],
+     "count": 1,
+     "share": 0.0667
+    }
+   ]
+  },
+  "Claude Haiku": {
+   "proofs": 1925,
+   "labelled_steps": 26818,
+   "switch_rate": 0.2725,
+   "shuffle": 0.3891,
+   "ratio": 0.7003,
+   "ratio_ci": [
+    0.6845,
+    0.7158
+   ],
+   "median_proof_switch_rate": 0.25,
+   "median_length": 8.0,
+   "share_with_switch": 0.6769,
+   "return_share": 0.2206,
+   "return_share_shuffled": 0.3277,
+   "top_pairs": [
+    {
+     "areas": [
+      "26",
+      "28"
+     ],
+     "count": 1106,
+     "share": 0.1528
+    },
+    {
+     "areas": [
+      "28",
+      "42"
+     ],
+     "count": 890,
+     "share": 0.1229
+    },
+    {
+     "areas": [
+      "03",
+      "28"
+     ],
+     "count": 661,
+     "share": 0.0913
+    },
+    {
+     "areas": [
+      "26",
+      "42"
+     ],
+     "count": 386,
+     "share": 0.0533
+    },
+    {
+     "areas": [
+      "03",
+      "42"
+     ],
+     "count": 323,
+     "share": 0.0446
+    }
+   ]
+  },
+  "Claude Sonnet": {
+   "proofs": 1925,
+   "labelled_steps": 26819,
+   "switch_rate": 0.2345,
+   "shuffle": 0.3365,
+   "ratio": 0.697,
+   "ratio_ci": [
+    0.6798,
+    0.7132
+   ],
+   "median_proof_switch_rate": 0.1842,
+   "median_length": 8.0,
+   "share_with_switch": 0.6197,
+   "return_share": 0.2545,
+   "return_share_shuffled": 0.3524,
+   "top_pairs": [
+    {
+     "areas": [
+      "26",
+      "28"
+     ],
+     "count": 1513,
+     "share": 0.2268
+    },
+    {
+     "areas": [
+      "28",
+      "42"
+     ],
+     "count": 813,
+     "share": 0.1219
+    },
+    {
+     "areas": [
+      "26",
+      "54"
+     ],
+     "count": 648,
+     "share": 0.0971
+    },
+    {
+     "areas": [
+      "26",
+      "42"
+     ],
+     "count": 511,
+     "share": 0.0766
+    },
+    {
+     "areas": [
+      "28",
+      "46"
+     ],
+     "count": 364,
+     "share": 0.0546
+    }
+   ]
+  },
+  "Claude": {
+   "proofs": 1562,
+   "labelled_steps": 16310,
+   "switch_rate": 0.1663,
+   "shuffle": 0.2489,
+   "ratio": 0.6682,
+   "ratio_ci": [
+    0.6461,
+    0.6902
+   ],
+   "median_proof_switch_rate": 0.0,
+   "median_length": 6.0,
+   "share_with_switch": 0.4974,
+   "return_share": 0.228,
+   "return_share_shuffled": 0.3885,
+   "top_pairs": [
+    {
+     "areas": [
+      "26",
+      "28"
+     ],
+     "count": 786,
+     "share": 0.2804
+    },
+    {
+     "areas": [
+      "28",
+      "42"
+     ],
+     "count": 519,
+     "share": 0.1852
+    },
+    {
+     "areas": [
+      "26",
+      "54"
+     ],
+     "count": 243,
+     "share": 0.0867
+    },
+    {
+     "areas": [
+      "26",
+      "42"
+     ],
+     "count": 242,
+     "share": 0.0863
+    },
+    {
+     "areas": [
+      "28",
+      "54"
+     ],
+     "count": 150,
+     "share": 0.0535
+    }
+   ]
+  }
+ },
+ "areas": {
+  "00": "General",
+  "03": "Logic",
+  "06": "Order, lattices",
+  "11": "Number theory",
+  "26": "Real functions",
+  "28": "Measure, integration",
+  "42": "Harmonic analysis",
+  "46": "Functional analysis",
+  "52": "Convex geometry",
+  "54": "General topology"
+ },
+ "area_titles": {
+  "00": "General and overarching topics; collections",
+  "03": "Mathematical logic and foundations",
+  "06": "Order, lattices, ordered algebraic structures",
+  "11": "Number theory",
+  "26": "Real functions",
+  "28": "Measure and integration",
+  "42": "Harmonic analysis on Euclidean spaces",
+  "46": "Functional analysis",
+  "52": "Convex and discrete geometry",
+  "54": "General topology"
+ },
+ "walkthroughs": [
+  {
+   "role": "typical",
+   "role_label": "Typical proof (switch rate nearest the case median)",
+   "proof_id": "carleson:NNReal.toReal_Ioo_eq_Ioo",
+   "theorem": "NNReal.toReal_Ioo_eq_Ioo",
+   "file_path": "Carleson/ToMathlib/MeasureTheory/Measure/NNReal.lean",
+   "url": "https://github.com/fpvandoorn/carleson/blob/f7487cc9da4d1e73f009dc0280cd5b958f3e2c78/Carleson/ToMathlib/MeasureTheory/Measure/NNReal.lean",
+   "statement": "a b : ℝ≥0\n⊢ toReal '' Ioo a b = Ioo ↑a ↑b",
+   "statement_truncated": false,
+   "goal": "toReal '' Ioo a b = Ioo ↑a ↑b",
+   "n_steps": 8,
+   "n_labelled": 8,
+   "n_switches": 0,
+   "n_returns": 0,
+   "switch_rate": 0.0,
+   "shuffle_rate": 0.0,
+   "areas_visited": [
+    "06"
+   ],
+   "case_median_switch_rate": 0.0,
+   "mean_agreement": 0.55,
+   "summary": "The lemma says that the image of an open interval of nonnegative reals under the inclusion into the reals is the corresponding open interval of reals. The proof is set extensionality followed by simplification and a comparison of the two orders, so every step stays in order and lattices (06) for the primary judge; Nemotron and both Claude judges call the same steps real functions (26).",
+   "steps": [
+    {
+     "step": 0,
+     "tactic": "ext x",
+     "tactic_truncated": false,
+     "goal": "toReal '' Ioo a b = Ioo ↑a ↑b",
+     "state": "a b : ℝ≥0\n⊢ toReal '' Ioo a b = Ioo ↑a ↑b",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "06",
+      "Nemotron": "26",
+      "GLM": "06",
+      "Claude Haiku": "26",
+      "Claude Sonnet": "26"
+     },
+     "primary_area": "06",
+     "area": "26",
+     "agreement": 0.6,
+     "n_judges": 5,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 1,
+     "tactic": "simp only [mem_image, mem_Ioo]",
+     "tactic_truncated": false,
+     "goal": "x ∈ toReal '' Ioo a b ↔ x ∈ Ioo ↑a ↑b",
+     "state": "a b : ℝ≥0\nx : ℝ\n⊢ x ∈ toReal '' Ioo a b ↔ x ∈ Ioo ↑a ↑b",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "06",
+      "Nemotron": "26",
+      "GLM": "06",
+      "Claude Haiku": "03",
+      "Claude Sonnet": "26"
+     },
+     "primary_area": "06",
+     "area": "06",
+     "agreement": 0.4,
+     "n_judges": 5,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 2,
+     "tactic": "refine ⟨fun ⟨y, hy, hyx⟩ ↦ ?_, fun h ↦ ?_⟩",
+     "tactic_truncated": false,
+     "goal": "(∃ x_1, (a < x_1 ∧ x_1 < b) ∧ ↑x_1 = x) ↔ ↑a < x ∧ x < ↑b",
+     "state": "a b : ℝ≥0\nx : ℝ\n⊢ (∃ x_1, (a < x_1 ∧ x_1 < b) ∧ ↑x_1 = x) ↔ ↑a < x ∧ x < ↑b",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "06",
+      "Nemotron": "26",
+      "GLM": "06",
+      "Claude Haiku": "03",
+      "Claude Sonnet": "26"
+     },
+     "primary_area": "06",
+     "area": "06",
+     "agreement": 0.4,
+     "n_judges": 5,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 3,
+     "tactic": "rw [← hyx]",
+     "tactic_truncated": false,
+     "goal": "↑a < x ∧ x < ↑b",
+     "state": "case refine_1\na b : ℝ≥0\nx : ℝ\nx✝ : ∃ x_1, (a < x_1 ∧ x_1 < b) ∧ ↑x_1 = x\ny : ℝ≥0\nhy : a < y ∧ y < b\nhyx : ↑y = x\n⊢ ↑a < x ∧ x < ↑b",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "06",
+      "Nemotron": "26",
+      "GLM": "06",
+      "Claude Haiku": "26",
+      "Claude Sonnet": "26"
+     },
+     "primary_area": "06",
+     "area": "26",
+     "agreement": 0.6,
+     "n_judges": 5,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 4,
+     "tactic": "simpa",
+     "tactic_truncated": false,
+     "goal": "↑a < ↑y ∧ ↑y < ↑b",
+     "state": "case refine_1\na b : ℝ≥0\nx : ℝ\nx✝ : ∃ x_1, (a < x_1 ∧ x_1 < b) ∧ ↑x_1 = x\ny : ℝ≥0\nhy : a < y ∧ y < b\nhyx : ↑y = x\n⊢ ↑a < ↑y ∧ ↑y < ↑b",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "06",
+      "Nemotron": "26",
+      "GLM": "06",
+      "Claude Haiku": "26",
+      "Claude Sonnet": "26"
+     },
+     "primary_area": "06",
+     "area": "26",
+     "agreement": 0.6,
+     "n_judges": 5,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 5,
+     "tactic": "have x_nonneg : 0 ≤ x := zero_le_coe.trans h.1.le",
+     "tactic_truncated": false,
+     "goal": "∃ x_1, (a < x_1 ∧ x_1 < b) ∧ ↑x_1 = x",
+     "state": "case refine_2\na b : ℝ≥0\nx : ℝ\nh : ↑a < x ∧ x < ↑b\n⊢ ∃ x_1, (a < x_1 ∧ x_1 < b) ∧ ↑x_1 = x",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "06",
+      "Nemotron": "26",
+      "GLM": "06",
+      "Claude Haiku": "26",
+      "Claude Sonnet": "26"
+     },
+     "primary_area": "06",
+     "area": "26",
+     "agreement": 0.6,
+     "n_judges": 5,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 6,
+     "tactic": "refine ⟨x.toNNReal, ?_, Real.coe_toNNReal x (zero_le_coe.trans h.1.le)⟩",
+     "tactic_truncated": false,
+     "goal": "∃ x_1, (a < x_1 ∧ x_1 < b) ∧ ↑x_1 = x",
+     "state": "case refine_2\na b : ℝ≥0\nx : ℝ\nh : ↑a < x ∧ x < ↑b\nx_nonneg : 0 ≤ x\n⊢ ∃ x_1, (a < x_1 ∧ x_1 < b) ∧ ↑x_1 = x",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "06",
+      "Nemotron": "26",
+      "GLM": "06",
+      "Claude Haiku": "26",
+      "Claude Sonnet": "26"
+     },
+     "primary_area": "06",
+     "area": "26",
+     "agreement": 0.6,
+     "n_judges": 5,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 7,
+     "tactic": "rwa [Real.lt_toNNReal_iff_coe_lt, Real.toNNReal_lt_iff_lt_coe x_nonneg]",
+     "tactic_truncated": false,
+     "goal": "a < x.toNNReal ∧ x.toNNReal < b",
+     "state": "case refine_2\na b : ℝ≥0\nx : ℝ\nh : ↑a < x ∧ x < ↑b\nx_nonneg : 0 ≤ x\n⊢ a < x.toNNReal ∧ x.toNNReal < b",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "06",
+      "Nemotron": "26",
+      "GLM": "06",
+      "Claude Haiku": "26",
+      "Claude Sonnet": "26"
+     },
+     "primary_area": "06",
+     "area": "26",
+     "agreement": 0.6,
+     "n_judges": 5,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    }
+   ]
+  },
+  {
+   "role": "typical_switching",
+   "role_label": "Typical proof among those that switch",
+   "proof_id": "carleson:dens'_pos_of_mem_𝔓pos",
+   "theorem": "dens'_pos_of_mem_𝔓pos",
+   "file_path": "Carleson/Discrete/ForestComplement.lean",
+   "url": "https://github.com/fpvandoorn/carleson/blob/f7487cc9da4d1e73f009dc0280cd5b958f3e2c78/Carleson/Discrete/ForestComplement.lean",
+   "statement": "X : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nk : ℕ\np : 𝔓 X\nh : p ∈ 𝔓pos\nhp : p ∈ TilesAt k\n⊢ 0 < dens' k {p}",
+   "statement_truncated": false,
+   "goal": "0 < dens' k {p}",
+   "n_steps": 11,
+   "n_labelled": 9,
+   "n_switches": 2,
+   "n_returns": 0,
+   "switch_rate": 0.25,
+   "shuffle_rate": 0.7222,
+   "areas_visited": [
+    "28",
+    "52",
+    "54"
+   ],
+   "case_median_switch_rate": 0.0,
+   "mean_agreement": 0.7045,
+   "summary": "The lemma says that a tile in the positive part of the tile collection has positive density. The proof unfolds the density as a supremum, picks a witness scale where a certain set has positive volume, and checks positivity of the ratio and a ball inclusion. The primary judge opens with convex geometry (52), which looks like a misreading since the other judges say measure and integration (28), then moves to 28 and to general topology (54).",
+   "steps": [
+    {
+     "step": 0,
+     "tactic": "simp_rw [dens', mem_singleton_iff, iSup_iSup_eq_left, lt_iSup_iff]",
+     "tactic_truncated": false,
+     "goal": "0 < dens' k {p}",
+     "state": "X : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nk : ℕ\np : 𝔓 X\nh : p ∈ 𝔓pos\nhp : p ∈ TilesAt k\n⊢ 0 < dens' k {p}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "52",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "52",
+     "area": "28",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 1,
+     "tactic": "obtain ⟨l, hl⟩ := exists_E₂_volume_pos_of_mem_𝔓pos h",
+     "tactic_truncated": false,
+     "goal": "∃ i, ∃ (_ : 2 ≤ i), ∃ i_1, ∃ (_ : i_1 ∈ TilesAt k) (_ : smul (↑i) p ≤ smul (↑i) i_1), 0 < ↑i ^ (-↑a) * volume (E₂ (↑i) i_1) / volume ↑(𝓘 i_1)",
+     "state": "X : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nk : ℕ\np : 𝔓 X\nh : p ∈ 𝔓pos\nhp : p ∈ TilesAt k\n⊢ ∃ i,\n    ∃ (_ : 2 ≤ i),\n      ∃ i_1,\n        ∃ (_ : i_1 ∈ TilesAt k) (_ : smul (↑i) p ≤ smul (↑i) i_1),\n          0 < ↑i ^ (-↑a) * volume (E₂ (↑i) i_1) / volume ↑(𝓘 i_1)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "52",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "52",
+     "area": "28",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 2,
+     "tactic": "use max 2 l, le_max_left .., p, hp, le_rfl",
+     "tactic_truncated": false,
+     "goal": "∃ i, ∃ (_ : 2 ≤ i), ∃ i_1, ∃ (_ : i_1 ∈ TilesAt k) (_ : smul (↑i) p ≤ smul (↑i) i_1), 0 < ↑i ^ (-↑a) * volume (E₂ (↑i) i_1) / volume ↑(𝓘 i_1)",
+     "state": "X : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nk : ℕ\np : 𝔓 X\nh : p ∈ 𝔓pos\nhp : p ∈ TilesAt k\nl : ℕ\nhl : 0 < volume (E₂ (↑l) p)\n⊢ ∃ i,\n    ∃ (_ : 2 ≤ i),\n      ∃ i_1,\n        ∃ (_ : i_1 ∈ TilesAt k) (_ : smul (↑i) p ≤ smul (↑i) i_1),\n          0 < ↑i ^ (-↑a) * volume (E₂ (↑i) i_1) / volume ↑(𝓘 i_1)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "52",
+      "Nemotron": "00",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "52",
+     "area": "28",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 3,
+     "tactic": "simp_rw [ENNReal.div_pos_iff, ne_eq, mul_eq_zero, not_or, ← ne_eq, ← pos_iff_ne_zero]",
+     "tactic_truncated": false,
+     "goal": "0 < ↑(max 2 ↑l) ^ (-↑a) * volume (E₂ (↑(max 2 ↑l)) p) / volume ↑(𝓘 p)",
+     "state": "case h\nX : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nk : ℕ\np : 𝔓 X\nh : p ∈ 𝔓pos\nhp : p ∈ TilesAt k\nl : ℕ\nhl : 0 < volume (E₂ (↑l) p)\n⊢ 0 < ↑(max 2 ↑l) ^ (-↑a) * volume (E₂ (↑(max 2 ↑l)) p) / volume ↑(𝓘 p)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "52",
+     "agreed_switch": false,
+     "note": "`simp_rw` with `ENNReal.div_pos_iff` splits positivity of the quotient into positivity of a power, positivity of a volume and finiteness of the denominator. Reasoning about volumes of sets fits measure and integration (28), and all judges agree; the earlier label convex geometry (52) is the odd one out."
+    },
+    {
+     "step": 4,
+     "tactic": "refine ⟨⟨ENNReal.zpow_pos (by simp) (by simp) _, ?_⟩, volume_coeGrid_lt_top.ne⟩",
+     "tactic_truncated": false,
+     "goal": "(0 < ↑(max 2 ↑l) ^ (-↑a) ∧ 0 < volume (E₂ (↑(max 2 ↑l)) p)) ∧ volume ↑(𝓘 p) ≠ ∞",
+     "state": "case h\nX : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nk : ℕ\np : 𝔓 X\nh : p ∈ 𝔓pos\nhp : p ∈ TilesAt k\nl : ℕ\nhl : 0 < volume (E₂ (↑l) p)\n⊢ (0 < ↑(max 2 ↑l) ^ (-↑a) ∧ 0 < volume (E₂ (↑(max 2 ↑l)) p)) ∧ volume ↑(𝓘 p) ≠ ∞",
+     "state_truncated": false,
+     "nested_parent": true,
+     "labels": {
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": null,
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 5,
+     "tactic": "simp",
+     "tactic_truncated": false,
+     "goal": "↑(max 2 ↑l) ≠ 0",
+     "state": "X : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nk : ℕ\np : 𝔓 X\nh : p ∈ 𝔓pos\nhp : p ∈ TilesAt k\nl : ℕ\nhl : 0 < volume (E₂ (↑l) p)\n⊢ ↑(max 2 ↑l) ≠ 0",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "00",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "26"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 0.25,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 6,
+     "tactic": "simp",
+     "tactic_truncated": false,
+     "goal": "↑(max 2 ↑l) ≠ ∞",
+     "state": "X : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nk : ℕ\np : 𝔓 X\nh : p ∈ 𝔓pos\nhp : p ∈ TilesAt k\nl : ℕ\nhl : 0 < volume (E₂ (↑l) p)\n⊢ ↑(max 2 ↑l) ≠ ∞",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "00",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 7,
+     "tactic": "refine hl.trans_le <| measure_mono <| inter_subset_inter_right _ <| preimage_mono ?_",
+     "tactic_truncated": false,
+     "goal": "0 < volume (E₂ (↑(max 2 ↑l)) p)",
+     "state": "case h\nX : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nk : ℕ\np : 𝔓 X\nh : p ∈ 𝔓pos\nhp : p ∈ TilesAt k\nl : ℕ\nhl : 0 < volume (E₂ (↑l) p)\n⊢ 0 < volume (E₂ (↑(max 2 ↑l)) p)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 8,
+     "tactic": "change ball_(p) (𝒬 p) _ ⊆ ball_(p) (𝒬 p) _",
+     "tactic_truncated": false,
+     "goal": "(smul (↑l) p).snd ⊆ (smul (↑(max 2 ↑l)) p).snd",
+     "state": "case h\nX : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nk : ℕ\np : 𝔓 X\nh : p ∈ 𝔓pos\nhp : p ∈ TilesAt k\nl : ℕ\nhl : 0 < volume (E₂ (↑l) p)\n⊢ (smul (↑l) p).snd ⊆ (smul (↑(max 2 ↑l)) p).snd",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "54",
+      "Nemotron": "54",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "54"
+     },
+     "primary_area": "54",
+     "area": "54",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "28",
+     "agreed_switch": true,
+     "note": "`change` restates an inclusion between tile components as an inclusion between two balls of different radii around the same centre in the frequency space. An inclusion of metric balls is plausibly general topology (54), and Nemotron and Claude Sonnet agree, while Claude Haiku keeps 28."
+    },
+    {
+     "step": 9,
+     "tactic": "exact ball_subset_ball (by simp)",
+     "tactic_truncated": false,
+     "goal": "ball_{𝔠 p, ↑D ^ 𝔰 p / 4} (𝒬 p) ↑l ⊆ ball_{𝔠 p, ↑D ^ 𝔰 p / 4} (𝒬 p) ↑(max 2 ↑l)",
+     "state": "case h\nX : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nk : ℕ\np : 𝔓 X\nh : p ∈ 𝔓pos\nhp : p ∈ TilesAt k\nl : ℕ\nhl : 0 < volume (E₂ (↑l) p)\n⊢ ball_{𝔠 p, ↑D ^ 𝔰 p / 4} (𝒬 p) ↑l ⊆ ball_{𝔠 p, ↑D ^ 𝔰 p / 4} (𝒬 p) ↑(max 2 ↑l)",
+     "state_truncated": false,
+     "nested_parent": true,
+     "labels": {
+      "Claude Haiku": "54",
+      "Claude Sonnet": "54"
+     },
+     "primary_area": null,
+     "area": "54",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 10,
+     "tactic": "simp",
+     "tactic_truncated": false,
+     "goal": "↑l ≤ ↑(max 2 ↑l)",
+     "state": "X : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nk : ℕ\np : 𝔓 X\nh : p ∈ 𝔓pos\nhp : p ∈ TilesAt k\nl : ℕ\nhl : 0 < volume (E₂ (↑l) p)\n⊢ ↑l ≤ ↑(max 2 ↑l)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "54",
+      "Nemotron": "00",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "26"
+     },
+     "primary_area": "54",
+     "area": "54",
+     "agreement": 0.25,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    }
+   ]
+  },
+  {
+   "role": "long_coherent",
+   "role_label": "Long proof that stays in few areas",
+   "proof_id": "carleson:MeasureTheory.measure_enorm_mem_eq_volume_rearrangement_mem_of_support_finite'",
+   "theorem": "MeasureTheory.measure_enorm_mem_eq_volume_rearrangement_mem_of_support_finite'",
+   "file_path": "Carleson/ToMathlib/Rearrangement.lean",
+   "url": "https://github.com/fpvandoorn/carleson/blob/f7487cc9da4d1e73f009dc0280cd5b958f3e2c78/Carleson/ToMathlib/Rearrangement.lean",
+   "statement": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\n⊢ μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | rearrangement f x μ ∈ s \\ {0}}",
+   "statement_truncated": false,
+   "goal": "μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | rearrangement f x μ ∈ s \\ {0}}",
+   "n_steps": 82,
+   "n_labelled": 48,
+   "n_switches": 0,
+   "n_returns": 0,
+   "switch_rate": 0.0,
+   "shuffle_rate": 0.0,
+   "areas_visited": [
+    "28"
+   ],
+   "case_median_switch_rate": 0.0,
+   "mean_agreement": 0.9531,
+   "summary": "The lemma says that a function with finite-measure support and its decreasing rearrangement assign the same measure to every measurable set of nonzero values. The proof uses induction on a generating π-system of measurable sets, handling intervals through distribution functions, complements through `measure_sdiff` and countable disjoint unions through `measure_iUnion₀`. All 82 steps stay in measure and integration (28); only Claude Haiku occasionally labels `intro` or `exfalso` steps as logic (03).",
+   "steps": [
+    {
+     "step": 0,
+     "tactic": "apply MeasurableSpace.induction_on_inter\n    (C := fun s hs ↦ μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}})\n    (borel_eq_generateFrom_Ioi ℝ≥0∞) isPiSystem_Ioi _ _ _ _ _ hs",
+     "tactic_truncated": false,
+     "goal": "μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | rearrangement f x μ ∈ s \\ {0}}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\n⊢ μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | rearrangement f x μ ∈ s \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 1,
+     "tactic": "simp",
+     "tactic_truncated": false,
+     "goal": "μ {x | ‖f x‖ₑ ∈ ∅ \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ ∅ \\ {0}}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\n⊢ μ {x | ‖f x‖ₑ ∈ ∅ \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ ∅ \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {},
+     "primary_area": null,
+     "area": null,
+     "agreement": null,
+     "n_judges": 0,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 2,
+     "tactic": "intro s hs",
+     "tactic_truncated": false,
+     "goal": "∀ t ∈ Set.range Set.Ioi, μ {x | ‖f x‖ₑ ∈ t \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ t \\ {0}}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\n⊢ ∀ t ∈ Set.range Set.Ioi, μ {x | ‖f x‖ₑ ∈ t \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ t \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "03",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 3,
+     "tactic": "rcases hs with ⟨t, ht⟩",
+     "tactic_truncated": false,
+     "goal": "μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : s ∈ Set.range Set.Ioi\n⊢ μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "03",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 4,
+     "tactic": "rw [← ht]",
+     "tactic_truncated": false,
+     "goal": "μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs : MeasurableSet s✝\ns : Set ℝ≥0∞\nt : ℝ≥0∞\nht : Set.Ioi t = s\n⊢ μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {},
+     "primary_area": null,
+     "area": null,
+     "agreement": null,
+     "n_judges": 0,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 5,
+     "tactic": "simp only [Set.mem_Ioi, not_lt_zero, not_false_eq_true, Set.sdiff_singleton_eq_self]",
+     "tactic_truncated": false,
+     "goal": "μ {x | ‖f x‖ₑ ∈ Set.Ioi t \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ Set.Ioi t \\ {0}}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs : MeasurableSet s✝\ns : Set ℝ≥0∞\nt : ℝ≥0∞\nht : Set.Ioi t = s\n⊢ μ {x | ‖f x‖ₑ ∈ Set.Ioi t \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ Set.Ioi t \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 6,
+     "tactic": "rw [← distribution, ← distribution, distribution_rearrangement_eq_distribution]",
+     "tactic_truncated": false,
+     "goal": "μ {x | t < ‖f x‖ₑ} = volume {x | t < ‖rearrangement f x μ‖ₑ}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs : MeasurableSet s✝\ns : Set ℝ≥0∞\nt : ℝ≥0∞\nht : Set.Ioi t = s\n⊢ μ {x | t < ‖f x‖ₑ} = volume {x | t < ‖rearrangement f x μ‖ₑ}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 7,
+     "tactic": "intro s hs h",
+     "tactic_truncated": false,
+     "goal": "∀ (t : Set ℝ≥0∞), MeasurableSet t → μ {x | ‖f x‖ₑ ∈ t \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ t \\ {0}} → μ {x | ‖f x‖ₑ ∈ tᶜ \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ tᶜ \\ {0}}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\n⊢ ∀ (t : Set ℝ≥0∞),\n    MeasurableSet t →\n      μ {x | ‖f x‖ₑ ∈ t \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ t \\ {0}} →\n        μ {x | ‖f x‖ₑ ∈ tᶜ \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ tᶜ \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Claude Haiku": "03",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": null,
+     "area": "03",
+     "agreement": 0.5,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 8,
+     "tactic": "calc _\n      _ = μ {x | ‖f x‖ₑ ≠ 0} - μ {x | ‖f x‖ₑ ∈ s \\ {0}} := by\n        rw [← measure_sdiff]\n        · congr with x; grind\n        · simp\n        · exact AEMeasurable.nullMeasurableSet_preimage hf.enorm (by simp_all)\n        · rw [← lt_top_iff_ne_top]\n          apply hf'.trans_le'\n          gcongr\n          simp [Function.support]\n      _ = volume {x | rearrangement f x μ ≠ 0} - volume {x | rearrangement f x μ ∈ s \\ {0}} := by\n        congr\n        rw [← ENNReal.bot_eq_zero]\n        simp_rw [← bot_lt_iff_ne_bot]\n        rw [ENNReal.bot_eq_zero, ← distribution, ← distribution_rearrangement_eq_distribution]\n        rfl\n      _ = volume {x | rearrangement f x μ ∈ sᶜ \\ {0}} := by\n        rw [← measure_sdiff]\n        · nth_rw 1 [Set.sdiff_eq]\n          rw [Set.compl_ofPred, ← Set.ofPred_and]\n          congr with x\n          grind\n        · simp\n        · exact AEMeasurable.nullMeasurableSet_preimage rearrangement_measurable₀.aemeasurable (by simp_all)\n        · rw [← lt_top_iff_ne_top]\n          apply hf'.trans_le'\n          rw [← distribution_zero_eq_measure_support, ← distribution_rearrangement_eq_distribution]\n          unfold distribution\n          rw [← ENNReal.bot_eq_zero]\n          simp_rw [bot_lt_iff_ne_bot]\n          rw [ENNReal.bot_eq_zero]\n          gcongr\n          simp",
+     "tactic_truncated": false,
+     "goal": "μ {x | ‖f x‖ₑ ∈ sᶜ \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ sᶜ \\ {0}}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ μ {x | ‖f x‖ₑ ∈ sᶜ \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ sᶜ \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": true,
+     "labels": {},
+     "primary_area": null,
+     "area": null,
+     "agreement": null,
+     "n_judges": 0,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 9,
+     "tactic": "rw [← measure_sdiff]",
+     "tactic_truncated": false,
+     "goal": "μ {x | ‖f x‖ₑ ∈ sᶜ \\ {0}} = μ {x | ‖f x‖ₑ ≠ 0} - μ {x | ‖f x‖ₑ ∈ s \\ {0}}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ μ {x | ‖f x‖ₑ ∈ sᶜ \\ {0}} = μ {x | ‖f x‖ₑ ≠ 0} - μ {x | ‖f x‖ₑ ∈ s \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 10,
+     "tactic": "congr with x",
+     "tactic_truncated": false,
+     "goal": "μ {x | ‖f x‖ₑ ∈ sᶜ \\ {0}} = μ ({x | ‖f x‖ₑ ≠ 0} \\ {x | ‖f x‖ₑ ∈ s \\ {0}})",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ μ {x | ‖f x‖ₑ ∈ sᶜ \\ {0}} = μ ({x | ‖f x‖ₑ ≠ 0} \\ {x | ‖f x‖ₑ ∈ s \\ {0}})",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": null,
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 11,
+     "tactic": "grind",
+     "tactic_truncated": false,
+     "goal": "‖f x‖ₑ ∈ sᶜ \\ {0} ↔ x ∈ {x | ‖f x‖ₑ ≠ 0} ∧ x ∉ {x | ‖f x‖ₑ ∈ s \\ {0}}",
+     "state": "case e_6\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\nx : α\n⊢ ‖f x‖ₑ ∈ sᶜ \\ {0} ↔ x ∈ {x | ‖f x‖ₑ ≠ 0} ∧ x ∉ {x | ‖f x‖ₑ ∈ s \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 12,
+     "tactic": "simp",
+     "tactic_truncated": false,
+     "goal": "{x | ‖f x‖ₑ ∈ s \\ {0}} ⊆ {x | ‖f x‖ₑ ≠ 0}",
+     "state": "case h\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ {x | ‖f x‖ₑ ∈ s \\ {0}} ⊆ {x | ‖f x‖ₑ ≠ 0}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 13,
+     "tactic": "exact AEMeasurable.nullMeasurableSet_preimage hf.enorm (by simp_all)",
+     "tactic_truncated": false,
+     "goal": "NullMeasurableSet {x | ‖f x‖ₑ ∈ s \\ {0}} μ",
+     "state": "case h₂\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ NullMeasurableSet {x | ‖f x‖ₑ ∈ s \\ {0}} μ",
+     "state_truncated": false,
+     "nested_parent": true,
+     "labels": {},
+     "primary_area": null,
+     "area": null,
+     "agreement": null,
+     "n_judges": 0,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 14,
+     "tactic": "simp_all",
+     "tactic_truncated": false,
+     "goal": "MeasurableSet (s \\ {0})",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ MeasurableSet (s \\ {0})",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": null,
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 15,
+     "tactic": "rw [← lt_top_iff_ne_top]",
+     "tactic_truncated": false,
+     "goal": "μ {x | ‖f x‖ₑ ∈ s \\ {0}} ≠ ∞",
+     "state": "case h_fin\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ μ {x | ‖f x‖ₑ ∈ s \\ {0}} ≠ ∞",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 16,
+     "tactic": "apply hf'.trans_le'",
+     "tactic_truncated": false,
+     "goal": "μ {x | ‖f x‖ₑ ∈ s \\ {0}} < ∞",
+     "state": "case h_fin\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ μ {x | ‖f x‖ₑ ∈ s \\ {0}} < ∞",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 17,
+     "tactic": "gcongr",
+     "tactic_truncated": false,
+     "goal": "μ {x | ‖f x‖ₑ ∈ s \\ {0}} ≤ μ (Function.support f)",
+     "state": "case h_fin\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ μ {x | ‖f x‖ₑ ∈ s \\ {0}} ≤ μ (Function.support f)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": null,
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 18,
+     "tactic": "simp [Function.support]",
+     "tactic_truncated": false,
+     "goal": "{x | ‖f x‖ₑ ∈ s \\ {0}} ⊆ Function.support f",
+     "state": "case h\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ {x | ‖f x‖ₑ ∈ s \\ {0}} ⊆ Function.support f",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 19,
+     "tactic": "congr",
+     "tactic_truncated": false,
+     "goal": "μ {x | ‖f x‖ₑ ≠ 0} - μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | rearrangement f x μ ≠ 0} - volume {x | rearrangement f x μ ∈ s \\ {0}}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ μ {x | ‖f x‖ₑ ≠ 0} - μ {x | ‖f x‖ₑ ∈ s \\ {0}} =\n    volume {x | rearrangement f x μ ≠ 0} - volume {x | rearrangement f x μ ∈ s \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": null,
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 20,
+     "tactic": "rw [← ENNReal.bot_eq_zero]",
+     "tactic_truncated": false,
+     "goal": "μ {x | ‖f x‖ₑ ≠ 0} = volume {x | rearrangement f x μ ≠ 0}",
+     "state": "case e_a\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ μ {x | ‖f x‖ₑ ≠ 0} = volume {x | rearrangement f x μ ≠ 0}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 21,
+     "tactic": "simp_rw [← bot_lt_iff_ne_bot]",
+     "tactic_truncated": false,
+     "goal": "μ {x | ‖f x‖ₑ ≠ ⊥} = volume {x | rearrangement f x μ ≠ ⊥}",
+     "state": "case e_a\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ μ {x | ‖f x‖ₑ ≠ ⊥} = volume {x | rearrangement f x μ ≠ ⊥}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 22,
+     "tactic": "rw [ENNReal.bot_eq_zero, ← distribution, ← distribution_rearrangement_eq_distribution]",
+     "tactic_truncated": false,
+     "goal": "μ {x | ⊥ < ‖f x‖ₑ} = volume {x | ⊥ < rearrangement f x μ}",
+     "state": "case e_a\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ μ {x | ⊥ < ‖f x‖ₑ} = volume {x | ⊥ < rearrangement f x μ}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": null,
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 23,
+     "tactic": "rfl",
+     "tactic_truncated": false,
+     "goal": "distribution (fun x => rearrangement f x μ) 0 volume = volume {x | 0 < rearrangement f x μ}",
+     "state": "case e_a\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ distribution (fun x => rearrangement f x μ) 0 volume = volume {x | 0 < rearrangement f x μ}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 24,
+     "tactic": "rw [← measure_sdiff]",
+     "tactic_truncated": false,
+     "goal": "volume {x | rearrangement f x μ ≠ 0} - volume {x | rearrangement f x μ ∈ s \\ {0}} = volume {x | rearrangement f x μ ∈ sᶜ \\ {0}}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ volume {x | rearrangement f x μ ≠ 0} - volume {x | rearrangement f x μ ∈ s \\ {0}} =\n    volume {x | rearrangement f x μ ∈ sᶜ \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 25,
+     "tactic": "nth_rw 1 [Set.sdiff_eq]",
+     "tactic_truncated": false,
+     "goal": "volume ({x | rearrangement f x μ ≠ 0} \\ {x | rearrangement f x μ ∈ s \\ {0}}) = volume {x | rearrangement f x μ ∈ sᶜ \\ {0}}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ volume ({x | rearrangement f x μ ≠ 0} \\ {x | rearrangement f x μ ∈ s \\ {0}}) =\n    volume {x | rearrangement f x μ ∈ sᶜ \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {},
+     "primary_area": null,
+     "area": null,
+     "agreement": null,
+     "n_judges": 0,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 26,
+     "tactic": "rw [Set.compl_ofPred, ← Set.ofPred_and]",
+     "tactic_truncated": false,
+     "goal": "volume ({x | rearrangement f x μ ≠ 0} ∩ {x | rearrangement f x μ ∈ s \\ {0}}ᶜ) = volume {x | rearrangement f x μ ∈ sᶜ \\ {0}}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ volume ({x | rearrangement f x μ ≠ 0} ∩ {x | rearrangement f x μ ∈ s \\ {0}}ᶜ) =\n    volume {x | rearrangement f x μ ∈ sᶜ \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 27,
+     "tactic": "congr with x",
+     "tactic_truncated": false,
+     "goal": "volume {a | rearrangement f a μ ≠ 0 ∧ rearrangement f a μ ∉ s \\ {0}} = volume {x | rearrangement f x μ ∈ sᶜ \\ {0}}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ volume {a | rearrangement f a μ ≠ 0 ∧ rearrangement f a μ ∉ s \\ {0}} = volume {x | rearrangement f x μ ∈ sᶜ \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {},
+     "primary_area": null,
+     "area": null,
+     "agreement": null,
+     "n_judges": 0,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 28,
+     "tactic": "grind",
+     "tactic_truncated": false,
+     "goal": "rearrangement f x μ ≠ 0 ∧ rearrangement f x μ ∉ s \\ {0} ↔ rearrangement f x μ ∈ sᶜ \\ {0}",
+     "state": "case e_6\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\nx : ℝ≥0∞\n⊢ rearrangement f x μ ≠ 0 ∧ rearrangement f x μ ∉ s \\ {0} ↔ rearrangement f x μ ∈ sᶜ \\ {0}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "03"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 29,
+     "tactic": "simp",
+     "tactic_truncated": false,
+     "goal": "{x | rearrangement f x μ ∈ s \\ {0}} ⊆ {x | rearrangement f x μ ≠ 0}",
+     "state": "case h\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ {x | rearrangement f x μ ∈ s \\ {0}} ⊆ {x | rearrangement f x μ ≠ 0}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 30,
+     "tactic": "exact AEMeasurable.nullMeasurableSet_preimage rearrangement_measurable₀.aemeasurable (by simp_all)",
+     "tactic_truncated": false,
+     "goal": "NullMeasurableSet {x | rearrangement f x μ ∈ s \\ {0}} volume",
+     "state": "case h₂\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ NullMeasurableSet {x | rearrangement f x μ ∈ s \\ {0}} volume",
+     "state_truncated": false,
+     "nested_parent": true,
+     "labels": {},
+     "primary_area": null,
+     "area": null,
+     "agreement": null,
+     "n_judges": 0,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 31,
+     "tactic": "simp_all",
+     "tactic_truncated": false,
+     "goal": "MeasurableSet (s \\ {0})",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ MeasurableSet (s \\ {0})",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": null,
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 32,
+     "tactic": "rw [← lt_top_iff_ne_top]",
+     "tactic_truncated": false,
+     "goal": "volume {x | rearrangement f x μ ∈ s \\ {0}} ≠ ∞",
+     "state": "case h_fin\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ volume {x | rearrangement f x μ ∈ s \\ {0}} ≠ ∞",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 33,
+     "tactic": "apply hf'.trans_le'",
+     "tactic_truncated": false,
+     "goal": "volume {x | rearrangement f x μ ∈ s \\ {0}} < ∞",
+     "state": "case h_fin\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ volume {x | rearrangement f x μ ∈ s \\ {0}} < ∞",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 34,
+     "tactic": "rw [← distribution_zero_eq_measure_support, ← distribution_rearrangement_eq_distribution]",
+     "tactic_truncated": false,
+     "goal": "volume {x | rearrangement f x μ ∈ s \\ {0}} ≤ μ (Function.support f)",
+     "state": "case h_fin\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ volume {x | rearrangement f x μ ∈ s \\ {0}} ≤ μ (Function.support f)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": null,
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 35,
+     "tactic": "unfold distribution",
+     "tactic_truncated": false,
+     "goal": "volume {x | rearrangement f x μ ∈ s \\ {0}} ≤ distribution (fun x => rearrangement f x μ) 0 volume",
+     "state": "case h_fin\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ volume {x | rearrangement f x μ ∈ s \\ {0}} ≤ distribution (fun x => rearrangement f x μ) 0 volume",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 36,
+     "tactic": "rw [← ENNReal.bot_eq_zero]",
+     "tactic_truncated": false,
+     "goal": "volume {x | rearrangement f x μ ∈ s \\ {0}} ≤ volume {x | 0 < ‖(fun x => rearrangement f x μ) x‖ₑ}",
+     "state": "case h_fin\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ volume {x | rearrangement f x μ ∈ s \\ {0}} ≤ volume {x | 0 < ‖(fun x => rearrangement f x μ) x‖ₑ}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": null,
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 37,
+     "tactic": "simp_rw [bot_lt_iff_ne_bot]",
+     "tactic_truncated": false,
+     "goal": "volume {x | rearrangement f x μ ∈ s \\ {⊥}} ≤ volume {x | ⊥ < ‖(fun x => rearrangement f x μ) x‖ₑ}",
+     "state": "case h_fin\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ volume {x | rearrangement f x μ ∈ s \\ {⊥}} ≤ volume {x | ⊥ < ‖(fun x => rearrangement f x μ) x‖ₑ}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 38,
+     "tactic": "rw [ENNReal.bot_eq_zero]",
+     "tactic_truncated": false,
+     "goal": "volume {x | rearrangement f x μ ∈ s \\ {⊥}} ≤ volume {x | ‖rearrangement f x μ‖ₑ ≠ ⊥}",
+     "state": "case h_fin\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ volume {x | rearrangement f x μ ∈ s \\ {⊥}} ≤ volume {x | ‖rearrangement f x μ‖ₑ ≠ ⊥}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 39,
+     "tactic": "gcongr",
+     "tactic_truncated": false,
+     "goal": "volume {x | rearrangement f x μ ∈ s \\ {0}} ≤ volume {x | ‖rearrangement f x μ‖ₑ ≠ 0}",
+     "state": "case h_fin\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\n⊢ volume {x | rearrangement f x μ ∈ s \\ {0}} ≤ volume {x | ‖rearrangement f x μ‖ₑ ≠ 0}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {},
+     "primary_area": null,
+     "area": null,
+     "agreement": null,
+     "n_judges": 0,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 40,
+     "tactic": "simp",
+     "tactic_truncated": false,
+     "goal": "rearrangement f x μ ∈ s \\ {0} → ‖rearrangement f x μ‖ₑ ≠ 0",
+     "state": "case a\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns✝ : Set ℝ≥0∞\nhs✝ : MeasurableSet s✝\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nh : μ {x | ‖f x‖ₑ ∈ s \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ s \\ {0}}\nx : ℝ≥0∞\n⊢ rearrangement f x μ ∈ s \\ {0} → ‖rearrangement f x μ‖ₑ ≠ 0",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 41,
+     "tactic": "intro S hSd hSm hS",
+     "tactic_truncated": false,
+     "goal": "∀ (f_1 : ℕ → Set ℝ≥0∞), Pairwise (Function.onFun Disjoint f_1) → (∀ (i : ℕ), MeasurableSet (f_1 i)) → (∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ f_1 i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ f_1 i \\ {0}}) → μ {x | ‖f x‖ₑ ∈ (⋃ i, f_1 i) \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ (⋃ i, f_1 i) \\ {0}}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\n⊢ ∀ (f_1 : ℕ → Set ℝ≥0∞),\n    Pairwise (Function.onFun Disjoint f_1) →\n      (∀ (i : ℕ), MeasurableSet (f_1 i)) →\n        (∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ f_1 i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ f_1 i \\ {0}}) →\n          μ {x | ‖f x‖ₑ ∈ (⋃ i, f_1 i) \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ (⋃ i, f_1 i) \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "03",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 42,
+     "tactic": "calc _\n      _ = μ (⋃ i, {x | ‖f x‖ₑ ∈ S i \\ {0}}) := by\n        rw [Set.iUnion_ofPred]\n        congr with x\n        simp\n      _ = ∑' i, μ ({x | ‖f x‖ₑ ∈ S i \\ {0}}) := by\n        apply measure_iUnion₀\n        · intro i j hij\n          unfold Function.onFun\n          apply Disjoint.aedisjoint\n          rw [Set.disjoint_iff]\n          intro x\n          simp only [Set.mem_sdiff, Set.mem_singleton_iff, enorm_eq_zero, Set.mem_inter_iff,\n            Set.mem_ofPred_eq, Set.mem_empty_iff_false, imp_false, not_and, not_not, and_imp]\n          intro hi _ hj\n          exfalso\n          have := hSd hij\n          contrapose this\n          rw [Set.not_disjoint_iff]\n          use ‖f x‖ₑ, hi, hj\n        · exact fun i ↦ AEMeasurable.nullMeasurableSet_preimage hf.enorm (by simp_all)\n      _ = ∑' i,  volume {x | rearrangement f x μ ∈ S i \\ {0}} := by\n        congr with i\n        exact hS i\n      _ = volume (⋃ i, {x | rearrangement f x μ ∈ S i \\ {0}}) := by\n        symm\n        apply measure_iUnion₀\n        · intro i j hij\n          unfold Function.onFun\n          apply Disjoint.aedisjoint\n          rw [Set.disjoint_iff]\n          intro x\n          simp only [Set.mem_sdiff, Set.mem_singleton_iff, Set.mem_inter_iff,\n            Set.mem_ofPred_eq, Set.mem_empty_iff_false, imp_false, not_and, not_not, and_imp]\n          intro hi _ hj\n          exfalso\n          have := hSd hij\n          contrapose this\n          rw [Set.not_disjoint_iff]\n          use ‖rearrangement f x μ‖ₑ, hi, hj\n        · exact fun i ↦ AEMeasurable.nullMeasurableSet_preimage rearrangement_measurable₀.aemeasurable (by aesop)\n      _ = volume {x | rearrangement f x μ ∈ (⋃ i, S i) \\ {0}} := by\n        rw [Set.iUnion_ofPred]\n        congr with x\n        simp",
+     "tactic_truncated": false,
+     "goal": "μ {x | ‖f x‖ₑ ∈ (⋃ i, S i) \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ (⋃ i, S i) \\ {0}}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\n⊢ μ {x | ‖f x‖ₑ ∈ (⋃ i, S i) \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ (⋃ i, S i) \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": true,
+     "labels": {},
+     "primary_area": null,
+     "area": null,
+     "agreement": null,
+     "n_judges": 0,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 43,
+     "tactic": "rw [Set.iUnion_ofPred]",
+     "tactic_truncated": false,
+     "goal": "μ {x | ‖f x‖ₑ ∈ (⋃ i, S i) \\ {0}} = μ (⋃ i, {x | ‖f x‖ₑ ∈ S i \\ {0}})",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\n⊢ μ {x | ‖f x‖ₑ ∈ (⋃ i, S i) \\ {0}} = μ (⋃ i, {x | ‖f x‖ₑ ∈ S i \\ {0}})",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": null,
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 44,
+     "tactic": "congr with x",
+     "tactic_truncated": false,
+     "goal": "μ {x | ‖f x‖ₑ ∈ {x | ∃ i, (S i).Mem x} \\ {0}} = μ (⋃ i, {x | ‖f x‖ₑ ∈ S i \\ {0}})",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\n⊢ μ {x | ‖f x‖ₑ ∈ {x | ∃ i, (S i).Mem x} \\ {0}} = μ (⋃ i, {x | ‖f x‖ₑ ∈ S i \\ {0}})",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 45,
+     "tactic": "simp",
+     "tactic_truncated": false,
+     "goal": "‖f x‖ₑ ∈ {x | ∃ i, (S i).Mem x} \\ {0} ↔ ∃ t ∈ Set.range fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}}, x ∈ t",
+     "state": "case e_6\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\nx : α\n⊢ ‖f x‖ₑ ∈ {x | ∃ i, (S i).Mem x} \\ {0} ↔ ∃ t ∈ Set.range fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}}, x ∈ t",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 46,
+     "tactic": "apply measure_iUnion₀",
+     "tactic_truncated": false,
+     "goal": "μ (⋃ i, {x | ‖f x‖ₑ ∈ S i \\ {0}}) = ∑' (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\n⊢ μ (⋃ i, {x | ‖f x‖ₑ ∈ S i \\ {0}}) = ∑' (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {},
+     "primary_area": null,
+     "area": null,
+     "agreement": null,
+     "n_judges": 0,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 47,
+     "tactic": "intro i j hij",
+     "tactic_truncated": false,
+     "goal": "Pairwise (Function.onFun (AEDisjoint μ) fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}})",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\n⊢ Pairwise (Function.onFun (AEDisjoint μ) fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}})",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 48,
+     "tactic": "unfold Function.onFun",
+     "tactic_truncated": false,
+     "goal": "Function.onFun (AEDisjoint μ) (fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}}) i j",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\n⊢ Function.onFun (AEDisjoint μ) (fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}}) i j",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": null,
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 49,
+     "tactic": "apply Disjoint.aedisjoint",
+     "tactic_truncated": false,
+     "goal": "AEDisjoint μ ((fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}}) i) ((fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}}) j)",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\n⊢ AEDisjoint μ ((fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}}) i) ((fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}}) j)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 50,
+     "tactic": "rw [Set.disjoint_iff]",
+     "tactic_truncated": false,
+     "goal": "Disjoint ((fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}}) i) ((fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}}) j)",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\n⊢ Disjoint ((fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}}) i) ((fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}}) j)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 51,
+     "tactic": "intro x",
+     "tactic_truncated": false,
+     "goal": "(fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}}) i ∩ (fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}}) j ⊆ ∅",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\n⊢ (fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}}) i ∩ (fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}}) j ⊆ ∅",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {},
+     "primary_area": null,
+     "area": null,
+     "agreement": null,
+     "n_judges": 0,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 52,
+     "tactic": "simp only [Set.mem_sdiff, Set.mem_singleton_iff, enorm_eq_zero, Set.mem_inter_iff,\n            Set.mem_ofPred_eq, Set.mem_empty_iff_false, imp_false, not_and, not_not, and_imp]",
+     "tactic_truncated": false,
+     "goal": "x ∈ (fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}}) i ∩ (fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}}) j → x ∈ ∅",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\nx : α\n⊢ x ∈ (fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}}) i ∩ (fun i => {x | ‖f x‖ₑ ∈ S i \\ {0}}) j → x ∈ ∅",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 53,
+     "tactic": "intro hi _ hj",
+     "tactic_truncated": false,
+     "goal": "‖f x‖ₑ ∈ S i → ¬f x = 0 → ‖f x‖ₑ ∈ S j → f x = 0",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\nx : α\n⊢ ‖f x‖ₑ ∈ S i → ¬f x = 0 → ‖f x‖ₑ ∈ S j → f x = 0",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 54,
+     "tactic": "exfalso",
+     "tactic_truncated": false,
+     "goal": "f x = 0",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\nx : α\nhi : ‖f x‖ₑ ∈ S i\na✝ : ¬f x = 0\nhj : ‖f x‖ₑ ∈ S j\n⊢ f x = 0",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {},
+     "primary_area": null,
+     "area": null,
+     "agreement": null,
+     "n_judges": 0,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 55,
+     "tactic": "have := hSd hij",
+     "tactic_truncated": false,
+     "goal": "False",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\nx : α\nhi : ‖f x‖ₑ ∈ S i\na✝ : ¬f x = 0\nhj : ‖f x‖ₑ ∈ S j\n⊢ False",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "03",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 56,
+     "tactic": "contrapose this",
+     "tactic_truncated": false,
+     "goal": "False",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\nx : α\nhi : ‖f x‖ₑ ∈ S i\na✝ : ¬f x = 0\nhj : ‖f x‖ₑ ∈ S j\nthis : Function.onFun Disjoint S i j\n⊢ False",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {},
+     "primary_area": null,
+     "area": null,
+     "agreement": null,
+     "n_judges": 0,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 57,
+     "tactic": "rw [Set.not_disjoint_iff]",
+     "tactic_truncated": false,
+     "goal": "¬Function.onFun Disjoint S i j",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\nx : α\nhi : ‖f x‖ₑ ∈ S i\na✝ : ¬f x = 0\nhj : ‖f x‖ₑ ∈ S j\nthis : ¬False\n⊢ ¬Function.onFun Disjoint S i j",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 58,
+     "tactic": "use ‖f x‖ₑ, hi, hj",
+     "tactic_truncated": false,
+     "goal": "∃ x ∈ S i, x ∈ S j",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\nx : α\nhi : ‖f x‖ₑ ∈ S i\na✝ : ¬f x = 0\nhj : ‖f x‖ₑ ∈ S j\nthis : ¬False\n⊢ ∃ x ∈ S i, x ∈ S j",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 59,
+     "tactic": "exact fun i ↦ AEMeasurable.nullMeasurableSet_preimage hf.enorm (by simp_all)",
+     "tactic_truncated": false,
+     "goal": "∀ (i : ℕ), NullMeasurableSet {x | ‖f x‖ₑ ∈ S i \\ {0}} μ",
+     "state": "case h\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\n⊢ ∀ (i : ℕ), NullMeasurableSet {x | ‖f x‖ₑ ∈ S i \\ {0}} μ",
+     "state_truncated": false,
+     "nested_parent": true,
+     "labels": {
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": null,
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 60,
+     "tactic": "simp_all",
+     "tactic_truncated": false,
+     "goal": "MeasurableSet (S i \\ {0})",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni : ℕ\n⊢ MeasurableSet (S i \\ {0})",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": null,
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 61,
+     "tactic": "congr with i",
+     "tactic_truncated": false,
+     "goal": "∑' (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = ∑' (i : ℕ), volume {x | rearrangement f x μ ∈ S i \\ {0}}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\n⊢ ∑' (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = ∑' (i : ℕ), volume {x | rearrangement f x μ ∈ S i \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 62,
+     "tactic": "exact hS i",
+     "tactic_truncated": false,
+     "goal": "μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | rearrangement f x μ ∈ S i \\ {0}}",
+     "state": "case e_f\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni : ℕ\n⊢ μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | rearrangement f x μ ∈ S i \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 63,
+     "tactic": "symm",
+     "tactic_truncated": false,
+     "goal": "∑' (i : ℕ), volume {x | rearrangement f x μ ∈ S i \\ {0}} = volume (⋃ i, {x | rearrangement f x μ ∈ S i \\ {0}})",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\n⊢ ∑' (i : ℕ), volume {x | rearrangement f x μ ∈ S i \\ {0}} = volume (⋃ i, {x | rearrangement f x μ ∈ S i \\ {0}})",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {},
+     "primary_area": null,
+     "area": null,
+     "agreement": null,
+     "n_judges": 0,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 64,
+     "tactic": "apply measure_iUnion₀",
+     "tactic_truncated": false,
+     "goal": "volume (⋃ i, {x | rearrangement f x μ ∈ S i \\ {0}}) = ∑' (i : ℕ), volume {x | rearrangement f x μ ∈ S i \\ {0}}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\n⊢ volume (⋃ i, {x | rearrangement f x μ ∈ S i \\ {0}}) = ∑' (i : ℕ), volume {x | rearrangement f x μ ∈ S i \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 65,
+     "tactic": "intro i j hij",
+     "tactic_truncated": false,
+     "goal": "Pairwise (Function.onFun (AEDisjoint volume) fun i => {x | rearrangement f x μ ∈ S i \\ {0}})",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\n⊢ Pairwise (Function.onFun (AEDisjoint volume) fun i => {x | rearrangement f x μ ∈ S i \\ {0}})",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": null,
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 66,
+     "tactic": "unfold Function.onFun",
+     "tactic_truncated": false,
+     "goal": "Function.onFun (AEDisjoint volume) (fun i => {x | rearrangement f x μ ∈ S i \\ {0}}) i j",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\n⊢ Function.onFun (AEDisjoint volume) (fun i => {x | rearrangement f x μ ∈ S i \\ {0}}) i j",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 67,
+     "tactic": "apply Disjoint.aedisjoint",
+     "tactic_truncated": false,
+     "goal": "AEDisjoint volume ((fun i => {x | rearrangement f x μ ∈ S i \\ {0}}) i) ((fun i => {x | rearrangement f x μ ∈ S i \\ {0}}) j)",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\n⊢ AEDisjoint volume ((fun i => {x | rearrangement f x μ ∈ S i \\ {0}}) i)\n    ((fun i => {x | rearrangement f x μ ∈ S i \\ {0}}) j)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 68,
+     "tactic": "rw [Set.disjoint_iff]",
+     "tactic_truncated": false,
+     "goal": "Disjoint ((fun i => {x | rearrangement f x μ ∈ S i \\ {0}}) i) ((fun i => {x | rearrangement f x μ ∈ S i \\ {0}}) j)",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\n⊢ Disjoint ((fun i => {x | rearrangement f x μ ∈ S i \\ {0}}) i) ((fun i => {x | rearrangement f x μ ∈ S i \\ {0}}) j)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {},
+     "primary_area": null,
+     "area": null,
+     "agreement": null,
+     "n_judges": 0,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 69,
+     "tactic": "intro x",
+     "tactic_truncated": false,
+     "goal": "(fun i => {x | rearrangement f x μ ∈ S i \\ {0}}) i ∩ (fun i => {x | rearrangement f x μ ∈ S i \\ {0}}) j ⊆ ∅",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\n⊢ (fun i => {x | rearrangement f x μ ∈ S i \\ {0}}) i ∩ (fun i => {x | rearrangement f x μ ∈ S i \\ {0}}) j ⊆ ∅",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 70,
+     "tactic": "simp only [Set.mem_sdiff, Set.mem_singleton_iff, Set.mem_inter_iff,\n            Set.mem_ofPred_eq, Set.mem_empty_iff_false, imp_false, not_and, not_not, and_imp]",
+     "tactic_truncated": false,
+     "goal": "x ∈ (fun i => {x | rearrangement f x μ ∈ S i \\ {0}}) i ∩ (fun i => {x | rearrangement f x μ ∈ S i \\ {0}}) j → x ∈ ∅",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\nx : ℝ≥0∞\n⊢ x ∈ (fun i => {x | rearrangement f x μ ∈ S i \\ {0}}) i ∩ (fun i => {x | rearrangement f x μ ∈ S i \\ {0}}) j → x ∈ ∅",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 71,
+     "tactic": "intro hi _ hj",
+     "tactic_truncated": false,
+     "goal": "rearrangement f x μ ∈ S i → ¬rearrangement f x μ = 0 → rearrangement f x μ ∈ S j → rearrangement f x μ = 0",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\nx : ℝ≥0∞\n⊢ rearrangement f x μ ∈ S i → ¬rearrangement f x μ = 0 → rearrangement f x μ ∈ S j → rearrangement f x μ = 0",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": null,
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 72,
+     "tactic": "exfalso",
+     "tactic_truncated": false,
+     "goal": "rearrangement f x μ = 0",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\nx : ℝ≥0∞\nhi : rearrangement f x μ ∈ S i\na✝ : ¬rearrangement f x μ = 0\nhj : rearrangement f x μ ∈ S j\n⊢ rearrangement f x μ = 0",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "03",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 73,
+     "tactic": "have := hSd hij",
+     "tactic_truncated": false,
+     "goal": "False",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\nx : ℝ≥0∞\nhi : rearrangement f x μ ∈ S i\na✝ : ¬rearrangement f x μ = 0\nhj : rearrangement f x μ ∈ S j\n⊢ False",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {},
+     "primary_area": null,
+     "area": null,
+     "agreement": null,
+     "n_judges": 0,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 74,
+     "tactic": "contrapose this",
+     "tactic_truncated": false,
+     "goal": "False",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\nx : ℝ≥0∞\nhi : rearrangement f x μ ∈ S i\na✝ : ¬rearrangement f x μ = 0\nhj : rearrangement f x μ ∈ S j\nthis : Function.onFun Disjoint S i j\n⊢ False",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "03",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 75,
+     "tactic": "rw [Set.not_disjoint_iff]",
+     "tactic_truncated": false,
+     "goal": "¬Function.onFun Disjoint S i j",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\nx : ℝ≥0∞\nhi : rearrangement f x μ ∈ S i\na✝ : ¬rearrangement f x μ = 0\nhj : rearrangement f x μ ∈ S j\nthis : ¬False\n⊢ ¬Function.onFun Disjoint S i j",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 76,
+     "tactic": "use ‖rearrangement f x μ‖ₑ, hi, hj",
+     "tactic_truncated": false,
+     "goal": "∃ x ∈ S i, x ∈ S j",
+     "state": "case hd\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni j : ℕ\nhij : i ≠ j\nx : ℝ≥0∞\nhi : rearrangement f x μ ∈ S i\na✝ : ¬rearrangement f x μ = 0\nhj : rearrangement f x μ ∈ S j\nthis : ¬False\n⊢ ∃ x ∈ S i, x ∈ S j",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Claude Haiku": "03",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": null,
+     "area": "03",
+     "agreement": 0.5,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 77,
+     "tactic": "exact fun i ↦ AEMeasurable.nullMeasurableSet_preimage rearrangement_measurable₀.aemeasurable (by aesop)",
+     "tactic_truncated": false,
+     "goal": "∀ (i : ℕ), NullMeasurableSet {x | rearrangement f x μ ∈ S i \\ {0}} volume",
+     "state": "case h\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\n⊢ ∀ (i : ℕ), NullMeasurableSet {x | rearrangement f x μ ∈ S i \\ {0}} volume",
+     "state_truncated": false,
+     "nested_parent": true,
+     "labels": {},
+     "primary_area": null,
+     "area": null,
+     "agreement": null,
+     "n_judges": 0,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 78,
+     "tactic": "aesop",
+     "tactic_truncated": false,
+     "goal": "MeasurableSet (S i \\ {0})",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\ni : ℕ\n⊢ MeasurableSet (S i \\ {0})",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "03",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 79,
+     "tactic": "rw [Set.iUnion_ofPred]",
+     "tactic_truncated": false,
+     "goal": "volume (⋃ i, {x | rearrangement f x μ ∈ S i \\ {0}}) = volume {x | rearrangement f x μ ∈ (⋃ i, S i) \\ {0}}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\n⊢ volume (⋃ i, {x | rearrangement f x μ ∈ S i \\ {0}}) = volume {x | rearrangement f x μ ∈ (⋃ i, S i) \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 80,
+     "tactic": "congr with x",
+     "tactic_truncated": false,
+     "goal": "volume {x | ∃ i, rearrangement f x μ ∈ S i \\ {0}} = volume {x | rearrangement f x μ ∈ (⋃ i, S i) \\ {0}}",
+     "state": "α : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\n⊢ volume {x | ∃ i, rearrangement f x μ ∈ S i \\ {0}} = volume {x | rearrangement f x μ ∈ (⋃ i, S i) \\ {0}}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {},
+     "primary_area": null,
+     "area": null,
+     "agreement": null,
+     "n_judges": 0,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 81,
+     "tactic": "simp",
+     "tactic_truncated": false,
+     "goal": "(∃ i, rearrangement f x μ ∈ S i \\ {0}) ↔ rearrangement f x μ ∈ (⋃ i, S i) \\ {0}",
+     "state": "case e_6\nα : Type u_1\nm : MeasurableSpace α\nμ : Measure α\nε : Type u_4\ninst✝¹ : TopologicalSpace ε\ninst✝ : ENormedAddMonoid ε\nf : α → ε\nhf : AEStronglyMeasurable f μ\nhf' : μ (Function.support f) < ∞\ns : Set ℝ≥0∞\nhs : MeasurableSet s\nS : ℕ → Set ℝ≥0∞\nhSd : Pairwise (Function.onFun Disjoint S)\nhSm : ∀ (i : ℕ), MeasurableSet (S i)\nhS : ∀ (i : ℕ), μ {x | ‖f x‖ₑ ∈ S i \\ {0}} = volume {x | ‖rearrangement f x μ‖ₑ ∈ S i \\ {0}}\nx : ℝ≥0∞\n⊢ (∃ i, rearrangement f x μ ∈ S i \\ {0}) ↔ rearrangement f x μ ∈ (⋃ i, S i) \\ {0}",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    }
+   ]
+  },
+  {
+   "role": "frequent_switcher",
+   "role_label": "Proof that switches often",
+   "proof_id": "carleson:TileStructure.Forest.L7_1_4_laverage_le_MB",
+   "theorem": "TileStructure.Forest.L7_1_4_laverage_le_MB",
+   "file_path": "Carleson/ForestOperator/PointwiseEstimate.lean",
+   "url": "https://github.com/fpvandoorn/carleson/blob/f7487cc9da4d1e73f009dc0280cd5b958f3e2c78/Carleson/ForestOperator/PointwiseEstimate.lean",
+   "statement": "X : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nn : ℕ\nt : Forest X n\nu : 𝔓 X\nx x' : X\nL : Grid X\nhL : L ∈ 𝓛 ((fun x => t.𝔗 x) u)\nhx : x ∈ L\nhx' : x' ∈ L\ng : X → ℝ\np : 𝔓 X\npu : p ∈ t.𝔗 u\nxp : x ∈ E p\n⊢ (∫⁻ (y : X) in ball (𝔠 p) (16 * ↑D ^ 𝔰 p), ‖g y‖ₑ) / volume (ball (𝔠 p) (16 * ↑D ^ 𝔰 p)) ≤\n    maximalFunction volume 𝓑 c𝓑 r𝓑 1 g x'",
+   "statement_truncated": false,
+   "goal": "(∫⁻ (y : X) in ball (𝔠 p) (16 * ↑D ^ 𝔰 p), ‖g y‖ₑ) / volume (ball (𝔠 p) (16 * ↑D ^ 𝔰 p)) ≤ maximalFunction volume 𝓑 c𝓑 r𝓑 1 g x'",
+   "n_steps": 16,
+   "n_labelled": 12,
+   "n_switches": 6,
+   "n_returns": 4,
+   "switch_rate": 0.5455,
+   "shuffle_rate": 0.4394,
+   "areas_visited": [
+    "28",
+    "42",
+    "54"
+   ],
+   "case_median_switch_rate": 0.0,
+   "mean_agreement": 0.6719,
+   "summary": "The lemma bounds the average of |g| over a ball attached to a tile by the value at x' of a discrete maximal function. The proof shows the ball is one of the balls in the maximal function's index set, that x' lies in it, and that the average matches one term of the supremum. Its switches go from harmonic analysis (42) to general topology (54) for the ball membership and to measure and integration (28) for rewriting the average, and the judges often disagree.",
+   "steps": [
+    {
+     "step": 0,
+     "tactic": "have mem_𝓑 : (4, 0, 𝓘 p) ∈ 𝓑 := by\n    simp only [𝓑, Set.mem_prod, Set.mem_Iic, Set.mem_univ, and_true]\n    omega",
+     "tactic_truncated": false,
+     "goal": "(∫⁻ (y : X) in ball (𝔠 p) (16 * ↑D ^ 𝔰 p), ‖g y‖ₑ) / volume (ball (𝔠 p) (16 * ↑D ^ 𝔰 p)) ≤ maximalFunction volume 𝓑 c𝓑 r𝓑 1 g x'",
+     "state": "X : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nn : ℕ\nt : Forest X n\nu : 𝔓 X\nx x' : X\nL : Grid X\nhL : L ∈ 𝓛 ((fun x => t.𝔗 x) u)\nhx : x ∈ L\nhx' : x' ∈ L\ng : X → ℝ\np : 𝔓 X\npu : p ∈ t.𝔗 u\nxp : x ∈ E p\n⊢ (∫⁻ (y : X) in ball (𝔠 p) (16 * ↑D ^ 𝔰 p), ‖g y‖ₑ) / volume (ball (𝔠 p) (16 * ↑D ^ 𝔰 p)) ≤\n    maximalFunction volume 𝓑 c𝓑 r𝓑 1 g x'",
+     "state_truncated": false,
+     "nested_parent": true,
+     "labels": {
+      "Claude Haiku": "42",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": null,
+     "area": "28",
+     "agreement": 0.5,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 1,
+     "tactic": "simp only [𝓑, Set.mem_prod, Set.mem_Iic, Set.mem_univ, and_true]",
+     "tactic_truncated": false,
+     "goal": "(4, 0, 𝓘 p) ∈ 𝓑",
+     "state": "X : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nn : ℕ\nt : Forest X n\nu : 𝔓 X\nx x' : X\nL : Grid X\nhL : L ∈ 𝓛 ((fun x => t.𝔗 x) u)\nhx : x ∈ L\nhx' : x' ∈ L\ng : X → ℝ\np : 𝔓 X\npu : p ∈ t.𝔗 u\nxp : x ∈ E p\n⊢ (4, 0, 𝓘 p) ∈ 𝓑",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "03",
+      "Claude Haiku": "03",
+      "Claude Sonnet": "54"
+     },
+     "primary_area": "42",
+     "area": "03",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 2,
+     "tactic": "omega",
+     "tactic_truncated": false,
+     "goal": "4 ≤ defaultS X + 5 ∧ 0 ≤ 2 * defaultS X + 3",
+     "state": "X : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nn : ℕ\nt : Forest X n\nu : 𝔓 X\nx x' : X\nL : Grid X\nhL : L ∈ 𝓛 ((fun x => t.𝔗 x) u)\nhx : x ∈ L\nhx' : x' ∈ L\ng : X → ℝ\np : 𝔓 X\npu : p ∈ t.𝔗 u\nxp : x ∈ E p\n⊢ 4 ≤ defaultS X + 5 ∧ 0 ≤ 2 * defaultS X + 3",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "03",
+      "Claude Haiku": "03",
+      "Claude Sonnet": "26"
+     },
+     "primary_area": "42",
+     "area": "03",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 3,
+     "tactic": "convert! le_biSup (hi := mem_𝓑) <| fun i ↦ ((ball (c𝓑 i) (r𝓑 i)).indicator (x := x') <|\n    fun _ ↦ ⨍⁻ y in ball (c𝓑 i) (r𝓑 i), ‖g y‖ₑ ∂volume)",
+     "tactic_truncated": false,
+     "goal": "(∫⁻ (y : X) in ball (𝔠 p) (16 * ↑D ^ 𝔰 p), ‖g y‖ₑ) / volume (ball (𝔠 p) (16 * ↑D ^ 𝔰 p)) ≤ maximalFunction volume 𝓑 c𝓑 r𝓑 1 g x'",
+     "state": "X : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nn : ℕ\nt : Forest X n\nu : 𝔓 X\nx x' : X\nL : Grid X\nhL : L ∈ 𝓛 ((fun x => t.𝔗 x) u)\nhx : x ∈ L\nhx' : x' ∈ L\ng : X → ℝ\np : 𝔓 X\npu : p ∈ t.𝔗 u\nxp : x ∈ E p\nmem_𝓑 : (4, 0, 𝓘 p) ∈ 𝓑\n⊢ (∫⁻ (y : X) in ball (𝔠 p) (16 * ↑D ^ 𝔰 p), ‖g y‖ₑ) / volume (ball (𝔠 p) (16 * ↑D ^ 𝔰 p)) ≤\n    maximalFunction volume 𝓑 c𝓑 r𝓑 1 g x'",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "42",
+     "area": "28",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 4,
+     "tactic": "have x'_in_ball : x' ∈ ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p)) := by\n      simp_rw [c𝓑, r𝓑, _root_.s, Nat.cast_zero, add_zero]\n      have : x' ∈ 𝓘 p := subset_of_mem_𝓛 hL pu (not_disjoint_iff.mpr ⟨x, xp.1, hx⟩) hx'\n      refine Metric.ball_subset_ball ?_ <| Grid_subset_ball this\n      linarith [defaultD_pow_pos a (GridStructure.s (𝓘 p))]",
+     "tactic_truncated": false,
+     "goal": "(∫⁻ (y : X) in ball (𝔠 p) (16 * ↑D ^ 𝔰 p), ‖g y‖ₑ) / volume (ball (𝔠 p) (16 * ↑D ^ 𝔰 p)) = (ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p))).indicator (fun x => ⨍⁻ (y : X) in ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p)), ‖g y‖ₑ) x'",
+     "state": "case e'_3\nX : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nn : ℕ\nt : Forest X n\nu : 𝔓 X\nx x' : X\nL : Grid X\nhL : L ∈ 𝓛 ((fun x => t.𝔗 x) u)\nhx : x ∈ L\nhx' : x' ∈ L\ng : X → ℝ\np : 𝔓 X\npu : p ∈ t.𝔗 u\nxp : x ∈ E p\nmem_𝓑 : (4, 0, 𝓘 p) ∈ 𝓑\n⊢ (∫⁻ (y : X) in ball (𝔠 p) (16 * ↑D ^ 𝔰 p), ‖g y‖ₑ) / volume (ball (𝔠 p) (16 * ↑D ^ 𝔰 p)) =\n    (ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p))).indicator\n      (fun x => ⨍⁻ (y : X) in ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p)), ‖g y‖ₑ) x'",
+     "state_truncated": false,
+     "nested_parent": true,
+     "labels": {
+      "Claude Haiku": "28",
+      "Claude Sonnet": "54"
+     },
+     "primary_area": null,
+     "area": "28",
+     "agreement": 0.5,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 5,
+     "tactic": "simp_rw [c𝓑, r𝓑, _root_.s, Nat.cast_zero, add_zero]",
+     "tactic_truncated": false,
+     "goal": "x' ∈ ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p))",
+     "state": "X : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nn : ℕ\nt : Forest X n\nu : 𝔓 X\nx x' : X\nL : Grid X\nhL : L ∈ 𝓛 ((fun x => t.𝔗 x) u)\nhx : x ∈ L\nhx' : x' ∈ L\ng : X → ℝ\np : 𝔓 X\npu : p ∈ t.𝔗 u\nxp : x ∈ E p\nmem_𝓑 : (4, 0, 𝓘 p) ∈ 𝓑\n⊢ x' ∈ ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p))",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "54",
+      "Nemotron": "54",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "54"
+     },
+     "primary_area": "54",
+     "area": "54",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "42",
+     "agreed_switch": true,
+     "note": "Inside the claim that x' lies in the chosen ball, `simp_rw` unfolds the centre and radius to the grid centre and 2⁴ times D to the scale. Membership in a metric ball is plausibly general topology (54), and Nemotron and Claude Sonnet agree."
+    },
+    {
+     "step": 6,
+     "tactic": "have : x' ∈ 𝓘 p := subset_of_mem_𝓛 hL pu (not_disjoint_iff.mpr ⟨x, xp.1, hx⟩) hx'",
+     "tactic_truncated": false,
+     "goal": "x' ∈ ball (c (𝓘 p)) (2 ^ 4 * ↑D ^ GridStructure.s (𝓘 p))",
+     "state": "X : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nn : ℕ\nt : Forest X n\nu : 𝔓 X\nx x' : X\nL : Grid X\nhL : L ∈ 𝓛 ((fun x => t.𝔗 x) u)\nhx : x ∈ L\nhx' : x' ∈ L\ng : X → ℝ\np : 𝔓 X\npu : p ∈ t.𝔗 u\nxp : x ∈ E p\nmem_𝓑 : (4, 0, 𝓘 p) ∈ 𝓑\n⊢ x' ∈ ball (c (𝓘 p)) (2 ^ 4 * ↑D ^ GridStructure.s (𝓘 p))",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "54",
+      "Claude Haiku": "54",
+      "Claude Sonnet": "54"
+     },
+     "primary_area": "42",
+     "area": "54",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "54",
+     "agreed_switch": false,
+     "note": "The proof records that x' lies in the grid cube of the tile, using that the cube of the forest contains it. The primary judge labels this harmonic analysis (42), but the others keep general topology (54), and the goal has not changed, so the brief return to 42 looks like an artefact."
+    },
+    {
+     "step": 7,
+     "tactic": "refine Metric.ball_subset_ball ?_ <| Grid_subset_ball this",
+     "tactic_truncated": false,
+     "goal": "x' ∈ ball (c (𝓘 p)) (2 ^ 4 * ↑D ^ GridStructure.s (𝓘 p))",
+     "state": "X : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nn : ℕ\nt : Forest X n\nu : 𝔓 X\nx x' : X\nL : Grid X\nhL : L ∈ 𝓛 ((fun x => t.𝔗 x) u)\nhx : x ∈ L\nhx' : x' ∈ L\ng : X → ℝ\np : 𝔓 X\npu : p ∈ t.𝔗 u\nxp : x ∈ E p\nmem_𝓑 : (4, 0, 𝓘 p) ∈ 𝓑\nthis : x' ∈ 𝓘 p\n⊢ x' ∈ ball (c (𝓘 p)) (2 ^ 4 * ↑D ^ GridStructure.s (𝓘 p))",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "54",
+      "Nemotron": "54",
+      "Claude Haiku": "54",
+      "Claude Sonnet": "54"
+     },
+     "primary_area": "54",
+     "area": "54",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "42",
+     "agreed_switch": false,
+     "note": "`Metric.ball_subset_ball` with `Grid_subset_ball` reduces membership to comparing radii 4 times D to the scale and 2⁴ times D to the scale. A ball inclusion fits general topology (54), and all judges agree."
+    },
+    {
+     "step": 8,
+     "tactic": "linarith [defaultD_pow_pos a (GridStructure.s (𝓘 p))]",
+     "tactic_truncated": false,
+     "goal": "4 * ↑D ^ GridStructure.s (𝓘 p) ≤ 2 ^ 4 * ↑D ^ GridStructure.s (𝓘 p)",
+     "state": "X : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nn : ℕ\nt : Forest X n\nu : 𝔓 X\nx x' : X\nL : Grid X\nhL : L ∈ 𝓛 ((fun x => t.𝔗 x) u)\nhx : x ∈ L\nhx' : x' ∈ L\ng : X → ℝ\np : 𝔓 X\npu : p ∈ t.𝔗 u\nxp : x ∈ E p\nmem_𝓑 : (4, 0, 𝓘 p) ∈ 𝓑\nthis : x' ∈ 𝓘 p\n⊢ 4 * ↑D ^ GridStructure.s (𝓘 p) ≤ 2 ^ 4 * ↑D ^ GridStructure.s (𝓘 p)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "11",
+      "Claude Haiku": "26",
+      "Claude Sonnet": "26"
+     },
+     "primary_area": "42",
+     "area": "26",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "54",
+     "agreed_switch": false,
+     "note": "`linarith` with positivity of D to the scale proves 4 times that quantity is at most 16 times it. The step is a real inequality; the primary judge labels it harmonic analysis (42), the Claude judges real functions (26) and Nemotron number theory (11), so the label is unreliable."
+    },
+    {
+     "step": 9,
+     "tactic": "have hc𝓑 : 𝔠 p = c𝓑 (4, 0, 𝓘 p) := by simp [c𝓑, 𝔠]",
+     "tactic_truncated": false,
+     "goal": "(∫⁻ (y : X) in ball (𝔠 p) (16 * ↑D ^ 𝔰 p), ‖g y‖ₑ) / volume (ball (𝔠 p) (16 * ↑D ^ 𝔰 p)) = (ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p))).indicator (fun x => ⨍⁻ (y : X) in ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p)), ‖g y‖ₑ) x'",
+     "state": "case e'_3\nX : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nn : ℕ\nt : Forest X n\nu : 𝔓 X\nx x' : X\nL : Grid X\nhL : L ∈ 𝓛 ((fun x => t.𝔗 x) u)\nhx : x ∈ L\nhx' : x' ∈ L\ng : X → ℝ\np : 𝔓 X\npu : p ∈ t.𝔗 u\nxp : x ∈ E p\nmem_𝓑 : (4, 0, 𝓘 p) ∈ 𝓑\nx'_in_ball : x' ∈ ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p))\n⊢ (∫⁻ (y : X) in ball (𝔠 p) (16 * ↑D ^ 𝔰 p), ‖g y‖ₑ) / volume (ball (𝔠 p) (16 * ↑D ^ 𝔰 p)) =\n    (ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p))).indicator\n      (fun x => ⨍⁻ (y : X) in ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p)), ‖g y‖ₑ) x'",
+     "state_truncated": false,
+     "nested_parent": true,
+     "labels": {
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": null,
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 10,
+     "tactic": "simp [c𝓑, 𝔠]",
+     "tactic_truncated": false,
+     "goal": "𝔠 p = c𝓑 (4, 0, 𝓘 p)",
+     "state": "X : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nn : ℕ\nt : Forest X n\nu : 𝔓 X\nx x' : X\nL : Grid X\nhL : L ∈ 𝓛 ((fun x => t.𝔗 x) u)\nhx : x ∈ L\nhx' : x' ∈ L\ng : X → ℝ\np : 𝔓 X\npu : p ∈ t.𝔗 u\nxp : x ∈ E p\nmem_𝓑 : (4, 0, 𝓘 p) ∈ 𝓑\nx'_in_ball : x' ∈ ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p))\n⊢ 𝔠 p = c𝓑 (4, 0, 𝓘 p)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "54",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "54"
+     },
+     "primary_area": "42",
+     "area": "54",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 11,
+     "tactic": "have hr𝓑 : 16 * D ^ 𝔰 p = r𝓑 (4, 0, 𝓘 p) := by rw [r𝓑, 𝔰]; norm_num",
+     "tactic_truncated": false,
+     "goal": "(∫⁻ (y : X) in ball (𝔠 p) (16 * ↑D ^ 𝔰 p), ‖g y‖ₑ) / volume (ball (𝔠 p) (16 * ↑D ^ 𝔰 p)) = (ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p))).indicator (fun x => ⨍⁻ (y : X) in ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p)), ‖g y‖ₑ) x'",
+     "state": "case e'_3\nX : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nn : ℕ\nt : Forest X n\nu : 𝔓 X\nx x' : X\nL : Grid X\nhL : L ∈ 𝓛 ((fun x => t.𝔗 x) u)\nhx : x ∈ L\nhx' : x' ∈ L\ng : X → ℝ\np : 𝔓 X\npu : p ∈ t.𝔗 u\nxp : x ∈ E p\nmem_𝓑 : (4, 0, 𝓘 p) ∈ 𝓑\nx'_in_ball : x' ∈ ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p))\nhc𝓑 : 𝔠 p = c𝓑 (4, 0, 𝓘 p)\n⊢ (∫⁻ (y : X) in ball (𝔠 p) (16 * ↑D ^ 𝔰 p), ‖g y‖ₑ) / volume (ball (𝔠 p) (16 * ↑D ^ 𝔰 p)) =\n    (ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p))).indicator\n      (fun x => ⨍⁻ (y : X) in ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p)), ‖g y‖ₑ) x'",
+     "state_truncated": false,
+     "nested_parent": true,
+     "labels": {
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": null,
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 12,
+     "tactic": "rw [r𝓑, 𝔰]",
+     "tactic_truncated": false,
+     "goal": "16 * ↑D ^ 𝔰 p = r𝓑 (4, 0, 𝓘 p)",
+     "state": "X : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nn : ℕ\nt : Forest X n\nu : 𝔓 X\nx x' : X\nL : Grid X\nhL : L ∈ 𝓛 ((fun x => t.𝔗 x) u)\nhx : x ∈ L\nhx' : x' ∈ L\ng : X → ℝ\np : 𝔓 X\npu : p ∈ t.𝔗 u\nxp : x ∈ E p\nmem_𝓑 : (4, 0, 𝓘 p) ∈ 𝓑\nx'_in_ball : x' ∈ ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p))\nhc𝓑 : 𝔠 p = c𝓑 (4, 0, 𝓘 p)\n⊢ 16 * ↑D ^ 𝔰 p = r𝓑 (4, 0, 𝓘 p)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "54",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "26"
+     },
+     "primary_area": "42",
+     "area": "42",
+     "agreement": 0.25,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 13,
+     "tactic": "norm_num",
+     "tactic_truncated": false,
+     "goal": "16 * ↑D ^ s (𝓘 p) = 2 ^ (4, 0, 𝓘 p).1 * ↑D ^ (s (4, 0, 𝓘 p).2.2 + ↑(4, 0, 𝓘 p).2.1)",
+     "state": "X : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nn : ℕ\nt : Forest X n\nu : 𝔓 X\nx x' : X\nL : Grid X\nhL : L ∈ 𝓛 ((fun x => t.𝔗 x) u)\nhx : x ∈ L\nhx' : x' ∈ L\ng : X → ℝ\np : 𝔓 X\npu : p ∈ t.𝔗 u\nxp : x ∈ E p\nmem_𝓑 : (4, 0, 𝓘 p) ∈ 𝓑\nx'_in_ball : x' ∈ ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p))\nhc𝓑 : 𝔠 p = c𝓑 (4, 0, 𝓘 p)\n⊢ 16 * ↑D ^ s (𝓘 p) = 2 ^ (4, 0, 𝓘 p).1 * ↑D ^ (s (4, 0, 𝓘 p).2.2 + ↑(4, 0, 𝓘 p).2.1)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "11",
+      "Claude Haiku": "26",
+      "Claude Sonnet": "26"
+     },
+     "primary_area": "42",
+     "area": "26",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 14,
+     "tactic": "rw [Set.indicator_of_mem x'_in_ball, ← hc𝓑, ← hr𝓑, MeasureTheory.setLAverage_eq]",
+     "tactic_truncated": false,
+     "goal": "(∫⁻ (y : X) in ball (𝔠 p) (16 * ↑D ^ 𝔰 p), ‖g y‖ₑ) / volume (ball (𝔠 p) (16 * ↑D ^ 𝔰 p)) = (ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p))).indicator (fun x => ⨍⁻ (y : X) in ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p)), ‖g y‖ₑ) x'",
+     "state": "case e'_3\nX : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nn : ℕ\nt : Forest X n\nu : 𝔓 X\nx x' : X\nL : Grid X\nhL : L ∈ 𝓛 ((fun x => t.𝔗 x) u)\nhx : x ∈ L\nhx' : x' ∈ L\ng : X → ℝ\np : 𝔓 X\npu : p ∈ t.𝔗 u\nxp : x ∈ E p\nmem_𝓑 : (4, 0, 𝓘 p) ∈ 𝓑\nx'_in_ball : x' ∈ ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p))\nhc𝓑 : 𝔠 p = c𝓑 (4, 0, 𝓘 p)\nhr𝓑 : 16 * ↑D ^ 𝔰 p = r𝓑 (4, 0, 𝓘 p)\n⊢ (∫⁻ (y : X) in ball (𝔠 p) (16 * ↑D ^ 𝔰 p), ‖g y‖ₑ) / volume (ball (𝔠 p) (16 * ↑D ^ 𝔰 p)) =\n    (ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p))).indicator\n      (fun x => ⨍⁻ (y : X) in ball (c𝓑 (4, 0, 𝓘 p)) (r𝓑 (4, 0, 𝓘 p)), ‖g y‖ₑ) x'",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "42",
+     "agreed_switch": true,
+     "note": "The proof evaluates the indicator at x', rewrites centre and radius, and turns the average into an integral divided by the volume with `setLAverage_eq`. Rewriting a set average as an integral over measure fits measure and integration (28), and all judges agree."
+    },
+    {
+     "step": 15,
+     "tactic": "simp only [maximalFunction, ENNReal.rpow_one, inv_one]",
+     "tactic_truncated": false,
+     "goal": "maximalFunction volume 𝓑 c𝓑 r𝓑 1 g x' = ⨆ i ∈ 𝓑, (ball (c𝓑 i) (r𝓑 i)).indicator (fun x => ⨍⁻ (y : X) in ball (c𝓑 i) (r𝓑 i), ‖g y‖ₑ) x'",
+     "state": "case e'_4\nX : Type u_1\na : ℕ\nq : ℝ\nK : X → X → ℂ\nσ₁ σ₂ : X → ℤ\nF G : Set X\ninst✝² : MetricSpace X\ninst✝¹ : ProofData a q K σ₁ σ₂ F G\ninst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)\nn : ℕ\nt : Forest X n\nu : 𝔓 X\nx x' : X\nL : Grid X\nhL : L ∈ 𝓛 ((fun x => t.𝔗 x) u)\nhx : x ∈ L\nhx' : x' ∈ L\ng : X → ℝ\np : 𝔓 X\npu : p ∈ t.𝔗 u\nxp : x ∈ E p\nmem_𝓑 : (4, 0, 𝓘 p) ∈ 𝓑\n⊢ maximalFunction volume 𝓑 c𝓑 r𝓑 1 g x' =\n    ⨆ i ∈ 𝓑, (ball (c𝓑 i) (r𝓑 i)).indicator (fun x => ⨍⁻ (y : X) in ball (c𝓑 i) (r𝓑 i), ‖g y‖ₑ) x'",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "28",
+      "Claude Haiku": "42",
+      "Claude Sonnet": "42"
+     },
+     "primary_area": "42",
+     "area": "42",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "28",
+     "agreed_switch": true,
+     "note": "`simp` unfolds the maximal function with exponent 1 into the supremum of ball averages over the index set. A Hardy–Littlewood type maximal function is a harmonic-analysis object, so the return to harmonic analysis (42) reflects the content, with both Claude judges agreeing."
+    }
+   ]
+  },
+  {
+   "role": "back_and_forth",
+   "role_label": "Proof that moves back and forth between two areas",
+   "proof_id": "carleson:estimate_10_1_2",
+   "theorem": "estimate_10_1_2",
+   "file_path": "Carleson/TwoSidedCarleson/NontangentialOperator.lean",
+   "url": "https://github.com/fpvandoorn/carleson/blob/f7487cc9da4d1e73f009dc0280cd5b958f3e2c78/Carleson/TwoSidedCarleson/NontangentialOperator.lean",
+   "statement": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ∫⁻ (y : X) in (ball x r)ᶜ ∩ ball x (2 * r), ‖K x y * g y‖ₑ ≤ 2 ^ (a ^ 3 + a) * globalMaximalFunction volume 1 g x",
+   "statement_truncated": false,
+   "goal": "∫⁻ (y : X) in (ball x r)ᶜ ∩ ball x (2 * r), ‖K x y * g y‖ₑ ≤ 2 ^ (a ^ 3 + a) * globalMaximalFunction volume 1 g x",
+   "n_steps": 32,
+   "n_labelled": 30,
+   "n_switches": 8,
+   "n_returns": 5,
+   "switch_rate": 0.2759,
+   "shuffle_rate": 0.2391,
+   "areas_visited": [
+    "28",
+    "42"
+   ],
+   "case_median_switch_rate": 0.0,
+   "mean_agreement": 0.6797,
+   "summary": "The lemma bounds the integral of the kernel times g over the annulus between radii r and 2r around x by a power of 2 times the global maximal function of g at x. The proof bounds the kernel outside the ball, enlarges the domain to the ball of radius 2r, compares the average with the maximal function and uses the doubling property of the measure. The primary judge alternates between harmonic analysis (42) and measure and integration (28), while the Claude judges call almost every step 28, so much of the back-and-forth is a judge-specific reading.",
+   "steps": [
+    {
+     "step": 0,
+     "tactic": "simp only [enorm_mul]",
+     "tactic_truncated": false,
+     "goal": "∫⁻ (y : X) in (ball x r)ᶜ ∩ ball x (2 * r), ‖K x y * g y‖ₑ ≤ 2 ^ (a ^ 3 + a) * globalMaximalFunction volume 1 g x",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ∫⁻ (y : X) in (ball x r)ᶜ ∩ ball x (2 * r), ‖K x y * g y‖ₑ ≤ 2 ^ (a ^ 3 + a) * globalMaximalFunction volume 1 g x",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "42",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "42",
+     "area": "42",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 1,
+     "tactic": "trans ∫⁻ (y : X) in (ball x r)ᶜ ∩ ball x (2*r), C_K ↑a / volume (ball x r) * ‖g y‖ₑ",
+     "tactic_truncated": false,
+     "goal": "∫⁻ (y : X) in (ball x r)ᶜ ∩ ball x (2 * r), ‖K x y‖ₑ * ‖g y‖ₑ ≤ 2 ^ (a ^ 3 + a) * globalMaximalFunction volume 1 g x",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ∫⁻ (y : X) in (ball x r)ᶜ ∩ ball x (2 * r), ‖K x y‖ₑ * ‖g y‖ₑ ≤ 2 ^ (a ^ 3 + a) * globalMaximalFunction volume 1 g x",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "42",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "42",
+     "area": "42",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 2,
+     "tactic": "apply setLIntegral_mono_ae (by fun_prop) (.of_forall _)",
+     "tactic_truncated": false,
+     "goal": "∫⁻ (y : X) in (ball x r)ᶜ ∩ ball x (2 * r), ‖K x y‖ₑ * ‖g y‖ₑ ≤ ∫⁻ (y : X) in (ball x r)ᶜ ∩ ball x (2 * r), ↑(C_K ↑a) / volume (ball x r) * ‖g y‖ₑ",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ∫⁻ (y : X) in (ball x r)ᶜ ∩ ball x (2 * r), ‖K x y‖ₑ * ‖g y‖ₑ ≤\n    ∫⁻ (y : X) in (ball x r)ᶜ ∩ ball x (2 * r), ↑(C_K ↑a) / volume (ball x r) * ‖g y‖ₑ",
+     "state_truncated": false,
+     "nested_parent": true,
+     "labels": {
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": null,
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 3,
+     "tactic": "fun_prop",
+     "tactic_truncated": false,
+     "goal": "AEMeasurable (fun x_1 => ↑(C_K ↑a) / volume (ball x r) * ‖g x_1‖ₑ) (volume.restrict ((ball x r)ᶜ ∩ ball x (2 * r)))",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ AEMeasurable (fun x_1 => ↑(C_K ↑a) / volume (ball x r) * ‖g x_1‖ₑ) (volume.restrict ((ball x r)ᶜ ∩ ball x (2 * r)))",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "42",
+     "agreed_switch": false,
+     "note": "`fun_prop` proves almost-everywhere measurability of the constant times the norm of g, a side condition for comparing integrals. Measurability is a measure-theory fact, so measure and integration (28) fits, though the step is automatic."
+    },
+    {
+     "step": 4,
+     "tactic": "intro y",
+     "tactic_truncated": false,
+     "goal": "∀ x_1 ∈ (ball x r)ᶜ ∩ ball x (2 * r), ‖K x x_1‖ₑ * ‖g x_1‖ₑ ≤ ↑(C_K ↑a) / volume (ball x r) * ‖g x_1‖ₑ",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ∀ x_1 ∈ (ball x r)ᶜ ∩ ball x (2 * r), ‖K x x_1‖ₑ * ‖g x_1‖ₑ ≤ ↑(C_K ↑a) / volume (ball x r) * ‖g x_1‖ₑ",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "42",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "42",
+     "area": "42",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "28",
+     "agreed_switch": false,
+     "note": "The proof introduces the integration variable y for the pointwise comparison of the kernel bound. The step is bookkeeping, and the return to harmonic analysis (42) follows the kernel in the goal; both Claude judges keep 28."
+    },
+    {
+     "step": 5,
+     "tactic": "trans y ∈ (ball x r)ᶜ",
+     "tactic_truncated": false,
+     "goal": "y ∈ (ball x r)ᶜ ∩ ball x (2 * r) → ‖K x y‖ₑ * ‖g y‖ₑ ≤ ↑(C_K ↑a) / volume (ball x r) * ‖g y‖ₑ",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\ny : X\n⊢ y ∈ (ball x r)ᶜ ∩ ball x (2 * r) → ‖K x y‖ₑ * ‖g y‖ₑ ≤ ↑(C_K ↑a) / volume (ball x r) * ‖g y‖ₑ",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "54",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "54"
+     },
+     "primary_area": "42",
+     "area": "54",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 6,
+     "tactic": "exact fun a ↦ mem_of_mem_inter_left a",
+     "tactic_truncated": false,
+     "goal": "y ∈ (ball x r)ᶜ ∩ ball x (2 * r) → y ∈ (ball x r)ᶜ",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\ny : X\n⊢ y ∈ (ball x r)ᶜ ∩ ball x (2 * r) → y ∈ (ball x r)ᶜ",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "54",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "42",
+     "area": "28",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 7,
+     "tactic": "exact fun h ↦ mul_le_mul' (enorm_K_le_ball_complement h) (by rfl)",
+     "tactic_truncated": false,
+     "goal": "y ∈ (ball x r)ᶜ → ‖K x y‖ₑ * ‖g y‖ₑ ≤ ↑(C_K ↑a) / volume (ball x r) * ‖g y‖ₑ",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\ny : X\n⊢ y ∈ (ball x r)ᶜ → ‖K x y‖ₑ * ‖g y‖ₑ ≤ ↑(C_K ↑a) / volume (ball x r) * ‖g y‖ₑ",
+     "state_truncated": false,
+     "nested_parent": true,
+     "labels": {
+      "Claude Haiku": "42",
+      "Claude Sonnet": "42"
+     },
+     "primary_area": null,
+     "area": "42",
+     "agreement": 1.0,
+     "n_judges": 2,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 8,
+     "tactic": "rfl",
+     "tactic_truncated": false,
+     "goal": "‖g y‖ₑ ≤ ‖g y‖ₑ",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\ny : X\nh : y ∈ (ball x r)ᶜ\n⊢ ‖g y‖ₑ ≤ ‖g y‖ₑ",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "00",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "42",
+     "area": "28",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 9,
+     "tactic": "rw [lintegral_const_mul'' _ hg.aemeasurable.restrict.enorm]",
+     "tactic_truncated": false,
+     "goal": "∫⁻ (y : X) in (ball x r)ᶜ ∩ ball x (2 * r), ↑(C_K ↑a) / volume (ball x r) * ‖g y‖ₑ ≤ 2 ^ (a ^ 3 + a) * globalMaximalFunction volume 1 g x",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ∫⁻ (y : X) in (ball x r)ᶜ ∩ ball x (2 * r), ↑(C_K ↑a) / volume (ball x r) * ‖g y‖ₑ ≤\n    2 ^ (a ^ 3 + a) * globalMaximalFunction volume 1 g x",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "42",
+     "area": "28",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 10,
+     "tactic": "trans C_K a / volume (ball x r) * (globalMaximalFunction volume 1 g x * volume (ball x (2 * r)))",
+     "tactic_truncated": false,
+     "goal": "↑(C_K ↑a) / volume (ball x r) * ∫⁻ (a : X) in (ball x r)ᶜ ∩ ball x (2 * r), ‖g a‖ₑ ≤ 2 ^ (a ^ 3 + a) * globalMaximalFunction volume 1 g x",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ↑(C_K ↑a) / volume (ball x r) * ∫⁻ (a : X) in (ball x r)ᶜ ∩ ball x (2 * r), ‖g a‖ₑ ≤\n    2 ^ (a ^ 3 + a) * globalMaximalFunction volume 1 g x",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "42",
+     "area": "28",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 11,
+     "tactic": "gcongr",
+     "tactic_truncated": false,
+     "goal": "↑(C_K ↑a) / volume (ball x r) * ∫⁻ (a : X) in (ball x r)ᶜ ∩ ball x (2 * r), ‖g a‖ₑ ≤ ↑(C_K ↑a) / volume (ball x r) * (globalMaximalFunction volume 1 g x * volume (ball x (2 * r)))",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ↑(C_K ↑a) / volume (ball x r) * ∫⁻ (a : X) in (ball x r)ᶜ ∩ ball x (2 * r), ‖g a‖ₑ ≤\n    ↑(C_K ↑a) / volume (ball x r) * (globalMaximalFunction volume 1 g x * volume (ball x (2 * r)))",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "42",
+     "area": "28",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 12,
+     "tactic": "trans ∫⁻ (a : X) in ball x (2*r), ‖g a‖ₑ",
+     "tactic_truncated": false,
+     "goal": "∫⁻ (a : X) in (ball x r)ᶜ ∩ ball x (2 * r), ‖g a‖ₑ ≤ globalMaximalFunction volume 1 g x * volume (ball x (2 * r))",
+     "state": "case h₂\nX : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ∫⁻ (a : X) in (ball x r)ᶜ ∩ ball x (2 * r), ‖g a‖ₑ ≤ globalMaximalFunction volume 1 g x * volume (ball x (2 * r))",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "42",
+     "area": "28",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 13,
+     "tactic": "exact lintegral_mono_set inter_subset_right",
+     "tactic_truncated": false,
+     "goal": "∫⁻ (a : X) in (ball x r)ᶜ ∩ ball x (2 * r), ‖g a‖ₑ ≤ ∫⁻ (a : X) in ball x (2 * r), ‖g a‖ₑ",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ∫⁻ (a : X) in (ball x r)ᶜ ∩ ball x (2 * r), ‖g a‖ₑ ≤ ∫⁻ (a : X) in ball x (2 * r), ‖g a‖ₑ",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "42",
+     "agreed_switch": false,
+     "note": "`lintegral_mono_set` enlarges the integration domain from the annulus to the ball of radius 2r. Monotonicity of an integral in its domain is measure and integration (28), and all judges agree."
+    },
+    {
+     "step": 14,
+     "tactic": "rw [_laverage_mul_measure_ball]",
+     "tactic_truncated": false,
+     "goal": "∫⁻ (a : X) in ball x (2 * r), ‖g a‖ₑ ≤ globalMaximalFunction volume 1 g x * volume (ball x (2 * r))",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ∫⁻ (a : X) in ball x (2 * r), ‖g a‖ₑ ≤ globalMaximalFunction volume 1 g x * volume (ball x (2 * r))",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "42",
+     "area": "28",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "28",
+     "agreed_switch": false,
+     "note": "The proof rewrites the integral over the ball as the average times the volume, so that the average can be compared with the maximal function. The primary judge labels it harmonic analysis (42) because averages over balls feed the maximal function; the other judges keep measure and integration (28)."
+    },
+    {
+     "step": 15,
+     "tactic": "gcongr",
+     "tactic_truncated": false,
+     "goal": "(⨍⁻ (a : X) in ball x (2 * r), ‖g a‖ₑ) * volume (ball x (2 * r)) ≤ globalMaximalFunction volume 1 g x * volume (ball x (2 * r))",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ (⨍⁻ (a : X) in ball x (2 * r), ‖g a‖ₑ) * volume (ball x (2 * r)) ≤\n    globalMaximalFunction volume 1 g x * volume (ball x (2 * r))",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "42",
+     "area": "28",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 16,
+     "tactic": "apply laverage_le_globalMaximalFunction",
+     "tactic_truncated": false,
+     "goal": "⨍⁻ (a : X) in ball x (2 * r), ‖g a‖ₑ ≤ globalMaximalFunction volume 1 g x",
+     "state": "case h₁\nX : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ⨍⁻ (a : X) in ball x (2 * r), ‖g a‖ₑ ≤ globalMaximalFunction volume 1 g x",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "42",
+      "Claude Haiku": "42",
+      "Claude Sonnet": "42"
+     },
+     "primary_area": "42",
+     "area": "42",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 17,
+     "tactic": "rw [dist_self]",
+     "tactic_truncated": false,
+     "goal": "dist x x < 2 * r",
+     "state": "case h₁\nX : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ dist x x < 2 * r",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "54",
+      "Claude Haiku": "54",
+      "Claude Sonnet": "54"
+     },
+     "primary_area": "42",
+     "area": "54",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 18,
+     "tactic": "exact mul_pos zero_lt_two hr",
+     "tactic_truncated": false,
+     "goal": "0 < 2 * r",
+     "state": "case h₁\nX : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ 0 < 2 * r",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "26",
+      "Claude Haiku": "26",
+      "Claude Sonnet": "26"
+     },
+     "primary_area": "42",
+     "area": "26",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 19,
+     "tactic": "nth_rw 2 [mul_comm]",
+     "tactic_truncated": false,
+     "goal": "↑(C_K ↑a) / volume (ball x r) * (globalMaximalFunction volume 1 g x * volume (ball x (2 * r))) ≤ 2 ^ (a ^ 3 + a) * globalMaximalFunction volume 1 g x",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ↑(C_K ↑a) / volume (ball x r) * (globalMaximalFunction volume 1 g x * volume (ball x (2 * r))) ≤\n    2 ^ (a ^ 3 + a) * globalMaximalFunction volume 1 g x",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "00",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "42",
+     "area": "28",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 20,
+     "tactic": "rw [← mul_assoc]",
+     "tactic_truncated": false,
+     "goal": "↑(C_K ↑a) / volume (ball x r) * (volume (ball x (2 * r)) * globalMaximalFunction volume 1 g x) ≤ 2 ^ (a ^ 3 + a) * globalMaximalFunction volume 1 g x",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ↑(C_K ↑a) / volume (ball x r) * (volume (ball x (2 * r)) * globalMaximalFunction volume 1 g x) ≤\n    2 ^ (a ^ 3 + a) * globalMaximalFunction volume 1 g x",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "00",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "42",
+     "area": "28",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 21,
+     "tactic": "gcongr",
+     "tactic_truncated": false,
+     "goal": "↑(C_K ↑a) / volume (ball x r) * volume (ball x (2 * r)) * globalMaximalFunction volume 1 g x ≤ 2 ^ (a ^ 3 + a) * globalMaximalFunction volume 1 g x",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ↑(C_K ↑a) / volume (ball x r) * volume (ball x (2 * r)) * globalMaximalFunction volume 1 g x ≤\n    2 ^ (a ^ 3 + a) * globalMaximalFunction volume 1 g x",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "00",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "42",
+     "area": "28",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 22,
+     "tactic": "trans C_K a / volume (ball x r) * (defaultA a * volume (ball x r))",
+     "tactic_truncated": false,
+     "goal": "↑(C_K ↑a) / volume (ball x r) * volume (ball x (2 * r)) ≤ 2 ^ (a ^ 3 + a)",
+     "state": "case h₁\nX : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ↑(C_K ↑a) / volume (ball x r) * volume (ball x (2 * r)) ≤ 2 ^ (a ^ 3 + a)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "42",
+     "agreed_switch": false,
+     "note": "The proof inserts an intermediate bound, replacing the volume of the ball of radius 2r by the doubling constant times the volume of the ball of radius r. This sets up a use of the doubling property, which fits measure and integration (28)."
+    },
+    {
+     "step": 23,
+     "tactic": "gcongr",
+     "tactic_truncated": false,
+     "goal": "↑(C_K ↑a) / volume (ball x r) * volume (ball x (2 * r)) ≤ ↑(C_K ↑a) / volume (ball x r) * (↑(defaultA a) * volume (ball x r))",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ↑(C_K ↑a) / volume (ball x r) * volume (ball x (2 * r)) ≤\n    ↑(C_K ↑a) / volume (ball x r) * (↑(defaultA a) * volume (ball x r))",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "00",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "42",
+     "area": "28",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "28",
+     "agreed_switch": false,
+     "note": "`gcongr` reduces the inequality to comparing the two volumes, cancelling the common factor. The step is congruence bookkeeping; the primary judge's return to harmonic analysis (42) is not shared by the Claude judges."
+    },
+    {
+     "step": 24,
+     "tactic": "apply measure_ball_two_le_same",
+     "tactic_truncated": false,
+     "goal": "volume (ball x (2 * r)) ≤ ↑(defaultA a) * volume (ball x r)",
+     "state": "case h₂\nX : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ volume (ball x (2 * r)) ≤ ↑(defaultA a) * volume (ball x r)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "28",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "28",
+     "area": "28",
+     "agreement": 1.0,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "42",
+     "agreed_switch": false,
+     "note": "`measure_ball_two_le_same` applies the doubling property: the ball of radius 2r has volume at most the doubling constant times that of the ball of radius r. This is a property of doubling measures, so measure and integration (28) reflects the content."
+    },
+    {
+     "step": 25,
+     "tactic": "apply le_of_eq",
+     "tactic_truncated": false,
+     "goal": "↑(C_K ↑a) / volume (ball x r) * (↑(defaultA a) * volume (ball x r)) ≤ 2 ^ (a ^ 3 + a)",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ↑(C_K ↑a) / volume (ball x r) * (↑(defaultA a) * volume (ball x r)) ≤ 2 ^ (a ^ 3 + a)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "00",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "42",
+     "area": "28",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": true,
+     "switch_from": "28",
+     "agreed_switch": false,
+     "note": "`le_of_eq` turns the remaining inequality into an equation for the constant, which the proof then closes by cancelling the volume and computing with `ring`. The step is bookkeeping; the label returns to harmonic analysis (42) for the primary judge while the Claude judges keep 28."
+    },
+    {
+     "step": 26,
+     "tactic": "nth_rw 2 [mul_comm]",
+     "tactic_truncated": false,
+     "goal": "↑(C_K ↑a) / volume (ball x r) * (↑(defaultA a) * volume (ball x r)) = 2 ^ (a ^ 3 + a)",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ↑(C_K ↑a) / volume (ball x r) * (↑(defaultA a) * volume (ball x r)) = 2 ^ (a ^ 3 + a)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "00",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "42",
+     "area": "28",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 27,
+     "tactic": "rw [← mul_assoc, div_eq_mul_inv]",
+     "tactic_truncated": false,
+     "goal": "↑(C_K ↑a) / volume (ball x r) * (volume (ball x r) * ↑(defaultA a)) = 2 ^ (a ^ 3 + a)",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ↑(C_K ↑a) / volume (ball x r) * (volume (ball x r) * ↑(defaultA a)) = 2 ^ (a ^ 3 + a)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "00",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "42",
+     "area": "28",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 28,
+     "tactic": "nth_rw 2 [mul_assoc]",
+     "tactic_truncated": false,
+     "goal": "↑(C_K ↑a) * (volume (ball x r))⁻¹ * volume (ball x r) * ↑(defaultA a) = 2 ^ (a ^ 3 + a)",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ↑(C_K ↑a) * (volume (ball x r))⁻¹ * volume (ball x r) * ↑(defaultA a) = 2 ^ (a ^ 3 + a)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "00",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "42",
+     "area": "28",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 29,
+     "tactic": "simp_rw [mul_comm, ENNReal.mul_inv_cancel (measure_ball_pos volume x hr).ne.symm measure_ball_lt_top.ne, C_K]",
+     "tactic_truncated": false,
+     "goal": "↑(C_K ↑a) * ((volume (ball x r))⁻¹ * volume (ball x r)) * ↑(defaultA a) = 2 ^ (a ^ 3 + a)",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ↑(C_K ↑a) * ((volume (ball x r))⁻¹ * volume (ball x r)) * ↑(defaultA a) = 2 ^ (a ^ 3 + a)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "28",
+      "Claude Haiku": "28",
+      "Claude Sonnet": "28"
+     },
+     "primary_area": "42",
+     "area": "28",
+     "agreement": 0.75,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 30,
+     "tactic": "norm_cast",
+     "tactic_truncated": false,
+     "goal": "↑(defaultA a) * (↑(2 ^ ↑a ^ 3) * 1) = 2 ^ (a ^ 3 + a)",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ ↑(defaultA a) * (↑(2 ^ ↑a ^ 3) * 1) = 2 ^ (a ^ 3 + a)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "11",
+      "Claude Haiku": "03",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": "42",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    },
+    {
+     "step": 31,
+     "tactic": "ring",
+     "tactic_truncated": false,
+     "goal": "defaultA a * (2 ^ a ^ 3 * 1) = 2 ^ (a ^ 3 + a)",
+     "state": "X : Type u_1\na : ℕ\ninst✝² : MetricSpace X\ninst✝¹ : DoublingMeasure X ↑(defaultA a)\nr : ℝ\nK : X → X → ℂ\nx : X\ninst✝ : IsTwoSidedKernel a K\ng : X → ℂ\nhg : BoundedFiniteSupport g volume\nhr : 0 < r\n⊢ defaultA a * (2 ^ a ^ 3 * 1) = 2 ^ (a ^ 3 + a)",
+     "state_truncated": false,
+     "nested_parent": false,
+     "labels": {
+      "Step": "42",
+      "Nemotron": "00",
+      "Claude Haiku": "11",
+      "Claude Sonnet": "11"
+     },
+     "primary_area": "42",
+     "area": "11",
+     "agreement": 0.5,
+     "n_judges": 4,
+     "switch": false,
+     "switch_from": null,
+     "agreed_switch": false,
+     "note": null
+    }
+   ]
+  }
+ ]
+}
