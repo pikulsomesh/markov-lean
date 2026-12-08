@@ -309,10 +309,17 @@ def test_print_identity(tmp_path, capsys):
 
 
 def test_previews_in_use_fail(tmp_path):
-    paper = make_paper(tmp_path)
+    paper = make_paper(tmp_path, **{"sections__body.tex": BODY + "\\maybefigure{area_flow}{3.25in}\n"})
     (paper / "figures" / "preview").mkdir(parents=True)
     (paper / "figures" / "preview" / "area_flow.pdf").write_bytes(b"x")
     rep = sc.run(paper, None)
     assert levels(rep, "placeholders") == ["FAIL"]
     (paper / "figures" / "area_flow.pdf").write_bytes(b"x")
+    assert levels(sc.run(paper, None), "placeholders") == ["WARN"]
+
+
+def test_unused_preview_does_not_fail(tmp_path):
+    paper = make_paper(tmp_path)
+    (paper / "figures" / "preview").mkdir(parents=True)
+    (paper / "figures" / "preview" / "three_judges.pdf").write_bytes(b"x")
     assert levels(sc.run(paper, None), "placeholders") == ["WARN"]

@@ -13,6 +13,7 @@ branches. Whether a prover could gain from knowing where a proof is heading
 depends on a prior question that has not been measured. Do single formal
 proofs move between areas of mathematics, and if they do, is the movement ordered?
 
+
 No Lean source records which area of mathematics a goal is about, so we
 measure it. A goal's area
 is its top-level code in the Mathematics Subject Classification (MSC 2020)
@@ -23,12 +24,33 @@ community mathematics library \citep{mathlib2020}. The goals come from
 LeanDojo, a tool that records the goal before and after every tactic
 \citep{yang2023leandojo}. We check the judges on a gold set of benchmark
 statements whose area the benchmark authors recorded. A proof switches area
-when two consecutive labelled steps have different areas, and we ask whether
+when two consecutive labelled steps have different areas
+(Figure~\ref{fig:area-moves}A), and we ask whether
 steps in one area come in runs. Shuffling each proof's areas is the wrong
 comparison, because consecutive goals share most of their text and any
 labeller that reads one goal at a time also produces runs. Our main statistic,
 the within-proof matched ratio, therefore compares adjacent steps with steps
 further apart in the same proof whose goals are equally similar.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_area_moves.pdf}
+  \caption{Proofs in Mathlib, Lean's mathematics library, move between areas
+  of mathematics, and the moves come in runs. Each step of a proof is
+  labelled with an area, the top-level class of the Mathematics Subject
+  Classification (MSC 2020), by two large language model judges, and we keep
+  the steps where both agree. A switch is a change of area between
+  consecutive labelled steps. (A) Three Mathlib proofs, one box per labelled
+  step coloured by area, with a black bar at each switch. (B) Switches per
+  move by proof length, observed and after shuffling each proof's own areas;
+  overall the observed rate is 0.71 [0.70, 0.72] times the shuffled rate. (C) Where the
+  next step goes, for the eight areas with most steps: each row gives the
+  share of a step's moves into each area, and the boxed diagonal is the
+  share that stays (all counts: Figure~\ref{fig:area-matrix}). (D) The ten
+  area pairs with most moves either way. Intervals are 95\% bootstrap
+  intervals over the \resSwitchJudgeProofs{} proofs.}
+  \label{fig:area-moves}
+\end{figure*}
 
 Our answer is yes for about a third of proofs, and those moves come in runs.
 \resSwitchJudgeHas\% of Mathlib proofs of 8 or more tactics change area at
@@ -54,8 +76,9 @@ any labeller that reads one goal at a time forms runs; the matched and calibrate
 this (Section~\ref{sec:coherence-def}). Third, the gold set checks statements,
 not steps, so the precision of a single detected switch is unmeasured; judges
 from three other model families give the same picture
-(Appendix~\ref{app:third-judge}). Fourth, our intervals resample proofs, not
-Mathlib files, so they may be too narrow. Fifth, the prevalence depends on
+(Appendix~\ref{app:third-judge}). Fourth, our intervals resample proofs, and
+proofs from one Mathlib file are not independent; resampling files instead
+gives nearly the same intervals (Section~\ref{sec:switches}). Fifth, the prevalence depends on
 label granularity, judge confidence and proof length
 (Table~\ref{tab:prevalence}).
 

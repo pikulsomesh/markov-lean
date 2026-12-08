@@ -21,7 +21,7 @@ and a Monte Carlo null that shuffles the tag within each stratum.
 
 \paragraph{Coherence survives, but it is smaller.}
 Within every Jaccard bin, adjacent steps switch area less often than equally
-similar far steps of the same proof (Figure~\ref{fig:confound}A): 0.94
+similar far steps of the same proof (Figure~\ref{fig:coherence}A): 0.94
 [0.92, 0.97] for the least similar moves, 0.83, 0.80 and 0.61 for the next
 bins and 0.86 for identical targets (each permutation $p\le 0.001$). The
 1.07 of Appendix~\ref{app:coherence-robustness} is a comparison artefact; the effect does weaken as goals change
@@ -30,7 +30,7 @@ cosine cells (pooled across proofs, as in
 Equation~\ref{eq:content-matched}, \resCoherenceCM) and 0.90 [0.87, 0.92] when all three
 similarity measures are matched at once; the stratified null of the latter
 has mean 1.000 [0.977, 1.024] and no permutation reaches the observed value
-(Figure~\ref{fig:confound}C). Matching covers 45--47\% of adjacent pairs, the
+(Figure~\ref{fig:coherence}B). Matching covers 45--47\% of adjacent pairs, the
 ones with an equally similar far pair in their own proof.
 
 \paragraph{Calibration against goal-only labellers.}
@@ -56,7 +56,7 @@ similar; 0.89 [0.85, 0.92], and 0.93 [0.89, 0.98] for the goal-splitting six
  listed first),
 including those where the goal target also changes most (0.91 [0.87, 0.95]). It is below 1 in all 17 Mathlib folders with at least 100
 proofs (Holm-adjusted $p<0.05$ in 14) and above 1 only for the pooled smaller folders, and leaving any one folder out keeps it
-between 0.82 and 0.83 (Figure~\ref{fig:confound}B).
+between 0.82 and 0.83 (Figure~\ref{fig:coherence-folders}).
 A logistic regression of switching on lag band, with proof fixed effects,
 splines of the three similarity measures, identical targets, goal-count change
 and the head tactic class, agrees: holding all of these fixed, the switch
@@ -64,6 +64,20 @@ probability at lag 1 is 0.83 [0.81, 0.86] of that at lag 5--10 and 0.87
 [0.85, 0.89] of that at lag 3--4, and the odds of a switch rise with every
 lag band (odds ratios 1.23, 1.28 and 1.39 against lag 1; 2,763 proofs with
 both switches and stays, 200 bootstrap resamples).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_coherence_folders.pdf}
+  \caption{The order effect holds in 14 of the 17 Mathlib folders with at
+  least 100 labelled proofs. Within-proof matched ratio $\rho_{\mathrm{wp}}$
+  with cosine cells (adjacent steps against equally similar far steps of the
+  same proof) per folder, with its number of proofs, and for the pooled
+  smaller folders (other); filled where the permutation $p < 0.05$ after
+  Holm's correction for the 17 folders. Consensus labels; 95\% bootstrap
+  intervals over proofs; dotted line at the ratio over all folders, dashed
+  at 1.}
+  \label{fig:coherence-folders}
+\end{figure}
 
 \paragraph{No judge-free replication.}
 Premise-folder labels, which name the Mathlib folder of the lemmas a step

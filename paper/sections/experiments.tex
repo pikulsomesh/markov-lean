@@ -38,7 +38,8 @@ gives 30.6\%. The share of steps off a proof's main area,
 independent judge disagreement would give a proof that never moves, but
 disagreements are correlated along a proof (Appendix~\ref{app:formal-noise}), so
 this comparison bounds nothing. Averaged over proofs, consecutive steps
-change area \resSwitchJudgeRate{} times per move against \resSwitchJudgeRateShuffle{} under a shuffle of the proof's own areas.
+change area \resSwitchJudgeRate{} times per move against \resSwitchJudgeRateShuffle{} under a shuffle of the proof's own areas
+(Figure~\ref{fig:area-moves}B).
 
 That raw comparison overstates coherence. A classifier that reads one goal at
 a time and never sees the proof gives almost the same raw ratio as the judges
@@ -48,23 +49,25 @@ their text. At matched goal similarity within the proof
 times the far rate, depending on how finely content is matched:
 $\rho_{\mathrm{wp}} = \resCoherenceWPCos$ [\resCoherenceWPCosLo,
 \resCoherenceWPCosHi] with cosine cells and \resCoherenceWP{} [\resCoherenceWPLo,
-\resCoherenceWPHi] with all three similarity measures (Figure~\ref{fig:confound}B). The latter has a
+\resCoherenceWPHi] with all three similarity measures (Figure~\ref{fig:coherence}B). The latter has a
 stratified Monte Carlo permutation $p = 0.0005$, the smallest attainable with
 2,000 permutations, against a null centred at 1.000 [0.977, 1.024]
 (Appendix~\ref{app:confound}). Matching keeps the 45\% of
 adjacent pairs that have an equally similar far pair in their own proof, and
 weights pairs, not proofs. The goal-only classifier gives 0.96
-[0.93, 0.99] on the same pairs and the next-tactic classifier 0.99, so
+[0.93, 0.99] on the same pairs and the next-tactic classifier 0.99
+(Figure~\ref{fig:coherence}B), so
 calibrating against the classifier leaves \resCoherenceCal{}
 [\resCoherenceCalLo, \resCoherenceCalHi]. The order effect holds for each
-judge alone (0.85 for Haiku, 0.87 for Sonnet; Figure~\ref{fig:confound}B), in every proof-length band
+judge alone (0.85 for Haiku, 0.87 for Sonnet), in every proof-length band
+(Figure~\ref{fig:coherence}C)
 and, with cosine cells, in 14 of the 17 Mathlib folders with at least 100
 proofs at $p < 0.05$ after Holm's correction for the 17 tests. The folder ratios run from 0.58 for Order
 to 0.92 for Geometry, and only the pooled smaller folders lie above 1
-(Figure~\ref{fig:confound}C). It is weakest where
+(Figure~\ref{fig:coherence-folders} in Appendix~\ref{app:confound}). It is weakest where
 the goal changes most: for the fifth of adjacent moves whose targets share
 least ($\mathrm{Jaccard}<0.25$) the ratio is 0.94 [0.92, 0.97]
-(Figure~\ref{fig:confound}A). The ratio depends on how finely content is
+(Figure~\ref{fig:coherence}A). The ratio depends on how finely content is
 matched, so we report the range rather than one matching. A simulation that adds a known order effect to
 labels drawn from three goal-only content models recovers a true ratio of 0.90
 with a bias between $-0.04$ and $-0.01$, and maps the judges' 0.90 to a true
@@ -76,99 +79,72 @@ $p$-value therefore tests exchangeability within a cell, not the absence of a
 content-only labeller; the calibrated ratio makes that second comparison.
 
 The ratio does not rest on one analysis choice. Resampling Mathlib files
-instead of proofs, so that proofs from one file stay together, gives
-[0.873, 0.920] around the same \resCoherenceWP, and the calibrated ratio becomes
-0.937 [0.899, 0.980]. We recomputed the ratio under 5{,}760 specifications,
-every combination of label source, granularity of areas, step filter,
-similarity cells and lags counted as far; their median is 0.849, and 99.8\%
-of them lie below 1 (Appendix~\ref{app:spec-curve}). Counting as neighbours
-only steps that are consecutive tactics, with no unlabelled step between them,
-gives 0.820 [0.792, 0.848]. A second content-only labeller uses no judge at
-all: it gives each goal the area of the Mathlib files that declare the
-constants in it. Calibrating against it instead of the classifier gives 0.933
-[0.872, 0.997] on the steps both label.
+instead of proofs gives [0.873, 0.920] around \resCoherenceWP; over 5{,}760
+specifications (label source, granularity of areas, step filter, similarity
+cells and far lags) the median is 0.849 and 99.8\% lie below 1; and a second
+content-only labeller that uses no judge, the area of the Mathlib files that
+declare the constants in a goal, calibrates the ratio to 0.933 [0.872, 0.997]
+(Appendix~\ref{app:spec-curve}).
 
-A judge reads the whole proof in one call, so its labels could form runs for
-a reason that has nothing to do with the goals. Having labelled step 5 as analysis, it may label step 6 the same way only because step 5 was analysis. The shuffled-order
-control measures how much of the order effect comes from this. Both judges
-labelled \resCtlProofs{} proofs a second time, with the steps listed in a
-random order and their positions hidden, so a judge could not tell which steps
-were neighbours. We put these labels back in proof order and computed the same
-two ratios as above. The raw ratio $\rho$ (Equation~\ref{eq:shuffle-main})
-divides the switch rate between neighbours by the rate expected if the
-proof's labels were in random order. It is \resCtlOrdered{}
-[\resCtlOrderedLo, \resCtlOrderedHi] for the labels made in order and
-\resCtlShuffled{} [\resCtlShuffledLo, \resCtlShuffledHi] for the labels made
-shuffled. The matched ratio $\rho_{\mathrm{wp}}$
-(Equation~\ref{eq:within-proof}) compares neighbours only with equally similar
-steps further apart in the same proof. It is \resCtlMatchedOrdered{}
-[\resCtlMatchedOrderedLo, \resCtlMatchedOrderedHi] in order and
-\resCtlMatchedShuffled{} [\resCtlMatchedShuffledLo,
-\resCtlMatchedShuffledHi] shuffled. A judge that cannot see the order can
-respond only to each goal, so if the runs came from reading the proof in order,
-the shuffled ratios would rise toward 1. For the consensus labels they do not: hiding the order moves
-the raw ratio from \resCtlOrdered{} to \resCtlShuffled{} and the matched ratio
-from \resCtlMatchedOrdered{} to \resCtlMatchedShuffled. On the steps labelled
-in all three conditions, with the matching of the main analysis, the consensus
-matched ratio changes by $-0.028$ [$-0.068$, 0.013]. The two judges alone differ.
-Sonnet's matched ratio does not move ($+0.000$ [$-0.061$, 0.065]), but Haiku's
-rises by 0.090 [0.011, 0.175] when it cannot see the order, so part of Haiku's
-own runs come from reading the proof in order. The consensus, which keeps only
-the steps where both judges agree, does not show this rise
-(Appendix~\ref{app:spec-curve}). Whether the order effect goes
-beyond goal content is a separate comparison, against the goal-only classifier,
-which labels each goal with no proof around it and gives 0.96 on all Mathlib
-pairs. On these \resCtlProofs{} proofs the matched intervals reach
-\resCtlMatchedShuffledHi, so this control cannot make that comparison; the
-calibrated ratio on all \resSwitchJudgeProofs{} proofs above makes it
-(Appendix~\ref{app:context-free}).
+A judge reads the whole proof in one call, so having labelled step 5 as
+analysis it may label step 6 the same way for that reason alone. To measure
+this, both judges labelled \resCtlProofs{} proofs again with the steps in
+random order and their positions hidden. If the runs came from reading in
+order, the ratios of these labels would rise toward 1. For the consensus
+labels they do not: the matched ratio moves from \resCtlMatchedOrdered{} to
+\resCtlMatchedShuffled, a change of $-0.028$ [$-0.068$, 0.013] on the steps
+labelled in all three conditions. Haiku's own ratio rises by 0.090 [0.011,
+0.175] while Sonnet's does not move, so part of Haiku's runs come from its
+reading order (Appendices~\ref{app:context-free} and~\ref{app:spec-curve}).
+They are too few to compare with the goal-only classifier; the calibrated
+ratio does that.
 
-\begin{figure*}[t]\centering
-\IfFileExists{figures/confound.pdf}%
-  {\includegraphics{figures/confound.pdf}}%
-  {\fbox{\scriptsize confound not rendered yet}}
-\caption{Adjacent steps of a proof share an area more often than equally
-similar steps further apart: at the finest matching they switch 10\% less often,
-and the effect holds in 14 of 17 Mathlib folders. Consensus labels are the
-areas both judges give a step. (A) Switch ratio by the Jaccard similarity
-(shared tokens over all distinct tokens) of the two goals' targets, the
-statements after their hypotheses (``same'': identical targets). Open squares
-compare with the shuffle expectation (the switch rate if the proof's own labels
-were in random order); filled circles compare adjacent pairs with far pairs
-(lag 3--10) of the same proof in the same similarity cell. (B) Within-proof
-matched ratio $\rho_{\mathrm{wp}}$ (adjacent steps against equally similar
-far steps of the same proof) for the consensus labels under three cell
-definitions, then with all three similarity measures for each judge, the
-premise labels (areas of the lemmas a step cites) and the labellers that see
-one goal at a time (diamonds); structural and large goal changes (triangles)
-and the second premise row use cosine cells. (C) The consensus ratio with
-cosine cells in each Mathlib folder with at least 100 proofs, and in the
-pooled smaller folders (Other), largest first; filled where $p < 0.05$ after
-Holm's correction for the 17 folders, open otherwise. Intervals are 95\% bootstrap intervals
-over proofs; \resSwitchJudgeProofs{} LeanDojo proofs labelled by the judges'
-consensus; dashed lines at 1.}
-\label{fig:confound}
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_coherence.pdf}
+  \caption{Adjacent steps of a proof share an area more often than equally
+  similar steps further apart, and labellers that see one goal at a time do
+  not reproduce this. A switch ratio divides the rate at which adjacent
+  labelled steps change area by a reference rate; below 1 means steps in one
+  area come in runs. (A) Switch ratio by the Jaccard similarity (shared
+  tokens over all distinct tokens) of the two goals' targets, the statements
+  after their hypotheses (``same'': identical targets). Open squares take as
+  reference the proof's own shuffle, the rate if its labels were in random
+  order; filled circles take far pairs (3 to 10 steps apart) of the same
+  proof in the same similarity cell. This within-proof matched ratio
+  $\rho_{\mathrm{wp}}$ compares adjacent steps with equally similar far steps. (B) From the raw ratio, to $\rho_{\mathrm{wp}}$ with
+  cells on all three similarity measures, to $\rho_{\mathrm{wp}}$ divided by
+  that of a classifier that labels each goal on its own (calibrated); then
+  $\rho_{\mathrm{wp}}$ for three labellers with no proof context: that
+  classifier, the same classifier trained to predict the next tactic, and the
+  Mathlib folders of the lemmas a step cites. (C) $\rho_{\mathrm{wp}}$ under
+  other cells, for each judge alone and by proof length.
+  Consensus labels are the areas both judges give a step; every row uses
+  them except the one-judge rows. Intervals are 95\% bootstrap intervals over the
+  \resSwitchJudgeProofs{} proofs; dotted lines at 0.9, dashed at 1.}
+  \label{fig:coherence}
 \end{figure*}
 
 \begin{figure*}[t]
   \centering
-  \maybefigure{projects}{\textwidth}
-  \caption{Every research formalization keeps its areas in runs, and with two
-  AI-written projects this design cannot tell whether authorship matters.
-  (A) Judge-label switch rate over its within-proof shuffle expectation (the
-  rate if the proof's own labels were in random order) per project and judge; below 1 means steps in one area come in runs.
-  (B) Within-proof matched ratio $\rho_{\mathrm{wp}}$ (adjacent steps against
-  equally similar far steps of the same proof, all three similarity
-  measures), for judges whose project runs report it. (C) Length-adjusted
-  ratio differences, AI $-$ human for every judge and the Riemann hypothesis project (RH) against
-  each group
-  for the judge that labelled RH. Lines are 95\% intervals: in A and B
-  bootstrap intervals over proofs, in C two-level bootstrap intervals over
-  projects and proofs, which understate the uncertainty with two AI-written
-  projects. A point with no
-  line has no interval in the current runs. Dashed lines at 1 (A, B) and 0
-  (C). Judges: the Claude consensus (the area both Claude judges give a step) and every other-family judge that meets
-  the judge check (Appendix~\ref{app:third-judge}).}
+  \includegraphics[width=\textwidth]{figures/fig_projects.pdf}
+  \caption{Every research formalization keeps its areas in runs, under every
+  judge and whoever wrote it. A switch ratio below 1 means steps in one area
+  come in runs. (A) Switch rate between adjacent labelled steps over its
+  shuffle expectation (the rate if the proof's own labels were in random
+  order), per project and judge. Carleson, the prime number theorem and beyond
+  (PNT+) and sphere packing are human-written; Navier--Stokes and Euler
+  are AI-written; the Riemann hypothesis project (RH) mixes both and was
+  labelled by the Step judge only. (B) Within-proof matched ratio
+  $\rho_{\mathrm{wp}}$, which compares adjacent steps with equally similar
+  far steps of the same proof.
+  (C) The ratio of A by proof length for each kind of author, all judges
+  pooled; longer proofs are more coherent in every group. Judges: the Claude
+  consensus (the area both Claude judges give a step) and each judge from
+  another model family that meets the judge check
+  (Appendix~\ref{app:third-judge}). Lines are 95\% bootstrap intervals over
+  proofs, which understate the uncertainty about authorship with two
+  AI-written projects; dashed lines at 1.}
   \label{fig:projects}
 \end{figure*}
 
@@ -225,7 +201,9 @@ goal similarity the Step labels give $\rho_{\mathrm{wp}}$ from
 intervals are wide, and only the interval for sphere
 packing, the smallest project (\resPJStepSphereProofs{} proofs), reaches 1.
 
-Figure~\ref{fig:projects}C compares AI-written with human-written projects.
+Figure~\ref{fig:projects}C compares AI-written with human-written projects by
+proof length, and Figure~\ref{fig:project-gaps} in Appendix~\ref{app:third-judge} gives the
+length-adjusted differences.
 With projects as the unit, an exact permutation of the authorship labels over
 the six projects gives $p = \resPJClaudeAIHP$ under the Claude judges, the
 smallest value possible with two projects against four. This design therefore
@@ -244,18 +222,12 @@ two Claude judges agree only at $\kappa = 0.48$. Premise labels extend the
 comparison to more projects (Appendix~\ref{app:third-judge}), but they show
 no order effect even on Mathlib, so they cannot settle it.
 
-The RH project is the least coherent of the seven. After adjusting for proof
+The RH project is the least coherent of the seven: after adjusting for proof
 length, its Step-judge ratio exceeds that of the human-written projects by
-\resPJStepRHH{} and that of the AI-written projects by \resPJStepRHA{}; its
-raw ratio is \resPJStepRH. We report RH as a case study, not a group
-comparison. It is one project, so a bootstrap over its proofs gives no
-interval at the project level. The Step judge also labelled only part of the
-2{,}319 sampled proofs, and \resPJStepRHProofs{} of them enter the analysis.
-The requests it did not answer timed out or ran past the output limit, which
-may favour the longer proofs, and a length adjustment cannot recover proofs that are missing. Reweighting the
-analysed proofs to the length mix of the whole sample moves the RH ratio from
-0.85 to 0.80 [0.77, 0.83], so if the missing proofs behave like analysed
-proofs of the same length, RH is more coherent than reported, not less.
+\resPJStepRHH{} and that of the AI-written projects by \resPJStepRHA{}
+(Figure~\ref{fig:project-gaps}). It is one project with partial labels
+(\resPJStepRHProofs{} of 2{,}319 sampled proofs), so we report it as a case
+study, not a group comparison (Appendix~\ref{app:third-judge}).
 
 
 \IfFileExists{sections/case_studies_main.tex}{\input{sections/case_studies_main}}{}
