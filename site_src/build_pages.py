@@ -21,6 +21,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "docs"
 NAV = [("home", "index.html", "Home"), ("method", "method.html", "Method"), ("results", "results.html", "Results"),
        ("cases", "cases/index.html", "Case studies"), ("explore", "explore.html", "Explore"),
+       ("suggest", "suggest.html", "Try it"),
        ("questions", "questions.html", "Questions")]
 
 

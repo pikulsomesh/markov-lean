@@ -1,0 +1,90 @@
+% DRAFT for the author's wording. Not \input in main.tex yet: add \input{sections/suggest_appendix} to the
+% appendix if it stays. Every number is from results/robustness/suggest_eval/REPORT.md
+% (python -m markov_lean.suggest_eval; no API call). Figure: results/robustness/suggest_eval/suggest_eval.pdf.
+\section{A next-area tool, evaluated offline (draft)}
+\label{sec:suggest}
+
+\paragraph{What the tool does.}
+Given the goal states of a proof so far, the tool returns (i) the area of each goal, (ii) the proof's
+\emph{home area}, the area it returns to after short excursions, and whether the current step looks like
+an excursion, (iii) the probability that the next step changes area, and (iv) a ranked list of
+destination areas with lemmas that Mathlib proofs cited right after the same move. An \emph{area} is a
+two-digit Mathematics Subject Classification (MSC 2020) code. It combines two models. The
+\emph{home-and-excursion model} is a hidden semi-Markov model fitted to area sequences (% TODO: cite its appendix once in the paper
+): its hidden state is the home area, whether the proof is on an excursion and for how long. The
+\emph{area tagger} is a multinomial logistic regression on term frequency--inverse document frequency
+(TF-IDF) features of the identifiers in a goal, trained to predict the area the two Claude judges agreed
+on. The tool pools the two forecasts: destinations by a weighted geometric mean, the switch probability by
+a logistic regression on both models' switch logits. A static demo page runs the same model in the
+browser.
+
+\paragraph{Held-out evaluation.}
+Mathlib source files are hashed into five folds, so a proof is never scored by a model that saw another
+proof from its file. Fold~0 tunes the three pooling weights; each of folds 1--4 is scored by models
+fitted on the other four folds (6{,}227 proofs, 66{,}366 moves between consecutive labelled steps,
+7{,}278 of them switches). Research projects are scored by models fitted on all Mathlib proofs. Intervals
+are 95\% percentile intervals over 1{,}000 bootstrap resamples of proofs; differences between models are
+paired on the same resamples. At a move from step $i$ to step $i+1$ the model sees the areas and goals of
+steps $1,\dots,i$. We report, on switches, the share whose true destination is among the model's three
+most likely other areas (\emph{top-3}); the area under the ROC curve (AUROC) for whether the next step
+switches; and the expected calibration error (ECE), the gap between predicted probability and observed
+frequency averaged over ten equal-width bins weighted by their share of moves.
+
+\paragraph{Next area.}
+On held-out Mathlib files the tool ranks the true destination of a switch in its top three for 87.2\%
+[86.2, 88.3] of switches, against 59.7\% [57.8, 61.3] for a first-order Markov chain on areas and
+78.8\% [77.6, 80.0] for the home-and-excursion model alone (paired differences $+27.5$ [26.1, 29.1] and
+$+8.5$ [7.4, 9.4] points). Most of the gain over the chain is on returns to an area the proof has already
+visited (top-3 93.4\% against 61.0\%); on moves to a new area it is 78.2\% against 57.8\%. Switch AUROC
+is 0.807 [0.802, 0.814] (chain 0.664 [0.655, 0.674]) and the switch probability is well calibrated below
+0.4 but overconfident above it (Figure~\ref{fig:suggest}B; ECE 0.012 [0.010, 0.015]). Two simple
+baselines do worse: always predicting the most frequent next area (top-3 36.2\%) and using the current
+area only (44.7\%).
+
+\paragraph{Research projects.}
+Fitted on Mathlib alone, the tool's top-3 on the projects ranges from 72.5\% (Euler) to 86.3\% (PNT+),
+above a Mathlib-fitted chain on every project (for example Carleson 77.1\% against 66.4\%, sphere
+packing 72.6\% against 42.6\%). A chain fitted inside each project, held out by file, is
+ahead of the tool on top-3 for four of the six projects (71.1--87.5\%), but has a lower switch
+AUROC than the tool on every project (all intervals in the report).
+
+\paragraph{Without judges.}
+A user has no judges, so the deployable version also tags the areas of steps $1,\dots,i$ itself. Its
+top-3 falls to 50.0\% [48.8, 51.2], below the chain on judged areas: a goal-text tagger of this kind agrees with the
+judges on about 73\% of goals (retrieval check), and its errors look like switches to the sequence model. Changing area only when the
+tagger is at least 50\% sure did not help (49.4\%). The bottleneck for a usable tool is the per-goal
+area tagger, not the sequence model.
+
+\paragraph{Detours.}
+Right after a switch, whether the proof will come back to the area it left (59\% of switches) is hard to
+predict: AUROC 0.622 [0.609, 0.636] from time spent in the area, the share of the proof so far in it,
+the home-area posterior and the tagger, against 0.534 from time in the area alone.
+
+\paragraph{Stalls.}
+We asked whether goals alone tell when a proof attempt is stuck, using the best-first search trees of
+Appendix~\ref{sec:search}: in 75 solved miniF2F problems (7 search runs), an expanded node is
+\emph{stalled} if no proof was found below it (783 of 1{,}989 nodes). Depth and goal shape (length,
+number of goals and hypotheses, relative to the root and the parent) give AUROC 0.61 [0.49, 0.70];
+adding the area readouts lowers it by 0.066 [0.010, 0.117]; the prover's own path score gives 0.71
+[0.61, 0.79]. Search attempts on these short problems stay in their starting area (% TODO: cite the search-trajectory analysis
+), so area signals carry little here; the demo therefore shows no stall score. Whether area dynamics signal saturation in research-scale
+proofs, where areas do move, needs failed attempts at that scale, which our data do not contain.
+
+\paragraph{Lemmas.}
+At the first step after a switch from area $A$ to area $B$ (1{,}801 held-out steps with a cited premise
+in the 61{,}540-theorem retrieval corpus), adding a bonus for lemmas cited after past $A$-to-$B$ moves to
+a bag-of-words ranking of the goal (BM25) raises recall@100 from 32.6\% to 38.0\% (paired $+5.4$ [4.2,
+6.5] points) and recall@10 by 1.2 [0.4, 2.1] points. With the destination predicted by the tool instead
+of the judged one, the gain at 100 is $+5.1$ [3.8, 6.3] points. Ranking by these bridge lemmas alone is
+well below BM25 (recall@10 7.2\% against 18.3\%).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_suggest_eval.pdf}
+  \caption{\textbf{The next-area tool on held-out Mathlib files.} (A) Share of switches whose true
+  destination is among the model's three most likely other areas; ``tool, tagged'' tags every goal
+  itself instead of using judged areas. (B) Predicted against observed switch probability, ten bins with
+  at least 50 moves. (C) AUROC for stalled nodes in prover search trees by feature set; the dashed line is
+  chance. Bars show 95\% bootstrap intervals over proofs (A) or problems (C).}
+  \label{fig:suggest}
+\end{figure}
