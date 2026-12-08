@@ -1,4 +1,4 @@
-"""Shared figure style for the markov-lean paper (Somesh's atlas-figures guide, minus the Atlas-only parts).
+"""Shared figure style for the markov-lean paper (one style for every figure).
 
 Import it in every new figure instead of setting fonts, sizes or colours by hand::
 

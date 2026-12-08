@@ -47,6 +47,85 @@ negative at long lags. (C) $\rho$ per Mathlib folder ($\geq$100 proofs).}
 \label{fig:coherence-robustness}
 \end{figure*}
 
+\subsection{Specification curve and resampling unit}
+\label{app:spec-curve}
+The within-proof matched ratio $\rho_{\mathrm{wp}}$ involves several choices.
+A specification is one combination of them: the label source (consensus, Haiku
+alone, Sonnet alone, a tie-break that labels every step, or the consensus at
+confidence $\ge 0.7$), the granularity of areas (two-digit MSC codes, the ten
+most-confused pairs merged, or six coarse groups), the step filter (none, nested
+parents dropped, or also steps that repeat the previous goal), the similarity
+cells (eight variants), the smallest lag counted as far (2 to 5) and the largest
+lag (6 to 20). All 5{,}760 combinations, each with a 95\% bootstrap interval over
+proofs, have a median ratio of 0.849; 95\% of them lie between 0.770 and 0.918,
+99.8\% lie below 1, 89.7\% have an interval entirely below 1 and none has an
+interval entirely above 1 (Table~\ref{tab:spec-curve}). The ratio we report,
+0.897 [0.874, 0.919], sits above the median, so the choices made for it are
+conservative rather than favourable. The Mantel--Haenszel common odds ratio of a
+switch at adjacent against far pairs, pooled over strata of proof and
+similarity cell, is 0.789 [0.745, 0.836].
+
+\begin{table}[h]
+\centering\small
+\caption{The within-proof matched ratio, which compares adjacent steps with
+equally similar far steps in the same proof by their switch rates, across 5{,}760
+specifications (combinations of analysis choices). Each row fixes one choice
+and varies all others: the median over specifications and the range that
+holds 95\% of them. A value below 1 means adjacent steps switch area less
+often.}
+\label{tab:spec-curve}
+\begin{tabular}{l l r c}
+\toprule
+Choice & Level & Median & Middle 95\% \\
+\midrule
+Label source & consensus & 0.874 & 0.795--0.928 \\
+ & Haiku & 0.837 & 0.785--0.878 \\
+ & Sonnet & 0.860 & 0.801--0.903 \\
+ & tie-break & 0.840 & 0.779--0.887 \\
+ & consensus, confidence $\ge 0.7$ & 0.839 & 0.708--0.954 \\
+Areas & two-digit MSC & 0.849 & 0.770--0.917 \\
+ & ten pairs merged & 0.842 & 0.775--0.914 \\
+ & six coarse groups & 0.856 & 0.758--0.922 \\
+Smallest far lag & 2 & 0.857 & 0.809--0.906 \\
+ & 5 & 0.845 & 0.745--0.936 \\
+Largest far lag & 6 & 0.859 & 0.789--0.937 \\
+ & 20 & 0.844 & 0.765--0.909 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Resampling unit.} Proofs from one Mathlib file or namespace share
+definitions, so an interval that resamples proofs may be too narrow. Resampling
+2{,}116 files gives [0.873, 0.920] for the matched ratio and [0.899, 0.980] for
+the calibrated ratio (0.937); resampling 2{,}387 namespaces gives [0.874,
+0.919] and [0.900, 0.973]; resampling the 30 top-level Mathlib folders gives
+[0.861, 0.929] and [0.889, 0.978]. The share of proofs that switch area,
+35.9\%, has the interval [34.1, 37.8] when files are resampled.
+
+\paragraph{Which steps count.} Dropping goal states longer than 1{,}500
+characters, which the judges saw cut in the middle, gives 0.893 [0.871, 0.917];
+dropping the long proofs shown to the judges as a sample of 48 steps gives
+0.894 [0.870, 0.919]. Counting only consecutive tactics as neighbours gives
+0.820 [0.792, 0.848]. Of the step pairs both judges labelled, 27.3\% disagree;
+a disagreement sits between two consecutive agreed steps in 34.3\% of consensus
+switches and in 8.7\% of stays, so switches tend to lie where the area is
+ambiguous.
+
+\paragraph{A label that uses no judge.} Each identifier in a goal, other than
+names bound in the goal itself, is placed in the Mathlib file that declares it,
+and the step takes the most common MSC code of those files. This labels 85.6\%
+of steps and agrees with the consensus on 60.8\% of them (Cohen's $\kappa$
+0.58). As a content-only labeller it gives a matched ratio of 0.969 [0.921,
+1.020], and the judges' ratio on the same pairs divided by it is 0.933 [0.872,
+0.997], close to the 0.937 calibrated against the goal-only classifier.
+
+\paragraph{Shuffled-order control by judge.} On the 257 to 300 control proofs,
+with the matching of the main analysis, the matched ratio of labels made with
+the steps shuffled minus that of labels made in order is $-0.028$ [$-0.068$,
+0.013] for the consensus, $+0.000$ [$-0.061$, 0.065] for Sonnet and $+0.090$
+[0.011, 0.175] for Haiku. Haiku's labels are partly shaped by the order in
+which it reads the steps; the consensus labels are not detectably shaped by it.
+
 \subsection{Is coherence made by the judge's context?}
 \label{app:context-free}
 Each judge reads a whole proof and is told to give bookkeeping goals the area

@@ -8,8 +8,11 @@ LATEXMK := $(shell command -v latexmk 2>/dev/null)
 
 all: pdf
 
-# Anonymous ICML submission.
-pdf anon: $(MAIN).pdf
+# Anonymous ICML submission: `make` writes main.pdf, `make anon` also main-anon.pdf.
+pdf: $(MAIN).pdf
+
+anon: $(MAIN).pdf
+	cp $(MAIN).pdf $(MAIN)-anon.pdf
 
 # Named arXiv version: same source with \namedbuild defined.
 arxiv:

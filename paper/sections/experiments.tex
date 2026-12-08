@@ -31,8 +31,9 @@ under a first-order Markov chain fit per Mathlib folder and
 random (Table~\ref{tab:switches} in Appendix~\ref{app:area-chord}). The share
 depends on how finely areas are cut and how sure the judges are: it is
 22.6\% with six coarse MSC groups on the same steps and 6.6\% of the 3{,}437
-proofs on which both judges report a confidence of at least 0.7, and it rises
-to 62.0\% for proofs of 32 or more tactics (Table~\ref{tab:prevalence}). The share of steps off a proof's main area,
+proofs on which both judges report a confidence of at least 0.7, and it rises to 62.0\% for proofs of 32 or more tactics (Table~\ref{tab:prevalence}).
+Counting a switch only when the new area lasts at least two labelled steps
+gives 30.6\%. The share of steps off a proof's main area,
 \resSwitchJudgeOffMode\%, is below the \resSwitchJudgeOffModeNoise\% that
 independent judge disagreement would give a proof that never moves, but
 disagreements are correlated along a proof (Appendix~\ref{app:formal-noise}), so
@@ -74,6 +75,19 @@ of 0.96 to 0.97, and the test rejects in up to 74\% of replicates. The
 $p$-value therefore tests exchangeability within a cell, not the absence of a
 content-only labeller; the calibrated ratio makes that second comparison.
 
+The ratio does not rest on one analysis choice. Resampling Mathlib files
+instead of proofs, so that proofs from one file stay together, gives
+[0.873, 0.920] around the same \resCoherenceWP, and the calibrated ratio becomes
+0.937 [0.899, 0.980]. We recomputed the ratio under 5{,}760 specifications,
+every combination of label source, granularity of areas, step filter,
+similarity cells and lags counted as far; their median is 0.849, and 99.8\%
+of them lie below 1 (Appendix~\ref{app:spec-curve}). Counting as neighbours
+only steps that are consecutive tactics, with no unlabelled step between them,
+gives 0.820 [0.792, 0.848]. A second content-only labeller uses no judge at
+all: it gives each goal the area of the Mathlib files that declare the
+constants in it. Calibrating against it instead of the classifier gives 0.933
+[0.872, 0.997] on the steps both label.
+
 A judge reads the whole proof in one call, so its labels could form runs for
 a reason that has nothing to do with the goals. Having labelled step 5 as analysis, it may label step 6 the same way only because step 5 was analysis. The shuffled-order
 control measures how much of the order effect comes from this. Both judges
@@ -92,10 +106,16 @@ steps further apart in the same proof. It is \resCtlMatchedOrdered{}
 \resCtlMatchedShuffled{} [\resCtlMatchedShuffledLo,
 \resCtlMatchedShuffledHi] shuffled. A judge that cannot see the order can
 respond only to each goal, so if the runs came from reading the proof in order,
-the shuffled ratios would rise toward 1. They do not: hiding the order moves
+the shuffled ratios would rise toward 1. For the consensus labels they do not: hiding the order moves
 the raw ratio from \resCtlOrdered{} to \resCtlShuffled{} and the matched ratio
-from \resCtlMatchedOrdered{} to \resCtlMatchedShuffled. The judges' runs
-therefore do not come from their reading order. Whether the order effect goes
+from \resCtlMatchedOrdered{} to \resCtlMatchedShuffled. On the steps labelled
+in all three conditions, with the matching of the main analysis, the consensus
+matched ratio changes by $-0.028$ [$-0.068$, 0.013]. The two judges alone differ.
+Sonnet's matched ratio does not move ($+0.000$ [$-0.061$, 0.065]), but Haiku's
+rises by 0.090 [0.011, 0.175] when it cannot see the order, so part of Haiku's
+own runs come from reading the proof in order. The consensus, which keeps only
+the steps where both judges agree, does not show this rise
+(Appendix~\ref{app:spec-curve}). Whether the order effect goes
 beyond goal content is a separate comparison, against the goal-only classifier,
 which labels each goal with no proof around it and gives 0.96 on all Mathlib
 pairs. On these \resCtlProofs{} proofs the matched intervals reach
@@ -232,8 +252,10 @@ comparison. It is one project, so a bootstrap over its proofs gives no
 interval at the project level. The Step judge also labelled only part of the
 2{,}319 sampled proofs, and \resPJStepRHProofs{} of them enter the analysis.
 The requests it did not answer timed out or ran past the output limit, which
-may favour the longer proofs, and a length adjustment cannot recover proofs
-that are missing.
+may favour the longer proofs, and a length adjustment cannot recover proofs that are missing. Reweighting the
+analysed proofs to the length mix of the whole sample moves the RH ratio from
+0.85 to 0.80 [0.77, 0.83], so if the missing proofs behave like analysed
+proofs of the same length, RH is more coherent than reported, not less.
 
 
 \IfFileExists{sections/case_studies_main.tex}{\input{sections/case_studies_main}}{}

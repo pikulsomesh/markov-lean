@@ -150,6 +150,16 @@ def test_author_name_in_printed_text_fails_but_not_in_author_block_or_comments(t
     assert any("sections/body.tex:6" in d for d in details(rep, "anonymity/comments"))
 
 
+def test_named_build_only_block_is_skipped(tmp_path):
+    main = MAIN.replace(r"\usepackage{icml2027}",
+                        "\\ifanonymous\n\\usepackage{icml2027}\n\\else\n% named-build-only: begin\n"
+                        "\\usepackage[preprint]{icml2027}\nCode at github.com/alovelace/proof-areas.\n"
+                        "% named-build-only: end\n\\fi")
+    rep = sc.run(make_paper(tmp_path, **{"main.tex": main}), None)
+    assert levels(rep, "anonymity/style")[0] == "PASS"
+    assert not any("alovelace" in h for h in details(rep, "anonymity/text"))
+
+
 def test_email_and_local_path_fail(tmp_path):
     body = BODY + "Write to someone@uni.edu or see /Users/ada/data.\n"
     hits = details(sc.run(make_paper(tmp_path, **{"sections__body.tex": body}), None), "anonymity/text")
