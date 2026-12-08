@@ -51,6 +51,27 @@ judges, the calibrated ratio equals theirs; if the expert relabels whole proofs 
 steps, the calibrated `rho_wp` (all three cells) interval is about ±0.13; if 7% of single steps are relabelled independently, each
 such step adds switches the judges do not see and the interval widens to roughly 0.6 to 1.8.
 
+### Goal-only second pass
+
+The first pass showed the theorem name and statement with every step. Its labels nearly always give both
+steps of a pair one area, and its median time was about 3 seconds a step, which fits labelling from the
+statement rather than from the goal. The second pass shows the 96 distinct steps of the 48 sampled pairs
+where the judges switch area (strata `A1` and `F1`) with only the tactic and the goal before the step, in a
+new random order with new item ids (`g001`...), so the two passes stay separate
+(`python -m markov_lean.expert_labels sample-goal` writes `data/expert/goal_only/items.json`). With no
+statement to fall back on, a goal that is only bookkeeping and shows no area is marked "Can't tell".
+
+On the Mac:
+
+    scripts/expert_labels.sh goal          # the page; saves to data/expert/goal_only/labels.csv
+    scripts/expert_labels.sh goal-status
+    scripts/expert_labels.sh goal-push     # to the expert-labels-goal branch
+
+Scoring (`python -m markov_lean.goal_pass`, writes `results/calibration/goal_only/`): agreement of the two
+passes with each other and with the judges, the share of the judges' switches confirmed in each pass, and a
+sensitivity estimate of the switch rate and `rho_wp` that takes the `A1`/`F1` corrections from the
+goal-only labels and the `A0`/`F0` corrections from the first pass.
+
 ## 2. One goal per call
 
 `scripts/one_goal_judge.sh submit` (`one_goal.py`).  The Step judge on NVIDIA's free API (it passed the gold

@@ -76,7 +76,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
 <body>
 <div id="banner"></div>
 <header>
-  <h1>Area of each proof step</h1>
+  <h1 id="title">Area of each proof step</h1>
   <div class="bar"><div id="barfill"></div></div>
   <span class="stat" id="count">0 / 0</span>
   <span class="stat" id="pace"></span>
@@ -90,7 +90,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
         <span class="itemno" id="itemno"></span>
         <span id="badge"></span>
       </div>
-      <div class="label">Theorem</div>
+      <div class="label" id="thmLabel">Theorem</div>
       <div class="thm" id="thm"></div>
       <details id="stmtBox" open>
         <summary>Statement (the proof's initial goal)</summary>
@@ -104,9 +104,10 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
     <div class="card guide" id="guide" style="display:none; margin-top: 14px">
       <div class="label">How to label</div>
       <p>Give the MSC 2020 top-level area that the mathematics of <b>this goal</b> belongs to, as a working mathematician would classify it. Classify the goal, not the tactic: <code>simp</code>, <code>ring</code> or <code>omega</code> say nothing about the area.</p>
-      <p>A step can sit in a different area from the theorem (a real-analysis estimate inside a number-theory proof): label what the step is about. A goal that is only bookkeeping (introducing variables, splitting a conjunction) takes the area of the surrounding argument, which here means the theorem's area, unless the goal itself is about logic or set theory.</p>
+      <p class="full-only">A step can sit in a different area from the theorem (a real-analysis estimate inside a number-theory proof): label what the step is about. A goal that is only bookkeeping (introducing variables, splitting a conjunction) takes the area of the surrounding argument, which here means the theorem's area, unless the goal itself is about logic or set theory.</p>
+      <p class="goal-only" style="display:none">This pass shows <b>only the tactic and the goal</b>: no theorem name and no statement, on purpose. Read the hypotheses and the target and label the area they are about. Don't guess what the whole proof is about. If the goal is only bookkeeping and nothing in it points to an area, press <b>Can't tell</b>; if two areas fit about equally, mark <b>unsure</b>. Take the time a careful label needs: the point of this pass is to look at the goal itself.</p>
       <p>These are the judges' instructions, word for word where possible. Steps come in a random order from many proofs, so judge each goal on its own. Mark <b>unsure</b> when two areas are about equally plausible; <b>skip</b> only when you cannot tell at all.</p>
-      <p>Your labels save to <code>data/expert/labels.csv</code> after every answer. You can stop any time and come back: run the same command and it picks up where you left off.</p>
+      <p>Your labels save to <code id="labelsFile">data/expert/labels.csv</code> after every answer. You can stop any time and come back: run the same command and it picks up where you left off.</p>
     </div>
   </section>
   <aside>
@@ -144,7 +145,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
 "use strict";
 const $ = (id) => document.getElementById(id);
 let items = [], codes = [], byCode = {}, labels = {}, idx = 0, hi = 0, shown = [], pendingUnsure = false, t0 = Date.now();
-const LS = "markov-lean-expert-labels";
+let LS = "markov-lean-expert-labels", mode = "full";
 
 function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c])); }
 
@@ -162,6 +163,17 @@ async function load() {
   try {
     const r = await fetch("/api/items"); const d = await r.json();
     items = d.items; codes = d.codes; codes.forEach((c) => (byCode[c.code] = c));
+    mode = d.mode || "full";
+    if (mode !== "full") LS = LS + "-" + mode;  // a separate browser backup per pass
+    if (d.labels_file) $("labelsFile").textContent = d.labels_file;
+    if (mode === "goal") {
+      $("title").textContent = "Area of each goal (goal only, no theorem shown)";
+      document.title = "Goal-only labels";
+      ["thmLabel", "thm", "stmtBox"].forEach((k) => ($(k).style.display = "none"));
+      document.querySelectorAll(".full-only").forEach((e) => (e.style.display = "none"));
+      document.querySelectorAll(".goal-only").forEach((e) => (e.style.display = ""));
+      $("guide").style.display = "block";
+    }
     labels = await (await fetch("/api/labels")).json();
   } catch (e) {
     banner("This page needs its little local server. In Terminal: cd ~/markov-lean && scripts/expert_labels.sh");
@@ -207,8 +219,8 @@ function show() {
   const it = items[idx]; if (!it) return;
   t0 = Date.now(); pendingUnsure = false;
   $("itemno").textContent = `Step ${idx + 1} of ${items.length}  ·  ${it.item}`;
-  $("thm").textContent = it.theorem;
-  $("stmt").innerHTML = goalHTML(it.statement);
+  $("thm").textContent = it.theorem || "";
+  $("stmt").innerHTML = it.statement ? goalHTML(it.statement) : "";
   $("tactic").textContent = it.tactic;
   $("goal").innerHTML = goalHTML(it.goal);
   const l = labels[it.item];
