@@ -1,51 +1,82 @@
 \section{Related work}
 \label{sec:related}
-% Every citation is in refs.bib with the primary page it was checked against.
 
-\paragraph{Neural theorem proving.}
-Language-model provers generate one tactic or proof step at a time and
-search over the resulting tree: GPT-f on Metamath \citep{polu2020generative},
-ASTactic on Coq \citep{yang2019learning}, and HyperTree Proof Search, which
-learns from its own proof attempts \citep{lample2022hypertree}. In Lean 4
-\citep{demoura2021lean4}, LeanDojo traced Mathlib \citep{mathlib2020} into
-goal-state and tactic pairs and introduced retrieval-augmented proving
-\citep{yang2023leandojo}. Lean Workbook added a large set of formalized
-competition problems \citep{ying2024leanworkbook}, DeepSeek-Prover-V1.5
-combined reinforcement learning with tree search \citep{xin2025deepseekproverv15},
-and LeanAgent orders theorems by difficulty for lifelong learning across
-repositories \citep{kumarappan2025leanagent}. These systems treat the goal
-state as text for the policy. We measure how the goals of one proof move
-through areas of mathematics, and test whether that signal helps search.
+\paragraph{Neural theorem proving in Lean.}
+Language-model provers either generate one tactic at a time and search the
+resulting tree, or write a whole proof and repair it with compiler feedback.
+Step-level search goes back to GPT-f \citep{polu2020generative}, ASTactic
+\citep{yang2019learning} and HyperTree Proof Search \citep{lample2022hypertree}.
+In Lean 4 \citep{demoura2021lean4}, LeanDojo traced Mathlib \citep{mathlib2020}
+into goal and tactic pairs \citep{yang2023leandojo}, and recent step-level
+provers guide best-first search with a critic or with plain likelihood
+\citep{wu2024internlm25stepprover,xin2025bfsprover}. Whole-proof provers
+train with reinforcement learning and tree search \citep{xin2025deepseekproverv15},
+subgoal decomposition \citep{ren2025deepseekproverv2} or self-correction
+\citep{lin2026goedelproverv2}, and Seed-Prover and AlphaProof write proofs of olympiad problems
+\citep{chen2025seedprover,hubert2025alphaproof}.
+miniCTX evaluates provers on theorems drawn from real projects, with their
+surrounding definitions \citep{hu2025minictx}. All of these systems read the
+goal as text and have no notion of area. We measure how the goals of one proof
+move through areas, and test whether that signal helps search.
 
-\paragraph{Structure of formal and informal mathematics.}
-Premise selection uses the structure of a library directly. Kaliszyk and
-Urban mine the inference graphs of HOL Light and Flyspeck for useful lemmas
-\citep{kaliszyk2015learning}, Magnushammer retrieves premises with a
-contrastively trained transformer \citep{mikula2024magnushammer}, and
-Graph2Tac represents new Coq definitions through the graph of the concepts
-they use \citep{blaauwbroek2024graph2tac}. Other work measures libraries
-without proving anything: dependencies and proof style in the Isabelle
-Archive of Formal Proofs \citep{blanchette2015mining}, a minimal item-level
-dependency graph of the Mizar library \citep{alama2011mizar}, and the
-dependency network of Mathlib, in which about half of the declaration-level
-edges cross namespaces \citep{li2026network}. For informal mathematics,
-\citet{cerinsek2015network} map the field through MSC codes in zbMATH.
-All of these study static structure: which statement depends on which.
-We study dynamics: the order in which a single proof visits areas.
+\paragraph{Premise selection.}
+Premise selection exploits the structure of a library directly, from DeepMath
+and the HOL Light inference graphs \citep{irving2016deepmath,kaliszyk2015learning}
+to contrastive retrieval \citep{mikula2024magnushammer} and graph models of new
+definitions \citep{blaauwbroek2024graph2tac}. For Lean, retrievers rank
+Mathlib premises by statement features or by learned embeddings of the goal
+\citep{piotrowski2023premise,yang2023leandojo}. A retriever restricted to the goal's own area would lose a
+cited premise on a third of Mathlib steps (Appendix~\ref{app:bridge}), so filtering
+retrieval by area has a cost.
 
-\paragraph{Markov state models.}
-MSMs summarize long molecular simulations as jumps between discrete states
-and are validated by implied-timescale convergence and the
-Chapman--Kolmogorov test \citep{prinz2011markov,husic2018markov}. PCCA+
-groups states into metastable sets with soft memberships
-\citep{deuflhard2005pcca,roblitz2013fuzzy}. We use the deeptime
-implementation \citep{hoffmann2022deeptime}.
+\paragraph{Mining and mapping mathematics.}
+Other work measures libraries without proving anything: dependencies and proof
+style in the Isabelle Archive of Formal Proofs \citep{blanchette2015mining},
+item-level dependencies in Mizar \citep{alama2011mizar}, metrics for proof
+developments \citep{aspinall2016metrics}, and the dependency network of
+Mathlib, in which about half of the declaration-level edges cross namespaces
+\citep{li2026network}. For informal mathematics, \citet{cerinsek2015network}
+map the field through MSC codes in zbMATH, and classifiers, including general
+LLMs, assign MSC codes to papers \citep{schubotz2020automsc,ion2024llmmsc}.
+We found area labels on formal mathematics only for whole problems or
+libraries: MSC-180 picks
+benchmark problems by MSC branch \citep{li2025msc180}, FormalMATH sorts its
+problems into domains with an LLM \citep{yu2025formalmath}, and Lean Census
+compares AI-written Lean libraries with Mathlib's top-level areas
+\citep{asher2026census}. These works label or connect whole statements,
+problems and libraries. We label every step of a proof and study the order of
+the labels.
 
-\paragraph{LLMs as judges.}
-Using an LLM to label or grade outputs is now common, and its biases, such
-as position and verbosity effects, are documented \citep{zheng2023judging}.
-Because no Lean source carries area labels, we use two judges of different
-sizes from one model family, check them on statements whose area the
-benchmark authors of miniF2F, PutnamBench and ProofNet recorded
-\citep{zheng2022minif2f,tsoukalas2024putnambench,azerbayev2023proofnet}, and add judges from other
-families to expose biases the two may share.
+\paragraph{Runs, segmentation and local coherence.}
+Whether labels come in runs is an old question. The runs test counts them against
+random order \citep{wald1940test}, text segmentation places topic boundaries
+where similarity between neighbouring blocks dips \citep{hearst1997texttiling}
+and scores boundaries by whether positions $k$ apart share a segment
+\citep{beeferman1999statistical,pevzner2002critique}, and entity-grid models
+test coherence against shuffled sentence orders \citep{barzilay2008modeling}.
+Psychologists score clusters and switches in verbal-fluency lists the same way
+\citep{troyer1997clustering,hills2012optimal}. A confound runs through this
+literature: neighbouring units look alike, so similarity alone produces
+runs. Source code is more repetitive than natural language, and much of the
+repetition is local \citep{hindle2012naturalness,tu2014localness}. A shuffle therefore overstates
+coherence, which is why our main statistic compares adjacent steps with
+equally similar steps further apart in the same proof
+(Section~\ref{sec:coherence-def}).
+
+\paragraph{LLMs as judges and inference from their labels.}
+LLMs now annotate text at scale \citep{gilardi2023chatgpt,ziems2024can}, and
+their known failures as judges include position bias, preference for their
+own outputs, and agreement with humans that varies by task
+\citep{zheng2023judging,wang2024large,panickssery2024llm,bavaresco2025llms}.
+Panels of judges from several model families reduce one family's bias
+\citep{verga2024replacing}, which motivates our judges from three other
+families, and we report chance-corrected agreement
+\citep{cohen1960coefficient,fleiss1971measuring}. Prediction-powered
+inference and design-based supervised learning turn model labels plus a small
+gold sample into valid intervals for population quantities
+\citep{angelopoulos2023prediction,egami2023using}. They need gold labels drawn
+from the same population as the model labels. Our gold set checks benchmark
+statements, not steps inside library proofs (Section~\ref{sec:method}), so it
+cannot anchor such a correction; a sample of expert-labelled steps would.
+Further related work, including Markov state models, is in
+Appendix~\ref{app:related}.

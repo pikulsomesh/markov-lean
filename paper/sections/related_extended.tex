@@ -1,0 +1,109 @@
+\section{Further related work}
+\label{app:related}
+% Appendix companion to sections/related.tex. Every key is in related_work.bib.
+% Written to skills/research-paper-writing; no em dashes. About 700 words.
+
+\paragraph{Earlier and concurrent provers.}
+Before LeanDojo, learned provers chose tactics in HOL4 with Monte Carlo tree
+search \citep{gauthier2021tactictoe}, in HOL Light through the HOList
+environment \citep{bansal2019holist}, and in Lean by co-training on data mined
+from proof terms \citep{han2022pact}. Expert iteration over a curriculum of
+formal statements \citep{polu2023curriculum}, calls to Sledgehammer from a
+language model \citep{jiang2022thor} and informal sketches closed by automated
+provers \citep{jiang2023dsp} followed. Lean-STaR writes an informal thought
+before each tactic \citep{lin2025leanstar}, and Lean Copilot brings tactic
+suggestion and premise selection into the Lean editor
+\citep{song2025leancopilot}. Whole-proof provers train on autoformalized
+competition problems \citep{xin2024deepseekprover,lin2025goedelprover}, write
+long informal reasoning before the proof \citep{wang2025kiminaprover}, or learn
+from their own attempts \citep{chen2025seedprover15}. LeanAgent orders
+theorems by difficulty for lifelong learning across repositories
+\citep{kumarappan2025leanagent}. \citet{li2024survey}
+survey the field. These works report solve rates; none labels the area of a
+step.
+
+\paragraph{Premise retrieval and proof-step data.}
+HolStep released proof steps from HOL Light labelled by whether they were used
+\citep{kaliszyk2017holstep}, and graph encodings of higher-order formulas
+improved premise selection on HOList \citep{paliwal2020graph}. For Lean 4,
+recent retrievers rank premises by the similarity of expression trees without
+training \citep{wang2025treepremise} or by contrastively trained embeddings of
+proof states \citep{tao2025premiseretrieval}. CoqGym collects tactic-level data
+from 123 Coq projects \citep{yang2019learning}. Our step labels add an area to
+each goal of this kind of data.
+
+\paragraph{Autoformalization and labelled formal corpora.}
+Autoformalization translates informal statements into formal ones
+\citep{szegedy2020promising,wu2022autoformalization}. Its benchmarks and
+corpora record a source or subject per problem
+\citep{zheng2022minif2f,azerbayev2023proofnet,ying2024leanworkbook,tsoukalas2024putnambench},
+and Herald pairs Mathlib statements with LLM-written natural-language
+descriptions \citep{gao2025herald}. Our gold set uses the subjects recorded by the
+miniF2F, PutnamBench and ProofNet authors.
+
+\paragraph{Formal libraries as organized knowledge.}
+ML4PG clusters Coq proofs by statistical proof patterns
+\citep{heras2014recycling}, and REPLica records how experts write and repair
+Coq proofs over time \citep{ringer2020replica}, which studies the process of
+proving rather than its result. Six proof-assistant libraries have been
+exported to a common format for cross-library knowledge management
+\citep{kohlhase2021exporting}, and \citet{carette2021bigmath} argue that large
+bodies of mathematics need explicit organization beyond inference. For informal
+mathematics, network studies map the linked content of Wikipedia, MathWorld
+and the DLMF \citep{gonzaga2014network} and follow how concept networks grow
+as a textbook proceeds \citep{christianson2020semantic}. The last is the
+closest informal analogue to our question, since it studies order inside one
+document.
+
+\paragraph{Movement between fields.}
+Scientometrics measures how far work reaches across fields. Diversity indices
+combine the number of fields, their balance and how different they are
+\citep{stirling2007diversity}, and integration scores over subject categories
+track interdisciplinarity over time \citep{porter2009interdisciplinary}. These
+measures summarize the set of fields a paper draws on. Our switch statistics
+concern the order in which one proof visits them.
+
+\paragraph{Segmentation, cohesion and persistent states.}
+Cohesion theory explains why neighbouring units of text resemble each other
+\citep{halliday1976cohesion}, and lexical chains computed from a thesaurus
+follow the structure of a text \citep{morris1991lexical}. Segmenters build on
+this, from similarity-matrix ranking \citep{choi2000advances} and lexical chains
+in meeting transcripts \citep{galley2003discourse} to Bayesian segment models
+\citep{eisenstein2008bayesian}, tiling over topic labels rather than words
+\citep{riedl2012topictiling}, and supervised neural segmentation
+\citep{koshorek2018text}. Tiling over topic labels is the closest in design to
+ours, since it reads runs from per-unit labels. Window metrics for segmentation
+have known biases, and boundary edit distance was proposed to correct them
+\citep{fournier2013evaluating}. On the modelling side, hidden topic Markov
+models give each sentence its predecessor's topic unless a switch fires
+\citep{gruber2007hidden}, and the sticky HDP-HMM adds a self-transition bias
+because a plain hidden Markov model switches states too often
+\citep{fox2011sticky}. Both models build persistence in; our statistics
+measure it.
+
+\paragraph{Judges, agreement and corrected inference.}
+Early studies found LLM ratings close to expert ratings
+\citep{chiang2023can}; later ones show that percent agreement can hide
+disagreement that $\kappa$ reveals \citep{thakur2025judging}, and
+\citet{gu2024survey} survey the area. Verbal bands for $\kappa$ are conventional
+\citep{landis1977measurement}; we report the values themselves. When several imperfect raters label the
+same items, their confusion matrices and the true labels can be estimated
+jointly without gold labels \citep{dawid1979maximum}, an alternative to the
+consensus rule we use. For population estimates, PPI++ tunes how much weight
+the model labels receive \citep{angelopoulos2023ppiplusplus}, cross-prediction
+allows a predictor trained on the gold data \citep{zrnic2024cross}, stratified
+PPI helps when label quality varies across strata such as areas
+\citep{fisch2024stratified}, and confidence-driven sampling sends the items a
+model is unsure of to human annotators \citep{gligoric2025unconfident}.
+\citet{boyeau2025autoeval} apply PPI to model evaluation, and
+\citet{ludwig2024econometric} show that variables measured by LLMs need
+validation data to avoid biased downstream estimates. A step-level gold sample
+from Mathlib would let these methods correct our prevalence and switch-rate
+estimates.
+
+\paragraph{Markov state models.}
+MSMs summarize long molecular simulations as jumps between discrete states and
+are validated by implied-timescale convergence and the Chapman--Kolmogorov
+test \citep{prinz2011markov,husic2018markov}. PCCA+ groups states into
+metastable sets with soft memberships \citep{deuflhard2005pcca,roblitz2013fuzzy}.
+We use the deeptime implementation \citep{hoffmann2022deeptime} (Appendix~\ref{app:msm}).
