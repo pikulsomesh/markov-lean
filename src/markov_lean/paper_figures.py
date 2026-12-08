@@ -17,8 +17,8 @@ Figures (``python -m markov_lean.paper_figures all --out paper/figures``):
   matched; (B) from the raw ratio to the matched and calibrated ones, then labellers that see no proof context;
   (C) sensitivity of the matched ratio (matching cells, one judge, proof length).
 * ``fig_projects`` (main text).  Research formalizations under every judge: (A) switch ratio against the
-  shuffle, (B) the within-proof matched ratio, (C) the length-adjusted AI − human and RH contrasts with the
-  ±0.05 band.  Needs each judge's ``ai_cases`` run folder (on the Mac); the cloud can render a preview from a
+  shuffle, (B) the within-proof matched ratio, (C) the length-adjusted AI − human and RH contrasts with
+  95% intervals.  Needs each judge's ``ai_cases`` run folder (on the Mac); the cloud can render a preview from a
   ``REPORT.md``.
 * ``fig_area_matrix`` (appendix).  The full area-to-area move counts behind Figure 1C and D, every area with at
   least ``min_steps`` labelled steps, log colour scale.
@@ -728,7 +728,7 @@ def fig_projects(rows: pd.DataFrame, diffs: pd.DataFrame):
         return fig.add_axes([x / W, y / H, w / W, h / H])
 
     top = 2.2
-    axes = [box(1.0, 0.42, 1.75, top - 0.42), box(2.9, 0.42, 1.5, top - 0.42), box(4.95, 0.42, 1.52, top - 0.42)]
+    axes = [box(1.0, 0.42, 1.75, top - 0.42), box(2.9, 0.42, 1.5, top - 0.42), box(5.15, 0.42, 1.38, top - 0.42)]
     for ax, col, xlabel, lim in ((axes[0], "ratio", "Switch ratio (against shuffle)", (0.58, 1.04)),
                                  (axes[1], "rho", "Matched ratio", (0.58, 1.1))):
         for j in judges:
@@ -761,7 +761,6 @@ def fig_projects(rows: pd.DataFrame, diffs: pd.DataFrame):
     contrasts = [c for c in ("AI − human", "RH − human", "RH − AI") if c in set(diffs["contrast"])]
     yc = {c: -i for i, c in enumerate(contrasts)}
     offc = {j: (i - (nj - 1) / 2) * 0.18 for i, j in enumerate(judges)}
-    ax.axvspan(-0.05, 0.05, color=style.COLORS["gray_bg"], zorder=0, lw=0)
     for r in diffs.itertuples():
         if r.contrast not in yc:
             continue
@@ -772,20 +771,18 @@ def fig_projects(rows: pd.DataFrame, diffs: pd.DataFrame):
         ax.plot([r.diff], [yy], marker=mk, color=c, ms=4.2, ls="", mec="white", mew=0.4)
     ax.axvline(0.0, **style.REFERENCE_LINE)
     ax.set_yticks(list(yc.values()), list(yc))
-    ax.set_ylim(-max(len(contrasts), 2) + 0.4, 0.75)
-    ax.text(0.0, 0.62, "±0.05", ha="center", va="center", color=style.COLORS["gray_dark"],
-            bbox={"boxstyle": "square,pad=0.15", "fc": style.COLORS["gray_bg"], "ec": "none"})
+    ax.set_ylim(-max(len(contrasts), 2) + 0.4, 0.6)
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
     hi = float(np.nanmax(np.abs(diffs[["lo", "hi"]].to_numpy()))) if len(diffs) else 0.1
     lim = max(0.1, np.ceil(hi * 20) / 20 + 0.01)
     ax.set_xlim(-lim, lim)
-    ax.set_xlabel("Difference, length-adjusted")
+    ax.set_xlabel("Length-adjusted gap")
     handles = [Line2D([], [], marker=JUDGE_STYLE.get(j, ("k", "o"))[1], color=JUDGE_STYLE.get(j, ("k", "o"))[0],
                       ls="-", lw=1.0, ms=4.2) for j in judges]
     fig.legend(handles, [f"{j} judge" for j in judges], loc="upper left", bbox_to_anchor=(1.0 / W, 1.0),
                ncol=len(judges), frameon=False, handlelength=1.4, columnspacing=1.2, borderaxespad=0.1)
-    for xx, letter in ((0.0, "A"), (2.82, "B"), (4.3, "C")):
+    for xx, letter in ((0.0, "A"), (2.82, "B"), (4.48, "C")):
         fig.text(xx / W, (top + 0.12) / H, letter, fontweight="bold", fontsize=style.LETTER_PT, va="bottom")
     fig.meta = {"rows": rows.to_dict("records"), "diffs": diffs.to_dict("records")}
     return fig
