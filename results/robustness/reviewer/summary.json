@@ -1,0 +1,811 @@
+{
+ "seed": 0,
+ "n_boot": 2000,
+ "missing": [
+  "The shuffled-order control (D3) and every judge on the gold set (C3-C5) need the Mac's `results/context_control/` and `results/gold/`: see `markov_lean.judge_checks` (`results/judge_checks/`). The RH analysed-vs-missing comparison (F7) and the AI vs human leave-one-project-out need the case labels: see `markov_lean.case_checks` (`results/case_checks/`)."
+ ],
+ "inputs": "Inputs: `data/pilot3/judge_labels.parquet`, `data/pilot3/sample_steps.parquet`, `data/leandojo`. 128559 steps of 8423 pilot proofs. 2000 bootstrap resamples, seed 0. Matched ratios use the headline spec (consensus, all3 cells, adjacent = lag 1, far = lags 3-10). No API call.",
+ "prevalence": {
+  "variants": [
+   {
+    "variant": "agreed steps (paper)",
+    "proofs": 7781,
+    "prevalence": 0.35869425523711607,
+    "ci_proofs": [
+     0.3487983549672279,
+     0.3696215139442231
+    ],
+    "ci_files": [
+     0.3408653452765437,
+     0.3776326329454973
+    ]
+   },
+   {
+    "variant": "new area lasts 2+ labelled steps",
+    "proofs": 7781,
+    "prevalence": 0.30613031743991775,
+    "ci_proofs": [
+     0.2959773807993831,
+     0.31692905796170157
+    ],
+    "ci_files": [
+     0.28943226020750057,
+     0.32318690153608876
+    ]
+   },
+   {
+    "variant": "new area lasts 3+ labelled steps",
+    "proofs": 7781,
+    "prevalence": 0.23698753373602366,
+    "ci_proofs": [
+     0.2273486698367819,
+     0.24637257421925202
+    ],
+    "ci_files": [
+     0.2230306772570818,
+     0.251846188776551
+    ]
+   },
+   {
+    "variant": "ten most-confused pairs do not count",
+    "proofs": 7781,
+    "prevalence": 0.28826628967998974,
+    "ci_proofs": [
+     0.27862742578074795,
+     0.29855095746048066
+    ],
+    "ci_files": [
+     0.2703918167692825,
+     0.30670192336415897
+    ]
+   },
+   {
+    "variant": "six coarse groups",
+    "proofs": 7781,
+    "prevalence": 0.22644904253951934,
+    "ci_proofs": [
+     0.21757807479758387,
+     0.23583408302274772
+    ],
+    "ci_files": [
+     0.2108381437037824,
+     0.2415595717857457
+    ]
+   },
+   {
+    "variant": "confused pairs excluded and new area 2+",
+    "proofs": 7781,
+    "prevalence": 0.2500963886389924,
+    "ci_proofs": [
+     0.24097159748104358,
+     0.25960673435291093
+    ],
+    "ci_files": [
+     0.23371191894068097,
+     0.2662700422787246
+    ]
+   },
+   {
+    "variant": "coarse groups and new area 2+",
+    "proofs": 7781,
+    "prevalence": 0.19277727798483485,
+    "ci_proofs": [
+     0.1841665595681789,
+     0.2013879964014908
+    ],
+    "ci_files": [
+     0.17827421935954166,
+     0.20657339920504134
+    ]
+   }
+  ],
+  "by_length": [
+   {
+    "tactic_length": "8-11",
+    "proofs": 3669,
+    "prevalence": 0.264649768329245,
+    "share_of_labelled_proofs": 0.4715332219509061,
+    "share_of_all_8plus_proofs": 0.4845067078238157
+   },
+   {
+    "tactic_length": "12-15",
+    "proofs": 1661,
+    "prevalence": 0.3437688139674895,
+    "share_of_labelled_proofs": 0.2134687058218738,
+    "share_of_all_8plus_proofs": 0.21180102101389053
+   },
+   {
+    "tactic_length": "16-23",
+    "proofs": 1430,
+    "prevalence": 0.45664335664335665,
+    "share_of_labelled_proofs": 0.18378100501220923,
+    "share_of_all_8plus_proofs": 0.1782025406624718
+   },
+   {
+    "tactic_length": "24-31",
+    "proofs": 511,
+    "prevalence": 0.547945205479452,
+    "share_of_labelled_proofs": 0.06567279270016707,
+    "share_of_all_8plus_proofs": 0.06351656179508489
+   },
+   {
+    "tactic_length": "32-48",
+    "proofs": 343,
+    "prevalence": 0.60932944606414,
+    "share_of_labelled_proofs": 0.04408173756586557,
+    "share_of_all_8plus_proofs": 0.041790335984803514
+   },
+   {
+    "tactic_length": "49+",
+    "proofs": 167,
+    "prevalence": 0.6407185628742516,
+    "share_of_labelled_proofs": 0.02146253694897828,
+    "share_of_all_8plus_proofs": 0.020182832719933517
+   }
+  ],
+  "reweighted_8plus": {
+   "prevalence": 0.3556093734567298,
+   "ci_proofs": [
+    0.3457237996583524,
+    0.36573593910022634
+   ],
+   "ci_files": [
+    0.33866537093746496,
+    0.37345575547510745
+   ]
+  },
+  "all_training_proofs": {
+   "multi_step_proofs": 40045,
+   "proofs_2_to_7_steps": 31342,
+   "lower_bound_short_never_switch": 0.07795520297986318,
+   "extrapolated": 0.16358687766174407,
+   "extrapolated_ci_proofs": [
+    0.15149704665116678,
+    0.17472502473433052
+   ],
+   "predicted_by_length_2_to_7": [
+    0.0678357990291445,
+    0.10048301919382333,
+    0.1314945670238776,
+    0.16084417622776165,
+    0.18858075095015436,
+    0.2147830628040521
+   ],
+   "logit_slope_per_log_length": 1.0569336935140685
+  }
+ },
+ "seconds": 491.6590967178345,
+ "cut_sampled": {
+  "share_steps_over_1500_chars": 0.018396222745976555,
+  "share_labelled_steps_over_1500_chars": 0.014408684686660452,
+  "share_proofs_sampled": 0.020182832719933517,
+  "share_labelled_steps_in_sampled_proofs": 0.06317232304402653,
+  "ratios": [
+   {
+    "variant": "all (headline)",
+    "ratio": 0.8965773756456749,
+    "n_adjacent": 83269,
+    "n_adjacent_matched": 37075,
+    "coverage": 0.44524372815813806,
+    "n_proofs": 6578,
+    "adjacent_rate": 0.12879298718813217,
+    "far_rate": 0.1436496064775014,
+    "mh_z": -9.166133302049401,
+    "lo": 0.8739026381478291,
+    "hi": 0.9192729848552399
+   },
+   {
+    "variant": "without states over 1,500 chars",
+    "ratio": 0.893310783551101,
+    "n_adjacent": 81964,
+    "n_adjacent_matched": 36166,
+    "coverage": 0.44124249670587085,
+    "n_proofs": 6537,
+    "adjacent_rate": 0.1287120499917049,
+    "far_rate": 0.14408428999373213,
+    "mh_z": -9.091048344337722,
+    "lo": 0.870561395666821,
+    "hi": 0.9174075174446598
+   },
+   {
+    "variant": "without sampled (49+ step) proofs",
+    "ratio": 0.8942665618550751,
+    "n_adjacent": 77676,
+    "n_adjacent_matched": 33562,
+    "coverage": 0.43207683196869046,
+    "n_proofs": 6405,
+    "adjacent_rate": 0.12344317978666348,
+    "far_rate": 0.13803846084839824,
+    "mh_z": -8.53663316208632,
+    "lo": 0.8699844318493822,
+    "hi": 0.919457350553973
+   },
+   {
+    "variant": "adjacent = consecutive tactics",
+    "ratio": 0.8203046020635796,
+    "n_adjacent": 72128,
+    "n_adjacent_matched": 30996,
+    "coverage": 0.4297360248447205,
+    "n_proofs": 6127,
+    "adjacent_rate": 0.09310878823073945,
+    "far_rate": 0.11350513942810092,
+    "mh_z": -13.203535260909304,
+    "lo": 0.7916639643989968,
+    "hi": 0.847701894727966
+   },
+   {
+    "variant": "all three",
+    "ratio": 0.819042183951907,
+    "n_adjacent": 67989,
+    "n_adjacent_matched": 28632,
+    "coverage": 0.42112694700613335,
+    "n_proofs": 5974,
+    "adjacent_rate": 0.09206482257613859,
+    "far_rate": 0.11240547114670286,
+    "mh_z": -12.460139929098867,
+    "lo": 0.7896194624036288,
+    "hi": 0.8484307632855091
+   }
+  ]
+ },
+ "matched_vs_dropped": [
+  {
+   "feature": "raw ratio (switch share / shuffle expectation)",
+   "matched": 0.7811983074045291,
+   "dropped": 0.5546485464353814,
+   "standardised_difference": null
+  },
+  {
+   "feature": "pairs",
+   "matched": 37075.0,
+   "dropped": 46194.0,
+   "standardised_difference": null
+  },
+  {
+   "feature": "switch (raw)",
+   "matched": 0.12879298718813217,
+   "dropped": 0.092955795124908,
+   "standardised_difference": 0.11432604682629104
+  },
+  {
+   "feature": "labelled length",
+   "matched": 19.319460552933243,
+   "dropped": 14.677901892020609,
+   "standardised_difference": 0.47188691464167937
+  },
+  {
+   "feature": "log labelled length",
+   "matched": 2.815269783639566,
+   "dropped": 2.5275046276898125,
+   "standardised_difference": 0.523533886174041
+  },
+  {
+   "feature": "relative position",
+   "matched": 0.4740332896249498,
+   "dropped": 0.4366198161483091,
+   "standardised_difference": 0.13001210592726814
+  },
+  {
+   "feature": "goal-target Jaccard",
+   "matched": 0.494562029838562,
+   "dropped": 0.670411229133606,
+   "standardised_difference": -0.5542677640914917
+  },
+  {
+   "feature": "identical target",
+   "matched": 0.19093728927848955,
+   "dropped": 0.32185998181582026,
+   "standardised_difference": -0.3032656431531445
+  },
+  {
+   "feature": "full-state cosine distance",
+   "matched": 0.1562830537613875,
+   "dropped": 0.08271773700637373,
+   "standardised_difference": 0.4652688269810665
+  },
+  {
+   "feature": "target cosine distance",
+   "matched": 0.5101366903489646,
+   "dropped": 0.33135229740921235,
+   "standardised_difference": 0.4236171633265665
+  },
+  {
+   "feature": "structural tactic between",
+   "matched": 0.4551314902225219,
+   "dropped": 0.5267567216521626,
+   "standardised_difference": -0.14364301617196515
+  },
+  {
+   "feature": "goal count changes",
+   "matched": 0.0173701955495617,
+   "dropped": 0.015001948304974672,
+   "standardised_difference": 0.0187680410845874
+  },
+  {
+   "feature": "state over 1,500 chars",
+   "matched": 0.02098449089683075,
+   "dropped": 0.009914707537775468,
+   "standardised_difference": 0.08984611760039081
+  },
+  {
+   "feature": "tactic other",
+   "matched": 0.23422791638570464,
+   "dropped": 0.22288608910248084,
+   "standardised_difference": 0.027013039430034337
+  },
+  {
+   "feature": "tactic rw",
+   "matched": 0.14748482805124746,
+   "dropped": 0.1853487465904663,
+   "standardised_difference": -0.10179214908481873
+  },
+  {
+   "feature": "tactic have",
+   "matched": 0.06921105866486851,
+   "dropped": 0.13616486989652335,
+   "standardised_difference": -0.22192235866506677
+  },
+  {
+   "feature": "tactic exact",
+   "matched": 0.13931220498988536,
+   "dropped": 0.054227821795038315,
+   "standardised_difference": 0.2908196716964442
+  },
+  {
+   "feature": "tactic simp",
+   "matched": 0.09861092380310182,
+   "dropped": 0.06853703944235182,
+   "standardised_difference": 0.10882966459640912
+  },
+  {
+   "feature": "tactic refine",
+   "matched": 0.06597437626432906,
+   "dropped": 0.08085465644888946,
+   "standardised_difference": -0.05707608403557341
+  },
+  {
+   "feature": "tactic apply",
+   "matched": 0.05235333782872555,
+   "dropped": 0.04316577910551154,
+   "standardised_difference": 0.04309207912920844
+  },
+  {
+   "feature": "tactic intro",
+   "matched": 0.03563047875927175,
+   "dropped": 0.05483396112049184,
+   "standardised_difference": -0.09250628076928881
+  },
+  {
+   "feature": "area 28",
+   "matched": 0.12720161834120028,
+   "dropped": 0.12060007793219898,
+   "standardised_difference": 0.020037951105294587
+  },
+  {
+   "feature": "area 13",
+   "matched": 0.09720836142953472,
+   "dropped": 0.10191799800839936,
+   "standardised_difference": -0.015729858855539666
+  },
+  {
+   "feature": "area 26",
+   "matched": 0.10387053270397842,
+   "dropped": 0.08076806511668182,
+   "standardised_difference": 0.07987145832423098
+  },
+  {
+   "feature": "area 18",
+   "matched": 0.0821577882670263,
+   "dropped": 0.0871325280339438,
+   "standardised_difference": -0.01787277161702694
+  },
+  {
+   "feature": "area 11",
+   "matched": 0.09062710721510452,
+   "dropped": 0.07955578646577477,
+   "standardised_difference": 0.03968744355791998
+  },
+  {
+   "feature": "area 54",
+   "matched": 0.07347269049224545,
+   "dropped": 0.08968697233406936,
+   "standardised_difference": -0.05926198313751966
+  },
+  {
+   "feature": "folder Analysis",
+   "matched": 0.1331625084288604,
+   "dropped": 0.1386760185305451,
+   "standardised_difference": -0.0160888335432086
+  },
+  {
+   "feature": "folder MeasureTheory",
+   "matched": 0.13300067430883344,
+   "dropped": 0.12287310040264969,
+   "standardised_difference": 0.030323790348822433
+  },
+  {
+   "feature": "folder RingTheory",
+   "matched": 0.08879298718813217,
+   "dropped": 0.09438455210633416,
+   "standardised_difference": -0.019386143042086197
+  },
+  {
+   "feature": "folder Data",
+   "matched": 0.07045178691840863,
+   "dropped": 0.08007533445902065,
+   "standardised_difference": -0.03648430514638147
+  },
+  {
+   "feature": "folder Algebra",
+   "matched": 0.07598111935266352,
+   "dropped": 0.07487985452656189,
+   "standardised_difference": 0.004170128831791474
+  }
+ ],
+ "disagreement": {
+  "disagreement_step_share": 0.2731670771266209,
+  "gaps_with_disagreement_given_switch": 0.3429264527511302,
+  "ci_switch": [
+   0.3319804170622303,
+   0.35360395003767175
+  ],
+  "gaps_with_disagreement_given_stay": 0.0872911051212938,
+  "ci_stay": [
+   0.08453741209782442,
+   0.09003777073952915
+  ],
+  "haiku_switch_rate_touching_disagreement": 0.41601328290748085,
+  "haiku_switch_rate_agreed_pairs": 0.08087456909421568,
+  "haiku_share_pairs_touching_disagreement": 0.37048681714881326,
+  "haiku_share_of_switches_touching_disagreement": 0.7516979874161424,
+  "haiku_rho_wp_all_pairs": {
+   "ratio": 0.846302891144406,
+   "n_adjacent": 117046,
+   "n_adjacent_matched": 57031,
+   "coverage": 0.4872528749380585,
+   "n_proofs": 8133,
+   "adjacent_rate": 0.2280514106363206,
+   "far_rate": 0.2694678383148851,
+   "mh_z": -23.309773219700247,
+   "lo": 0.832438445672769,
+   "hi": 0.8600754130789998
+  },
+  "haiku_rho_wp_both_steps_agreed": {
+   "ratio": 0.8136232998531779,
+   "n_adjacent": 73682,
+   "n_adjacent_matched": 32238,
+   "coverage": 0.4375288401509188,
+   "n_proofs": 6276,
+   "adjacent_rate": 0.09566350269867858,
+   "far_rate": 0.11757714253751275,
+   "mh_z": -13.95714482285131,
+   "lo": 0.7866187363538556,
+   "hi": 0.8426188945349002
+  },
+  "haiku_rho_wp_touching_a_disagreement": {
+   "ratio": 0.8955864124292781,
+   "n_adjacent": 43364,
+   "n_adjacent_matched": 19139,
+   "coverage": 0.44135688589613503,
+   "n_proofs": 4505,
+   "adjacent_rate": 0.41966664925022207,
+   "far_rate": 0.4685942567081565,
+   "mh_z": -15.023480244777373,
+   "lo": 0.8808003939050587,
+   "hi": 0.9113521328635524
+  },
+  "sonnet_switch_rate_touching_disagreement": 0.34796144267134027,
+  "sonnet_switch_rate_agreed_pairs": 0.08087347149274596,
+  "sonnet_share_pairs_touching_disagreement": 0.3704836518663443,
+  "sonnet_share_of_switches_touching_disagreement": 0.7168852147472444,
+  "sonnet_rho_wp_all_pairs": {
+   "ratio": 0.8654034951821378,
+   "n_adjacent": 117047,
+   "n_adjacent_matched": 57031,
+   "coverage": 0.4872487120558408,
+   "n_proofs": 8133,
+   "adjacent_rate": 0.20923708158720697,
+   "far_rate": 0.2417797972299265,
+   "mh_z": -18.833059020354288,
+   "lo": 0.8503023785781052,
+   "hi": 0.8809023222932761
+  },
+  "sonnet_rho_wp_both_steps_agreed": {
+   "ratio": 0.8136330987158489,
+   "n_adjacent": 73683,
+   "n_adjacent_matched": 32237,
+   "coverage": 0.43750933051042984,
+   "n_proofs": 6276,
+   "adjacent_rate": 0.09563544994881658,
+   "far_rate": 0.11754124813722218,
+   "mh_z": -13.95436469137495,
+   "lo": 0.7866100121442592,
+   "hi": 0.842835330116819
+  },
+  "sonnet_rho_wp_touching_a_disagreement": {
+   "ratio": 0.9201095758417177,
+   "n_adjacent": 43364,
+   "n_adjacent_matched": 19139,
+   "coverage": 0.44135688589613503,
+   "n_proofs": 4505,
+   "adjacent_rate": 0.3823606249020325,
+   "far_rate": 0.4155598799765217,
+   "mh_z": -9.700926595450735,
+   "lo": 0.9038109822613979,
+   "hi": 0.936720426264095
+  }
+ },
+ "clustered": [
+  {
+   "resample": "proof",
+   "clusters": 7781,
+   "judges": 0.8965773756456749,
+   "judges_ci": [
+    0.8740282482624353,
+    0.9196038736029216
+   ],
+   "classifier": 0.9565938458742814,
+   "classifier_ci": [
+    0.9247280627435356,
+    0.9893624090332713
+   ],
+   "calibrated": 0.9372602379918571,
+   "calibrated_ci": [
+    0.8982080609026412,
+    0.9776326376645219
+   ],
+   "calibrated_share_ge_1": 0.0015
+  },
+  {
+   "resample": "file",
+   "clusters": 2116,
+   "judges": 0.8965773756456749,
+   "judges_ci": [
+    0.8732229178685883,
+    0.9216936880662313
+   ],
+   "classifier": 0.9565938458742814,
+   "classifier_ci": [
+    0.9253625850975721,
+    0.9900425677732407
+   ],
+   "calibrated": 0.9372602379918571,
+   "calibrated_ci": [
+    0.8987523083192626,
+    0.9796993343356737
+   ],
+   "calibrated_share_ge_1": 0.0015
+  },
+  {
+   "resample": "namespace",
+   "clusters": 2387,
+   "judges": 0.8965773756456749,
+   "judges_ci": [
+    0.8738434229449069,
+    0.9188496647843148
+   ],
+   "classifier": 0.9565938458742814,
+   "classifier_ci": [
+    0.9252810891260964,
+    0.9882197738127838
+   ],
+   "calibrated": 0.9372602379918571,
+   "calibrated_ci": [
+    0.9003774687027815,
+    0.9729417360283494
+   ],
+   "calibrated_share_ge_1": 0.0005
+  },
+  {
+   "resample": "folder",
+   "clusters": 30,
+   "judges": 0.8965773756456749,
+   "judges_ci": [
+    0.8631418707613125,
+    0.9274743379764743
+   ],
+   "classifier": 0.9565938458742814,
+   "classifier_ci": [
+    0.912776938838184,
+    0.9949999603880241
+   ],
+   "calibrated": 0.9372602379918571,
+   "calibrated_ci": [
+    0.8887679727431321,
+    0.9780825659419478
+   ],
+   "calibrated_share_ge_1": 0.0015
+  }
+ ],
+ "judge_free": {
+  "state": {
+   "coverage": {
+    "scope": "state",
+    "index_names": 61540,
+    "names_seen": 1409932,
+    "names_resolved": 382156,
+    "tiers": {
+     "own_namespace": 321193,
+     "namespace_majority": 37304,
+     "suffix": 22893,
+     "exact": 307,
+     "namespace_open": 459
+    },
+    "steps_labelled": 0.8564550128734667
+   },
+   "steps_both": 79007,
+   "agreement_with_consensus": 0.6076423608034731,
+   "kappa_with_consensus": 0.5782205490634342,
+   "agreement_with_haiku": 0.5051765826152711,
+   "agreement_with_sonnet": 0.5476577232584626,
+   "calibrated_judges_over_constant": {
+    "ratio": 0.932864054552587,
+    "ci": [
+     0.871598943545636,
+     0.9973611023501018
+    ],
+    "share_ge_1": 0.022
+   },
+   "constant_all_steps": {
+    "proofs": 7304,
+    "matched": {
+     "ratio": 0.9688280737544268,
+     "n_adjacent": 102722,
+     "n_adjacent_matched": 50481,
+     "coverage": 0.4914331886061408,
+     "n_proofs": 6856,
+     "adjacent_rate": 0.024979695330916582,
+     "far_rate": 0.025783414010820974,
+     "mh_z": -1.8769276976361051,
+     "lo": 0.9205028515739564,
+     "hi": 1.0201801362197809
+    },
+    "raw": {
+     "ratio": 0.49888288580853585,
+     "ci": [
+      0.47818775219121756,
+      0.5180857120214806
+     ]
+    }
+   },
+   "same_steps": {
+    "judges (consensus)": {
+     "matched": {
+      "ratio": 0.8946466480668159,
+      "n_adjacent": 72051,
+      "n_adjacent_matched": 31621,
+      "coverage": 0.438869689525475,
+      "n_proofs": 5613,
+      "adjacent_rate": 0.12943929666993453,
+      "far_rate": 0.14468203390649428,
+      "mh_z": -8.453656067458498,
+      "lo": 0.8683861147183096,
+      "hi": 0.9213098589802496
+     },
+     "raw": {
+      "ratio": 0.7147001108568929,
+      "ci": [
+       0.7020476981189275,
+       0.7268212785058181
+      ]
+     }
+    },
+    "constant provenance": {
+     "matched": {
+      "ratio": 0.9590321801989673,
+      "n_adjacent": 72051,
+      "n_adjacent_matched": 31621,
+      "coverage": 0.438869689525475,
+      "n_proofs": 5613,
+      "adjacent_rate": 0.026058631921824105,
+      "far_rate": 0.02717180138461861,
+      "mh_z": -2.099080779607139,
+      "lo": 0.9031545884329083,
+      "hi": 1.0194667582190733
+     },
+     "raw": {
+      "ratio": 0.5842085633898751,
+      "ci": [
+       0.561201494319929,
+       0.6086095805009235
+      ]
+     }
+    }
+   }
+  },
+  "target": {
+   "coverage": {
+    "scope": "target",
+    "index_names": 61540,
+    "names_seen": 241668,
+    "names_resolved": 40893,
+    "tiers": {
+     "own_namespace": 15861,
+     "suffix": 9723,
+     "namespace_majority": 15069,
+     "namespace_open": 240
+    },
+    "steps_labelled": 0.25187657029068367
+   },
+   "steps_both": 23874,
+   "agreement_with_consensus": 0.527687023540253,
+   "kappa_with_consensus": 0.4907710672395631,
+   "agreement_with_haiku": 0.4434621193053109,
+   "agreement_with_sonnet": 0.48481988359288974,
+   "calibrated_judges_over_constant": {
+    "ratio": 0.9036150817389598,
+    "ci": [
+     0.8234555028738098,
+     0.9824766945686703
+    ],
+    "share_ge_1": 0.01
+   },
+   "constant_all_steps": {
+    "proofs": 4075,
+    "matched": {
+     "ratio": 0.9625237053490797,
+     "n_adjacent": 27572,
+     "n_adjacent_matched": 10197,
+     "coverage": 0.36983171333236614,
+     "n_proofs": 2364,
+     "adjacent_rate": 0.13180347160929684,
+     "far_rate": 0.1369352992314049,
+     "mh_z": -1.6306074135972166,
+     "lo": 0.9252472343824785,
+     "hi": 1.0014036581983072
+    },
+    "raw": {
+     "ratio": 0.6784056533648224,
+     "ci": [
+      0.6609739403222141,
+      0.6968219303367612
+     ]
+    }
+   },
+   "same_steps": {
+    "judges (consensus)": {
+     "matched": {
+      "ratio": 0.8945276644228974,
+      "n_adjacent": 19574,
+      "n_adjacent_matched": 6307,
+      "coverage": 0.3222131398794319,
+      "n_proofs": 1741,
+      "adjacent_rate": 0.09560805454257175,
+      "far_rate": 0.10688104833991141,
+      "mh_z": -3.8658498298609563,
+      "lo": 0.8258135605149302,
+      "hi": 0.960483314659815
+     },
+     "raw": {
+      "ratio": 0.8204013813613373,
+      "ci": [
+       0.7980114514047904,
+       0.8416538748338576
+      ]
+     }
+    },
+    "constant provenance": {
+     "matched": {
+      "ratio": 0.9899432651139752,
+      "n_adjacent": 19574,
+      "n_adjacent_matched": 6307,
+      "coverage": 0.3222131398794319,
+      "n_proofs": 1741,
+      "adjacent_rate": 0.12811162200729348,
+      "far_rate": 0.1294130951964642,
+      "mh_z": 0.3032829898305521,
+      "lo": 0.9449394437539531,
+      "hi": 1.0340795200276676
+     },
+     "raw": {
+      "ratio": 0.7420306086709276,
+      "ci": [
+       0.7225505547749446,
+       0.761112591945004
+      ]
+     }
+    }
+   }
+  }
+ }
+}
