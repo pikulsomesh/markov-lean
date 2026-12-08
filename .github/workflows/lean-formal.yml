@@ -1,0 +1,46 @@
+name: lean-formal
+
+on:
+  pull_request:
+    paths:
+      - "formal/**"
+      - ".github/workflows/lean-formal.yml"
+  push:
+    branches: [main]
+    paths:
+      - "formal/**"
+      - ".github/workflows/lean-formal.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: formal
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib build cache
+        run: lake exe cache get
+      - name: Build and check every proof
+        run: lake build
+      - name: No sorry and no extra axioms
+        run: |
+          if grep -rn --include=*.lean -w "sorry" ProofAreas ProofAreas.lean; then exit 1; fi
+          cat > /tmp/Axioms.lean <<'LEAN'
+          import ProofAreas
+          #print axioms ProofAreas.shuffleMean_lagStays
+          #print axioms ProofAreas.shuffleMean_switchRate
+          #print axioms ProofAreas.noise_pulls_toward_one
+          #print axioms ProofAreas.null_denominator_mean
+          #print axioms ProofAreas.stayChain_lag_same
+          #print axioms ProofAreas.Certificates.cases_below_shuffle
+          LEAN
+          lake env lean /tmp/Axioms.lean 2>&1 | tee /tmp/axioms.txt
+          if grep -E "sorryAx|ofReduceBool|ofNative" /tmp/axioms.txt; then exit 1; fi
