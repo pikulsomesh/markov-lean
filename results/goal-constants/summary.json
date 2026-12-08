@@ -1,0 +1,2625 @@
+{
+ "inputs": {
+  "decls": "data/goal_constants/decls.parquet",
+  "n_decls": 54999,
+  "pilot_steps": "data/pilot3/sample_steps.parquet",
+  "pilot_labels": "data/pilot3/judge_labels.parquet",
+  "expert": "data/expert/labels.csv (expert-labels branch)",
+  "case_steps": "data/case_labels/data/cases/nim",
+  "case_judges": "data/case_labels/results/ai_vs_human_nim"
+ },
+ "n_boot": 2000,
+ "n_boot_variant": 500,
+ "majority": 0.6,
+ "coverage": {
+  "pilot_steps": 128559,
+  "labelled_share": 0.9317278448027754,
+  "steps_with_any_constant": 0.9932326791589854,
+  "mean_distinct_resolved": 6.571388021572523,
+  "tie_share": 0.1396401652159709,
+  "top_share_median": 0.6666666666666666,
+  "tiers": {
+   "exact": 820022,
+   "notation": 456382,
+   "open": 228175,
+   "field:ambiguous": 194317,
+   "suffix": 171470,
+   "field:suffix": 160609,
+   "none": 141589,
+   "ambiguous": 140652,
+   "field:exact": 14366,
+   "field:none": 8835
+  },
+  "variants": {
+   "main": 0.9317278448027754,
+   "no_inst": 0.9186288007840758,
+   "target": 0.6249037406949338,
+   "glue": 0.9682947129333613,
+   "first": 0.9317278448027754,
+   "idf": 0.9317278448027754,
+   "strict": 0.9086567257057071,
+   "no_overrides": 0.9317511803918823,
+   "drop:Algebra": 0.884924431583942,
+   "drop:Analysis": 0.9269673846249582,
+   "drop:Topology": 0.9111847478589598,
+   "drop:MeasureTheory": 0.9239259795113528,
+   "drop:Order": 0.9163030204030834,
+   "drop:Data": 0.8676327600556942,
+   "drop:CategoryTheory": 0.9217791053135136,
+   "drop:RingTheory": 0.9247971748380122,
+   "drop:LinearAlgebra": 0.9314633747928966,
+   "drop:NumberTheory": 0.9251938798528302,
+   "drop:GroupTheory": 0.9239804292192689,
+   "drop:FieldTheory": 0.9316889521542638,
+   "drop:Probability": 0.9316500595057522,
+   "drop:Combinatorics": 0.9233348112539768,
+   "drop:SetTheory": 0.9179287331108674,
+   "drop:AlgebraicGeometry": 0.9312377974315295,
+   "drop:Geometry": 0.9317278448027754
+  },
+  "area_mix": {
+   "28": 0.14454592509726003,
+   "54": 0.1320732664340218,
+   "18": 0.08067155332186807,
+   "15": 0.07532016496635555,
+   "46": 0.06305621879748209,
+   "13": 0.060518274866006576,
+   "05": 0.05937453039688768,
+   "11": 0.05656108597285068,
+   "12": 0.05343874705715383,
+   "26": 0.04645105274582158,
+   "20": 0.04214322686213288,
+   "03": 0.041099664390309064,
+   "68": 0.025446227312951864,
+   "06": 0.023183783874037835,
+   "16": 0.018258169007029437
+  }
+ },
+ "agreement": {
+  "constants vs consensus": {
+   "n_both": 85591,
+   "n_a": 119782,
+   "n_b": 91195,
+   "agreement": 0.6439812597118856,
+   "kappa": 0.6171897250813514,
+   "agreement_ci": [
+    0.633721975295183,
+    0.654413367175926
+   ]
+  },
+  "constants vs haiku": {
+   "n_both": 116702,
+   "n_a": 119782,
+   "n_b": 125469,
+   "agreement": 0.5320131617281624,
+   "kappa": 0.5004254312239584,
+   "agreement_ci": [
+    0.5226774000683456,
+    0.5411614491164888
+   ]
+  },
+  "constants vs sonnet": {
+   "n_both": 116703,
+   "n_a": 119782,
+   "n_b": 125470,
+   "agreement": 0.582649974722158,
+   "kappa": 0.5535226330536255,
+   "agreement_ci": [
+    0.5741782612316111,
+    0.5918953113284595
+   ]
+  },
+  "haiku vs sonnet": {
+   "n_both": 125469,
+   "n_a": 125469,
+   "n_b": 125470,
+   "agreement": 0.7268329228733791,
+   "kappa": 0.7087913885351459,
+   "agreement_ci": [
+    0.7202141921656139,
+    0.7336386117034027
+   ]
+  },
+  "constants[no_inst] vs consensus": {
+   "n_both": 84433,
+   "n_a": 118098,
+   "n_b": 91195,
+   "agreement": 0.6387313017422098,
+   "kappa": 0.6109754483643234
+  },
+  "constants[target] vs consensus": {
+   "n_both": 59037,
+   "n_a": 80337,
+   "n_b": 91195,
+   "agreement": 0.624167894710097,
+   "kappa": 0.5946974527661683
+  },
+  "constants[glue] vs consensus": {
+   "n_both": 88358,
+   "n_a": 124483,
+   "n_b": 91195,
+   "agreement": 0.618302813553951,
+   "kappa": 0.5912832046288427
+  },
+  "constants[first] vs consensus": {
+   "n_both": 85591,
+   "n_a": 119782,
+   "n_b": 91195,
+   "agreement": 0.6361182834643829,
+   "kappa": 0.6087163882911822
+  },
+  "constants[idf] vs consensus": {
+   "n_both": 85591,
+   "n_a": 119782,
+   "n_b": 91195,
+   "agreement": 0.6451612903225806,
+   "kappa": 0.6187183129320666
+  },
+  "constants[strict] vs consensus": {
+   "n_both": 83401,
+   "n_a": 116816,
+   "n_b": 91195,
+   "agreement": 0.630543998273402,
+   "kappa": 0.6028865505200507
+  },
+  "constants[no_overrides] vs consensus": {
+   "n_both": 85593,
+   "n_a": 119785,
+   "n_b": 91195,
+   "agreement": 0.6430081899220731,
+   "kappa": 0.6160158551745483
+  },
+  "constants[drop:Algebra] vs consensus": {
+   "n_both": 81401,
+   "n_a": 113765,
+   "n_b": 91195,
+   "agreement": 0.6543777103475388,
+   "kappa": 0.625777069201258
+  },
+  "constants[drop:Analysis] vs consensus": {
+   "n_both": 85229,
+   "n_a": 119170,
+   "n_b": 91195,
+   "agreement": 0.6288821879876568,
+   "kappa": 0.6002793206090583
+  },
+  "constants[drop:Topology] vs consensus": {
+   "n_both": 83432,
+   "n_a": 117141,
+   "n_b": 91195,
+   "agreement": 0.6258270208073641,
+   "kappa": 0.5978637447984215
+  },
+  "constants[drop:MeasureTheory] vs consensus": {
+   "n_both": 84750,
+   "n_a": 118779,
+   "n_b": 91195,
+   "agreement": 0.5638938053097345,
+   "kappa": 0.5352725672015094
+  },
+  "constants[drop:Order] vs consensus": {
+   "n_both": 84159,
+   "n_a": 117799,
+   "n_b": 91195,
+   "agreement": 0.6474649175964543,
+   "kappa": 0.6204442470309067
+  },
+  "constants[drop:Data] vs consensus": {
+   "n_both": 80010,
+   "n_a": 111542,
+   "n_b": 91195,
+   "agreement": 0.620172478440195,
+   "kappa": 0.5902032846864526
+  },
+  "constants[drop:CategoryTheory] vs consensus": {
+   "n_both": 84399,
+   "n_a": 118503,
+   "n_b": 91195,
+   "agreement": 0.6188698918233628,
+   "kappa": 0.5904554984523428
+  },
+  "constants[drop:RingTheory] vs consensus": {
+   "n_both": 84922,
+   "n_a": 118891,
+   "n_b": 91195,
+   "agreement": 0.6038364616942606,
+   "kappa": 0.5757251573263036
+  },
+  "constants[drop:LinearAlgebra] vs consensus": {
+   "n_both": 85562,
+   "n_a": 119748,
+   "n_b": 91195,
+   "agreement": 0.6399686776840187,
+   "kappa": 0.6127712393667022
+  },
+  "constants[drop:NumberTheory] vs consensus": {
+   "n_both": 85016,
+   "n_a": 118942,
+   "n_b": 91195,
+   "agreement": 0.6318810576832596,
+   "kappa": 0.6041690575048979
+  },
+  "constants[drop:GroupTheory] vs consensus": {
+   "n_both": 84794,
+   "n_a": 118786,
+   "n_b": 91195,
+   "agreement": 0.6368964785244239,
+   "kappa": 0.6092708828115401
+  },
+  "constants[drop:FieldTheory] vs consensus": {
+   "n_both": 85586,
+   "n_a": 119777,
+   "n_b": 91195,
+   "agreement": 0.6389012221625032,
+   "kappa": 0.6117190369658004
+  },
+  "constants[drop:Probability] vs consensus": {
+   "n_both": 85582,
+   "n_a": 119772,
+   "n_b": 91195,
+   "agreement": 0.6412212848496179,
+   "kappa": 0.6139816598833733
+  },
+  "constants[drop:Combinatorics] vs consensus": {
+   "n_both": 84751,
+   "n_a": 118703,
+   "n_b": 91195,
+   "agreement": 0.636735849724487,
+   "kappa": 0.6092276052353691
+  },
+  "constants[drop:SetTheory] vs consensus": {
+   "n_both": 84298,
+   "n_a": 118008,
+   "n_b": 91195,
+   "agreement": 0.6356615815321834,
+   "kappa": 0.6078008792035249
+  },
+  "constants[drop:AlgebraicGeometry] vs consensus": {
+   "n_both": 85558,
+   "n_a": 119719,
+   "n_b": 91195,
+   "agreement": 0.6361649407419528,
+   "kappa": 0.6083822643633282
+  },
+  "constants[drop:Geometry] vs consensus": {
+   "n_both": 85591,
+   "n_a": 119782,
+   "n_b": 91195,
+   "agreement": 0.6431517332429811,
+   "kappa": 0.6161395411211857
+  }
+ },
+ "agreement_by_share": [
+  {
+   "top_share": "[0.00, 0.50]",
+   "n_both": 17784,
+   "n_a": 26549,
+   "n_b": 17784,
+   "agreement": 0.41936572199730093,
+   "kappa": 0.36242654732743723
+  },
+  {
+   "top_share": "[0.50, 0.75]",
+   "n_both": 29683,
+   "n_a": 43269,
+   "n_b": 29683,
+   "agreement": 0.5779065458343159,
+   "kappa": 0.5421534525670971
+  },
+  {
+   "top_share": "[0.75, 1.00]",
+   "n_both": 38124,
+   "n_a": 49964,
+   "n_b": 38124,
+   "agreement": 0.8002045955303746,
+   "kappa": 0.7805827653678521
+  }
+ ],
+ "expert": {
+  "n": 301,
+  "all": {
+   "n": 301,
+   "const_main": {
+    "n_both": 285,
+    "n_a": 301,
+    "n_b": 285,
+    "agreement": 0.6526315789473685,
+    "kappa": 0.6260734732824428,
+    "agreement_ci": [
+     0.5844851135281439,
+     0.7228164268803496
+    ]
+   },
+   "const_target": {
+    "n_both": 181,
+    "n_a": 301,
+    "n_b": 181,
+    "agreement": 0.6298342541436464,
+    "kappa": 0.5993326064690917,
+    "agreement_ci": [
+     0.5530693394676307,
+     0.7151257790551232
+    ]
+   },
+   "consensus": {
+    "n_both": 301,
+    "n_a": 301,
+    "n_b": 301,
+    "agreement": 0.770764119601329,
+    "kappa": 0.7546253632948182,
+    "agreement_ci": [
+     0.71614812143466,
+     0.8245177911830918
+    ]
+   },
+   "haiku": {
+    "n_both": 301,
+    "n_a": 301,
+    "n_b": 301,
+    "agreement": 0.770764119601329,
+    "kappa": 0.7546253632948182,
+    "agreement_ci": [
+     0.71614812143466,
+     0.8245177911830918
+    ]
+   },
+   "sonnet": {
+    "n_both": 301,
+    "n_a": 301,
+    "n_b": 301,
+    "agreement": 0.770764119601329,
+    "kappa": 0.7546253632948182,
+    "agreement_ci": [
+     0.71614812143466,
+     0.8245177911830918
+    ]
+   },
+   "consensus_on_constant_steps": {
+    "n_both": 285,
+    "n_a": 285,
+    "n_b": 285,
+    "agreement": 0.7614035087719299,
+    "kappa": 0.7437524791749306
+   },
+   "haiku_on_constant_steps": {
+    "n_both": 285,
+    "n_a": 285,
+    "n_b": 285,
+    "agreement": 0.7614035087719299,
+    "kappa": 0.7437524791749306
+   },
+   "sonnet_on_constant_steps": {
+    "n_both": 285,
+    "n_a": 285,
+    "n_b": 285,
+    "agreement": 0.7614035087719299,
+    "kappa": 0.7437524791749306
+   }
+  },
+  "sure": {
+   "n": 254,
+   "const_main": {
+    "n_both": 239,
+    "n_a": 254,
+    "n_b": 239,
+    "agreement": 0.7322175732217573,
+    "kappa": 0.7109544775978381,
+    "agreement_ci": [
+     0.655565784923928,
+     0.8042966154951073
+    ]
+   },
+   "const_target": {
+    "n_both": 162,
+    "n_a": 254,
+    "n_b": 162,
+    "agreement": 0.6728395061728395,
+    "kappa": 0.6445162091665632,
+    "agreement_ci": [
+     0.5778912038881364,
+     0.7607361963190185
+    ]
+   },
+   "consensus": {
+    "n_both": 254,
+    "n_a": 254,
+    "n_b": 254,
+    "agreement": 0.8149606299212598,
+    "kappa": 0.8014073494917905,
+    "agreement_ci": [
+     0.7558833760237802,
+     0.8685389394801746
+    ]
+   },
+   "haiku": {
+    "n_both": 254,
+    "n_a": 254,
+    "n_b": 254,
+    "agreement": 0.8149606299212598,
+    "kappa": 0.8014073494917905,
+    "agreement_ci": [
+     0.7558833760237802,
+     0.8685389394801746
+    ]
+   },
+   "sonnet": {
+    "n_both": 254,
+    "n_a": 254,
+    "n_b": 254,
+    "agreement": 0.8149606299212598,
+    "kappa": 0.8014073494917905,
+    "agreement_ci": [
+     0.7558833760237802,
+     0.8685389394801746
+    ]
+   },
+   "consensus_on_constant_steps": {
+    "n_both": 239,
+    "n_a": 239,
+    "n_b": 239,
+    "agreement": 0.8075313807531381,
+    "kappa": 0.7924994809655928
+   },
+   "haiku_on_constant_steps": {
+    "n_both": 239,
+    "n_a": 239,
+    "n_b": 239,
+    "agreement": 0.8075313807531381,
+    "kappa": 0.7924994809655928
+   },
+   "sonnet_on_constant_steps": {
+    "n_both": 239,
+    "n_a": 239,
+    "n_b": 239,
+    "agreement": 0.8075313807531381,
+    "kappa": 0.7924994809655928
+   }
+  },
+  "unsure": {
+   "n": 47,
+   "const_main": {
+    "n_both": 46,
+    "n_a": 47,
+    "n_b": 46,
+    "agreement": 0.2391304347826087,
+    "kappa": 0.1773122125702606,
+    "agreement_ci": [
+     0.10863783533765033,
+     0.3751249999999999
+    ]
+   },
+   "const_target": {
+    "n_both": 19,
+    "n_a": 47,
+    "n_b": 19,
+    "agreement": 0.2631578947368421,
+    "kappa": 0.1764705882352941,
+    "agreement_ci": [
+     0.1,
+     0.47058823529411764
+    ]
+   },
+   "consensus": {
+    "n_both": 47,
+    "n_a": 47,
+    "n_b": 47,
+    "agreement": 0.5319148936170213,
+    "kappa": 0.4748603351955307,
+    "agreement_ci": [
+     0.3877203153988868,
+     0.6590909090909091
+    ]
+   },
+   "haiku": {
+    "n_both": 47,
+    "n_a": 47,
+    "n_b": 47,
+    "agreement": 0.5319148936170213,
+    "kappa": 0.4748603351955307,
+    "agreement_ci": [
+     0.3877203153988868,
+     0.6590909090909091
+    ]
+   },
+   "sonnet": {
+    "n_both": 47,
+    "n_a": 47,
+    "n_b": 47,
+    "agreement": 0.5319148936170213,
+    "kappa": 0.4748603351955307,
+    "agreement_ci": [
+     0.3877203153988868,
+     0.6590909090909091
+    ]
+   },
+   "consensus_on_constant_steps": {
+    "n_both": 46,
+    "n_a": 46,
+    "n_b": 46,
+    "agreement": 0.5217391304347826,
+    "kappa": 0.4628450106157112
+   },
+   "haiku_on_constant_steps": {
+    "n_both": 46,
+    "n_a": 46,
+    "n_b": 46,
+    "agreement": 0.5217391304347826,
+    "kappa": 0.4628450106157112
+   },
+   "sonnet_on_constant_steps": {
+    "n_both": 46,
+    "n_a": 46,
+    "n_b": 46,
+    "agreement": 0.5217391304347826,
+    "kappa": 0.4628450106157112
+   }
+  }
+ },
+ "matched": {
+  "consensus": {
+   "proofs": 7781,
+   "ratio_wp": 0.8965773756456749,
+   "ratio_wp_ci": [
+    0.8732288659806009,
+    0.9219231418491766
+   ],
+   "ratio_pooled": 0.8865243502771706,
+   "n_adjacent_matched": 37075,
+   "adjacent_rate": 0.12879298718813217,
+   "far_rate_matched": 0.1436496064775014,
+   "mh_z": -9.166133302049401,
+   "headline": {
+    "ratio_wp": 0.8257220955831813,
+    "ratio_wp_ci": [
+     0.8041617680964394,
+     0.8479340619613633
+    ],
+    "ratio_pooled": 0.7826029291699664,
+    "n_adjacent_matched": 39458,
+    "adjacent_rate": 0.12174970855086421,
+    "far_rate_matched": 0.147446349325164,
+    "mh_z": -15.871043456845282
+   },
+   "cell": "all3"
+  },
+  "haiku": {
+   "proofs": 8423,
+   "ratio_wp": 0.846302891144406,
+   "ratio_wp_ci": [
+    0.8324384456727689,
+    0.8600754130789987
+   ],
+   "ratio_pooled": 0.7955953301662166,
+   "n_adjacent_matched": 57031,
+   "adjacent_rate": 0.2280514106363206,
+   "far_rate_matched": 0.2694678383148851,
+   "mh_z": -23.309773219700247,
+   "headline": {
+    "ratio_wp": 0.8054329894238611,
+    "ratio_wp_ci": [
+     0.7921300114655989,
+     0.8188953784258928
+    ],
+    "ratio_pooled": 0.750817618822724,
+    "n_adjacent_matched": 61276,
+    "adjacent_rate": 0.22357856256935832,
+    "far_rate_matched": 0.27758803712433927,
+    "mh_z": -30.74475510256104
+   },
+   "cell": "all3"
+  },
+  "sonnet": {
+   "proofs": 8423,
+   "ratio_wp": 0.8654034951821378,
+   "ratio_wp_ci": [
+    0.8503023785781068,
+    0.8809023222932757
+   ],
+   "ratio_pooled": 0.7795462879148369,
+   "n_adjacent_matched": 57031,
+   "adjacent_rate": 0.20923708158720697,
+   "far_rate_matched": 0.2417797972299265,
+   "mh_z": -18.833059020354288,
+   "headline": {
+    "ratio_wp": 0.8278423154434571,
+    "ratio_wp_ci": [
+     0.812576254263004,
+     0.8429691863673812
+    ],
+    "ratio_pooled": 0.7183057703741026,
+    "n_adjacent_matched": 61277,
+    "adjacent_rate": 0.20322470094815348,
+    "far_rate_matched": 0.24548721073685442,
+    "mh_z": -25.616764557495145
+   },
+   "cell": "all3"
+  },
+  "constants": {
+   "proofs": 7886,
+   "ratio_wp": 0.9651195943197937,
+   "ratio_wp_ci": [
+    0.9364614263396882,
+    0.9955368415640777
+   ],
+   "ratio_pooled": 0.957588549899797,
+   "n_adjacent_matched": 55246,
+   "adjacent_rate": 0.05623936574593636,
+   "far_rate_matched": 0.0582719137368393,
+   "mh_z": -3.0373048875783213,
+   "headline": {
+    "ratio_wp": 0.9555986802518421,
+    "ratio_wp_ci": [
+     0.9272320869519125,
+     0.9850375677482207
+    ],
+    "ratio_pooled": 0.9192796366520843,
+    "n_adjacent_matched": 59245,
+    "adjacent_rate": 0.05310152755506794,
+    "far_rate_matched": 0.05556885819586247,
+    "mh_z": -4.081204693874691
+   },
+   "cell": "all3"
+  },
+  "constants on judge-labelled steps": {
+   "proofs": 7312,
+   "ratio_wp": 0.9753688257173109,
+   "ratio_wp_ci": [
+    0.9395478503151317,
+    1.0112492598905851
+   ],
+   "ratio_pooled": 1.0300713786993752,
+   "n_adjacent_matched": 34551,
+   "adjacent_rate": 0.05739341842493705,
+   "far_rate_matched": 0.058842785325570024,
+   "mh_z": -1.6832006914935254,
+   "headline": {
+    "ratio_wp": 0.935175831610972,
+    "ratio_wp_ci": [
+     0.9016682330664184,
+     0.9698111521121119
+    ],
+    "ratio_pooled": 0.9963302871773395,
+    "n_adjacent_matched": 36569,
+    "adjacent_rate": 0.05439033060789193,
+    "far_rate_matched": 0.05816053919421435,
+    "mh_z": -4.151549125628418
+   },
+   "cell": "all3"
+  }
+ },
+ "calibrated": {
+  "consensus / constants": {
+   "all3": {
+    "ratio": 0.9289805956924679,
+    "ratio_ci": [
+     0.8923018595261162,
+     0.967174248136065
+    ]
+   },
+   "headline": {
+    "ratio": 0.8640887776922916,
+    "ratio_ci": [
+     0.8302598661866547,
+     0.8983655502109763
+    ]
+   }
+  },
+  "haiku / constants": {
+   "all3": {
+    "ratio": 0.8768891400872154,
+    "ratio_ci": [
+     0.8477122639595902,
+     0.905606831394127
+    ]
+   },
+   "headline": {
+    "ratio": 0.842856950379624,
+    "ratio_ci": [
+     0.8148029615492881,
+     0.8724675631658452
+    ]
+   }
+  },
+  "sonnet / constants": {
+   "all3": {
+    "ratio": 0.896680059420061,
+    "ratio_ci": [
+     0.8651036394841779,
+     0.9283904634792479
+    ]
+   },
+   "headline": {
+    "ratio": 0.8663075122971962,
+    "ratio_ci": [
+     0.8353325934557099,
+     0.8972822328935237
+    ]
+   }
+  },
+  "consensus / constants on judge-labelled steps": {
+   "all3": {
+    "ratio": 0.9192188144687823,
+    "ratio_ci": [
+     0.8810215312043344,
+     0.9615987626219876
+    ]
+   },
+   "headline": {
+    "ratio": 0.8829591908515844,
+    "ratio_ci": [
+     0.8454207703938175,
+     0.9226171579194522
+    ]
+   }
+  }
+ },
+ "shuffle": {
+  "consensus": {
+   "n_proofs": 7781,
+   "n_steps": 91050,
+   "switch_rate": 0.11483522299057654,
+   "shuffle_rate": 0.1617644737605216,
+   "ratio": 0.7098914880444034,
+   "ratio_ci": [
+    0.6985318268224076,
+    0.7211149448359414
+   ]
+  },
+  "constants": {
+   "n_proofs": 7886,
+   "n_steps": 119736,
+   "switch_rate": 0.04783451612075923,
+   "shuffle_rate": 0.09172257821720511,
+   "ratio": 0.5215129911359877,
+   "ratio_ci": [
+    0.5086762194648381,
+    0.5342985239353427
+   ]
+  }
+ },
+ "sensitivity": [
+  {
+   "variant": "main",
+   "labelled": 0.9317278448027754,
+   "agree_consensus": 0.6439812597118856,
+   "ratio_wp": 0.9651195943197937,
+   "ratio_wp_ci": [
+    0.9364614263396882,
+    0.9955368415640777
+   ],
+   "proofs": 7886
+  },
+  {
+   "variant": "no_inst",
+   "labelled": 0.9186288007840758,
+   "agree_consensus": 0.6387313017422098,
+   "ratio_wp": 0.9680294494982671,
+   "ratio_wp_ci": [
+    0.9394012356996665,
+    0.995878873753476
+   ],
+   "proofs": 7809
+  },
+  {
+   "variant": "target",
+   "labelled": 0.6249037406949338,
+   "agree_consensus": 0.624167894710097,
+   "ratio_wp": 0.968268489944994,
+   "ratio_wp_ci": [
+    0.9515104940848076,
+    0.9847281726600315
+   ],
+   "proofs": 7037
+  },
+  {
+   "variant": "glue",
+   "labelled": 0.9682947129333613,
+   "agree_consensus": 0.618302813553951,
+   "ratio_wp": 0.9725157725176563,
+   "ratio_wp_ci": [
+    0.9467700966758273,
+    0.9998405730986277
+   ],
+   "proofs": 8202
+  },
+  {
+   "variant": "first",
+   "labelled": 0.9317278448027754,
+   "agree_consensus": 0.6361182834643829,
+   "ratio_wp": 0.93333301281923,
+   "ratio_wp_ci": [
+    0.8974076904526793,
+    0.9683978899419399
+   ],
+   "proofs": 7886
+  },
+  {
+   "variant": "idf",
+   "labelled": 0.9317278448027754,
+   "agree_consensus": 0.6451612903225806,
+   "ratio_wp": 0.9644297571005641,
+   "ratio_wp_ci": [
+    0.93987496872172,
+    0.9921471688083382
+   ],
+   "proofs": 7886
+  },
+  {
+   "variant": "strict",
+   "labelled": 0.9086567257057071,
+   "agree_consensus": 0.630543998273402,
+   "ratio_wp": 0.9400280070708499,
+   "ratio_wp_ci": [
+    0.9101090736686802,
+    0.974070568160087
+   ],
+   "proofs": 7675
+  },
+  {
+   "variant": "no_overrides",
+   "labelled": 0.9317511803918823,
+   "agree_consensus": 0.6430081899220731,
+   "ratio_wp": 0.9514331107388253,
+   "ratio_wp_ci": [
+    0.9259517704840625,
+    0.9820645830698622
+   ],
+   "proofs": 7887
+  },
+  {
+   "variant": "drop:Algebra",
+   "labelled": 0.884924431583942,
+   "agree_consensus": 0.6543777103475388,
+   "ratio_wp": 0.9489280103063589,
+   "ratio_wp_ci": [
+    0.914289053823357,
+    0.9837872301206926
+   ],
+   "proofs": 7485
+  },
+  {
+   "variant": "drop:Analysis",
+   "labelled": 0.9269673846249582,
+   "agree_consensus": 0.6288821879876568,
+   "ratio_wp": 0.9673575068439083,
+   "ratio_wp_ci": [
+    0.9419125755379156,
+    0.9975956071484322
+   ],
+   "proofs": 7859
+  },
+  {
+   "variant": "drop:Topology",
+   "labelled": 0.9111847478589598,
+   "agree_consensus": 0.6258270208073641,
+   "ratio_wp": 0.9688930016077154,
+   "ratio_wp_ci": [
+    0.9404186569331113,
+    1.0022185398481176
+   ],
+   "proofs": 7739
+  },
+  {
+   "variant": "drop:MeasureTheory",
+   "labelled": 0.9239259795113528,
+   "agree_consensus": 0.5638938053097345,
+   "ratio_wp": 0.9570973493683977,
+   "ratio_wp_ci": [
+    0.9309846913774341,
+    0.9867835444546573
+   ],
+   "proofs": 7839
+  },
+  {
+   "variant": "drop:Order",
+   "labelled": 0.9163030204030834,
+   "agree_consensus": 0.6474649175964543,
+   "ratio_wp": 0.9556937333088744,
+   "ratio_wp_ci": [
+    0.9293096492572732,
+    0.9895876297304839
+   ],
+   "proofs": 7740
+  },
+  {
+   "variant": "drop:Data",
+   "labelled": 0.8676327600556942,
+   "agree_consensus": 0.620172478440195,
+   "ratio_wp": 0.940908746071303,
+   "ratio_wp_ci": [
+    0.9118422896660869,
+    0.9714596256420666
+   ],
+   "proofs": 7349
+  },
+  {
+   "variant": "drop:CategoryTheory",
+   "labelled": 0.9217791053135136,
+   "agree_consensus": 0.6188698918233628,
+   "ratio_wp": 0.9648848664788668,
+   "ratio_wp_ci": [
+    0.9366448575224595,
+    0.9949162965939878
+   ],
+   "proofs": 7826
+  },
+  {
+   "variant": "drop:RingTheory",
+   "labelled": 0.9247971748380122,
+   "agree_consensus": 0.6038364616942606,
+   "ratio_wp": 0.975355847820136,
+   "ratio_wp_ci": [
+    0.9419790993934976,
+    1.008065496110419
+   ],
+   "proofs": 7840
+  },
+  {
+   "variant": "drop:LinearAlgebra",
+   "labelled": 0.9314633747928966,
+   "agree_consensus": 0.6399686776840187,
+   "ratio_wp": 0.9659838989081563,
+   "ratio_wp_ci": [
+    0.9390443992088673,
+    0.996889455637117
+   ],
+   "proofs": 7885
+  },
+  {
+   "variant": "drop:NumberTheory",
+   "labelled": 0.9251938798528302,
+   "agree_consensus": 0.6318810576832596,
+   "ratio_wp": 0.9720706463139619,
+   "ratio_wp_ci": [
+    0.9445179247204462,
+    1.0027509740058649
+   ],
+   "proofs": 7839
+  },
+  {
+   "variant": "drop:GroupTheory",
+   "labelled": 0.9239804292192689,
+   "agree_consensus": 0.6368964785244239,
+   "ratio_wp": 0.9635854774801802,
+   "ratio_wp_ci": [
+    0.9359111592936729,
+    0.9957948541938552
+   ],
+   "proofs": 7816
+  },
+  {
+   "variant": "drop:FieldTheory",
+   "labelled": 0.9316889521542638,
+   "agree_consensus": 0.6389012221625032,
+   "ratio_wp": 0.964421582727765,
+   "ratio_wp_ci": [
+    0.9358312884688098,
+    0.9952287559552138
+   ],
+   "proofs": 7886
+  },
+  {
+   "variant": "drop:Probability",
+   "labelled": 0.9316500595057522,
+   "agree_consensus": 0.6412212848496179,
+   "ratio_wp": 0.9644661992039107,
+   "ratio_wp_ci": [
+    0.935997205715668,
+    0.9963256044367721
+   ],
+   "proofs": 7886
+  },
+  {
+   "variant": "drop:Combinatorics",
+   "labelled": 0.9233348112539768,
+   "agree_consensus": 0.636735849724487,
+   "ratio_wp": 0.9642655008757073,
+   "ratio_wp_ci": [
+    0.9372328129603162,
+    0.9970506692333234
+   ],
+   "proofs": 7810
+  },
+  {
+   "variant": "drop:SetTheory",
+   "labelled": 0.9179287331108674,
+   "agree_consensus": 0.6356615815321834,
+   "ratio_wp": 0.9629869873744838,
+   "ratio_wp_ci": [
+    0.9349681263262295,
+    0.9935657177637182
+   ],
+   "proofs": 7769
+  },
+  {
+   "variant": "drop:AlgebraicGeometry",
+   "labelled": 0.9312377974315295,
+   "agree_consensus": 0.6361649407419528,
+   "ratio_wp": 0.9682075653956752,
+   "ratio_wp_ci": [
+    0.9398594785592131,
+    0.9992427789844613
+   ],
+   "proofs": 7884
+  },
+  {
+   "variant": "drop:Geometry",
+   "labelled": 0.9317278448027754,
+   "agree_consensus": 0.6431517332429811,
+   "ratio_wp": 0.9670053232504664,
+   "ratio_wp_ci": [
+    0.9383829362859125,
+    0.998620319303195
+   ],
+   "proofs": 7886
+  }
+ ],
+ "cases": [
+  {
+   "case": "carleson",
+   "group": "human",
+   "steps": 28336,
+   "proofs": 1925,
+   "labelled": 0.9759669678147939,
+   "constants_all": {
+    "n_proofs": 1826,
+    "n_steps": 27638,
+    "switch_rate": 0.08669959132197687,
+    "shuffle_rate": 0.13289166594360566,
+    "ratio": 0.6524080400855912,
+    "ratio_ci": [
+     0.6214751005108369,
+     0.6839737956649092
+    ],
+    "rho": {
+     "proofs": 1826,
+     "ratio_wp": 0.9795677821737064,
+     "ratio_wp_ci": [
+      0.929912289623626,
+      1.0337679783580558
+     ],
+     "ratio_pooled": 1.0503610987650467,
+     "n_adjacent_matched": 15523,
+     "adjacent_rate": 0.08316691361205952,
+     "far_rate_matched": 0.08490164246470855,
+     "mh_z": -1.4595020184997447,
+     "headline": {
+      "ratio_wp": 0.921466698122904,
+      "ratio_wp_ci": [
+       0.8696175154567342,
+       0.9758944224807744
+      ],
+      "ratio_pooled": 0.9122217930594049,
+      "n_adjacent_matched": 16970,
+      "adjacent_rate": 0.07996464348850914,
+      "far_rate_matched": 0.08677974326299913,
+      "mh_z": -4.035143970542258
+     },
+     "cell": "all3"
+    }
+   },
+   "constants_variants_shuffle_ratio": {
+    "no_inst": 0.6604766940105229,
+    "target": 0.6562089712317679,
+    "glue": 0.6591261893974493,
+    "first": 0.6366027623203374,
+    "idf": 0.6569793428985847,
+    "strict": 0.6472563812197344
+   },
+   "nemotron": {
+    "judge": {
+     "n_proofs": 820,
+     "n_steps": 10430,
+     "switch_rate": 0.1785556513151729,
+     "shuffle_rate": 0.24032787253122587,
+     "ratio": 0.7429668870054725,
+     "ratio_ci": [
+      0.7140147372995151,
+      0.7708157143483615
+     ]
+    },
+    "constants_same_proofs": {
+     "n_proofs": 780,
+     "n_steps": 11298,
+     "switch_rate": 0.08918972313270494,
+     "shuffle_rate": 0.13564905595570115,
+     "ratio": 0.6575034562852512,
+     "ratio_ci": [
+      0.6114577139415845,
+      0.7030549403681182
+     ]
+    },
+    "agreement": {
+     "n_both": 10065,
+     "n_a": 11307,
+     "n_b": 10437,
+     "agreement": 0.3678092399403875,
+     "kappa": 0.20866994275065714,
+     "agreement_ci": [
+      0.33612167742317234,
+      0.4016131917055934
+     ]
+    }
+   },
+   "stepfun": {
+    "judge": {
+     "n_proofs": 666,
+     "n_steps": 6328,
+     "switch_rate": 0.0948090195761754,
+     "shuffle_rate": 0.14230852392802915,
+     "ratio": 0.666221649689262,
+     "ratio_ci": [
+      0.6253007871922689,
+      0.7086452236581829
+     ]
+    },
+    "constants_same_proofs": {
+     "n_proofs": 631,
+     "n_steps": 6470,
+     "switch_rate": 0.08980509468047568,
+     "shuffle_rate": 0.1262590092973036,
+     "ratio": 0.7112767253623109,
+     "ratio_ci": [
+      0.6590481810675876,
+      0.7605725533218632
+     ]
+    },
+    "agreement": {
+     "n_both": 6071,
+     "n_a": 6478,
+     "n_b": 6334,
+     "agreement": 0.4526437160270137,
+     "kappa": 0.2662118649141534,
+     "agreement_ci": [
+      0.4046499260081391,
+      0.49809180276389614
+     ]
+    }
+   },
+   "glm": {
+    "judge": {
+     "n_proofs": 140,
+     "n_steps": 953,
+     "switch_rate": 0.02081658420944135,
+     "shuffle_rate": 0.02722819430802624,
+     "ratio": 0.764523125329141,
+     "ratio_ci": [
+      0.45218749080968396,
+      1.0664243040754378
+     ]
+    },
+    "constants_same_proofs": {
+     "n_proofs": 134,
+     "n_steps": 923,
+     "switch_rate": 0.10262409262619904,
+     "shuffle_rate": 0.1253856861722774,
+     "ratio": 0.818467368637243,
+     "ratio_ci": [
+      0.6894127756056859,
+      0.9368383161583672
+     ]
+    },
+    "agreement": {
+     "n_both": 923,
+     "n_a": 924,
+     "n_b": 955,
+     "agreement": 0.36619718309859156,
+     "kappa": 0.19442285284608765,
+     "agreement_ci": [
+      0.27007679074631835,
+      0.4699406705259403
+     ]
+    }
+   }
+  },
+  {
+   "case": "pnt",
+   "group": "human",
+   "steps": 20762,
+   "proofs": 1441,
+   "labelled": 0.9846353915807725,
+   "constants_all": {
+    "n_proofs": 1387,
+    "n_steps": 20427,
+    "switch_rate": 0.12573997057613345,
+    "shuffle_rate": 0.19242129235449454,
+    "ratio": 0.6534618338623607,
+    "ratio_ci": [
+     0.6243885346702401,
+     0.683181956526709
+    ],
+    "rho": {
+     "proofs": 1387,
+     "ratio_wp": 1.0323228116361778,
+     "ratio_wp_ci": [
+      0.9649228690935001,
+      1.1026039708428563
+     ],
+     "ratio_pooled": 1.1840400576015777,
+     "n_adjacent_matched": 11103,
+     "adjacent_rate": 0.08259029091236603,
+     "far_rate_matched": 0.08000432614819847,
+     "mh_z": 1.8037097318287223,
+     "headline": {
+      "ratio_wp": 1.0131169335667818,
+      "ratio_wp_ci": [
+       0.94632882979087,
+       1.0794365396526975
+      ],
+      "ratio_pooled": 1.0810203448970832,
+      "n_adjacent_matched": 12010,
+      "adjacent_rate": 0.07818484596169858,
+      "far_rate_matched": 0.07717257837793791,
+      "mh_z": 0.7643975985464779
+     },
+     "cell": "all3"
+    }
+   },
+   "constants_variants_shuffle_ratio": {
+    "no_inst": 0.6644331644335052,
+    "target": 0.6819312452410632,
+    "glue": 0.6547931071789269,
+    "first": 0.624992915253015,
+    "idf": 0.6508605071534509,
+    "strict": 0.665026523399376
+   },
+   "nemotron": {
+    "judge": {
+     "n_proofs": 610,
+     "n_steps": 7386,
+     "switch_rate": 0.19180212434546376,
+     "shuffle_rate": 0.2526410793632233,
+     "ratio": 0.7591881923117852,
+     "ratio_ci": [
+      0.7261919912928124,
+      0.7915230456909725
+     ]
+    },
+    "constants_same_proofs": {
+     "n_proofs": 593,
+     "n_steps": 8772,
+     "switch_rate": 0.1294784042321165,
+     "shuffle_rate": 0.19552155252993403,
+     "ratio": 0.6622206225182954,
+     "ratio_ci": [
+      0.6166774449659894,
+      0.7064301227795425
+     ]
+    },
+    "agreement": {
+     "n_both": 7259,
+     "n_a": 8779,
+     "n_b": 7391,
+     "agreement": 0.28075492492078796,
+     "kappa": 0.15817223928592733,
+     "agreement_ci": [
+      0.2435000463645691,
+      0.31882788886801794
+     ]
+    }
+   },
+   "stepfun": {
+    "judge": {
+     "n_proofs": 527,
+     "n_steps": 4864,
+     "switch_rate": 0.11456678290999386,
+     "shuffle_rate": 0.16208100528956704,
+     "ratio": 0.7068489161041032,
+     "ratio_ci": [
+      0.6576075463058287,
+      0.7588892774676668
+     ]
+    },
+    "constants_same_proofs": {
+     "n_proofs": 510,
+     "n_steps": 5248,
+     "switch_rate": 0.13546162848096402,
+     "shuffle_rate": 0.18940761361781985,
+     "ratio": 0.7151857620374956,
+     "ratio_ci": [
+      0.6680731555201556,
+      0.7626251876829975
+     ]
+    },
+    "agreement": {
+     "n_both": 4766,
+     "n_a": 5255,
+     "n_b": 4869,
+     "agreement": 0.37956357532522034,
+     "kappa": 0.2454056985353075,
+     "agreement_ci": [
+      0.3348503016916502,
+      0.42716021261635295
+     ]
+    }
+   },
+   "glm": {
+    "judge": {
+     "n_proofs": 6,
+     "n_steps": 29,
+     "switch_rate": 0.06666666666666667,
+     "shuffle_rate": 0.08888888888888889,
+     "ratio": 0.75,
+     "ratio_ci": [
+      0.75,
+      0.7500000000000001
+     ]
+    },
+    "constants_same_proofs": {
+     "n_proofs": 6,
+     "n_steps": 29,
+     "switch_rate": 0.05714285714285714,
+     "shuffle_rate": 0.16031746031746033,
+     "ratio": 0.3564356435643564,
+     "ratio_ci": [
+      0.33333333333333326,
+      0.375
+     ]
+    },
+    "agreement": {
+     "n_both": 29,
+     "n_a": 29,
+     "n_b": 29,
+     "agreement": 0.27586206896551724,
+     "kappa": 0.06451612903225805,
+     "agreement_ci": [
+      0.06896551724137931,
+      0.5152534562211981
+     ]
+    }
+   }
+  },
+  {
+   "case": "sphere_packing",
+   "group": "human",
+   "steps": 5199,
+   "proofs": 591,
+   "labelled": 0.9382573571840739,
+   "constants_all": {
+    "n_proofs": 539,
+    "n_steps": 4857,
+    "switch_rate": 0.1066405513543703,
+    "shuffle_rate": 0.1465367885466201,
+    "ratio": 0.7277391050537662,
+    "ratio_ci": [
+     0.6779351547236,
+     0.776152123991877
+    ],
+    "rho": {
+     "proofs": 539,
+     "ratio_wp": 0.9813520564707444,
+     "ratio_wp_ci": [
+      0.8671369488489058,
+      1.1003265856200815
+     ],
+     "ratio_pooled": 1.0321662900105957,
+     "n_adjacent_matched": 1883,
+     "adjacent_rate": 0.11630377057886351,
+     "far_rate_matched": 0.11851380940406753,
+     "mh_z": 0.197668691721058,
+     "headline": {
+      "ratio_wp": 1.0146096134164186,
+      "ratio_wp_ci": [
+       0.8803440027585288,
+       1.164780484407486
+      ],
+      "ratio_pooled": 1.008650961079218,
+      "n_adjacent_matched": 2170,
+      "adjacent_rate": 0.09723502304147466,
+      "far_rate_matched": 0.09583491202499302,
+      "mh_z": 0.38904506628318863
+     },
+     "cell": "all3"
+    }
+   },
+   "constants_variants_shuffle_ratio": {
+    "no_inst": 0.7124303232288066,
+    "target": 0.7198117429672426,
+    "glue": 0.7229161679196427,
+    "first": 0.6798425508731331,
+    "idf": 0.7216836604928076,
+    "strict": 0.6617479955441096
+   },
+   "nemotron": {
+    "judge": {
+     "n_proofs": 246,
+     "n_steps": 2183,
+     "switch_rate": 0.18082457855004377,
+     "shuffle_rate": 0.22500197253023713,
+     "ratio": 0.8036577480481576,
+     "ratio_ci": [
+      0.7542243090808298,
+      0.8575114106396159
+     ]
+    },
+    "constants_same_proofs": {
+     "n_proofs": 226,
+     "n_steps": 2168,
+     "switch_rate": 0.10395062235868477,
+     "shuffle_rate": 0.1519872666392855,
+     "ratio": 0.6839429687579875,
+     "ratio_ci": [
+      0.6089913645952597,
+      0.7560446842401898
+     ]
+    },
+    "agreement": {
+     "n_both": 2092,
+     "n_a": 2178,
+     "n_b": 2189,
+     "agreement": 0.23183556405353728,
+     "kappa": 0.15140179178139174,
+     "agreement_ci": [
+      0.18656203830138335,
+      0.2818041150660326
+     ]
+    }
+   },
+   "stepfun": {
+    "judge": {
+     "n_proofs": 209,
+     "n_steps": 1426,
+     "switch_rate": 0.13510327283705859,
+     "shuffle_rate": 0.1826451939538825,
+     "ratio": 0.7397034102697049,
+     "ratio_ci": [
+      0.6741927003018339,
+      0.8028727097982921
+     ]
+    },
+    "constants_same_proofs": {
+     "n_proofs": 193,
+     "n_steps": 1342,
+     "switch_rate": 0.10651544330697482,
+     "shuffle_rate": 0.14367613499892337,
+     "ratio": 0.7413579388655812,
+     "ratio_ci": [
+      0.663986727200903,
+      0.8200468796511272
+     ]
+    },
+    "agreement": {
+     "n_both": 1350,
+     "n_a": 1350,
+     "n_b": 1432,
+     "agreement": 0.3488888888888889,
+     "kappa": 0.26558235392413526,
+     "agreement_ci": [
+      0.28475637464478637,
+      0.41569814781675013
+     ]
+    }
+   },
+   "glm": {
+    "judge": {
+     "n_proofs": 1
+    },
+    "constants_same_proofs": {
+     "n_proofs": 1
+    },
+    "agreement": {
+     "n_both": 4,
+     "n_a": 4,
+     "n_b": 4,
+     "agreement": 1.0,
+     "kappa": NaN,
+     "agreement_ci": [
+      1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "case": "navier_stokes",
+   "group": "ai",
+   "steps": 132217,
+   "proofs": 19535,
+   "labelled": 0.9446969754267606,
+   "constants_all": {
+    "n_proofs": 17950,
+    "n_steps": 124426,
+    "switch_rate": 0.09619934709194689,
+    "shuffle_rate": 0.13154509575485268,
+    "ratio": 0.7313031819234364,
+    "ratio_ci": [
+     0.7220088955341208,
+     0.7407695868146131
+    ],
+    "rho": {
+     "proofs": 17950,
+     "ratio_wp": 0.9252413969451656,
+     "ratio_wp_ci": [
+      0.8974820356779037,
+      0.9542267858022884
+     ],
+     "ratio_pooled": 0.931645199528146,
+     "n_adjacent_matched": 39121,
+     "adjacent_rate": 0.08399580787812172,
+     "far_rate_matched": 0.09078258728527225,
+     "mh_z": -5.796509549541331,
+     "headline": {
+      "ratio_wp": 0.9247882947213621,
+      "ratio_wp_ci": [
+       0.893736955931691,
+       0.9538762536540926
+      ],
+      "ratio_pooled": 0.8907508488895997,
+      "n_adjacent_matched": 37890,
+      "adjacent_rate": 0.08126154658221167,
+      "far_rate_matched": 0.08787043158531294,
+      "mh_z": -5.283194751011416
+     },
+     "cell": "all3"
+    }
+   },
+   "constants_variants_shuffle_ratio": {
+    "no_inst": 0.7287263441207267,
+    "target": 0.7451378717447064,
+    "glue": 0.7356267954204314,
+    "first": 0.7403002027878334,
+    "idf": 0.7260690023255804,
+    "strict": 0.7237239395623967
+   },
+   "nemotron": {
+    "judge": {
+     "n_proofs": 2099,
+     "n_steps": 14031,
+     "switch_rate": 0.21553664449091997,
+     "shuffle_rate": 0.2602211891067883,
+     "ratio": 0.828282451674099,
+     "ratio_ci": [
+      0.8101525793502681,
+      0.8467341298602931
+     ]
+    },
+    "constants_same_proofs": {
+     "n_proofs": 1926,
+     "n_steps": 13089,
+     "switch_rate": 0.09015457111587212,
+     "shuffle_rate": 0.12464657373088346,
+     "ratio": 0.7232815826170975,
+     "ratio_ci": [
+      0.6942591815748997,
+      0.7546578323669656
+     ]
+    },
+    "agreement": {
+     "n_both": 13079,
+     "n_a": 13144,
+     "n_b": 14050,
+     "agreement": 0.18862298340851746,
+     "kappa": 0.05807212970657783,
+     "agreement_ci": [
+      0.1740615139839909,
+      0.20450303993369967
+     ]
+    }
+   },
+   "stepfun": {
+    "judge": {
+     "n_proofs": 1978,
+     "n_steps": 12134,
+     "switch_rate": 0.1261946892427033,
+     "shuffle_rate": 0.16806557856269275,
+     "ratio": 0.750865765149105,
+     "ratio_ci": [
+      0.7257960392925897,
+      0.7746785021790673
+     ]
+    },
+    "constants_same_proofs": {
+     "n_proofs": 1811,
+     "n_steps": 11242,
+     "switch_rate": 0.09215535285792896,
+     "shuffle_rate": 0.1242877413304149,
+     "ratio": 0.7414677575718185,
+     "ratio_ci": [
+      0.7111697618945972,
+      0.7727032033087347
+     ]
+    },
+    "agreement": {
+     "n_both": 11251,
+     "n_a": 11296,
+     "n_b": 12153,
+     "agreement": 0.35472402453115276,
+     "kappa": 0.1611257274450069,
+     "agreement_ci": [
+      0.330372155495502,
+      0.3790207427480567
+     ]
+    }
+   },
+   "glm": {
+    "judge": {
+     "n_proofs": 1823,
+     "n_steps": 10474,
+     "switch_rate": 0.041271124183565655,
+     "shuffle_rate": 0.051450177720943444,
+     "ratio": 0.8021570772294091,
+     "ratio_ci": [
+      0.7512053081840994,
+      0.8513144848442945
+     ]
+    },
+    "constants_same_proofs": {
+     "n_proofs": 1667,
+     "n_steps": 9658,
+     "switch_rate": 0.09167488103115304,
+     "shuffle_rate": 0.12205151577811423,
+     "ratio": 0.7511162843550019,
+     "ratio_ci": [
+      0.7184466413377423,
+      0.7821379386561532
+     ]
+    },
+    "agreement": {
+     "n_both": 9694,
+     "n_a": 9711,
+     "n_b": 10493,
+     "agreement": 0.3586754693624923,
+     "kappa": 0.16923214430280825,
+     "agreement_ci": [
+      0.33061720778041614,
+      0.3864928919834473
+     ]
+    }
+   }
+  },
+  {
+   "case": "euler",
+   "group": "ai",
+   "steps": 55698,
+   "proofs": 8197,
+   "labelled": 0.9849366224999102,
+   "constants_all": {
+    "n_proofs": 7911,
+    "n_steps": 54731,
+    "switch_rate": 0.10821912490708416,
+    "shuffle_rate": 0.14242822642610897,
+    "ratio": 0.7598151547806269,
+    "ratio_ci": [
+     0.7456100877275736,
+     0.7743152913771827
+    ],
+    "rho": {
+     "proofs": 7911,
+     "ratio_wp": 0.9472730027654465,
+     "ratio_wp_ci": [
+      0.9052770810746786,
+      0.9877021028556907
+     ],
+     "ratio_pooled": 1.1443079381607708,
+     "n_adjacent_matched": 17301,
+     "adjacent_rate": 0.08276978209352061,
+     "far_rate_matched": 0.0873769038618059,
+     "mh_z": -3.888097216041746,
+     "headline": {
+      "ratio_wp": 0.926760919452842,
+      "ratio_wp_ci": [
+       0.885008931474531,
+       0.9665553512378545
+      ],
+      "ratio_pooled": 1.0656663592571085,
+      "n_adjacent_matched": 17231,
+      "adjacent_rate": 0.0781730601822297,
+      "far_rate_matched": 0.08435083800078982,
+      "mh_z": -4.311515990181862
+     },
+     "cell": "all3"
+    }
+   },
+   "constants_variants_shuffle_ratio": {
+    "no_inst": 0.7485165336646311,
+    "target": 0.7568027340706717,
+    "glue": 0.7565890339914603,
+    "first": 0.7498067192886011,
+    "idf": 0.759321523254961,
+    "strict": 0.7583578633219589
+   },
+   "nemotron": {
+    "judge": {
+     "n_proofs": 868,
+     "n_steps": 5942,
+     "switch_rate": 0.1845932234516179,
+     "shuffle_rate": 0.21685095443869706,
+     "ratio": 0.8512446898351177,
+     "ratio_ci": [
+      0.8195103763524151,
+      0.8840990586444412
+     ]
+    },
+    "constants_same_proofs": {
+     "n_proofs": 845,
+     "n_steps": 5942,
+     "switch_rate": 0.11226538739778076,
+     "shuffle_rate": 0.1438515962125312,
+     "ratio": 0.7804250377028565,
+     "ratio_ci": [
+      0.7380500185726183,
+      0.8215025437421938
+     ]
+    },
+    "agreement": {
+     "n_both": 5853,
+     "n_a": 5953,
+     "n_b": 5950,
+     "agreement": 0.20314368699812063,
+     "kappa": 0.08616933228585878,
+     "agreement_ci": [
+      0.17399924243584894,
+      0.23546486982754603
+     ]
+    }
+   },
+   "stepfun": {
+    "judge": {
+     "n_proofs": 804,
+     "n_steps": 5064,
+     "switch_rate": 0.12194657373411143,
+     "shuffle_rate": 0.15856430942217734,
+     "ratio": 0.769066974645781,
+     "ratio_ci": [
+      0.7274783970365691,
+      0.810880151001534
+     ]
+    },
+    "constants_same_proofs": {
+     "n_proofs": 782,
+     "n_steps": 5041,
+     "switch_rate": 0.11513657718015836,
+     "shuffle_rate": 0.14461599504951614,
+     "ratio": 0.7961538219941432,
+     "ratio_ci": [
+      0.7533876755574229,
+      0.8373398448040058
+     ]
+    },
+    "agreement": {
+     "n_both": 4985,
+     "n_a": 5052,
+     "n_b": 5072,
+     "agreement": 0.3705115346038114,
+     "kappa": 0.2134272980918223,
+     "agreement_ci": [
+      0.32145836249985105,
+      0.41540432013292716
+     ]
+    }
+   },
+   "glm": {
+    "judge": {
+     "n_proofs": 659,
+     "n_steps": 3976,
+     "switch_rate": 0.04097927026606844,
+     "shuffle_rate": 0.05184486311193444,
+     "ratio": 0.7904210331811101,
+     "ratio_ci": [
+      0.7090376738432203,
+      0.8643590039545163
+     ]
+    },
+    "constants_same_proofs": {
+     "n_proofs": 641,
+     "n_steps": 3937,
+     "switch_rate": 0.11180207964288943,
+     "shuffle_rate": 0.13856654969689672,
+     "ratio": 0.806847539232575,
+     "ratio_ci": [
+      0.7568545178294804,
+      0.8543979936366648
+     ]
+    },
+    "agreement": {
+     "n_both": 3907,
+     "n_a": 3946,
+     "n_b": 3983,
+     "agreement": 0.2876887637573586,
+     "kappa": 0.1421138552894116,
+     "agreement_ci": [
+      0.23721087147659686,
+      0.33643548685844005
+     ]
+    }
+   }
+  },
+  {
+   "case": "rh",
+   "group": "mixed",
+   "steps": 118692,
+   "proofs": 13714,
+   "labelled": 0.9595760455633067,
+   "constants_all": {
+    "n_proofs": 12884,
+    "n_steps": 113639,
+    "switch_rate": 0.12855137465389493,
+    "shuffle_rate": 0.19206265727215807,
+    "ratio": 0.669319983799527,
+    "ratio_ci": [
+     0.6596583963201033,
+     0.6790289306125002
+    ],
+    "rho": {
+     "proofs": 12884,
+     "ratio_wp": 0.9912158290033585,
+     "ratio_wp_ci": [
+      0.9627563601407217,
+      1.0210505712809699
+     ],
+     "ratio_pooled": 0.9375409922266331,
+     "n_adjacent_matched": 41570,
+     "adjacent_rate": 0.11638200625451046,
+     "far_rate_matched": 0.117413385510126,
+     "mh_z": 0.06948423531200372,
+     "headline": {
+      "ratio_wp": 1.0107454246302936,
+      "ratio_wp_ci": [
+       0.9790598659696882,
+       1.0414589485039145
+      ],
+      "ratio_pooled": 0.9422027489674328,
+      "n_adjacent_matched": 39209,
+      "adjacent_rate": 0.10818944630059425,
+      "far_rate_matched": 0.10703926395725943,
+      "mh_z": 1.242074217344428
+     },
+     "cell": "all3"
+    }
+   },
+   "constants_variants_shuffle_ratio": {
+    "no_inst": 0.6694393732999969,
+    "target": 0.7955172193171421,
+    "glue": 0.6780646496718304,
+    "first": 0.6340394498597012,
+    "idf": 0.672479029698423,
+    "strict": 0.6582157159374364
+   },
+   "stepfun": {
+    "judge": {
+     "n_proofs": 1636,
+     "n_steps": 10418,
+     "switch_rate": 0.12820130435333393,
+     "shuffle_rate": 0.1513516281254613,
+     "ratio": 0.8470427833591777,
+     "ratio_ci": [
+      0.8185307981862474,
+      0.8767282008716051
+     ]
+    },
+    "constants_same_proofs": {
+     "n_proofs": 1541,
+     "n_steps": 10034,
+     "switch_rate": 0.13077941552932612,
+     "shuffle_rate": 0.18185802094891762,
+     "ratio": 0.719129213256208,
+     "ratio_ci": [
+      0.6896528202041851,
+      0.7474007450976342
+     ]
+    },
+    "agreement": {
+     "n_both": 9884,
+     "n_a": 10067,
+     "n_b": 10440,
+     "agreement": 0.3528935653581546,
+     "kappa": 0.27140093917013064,
+     "agreement_ci": [
+      0.32841883822604506,
+      0.3800079113924051
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 340,
+ "case_contrast": {
+  "constants": {
+   "ai_vs_human": {
+    "ai_projects": [
+     "euler",
+     "navier_stokes"
+    ],
+    "human_projects": [
+     "carleson",
+     "pnt",
+     "sphere_packing"
+    ],
+    "plain": {
+     "ai": {
+      "ratio": 0.7461254635004606,
+      "excess": -0.034777425090965305
+     },
+     "human": {
+      "ratio": 0.6762324561710229,
+      "excess": -0.05092321119741325
+     },
+     "ratio_difference": 0.0698930073294377,
+     "ratio_difference_ci95": [
+      0.017589978175487714,
+      0.11070342589075377
+     ],
+     "ratio_difference_ci90": [
+      0.024874133615730543,
+      0.10576776600666407
+     ],
+     "excess_difference": 0.016145786106447943,
+     "excess_difference_ci95": [
+      0.004292499326864489,
+      0.031358146978919185
+     ],
+     "equivalent_within_margin": false,
+     "ci95_excludes_zero": true
+    },
+    "length_adjusted": {
+     "ai": {
+      "ratio": 0.7022611971956962,
+      "excess": -0.04034126545404436
+     },
+     "human": {
+      "ratio": 0.7061337831519945,
+      "excess": -0.04552566424034196
+     },
+     "ratio_difference": -0.0038725859562982468,
+     "ratio_difference_ci95": [
+      -0.03839469662110359,
+      0.029998561113568887
+     ],
+     "ratio_difference_ci90": [
+      -0.03224606105557416,
+      0.02560329268778102
+     ],
+     "excess_difference": 0.005184398786297603,
+     "excess_difference_ci95": [
+      -0.004072489790594342,
+      0.016766968275563173
+     ],
+     "equivalent_within_margin": true,
+     "ci95_excludes_zero": false
+    },
+    "project_permutation": {
+     "observed_ratio_difference_length_adjusted": -0.0038725859562982468,
+     "p_two_sided": 0.9,
+     "exact": true,
+     "relabellings": 10,
+     "smallest_attainable_p": 0.1
+    }
+   },
+   "mixed_vs_human": {
+    "ai_projects": [
+     "rh"
+    ],
+    "human_projects": [
+     "carleson",
+     "pnt",
+     "sphere_packing"
+    ],
+    "plain": {
+     "ai": {
+      "ratio": 0.669319983799527,
+      "excess": -0.06351128261826314
+     },
+     "human": {
+      "ratio": 0.6762324561710229,
+      "excess": -0.05092321119741325
+     },
+     "ratio_difference": -0.006912472371495948,
+     "ratio_difference_ci95": [
+      -0.05729006660603541,
+      0.02984220522078121
+     ],
+     "ratio_difference_ci90": [
+      -0.04953946245642113,
+      0.026067627064432497
+     ],
+     "excess_difference": -0.012588071420849889,
+     "excess_difference_ci95": [
+      -0.02462598042547091,
+      0.001442861103920904
+     ],
+     "equivalent_within_margin": true,
+     "ci95_excludes_zero": false
+    },
+    "length_adjusted": {
+     "ai": {
+      "ratio": 0.643019278364604,
+      "excess": -0.06938500809138812
+     },
+     "human": {
+      "ratio": 0.6858997156526493,
+      "excess": -0.04923974260083011
+     },
+     "ratio_difference": -0.04288043728804525,
+     "ratio_difference_ci95": [
+      -0.07161817019552823,
+      -0.017882738264319357
+     ],
+     "ratio_difference_ci90": [
+      -0.06642447750662353,
+      -0.02153583998723499
+     ],
+     "excess_difference": -0.020145265490558006,
+     "excess_difference_ci95": [
+      -0.02980267093636223,
+      -0.008377491906684343
+     ],
+     "equivalent_within_margin": false,
+     "ci95_excludes_zero": true
+    },
+    "project_permutation": {
+     "observed_ratio_difference_length_adjusted": -0.04288043728804525,
+     "p_two_sided": 0.25,
+     "exact": true,
+     "relabellings": 4,
+     "smallest_attainable_p": 0.25
+    }
+   }
+  },
+  "nemotron": {
+   "ai_vs_human": {
+    "ai_projects": [
+     "euler",
+     "navier_stokes"
+    ],
+    "human_projects": [
+     "carleson",
+     "pnt",
+     "sphere_packing"
+    ],
+    "plain": {
+     "ai": {
+      "ratio": 0.838719831698554,
+      "excess": -0.03847113780147374
+     },
+     "human": {
+      "ratio": 0.7676945339427856,
+      "excess": -0.05559619007133526
+     },
+     "ratio_difference": 0.07102529775576838,
+     "ratio_difference_ci95": [
+      0.02391936823189435,
+      0.11244737624789505
+     ],
+     "ratio_difference_ci90": [
+      0.03221857251655107,
+      0.10571759954946629
+     ],
+     "excess_difference": 0.017125052269861524,
+     "excess_difference_ci95": [
+      0.001479918561257203,
+      0.030721673084842808
+     ],
+     "equivalent_within_margin": false,
+     "ci95_excludes_zero": true
+    },
+    "length_adjusted": {
+     "ai": {
+      "ratio": 0.8138355960721414,
+      "excess": -0.047456713114088334
+     },
+     "human": {
+      "ratio": 0.7858227431142202,
+      "excess": -0.04795257760639732
+     },
+     "ratio_difference": 0.02801285295792122,
+     "ratio_difference_ci95": [
+      -0.007022704712005409,
+      0.060946698977715194
+     ],
+     "ratio_difference_ci90": [
+      -0.0003955440013900579,
+      0.05620180973168293
+     ],
+     "excess_difference": 0.0004958644923089839,
+     "excess_difference_ci95": [
+      -0.009680276329485283,
+      0.01042031756675532
+     ],
+     "equivalent_within_margin": false,
+     "ci95_excludes_zero": false
+    },
+    "project_permutation": {
+     "observed_ratio_difference_length_adjusted": 0.02801285295792122,
+     "p_two_sided": 0.2,
+     "exact": true,
+     "relabellings": 10,
+     "smallest_attainable_p": 0.1
+    }
+   }
+  },
+  "constants on nemotron proofs": {
+   "ai_vs_human": {
+    "ai_projects": [
+     "euler",
+     "navier_stokes"
+    ],
+    "human_projects": [
+     "carleson",
+     "pnt",
+     "sphere_packing"
+    ],
+    "plain": {
+     "ai": {
+      "ratio": 0.7538705576240085,
+      "excess": -0.03304200506764424
+     },
+     "human": {
+      "ratio": 0.6703858942879146,
+      "excess": -0.053093448915389765
+     },
+     "ratio_difference": 0.08348466333609383,
+     "ratio_difference_ci95": [
+      0.023287017968121458,
+      0.1406789707018777
+     ],
+     "ratio_difference_ci90": [
+      0.032623074409878286,
+      0.13266360632205185
+     ],
+     "excess_difference": 0.02005144384774553,
+     "excess_difference_ci95": [
+      0.008428487568269681,
+      0.033391868753890566
+     ],
+     "equivalent_within_margin": false,
+     "ci95_excludes_zero": true
+    },
+    "length_adjusted": {
+     "ai": {
+      "ratio": 0.7093301358164738,
+      "excess": -0.03828814495390474
+     },
+     "human": {
+      "ratio": 0.7020854371436335,
+      "excess": -0.04749807557972745
+     },
+     "ratio_difference": 0.007244698672840277,
+     "ratio_difference_ci95": [
+      -0.050363792521908424,
+      0.06904791526903858
+     ],
+     "ratio_difference_ci90": [
+      -0.0424936153074562,
+      0.06037976150688494
+     ],
+     "excess_difference": 0.009209930625822704,
+     "excess_difference_ci95": [
+      -0.0016540005577090615,
+      0.020837627667660452
+     ],
+     "equivalent_within_margin": false,
+     "ci95_excludes_zero": false
+    },
+    "project_permutation": {
+     "observed_ratio_difference_length_adjusted": 0.007244698672840277,
+     "p_two_sided": 0.8,
+     "exact": true,
+     "relabellings": 10,
+     "smallest_attainable_p": 0.1
+    }
+   }
+  },
+  "stepfun": {
+   "ai_vs_human": {
+    "ai_projects": [
+     "euler",
+     "navier_stokes"
+    ],
+    "human_projects": [
+     "carleson",
+     "pnt",
+     "sphere_packing"
+    ],
+    "plain": {
+     "ai": {
+      "ratio": 0.7597016442913789,
+      "excess": -0.039244312504027684
+     },
+     "human": {
+      "ratio": 0.7072988001349161,
+      "excess": -0.047518549282750275
+     },
+     "ratio_difference": 0.05240284415646279,
+     "ratio_difference_ci95": [
+      -0.0027849167939530597,
+      0.10760646560744322
+     ],
+     "ratio_difference_ci90": [
+      0.007803794783136303,
+      0.09889835143823426
+     ],
+     "excess_difference": 0.00827423677872259,
+     "excess_difference_ci95": [
+      -0.0003098548436763704,
+      0.017074034755430127
+     ],
+     "equivalent_within_margin": false,
+     "ci95_excludes_zero": false
+    },
+    "length_adjusted": {
+     "ai": {
+      "ratio": 0.7357336611614909,
+      "excess": -0.0432561492094207
+     },
+     "human": {
+      "ratio": 0.7199313933797075,
+      "excess": -0.0448623104739195
+     },
+     "ratio_difference": 0.015802267781783397,
+     "ratio_difference_ci95": [
+      -0.032891732105940756,
+      0.06563131405482006
+     ],
+     "ratio_difference_ci90": [
+      -0.025631290559362817,
+      0.059575143126945014
+     ],
+     "excess_difference": 0.0016061612644988066,
+     "excess_difference_ci95": [
+      -0.007587595750047386,
+      0.011915781223801413
+     ],
+     "equivalent_within_margin": false,
+     "ci95_excludes_zero": false
+    },
+    "project_permutation": {
+     "observed_ratio_difference_length_adjusted": 0.015802267781783397,
+     "p_two_sided": 0.7,
+     "exact": true,
+     "relabellings": 10,
+     "smallest_attainable_p": 0.1
+    }
+   },
+   "mixed_vs_human": {
+    "ai_projects": [
+     "rh"
+    ],
+    "human_projects": [
+     "carleson",
+     "pnt",
+     "sphere_packing"
+    ],
+    "plain": {
+     "ai": {
+      "ratio": 0.8470427833591777,
+      "excess": -0.023150323772127362
+     },
+     "human": {
+      "ratio": 0.7072988001349161,
+      "excess": -0.047518549282750275
+     },
+     "ratio_difference": 0.13974398322426163,
+     "ratio_difference_ci95": [
+      0.08662504564042824,
+      0.19528111885283247
+     ],
+     "ratio_difference_ci90": [
+      0.09659244804818654,
+      0.18850947569013404
+     ],
+     "excess_difference": 0.024368225510622912,
+     "excess_difference_ci95": [
+      0.01633727826679613,
+      0.03260069663197419
+     ],
+     "equivalent_within_margin": false,
+     "ci95_excludes_zero": true
+    },
+    "length_adjusted": {
+     "ai": {
+      "ratio": 0.819492111344715,
+      "excess": -0.02751939865209628
+     },
+     "human": {
+      "ratio": 0.7133918007682772,
+      "excess": -0.046151104328092316
+     },
+     "ratio_difference": 0.10610031057643776,
+     "ratio_difference_ci95": [
+      0.05830987560037287,
+      0.1562611969916747
+     ],
+     "ratio_difference_ci90": [
+      0.06503412248313291,
+      0.14653105637372776
+     ],
+     "excess_difference": 0.018631705675996035,
+     "excess_difference_ci95": [
+      0.010351147955293643,
+      0.02761070166310814
+     ],
+     "equivalent_within_margin": false,
+     "ci95_excludes_zero": true
+    },
+    "project_permutation": {
+     "observed_ratio_difference_length_adjusted": 0.10610031057643776,
+     "p_two_sided": 0.25,
+     "exact": true,
+     "relabellings": 4,
+     "smallest_attainable_p": 0.25
+    }
+   }
+  },
+  "constants on stepfun proofs": {
+   "ai_vs_human": {
+    "ai_projects": [
+     "euler",
+     "navier_stokes"
+    ],
+    "human_projects": [
+     "carleson",
+     "pnt",
+     "sphere_packing"
+    ],
+    "plain": {
+     "ai": {
+      "ratio": 0.7708797893133195,
+      "excess": -0.030807187269811465
+     },
+     "human": {
+      "ratio": 0.723230174572362,
+      "excess": -0.042374387089192736
+     },
+     "ratio_difference": 0.04764961474095741,
+     "ratio_difference_ci95": [
+      -0.012392447964442346,
+      0.10391283674727941
+     ],
+     "ratio_difference_ci90": [
+      -0.002374652204626476,
+      0.0953057688975076
+     ],
+     "excess_difference": 0.011567199819381271,
+     "excess_difference_ci95": [
+      0.0005714142519158381,
+      0.02422349943790623
+     ],
+     "equivalent_within_margin": false,
+     "ci95_excludes_zero": false
+    },
+    "length_adjusted": {
+     "ai": {
+      "ratio": 0.7440448967190838,
+      "excess": -0.03394393051422068
+     },
+     "human": {
+      "ratio": 0.7423310438315295,
+      "excess": -0.039470209995976044
+     },
+     "ratio_difference": 0.0017138528875543235,
+     "ratio_difference_ci95": [
+      -0.05376999670471505,
+      0.05861803031635685
+     ],
+     "ratio_difference_ci90": [
+      -0.04589555295793263,
+      0.0503883396414146
+     ],
+     "excess_difference": 0.005526279481755367,
+     "excess_difference_ci95": [
+      -0.00510343382422775,
+      0.015533731316829112
+     ],
+     "equivalent_within_margin": false,
+     "ci95_excludes_zero": false
+    },
+    "project_permutation": {
+     "observed_ratio_difference_length_adjusted": 0.0017138528875543235,
+     "p_two_sided": 1.0,
+     "exact": true,
+     "relabellings": 10,
+     "smallest_attainable_p": 0.1
+    }
+   },
+   "mixed_vs_human": {
+    "ai_projects": [
+     "rh"
+    ],
+    "human_projects": [
+     "carleson",
+     "pnt",
+     "sphere_packing"
+    ],
+    "plain": {
+     "ai": {
+      "ratio": 0.7192246105067697,
+      "excess": -0.051064279669821216
+     },
+     "human": {
+      "ratio": 0.723230174572362,
+      "excess": -0.042374387089192736
+     },
+     "ratio_difference": -0.004005564065592382,
+     "ratio_difference_ci95": [
+      -0.052346587765553496,
+      0.04040390569055236
+     ],
+     "ratio_difference_ci90": [
+      -0.042858398748139535,
+      0.03384159165805056
+     ],
+     "excess_difference": -0.00868989258062848,
+     "excess_difference_ci95": [
+      -0.020367770227464308,
+      0.004105237889287376
+     ],
+     "equivalent_within_margin": true,
+     "ci95_excludes_zero": false
+    },
+    "length_adjusted": {
+     "ai": {
+      "ratio": 0.6939919543349824,
+      "excess": -0.055278927699241975
+     },
+     "human": {
+      "ratio": 0.7332901002520239,
+      "excess": -0.040957019119226695
+     },
+     "ratio_difference": -0.039298145917041505,
+     "ratio_difference_ci95": [
+      -0.0845832401258287,
+      0.008470854817398746
+     ],
+     "ratio_difference_ci90": [
+      -0.07696250503417572,
+      0.0008740324830221845
+     ],
+     "excess_difference": -0.01432190858001528,
+     "excess_difference_ci95": [
+      -0.02538101074891228,
+      -0.0022390397887778143
+     ],
+     "equivalent_within_margin": false,
+     "ci95_excludes_zero": false
+    },
+    "project_permutation": {
+     "observed_ratio_difference_length_adjusted": -0.039298145917041505,
+     "p_two_sided": 0.25,
+     "exact": true,
+     "relabellings": 4,
+     "smallest_attainable_p": 0.25
+    }
+   }
+  },
+  "glm": {
+   "ai_vs_human": {
+    "ai_projects": [
+     "euler",
+     "navier_stokes"
+    ],
+    "human_projects": [
+     "carleson"
+    ],
+    "plain": {
+     "ai": {
+      "ratio": 0.7962666337748766,
+      "excess": -0.010522323191621892
+     },
+     "human": {
+      "ratio": 0.764523125329141,
+      "excess": -0.006411610098584892
+     },
+     "ratio_difference": 0.03174350844573559,
+     "ratio_difference_ci95": [
+      -0.27467920297938136,
+      0.34297661470811963
+     ],
+     "ratio_difference_ci90": [
+      -0.2205336566211446,
+      0.31295091470888536
+     ],
+     "excess_difference": -0.004110713093037,
+     "excess_difference_ci95": [
+      -0.012413536304184616,
+      0.0056525728126711715
+     ],
+     "equivalent_within_margin": false,
+     "ci95_excludes_zero": false
+    },
+    "length_adjusted": {
+     "ai": {
+      "ratio": 0.7920099240451595,
+      "excess": -0.010700367122968624
+     },
+     "human": {
+      "ratio": 0.7611080956096742,
+      "excess": -0.0067890939831806996
+     },
+     "ratio_difference": 0.03090182843548528,
+     "ratio_difference_ci95": [
+      -0.2812033953992617,
+      0.36034877038865554
+     ],
+     "ratio_difference_ci90": [
+      -0.2292107635545175,
+      0.3307109274122567
+     ],
+     "excess_difference": -0.003911273139787924,
+     "excess_difference_ci95": [
+      -0.012726222937324786,
+      0.006650034931240785
+     ],
+     "equivalent_within_margin": false,
+     "ci95_excludes_zero": false
+    },
+    "project_permutation": {
+     "observed_ratio_difference_length_adjusted": 0.03090182843548528,
+     "p_two_sided": 0.3333333333333333,
+     "exact": true,
+     "relabellings": 3,
+     "smallest_attainable_p": 0.3333333333333333
+    }
+   }
+  },
+  "constants on glm proofs": {
+   "ai_vs_human": {
+    "ai_projects": [
+     "euler",
+     "navier_stokes"
+    ],
+    "human_projects": [
+     "carleson"
+    ],
+    "plain": {
+     "ai": {
+      "ratio": 0.7807477210115069,
+      "excess": -0.028570552400484228
+     },
+     "human": {
+      "ratio": 0.818467368637243,
+      "excess": -0.0229327333471767
+     },
+     "ratio_difference": -0.0377196476257361,
+     "ratio_difference_ci95": [
+      -0.1636454080575104,
+      0.08968744489384746
+     ],
+     "ratio_difference_ci90": [
+      -0.14654830272449954,
+      0.06581589632652042
+     ],
+     "excess_difference": -0.005637819053307527,
+     "excess_difference_ci95": [
+      -0.02159299725402975,
+      0.010468375167420703
+     ],
+     "equivalent_within_margin": false,
+     "ci95_excludes_zero": false
+    },
+    "length_adjusted": {
+     "ai": {
+      "ratio": 0.774505991636414,
+      "excess": -0.029215276094395656
+     },
+     "human": {
+      "ratio": 0.8278528513049387,
+      "excess": -0.02205466562349212
+     },
+     "ratio_difference": -0.053346859668524704,
+     "ratio_difference_ci95": [
+      -0.17332134652535708,
+      0.06757221322190392
+     ],
+     "ratio_difference_ci90": [
+      -0.15405449840926763,
+      0.04958916225371533
+     ],
+     "excess_difference": -0.007160610470903536,
+     "excess_difference_ci95": [
+      -0.022184526744837,
+      0.008181564382759656
+     ],
+     "equivalent_within_margin": false,
+     "ci95_excludes_zero": false
+    },
+    "project_permutation": {
+     "observed_ratio_difference_length_adjusted": -0.053346859668524704,
+     "p_two_sided": 0.6666666666666666,
+     "exact": true,
+     "relabellings": 3,
+     "smallest_attainable_p": 0.3333333333333333
+    }
+   }
+  }
+ }
+}
