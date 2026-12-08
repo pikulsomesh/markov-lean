@@ -1,0 +1,34 @@
+# configs/ai_human.yaml with the extra AI-written cases (docs/extra_cases.md). AI group: Navier-Stokes and
+# Euler (OpenAI) plus the Math Inc projects whose README says its Gauss agent wrote the Lean. The two whose
+# Lean authorship is not stated (Erdos 1196, FrontierMath hypergraphs) are left out here and counted as AI
+# in configs/ai_human_extra_all.yaml (sensitivity). Human group and the rest as in configs/ai_human.yaml.
+groups:
+  ai: [navier_stokes, euler, strongpnt_gauss, sphere_packing_gauss, rh_curves_gauss, fri_gauss, kakeya_gauss]
+  human: [pfr, sphere_packing, pnt, carleson, flt_regular, sphere_eversion, apap]
+  mixed: [rh]
+pairs:
+  - [sphere_packing, sphere_packing_gauss]
+  - [pnt, strongpnt_gauss]
+case_dirs:
+  pfr: results/pfr
+primary_order: [judge, premise, premise_proxy]
+min_proofs: 30
+equivalence_margin: 0.05
+names:
+  navier_stokes: Navier–Stokes
+  euler: Euler
+  sphere_packing_gauss: Sphere packing (Math Inc)
+  strongpnt_gauss: Strong PNT (Math Inc)
+  rh_curves_gauss: RH for curves (Math Inc)
+  fri_gauss: FRI soundness (Math Inc)
+  kakeya_gauss: Kakeya, finite fields (Math Inc)
+  erdos1196_mathinc: Erdős 1196 (Math Inc)
+  hypergraphs_mathinc: Ramsey hypergraphs (Math Inc)
+  pfr: PFR
+  sphere_packing: Sphere packing (human)
+  pnt: PNT+
+  carleson: Carleson
+  flt_regular: FLT regular
+  sphere_eversion: Sphere eversion
+  apap: LeanAPAP
+  rh: Riemann hypothesis
