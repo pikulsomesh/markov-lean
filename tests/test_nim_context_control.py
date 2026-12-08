@@ -173,7 +173,7 @@ def test_compare_content_judge_no_change(steps, cfg, tmp_path):
     assert m["ordered"]["matched_ratio"] == pytest.approx(m["shuffled"]["matched_ratio"])
     assert res["claude"]["consensus"]["agreement_with_shuffled"]["raw_agreement"] == 1.0
     assert set(res["claude"]) == {"claude-haiku-5-5", "claude-sonnet-5-5", "consensus"}
-    assert res["rho_wp"] is None and "PR 83" in res["rho_wp_note"]
+    assert res["rho_wp"] is None and "confound.py" in res["rho_wp_note"]
     text = (tmp_path / "nim" / "REPORT.md").read_text()
     assert text.startswith(f"# Judge-context control: nim/{MODEL}") and "Every judge-context control" in text
     assert "rho ordered" in N.status(tmp_path / "nim")

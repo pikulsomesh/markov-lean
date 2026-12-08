@@ -27,7 +27,7 @@ scripts/mac_queue.sh                     # resumes the queue where it stopped
 **1. Gold-set check of the NIM judges** (free NIM API, public data; one model per folder, run one at a time):
 
 ```bash
-export NVIDIA_API_KEY=nvapi-...          # already in ~/.zshrc
+export NVIDIA_API_KEY=nvapi-...          # already in your shell profile
 markov-lean nim-judge models --grep nemotron
 markov-lean nim-judge label --steps results/gold/steps_strict25.parquet --all --stratify-by none \
   --model <id> --out results/gold/nim/<id>
@@ -107,7 +107,7 @@ then proofs within projects, reweights both groups to one proof-length mix, and 
 project-label permutation (smallest attainable p with 3 vs 7 projects: 1/120). The verdict reads judge
 labels when every group has them, else exact premise labels, else the source proxy (marked provisional).
 
-## Venue thresholds (written Dec 1 before any of these results; approved by Somesh as written, Dec 1)
+## Venue thresholds (written Dec 1 before any of these results; approved by the author as written, Dec 1)
 
 Two of the three must pass for ICML main track; otherwise the ICLR workshop analysis paper. They are fixed in
 `configs/venue.yaml` (`status: approved`) and must not change once results arrive.
@@ -119,7 +119,7 @@ Two of the three must pass for ICML main track; otherwise the ICLR workshop anal
 | classifier search | the classifier-prior search solves more of the 244 miniF2F problems than the plain LM at the same budget: positive paired difference and Holm-adjusted McNemar p < 0.05 | `results/mac_overnight_b64/minif2f/` |
 | third judge (reported, not counted) | NIM gold accuracy within 5 points of the best Claude judge and kappa ≥ 0.60 against the Claude consensus | `results/three_judges/three_judges.json` |
 
-### Most judges (Somesh, Dec 4)
+### Most judges (the author, Dec 4)
 
 The case-judge and AI-vs-human criteria now run once per qualifying judge (`judges` in `configs/venue.yaml`;
 the thresholds above are unchanged). The Claude judges (Haiku and Sonnet, their consensus) count as one
@@ -152,7 +152,7 @@ and `thursday.sh --analyse`, then the context control. All free. `--status` show
   `nim_cases.sh run`) are not redone: the stage only rebuilds the report.
 - The context control runs last and only for models whose case labels are in.
 
-### Claude judges on the AI cases (paid; needs Somesh's yes)
+### Claude judges on the AI cases (paid; needs the author's yes)
 
 Claude's AI-vs-human vote reads judge labels only when the AI group has them; until then it falls back to
 premise labels (provisional). This labels the same AI proofs the NIM judges labelled (the `nim_cases.sh`

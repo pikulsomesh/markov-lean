@@ -28,7 +28,7 @@ no network).
 ## Setup (Mac Mini)
 
 ```bash
-export NVIDIA_API_KEY=nvapi-...      # from build.nvidia.com; keep it in ~/.zshrc, never in the repo
+export NVIDIA_API_KEY=nvapi-...      # from build.nvidia.com; keep it in your shell profile, never in the repo
 cd ~/markov-lean && git pull && source .venv/bin/activate && pip install -e ".[dev,judge]"
 
 markov-lean nim-judge models                                      # which model ids your key can use

@@ -1,4 +1,4 @@
-"""Shared figure style for the markov-lean paper (one style for every figure).
+"""Shared figure style for the paper (one style for every figure).
 
 Import it in every new figure instead of setting fonts, sizes or colours by hand::
 

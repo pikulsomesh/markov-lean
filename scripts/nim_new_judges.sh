@@ -186,7 +186,7 @@ case "${1:-}" in
   *) echo "usage: $0 [--status|--dry-run]" >&2; exit 2 ;;
 esac
 
-[ -n "${NVIDIA_API_KEY:-}" ] || { echo "NVIDIA_API_KEY is not set (export it, or open a new terminal so ~/.zshrc sets it)" >&2; exit 1; }
+[ -n "${NVIDIA_API_KEY:-}" ] || { echo "NVIDIA_API_KEY is not set (export it, or open a new terminal so your shell profile sets it)" >&2; exit 1; }
 mkdir -p "$STATE_DIR"
 rm -f "$STATE_DIR/run.done"
 if [ "${NOW:-0}" = 1 ]; then

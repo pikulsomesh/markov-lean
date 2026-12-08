@@ -283,7 +283,7 @@ the vLLM runs on EC2 or with published numbers; `search-report` puts that warnin
 
 ### Sharing the Mac with GitHub runner jobs
 
-The Mac also hosts self-hosted GitHub Actions runners. The search holds about 9 GB, so the script
+The search holds about 9 GB, so the script
 runs it under `markov_lean.mac_guard`, which gives that memory back on its own:
 
 * it stops the search cleanly (as Ctrl-C would) when a runner job starts (a `Runner.Worker`

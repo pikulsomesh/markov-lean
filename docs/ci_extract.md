@@ -10,7 +10,7 @@ exact step extraction works for the three case studies it processes next:
 | Euler | `configs/cases/euler.yaml` | v4.34.0-rc2 | same repository and commit as Navier–Stokes |
 
 `scripts/pfr/ExtractSteps.lean` has run on Lean 4.36 and 4.37 but never on 4.34, so Navier–Stokes
-and Euler are the real test. Every job runs on `ubuntu-latest` (never the Mac's self-hosted runners).
+and Euler are the real test. Every job runs on `ubuntu-latest` (never self-hosted runners).
 
 ## What a run does
 
