@@ -436,12 +436,20 @@ def check_todos(paper: Path, lines: list[TexLine], rep: Report) -> None:
         rep.add("WARN", "placeholders", f"{len(tbd)} line(s) use \\tbd (a red dash for a number still waiting on a run)", tbd)
 
 
-def check_previews(paper: Path, rep: Report) -> None:
+MAYBE_RE = re.compile(r"\\(?:maybefigure|maybetable|resultstable)\s*\{([^}]+)\}|\\lettered\s*\{[^}]*\}\s*\{([^}]+)\}")
+
+
+def check_previews(paper: Path, rep: Report, lines: list["TexLine"] | None = None) -> None:
+    """Flag previews that would print. With ``lines`` (the flattened source), only stems the paper names in a
+    \\maybefigure, \\maybetable, \\resultstable or \\lettered count, plus the results macros; a preview no section uses never prints."""
     prev = paper / "figures" / "preview"
     figs = paper / "figures"
+    named = None if lines is None else {n for l in lines for m in MAYBE_RE.findall(l.code) for n in m if n} | {"results_macros"}
     if prev.is_dir() and any(prev.iterdir()):
-        used = sorted(p.stem for p in prev.glob("*.pdf") if not (figs / p.name).is_file())
-        tables = sorted(p.stem for p in prev.glob("*.tex") if not (figs / p.name).is_file())
+        used = sorted(p.stem for p in prev.glob("*.pdf")
+                      if not (figs / p.name).is_file() and (named is None or p.stem in named))
+        tables = sorted(p.stem for p in prev.glob("*.tex")
+                        if not (figs / p.name).is_file() and (named is None or p.stem in named))
         details = [f"figure preview in use: {n}" for n in used] + [f"table/macros preview in use: {n}" for n in tables]
         if details:
             rep.add("FAIL", "placeholders", f"{len(details)} synthetic preview(s) would print in place of results "
@@ -826,7 +834,7 @@ def run(paper: Path, pdf: Path | None) -> Report:
     check_style(paper, lines, rep)
     check_identity(paper, lines, needles, ident["repos"], rep)
     check_todos(paper, lines, rep)
-    check_previews(paper, rep)
+    check_previews(paper, rep, lines)
     check_ack(paper, lines, rep)
     check_statements(paper, lines, rep)
     check_abstract(paper, rep)

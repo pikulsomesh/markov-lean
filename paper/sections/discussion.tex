@@ -42,8 +42,8 @@ Proof depth is a crude clock: one \texttt{simp} or \texttt{linarith} call can
 close a goal that would take a person several steps, so switch rates per move
 reflect Mathlib's proof style as much as the mathematics. A judge labels all
 steps of a proof in one call and gives bookkeeping goals the surrounding
-area; the shuffled-order control (Appendix~\ref{app:context-free}) measures
-how much of the order effect comes from that, on \resCtlProofs{} proofs. The
+area, which shapes Haiku's runs but not the consensus
+(Section~\ref{sec:switches}). The
 gold set checks whole statements, not single steps inside a library proof,
 and both main judges come from one model family; judges from other families
 enter only if they meet a gold-accuracy and agreement check, which Nemotron,
@@ -52,14 +52,8 @@ depends on how finely similarity is matched (0.83 with cosine cells, 0.90
 with all three measures), and its permutation test rejects too often for a
 labeller that is a near-deterministic function of the goal, which is why we
 report the calibrated ratio beside it. Premise areas measure what a step
-uses, not what it is about, and label a third of steps. A goal state can hold
-several open goals, which makes its area ill-defined after a case split, but
-such steps are 0.85\% of the total and dropping them leaves the raw ratio
-unchanged. Proofs in one Mathlib file are not independent, and our intervals
-resample proofs, not files, so they may be too narrow. The traced proofs come from one Mathlib snapshot and are filtered
-to 8 or more tactics, which may over-represent some areas. The AI-written
-projects come from one system and one field, and the RH labels come from one judge
-that labelled only part of the 2{,}319 sampled proofs. The search runs use a
-quantized prover at a small budget with one seed, and the prover was trained
-on data that may overlap with the benchmarks; this affects every condition
-alike but limits what the absolute numbers mean.
+uses, not what it is about, and label a third of steps. Steps with several open goals,
+whose area is ill-defined, are 0.85\% of steps and do not move the raw ratio. The traced proofs come from one Mathlib snapshot, filtered to 8 or
+more tactics, which may over-represent some areas. The AI-written
+projects share one system and one field, and RH has partial labels from one
+judge.
