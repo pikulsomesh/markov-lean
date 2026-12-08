@@ -1,0 +1,666 @@
+{
+ "inputs": {
+  "cases_root": "/mnt/project-files/data/case_labels/results",
+  "nim_root": "/mnt/project-files/data/case_labels/results/ai_vs_human_nim",
+  "mathlib_labels": "data/repro/pilot_judge_labels.parquet",
+  "mathlib_steps": "data/repro/pilot_steps.parquet",
+  "mathlib_premises": "data/repro/premise_labels.parquet",
+  "expert_items": "results/calibration/expert/items.csv",
+  "projects": "['mathlib', 'pnt', 'carleson', 'sphere_packing', 'pfr', 'navier_stokes', 'euler']",
+  "extra_judges": "['navier_stokes=/mnt/project-files/data/case_labels/results/ai_vs_human_nim/stepfun-ai_step-5-preview/ai/labels.parquet']",
+  "out": "results/robustness/move_triggers",
+  "n_boot": "1000",
+  "n_boot_logit": "200",
+  "seed": "0",
+  "no_figures": "False"
+ },
+ "corpora": {
+  "mathlib": {
+   "proofs": 8423,
+   "steps": 126392,
+   "disagreement": {
+    "rr_boundary_interior": [
+     2.262240809378279,
+     2.158156470206499,
+     2.359546725319708
+    ],
+    "split": {
+     "boundary_disagreements": 5730,
+     "exact_split": 0.4150087260034904,
+     "exact_split_null": 0.017472076788830716,
+     "exact_split_null_95": [
+      0.014480802792321118,
+      0.021653577661431066
+     ],
+     "one_judge_neighbour": 0.9157068062827225,
+     "one_judge_neighbour_null": 0.2573534031413613,
+     "interior_disagreements": 11356,
+     "interior_one_judge_run_area": 0.8511799929552659
+    },
+    "clustering": {
+     "p_dis_given_dis": 0.6400809981056894,
+     "p_dis_given_agree": 0.1333357854857101,
+     "relative_risk": [
+      4.800519198758448,
+      4.649114757166472,
+      4.944496361184409
+     ],
+     "pairs": 112179
+    }
+   }
+  },
+  "pnt": {
+   "proofs": 1644,
+   "steps": 20965,
+   "disagreement": {
+    "rr_boundary_interior": [
+     1.8849380819480117,
+     1.717756864073031,
+     2.0806875884229132
+    ],
+    "split": {
+     "boundary_disagreements": 1299,
+     "exact_split": 0.40415704387990764,
+     "exact_split_null": 0.08195535026943801,
+     "exact_split_null_95": [
+      0.06926481909160892,
+      0.09470746728252502
+     ],
+     "one_judge_neighbour": 0.9299461123941494,
+     "one_judge_neighbour_null": 0.6256004618937644,
+     "interior_disagreements": 1490,
+     "interior_one_judge_run_area": 0.8288590604026845
+    },
+    "clustering": {
+     "p_dis_given_dis": 0.5238537794299876,
+     "p_dis_given_agree": 0.16338118705806728,
+     "relative_risk": [
+      3.20632864078656,
+      2.9758231931824493,
+      3.4377830410075667
+     ],
+     "pairs": 12562
+    }
+   },
+   "pairs": {
+    "pairs_compared": 38,
+    "spearman": 0.5610039745603144,
+    "spearman_ci": [
+     0.47684744339923363,
+     0.6660851802499641
+    ],
+    "disagreements_on_top20_switch_pairs": 0.7168099331423113,
+    "switches_on_top20_switch_pairs": 0.9283432222729348,
+    "distinct_disagreement_pairs": 122,
+    "distinct_switch_pairs": 64,
+    "by_context": {
+     "boundary": {
+      "disagreements": 1299,
+      "spearman_with_switch_pairs": 0.6975495278163707,
+      "share_involving_03": 0.1031562740569669,
+      "top_pairs": [
+       "26-30 (204)",
+       "11-26 (158)",
+       "11-30 (121)",
+       "26-28 (106)",
+       "26-40 (95)",
+       "30-54 (65)"
+      ]
+     },
+     "interior": {
+      "disagreements": 1490,
+      "spearman_with_switch_pairs": 0.5720864490489225,
+      "share_involving_03": 0.187248322147651,
+      "top_pairs": [
+       "26-30 (197)",
+       "11-26 (150)",
+       "26-28 (142)",
+       "11-30 (131)",
+       "30-54 (91)",
+       "03-26 (89)"
+      ]
+     }
+    },
+    "switch_share_involving_03": 0.020082154267457783
+   }
+  },
+  "carleson": {
+   "proofs": 2153,
+   "steps": 28564,
+   "disagreement": {
+    "rr_boundary_interior": [
+     1.5845966583901576,
+     1.465343722374556,
+     1.7105347734448717
+    ],
+    "split": {
+     "boundary_disagreements": 2314,
+     "exact_split": 0.3288677614520311,
+     "exact_split_null": 0.07357389801210026,
+     "exact_split_null_95": [
+      0.06439066551426102,
+      0.0834161624891962
+     ],
+     "one_judge_neighbour": 0.8595505617977528,
+     "one_judge_neighbour_null": 0.5581460674157304,
+     "interior_disagreements": 2974,
+     "interior_one_judge_run_area": 0.7726967047747142
+    },
+    "clustering": {
+     "p_dis_given_dis": 0.6657008830022075,
+     "p_dis_given_agree": 0.2115541829412299,
+     "relative_risk": [
+      3.146715766840405,
+      2.980661271573818,
+      3.3137644731081024
+     ],
+     "pairs": 18257
+    }
+   },
+   "pairs": {
+    "pairs_compared": 47,
+    "spearman": 0.46661446550545416,
+    "spearman_ci": [
+     0.3768968066148712,
+     0.5408065845188343
+    ],
+    "disagreements_on_top20_switch_pairs": 0.7152538726333907,
+    "switches_on_top20_switch_pairs": 0.9184,
+    "distinct_disagreement_pairs": 125,
+    "distinct_switch_pairs": 53,
+    "by_context": {
+     "boundary": {
+      "disagreements": 2314,
+      "spearman_with_switch_pairs": 0.5095311563515419,
+      "share_involving_03": 0.20397579948141745,
+      "top_pairs": [
+       "26-28 (369)",
+       "28-42 (264)",
+       "11-26 (135)",
+       "26-42 (113)",
+       "51-54 (111)",
+       "03-28 (110)"
+      ]
+     },
+     "interior": {
+      "disagreements": 2974,
+      "spearman_with_switch_pairs": 0.4960851816685077,
+      "share_involving_03": 0.23570948217888366,
+      "top_pairs": [
+       "26-28 (491)",
+       "28-42 (269)",
+       "03-28 (251)",
+       "11-26 (238)",
+       "28-46 (163)",
+       "26-42 (132)"
+      ]
+     }
+    },
+    "switch_share_involving_03": 0.0504
+   }
+  },
+  "sphere_packing": {
+   "proofs": 784,
+   "steps": 5392,
+   "disagreement": {
+    "rr_boundary_interior": [
+     1.6711463099366008,
+     1.387737806638566,
+     2.07206425070801
+    ],
+    "split": {
+     "boundary_disagreements": 362,
+     "exact_split": 0.3729281767955801,
+     "exact_split_null": 0.04168508287292817,
+     "exact_split_null_95": [
+      0.024861878453038673,
+      0.0608425414364641
+     ],
+     "one_judge_neighbour": 0.8784530386740331,
+     "one_judge_neighbour_null": 0.38212707182320443,
+     "interior_disagreements": 470,
+     "interior_one_judge_run_area": 0.7851063829787234
+    },
+    "clustering": {
+     "p_dis_given_dis": 0.566358024691358,
+     "p_dis_given_agree": 0.1780636425186188,
+     "relative_risk": [
+      3.1806494390461437,
+      2.8475777510507094,
+      3.5650926225108996
+     ],
+     "pairs": 4250
+    }
+   },
+   "pairs": {
+    "pairs_compared": 25,
+    "spearman": 0.4640585940866467,
+    "spearman_ci": [
+     0.3114798631156512,
+     0.6295766321689056
+    ],
+    "disagreements_on_top20_switch_pairs": 0.5780669144981413,
+    "switches_on_top20_switch_pairs": 0.8573743922204214,
+    "distinct_disagreement_pairs": 116,
+    "distinct_switch_pairs": 57,
+    "by_context": {
+     "boundary": {
+      "disagreements": 362,
+      "spearman_with_switch_pairs": 0.5262979553737908,
+      "share_involving_03": 0.10497237569060773,
+      "top_pairs": [
+       "11-30 (49)",
+       "26-30 (24)",
+       "26-28 (19)",
+       "26-40 (18)",
+       "20-52 (18)",
+       "30-40 (15)"
+      ]
+     },
+     "interior": {
+      "disagreements": 470,
+      "spearman_with_switch_pairs": 0.5492000664552342,
+      "share_involving_03": 0.11063829787234042,
+      "top_pairs": [
+       "11-30 (80)",
+       "26-30 (37)",
+       "26-40 (33)",
+       "11-12 (27)",
+       "11-20 (25)",
+       "11-15 (19)"
+      ]
+     }
+    },
+    "switch_share_involving_03": 0.03889789303079417
+   }
+  },
+  "pfr": {
+   "proofs": 861,
+   "steps": 12023,
+   "disagreement": {
+    "rr_boundary_interior": [
+     1.3255466581278164,
+     1.1597425118956113,
+     1.5128966602089668
+    ],
+    "split": {
+     "boundary_disagreements": 1026,
+     "exact_split": 0.24561403508771928,
+     "exact_split_null": 0.08684697855750485,
+     "exact_split_null_95": [
+      0.06920077972709551,
+      0.1023635477582846
+     ],
+     "one_judge_neighbour": 0.8294346978557505,
+     "one_judge_neighbour_null": 0.5737914230019494,
+     "interior_disagreements": 973,
+     "interior_one_judge_run_area": 0.7040082219938335
+    },
+    "clustering": {
+     "p_dis_given_dis": 0.6570779712339136,
+     "p_dis_given_agree": 0.1983602823958096,
+     "relative_risk": [
+      3.312548073120683,
+      3.0381596268366113,
+      3.6315360265539476
+     ],
+     "pairs": 7033
+    }
+   },
+   "pairs": {
+    "pairs_compared": 31,
+    "spearman": 0.6229922818480952,
+    "spearman_ci": [
+     0.5127565946400121,
+     0.7233009278496538
+    ],
+    "disagreements_on_top20_switch_pairs": 0.8335814230425722,
+    "switches_on_top20_switch_pairs": 0.9616908850726552,
+    "distinct_disagreement_pairs": 82,
+    "distinct_switch_pairs": 40,
+    "by_context": {
+     "boundary": {
+      "disagreements": 1026,
+      "spearman_with_switch_pairs": 0.7655759996932937,
+      "share_involving_03": 0.2046783625730994,
+      "top_pairs": [
+       "28-60 (272)",
+       "60-94 (131)",
+       "03-28 (63)",
+       "05-20 (62)",
+       "03-60 (57)",
+       "03-05 (49)"
+      ]
+     },
+     "interior": {
+      "disagreements": 973,
+      "spearman_with_switch_pairs": 0.8560441722095163,
+      "share_involving_03": 0.2199383350462487,
+      "top_pairs": [
+       "28-60 (256)",
+       "60-94 (119)",
+       "03-28 (65)",
+       "03-05 (62)",
+       "20-94 (53)",
+       "20-60 (44)"
+      ]
+     }
+    },
+    "switch_share_involving_03": 0.11690885072655217
+   }
+  },
+  "navier_stokes": {
+   "proofs": 2118,
+   "steps": 14115,
+   "disagreement": {
+    "rr_boundary_interior": [
+     1.795694342884899,
+     1.5945173729013744,
+     2.026128383428909
+    ],
+    "split": {
+     "boundary_disagreements": 564,
+     "exact_split": 0.3776595744680851,
+     "exact_split_null": 0.105,
+     "exact_split_null_95": [
+      0.08687943262411348,
+      0.1276595744680851
+     ],
+     "one_judge_neighbour": 0.9219858156028369,
+     "one_judge_neighbour_null": 0.6629078014184396,
+     "interior_disagreements": 1089,
+     "interior_one_judge_run_area": 0.8292011019283747
+    },
+    "clustering": {
+     "p_dis_given_dis": 0.6674656787971236,
+     "p_dis_given_agree": 0.19202749140893471,
+     "relative_risk": [
+      3.4758860510014844,
+      3.2276968234618417,
+      3.7227926789395607
+     ],
+     "pairs": 11864
+    }
+   },
+   "pairs": {
+    "pairs_compared": 45,
+    "spearman": 0.355196052931931,
+    "spearman_ci": [
+     0.24015473956408995,
+     0.5030644928280664
+    ],
+    "disagreements_on_top20_switch_pairs": 0.6569950101644798,
+    "switches_on_top20_switch_pairs": 0.9064143007360673,
+    "distinct_disagreement_pairs": 207,
+    "distinct_switch_pairs": 64,
+    "by_context": {
+     "boundary": {
+      "disagreements": 564,
+      "spearman_with_switch_pairs": 0.520627498658107,
+      "share_involving_03": 0.06205673758865248,
+      "top_pairs": [
+       "26-35 (142)",
+       "35-76 (58)",
+       "26-28 (39)",
+       "26-54 (35)",
+       "26-76 (22)",
+       "35-42 (20)"
+      ]
+     },
+     "interior": {
+      "disagreements": 1089,
+      "spearman_with_switch_pairs": 0.48532678685838265,
+      "share_involving_03": 0.03764921946740129,
+      "top_pairs": [
+       "26-35 (404)",
+       "35-76 (54)",
+       "26-54 (53)",
+       "26-76 (51)",
+       "26-28 (49)",
+       "26-46 (43)"
+      ]
+     }
+    },
+    "switch_share_involving_03": 0.010515247108307046
+   }
+  },
+  "euler": {
+   "proofs": 876,
+   "steps": 6050,
+   "disagreement": {
+    "rr_boundary_interior": [
+     1.6059914134923021,
+     1.3418531219753305,
+     1.906351020780448
+    ],
+    "split": {
+     "boundary_disagreements": 279,
+     "exact_split": 0.4157706093189964,
+     "exact_split_null": 0.05666666666666667,
+     "exact_split_null_95": [
+      0.03216845878136201,
+      0.08252688172043013
+     ],
+     "one_judge_neighbour": 0.8637992831541219,
+     "one_judge_neighbour_null": 0.5149641577060932,
+     "interior_disagreements": 485,
+     "interior_one_judge_run_area": 0.8577319587628865
+    },
+    "clustering": {
+     "p_dis_given_dis": 0.7021769337656323,
+     "p_dis_given_agree": 0.21677327647476902,
+     "relative_risk": [
+      3.2392227731417855,
+      2.924646797628087,
+      3.589277695350166
+     ],
+     "pairs": 4973
+    }
+   },
+   "pairs": {
+    "pairs_compared": 34,
+    "spearman": 0.5361776347712685,
+    "spearman_ci": [
+     0.38172587176910533,
+     0.651263250060059
+    ],
+    "disagreements_on_top20_switch_pairs": 0.5251547987616099,
+    "switches_on_top20_switch_pairs": 0.915948275862069,
+    "distinct_disagreement_pairs": 160,
+    "distinct_switch_pairs": 44,
+    "by_context": {
+     "boundary": {
+      "disagreements": 279,
+      "spearman_with_switch_pairs": 0.8251381053493131,
+      "share_involving_03": 0.0931899641577061,
+      "top_pairs": [
+       "26-34 (24)",
+       "35-46 (22)",
+       "28-46 (21)",
+       "26-35 (19)",
+       "26-46 (19)",
+       "26-28 (18)"
+      ]
+     },
+     "interior": {
+      "disagreements": 485,
+      "spearman_with_switch_pairs": 0.6922290914382319,
+      "share_involving_03": 0.06597938144329897,
+      "top_pairs": [
+       "26-35 (76)",
+       "26-46 (54)",
+       "35-46 (34)",
+       "26-34 (29)",
+       "26-28 (23)",
+       "11-26 (20)"
+      ]
+     }
+    },
+    "switch_share_involving_03": 0.01293103448275862
+   }
+  }
+ },
+ "lasting_direction": {
+  "lasting": {
+   "n": 1286,
+   "into_statement_area": [
+    0.43468118195956457,
+    0.40690124431700564,
+    0.46346439003555623
+   ],
+   "out_of_statement_area": [
+    0.37325038880248834,
+    0.3485946466948492,
+    0.3984066894477426
+   ]
+  },
+  "detour": {
+   "n": 3933,
+   "into_statement_area": [
+    0.34172387490465295,
+    0.3305916464652596,
+    0.3528716652708127
+   ],
+   "out_of_statement_area": [
+    0.5191965420798372,
+    0.5043115885198818,
+    0.5336935665175077
+   ]
+  }
+ },
+ "pairs": {
+  "pairs_compared": 187,
+  "spearman": 0.6061666857924957,
+  "spearman_ci": [
+   0.568438736456061,
+   0.6423354370060423
+  ],
+  "disagreements_on_top20_switch_pairs": 0.32830032270479914,
+  "switches_on_top20_switch_pairs": 0.5733837765661511,
+  "distinct_disagreement_pairs": 355,
+  "distinct_switch_pairs": 223,
+  "by_context": {
+   "boundary": {
+    "disagreements": 5730,
+    "spearman_with_switch_pairs": 0.7922816169665755,
+    "share_involving_03": 0.193717277486911,
+    "top_pairs": [
+     "26-28 (320)",
+     "26-54 (244)",
+     "26-46 (220)",
+     "28-60 (172)",
+     "03-28 (170)",
+     "03-05 (140)"
+    ]
+   },
+   "interior": {
+    "disagreements": 11356,
+    "spearman_with_switch_pairs": 0.6874933225243219,
+    "share_involving_03": 0.2939415287072913,
+    "top_pairs": [
+     "03-05 (496)",
+     "26-28 (431)",
+     "12-13 (409)",
+     "03-11 (379)",
+     "03-06 (366)",
+     "03-54 (359)"
+    ]
+   }
+  },
+  "switch_share_involving_03": 0.09936575052854123
+ },
+ "confidence": [
+  {
+   "context": "interior",
+   "judges": "agree",
+   "steps": 63015,
+   "mean_min_confidence": 0.6223497579941283,
+   "share_min_confidence_below_0.7": 0.654368007617234
+  },
+  {
+   "context": "interior",
+   "judges": "disagree",
+   "steps": 11356,
+   "mean_min_confidence": 0.48724903134906655,
+   "share_min_confidence_below_0.7": 0.9813314547375837
+  },
+  {
+   "context": "boundary",
+   "judges": "agree",
+   "steps": 10858,
+   "mean_min_confidence": 0.5587861484619635,
+   "share_min_confidence_below_0.7": 0.8486829987106281
+  },
+  {
+   "context": "boundary",
+   "judges": "disagree",
+   "steps": 5730,
+   "mean_min_confidence": 0.49020942408376966,
+   "share_min_confidence_below_0.7": 0.9806282722513089
+  },
+  {
+   "context": "edge",
+   "judges": "agree",
+   "steps": 15705,
+   "mean_min_confidence": 0.6053040432983126,
+   "share_min_confidence_below_0.7": 0.7334606813116842
+  },
+  {
+   "context": "edge",
+   "judges": "disagree",
+   "steps": 16691,
+   "mean_min_confidence": 0.5009735785752801,
+   "share_min_confidence_below_0.7": 0.9563836798274519
+  }
+ ],
+ "expert_unsure": [
+  {
+   "items": "switch pairs (A1, F1)",
+   "n": 95,
+   "unsure": 32,
+   "share": 0.3368421052631579,
+   "ci": [
+    0.2497925208690738,
+    0.43657390521505
+   ]
+  },
+  {
+   "items": "stay pairs (A0, F0)",
+   "n": 208,
+   "unsure": 15,
+   "share": 0.07211538461538461,
+   "ci": [
+    0.044186785781555764,
+    0.11556220320297933
+   ]
+  }
+ ],
+ "families_covered": {
+  "structural": "introduce, split or destructure the goal (intro, rintro, cases, rcases, obtain, induction, constructor, by_cases, ext, use, left/right, by_contra, specialize, ...)",
+  "claim": "state an intermediate goal (have, show, suffices, calc, change, set, let)",
+  "rewrite": "rewrite with equations (rw, rwa, erw, nth_rw, simp_rw, conv, unfold)",
+  "simp": "simplifier and cast normalisation (simp, simpa, simp_all, dsimp, field_simp, push_cast, norm_cast, exact_mod_cast, push_neg)",
+  "exact/apply": "close or reduce the goal with a named term or lemma (exact, apply, refine, convert, exacts)",
+  "arith. automation": "general decision procedures and solvers (norm_num, linarith, nlinarith, positivity, ring, omega, decide, aesop, tauto, abel, linear_combination, rfl, assumption, trivial)",
+  "domain automation": "field-specific automation (filter_upwards, measurability, fun_prop, continuity, gcongr, bound, mono)",
+  "other": "every other tactic"
+ },
+ "top_words_in_other": {
+  "swap": 228,
+  "tfae_have": 170,
+  "all_goals": 113,
+  "slice_lhs": 103,
+  "slice_rhs": 74,
+  "nontriviality": 42,
+  "introv": 40,
+  "classical": 34,
+  "clear_value": 33,
+  "tfae_finish": 33,
+  "rotate_left": 32,
+  "iterate": 27,
+  "on_goal": 26,
+  "rsuffices": 24,
+  "repeat": 22
+ },
+ "seconds": 362.4
+}
