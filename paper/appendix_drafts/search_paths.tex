@@ -1,0 +1,158 @@
+% DRAFT for the author's wording. Not \input by main.tex.
+% Suggested table-of-contents entry: "Area paths of proof-search attempts".
+% Numbers from: python -m markov_lean.search_paths (results/search_paths/REPORT.md, 2,000 bootstrap resamples).
+% Figure: paper/figures/search_paths.pdf. Speculative statements are marked [speculative].
+\section{Area paths of proof-search attempts}
+\label{app:search-paths}
+
+\textcolor{red}{[DRAFT: wording is the author's to set.]}
+
+Section~\ref{sec:search} reports that reweighting candidate tactics by area
+leaves the solve rate where it was. This appendix reads the saved search trees
+of those runs to ask how the search itself moves between areas, and whether
+that movement says anything about which attempts fail.
+
+\paragraph{Data and terms.}
+An \emph{attempt} is one theorem searched under one prior and seed. Its search
+tree has the theorem's statement as its \emph{root}; every other \emph{node} is
+a goal state one Lean-accepted tactic produced from its parent, and an
+\emph{edge} joins the two. \emph{Expansions} are the nodes the search asked the
+prover to extend, in the order it asked. A node's \emph{target} is the part of
+its goal after the turnstile ($\vdash$); an edge \emph{keeps the target} when
+only hypotheses changed, as after \texttt{have h : \dots}. We use the two runs
+of Section~\ref{sec:search} with budgets of 64 and 12 expansions per theorem: 1{,}913
+attempts (1{,}484 on 212 miniF2F test problems whose statements elaborate, 429
+on 143 PutnamBench problems) and 31{,}446 nodes. Across priors, 46\% of the
+miniF2F attempts and 1\% of the PutnamBench attempts end with a proof.
+
+\paragraph{Labels without judges.}
+Labelling every node with the judges would cost model calls, so we use two
+free labels. The first is the linear classifier behind the classifier prior
+(Section~\ref{sec:search}), trained on the judges' consensus labels of
+human proof steps; we keep its label only where its top probability is at
+least 0.5 (\emph{confident} labels). The second assigns a state the most
+common Mathlib area of the constants it names (\emph{constant} labels; no
+judge involved). Both transfer poorly from Mathlib to competition goals. The
+classifier's median top probability is 0.31 on miniF2F search states against
+0.63 on states of human Mathlib proofs from the LeanDojo test split, which the
+classifier never saw; confident labels cover 26\% of miniF2F states against
+71\% of human ones, and constant labels 13\% against 75\%, since competition
+goals name few Mathlib constants.
+
+\paragraph{The classifier's raw switches on search trees are noise.}
+An edge that only adds a hypothesis should not change a goal's area, so the
+rate at which the raw (unthresholded) label switches across such edges is the
+labeller's noise floor. In human proofs the raw label switches on 3.7\%
+[2.3, 5.3] of edges that keep the target and on 6.6\% [4.9, 8.4] of edges that
+change it, a difference of +2.9 points [+1.1, +4.7]: there is signal above the
+floor. In miniF2F search trees, where 76\% of edges keep the target, it
+switches on 19.9\% [16.2, 24.0] of edges that keep the target and on 13.6\%
+[10.1, 17.3] of edges that change it, a difference of $-6.3$ points
+[$-11.3$, $-1.5$] (Figure~\ref{fig:search-paths}A). Raw area switches inside
+search trees therefore tell us about the labeller, not the search, and the
+rest of this appendix uses confident and constant labels only.
+
+\paragraph{Search attempts stay in their root's area.}
+With confident labels, no miniF2F attempt, solved or not, has expanded nodes
+in more than one area (0 of 326 failed and 0 of 81 solved attempts with any
+labelled node), and no labelled miniF2F edge switches area (0 of 6{,}792). On
+PutnamBench 2.5\% [0.0, 6.0] of failed attempts span two areas. Constant labels
+agree for solved attempts (0 of 41) and find 9.5\% [1.9, 19.4] of failed
+miniF2F attempts spanning two areas, though failed attempts are also larger
+(median 12 expansions against 3), so more of their nodes get a chance to be
+labelled differently. Human proofs move little at this scale too: with
+confident labels 1.0\% [0.3, 1.8] of LeanDojo test proofs of one to six
+tactics span two areas, and with constant labels 2.9\% [1.6, 4.0]
+(Figure~\ref{fig:search-paths}B). Solved search proofs are this short (median
+depth 2), so the pattern seen in longer human proofs, which keep to a home
+area and make short detours from it, has no room to appear.
+
+\paragraph{Failed attempts neither stall in one area nor wander.}
+To compare attempts of equal length we take the first four expansions of
+every miniF2F attempt not yet solved after them: 833 attempts on 123
+theorems, of which 638 end unsolved and 195 are solved later. With confident
+labels every one of them stays in its root's area throughout, so the share of
+expansions off the root area is 0 for both groups. With constant labels the
+share is 5.2\% for attempts that end unsolved and 0 for those solved later, a
+difference of +5.2 points [0.0, +17.5]; over eight expansions (614 attempts,
+only 34 solved later) it is +7.4 points [0.0, +21.5]. \emph{[speculative]}
+The direction would fit failed attempts drifting slightly, but both intervals
+reach zero and the label covers few states.
+
+\paragraph{What does separate failed attempts early.}
+Over the same four expansions, the share of sampled tactics that Lean rejected
+separates attempts that end unsolved from those solved later with an area
+under the ROC curve (AUROC; 0.5 is chance) of 0.68 [0.57, 0.79]
+(Figure~\ref{fig:search-paths}C). Depth reached (0.51 [0.41, 0.62]), the mean
+language-model log-probability of the tactics (0.47 [0.36, 0.58]) and the
+number of tactics tried (0.49 [0.37, 0.59]) do not. A logistic model on all
+four, fit out of fold with folds grouped by theorem, reaches 0.62
+[0.51, 0.74]; adding the constant-label area measures changes it by +0.001.
+Area measures alone sit at 0.48--0.53. In this search, an attempt heading for
+failure shows itself through tactics Lean will not accept, not through where
+its goals sit.
+
+\paragraph{The area priors change which nodes are expanded about as much as
+random scores do.}
+For each theorem we compare the sequence of expanded states under each prior
+with the language model's own. In the 64-expansion run, the MSM prior expands
+exactly the same states in the same order on 59.9\% [52.8, 66.5] of
+theorems, the classifier prior on 59.9\% [53.3, 66.5] and random scores at
+the same weight on 52.8\% [46.2, 59.4]. Among theorems the language model
+needs at least four expansions for, the shares are 35.1\%, 35.1\% and 25.2\%;
+where the sequences part, they part at the fifth or sixth expansion under the
+area priors and the fifth under random scores (medians). The 12-expansion run
+and PutnamBench give the same picture (Table~\ref{tab:search-paths-divergence}).
+Together with the previous paragraphs this explains the null result of
+Section~\ref{sec:search}: the eight candidates at a node rarely lead to
+different areas, so an area score has little to choose between, and the
+prior changes the search less than random scores do.
+
+\paragraph{What this means for steering search by area.}
+\emph{[speculative]} At the scale of competition problems a search attempt
+does not stall in one area in any way these labels can see, because solved
+attempts stay in one area too. A tool that watches for a search stuck in one
+area would need longer,
+Mathlib-scale proofs, where human proofs do move between areas, and labels
+that hold up on the goals the prover produces. The judges' step labels would
+be the direct test: labelling the 833 four-expansion windows above costs about
+3{,}300 judge calls.
+
+\begin{figure}[t]
+\centering
+\maybefigure{search_paths}{\textwidth}
+\caption{\textcolor{red}{[DRAFT]} Area paths of proof-search attempts.
+\textbf{A}: share of edges on which the classifier's raw label switches, for
+edges that keep the goal's target (open markers) and edges that change it
+(filled), in miniF2F search trees and human Mathlib proofs (LeanDojo test).
+\textbf{B}: share of miniF2F search attempts, failed or solved, and of human
+proofs of one to six tactics whose labelled states span two or more areas,
+with confident classifier labels (probability $\geq 0.5$) and constant labels.
+\textbf{C}: AUROC for an attempt ending unsolved, from its first four
+expansions, among the 833 miniF2F attempts still open after them; dashed line
+at chance. Bars are 95\% bootstrap intervals over theorems.}
+\label{fig:search-paths}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textcolor{red}{[DRAFT]} Share of theorems whose expanded-state
+sequence under a prior equals the language model's, with 95\% bootstrap
+intervals over theorems, and the median expansion (counted from 0) at which
+differing sequences first part.}
+\label{tab:search-paths-divergence}
+\small
+\begin{tabular}{llcccc}
+\toprule
+Run & Prior & Theorems & Identical & Identical, 4+ exp. & First difference \\
+\midrule
+64 exp., miniF2F & MSM & 212 & 0.60 [0.53, 0.67] & 0.35 [0.27, 0.44] & 5 \\
+ & classifier & 212 & 0.60 [0.53, 0.67] & 0.35 [0.27, 0.44] & 6 \\
+ & random & 212 & 0.53 [0.46, 0.59] & 0.25 [0.18, 0.33] & 4 \\
+12 exp., miniF2F & MSM & 212 & 0.66 [0.59, 0.73] & 0.45 [0.36, 0.54] & 5 \\
+ & random & 212 & 0.57 [0.51, 0.64] & 0.32 [0.24, 0.39] & 4 \\
+12 exp., PutnamBench & MSM & 143 & 0.72 [0.65, 0.79] & 0.39 [0.28, 0.51] & 5.5 \\
+ & random & 143 & 0.71 [0.64, 0.78] & 0.38 [0.26, 0.51] & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
