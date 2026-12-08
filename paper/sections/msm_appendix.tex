@@ -13,7 +13,7 @@ between microstates within each proof, keep the largest strongly connected
 set, and estimate a reversible maximum-likelihood transition matrix $\T(\lag)$
 with deeptime \citep{hoffmann2022deeptime}. PCCA+
 \citep{deuflhard2005pcca,roblitz2013fuzzy} groups the microstates into $m=10$
-metastable sets, fixed before any label was seen. The implied timescales
+metastable sets. The implied timescales
 $t_i(\lag) = -\lag/\ln |\lambda_i(\lag)|$ should stop changing with $\lag$
 if the dynamics are Markovian, and the Chapman--Kolmogorov test checks that
 $\T(\lag)^k \approx \T(k\lag)$ \citep{prinz2011markov}. We also required a
@@ -26,8 +26,8 @@ folder.
 
 \subsection{Results}
 \label{sec:msm-results}
-The Markov state model does not describe the goal dynamics well even before
-any label is read (Appendix~\ref{app:checks}). At the chosen lag the slow implied
+The Markov state model does not describe the goal dynamics well, judged on
+the goals alone without any label (Appendix~\ref{app:checks}). At the chosen lag the slow implied
 timescales still change with the lag, the slowest (\resSlowestTimescale{}
 steps) is longer than almost every proof, and \resChecksFailed{} of the model
 checks are not met. One macrostate holds 86--98\% of steps over 12 settings of

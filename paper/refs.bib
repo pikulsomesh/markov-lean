@@ -1,10 +1,13 @@
+% related_work.bib: paper/refs.bib (30 entries, checked 2026-11-25) plus the entries
+% added for the related-work rewrite (checked 2026-12-08). Every entry was checked
+% against the pages named in the comment above it; fields that could not be
+% confirmed were left out rather than filled from memory.
+
 % References for the markov-lean paper.
-%
 % Every entry was checked on 2026-11-25 against the pages named in the comment
 % above it. No field was filled from memory; fields that could not be confirmed
 % were left out. Add an entry only after reading a primary source (arXiv,
 % proceedings site, publisher, or the publisher's PDF), and note the source.
-
 % Verified: proceedings.neurips.cc (NeurIPS 2023 D&B abstract page), neurips.cc
 % virtual poster 73510, arxiv.org/abs/2306.15626v2. Authors as in the proceedings.
 @inproceedings{yang2023leandojo,
@@ -193,7 +196,6 @@
 
 % ---- Related work: search, premise selection, library structure, LLM judges.
 % Each entry below was read on the primary page(s) named in its comment.
-
 % Verified: arxiv.org/abs/2009.03393 (title, authors, v1 2020-09-07; no venue or DOI).
 @misc{polu2020generative,
   title         = {Generative Language Modeling for Automated Theorem Proving},
@@ -357,7 +359,6 @@
 
 % TODO (not yet verified, do not cite until checked):
 %  - the featurizer's embedding model, if one replaces TF-IDF + SVD
-
 % Research formalizations used as case studies (Appendix app:projects). Each entry was checked
 % against the project's own page (Dec 5, 2026); authors are given as the project's contributors.
 @misc{pntplus,
@@ -386,4 +387,1135 @@
   title        = {The polynomial {Freiman--Ruzsa} conjecture},
   howpublished = {\url{https://teorth.github.io/pfr}},
   year         = {2026}
+}
+
+% Group A references for "Do Lean Proofs Move Between Areas of Mathematics?":
+% neural theorem proving, premise selection, autoformalization.
+% Checked on 2026-12-08 against the pages named in the comment above each entry.
+% No field was filled from memory; a field that could not be confirmed was left out.
+% dblp.org and openreview.net could not be read from this session (robots block /
+% browser check), so venues were confirmed on proceedings sites, iclr.cc / neurips.cc /
+% icml.cc virtual pages, publisher pages, or arXiv.
+% Entries already in existing_refs.bib (LeanDojo, DeepSeek-Prover-V1.5, miniF2F,
+% ProofNet, PutnamBench, GPT-f, HTPS, Magnushammer, Graph2Tac, LeanAgent, ...) are not
+% repeated here.
+% Venue check for two EXISTING entries (no change needed, both stay misc):
+%  - azerbayev2023proofnet: arxiv.org/abs/2302.12433 (v1 only, no comments or
+%    journal-ref), the authors' GitHub README (cites it as misc arXiv) and the
+%    EleutherAI paper page name no venue. Only the earlier, differently titled
+%    3-author workshop version appeared at the NeurIPS 2022 MATH-AI workshop.
+%  - polu2020generative: arxiv.org/abs/2009.03393 (v1 only, no comments or
+%    journal-ref) and the paper's own first page (ar5iv) name no venue. Searches
+%    found no conference or journal version. It is arXiv-only.
+%% Benchmarks and provers used in the paper
+% Verified: proceedings.iclr.cc/paper_files/paper/2025/hash/1b5ef7bcc702a0232b4f1aea2523d0d2-Abstract-Conference.html,
+% iclr.cc/virtual/2025/oral/31870, arxiv.org/abs/2408.03350 (v3, 2025-03-04).
+% Same three authors on both. miniCTX-v2 has no paper of its own: the project page
+% cmu-l3.github.io/minictx describes it as an update with theorems after a
+% 2024-11-28 cutoff and gives only this paper as the citation; the arXiv v3 abstract
+% footnote points to the project page for "future updates including miniCTX-v2".
+% Cite this entry for miniCTX-v2 (optionally with a footnote to the project page).
+@inproceedings{hu2025minictx,
+  title     = {{miniCTX}: Neural Theorem Proving with (Long-)Contexts},
+  author    = {Hu, Jiewen and Zhu, Thomas and Welleck, Sean},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025},
+  eprint    = {2408.03350},
+  archivePrefix = {arXiv}
+}
+
+% Verified: arxiv.org/abs/2507.23726 (v1 2025-07-31, v2 2025-08-01; 36 authors,
+% listed in full below in arXiv order; no journal-ref), arxiv.org/pdf/2507.23726
+% (header "ByteDance Seed AI4Math"; reports 81.8% on MiniCTX-v2), and
+% seed.bytedance.com public_papers page. arXiv-only as of 2026-12-08.
+@misc{chen2025seedprover,
+  title         = {{Seed-Prover}: Deep and Broad Reasoning for Automated Theorem Proving},
+  author        = {Chen, Luoxin and Gu, Jinming and Huang, Liankai and Huang, Wenhao and Jiang, Zhicheng and Jie, Allan and Jin, Xiaoran and Jin, Xing and Li, Chenggang and Ma, Kaijing and Ren, Cheng and Shen, Jiawei and Shi, Wenlei and Sun, Tong and Sun, He and Wang, Jiahui and Wang, Siran and Wang, Zhihong and Wei, Chenrui and Wei, Shufa and Wu, Yonghui and Wu, Yuchen and Xia, Yihang and Xin, Huajian and Yang, Fan and Ying, Huaiyuan and Yuan, Hongyi and Yuan, Zheng and Zhan, Tianyang and Zhang, Chi and Zhang, Yue and Zhang, Ge and Zhao, Tianyun and Zhao, Jianqiu and Zhou, Yichi and Zhu, Thomas Hanwen},
+  year          = {2025},
+  eprint        = {2507.23726},
+  archivePrefix = {arXiv}
+}
+
+% Verified: arxiv.org/abs/2512.17260v1 (submitted 2025-12-19; 22 authors in full
+% below; no journal-ref), seed.bytedance.com Seed Prover 1.5 blog page (in search
+% results). The abstract does not mention miniCTX.
+@misc{chen2025seedprover15,
+  title         = {{Seed-Prover} 1.5: Mastering Undergraduate-Level Theorem Proving via Learning from Experience},
+  author        = {Chen, Jiangjie and Chen, Wenxiang and Du, Jiacheng and Hu, Jinyi and Jiang, Zhicheng and Jie, Allan and Jin, Xiaoran and Jin, Xing and Li, Chenggang and Shi, Wenlei and Wang, Zhihong and Wang, Mingxuan and Wei, Chenrui and Wei, Shufa and Xin, Huajian and Yang, Fan and Gao, Weihao and Yuan, Zheng and Zhan, Tianyang and Zheng, Zeyu and Zhou, Tianxi and Zhu, Thomas Hanwen},
+  year          = {2025},
+  eprint        = {2512.17260},
+  archivePrefix = {arXiv}
+}
+
+%% Step-level and whole-proof LLM provers for Lean
+% Verified: arxiv.org/abs/2405.14333 (v1, 2024-05-23; 9 authors; no journal-ref) and
+% neurips.cc/virtual/2024/98511 (poster at the MATH-AI 4th workshop, NeurIPS 2024,
+% where the title drops "DeepSeek-Prover:"). Kept as arXiv because the workshop is
+% non-archival.
+@misc{xin2024deepseekprover,
+  title         = {{DeepSeek-Prover}: Advancing Theorem Proving in {LLMs} through Large-Scale Synthetic Data},
+  author        = {Xin, Huajian and Guo, Daya and Shao, Zhihong and Ren, Zhizhou and Zhu, Qihao and Liu, Bo and Ruan, Chong and Li, Wenda and Liang, Xiaodan},
+  year          = {2024},
+  eprint        = {2405.14333},
+  archivePrefix = {arXiv}
+}
+
+% Verified: arxiv.org/abs/2504.21801 (v1 2025-04-30, v2 2025-07-18; 18 authors;
+% no journal-ref). No venue found.
+@misc{ren2025deepseekproverv2,
+  title         = {{DeepSeek-Prover-V2}: Advancing Formal Mathematical Reasoning via Reinforcement Learning for Subgoal Decomposition},
+  author        = {Ren, Z. Z. and Shao, Zhihong and Song, Junxiao and Xin, Huajian and Wang, Haocheng and Zhao, Wanjia and Zhang, Liyue and Fu, Zhe and Zhu, Qihao and Yang, Dejian and Wu, Z. F. and Gou, Zhibin and Ma, Shirong and Tang, Hongxuan and Liu, Yuxuan and Gao, Wenjun and Guo, Daya and Ruan, Chong},
+  year          = {2025},
+  eprint        = {2504.21801},
+  archivePrefix = {arXiv}
+}
+
+% Verified: arxiv.org/abs/2502.07640v3 (v1 2025-02-11, v3 2025-04-19; 11 authors) and
+% the author manuscript at par.nsf.gov/servlets/purl/10635650, whose header reads
+% "Published as a conference paper at COLM 2025" with the same title and authors.
+% COLM has no page numbers. The COLM/OpenReview page itself could not be read here.
+@inproceedings{lin2025goedelprover,
+  title     = {{Goedel-Prover}: A Frontier Model for Open-Source Automated Theorem Proving},
+  author    = {Lin, Yong and Tang, Shange and Lyu, Bohan and Wu, Jiayun and Lin, Hongzhou and Yang, Kaiyu and Li, Jia and Xia, Mengzhou and Chen, Danqi and Arora, Sanjeev and Jin, Chi},
+  booktitle = {Conference on Language Modeling (COLM)},
+  year      = {2025},
+  eprint    = {2502.07640},
+  archivePrefix = {arXiv}
+}
+
+% Verified: proceedings.iclr.cc/paper_files/paper/2026/hash/13e8be77982beb73d7ed0bbf122f9f3c-Abstract-Conference.html
+% (ICLR 2026; 20 authors), iclr.cc/virtual/2026/poster/10007912 and
+% arxiv.org/abs/2508.03613v1 (in search results). Authors as in the ICLR proceedings.
+@inproceedings{lin2026goedelproverv2,
+  title     = {{Goedel-Prover-V2}: Scaling Formal Theorem Proving with Scaffolded Data Synthesis and Self-Correction},
+  author    = {Lin, Yong and Tang, Shange and Lyu, Bohan and Yang, Ziran and Chung, Jui-Hui and Zhao, Haoyu and Jiang, Lai and Geng, Yihan and Ge, Jiawei and Sun, Jingruo and Wu, Jiayun and Gesi, Jiri and Lu, Ximing and Acuna, David and Yang, Kaiyu and Lin, Hongzhou and Choi, Yejin and Chen, Danqi and Arora, Sanjeev and Jin, Chi},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026},
+  eprint    = {2508.03613},
+  archivePrefix = {arXiv}
+}
+
+% Verified: arxiv.org/abs/2504.11354v1 (submitted 2025-04-15; 40 authors listed in
+% full below in arXiv order; comments "22 pages"; no journal-ref). No venue found.
+% The 27th author appears on arXiv as "Moreira Machado" (copied as shown).
+@misc{wang2025kiminaprover,
+  title         = {{Kimina-Prover} Preview: Towards Large Formal Reasoning Models with Reinforcement Learning},
+  author        = {Wang, Haiming and Unsal, Mert and Lin, Xiaohan and Baksys, Mantas and Liu, Junqi and Dos Santos, Marco and Sung, Flood and Vinyes, Marina and Ying, Zhenzhe and Zhu, Zekai and Lu, Jianqiao and de Saxc{\'e}, Hugues and Bailey, Bolton and Song, Chendong and Xiao, Chenjun and Zhang, Dehao and Zhang, Ebony and Pu, Frederick and Zhu, Han and Liu, Jiawei and Bayer, Jonas and Michel, Julien and Yu, Longhui and Dreyfus-Schmidt, L{\'e}o and Tunstall, Lewis and Pagani, Luigi and Machado, Moreira and Bourigault, Pauline and Wang, Ran and Polu, Stanislas and Barroyer, Thibaut and Li, Wen-Ding and Niu, Yazhe and Fleureau, Yann and Hu, Yangyang and Yu, Zhouliang and Wang, Zihan and Yang, Zhilin and Liu, Zhengying and Li, Jia},
+  year          = {2025},
+  eprint        = {2504.11354},
+  archivePrefix = {arXiv}
+}
+
+% Verified: arxiv.org/abs/2410.15700 (v1 2024-10-21, v2 2025-10-21; 8 authors; no
+% journal-ref) and icml.cc/virtual/2025/52379 (poster at the "2nd AI for Math
+% Workshop  at  ICML 2025", same authors and v2 title). Title follows arXiv v2; v1 was
+% titled "... via Expert Iteration on Large-Scale LEAN Problems" (per arXiv html v1
+% in search results). Kept as arXiv because the workshop is non-archival.
+@misc{wu2024internlm25stepprover,
+  title         = {{InternLM2.5-StepProver}: Advancing Automated Theorem Proving via Critic-Guided Search},
+  author        = {Wu, Zijian and Huang, Suozhi and Zhou, Zhejian and Ying, Huaiyuan and Yuan, Zheng and Zhang, Wenwei and Lin, Dahua and Chen, Kai},
+  year          = {2024},
+  eprint        = {2410.15700},
+  archivePrefix = {arXiv},
+  note          = {Presented at the 2nd AI for Math Workshop at ICML 2025}
+}
+
+% Verified: aclanthology.org/2025.acl-long.1565 and its .bib export (authors, pages,
+% DOI, editors), arxiv.org/abs/2502.03438 (in search results).
+@inproceedings{xin2025bfsprover,
+  title     = {{BFS-Prover}: Scalable Best-First Tree Search for {LLM}-based Automatic Theorem Proving},
+  author    = {Xin, Ran and Xi, Chenguang and Yang, Jie and Chen, Feng and Wu, Hang and Xiao, Xia and Sun, Yifan and Zheng, Shen and Ding, Ming},
+  editor    = {Che, Wanxiang and Nabende, Joyce and Shutova, Ekaterina and Pilehvar, Mohammad Taher},
+  booktitle = {Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  address   = {Vienna, Austria},
+  publisher = {Association for Computational Linguistics},
+  pages     = {32588--32599},
+  year      = {2025},
+  doi       = {10.18653/v1/2025.acl-long.1565},
+  eprint    = {2502.03438},
+  archivePrefix = {arXiv}
+}
+
+% Verified: proceedings.iclr.cc/paper_files/paper/2025/hash/a5357781c204d4412e44ed9cbcdb08d5-Abstract-Conference.html
+% (ICLR 2025; 4 authors), iclr.cc/virtual/2025/poster/29611, arxiv.org/abs/2407.10040
+% (in search results).
+@inproceedings{lin2025leanstar,
+  title     = {{Lean-STaR}: Learning to Interleave Thinking and Proving},
+  author    = {Lin, Haohan and Sun, Zhiqing and Welleck, Sean and Yang, Yiming},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025},
+  eprint    = {2407.10040},
+  archivePrefix = {arXiv}
+}
+
+% Verified: research.google/pubs/olympiad-level-formal-mathematical-reasoning-with-reinforcement-learning/
+% (title, 38 authors in full below, Nature 2025), natureasia.com press release 9147
+% (published 12 November 2025, DOI 10.1038/s41586-025-09833-y), the Nature table page
+% nature.com/articles/s41586-025-09833-y/tables/1 (title). The Nature article page did
+% not load here, so volume and pages are left out; add them once checked.
+@article{hubert2025alphaproof,
+  title   = {Olympiad-Level Formal Mathematical Reasoning with Reinforcement Learning},
+  author  = {Hubert, Thomas and Mehta, Rishi and Sartran, Laurent and Horv{\'a}th, Mikl{\'o}s Z. and {\v{Z}}u{\v{z}}i{\'c}, Goran and Wieser, Eric and Huang, Aja and Schrittwieser, Julian and Schroecker, Yannick and Masoom, Hussain and Bertolli, Ottavia and Zahavy, Tom and Mandhane, Amol and Yung, Jessica and Beloshapka, Iuliya and Ibarz, Borja and Veeriah, Vivek and Yu, Lei and Nash, Oliver and Lezeau, Paul and Mercuri, Salvatore and S{\"o}nne, Calle and Mehta, Bhavik and Davies, Alex and Zheng, Daniel and Pedregosa, Fabian and Li, Yin and von Glehn, Ingrid and Rowland, Mark and Albanie, Samuel and Velingker, Ameya and Schmitt, Simon and Lockhart, Edward and Michalewski, Henryk and Sonnerat, Nicolas and Hassabis, Demis and Kohli, Pushmeet and Silver, David},
+  journal = {Nature},
+  year    = {2025},
+  doi     = {10.1038/s41586-025-09833-y}
+}
+
+%% Earlier language-model and learning-based provers
+% Verified: iclr.cc/virtual/2022/poster/6391 (ICLR 2022; 5 authors; OpenReview
+% forum rpxJc9j04U), arxiv.org/abs/2102.06203v2 (in search results). ICLR 2022 has no
+% pages. Title capitalisation as on the ICLR page.
+@inproceedings{han2022pact,
+  title     = {Proof Artifact Co-Training for Theorem Proving with Language Models},
+  author    = {Han, Jesse and Rute, Jason and Wu, Yuhuai and Ayers, Edward and Polu, Stanislas},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2022},
+  eprint    = {2102.06203},
+  archivePrefix = {arXiv}
+}
+
+% Verified: iclr.cc/virtual/2023/poster/11923 (ICLR 2023; 6 authors; OpenReview
+% forum -P7G-8dmSh4), arxiv.org/abs/2202.01344 (in search results).
+@inproceedings{polu2023curriculum,
+  title     = {Formal Mathematics Statement Curriculum Learning},
+  author    = {Polu, Stanislas and Han, Jesse and Zheng, Kunhao and Baksys, Mantas and Babuschkin, Igor and Sutskever, Ilya},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023},
+  eprint    = {2202.01344},
+  archivePrefix = {arXiv}
+}
+
+% Verified: proceedings.neurips.cc/paper_files/paper/2022/hash/377c25312668e48f2e531e2f2c422483-Abstract-Conference.html
+% (authors, vol. 35, pp. 8360-8373, DOI), arxiv.org/abs/2205.10893 (in search results).
+@inproceedings{jiang2022thor,
+  title     = {{Thor}: Wielding Hammers to Integrate Language Models and Automated Theorem Provers},
+  author    = {Jiang, Albert Qiaochu and Li, Wenda and Tworkowski, Szymon and Czechowski, Konrad and Odrzyg{\'o}{\'z}d{\'z}, Tomasz and Mi{\l}o{\'s}, Piotr and Wu, Yuhuai and Jamnik, Mateja},
+  booktitle = {Advances in Neural Information Processing Systems 35 (NeurIPS 2022)},
+  volume    = {35},
+  pages     = {8360--8373},
+  year      = {2022},
+  doi       = {10.52202/068431-0608},
+  eprint    = {2205.10893},
+  archivePrefix = {arXiv}
+}
+
+% Verified: iclr.cc/virtual/2023/poster/11536 (ICLR 2023; OpenReview forum
+% SMa9EAovKMC), mlanthology.org/iclr/2023/jiang2023iclr-draft and researchr.org
+% (ICLR 2023 record), arxiv.org/abs/2210.12283 (v3). Author ORDER differs: arXiv lists
+% Jiang, Welleck, Zhou, Li, Liu, Jamnik, Lacroix, Wu, Lample; the ICLR version lists
+% the order used below. The iclr.cc page shows the first author as "Qiaochu Jiang";
+% the full name "Albert Qiaochu Jiang" is from mlanthology/researchr and matches arXiv.
+@inproceedings{jiang2023dsp,
+  title     = {Draft, Sketch, and Prove: Guiding Formal Theorem Provers with Informal Proofs},
+  author    = {Jiang, Albert Qiaochu and Welleck, Sean and Zhou, Jin Peng and Lacroix, Timoth{\'e}e and Liu, Jiacheng and Li, Wenda and Jamnik, Mateja and Lample, Guillaume and Wu, Yuhuai},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023},
+  eprint    = {2210.12283},
+  archivePrefix = {arXiv}
+}
+
+% Verified: cl-informatik.uibk.ac.at publication page "TacticToe: Learning to Prove
+% with Tactics" (JAR vol. 65, no. 2, pp. 257-286, 2021, DOI). The arXiv preprint
+% (1804.00596) is an earlier version, so no eprint is given.
+@article{gauthier2021tactictoe,
+  title   = {{TacticToe}: Learning to Prove with Tactics},
+  author  = {Gauthier, Thibault and Kaliszyk, Cezary and Urban, Josef and Kumar, Ramana and Norrish, Michael},
+  journal = {Journal of Automated Reasoning},
+  volume  = {65},
+  number  = {2},
+  pages   = {257--286},
+  year    = {2021},
+  doi     = {10.1007/s10817-020-09580-x}
+}
+
+% Verified: proceedings.mlr.press/v97/bansal19a.html (authors, PMLR vol. 97,
+% pp. 454-463, editors; BibTeX on page), arxiv.org/abs/1904.03241 (in search results).
+@inproceedings{bansal2019holist,
+  title     = {{HOList}: An Environment for Machine Learning of Higher Order Logic Theorem Proving},
+  author    = {Bansal, Kshitij and Loos, Sarah and Rabe, Markus and Szegedy, Christian and Wilcox, Stewart},
+  booktitle = {Proceedings of the 36th International Conference on Machine Learning (ICML)},
+  editor    = {Chaudhuri, Kamalika and Salakhutdinov, Ruslan},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {97},
+  pages     = {454--463},
+  publisher = {PMLR},
+  year      = {2019}
+}
+
+% Verified: proceedings.mlr.press/v288/song25a.html (authors, PMLR vol. 288,
+% pp. 144-169, editors; BibTeX on page), arxiv.org/abs/2404.12534 (in search results).
+% An earlier version, "Towards Large Language Models as Copilots for Theorem Proving
+% in Lean", was a NeurIPS 2023 MATH-AI workshop poster (neurips.cc/virtual/2023/74994).
+@inproceedings{song2025leancopilot,
+  title     = {{Lean Copilot}: Large Language Models as Copilots for Theorem Proving in {Lean}},
+  author    = {Song, Peiyang and Yang, Kaiyu and Anandkumar, Anima},
+  booktitle = {Proceedings of the International Conference on Neuro-symbolic Systems},
+  editor    = {Pappas, George and Ravikumar, Pradeep and Seshia, Sanjit A.},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {288},
+  pages     = {144--169},
+  publisher = {PMLR},
+  year      = {2025},
+  eprint    = {2404.12534},
+  archivePrefix = {arXiv}
+}
+
+% Verified: arxiv.org/html/2404.09939v3 (8 authors; v3 dated 2024-08-22; no venue
+% stated on the page). Searches for a COLM or journal version found none.
+@misc{li2024survey,
+  title         = {A Survey on Deep Learning for Theorem Proving},
+  author        = {Li, Zhaoyu and Sun, Jialiang and Murphy, Logan and Su, Qidong and Li, Zenan and Zhang, Xian and Yang, Kaiyu and Si, Xujie},
+  year          = {2024},
+  eprint        = {2404.09939},
+  archivePrefix = {arXiv}
+}
+
+%% Premise selection
+% Verified: papers.nips.cc/paper/6280-deepmath-deep-sequence-models-for-premise-selection
+% (NIPS 2016, vol. 29; visible author line Irving, Szegedy, Alemi, Een, Chollet, Urban)
+% and the proceedings metadata JSON
+% proceedings.neurips.cc/paper_files/paper/2016/file/f197002b9a0853eca5e046d9ca4663d5-Metadata.json
+% (pp. 2235-2243). DISCREPANCY: the metadata JSON lists the same six authors in
+% alphabetical order (Alemi, Chollet, Een, Irving, Szegedy, Urban); the order below
+% follows the paper's author line on the proceedings page, which is the order usually
+% cited ("Irving et al.").
+@inproceedings{irving2016deepmath,
+  title     = {{DeepMath} - Deep Sequence Models for Premise Selection},
+  author    = {Irving, Geoffrey and Szegedy, Christian and Alemi, Alexander A. and Een, Niklas and Chollet, Fran{\c{c}}ois and Urban, Josef},
+  booktitle = {Advances in Neural Information Processing Systems 29 (NIPS 2016)},
+  volume    = {29},
+  pages     = {2235--2243},
+  year      = {2016},
+  eprint    = {1606.04442},
+  archivePrefix = {arXiv}
+}
+
+% Verified: research.google/pubs/holstep-a-machine-learning-dataset-for-higher-order-logic-theorem-proving/
+% (3 authors, ICLR 2017), mlanthology.org/iclr/2017/kaliszyk2017iclr-holstep (ICLR 2017,
+% OpenReview forum ryuxYmvel), export.arxiv.org/abs/1703.00426 (v1 2017-03-01).
+% The OpenReview page itself could not be read here.
+@inproceedings{kaliszyk2017holstep,
+  title     = {{HolStep}: A Machine Learning Dataset for Higher-Order Logic Theorem Proving},
+  author    = {Kaliszyk, Cezary and Chollet, Fran{\c{c}}ois and Szegedy, Christian},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2017},
+  eprint    = {1703.00426},
+  archivePrefix = {arXiv}
+}
+
+% Verified: link.springer.com/chapter/10.1007/978-3-031-43513-3_10 (TABLEAUX 2023,
+% LNCS 14278, pp. 175-186, DOI), arxiv.org/abs/2304.00994v2 (in search results).
+% Note: the venue is TABLEAUX 2023, not ITP.
+@inproceedings{piotrowski2023premise,
+  title     = {Machine-Learned Premise Selection for {Lean}},
+  author    = {Piotrowski, Bartosz and Fern{\'a}ndez Mir, Ramon and Ayers, Edward},
+  booktitle = {Automated Reasoning with Analytic Tableaux and Related Methods (TABLEAUX 2023)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {14278},
+  pages     = {175--186},
+  publisher = {Springer},
+  year      = {2023},
+  doi       = {10.1007/978-3-031-43513-3_10},
+  eprint    = {2304.00994},
+  archivePrefix = {arXiv}
+}
+
+% Verified: papers.neurips.cc/paper_files/paper/2025/hash/2ee86e3e9315027920ff2f205f4c3b3a-Abstract-Conference.html
+% (NeurIPS 2025 main track, "Advances in Neural Information Processing Systems 38";
+% 3 authors), nips.cc/virtual/2025/poster/116011 (in search results). Pages and DOI
+% not shown on the page; left out. The page metadata gives a 2026 publication date;
+% the conference year 2025 is used.
+@inproceedings{wang2025treepremise,
+  title     = {Tree-Based Premise Selection for {Lean4}},
+  author    = {Wang, Zichen and Dong, Anjie and Wen, Zaiwen},
+  booktitle = {Advances in Neural Information Processing Systems 38 (NeurIPS 2025)},
+  volume    = {38},
+  year      = {2025}
+}
+
+% Verified: arxiv.org/html/2501.13959v3 (title, 4 authors; states it appeared at the
+% second AI for MATH Workshop at ICML 2025). Kept as arXiv because the workshop is
+% non-archival. Earlier arXiv v1 was titled "Assisting Mathematical Formalization with
+% A Learning-based Premise Retriever" (per arxiv.org/html/2501.13959v1 in search results).
+@misc{tao2025premiseretrieval,
+  title         = {Learning an Effective Premise Retrieval Model for Efficient Mathematical Formalization},
+  author        = {Tao, Yicheng and Liu, Haotian and Wang, Shanwen and Xu, Hongteng},
+  year          = {2025},
+  eprint        = {2501.13959},
+  archivePrefix = {arXiv},
+  note          = {Presented at the 2nd AI for Math Workshop at ICML 2025}
+}
+
+%% Autoformalization and domain-labelled formal statements
+% Verified: link.springer.com/content/pdf/10.1007/978-3-030-53518-6_1.pdf landing
+% data (CICM 2020, LNCS 12236, pp. 3-20, editors Benzmueller and Miller, DOI),
+% research.google/pubs/pub49351 (in search results). Single author.
+@inproceedings{szegedy2020promising,
+  title     = {A Promising Path Towards Autoformalization and General Artificial Intelligence},
+  author    = {Szegedy, Christian},
+  booktitle = {Intelligent Computer Mathematics (CICM 2020)},
+  editor    = {Benzm{\"u}ller, Christoph and Miller, Bruce},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {12236},
+  pages     = {3--20},
+  publisher = {Springer},
+  year      = {2020},
+  doi       = {10.1007/978-3-030-53518-6_1}
+}
+
+% Verified: proceedings.neurips.cc/paper_files/paper/2022/hash/d0c6bc641a56bebee9d985b937307367-Abstract.html
+% (7 authors, vol. 35, pp. 32353-32368, DOI), arxiv.org/abs/2205.12615 (in search results).
+@inproceedings{wu2022autoformalization,
+  title     = {Autoformalization with Large Language Models},
+  author    = {Wu, Yuhuai and Jiang, Albert Qiaochu and Li, Wenda and Rabe, Markus and Staats, Charles and Jamnik, Mateja and Szegedy, Christian},
+  booktitle = {Advances in Neural Information Processing Systems 35 (NeurIPS 2022)},
+  volume    = {35},
+  pages     = {32353--32368},
+  year      = {2022},
+  doi       = {10.52202/068431-2344},
+  eprint    = {2205.12615},
+  archivePrefix = {arXiv}
+}
+
+% Verified: proceedings.iclr.cc/paper_files/paper/2025/hash/8c2bb821410066459be64d03a4dc5719-Abstract-Conference.html
+% (ICLR 2025; 7 authors), iclr.cc/virtual/2025/poster/29589, arxiv.org/abs/2410.10878
+% (in search results).
+@inproceedings{gao2025herald,
+  title     = {{Herald}: A Natural Language Annotated {Lean} 4 Dataset},
+  author    = {Gao, Guoxiong and Wang, Yutong and Jiang, Jiedong and Gao, Qi and Qin, Zihan and Xu, Tianyi and Dong, Bin},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025},
+  eprint    = {2410.10878},
+  archivePrefix = {arXiv}
+}
+
+% Verified: arxiv.org/abs/2505.02735v1 (submitted 2025-05-05; 13 authors; no
+% journal-ref) and arxiv.org/pdf/2505.02735 (first page "Technical report v1"; no
+% venue). The PDF's Appendix H gives an LLM "Prompt for Domain Classification"
+% ("Categorize the math problem into specific mathematical domains"); the paper does
+% not name the LLM used.
+@misc{yu2025formalmath,
+  title         = {{FormalMATH}: Benchmarking Formal Mathematical Reasoning of Large Language Models},
+  author        = {Yu, Zhouliang and Peng, Ruotian and Ding, Keyi and Li, Yizhe and Peng, Zhongyuan and Liu, Minghao and Zhang, Yifan and Yuan, Zheng and Xin, Huajian and Huang, Wenhao and Wen, Yandong and Zhang, Ge and Liu, Weiyang},
+  year          = {2025},
+  eprint        = {2505.02735},
+  archivePrefix = {arXiv}
+}
+
+% Verified: https://link.springer.com/10.1007/978-3-662-49665-7_19 (LNCS 9633, pp. 325--341, eds. Stevens & Wasowski);
+%   https://api.crossref.org/works/10.1007%2F978-3-662-49665-7_19 (same pages/DOI). No discrepancy.
+@inproceedings{aspinall2016metrics,
+  title     = {Towards Formal Proof Metrics},
+  author    = {Aspinall, David and Kaliszyk, Cezary},
+  booktitle = {Fundamental Approaches to Software Engineering ({FASE} 2016)},
+  editor    = {Stevens, Perdita and Wasowski, Andrzej},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {9633},
+  pages     = {325--341},
+  publisher = {Springer},
+  year      = {2016},
+  doi       = {10.1007/978-3-662-49665-7_19}
+}
+
+% Verified: https://investigacion.unirioja.es/documentos/5bbc687bb750603269e809b3 (journal, vol 8, issue 1, pp. 99--116, 2014, DOI);
+%   https://arxiv.org/abs/1301.6039v3 (title, authors). Journal version is the ML4PG case-study paper.
+@article{heras2014recycling,
+  title   = {Recycling Proof Patterns in {Coq}: Case Studies},
+  author  = {Heras, J{\'o}nathan and Komendantskaya, Ekaterina},
+  journal = {Mathematics in Computer Science},
+  volume  = {8},
+  number  = {1},
+  pages   = {99--116},
+  year    = {2014},
+  doi     = {10.1007/s11786-014-0173-1}
+}
+
+% Verified: https://ojs.aaai.org/index.php/AAAI/article/view/5689 (vol 34, no 03, pp. 2967--2974, DOI);
+%   https://ar5iv.labs.arxiv.org/html/1905.10006 (content: HOList / HOL Light, formula ASTs as graphs).
+@inproceedings{paliwal2020graph,
+  title     = {Graph Representations for Higher-Order Logic and Theorem Proving},
+  author    = {Paliwal, Aditya and Loos, Sarah and Rabe, Markus and Bansal, Kshitij and Szegedy, Christian},
+  booktitle = {Proceedings of the {AAAI} Conference on Artificial Intelligence},
+  volume    = {34},
+  number    = {03},
+  pages     = {2967--2974},
+  year      = {2020},
+  doi       = {10.1609/aaai.v34i03.5689}
+}
+
+% Verified: https://link.springer.com/article/10.1007/s00283-020-10006-0 (vol 43, issue 1, pp. 78--87, 2021; online Oct 2020);
+%   https://experts.mcmaster.ca/display/publication1937089 (same). NOTE: the journal title differs from the
+%   arXiv preprint 1904.10405 ("...: A Position Paper and Architecture Proposal"); the published title is used here.
+@article{carette2021bigmath,
+  title   = {Big Math and the One-Brain Barrier: The Tetrapod Model of Mathematical Knowledge},
+  author  = {Carette, Jacques and Farmer, William M. and Kohlhase, Michael and Rabe, Florian},
+  journal = {The Mathematical Intelligencer},
+  volume  = {43},
+  number  = {1},
+  pages   = {78--87},
+  year    = {2021},
+  doi     = {10.1007/s00283-020-10006-0}
+}
+
+% Verified: https://link.springer.com/10.1007/s10817-021-09604-0 (J. Autom. Reasoning 65, 1265--1298, 2021, DOI);
+%   https://arxiv.org/abs/2005.03089 (title, authors). No discrepancy. Issue number not confirmed, left out.
+@article{kohlhase2021exporting,
+  title   = {Experiences from Exporting Major Proof Assistant Libraries},
+  author  = {Kohlhase, Michael and Rabe, Florian},
+  journal = {Journal of Automated Reasoning},
+  volume  = {65},
+  pages   = {1265--1298},
+  year    = {2021},
+  doi     = {10.1007/s10817-021-09604-0}
+}
+
+% Verified: https://popl20.sigplan.org/details/CPP-2020-papers/13/REPLICA-REPL-Instrumentation-for-Coq-Analysis
+%   (title, four authors in order, CPP 2020, DOI). Page numbers not shown on any page I could reach; left out.
+@inproceedings{ringer2020replica,
+  title     = {{REPLica}: {REPL} Instrumentation for {Coq} Analysis},
+  author    = {Ringer, Talia and Sanchez-Stern, Alex and Grossman, Dan and Lerner, Sorin},
+  booktitle = {Proceedings of the 9th {ACM} {SIGPLAN} International Conference on Certified Programs and Proofs ({CPP} 2020)},
+  publisher = {ACM},
+  year      = {2020},
+  doi       = {10.1145/3372885.3373823}
+}
+
+% Verified: https://arxiv.org/abs/2611.28430 (v1 2026-11-24; subjects cs.LG, cs.AI, cs.LO, cs.SE; no venue/journal-ref/DOI).
+%   Primary class not labelled on the page; cs.LG listed first, so primaryClass is left out.
+@misc{asher2026census,
+  title         = {Lean Census: A Distributional Analysis of {AI}-Generated {Lean} Code},
+  author        = {Asher, Justin and Pellegrino, Pietro},
+  year          = {2026},
+  eprint        = {2611.28430},
+  archivePrefix = {arXiv}
+}
+
+% Automatic MSC classification / MSC-organised formal benchmarks
+% Verified: https://researchr.org/publication/SchubotzSTKBG20 (six authors, CICM 2020, LNCS 12236, pp. 237--250, eds.);
+%   https://arxiv.org/abs/2005.12099v1 (title; v1 25 May 2020, v2 9 Nov 2020). Springer DOI NOT confirmed; left out.
+@inproceedings{schubotz2020automsc,
+  title     = {{AutoMSC}: Automatic Assignment of Mathematics Subject Classification Labels},
+  author    = {Schubotz, Moritz and Scharpf, Philipp and Teschke, Olaf and K{\"u}hnemund, Andreas and Breitinger, Corinna and Gipp, Bela},
+  booktitle = {Intelligent Computer Mathematics ({CICM} 2020)},
+  editor    = {Benzm{\"u}ller, Christoph and Miller, Bruce R.},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {12236},
+  pages     = {237--250},
+  publisher = {Springer},
+  year      = {2020}
+}
+
+% Verified: https://arxiv.org/abs/2406.10274 and https://arxiv.org/html/2406.10274v1 (authors, title, 2024-06-11);
+%   https://cs.uwaterloo.ca/~smwatt/pub/reprints/2024-cicm-gllm.pdf (author's reprint; file name says CICM 2024).
+%   A dblp key conf/mkm/IonW24 appeared in search, but dblp was bot-blocked and no page I read states the
+%   venue, volume or pages, so this is cited as the arXiv preprint. Likely CICM 2024: confirm before camera-ready.
+@misc{ion2024llmmsc,
+  title         = {Using General Large Language Models to Classify Mathematical Documents},
+  author        = {Ion, Patrick D. F. and Watt, Stephen M.},
+  year          = {2024},
+  eprint        = {2406.10274},
+  archivePrefix = {arXiv}
+}
+
+% Verified: https://arxiv.org/abs/2512.18256v1 (ten authors in order; cs.AI, cs.LO; 2025-12-20; no venue);
+%   https://arxiv.org/html/2512.18256v1 (Lean 4; 3 problems from each of 60 MSC2020 branches).
+@misc{li2025msc180,
+  title         = {{MSC-180}: A Benchmark for Automated Formal Theorem Proving from Mathematical Subject Classification},
+  author        = {Li, Sirui and Lu, Wangyue and Shi, Xiaorui and Weng, Ke and Sun, Haozhe and Yu, Minghe and Zhang, Tiancheng and Yu, Ge and Liu, Hengyu and Du, Lun},
+  year          = {2025},
+  eprint        = {2512.18256},
+  archivePrefix = {arXiv}
+}
+
+% Knowledge graphs / networks of (informal) mathematics
+% Verified: Cambridge Core article page (Network Science 2(3):367--386, 2014, DOI 10.1017/nws.2014.20);
+%   https://ideas.repec.org/a/cup/netsci/v2y2014i03p367-386_00.html; https://arxiv.org/abs/1212.3536 (same DOI).
+%   IDEAS guessed a different DOI from a file id; the publisher page and arXiv both give nws.2014.20.
+@article{gonzaga2014network,
+  title   = {The Network Structure of Mathematical Knowledge According to the {Wikipedia}, {MathWorld}, and {DLMF} Online Libraries},
+  author  = {Gonzaga, Flavio B. and Barbosa, Valmir C. and Xex{\'e}o, Geraldo B.},
+  journal = {Network Science},
+  volume  = {2},
+  number  = {3},
+  pages   = {367--386},
+  year    = {2014},
+  doi     = {10.1017/nws.2014.20}
+}
+
+% Verified: https://arxiv.org/abs/1908.04911 (authors, DOI); https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7426037/ (2020, DOI);
+%   PMC PDF first page ("Proc. R. Soc. A 476: 20190741"). Issue number not confirmed, left out.
+@article{christianson2020semantic,
+  title   = {Architecture and Evolution of Semantic Networks in Mathematics Texts},
+  author  = {Christianson, Nicolas H. and Sizemore Blevins, Ann and Bassett, Danielle S.},
+  journal = {Proceedings of the Royal Society A},
+  volume  = {476},
+  pages   = {20190741},
+  year    = {2020},
+  doi     = {10.1098/rspa.2019.0741}
+}
+
+% Measures of diversity / interdisciplinarity
+% Verified: https://pmc.ncbi.nlm.nih.gov/articles/PMC2373389 (J. R. Soc. Interface 4(15):707--719, 2007, DOI).
+@article{stirling2007diversity,
+  title   = {A General Framework for Analysing Diversity in Science, Technology and Society},
+  author  = {Stirling, Andy},
+  journal = {Journal of the Royal Society Interface},
+  volume  = {4},
+  number  = {15},
+  pages   = {707--719},
+  year    = {2007},
+  doi     = {10.1098/rsif.2007.0213}
+}
+
+% Verified: https://ideas.repec.org/a/spr/scient/v81y2009i3d10.1007_s11192-008-2197-2.html (Scientometrics 81(3):719--745,
+%   Dec 2009, DOI). dblp page was bot-blocked.
+@article{porter2009interdisciplinary,
+  title   = {Is Science Becoming More Interdisciplinary? {M}easuring and Mapping Six Research Fields over Time},
+  author  = {Porter, Alan L. and Rafols, Ismael},
+  journal = {Scientometrics},
+  volume  = {81},
+  number  = {3},
+  pages   = {719--745},
+  year    = {2009},
+  doi     = {10.1007/s11192-008-2197-2}
+}
+
+% Group C: LLM-as-judge, LLM annotation reliability, and valid inference from model labels.
+% Compiled 2026-12-08. Every field below was read off a primary or registry page that was fetched
+% or seen in search results; fields that could not be confirmed were left out.
+% Already in the main bib (not repeated here): zheng2023judging.
+% Valid inference from model predictions / LLM labels
+% Verified: https://arxiv.org/abs/2301.09633v4 (title, 5 authors in order);
+% https://api.crossref.org/works/10.1126/science.adi6000 (Science 382(6671):669-674, AAAS, DOI);
+% science.org/doi/10.1126/science.adi6000 seen in search results (page itself refused the fetch);
+% coauthor's BibTeX at stephenbates19.github.io agrees. No discrepancy.
+@article{angelopoulos2023prediction,
+  title     = {Prediction-powered inference},
+  author    = {Angelopoulos, Anastasios N. and Bates, Stephen and Fannjiang, Clara and Jordan, Michael I. and Zrnic, Tijana},
+  journal   = {Science},
+  volume    = {382},
+  number    = {6671},
+  pages     = {669--674},
+  year      = {2023},
+  doi       = {10.1126/science.adi6000},
+  eprint    = {2301.09633},
+  archivePrefix = {arXiv}
+}
+
+% Verified: https://arxiv.org/abs/2311.01453v2 (title, 3 authors, v1 2023-11-02, v2 2024-03-26).
+% No journal ref on arXiv; dblp record (journals/corr/abs-2311-01453) seen in search but the page
+% refused the fetch, so no later venue could be confirmed. Cited as arXiv preprint.
+@misc{angelopoulos2023ppiplusplus,
+  title         = {{PPI}++: Efficient Prediction-Powered Inference},
+  author        = {Angelopoulos, Anastasios N. and Duchi, John C. and Zrnic, Tijana},
+  year          = {2023},
+  eprint        = {2311.01453},
+  archivePrefix = {arXiv},
+  primaryClass  = {stat.ML}
+}
+
+% Verified: https://api.crossref.org/works/10.1073/pnas.2322083121 (PNAS 121(15), e2322083121,
+% online 2024-04-03); https://par.nsf.gov/servlets/purl/10538795 (published PDF, same fields).
+% No discrepancy.
+@article{zrnic2024cross,
+  title     = {Cross-prediction-powered inference},
+  author    = {Zrnic, Tijana and Cand{\`e}s, Emmanuel J.},
+  journal   = {Proceedings of the National Academy of Sciences},
+  volume    = {121},
+  number    = {15},
+  pages     = {e2322083121},
+  year      = {2024},
+  doi       = {10.1073/pnas.2322083121}
+}
+
+% Verified: https://proceedings.neurips.cc/paper_files/paper/2023/hash/d862f7f5445255090de13b825b880d59-Abstract.html
+% (title, 4 authors, vol. 36, pp. 68589-68601, DOI); arXiv 2306.04746 seen in search results.
+% Note: the proceedings page's citation metadata lists only "Wei, Hanying"; the visible author
+% list on the same page has all four authors, used here.
+@inproceedings{egami2023using,
+  title     = {Using Imperfect Surrogates for Downstream Inference: Design-based Supervised Learning for Social Science Applications of Large Language Models},
+  author    = {Egami, Naoki and Hinck, Musashi and Stewart, Brandon and Wei, Hanying},
+  booktitle = {Advances in Neural Information Processing Systems 36 (NeurIPS 2023)},
+  volume    = {36},
+  pages     = {68589--68601},
+  year      = {2023},
+  doi       = {10.52202/075280-3000},
+  eprint    = {2306.04746},
+  archivePrefix = {arXiv}
+}
+
+% Verified: https://aclanthology.org/2025.naacl-long.179.bib (full BibTeX; NAACL 2025 Vol. 1,
+% pp. 3514-3533, DOI); arXiv 2408.15204 seen in search results. No discrepancy.
+@inproceedings{gligoric2025unconfident,
+  title     = {Can Unconfident {LLM} Annotations Be Used for Confident Conclusions?},
+  author    = {Gligori{\'c}, Kristina and Zrnic, Tijana and Lee, Cinoo and Cand{\`e}s, Emmanuel and Jurafsky, Dan},
+  editor    = {Chiruzzo, Luis and Ritter, Alan and Wang, Lu},
+  booktitle = {Proceedings of the 2025 Conference of the Nations of the {A}mericas Chapter of the {A}ssociation for {C}omputational {L}inguistics: Human Language Technologies (Volume 1: Long Papers)},
+  pages     = {3514--3533},
+  year      = {2025},
+  month     = apr,
+  address   = {Albuquerque, New Mexico},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2025.naacl-long.179},
+  url       = {https://aclanthology.org/2025.naacl-long.179/}
+}
+
+% Verified: https://proceedings.neurips.cc/paper_files/paper/2024/hash/c9fcd02e6445c7dfbad6986abee53d0d-Abstract.html
+% (title, 6 authors, vol. 37, pp. 111489-111514, DOI); arXiv 2406.04291 seen in search results.
+% Discrepancy: arXiv title is "Stratified Prediction-Powered Inference for Hybrid Language Model
+% Evaluation"; the NeurIPS title (used here) is "... for Effective Hybrid Evaluation of Language Models".
+@inproceedings{fisch2024stratified,
+  title     = {Stratified Prediction-Powered Inference for Effective Hybrid Evaluation of Language Models},
+  author    = {Fisch, Adam and Maynez, Joshua and Hofer, R. Alex and Dhingra, Bhuwan and Globerson, Amir and Cohen, William W.},
+  booktitle = {Advances in Neural Information Processing Systems 37 (NeurIPS 2024)},
+  volume    = {37},
+  pages     = {111489--111514},
+  year      = {2024},
+  doi       = {10.52202/079017-3541},
+  eprint    = {2406.04291},
+  archivePrefix = {arXiv}
+}
+
+% Verified: https://proceedings.mlr.press/v267/boyeau25a.html (PMLR BibTeX: ICML 2025, PMLR 267,
+% pp. 5276-5290, 6 authors); arXiv 2403.07008 seen in search results. No discrepancy.
+@inproceedings{boyeau2025autoeval,
+  title     = {{AutoEval} Done Right: Using Synthetic Data for Model Evaluation},
+  author    = {Boyeau, Pierre and Angelopoulos, Anastasios Nikolas and Li, Tianle and Yosef, Nir and Malik, Jitendra and Jordan, Michael I.},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {267},
+  pages     = {5276--5290},
+  year      = {2025},
+  publisher = {PMLR},
+  url       = {https://proceedings.mlr.press/v267/boyeau25a.html}
+}
+
+% Verified: https://arxiv.org/abs/2412.07031v4 (title, 3 authors, v1 2024-12-09, v4 2025-12-05;
+% no journal ref). NBER working paper w33344 seen in search results (not fetched; not cited).
+@misc{ludwig2024econometric,
+  title         = {Large Language Models: An Applied Econometric Framework},
+  author        = {Ludwig, Jens and Mullainathan, Sendhil and Rambachan, Ashesh},
+  year          = {2024},
+  eprint        = {2412.07031},
+  archivePrefix = {arXiv}
+}
+
+% LLMs as annotators
+% Verified: https://pmc.ncbi.nlm.nih.gov/articles/PMC10372638 and
+% https://api.crossref.org/works/10.1073/pnas.2305016120 (PNAS 120(30), e2305016120, 2023-07-18).
+% arXiv 2303.15056 title uses "Crowd-Workers"; the PNAS title (used here) has "crowd workers".
+@article{gilardi2023chatgpt,
+  title     = {{ChatGPT} outperforms crowd workers for text-annotation tasks},
+  author    = {Gilardi, Fabrizio and Alizadeh, Meysam and Kubli, Ma{\"e}l},
+  journal   = {Proceedings of the National Academy of Sciences},
+  volume    = {120},
+  number    = {30},
+  pages     = {e2305016120},
+  year      = {2023},
+  doi       = {10.1073/pnas.2305016120}
+}
+
+% Verified: https://aclanthology.org/2024.cl-1.8.xml (6 authors, Computational Linguistics 50(1),
+% pp. 237-291, DOI); arXiv 2305.03514 seen in search results. No discrepancy.
+@article{ziems2024can,
+  title     = {Can Large Language Models Transform Computational Social Science?},
+  author    = {Ziems, Caleb and Held, William and Shaikh, Omar and Chen, Jiaao and Zhang, Zhehao and Yang, Diyi},
+  journal   = {Computational Linguistics},
+  volume    = {50},
+  number    = {1},
+  pages     = {237--291},
+  year      = {2024},
+  doi       = {10.1162/coli_a_00502}
+}
+
+% LLM-as-a-judge: reliability, bias, panels, surveys
+% Verified: https://aclanthology.org/2023.acl-long.870.xml (2 authors, ACL 2023 Vol. 1,
+% pp. 15607-15631, editors, DOI); arXiv 2305.01937 seen in search results. No discrepancy.
+@inproceedings{chiang2023can,
+  title     = {Can Large Language Models Be an Alternative to Human Evaluations?},
+  author    = {Chiang, Cheng-Han and Lee, Hung-yi},
+  editor    = {Rogers, Anna and Boyd-Graber, Jordan and Okazaki, Naoaki},
+  booktitle = {Proceedings of the 61st Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)},
+  pages     = {15607--15631},
+  year      = {2023},
+  month     = jul,
+  address   = {Toronto, Canada},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2023.acl-long.870},
+  url       = {https://aclanthology.org/2023.acl-long.870/}
+}
+
+% Verified: https://aclanthology.org/2024.acl-long.511.bib (full BibTeX; ACL 2024 Vol. 1,
+% pp. 9440-9450, DOI); https://arxiv.org/abs/2305.17926v2.
+% Discrepancy: arXiv v2 lists 10 authors (no Lingpeng Kong); the ACL Anthology version (used here)
+% lists 11, with Kong as eighth author.
+@inproceedings{wang2024large,
+  title     = {Large Language Models are not Fair Evaluators},
+  author    = {Wang, Peiyi and Li, Lei and Chen, Liang and Cai, Zefan and Zhu, Dawei and Lin, Binghuai and Cao, Yunbo and Kong, Lingpeng and Liu, Qi and Liu, Tianyu and Sui, Zhifang},
+  editor    = {Ku, Lun-Wei and Martins, Andre and Srikumar, Vivek},
+  booktitle = {Proceedings of the 62nd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)},
+  pages     = {9440--9450},
+  year      = {2024},
+  month     = aug,
+  address   = {Bangkok, Thailand},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2024.acl-long.511},
+  url       = {https://aclanthology.org/2024.acl-long.511/}
+}
+
+% Verified: https://papers.nips.cc/paper_files/paper/2024/hash/7f1f0218e45f5414c79c0679633e47bc-Abstract-Conference.html
+% (3 authors, vol. 37, pp. 68772-68802, DOI); arXiv 2404.13076 seen in search results. No discrepancy.
+@inproceedings{panickssery2024llm,
+  title     = {{LLM} Evaluators Recognize and Favor Their Own Generations},
+  author    = {Panickssery, Arjun and Bowman, Samuel R. and Feng, Shi},
+  booktitle = {Advances in Neural Information Processing Systems 37 (NeurIPS 2024)},
+  volume    = {37},
+  pages     = {68772--68802},
+  year      = {2024},
+  doi       = {10.52202/079017-2197},
+  eprint    = {2404.13076},
+  archivePrefix = {arXiv}
+}
+
+% Verified: https://arxiv.org/abs/2404.18796v2 (title, 9 authors, v1 2024-04-29, v2 2024-05-01;
+% no journal ref). Arxiv lists "Hofstatter" without umlaut; kept as on arXiv. arXiv preprint only.
+@misc{verga2024replacing,
+  title         = {Replacing Judges with Juries: Evaluating {LLM} Generations with a Panel of Diverse Models},
+  author        = {Verga, Pat and Hofstatter, Sebastian and Althammer, Sophia and Su, Yixuan and Piktus, Aleksandra and Arkhangorodsky, Arkady and Xu, Minjie and White, Naomi and Lewis, Patrick},
+  year          = {2024},
+  eprint        = {2404.18796},
+  archivePrefix = {arXiv}
+}
+
+% Verified: https://aclanthology.org/2025.gem-1.33.bib (full BibTeX; GEM 2025 workshop,
+% pp. 404-430, 5 authors; no DOI given there); arXiv 2406.12624 seen in search results.
+@inproceedings{thakur2025judging,
+  title     = {Judging the Judges: Evaluating Alignment and Vulnerabilities in {LLM}s-as-Judges},
+  author    = {Thakur, Aman Singh and Choudhary, Kartik and Ramayapally, Venkat Srinik and Vaidyanathan, Sankaran and Hupkes, Dieuwke},
+  booktitle = {Proceedings of the Fourth Workshop on Generation, Evaluation and Metrics ({GEM}$^2$)},
+  pages     = {404--430},
+  year      = {2025},
+  month     = jul,
+  address   = {Vienna, Austria and virtual meeting},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2025.gem-1.33/},
+  eprint    = {2406.12624},
+  archivePrefix = {arXiv}
+}
+
+% Verified: https://aclanthology.org/2025.acl-short.20.bib (full BibTeX; ACL 2025 Vol. 2,
+% pp. 238-255, 20 authors, DOI); arXiv 2406.18403 seen in search results. No discrepancy.
+@inproceedings{bavaresco2025llms,
+  title     = {{LLM}s instead of Human Judges? A Large Scale Empirical Study across 20 {NLP} Evaluation Tasks},
+  author    = {Bavaresco, Anna and Bernardi, Raffaella and Bertolazzi, Leonardo and Elliott, Desmond and Fern{\'a}ndez, Raquel and Gatt, Albert and Ghaleb, Esam and Giulianelli, Mario and Hanna, Michael and Koller, Alexander and Martins, Andre and Mondorf, Philipp and Neplenbroek, Vera and Pezzelle, Sandro and Plank, Barbara and Schlangen, David and Suglia, Alessandro and Surikuchi, Aditya K and Takmaz, Ece and Testoni, Alberto},
+  editor    = {Che, Wanxiang and Nabende, Joyce and Shutova, Ekaterina and Pilehvar, Mohammad Taher},
+  booktitle = {Proceedings of the 63rd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 2: Short Papers)},
+  pages     = {238--255},
+  year      = {2025},
+  month     = jul,
+  address   = {Vienna, Austria},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2025.acl-short.20},
+  url       = {https://aclanthology.org/2025.acl-short.20/}
+}
+
+% Verified: https://arxiv.org/abs/2411.15594 (title, 16 authors in order, v1 2024-11-23,
+% latest v6 2025-10-19; no journal ref). arXiv preprint only.
+@misc{gu2024survey,
+  title         = {A Survey on {LLM}-as-a-Judge},
+  author        = {Gu, Jiawei and Jiang, Xuhui and Shi, Zhichao and Tan, Hexiang and Zhai, Xuehao and Xu, Chengjin and Li, Wei and Shen, Yinghan and Ma, Shengjie and Liu, Honghao and Wang, Saizhuo and Zhang, Kun and Wang, Yuanzhuo and Gao, Wen and Ni, Lionel and Guo, Jian},
+  year          = {2024},
+  eprint        = {2411.15594},
+  archivePrefix = {arXiv}
+}
+
+% Agreement statistics and multi-rater error models
+% Verified: https://api.crossref.org/works/10.1177/001316446002000104 (SAGE; Educational and
+% Psychological Measurement 20(1):37-46, April 1960). No discrepancy.
+@article{cohen1960coefficient,
+  title     = {A Coefficient of Agreement for Nominal Scales},
+  author    = {Cohen, Jacob},
+  journal   = {Educational and Psychological Measurement},
+  volume    = {20},
+  number    = {1},
+  pages     = {37--46},
+  year      = {1960},
+  doi       = {10.1177/001316446002000104}
+}
+
+% Verified: https://api.crossref.org/works/10.1037/h0031619 (APA; Psychological Bulletin
+% 76(5):378-382, November 1971). Crossref title ends with a period; dropped. No other discrepancy.
+@article{fleiss1971measuring,
+  title     = {Measuring nominal scale agreement among many raters},
+  author    = {Fleiss, Joseph L.},
+  journal   = {Psychological Bulletin},
+  volume    = {76},
+  number    = {5},
+  pages     = {378--382},
+  year      = {1971},
+  doi       = {10.1037/h0031619}
+}
+
+% Verified: https://api.crossref.org/works/10.2307/2529310 (Biometrics 33(1), first page 159,
+% March 1977, DOI); https://pubmed.ncbi.nlm.nih.gov/843571/ (Biometrics 1977 Mar;33(1):159-74).
+% No discrepancy.
+@article{landis1977measurement,
+  title     = {The Measurement of Observer Agreement for Categorical Data},
+  author    = {Landis, J. Richard and Koch, Gary G.},
+  journal   = {Biometrics},
+  volume    = {33},
+  number    = {1},
+  pages     = {159--174},
+  year      = {1977},
+  doi       = {10.2307/2529310}
+}
+
+% Verified: https://api.crossref.org/works/10.2307/2346806 (title, authors, Applied Statistics 28(1),
+% first page 20, 1979, DOI); https://ideas.repec.org/a/bla/jorssc/v28y1979i1p20-28.html (pp. 20-28;
+% lists the journal as Journal of the Royal Statistical Society Series C). Journal named as in Crossref.
+@article{dawid1979maximum,
+  title     = {Maximum Likelihood Estimation of Observer Error-Rates Using the {EM} Algorithm},
+  author    = {Dawid, A. P. and Skene, A. M.},
+  journal   = {Applied Statistics},
+  volume    = {28},
+  number    = {1},
+  pages     = {20--28},
+  year      = {1979},
+  doi       = {10.2307/2346806}
+}
+
+% Group D: measures of topical coherence, topic shift and sequence switching from other fields
+% Built 2026-12-08. Every field below was read from the page(s) named in its "% Verified" line.
+% Text segmentation: lexical cohesion and topic boundaries
+% Verified: https://aclanthology.org/J97-1003/ (authors, journal, vol 23, no 1, pp. 33--64, 1997, MIT Press); printed first page of the article via https://www.cl.cam.ac.uk/teaching/1617/R216/J97-1003.pdf (title). Discrepancy: the ACL Anthology record spells the title "Text Tiling: ..."; the printed article reads "TextTiling: ...", used here. No DOI shown on the Anthology page, so none given.
+@article{hearst1997texttiling,
+  title     = {{TextTiling}: Segmenting Text into Multi-paragraph Subtopic Passages},
+  author    = {Hearst, Marti A.},
+  journal   = {Computational Linguistics},
+  volume    = {23},
+  number    = {1},
+  pages     = {33--64},
+  year      = {1997},
+  publisher = {MIT Press},
+  url       = {https://aclanthology.org/J97-1003/}
+}
+
+% Verified: https://link.springer.com/article/10.1023/A:1007506220214 (journal, vol 34, pp. 177--210, 1999, DOI); first page of the Springer PDF https://link.springer.com/content/pdf/10.1023/A:1007506220214.pdf (full author names, journal line "Machine Learning 34, 177-210 (1999)"). Issue number not shown, so omitted. Note: arXiv cmp-lg/9706016 is an earlier version under a different title ("Text Segmentation Using Exponential Models"); not cited.
+@article{beeferman1999statistical,
+  title     = {Statistical Models for Text Segmentation},
+  author    = {Beeferman, Doug and Berger, Adam and Lafferty, John},
+  journal   = {Machine Learning},
+  volume    = {34},
+  pages     = {177--210},
+  year      = {1999},
+  doi       = {10.1023/A:1007506220214}
+}
+
+% Verified: https://aclanthology.org/J02-1002/ (title, authors, journal, vol 28, no 1, pp. 19--36, 2002, MIT Press, DOI).
+@article{pevzner2002critique,
+  title     = {A Critique and Improvement of an Evaluation Metric for Text Segmentation},
+  author    = {Pevzner, Lev and Hearst, Marti A.},
+  journal   = {Computational Linguistics},
+  volume    = {28},
+  number    = {1},
+  pages     = {19--36},
+  year      = {2002},
+  publisher = {MIT Press},
+  doi       = {10.1162/089120102317341756}
+}
+
+% Verified: https://aclanthology.org/A00-2004/ (title, author, booktitle, 2000). Discrepancy: the Anthology page gives no pages; a dblp-derived record (https://researchr.org/publication/Choi00-1/bibtex, seen in search results) says pp. 26--33, but that is not a primary page I fetched, so pages are omitted.
+@inproceedings{choi2000advances,
+  title     = {Advances in Domain Independent Linear Text Segmentation},
+  author    = {Choi, Freddy Y. Y.},
+  booktitle = {1st Meeting of the {North American Chapter of the Association for Computational Linguistics} ({NAACL})},
+  year      = {2000},
+  url       = {https://aclanthology.org/A00-2004/}
+}
+
+% Verified: https://aclanthology.org/P03-1071.bib (title, authors, booktitle, pp. 562--569, 2003, DOI).
+@inproceedings{galley2003discourse,
+  title     = {Discourse Segmentation of Multi-Party Conversation},
+  author    = {Galley, Michel and McKeown, Kathleen R. and Fosler-Lussier, Eric and Jing, Hongyan},
+  booktitle = {Proceedings of the 41st Annual Meeting of the {Association for Computational Linguistics}},
+  pages     = {562--569},
+  year      = {2003},
+  address   = {Sapporo, Japan},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.3115/1075096.1075167}
+}
+
+% Verified: https://aclanthology.org/D08-1035.bib (title, authors, booktitle, pp. 334--343, 2008). No DOI shown.
+@inproceedings{eisenstein2008bayesian,
+  title     = {{Bayesian} Unsupervised Topic Segmentation},
+  author    = {Eisenstein, Jacob and Barzilay, Regina},
+  booktitle = {Proceedings of the 2008 Conference on Empirical Methods in Natural Language Processing},
+  pages     = {334--343},
+  year      = {2008},
+  address   = {Honolulu, Hawaii},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/D08-1035/}
+}
+
+% Verified: https://aclanthology.org/W12-3307.bib (title, authors, booktitle, pp. 37--42, 2012). No DOI shown.
+@inproceedings{riedl2012topictiling,
+  title     = {{TopicTiling}: A Text Segmentation Algorithm based on {LDA}},
+  author    = {Riedl, Martin and Biemann, Chris},
+  booktitle = {Proceedings of {ACL} 2012 Student Research Workshop},
+  pages     = {37--42},
+  year      = {2012},
+  address   = {Jeju Island, Korea},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/W12-3307/}
+}
+
+% Verified: https://aclanthology.org/P13-1167.bib (title, author, booktitle, pp. 1702--1712, 2013). No DOI shown.
+@inproceedings{fournier2013evaluating,
+  title     = {Evaluating Text Segmentation using Boundary Edit Distance},
+  author    = {Fournier, Chris},
+  booktitle = {Proceedings of the 51st Annual Meeting of the {Association for Computational Linguistics} (Volume 1: Long Papers)},
+  pages     = {1702--1712},
+  year      = {2013},
+  address   = {Sofia, Bulgaria},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/P13-1167/}
+}
+
+% Verified: https://aclanthology.org/N18-2075/ (title, authors, booktitle, pp. 469--473, 2018, DOI).
+@inproceedings{koshorek2018text,
+  title     = {Text Segmentation as a Supervised Learning Task},
+  author    = {Koshorek, Omri and Cohen, Adir and Mor, Noam and Rotman, Michael and Berant, Jonathan},
+  booktitle = {Proceedings of the 2018 Conference of the {North American Chapter of the Association for Computational Linguistics}: Human Language Technologies, Volume 2 (Short Papers)},
+  pages     = {469--473},
+  year      = {2018},
+  address   = {New Orleans, Louisiana},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/N18-2075}
+}
+
+% Cohesion and local coherence
+% Verified: https://www.routledge.com/Cohesion-in-English/Halliday-Hasan/p/book/9780582550414 (title, authors, 1976, ISBN 9780582550414); https://openlibrary.org/books/OL19075646M (original publisher Longman, London, 1976; English Language Series 9). Discrepancy: the current publisher page is Routledge (a reissue); the 1976 edition is Longman, used here. Halliday's given names appear only as initials on both pages.
+@book{halliday1976cohesion,
+  title     = {Cohesion in {English}},
+  author    = {Halliday, M. A. K. and Hasan, Ruqaiya},
+  publisher = {Longman},
+  address   = {London},
+  series    = {English Language Series},
+  number    = {9},
+  year      = {1976}
+}
+
+% Verified: https://aclanthology.org/J91-1002/ (title, authors, journal, vol 17, no 1, pp. 21--48, 1991). No DOI shown. Title capitalisation as on the Anthology page.
+@article{morris1991lexical,
+  title     = {Lexical Cohesion Computed by Thesaural Relations as an Indicator of the Structure of Text},
+  author    = {Morris, Jane and Hirst, Graeme},
+  journal   = {Computational Linguistics},
+  volume    = {17},
+  number    = {1},
+  pages     = {21--48},
+  year      = {1991},
+  url       = {https://aclanthology.org/J91-1002/}
+}
+
+% Verified: https://aclanthology.org/J08-1001/ (title, authors, journal, vol 34, no 1, pp. 1--34, 2008, DOI).
+@article{barzilay2008modeling,
+  title     = {Modeling Local Coherence: An Entity-Based Approach},
+  author    = {Barzilay, Regina and Lapata, Mirella},
+  journal   = {Computational Linguistics},
+  volume    = {34},
+  number    = {1},
+  pages     = {1--34},
+  year      = {2008},
+  doi       = {10.1162/coli.2008.34.1.1}
+}
+
+% Persistence of latent topics / regimes in sequence models
+% Verified: https://proceedings.mlr.press/v2/gruber07a.html (title, authors, AISTATS 2007 proceedings, PMLR vol 2, pp. 163--170, editors). Discrepancy: the request listed the authors as Gruber, Rosen-Zvi, Weiss; PMLR orders them Gruber, Weiss, Rosen-Zvi, used here.
+@inproceedings{gruber2007hidden,
+  title     = {Hidden Topic {Markov} Models},
+  author    = {Gruber, Amit and Weiss, Yair and Rosen-Zvi, Michal},
+  booktitle = {Proceedings of the Eleventh International Conference on Artificial Intelligence and Statistics},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {2},
+  pages     = {163--170},
+  year      = {2007},
+  editor    = {Meila, Marina and Shen, Xiaotong},
+  address   = {San Juan, Puerto Rico},
+  publisher = {PMLR}
+}
+
+% Verified: https://www.doi.org/10.1214/10-AOAS395 (title, authors, Ann. Appl. Stat. vol 5, issue 2A, pp. 1020--1056, June 2011, DOI).
+@article{fox2011sticky,
+  title     = {A Sticky {HDP-HMM} with Application to Speaker Diarization},
+  author    = {Fox, Emily B. and Sudderth, Erik B. and Jordan, Michael I. and Willsky, Alan S.},
+  journal   = {The Annals of Applied Statistics},
+  volume    = {5},
+  number    = {2A},
+  pages     = {1020--1056},
+  year      = {2011},
+  doi       = {10.1214/10-AOAS395}
+}
+
+% Classical runs test
+% Verified: Project Euclid search result https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-11/issue-2/On-a-Test-Whether-Two-Samples-are-from-the-Same/10.1214/aoms/1177731909.full (title, vol 11, issue 2, DOI; page itself was behind a bot check and could not be read); https://scilit.com/publications/b9401805f5fcd38dabafce8c98d85050 (journal, vol 11, issue 2, pp. 147--162, 1 June 1940, DOI); https://portal.mardi4nfdi.de/wiki/Publication:2587646 (zbMATH-derived: authors A. Wald and Jacob Wolfowitz, 1940, DOI). Doubt: authors and pages come from bibliographic indexes, not from the publisher page itself.
+@article{wald1940test,
+  title     = {On a Test Whether Two Samples are from the Same Population},
+  author    = {Wald, A. and Wolfowitz, J.},
+  journal   = {The Annals of Mathematical Statistics},
+  volume    = {11},
+  number    = {2},
+  pages     = {147--162},
+  year      = {1940},
+  doi       = {10.1214/aoms/1177731909}
+}
+
+% Clustering and switching in item sequences (cognitive science)
+% Verified: https://pubmed.ncbi.nlm.nih.gov/9055277/ (authors as initials, Neuropsychology, 1997, vol 11, issue 1, pp. 138-46, DOI given as 10.1037//0894-4105.11.1.138); library record https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_85645576 (title case, full author names, pp. 138--146, DOI 10.1037/0894-4105.11.1.138). Discrepancy: PubMed prints the DOI with a double slash; the single-slash form from the library record is used.
+@article{troyer1997clustering,
+  title     = {Clustering and Switching as Two Components of Verbal Fluency: Evidence from Younger and Older Healthy Adults},
+  author    = {Troyer, Angela K. and Moscovitch, Morris and Winocur, Gordon},
+  journal   = {Neuropsychology},
+  volume    = {11},
+  number    = {1},
+  pages     = {138--146},
+  year      = {1997},
+  doi       = {10.1037/0894-4105.11.1.138}
+}
+
+% Verified: https://wrap.warwick.ac.uk/51359/ (University of Warwick repository record: title, authors, Psychological Review, 2012, vol 119, no 2, pp. 431--440, DOI, publisher APA). Doubt: the APA PsycNet page itself was not fetched.
+@article{hills2012optimal,
+  title     = {Optimal Foraging in Semantic Memory},
+  author    = {Hills, Thomas T. and Jones, Michael N. and Todd, Peter M.},
+  journal   = {Psychological Review},
+  volume    = {119},
+  number    = {2},
+  pages     = {431--440},
+  year      = {2012},
+  publisher = {American Psychological Association},
+  doi       = {10.1037/a0027373}
+}
+
+% Local repetition in source code
+% Verified: dblp record key conf/icse/HindleBSGD12 seen in search results (dblp.dagstuhl.de, page itself behind a bot check); https://researchr.org/publication/HindleBSGD12/bibtex (dblp-derived: authors, booktitle, pp. 837--847, 2012, DOI, IEEE); author's draft https://www.cs.ucdavis.edu/~devanbu/natural.pdf (title, authors). Discrepancy: the author's draft orders Gabel before Su; dblp (and its key HindleBSGD) order Barr, Su, Gabel, Devanbu, used here. IEEE Xplore page returned empty. Doubt: pages/DOI are from the dblp mirror, not the IEEE page.
+@inproceedings{hindle2012naturalness,
+  title     = {On the Naturalness of Software},
+  author    = {Hindle, Abram and Barr, Earl T. and Su, Zhendong and Gabel, Mark and Devanbu, Premkumar T.},
+  booktitle = {34th International Conference on Software Engineering ({ICSE} 2012)},
+  pages     = {837--847},
+  year      = {2012},
+  address   = {Zurich, Switzerland},
+  publisher = {IEEE},
+  doi       = {10.1109/ICSE.2012.6227135}
+}
+
+% Verified: https://www2.sigsoft.org/opentoc/fse2014-toc (ACM SIGSOFT open TOC: title, authors Zhaopeng Tu, Zhendong Su, Premkumar Devanbu, proceedings title); https://researchr.org/publication/TuSD14/bibtex and https://bibtex.github.io/FSE-2014-TuSD.html (dblp-derived: pp. 269--280, DOI, ACM). ACM DL / DOI pages could not be fetched. Doubt: pages/DOI are from dblp mirrors, not the ACM page.
+@inproceedings{tu2014localness,
+  title     = {On the Localness of Software},
+  author    = {Tu, Zhaopeng and Su, Zhendong and Devanbu, Premkumar T.},
+  booktitle = {Proceedings of the 22nd {ACM} {SIGSOFT} International Symposium on Foundations of Software Engineering ({FSE} 2014)},
+  pages     = {269--280},
+  year      = {2014},
+  address   = {Hong Kong, China},
+  publisher = {ACM},
+  doi       = {10.1145/2635868.2635875}
 }

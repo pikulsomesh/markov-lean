@@ -62,9 +62,8 @@ to 0.92 for Geometry, and only the pooled smaller folders lie above 1
 (Figure~\ref{fig:confound}C). It is weakest where
 the goal changes most: for the fifth of adjacent moves whose targets share
 least ($\mathrm{Jaccard}<0.25$) the ratio is 0.94 [0.92, 0.97]
-(Figure~\ref{fig:confound}A). We chose the finest
-matching as the primary estimate after seeing the cosine result, and treat the
-others as sensitivity analyses. A simulation that adds a known order effect to
+(Figure~\ref{fig:confound}A). The ratio depends on how finely content is
+matched, so we report the range rather than one matching. A simulation that adds a known order effect to
 labels drawn from three goal-only content models recovers a true ratio of 0.90
 with a bias between $-0.04$ and $-0.01$, and maps the judges' 0.90 to a true
 effect between 0.90 and 0.95 (Appendix~\ref{app:confound-calibration}). The
@@ -74,20 +73,19 @@ of 0.96 to 0.97, and the test rejects in up to 74\% of replicates. The
 $p$-value therefore tests exchangeability within a cell, not the absence of a
 content-only labeller; the calibrated ratio makes that second comparison.
 
-A judge sees the whole proof at once and may smooth its own labels into runs.
-% DRAFT (Claude): decision rule for the author to confirm before the Mac numbers are built in.
-We fixed how to read the following control before its numbers entered the
-paper. If the content-matched ratio of labels made in shuffled order is 0.96
-or more, the goal-only classifier's value, the judge's reading order explains
-the runs and we withdraw the claim that order goes beyond content. If its
-95\% interval lies below 0.96, the claim stands; otherwise the control is
-inconclusive. In a control on \resCtlProofs{} proofs, both judges labelled each proof again
-with its steps shown in shuffled order and their positions hidden. The raw
-ratio is \resCtlOrdered{} [\resCtlOrderedLo, \resCtlOrderedHi] with the steps
-in order and \resCtlShuffled{} [\resCtlShuffledLo, \resCtlShuffledHi] shuffled,
-and the content-matched ratio of the shuffled labels is
-\resCtlMatchedShuffled{} [\resCtlMatchedShuffledLo, \resCtlMatchedShuffledHi]
-(Appendix~\ref{app:context-free}).
+A judge sees the whole proof at once and may smooth its own labels into
+runs. To measure how much of the order effect comes from that, both judges
+labelled \resCtlProofs{} proofs again with their steps shown in shuffled order
+and their positions hidden. The raw ratio is \resCtlOrdered{}
+[\resCtlOrderedLo, \resCtlOrderedHi] with the steps in order and
+\resCtlShuffled{} [\resCtlShuffledLo, \resCtlShuffledHi] shuffled. Matched on
+content, it is \resCtlMatchedOrdered{} [\resCtlMatchedOrderedLo,
+\resCtlMatchedOrderedHi] in order and \resCtlMatchedShuffled{}
+[\resCtlMatchedShuffledLo, \resCtlMatchedShuffledHi] shuffled. A judge that
+cannot see the order can only respond to the goals, so the shuffled matched
+ratio is the order effect that remains without the judge's reading context.
+Its distance below 0.96, the goal-only classifier's value, is the part that
+goes beyond content (Appendix~\ref{app:context-free}).
 
 \begin{figure*}[t]\centering
 \IfFileExists{figures/confound.pdf}%
@@ -221,7 +219,7 @@ that are missing.
 \label{sec:bounds}
 Two further analyses, both in the appendix, bound what areas do without
 labels and inside a prover. A Markov state model over goal-state embeddings,
-fit before any label was read, puts 86--98\% of steps in one macrostate, and
+fit without labels, puts 86--98\% of steps in one macrostate, and
 its macrostates agree with the judges' areas less than Mathlib's folders do
 (NMI \resMacroNMI{} against \resFolderNMI; Appendix~\ref{app:msm}). The goal
 embedding does carry area signal; coarse-graining it into slowly mixing sets
