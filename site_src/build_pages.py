@@ -1,12 +1,14 @@
 """Build the static paper website into docs/ from site_src/ (no server, no build step at view time).
 
     python site_src/build_pages.py            # writes docs/*.html, docs/cases/*.html, docs/assets/
+    python site_src/build_pages.py --anonymous --out /tmp/site-anon   # double-blind copy, data included
 
 Pages are HTML fragments in site_src/pages/ with a first-line comment giving their title and nav key;
 case pages come from site_src/cases.yaml and one template. Data comes from docs/data/ (build_data.py).
 """
 from __future__ import annotations
 
+import argparse
 import html
 import json
 import re
@@ -29,14 +31,15 @@ def layout(cfg, body: str, title: str, nav: str, depth: int, description: str, s
     anon = cfg.get("anonymous")
     paper = (f'<a href="{html.escape(cfg["pdf"])}">Paper (PDF)</a>' if cfg.get("pdf")
              else '<span>Paper PDF: link coming with the preprint</span>')
-    code = "" if anon else f'<a href="{cfg["repo"]}">Code and data on GitHub</a>'
+    code = (f'<a href="{cfg["anon_repo"]}">Anonymized code</a>' if anon and cfg.get("anon_repo") else
+            "" if anon else f'<a href="{cfg["repo"]}">Code and data on GitHub</a>')
     who = "Anonymous authors" if anon else html.escape(cfg["author"])
     full = title if nav == "home" else f"{title} · {cfg['short']}"
     return f"""<!doctype html>
 <html lang="en" data-base="{base}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">{'<meta name="robots" content="noindex, nofollow">' if anon else ""}
 <title>{html.escape(full)}</title>
 <meta name="description" content="{html.escape(description)}">
 <meta property="og:title" content="{html.escape(cfg['title'])}">
@@ -70,29 +73,55 @@ def page_meta(text: str) -> tuple[dict, str]:
     return meta, body
 
 
+def variant(text: str, anon: bool, has_repo: bool = False) -> str:
+    """Keep <!--anon-->...<!--/anon--> blocks in the anonymous build and <!--named-->...<!--/named--> in the named one."""
+    drop, keep = ("named", "anon") if anon else ("anon", "named")
+    if not (anon and has_repo):
+        text = re.sub(r"<!--anonrepo-->.*?<!--/anonrepo-->", "", text, flags=re.S)
+    text = text.replace("<!--anonrepo-->", "").replace("<!--/anonrepo-->", "")
+    text = re.sub(rf"<!--{drop}-->.*?<!--/{drop}-->", "", text, flags=re.S)
+    return text.replace(f"<!--{keep}-->", "").replace(f"<!--/{keep}-->", "")
+
+
 def fill(text: str, cfg: dict) -> str:
     # inline page scripts run as modules: deferred, after d3 and site.js have loaded
-    text = text.replace("<script>", '<script type="module">')
+    text = variant(text, bool(cfg.get("anonymous")), bool(cfg.get("anon_repo"))).replace("<script>", '<script type="module">')
     return re.sub(r"\{\{\s*(\w+)\s*\}\}", lambda m: str(cfg.get(m.group(1)) or ""), text)
 
 
-def main():
+IDENTIFYING = ("author", "repo", "url", "pdf", "arxiv")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--anonymous", action="store_true", help="drop the author, the repository and every link to them")
+    ap.add_argument("--out", type=Path, default=OUT, help="output folder (default docs/)")
+    a = ap.parse_args(argv)
     cfg = yaml.safe_load((HERE / "site.yaml").read_text())
-    (OUT / "assets").mkdir(parents=True, exist_ok=True)
-    (OUT / "cases").mkdir(exist_ok=True)
+    if a.anonymous:
+        cfg["anonymous"] = True
+    if cfg.get("anonymous"):
+        for k in IDENTIFYING:
+            cfg[k] = None
+        cfg["venue"] = cfg.get("anon_venue") or "Under double-blind review"
+    out_root = a.out
+    if out_root != OUT and (OUT / "data").exists():
+        shutil.copytree(OUT / "data", out_root / "data", dirs_exist_ok=True)
+    (out_root / "assets").mkdir(parents=True, exist_ok=True)
+    (out_root / "cases").mkdir(exist_ok=True)
     for f in (HERE / "assets").iterdir():
-        shutil.copy2(f, OUT / "assets" / f.name)
-    (OUT / ".nojekyll").write_text("")
+        shutil.copy2(f, out_root / "assets" / f.name)
+    (out_root / ".nojekyll").write_text("")
     for p in sorted((HERE / "pages").glob("*.html")):
         meta, body = page_meta(p.read_text())
-        out = OUT / meta.get("path", p.name)
+        out = out_root / meta.get("path", p.name)
         depth = meta.get("path", p.name).count("/")
         script = meta.get("script", "")
         if script:
             script = f'<script src="{"../" * depth}assets/{script}" defer></script>'
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(layout(cfg, fill(body, cfg), meta["title"], meta["nav"], depth, meta.get("description", cfg["title"]), script))
-        print("[site]", out.relative_to(OUT))
+        print("[site]", out.relative_to(out_root))
     cases = yaml.safe_load((HERE / "cases.yaml").read_text())
     tpl = (HERE / "case_template.html").read_text()
     for c in cases:
@@ -100,10 +129,10 @@ def main():
         for k, v in c.items():
             body = body.replace("{{" + k + "}}", v if isinstance(v, str) else json.dumps(v))
         body = fill(body, cfg)
-        out = OUT / "cases" / f"{c['page']}.html"
+        out = out_root / "cases" / f"{c['page']}.html"
         out.write_text(layout(cfg, body, c["name"], "cases", 1, c["description"],
                               '<script src="../assets/case.js" defer></script>'))
-        print("[site]", out.relative_to(OUT))
+        print("[site]", out.relative_to(out_root))
 
 
 if __name__ == "__main__":
