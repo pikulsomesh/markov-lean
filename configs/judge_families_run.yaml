@@ -13,11 +13,17 @@ results_branch: claude/judge-families-results
 minutes: 320          # stop labelling after this long so the job can save its progress (hosted jobs end at 6 h)
 workers: 6
 list_models: true     # write the endpoint's model list to the results branch
-models: []   # first run: model list only
-#  # judges already in the paper's checks: the rest of the strict gold set, and the expert proofs
-#  - {model: nvidia/nemotron-3.5-super-vl-120b-a12b, sets: [gold_strict_rest, expert], rpm: 8}
-#  - {model: z-ai/glm-5.3-flash, sets: [gold_strict_rest, expert], rpm: 8}
-#  - {model: stepfun-ai/step-5-preview, sets: [gold_strict_rest, expert], rpm: 3}   # the Mac is running Step tonight
-#  - {model: mistralai/mistral-large-4-1t-a52b, sets: [gold_strict_rest, expert], rpm: 6}
-#  - {model: minimaxai/minimax-m3.1-flash, sets: [gold_strict_rest], rpm: 3}
-#  # new families and sizes: filled in after the model list (a model the endpoint does not serve is skipped)
+# Every model shares one key (about 40 requests a minute, also used by the Mac and other runs); the limiter
+# backs off on HTTP 429, so the shares below add up to a little under the limit.
+models:
+  # judges already in the paper's checks: the rest of the strict gold set, and the expert proofs
+  - {model: nvidia/nemotron-3.5-super-vl-120b-a12b, sets: [gold_strict_rest, expert], rpm: 6}
+  - {model: z-ai/glm-5.3-flash, sets: [gold_strict_rest, expert], rpm: 6}
+  - {model: stepfun-ai/step-5-preview, sets: [gold_strict_rest, expert], rpm: 2}   # the Mac is running Step tonight
+  - {model: mistralai/mistral-large-4-1t-a52b, sets: [gold_strict_rest, expert], rpm: 5}
+  - {model: minimaxai/minimax-m3.1-flash, sets: [gold_strict_rest], rpm: 3}
+  # size within a family: a smaller Nemotron beside the 120B one (as Haiku beside Sonnet)
+  - {model: nvidia/nemotron-3.5-lightning-30b-a3b, sets: [gold_strict, expert], rpm: 5}
+  # a new family at two sizes (a model the endpoint does not serve is skipped and listed under skipped/)
+  - {model: meta/llama-3.3-70b-instruct, sets: [gold_strict, expert], rpm: 5}
+  - {model: meta/llama-3.1-8b-instruct, sets: [gold_strict, expert], rpm: 3}
