@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Area labels for Lean proof steps</title>
+<style>
+:root {
+  --bg: #f6f5f1; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e3e1da;
+  --accent: #2f6f9f; --accent-soft: #e3eef6; --good: #2e7d4f; --warn: #9a6200; --goal: #7a2e8e;
+  --mono: ui-monospace, "JuliaMono", "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #17181b; --panel: #202226; --ink: #ececec; --muted: #9a9aa2; --line: #33353b;
+          --accent: #7fb6e0; --accent-soft: #23323f; --good: #6fcf97; --warn: #e3b04b; --goal: #d39ce6; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+         padding: 10px 20px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+.bar { flex: 1 1 220px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; min-width: 160px; }
+.bar > div { height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+.stat { color: var(--muted); font-variant-numeric: tabular-nums; }
+#save { font-size: 13px; }
+#save.ok { color: var(--good); } #save.err { color: #c0392b; font-weight: 600; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; padding: 16px 20px 40px; max-width: 1500px; margin: 0 auto; }
+@media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.label { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 10px 0 4px; }
+.label:first-child { margin-top: 0; }
+.thm { font-family: var(--mono); font-size: 13px; word-break: break-all; }
+pre { margin: 0; font-family: var(--mono); font-size: 13.5px; white-space: pre-wrap; word-break: break-word; }
+pre.goal { font-size: 14.5px; }
+.hyp { color: var(--ink); }
+.turn { color: var(--goal); font-weight: 600; }
+.case { color: var(--muted); font-style: italic; }
+.tactic { background: var(--accent-soft); border-radius: 6px; padding: 6px 9px; }
+details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.stmt { max-height: 12em; overflow: auto; border-left: 3px solid var(--line); padding-left: 9px; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.itemno { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
+.done-badge { font-size: 13px; padding: 2px 8px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); }
+aside { position: sticky; top: 64px; align-self: start; display: flex; flex-direction: column; gap: 12px; }
+#q { width: 100%; font: 16px var(--mono); padding: 9px 11px; border-radius: 8px; border: 2px solid var(--accent);
+     background: var(--panel); color: var(--ink); outline: none; }
+#list { max-height: 46vh; overflow: auto; margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; }
+.code { display: flex; gap: 10px; padding: 5px 10px; cursor: pointer; border-bottom: 1px solid var(--line); }
+.code:last-child { border-bottom: 0; }
+.code b { font-family: var(--mono); min-width: 1.6em; }
+.code.hi { background: var(--accent-soft); }
+.code.sep { cursor: default; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; padding-top: 8px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+button { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 7px; border: 1px solid var(--line);
+         background: var(--panel); color: var(--ink); cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.on { background: var(--warn); color: #fff; border-color: var(--warn); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font-family: var(--mono); font-size: 13px; padding: 3px 8px; border-radius: 12px; border: 1px solid var(--line); cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+textarea { width: 100%; min-height: 44px; font: 13px system-ui; border-radius: 7px; border: 1px solid var(--line);
+           background: var(--panel); color: var(--ink); padding: 6px 8px; }
+kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; }
+.keys { font-size: 13px; color: var(--muted); line-height: 1.8; }
+.current { font-size: 15px; }
+.current b { font-family: var(--mono); font-size: 18px; }
+#dots { display: flex; flex-wrap: wrap; gap: 3px; }
+#dots span { width: 9px; height: 9px; border-radius: 2px; background: var(--line); cursor: pointer; }
+#dots span.d { background: var(--accent); } #dots span.u { background: var(--warn); } #dots span.s { background: var(--muted); }
+#dots span.c { outline: 2px solid var(--ink); }
+.flash { animation: fl .5s; } @keyframes fl { from { background: var(--accent-soft); } to { background: var(--panel); } }
+#banner { display: none; background: #c0392b; color: #fff; padding: 10px 20px; }
+.guide p { margin: 6px 0; font-size: 13.5px; }
+</style>
+</head>
+<body>
+<div id="banner"></div>
+<header>
+  <h1>Area of each proof step</h1>
+  <div class="bar"><div id="barfill"></div></div>
+  <span class="stat" id="count">0 / 0</span>
+  <span class="stat" id="pace"></span>
+  <span id="save" class="stat"></span>
+  <button id="guideBtn" title="How to label">Guide</button>
+</header>
+<main>
+  <section>
+    <div class="card" id="card">
+      <div class="head">
+        <span class="itemno" id="itemno"></span>
+        <span id="badge"></span>
+      </div>
+      <div class="label">Theorem</div>
+      <div class="thm" id="thm"></div>
+      <details id="stmtBox" open>
+        <summary>Statement (the proof's initial goal)</summary>
+        <pre class="stmt" id="stmt"></pre>
+      </details>
+      <div class="label">Tactic at this step</div>
+      <pre class="tactic" id="tactic"></pre>
+      <div class="label">Goal before this step: label this</div>
+      <pre class="goal" id="goal"></pre>
+    </div>
+    <div class="card guide" id="guide" style="display:none; margin-top: 14px">
+      <div class="label">How to label</div>
+      <p>Give the MSC 2020 top-level area that the mathematics of <b>this goal</b> belongs to, as a working mathematician would classify it. Classify the goal, not the tactic: <code>simp</code>, <code>ring</code> or <code>omega</code> say nothing about the area.</p>
+      <p>A step can sit in a different area from the theorem (a real-analysis estimate inside a number-theory proof): label what the step is about. A goal that is only bookkeeping (introducing variables, splitting a conjunction) takes the area of the surrounding argument, which here means the theorem's area, unless the goal itself is about logic or set theory.</p>
+      <p>These are the judges' instructions, word for word where possible. Steps come in a random order from many proofs, so judge each goal on its own. Mark <b>unsure</b> when two areas are about equally plausible; <b>skip</b> only when you cannot tell at all.</p>
+      <p>Your labels save to <code>data/expert/labels.csv</code> after every answer. You can stop any time and come back: run the same command and it picks up where you left off.</p>
+    </div>
+  </section>
+  <aside>
+    <div class="card">
+      <input id="q" autocomplete="off" spellcheck="false" placeholder="type 2 digits, or a word (topo, measure…)">
+      <div id="list"></div>
+    </div>
+    <div class="card">
+      <div class="current" id="current">No label yet</div>
+      <div class="row" style="margin-top:8px">
+        <button id="unsureBtn" title="?">Unsure <kbd>?</kbd></button>
+        <button id="skipBtn" title="-">Can't tell <kbd>-</kbd></button>
+        <button id="prevBtn">← <kbd>[</kbd></button>
+        <button id="nextBtn"><kbd>]</kbd> →</button>
+      </div>
+      <div class="label">Recent</div>
+      <div class="chips" id="recent"></div>
+      <div class="label">Note (optional)</div>
+      <textarea id="note" placeholder="Anything odd about this step"></textarea>
+    </div>
+    <div class="card keys">
+      <kbd>1</kbd><kbd>1</kbd> two digits pick that code at once ·
+      <kbd>↑</kbd><kbd>↓</kbd> + <kbd>Enter</kbd> pick from the list ·
+      <kbd>?</kbd> before picking marks the answer unsure (to change an earlier one, go back with <kbd>[</kbd>) ·
+      <kbd>-</kbd> can't tell ·
+      <kbd>[</kbd> <kbd>]</kbd> previous / next ·
+      <kbd>Esc</kbd> clear the search ·
+      <kbd>Ctrl</kbd>+<kbd>G</kbd> guide
+      <div class="label">All items (click to jump)</div>
+      <div id="dots"></div>
+    </div>
+  </aside>
+</main>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+let items = [], codes = [], byCode = {}, labels = {}, idx = 0, hi = 0, shown = [], pendingUnsure = false, t0 = Date.now();
+const LS = "markov-lean-expert-labels";
+
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c])); }
+
+function goalHTML(text) {
+  return String(text).split("\n").map((ln) => {
+    if (/^\s*⊢/.test(ln)) return `<span class="turn">${esc(ln)}</span>`;
+    if (/^case\s/.test(ln)) return `<span class="case">${esc(ln)}</span>`;
+    return `<span class="hyp">${esc(ln)}</span>`;
+  }).join("\n");
+}
+
+function backup() { try { localStorage.setItem(LS, JSON.stringify(labels)); } catch (e) {} }
+
+async function load() {
+  try {
+    const r = await fetch("/api/items"); const d = await r.json();
+    items = d.items; codes = d.codes; codes.forEach((c) => (byCode[c.code] = c));
+    labels = await (await fetch("/api/labels")).json();
+  } catch (e) {
+    banner("This page needs its little local server. In Terminal: cd ~/markov-lean && scripts/expert_labels.sh");
+    return;
+  }
+  // labels saved only in this browser (server was down) go back to the server
+  try {
+    const local = JSON.parse(localStorage.getItem(LS) || "{}");
+    for (const [k, v] of Object.entries(local)) if (!labels[k] && items.some((it) => it.item === k)) await post(v, true);
+  } catch (e) {}
+  const first = items.findIndex((it) => !labels[it.item]);
+  idx = first < 0 ? 0 : first;
+  dots(); show();
+}
+
+function banner(msg) { const b = $("banner"); b.textContent = msg; b.style.display = msg ? "block" : "none"; }
+
+function filterCodes(q) {
+  q = q.trim().toLowerCase();
+  if (!q) {
+    const common = codes.filter((c) => c.common), rest = codes.filter((c) => !c.common);
+    return [{sep: "Common in Mathlib"}, ...common, {sep: "All other classes"}, ...rest];
+  }
+  if (/^\d+$/.test(q)) return codes.filter((c) => c.code.startsWith(q.padStart(q.length, "0")) || c.code === q.padStart(2, "0"));
+  const words = q.split(/\s+/);
+  return codes.filter((c) => words.every((w) => (c.title + " " + c.short).toLowerCase().includes(w)));
+}
+
+function renderList() {
+  shown = filterCodes($("q").value);
+  const sel = shown.filter((c) => !c.sep);
+  if (hi >= sel.length) hi = Math.max(0, sel.length - 1);
+  let k = -1;
+  $("list").innerHTML = shown.map((c) => {
+    if (c.sep) return `<div class="code sep">${esc(c.sep)}</div>`;
+    k += 1;
+    return `<div class="code${k === hi ? " hi" : ""}" data-code="${c.code}"><b>${c.code}</b><span>${esc(c.title)}</span></div>`;
+  }).join("");
+  const h = $("list").querySelector(".hi"); if (h) h.scrollIntoView({block: "nearest"});
+}
+
+function show() {
+  const it = items[idx]; if (!it) return;
+  t0 = Date.now(); pendingUnsure = false;
+  $("itemno").textContent = `Step ${idx + 1} of ${items.length}  ·  ${it.item}`;
+  $("thm").textContent = it.theorem;
+  $("stmt").innerHTML = goalHTML(it.statement);
+  $("tactic").textContent = it.tactic;
+  $("goal").innerHTML = goalHTML(it.goal);
+  const l = labels[it.item];
+  $("badge").innerHTML = l ? `<span class="done-badge">${l.skip == 1 ? "skipped" : "labelled " + l.msc + (l.unsure == 1 ? " (unsure)" : "")}</span>` : "";
+  $("note").value = l ? (l.note || "") : "";
+  $("current").innerHTML = l ? (l.skip == 1 ? "Can't tell" : `<b>${l.msc}</b> ${esc(byCode[l.msc] ? byCode[l.msc].title : "")}`) : "No label yet";
+  $("unsureBtn").classList.toggle("on", !!(l && l.unsure == 1));
+  $("q").value = ""; hi = 0; renderList(); $("q").focus();
+  $("card").classList.remove("flash"); void $("card").offsetWidth; $("card").classList.add("flash");
+  document.querySelectorAll("#dots span").forEach((d, i) => d.classList.toggle("c", i === idx));
+  stats();
+}
+
+function stats() {
+  const vals = Object.values(labels), n = vals.length, N = items.length;
+  $("barfill").style.width = (100 * n / Math.max(N, 1)) + "%";
+  $("count").textContent = `${n} / ${N} labelled`;
+  const secs = vals.map((v) => +v.seconds || 0).filter((s) => s > 0).sort((a, b) => a - b);
+  if (secs.length >= 3) {
+    const med = secs[Math.floor(secs.length / 2)], left = (N - n) * med / 3600;
+    $("pace").textContent = `${Math.round(med)} s per step · about ${left.toFixed(1)} h left`;
+  }
+  const rec = [];
+  for (const v of vals.slice().sort((a, b) => (b.labelled_at || "").localeCompare(a.labelled_at || ""))) {
+    if (v.msc && !rec.includes(v.msc)) rec.push(v.msc); if (rec.length >= 8) break;
+  }
+  $("recent").innerHTML = rec.map((c) => `<span class="chip" data-code="${c}" title="${esc(byCode[c] ? byCode[c].title : "")}">${c} ${esc(byCode[c] ? byCode[c].short : "")}</span>`).join("");
+}
+
+function dots() {
+  $("dots").innerHTML = items.map((it, i) => {
+    const l = labels[it.item];
+    const cls = !l ? "" : l.skip == 1 ? "s" : l.unsure == 1 ? "u" : "d";
+    return `<span class="${cls}" data-i="${i}" title="${i + 1}"></span>`;
+  }).join("");
+}
+
+async function post(row, quiet) {
+  const s = $("save");
+  try {
+    const r = await fetch("/api/label", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(row)});
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || "not saved");
+    if (!quiet) { s.className = "stat ok"; s.textContent = "saved"; }
+    banner("");
+    return true;
+  } catch (e) {
+    s.className = "stat err"; s.textContent = "NOT SAVED to the file";
+    banner("Could not reach the local server, so this answer is kept only in this browser. Start it again (scripts/expert_labels.sh) and reload; it will catch up.");
+    return false;
+  }
+}
+
+async function answer(code, skip) {
+  const it = items[idx];
+  const prev = labels[it.item];
+  const secs = Math.min(600, (Date.now() - t0) / 1000) + (prev ? (+prev.seconds || 0) : 0);
+  const row = {item: it.item, proof_id: it.proof_id, step: it.step, msc: skip ? "" : code,
+               unsure: (pendingUnsure || (prev && prev.unsure == 1 && !skip && prev.msc === code)) ? 1 : 0,
+               skip: skip ? 1 : 0, note: $("note").value, seconds: Math.round(secs * 10) / 10,
+               labelled_at: new Date().toISOString()};
+  labels[it.item] = row; backup();
+  await post(row);
+  dots(); next(true);
+}
+
+function next(unlabelledFirst) {
+  if (unlabelledFirst) {
+    for (let k = 1; k <= items.length; k++) {
+      const j = (idx + k) % items.length;
+      if (!labels[items[j].item]) { idx = j; return show(); }
+    }
+    $("current").innerHTML = "<b>All done.</b> Thank you. Push the labels with the command in the PR.";
+    return stats();
+  }
+  idx = Math.min(items.length - 1, idx + 1); show();
+}
+function prev() { idx = Math.max(0, idx - 1); show(); }
+
+async function toggleUnsure() {
+  const it = items[idx], l = labels[it.item];
+  if (l && !l.skip) { l.unsure = l.unsure == 1 ? 0 : 1; backup(); await post(l); dots(); show(); return; }
+  pendingUnsure = !pendingUnsure; $("unsureBtn").classList.toggle("on", pendingUnsure);
+}
+
+$("q").addEventListener("input", () => {
+  const v = $("q").value;
+  if (v === "?") { $("q").value = ""; toggleUnsure(); return renderList(); }
+  if (v === "-") { $("q").value = ""; return answer("", true); }
+  if (v.endsWith("[")) { $("q").value = ""; return prev(); }
+  if (v.endsWith("]")) { $("q").value = ""; return next(false); }
+  if (/^\d\d$/.test(v) && byCode[v]) return answer(v, false);
+  hi = 0; renderList();
+});
+$("q").addEventListener("keydown", (e) => {
+  const sel = shown.filter((c) => !c.sep);
+  if (e.key === "ArrowDown") { hi = Math.min(sel.length - 1, hi + 1); renderList(); e.preventDefault(); }
+  else if (e.key === "ArrowUp") { hi = Math.max(0, hi - 1); renderList(); e.preventDefault(); }
+  else if (e.key === "Enter") { if (sel[hi]) answer(sel[hi].code, false); e.preventDefault(); }
+  else if (e.key === "Escape") { $("q").value = ""; hi = 0; renderList(); }
+});
+document.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "g") { $("guideBtn").click(); e.preventDefault(); }
+  if (document.activeElement === $("note") && e.key === "Enter" && (e.ctrlKey || e.metaKey)) { $("q").focus(); e.preventDefault(); }
+});
+$("note").addEventListener("change", async () => {
+  const l = labels[items[idx].item]; if (l) { l.note = $("note").value; backup(); await post(l); }
+});
+$("list").addEventListener("click", (e) => { const c = e.target.closest(".code[data-code]"); if (c) answer(c.dataset.code, false); });
+$("recent").addEventListener("click", (e) => { const c = e.target.closest(".chip"); if (c) answer(c.dataset.code, false); });
+$("dots").addEventListener("click", (e) => { const d = e.target.closest("span[data-i]"); if (d) { idx = +d.dataset.i; show(); } });
+$("unsureBtn").onclick = () => { toggleUnsure(); $("q").focus(); };
+$("skipBtn").onclick = () => answer("", true);
+$("prevBtn").onclick = prev;
+$("nextBtn").onclick = () => next(false);
+$("guideBtn").onclick = () => { const g = $("guide"); g.style.display = g.style.display === "none" ? "block" : "none"; $("q").focus(); };
+load();
+</script>
+</body>
+</html>
