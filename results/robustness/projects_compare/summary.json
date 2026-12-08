@@ -1,0 +1,4302 @@
+{
+ "command": "python -m markov_lean.projects_compare --cases-root /tmp/macres/results --mathlib-premises /mnt/project-files/results/premise-switches/all_proofs/labels.parquet --out results/robustness/projects_compare --n-boot 1000",
+ "missing": [
+  "rh"
+ ],
+ "n_boot": 1000,
+ "seed": 0,
+ "min_tactics": 8,
+ "mathlib_tactic_mix_8plus": {
+  "1-7": 0.0,
+  "8-11": 0.4709685932963843,
+  "12-15": 0.21298495645288995,
+  "16-31": 0.25230931644233306,
+  "32+": 0.06373713380839272
+ },
+ "text": {
+  "main": [
+   "With the same judge, the same steps and the same length filter, Mathlib's raw ratio is 0.71 [0.70, 0.72] and its rho_wp (all three measures) 0.90 [0.87, 0.92]. The human-written projects give raw ratios of 0.63 to 0.71 and rho_wp of 0.83 to 0.93; the AI-written projects (denested, as every project now is) give raw ratios of 0.69 to 0.70 and rho_wp of 0.85. Switching proofs: Mathlib 36.3% [35.3, 37.4], human-written projects 67% to 80%, AI-written 48% to 55%.",
+   "Read for a mathematician: rho_wp below 1 means that, among pairs of goals in one proof that look equally alike, the two that sit next to each other are less likely to be put in different areas than two that sit far apart; the proof keeps its area beyond what goal similarity explains. rho_wp is below 1 with its whole interval in PNT+, Carleson, PFR, Navier-Stokes, Euler; its interval includes 1 in Sphere packing."
+  ],
+  "filter": [
+   "The length filter matters most for prevalence, because a short proof has few chances to switch. Switching proofs, all lengths to 8 or more tactics: PNT+ 50.4% to 71.1%; Carleson 48.9% to 69.1%; Sphere packing 45.9% to 67.4%; PFR 60.7% to 80.4%; Navier-Stokes 32.6% to 48.4%; Euler 36.1% to 54.6%. Mathlib: 35.8% to 36.3%."
+  ],
+  "sentence": [
+   "The case-study paragraph says that in six of the seven projects 67-73% of proofs never switch (PFR: 38%). Those figures use the Step judge and every proof length, while Mathlib's 36% (Claude consensus) comes from a sample of proofs of 8 or more tactics, so the two are not comparable. Under one rule (Claude consensus, nested parents dropped everywhere):",
+   "",
+   "| project | never switch, all lengths | never switch, 8+ tactics |",
+   "|---|---|---|",
+   "| Mathlib | 64.2% [63.1, 65.3] | 63.7% [62.6, 64.7] |",
+   "| PNT+ | 49.6% [46.9, 52.4] | 28.9% [25.6, 32.4] |",
+   "| Carleson | 51.1% [48.6, 53.6] | 30.9% [27.9, 34.1] |",
+   "| Sphere packing | 54.1% [49.7, 58.5] | 32.6% [26.7, 39.0] |",
+   "| PFR | 39.3% [35.5, 43.1] | 19.6% [15.8, 24.1] |",
+   "| Navier-Stokes | 67.4% [65.0, 69.7] | 51.6% [47.4, 55.8] |",
+   "| Euler | 63.9% [60.0, 67.7] | 45.4% [38.7, 52.2] |",
+   "",
+   "Suggested replacement, with the Claude consensus and proofs of 8 or more tactics as for Mathlib: \"Among proofs of 8 or more tactics, 29% to 52% of proofs never switch area in PNT+, Carleson, Sphere packing, Navier-Stokes, Euler, against 64% in Mathlib and 20% in PFR.\" With every proof length, the projects' share is 50% to 67% (PFR 39%). The Riemann hypothesis project has no Claude labels, so it leaves the sentence or keeps its Step-judge figure with that caveat."
+  ],
+  "detours": [
+   "Detours are rarer than under a shuffle of each proof's own areas, with the whole interval below the shuffle value, in 7 of 7 corpora (Mathlib, PNT+, Carleson, Sphere packing, PFR, Navier-Stokes, Euler). Mathlib: 59.6% detours against 73.4% under the shuffle; the projects: 52% to 62%. For a mathematician: when a proof leaves an area it stays away more often than random order would give, so a switch is more often a change of subject than a side trip; still, more than half of all switches come back."
+  ],
+  "length": [
+   "Raw ratio after standardising each project to Mathlib's mix of tactic-count bins: PNT+ 0.67 [0.64, 0.70]; Carleson 0.68 [0.65, 0.71]; Sphere packing 0.73 [0.68, 0.78]; PFR 0.72 [0.68, 0.75]; Navier-Stokes 0.69 [0.65, 0.73]; Euler 0.70 [0.64, 0.76] (Mathlib 0.71). Where this moves a project little, its gap to Mathlib is not a matter of proof length."
+  ],
+  "bridges": {
+   "pnt": [
+    "The expected 11-30 bridge is present but not dominant: rank 4 among lasting moves, rank 7 among detours."
+   ],
+   "carleson": [
+    "The expected 28-42 bridge is among the top three lasting-move pairs (rank 2).",
+    "The expected 26-42 bridge is among the top three lasting-move pairs (rank 3)."
+   ],
+   "sphere_packing": [
+    "The expected 42-52 bridge does not occur at all among consensus-labelled switches.",
+    "The expected 33-52 bridge does not occur at all among consensus-labelled switches.",
+    "The expected 11-52 bridge is rare: 2 lasting moves and 6 detours."
+   ],
+   "pfr": [
+    "The expected 05-60 bridge is present but not dominant: rank 12 among lasting moves, rank 6 among detours.",
+    "The expected 05-94 bridge is present but not dominant: rank 12 among lasting moves, rank 13 among detours."
+   ],
+   "navier_stokes": [
+    "The expected 35-46 bridge is rare: 7 lasting moves and 1 detours."
+   ],
+   "euler": [
+    "The expected 35-46 bridge is present but not dominant: rank 6 among lasting moves, rank 6 among detours."
+   ]
+  },
+  "limits": [
+   "The comparison has one judge pair, the Claude consensus. Consensus keeps only steps where the two judges agree, and that share differs between projects (table 1), so projects whose goals are harder to place keep fewer, easier steps.",
+   "Two AI-written projects come from one repository and one generation process; they are not a sample of AI-written mathematics.",
+   "Nested parents are found by a text heuristic on the tactic. The projects were extracted exactly (every elaborated tactic), Mathlib by LeanDojo, so even after the same rule the step granularity can differ.",
+   "Expected bridges are coarse: an MSC code at two digits cannot tell, for instance, the modular forms of sphere packing (11F) from other number theory, so a missing bridge can be a labelling limit rather than a missing move."
+  ],
+  "summary": [
+   "1. Under one rule, Mathlib and the six labelled projects keep their area to a similar degree. Raw ratio: Mathlib 0.71, projects 0.63 to 0.71; PNT+, Carleson, PFR are below Mathlib with the whole interval of the difference below 0 (more coherent relative to their own mix of areas). Within-proof matched ratio rho_wp (all three measures): Mathlib 0.90 [0.87, 0.92], projects 0.83 to 0.93; the intervals of Carleson do not overlap Mathlib's, the others do.",
+   "2. What differs is how many areas a proof touches. At 8 or more tactics, 36% of Mathlib proofs switch at least once against 48% to 80% in the projects; the shuffle rate (how mixed a proof's own areas are) is 0.165 in Mathlib and 0.228 to 0.453 in the projects. Research proofs mix more areas, and keep each one for about as long relative to that mix. Within tactic-count bins of 8 or more, a project switches in more proofs than Mathlib in 23 of 24 bins (the exception: Navier-Stokes 32+ tactics, 22 proofs), so the gap is not a length effect.",
+   "3. The AI-written projects' higher raw ratio in the paper is mostly proof length. AI-written minus human-written raw ratio (projects weighted equally): +0.078 [+0.050, +0.106] over all lengths, +0.031 [-0.009, +0.075] at 8 or more tactics. The AI-written projects have many more short proofs (median 6 tactics against 8, medians of the projects' medians), and proofs of 1 to 7 tactics have raw ratios of 0.88 to 0.93 in the research projects. rho_wp does not separate the two groups (AI 0.85, human 0.83 to 0.93). The AI-written projects still switch in fewer proofs (-20.5 points [-25.0, -15.8] at 8 or more tactics).",
+   "4. The '67-73% of proofs never switch (PFR: 38%)' sentence compares a different judge and every proof length with Mathlib's 8-or-more-tactic sample. Like for like, the projects' proofs switch more often than Mathlib's, not less (section 3 gives a replacement sentence)."
+  ],
+  "bridge_summary": [
+   "5. Known bridges (section 6). Among the top three lasting-move pairs: Carleson 28-42 (rank 2), Carleson 26-42 (rank 3). Present but lower: PNT+ 11-30 (rank 4), PFR 05-60 (rank 12), PFR 05-94 (rank 12), Euler 35-46 (rank 6). Rare or absent: Sphere packing 42-52 (0 lasting, 0 detours), Sphere packing 33-52 (0 lasting, 0 detours), Sphere packing 11-52 (2 lasting, 6 detours), Navier-Stokes 35-46 (7 lasting, 1 detours). Where an expected pair is rare, section 6 shows which two-digit codes carry that mathematics instead (for sphere packing, complex functions and number theory carry the modular forms and the Fourier work; for Navier-Stokes, real functions carry the estimates)."
+  ]
+ },
+ "seconds": 128,
+ "gaps": [
+  {
+   "view": "8+ tactics",
+   "statistic": "ratio",
+   "comparison": "PNT+ - Mathlib",
+   "difference": -0.06369047904702907,
+   "lo": -0.08951969450349012,
+   "hi": -0.03516336441260612
+  },
+  {
+   "view": "8+ tactics",
+   "statistic": "ratio",
+   "comparison": "Carleson - Mathlib",
+   "difference": -0.08599516990603262,
+   "lo": -0.11240128633618461,
+   "hi": -0.06034732012929861
+  },
+  {
+   "view": "8+ tactics",
+   "statistic": "ratio",
+   "comparison": "Sphere packing - Mathlib",
+   "difference": 0.000977599217623415,
+   "lo": -0.045720438565376255,
+   "hi": 0.05185329680435225
+  },
+  {
+   "view": "8+ tactics",
+   "statistic": "ratio",
+   "comparison": "PFR - Mathlib",
+   "difference": -0.0519495464652826,
+   "lo": -0.08404146557182418,
+   "hi": -0.01960539393889619
+  },
+  {
+   "view": "8+ tactics",
+   "statistic": "ratio",
+   "comparison": "Navier-Stokes - Mathlib",
+   "difference": -0.02097996302663363,
+   "lo": -0.06564390112771415,
+   "hi": 0.02387151304755367
+  },
+  {
+   "view": "8+ tactics",
+   "statistic": "ratio",
+   "comparison": "Euler - Mathlib",
+   "difference": -0.017047613969089048,
+   "lo": -0.08064657081492467,
+   "hi": 0.04765588089719661
+  },
+  {
+   "view": "8+ tactics",
+   "statistic": "ratio",
+   "comparison": "AI-written mean - human-written mean (projects)",
+   "difference": 0.031150610552318825,
+   "lo": -0.008706572526615105,
+   "hi": 0.07537426231214303
+  },
+  {
+   "view": "8+ tactics",
+   "statistic": "prevalence",
+   "comparison": "PNT+ - Mathlib",
+   "difference": 0.3477893776974949,
+   "lo": 0.3116889044555387,
+   "hi": 0.3845278366465802
+  },
+  {
+   "view": "8+ tactics",
+   "statistic": "prevalence",
+   "comparison": "Carleson - Mathlib",
+   "difference": 0.3279396035615563,
+   "lo": 0.2943442235835035,
+   "hi": 0.36035393313053016
+  },
+  {
+   "view": "8+ tactics",
+   "statistic": "prevalence",
+   "comparison": "Sphere packing - Mathlib",
+   "difference": 0.3109196781824978,
+   "lo": 0.24770087918229602,
+   "hi": 0.36604542023886716
+  },
+  {
+   "view": "8+ tactics",
+   "statistic": "prevalence",
+   "comparison": "PFR - Mathlib",
+   "difference": 0.4406888061133904,
+   "lo": 0.39845785647448356,
+   "hi": 0.4828286202284124
+  },
+  {
+   "view": "8+ tactics",
+   "statistic": "prevalence",
+   "comparison": "Navier-Stokes - Mathlib",
+   "difference": 0.12064348045606099,
+   "lo": 0.07971106790575248,
+   "hi": 0.16737912477717562
+  },
+  {
+   "view": "8+ tactics",
+   "statistic": "prevalence",
+   "comparison": "Euler - Mathlib",
+   "difference": 0.18305299680075188,
+   "lo": 0.10986884370031344,
+   "hi": 0.25266870079627163
+  },
+  {
+   "view": "8+ tactics",
+   "statistic": "prevalence",
+   "comparison": "AI-written mean - human-written mean (projects)",
+   "difference": -0.20498612776032832,
+   "lo": -0.250025215373399,
+   "hi": -0.15804566939467507
+  },
+  {
+   "view": "all lengths",
+   "statistic": "ratio",
+   "comparison": "PNT+ - Mathlib",
+   "difference": 0.020986384612552755,
+   "lo": -0.00591869195009744,
+   "hi": 0.04792254038599205
+  },
+  {
+   "view": "all lengths",
+   "statistic": "ratio",
+   "comparison": "Carleson - Mathlib",
+   "difference": -0.01568491443811104,
+   "lo": -0.04234545531363253,
+   "hi": 0.012209414728077817
+  },
+  {
+   "view": "all lengths",
+   "statistic": "ratio",
+   "comparison": "Sphere packing - Mathlib",
+   "difference": 0.07209853541322953,
+   "lo": 0.031117327469225665,
+   "hi": 0.11327004635841197
+  },
+  {
+   "view": "all lengths",
+   "statistic": "ratio",
+   "comparison": "PFR - Mathlib",
+   "difference": 0.010580108633794771,
+   "lo": -0.01791349082264052,
+   "hi": 0.04299263916276954
+  },
+  {
+   "view": "all lengths",
+   "statistic": "ratio",
+   "comparison": "Navier-Stokes - Mathlib",
+   "difference": 0.08805332026867163,
+   "lo": 0.05983359065558258,
+   "hi": 0.1172140336474129
+  },
+  {
+   "view": "all lengths",
+   "statistic": "ratio",
+   "comparison": "Euler - Mathlib",
+   "difference": 0.11178429352459562,
+   "lo": 0.06724612017081467,
+   "hi": 0.1554187134038978
+  },
+  {
+   "view": "all lengths",
+   "statistic": "ratio",
+   "comparison": "AI-written mean - human-written mean (projects)",
+   "difference": 0.07792377834126718,
+   "lo": 0.04958610610770335,
+   "hi": 0.10615340346431802
+  },
+  {
+   "view": "all lengths",
+   "statistic": "prevalence",
+   "comparison": "PNT+ - Mathlib",
+   "difference": 0.14563726628616708,
+   "lo": 0.11793627865637896,
+   "hi": 0.1754144569093164
+  },
+  {
+   "view": "all lengths",
+   "statistic": "prevalence",
+   "comparison": "Carleson - Mathlib",
+   "difference": 0.1310167764386745,
+   "lo": 0.10525265183057954,
+   "hi": 0.1570393146071451
+  },
+  {
+   "view": "all lengths",
+   "statistic": "prevalence",
+   "comparison": "Sphere packing - Mathlib",
+   "difference": 0.10061960624918986,
+   "lo": 0.05517603383724349,
+   "hi": 0.14285216502137096
+  },
+  {
+   "view": "all lengths",
+   "statistic": "prevalence",
+   "comparison": "PFR - Mathlib",
+   "difference": 0.24942657773128946,
+   "lo": 0.2126375257996591,
+   "hi": 0.2924632959676402
+  },
+  {
+   "view": "all lengths",
+   "statistic": "prevalence",
+   "comparison": "Navier-Stokes - Mathlib",
+   "difference": -0.03164077064112042,
+   "lo": -0.058676016312766414,
+   "hi": -0.005770617630993041
+  },
+  {
+   "view": "all lengths",
+   "statistic": "prevalence",
+   "comparison": "Euler - Mathlib",
+   "difference": 0.0027971428665605202,
+   "lo": -0.03802833730523664,
+   "hi": 0.04579345773136749
+  },
+  {
+   "view": "all lengths",
+   "statistic": "prevalence",
+   "comparison": "AI-written mean - human-written mean (projects)",
+   "difference": -0.17109687056361023,
+   "lo": -0.19884822809065625,
+   "hi": -0.1441365460440132
+  }
+ ],
+ "figure": [
+  "results/robustness/projects_compare/projects.pdf",
+  "results/robustness/projects_compare/projects.png"
+ ],
+ "projects": {
+  "mathlib": {
+   "project": "mathlib",
+   "name": "Mathlib",
+   "authorship": "human (library)",
+   "nested_share_of_steps": 0.016856073864918053,
+   "labels": {
+    "steps": 124803,
+    "steps_labelled_by_both": 121766,
+    "consensus_steps": 88427,
+    "consensus_share_of_both": 0.7262043591807237
+   },
+   "labels_all_lengths": {
+    "steps": 126392,
+    "steps_labelled_by_both": 123355,
+    "consensus_steps": 89578,
+    "consensus_share_of_both": 0.7261805358518099
+   },
+   "main": {
+    "proofs": 7578,
+    "labelled_steps": 88286,
+    "moves": 80708,
+    "switches": 8942,
+    "median_labelled_length": 9.0,
+    "median_tactics": 12.0,
+    "switch_rate": 0.11741558998425188,
+    "switch_rate_ci": [
+     0.11301957963129383,
+     0.12185666957116434
+    ],
+    "shuffle_rate": 0.16459868186643012,
+    "shuffle_rate_ci": [
+     0.15903325779911784,
+     0.17006526472906336
+    ],
+    "ratio": 0.7133446553328613,
+    "ratio_ci": [
+     0.7020939173734485,
+     0.7246168716156498
+    ],
+    "prevalence": 0.3632884666138823,
+    "prevalence_ci": [
+     0.3525317641804471,
+     0.37418370313219657
+    ],
+    "tactic_proofs": 8191,
+    "detours": {
+     "switches": 8942,
+     "observed": {
+      "detour": 0.5955043614403936,
+      "immediate_return": 0.2574368150301946,
+      "later_return": 0.33806754641019904,
+      "lasting_move": 0.40449563855960635
+     },
+     "ci95": {
+      "detour": [
+       0.5865830573349926,
+       0.6048827989063397
+      ],
+      "immediate_return": [
+       0.2480316313980835,
+       0.2659356125745946
+      ],
+      "lasting_move": [
+       0.3951172010936604,
+       0.41341694266500734
+      ]
+     },
+     "shuffle": {
+      "detour": 0.7338548676381593,
+      "immediate_return": 0.39459335546465224,
+      "later_return": 0.3392615121735071,
+      "lasting_move": 0.26614513236184056
+     },
+     "switching_proofs": 2753,
+     "switching_proofs_end_elsewhere": 0.6044315292408282
+    }
+   },
+   "all_lengths": {
+    "proofs": 7779,
+    "labelled_steps": 89431,
+    "moves": 81652,
+    "switches": 8987,
+    "median_labelled_length": 9.0,
+    "median_tactics": 12.0,
+    "switch_rate": 0.11595860747748134,
+    "switch_rate_ci": [
+     0.11169475976310726,
+     0.12004954691376021
+    ],
+    "shuffle_rate": 0.16255428249964776,
+    "shuffle_rate_ci": [
+     0.15751843367421986,
+     0.16761796580212063
+    ],
+    "ratio": 0.7133531377601978,
+    "ratio_ci": [
+     0.7018935218565509,
+     0.7247550154650001
+    ],
+    "prevalence": 0.35788661781720016,
+    "prevalence_ci": [
+     0.34730633540683853,
+     0.36860718901977774
+    ],
+    "detours": {
+     "switches": 8987,
+     "observed": {
+      "detour": 0.5936352509179926,
+      "immediate_return": 0.2568154000222544,
+      "later_return": 0.3368198508957383,
+      "lasting_move": 0.40636474908200737
+     },
+     "ci95": {
+      "detour": [
+       0.583341879690025,
+       0.6039321441922835
+      ],
+      "immediate_return": [
+       0.24787410272169588,
+       0.26500426114924425
+      ],
+      "lasting_move": [
+       0.3960678558077165,
+       0.416658120309975
+      ]
+     },
+     "shuffle": {
+      "detour": 0.7331082816763554,
+      "immediate_return": 0.3960616645268975,
+      "later_return": 0.337046617149458,
+      "lasting_move": 0.26689171832364444
+     },
+     "switching_proofs": 2784,
+     "switching_proofs_end_elsewhere": 0.608117816091954
+    }
+   },
+   "variants": {
+    "haiku": {
+     "proofs": 8191,
+     "labelled_steps": 121766,
+     "moves": 113575,
+     "switches": 23548,
+     "median_labelled_length": 12.0,
+     "median_tactics": 12.0,
+     "switch_rate": 0.19998584509580442,
+     "switch_rate_ci": [
+      0.19527924888443565,
+      0.20425238456899458
+     ],
+     "shuffle_rate": 0.27600632833242056,
+     "shuffle_rate_ci": [
+      0.26997325921432513,
+      0.2812756968286842
+     ],
+     "ratio": 0.7245697818020409,
+     "ratio_ci": [
+      0.7172933272676579,
+      0.7322948525543059
+     ],
+     "prevalence": 0.6067635209376144,
+     "prevalence_ci": [
+      0.5961375258047316,
+      0.6172894219618407
+     ]
+    },
+    "sonnet": {
+     "proofs": 8191,
+     "labelled_steps": 121767,
+     "moves": 113576,
+     "switches": 20727,
+     "median_labelled_length": 12.0,
+     "median_tactics": 12.0,
+     "switch_rate": 0.16945697242852603,
+     "switch_rate_ci": [
+      0.1653123742199132,
+      0.1734799204045819
+     ],
+     "shuffle_rate": 0.23703648758062285,
+     "shuffle_rate_ci": [
+      0.23132305136021314,
+      0.24251625394830006
+     ],
+     "ratio": 0.7148982595807698,
+     "ratio_ci": [
+      0.7073502922062321,
+      0.7233548173832884
+     ],
+     "prevalence": 0.5496276400927848,
+     "prevalence_ci": [
+      0.5388323110963359,
+      0.560376441639069
+     ]
+    },
+    "nested_kept": {
+     "proofs": 7781,
+     "labelled_steps": 91050,
+     "moves": 83269,
+     "switches": 9069,
+     "median_labelled_length": 10.0,
+     "median_tactics": 12.0,
+     "switch_rate": 0.11483522299057654,
+     "switch_rate_ci": [
+      0.11069143441680404,
+      0.11917864968136481
+     ],
+     "shuffle_rate": 0.1617644737605216,
+     "shuffle_rate_ci": [
+      0.1566238857756252,
+      0.16724653369974732
+     ],
+     "ratio": 0.7098914880444034,
+     "ratio_ci": [
+      0.6985561150355332,
+      0.721333876667282
+     ],
+     "prevalence": 0.35869425523711607,
+     "prevalence_ci": [
+      0.3481096250990365,
+      0.36941834106252464
+     ]
+    }
+   },
+   "bins": {
+    "1-7": {
+     "proofs": 201,
+     "labelled_steps": 1145,
+     "moves": 944,
+     "switches": 45,
+     "median_labelled_length": 6.0,
+     "median_tactics": 7.0,
+     "switch_rate": 0.06102819237147595,
+     "switch_rate_ci": [
+      0.039465174129353235,
+      0.08474709784411277
+     ],
+     "shuffle_rate": 0.08547737502961383,
+     "shuffle_rate_ci": [
+      0.05709310589907605,
+      0.11667969675432363
+     ],
+     "ratio": 0.7139689578713969,
+     "ratio_ci": [
+      0.6321392036469916,
+      0.797472706473353
+     ],
+     "prevalence": 0.15422885572139303,
+     "prevalence_ci": [
+      0.11083060958984861,
+      0.21059582059121454
+     ]
+    },
+    "8-11": {
+     "proofs": 3569,
+     "labelled_steps": 26440,
+     "moves": 22871,
+     "switches": 1946,
+     "median_labelled_length": 8.0,
+     "median_tactics": 9.0,
+     "switch_rate": 0.10358988556662975,
+     "switch_rate_ci": [
+      0.09693426252073632,
+      0.11029122581132948
+     ],
+     "shuffle_rate": 0.13227906087250443,
+     "shuffle_rate_ci": [
+      0.12473357236456141,
+      0.140124205166584
+     ],
+     "ratio": 0.7831162761767231,
+     "ratio_ci": [
+      0.7603882483129976,
+      0.8017736209350582
+     ],
+     "prevalence": 0.27122443261417767,
+     "prevalence_ci": [
+      0.2568901794040973,
+      0.2860506370878514
+     ]
+    },
+    "12-15": {
+     "proofs": 1614,
+     "labelled_steps": 16873,
+     "moves": 15259,
+     "switches": 1493,
+     "median_labelled_length": 11.0,
+     "median_tactics": 13.0,
+     "switch_rate": 0.11220598381379052,
+     "switch_rate_ci": [
+      0.10354376485417378,
+      0.1208112681927738
+     ],
+     "shuffle_rate": 0.1546968520946216,
+     "shuffle_rate_ci": [
+      0.14385342198074538,
+      0.1654700203933475
+     ],
+     "ratio": 0.7253281646943843,
+     "ratio_ci": [
+      0.700219886535646,
+      0.7528975755400632
+     ],
+     "prevalence": 0.3444857496902107,
+     "prevalence_ci": [
+      0.32169642275721616,
+      0.368013593484349
+     ]
+    },
+    "16-31": {
+     "proofs": 1912,
+     "labelled_steps": 30741,
+     "moves": 28829,
+     "switches": 3450,
+     "median_labelled_length": 16.0,
+     "median_tactics": 20.0,
+     "switch_rate": 0.13679133622625322,
+     "switch_rate_ci": [
+      0.12916265148862804,
+      0.14451912815672985
+     ],
+     "shuffle_rate": 0.2060899894991815,
+     "shuffle_rate_ci": [
+      0.19539513831349237,
+      0.21719837110616483
+     ],
+     "ratio": 0.6637456606149058,
+     "ratio_ci": [
+      0.6461801629652243,
+      0.682586623818315
+     ],
+     "prevalence": 0.4848326359832636,
+     "prevalence_ci": [
+      0.4624841444669803,
+      0.50724195174462
+     ]
+    },
+    "32+": {
+     "proofs": 483,
+     "labelled_steps": 14232,
+     "moves": 13749,
+     "switches": 2053,
+     "median_labelled_length": 31.0,
+     "median_tactics": 41.0,
+     "switch_rate": 0.16028477551408915,
+     "switch_rate_ci": [
+      0.14494887992980388,
+      0.17591828445438495
+     ],
+     "shuffle_rate": 0.27225686071777394,
+     "shuffle_rate_ci": [
+      0.24868274997989703,
+      0.2968284990170187
+     ],
+     "ratio": 0.5887263046063073,
+     "ratio_ci": [
+      0.5621338283539132,
+      0.6161313375902121
+     ],
+     "prevalence": 0.6252587991718427,
+     "prevalence_ci": [
+      0.5812609101186257,
+      0.6672799604104449
+     ]
+    }
+   },
+   "rho_wp": {
+    "proofs_2plus": 7578,
+    "subsampled": false,
+    "steps": 117247,
+    "proofs": 7578,
+    "pairs": 499089,
+    "n_boot": 1000,
+    "headline": {
+     "ratio_wp": 0.8377790233444788,
+     "ratio_wp_ci": [
+      0.8152161532510156,
+      0.8605919886884826
+     ],
+     "ratio_pooled": 0.7873494559913731,
+     "n_adjacent_matched": 37885,
+     "coverage": 0.4694082371016504,
+     "n_proofs_matched": 6375,
+     "adjacent_rate": 0.12477233733667678,
+     "far_rate_matched": 0.14893227672205964,
+     "mh_z": -14.898957684407458,
+     "mh_p_one_sided": 1.6738050884552289e-50
+    },
+    "all3": {
+     "ratio_wp": 0.8970545347223279,
+     "ratio_wp_ci": [
+      0.8731528394078409,
+      0.9208529185660438
+     ],
+     "ratio_pooled": 0.8901260587770017,
+     "n_adjacent_matched": 35635,
+     "coverage": 0.44152995985528076,
+     "n_proofs_matched": 6379,
+     "adjacent_rate": 0.13068612319348955,
+     "far_rate_matched": 0.1456835879369829,
+     "mh_z": -9.058620959913524,
+     "mh_p_one_sided": 6.6055081897162e-20
+    }
+   },
+   "rho_wp_all_lengths": {
+    "proofs_2plus": 7779,
+    "subsampled": false,
+    "steps": 118625,
+    "proofs": 7779,
+    "pairs": 502009,
+    "n_boot": 1000,
+    "headline": {
+     "ratio_wp": 0.8346510663981083,
+     "ratio_wp_ci": [
+      0.8126578924665226,
+      0.8572425100099478
+     ],
+     "ratio_pooled": 0.7837175450486289,
+     "n_adjacent_matched": 38094,
+     "coverage": 0.46654092979963746,
+     "n_proofs_matched": 6505,
+     "adjacent_rate": 0.12395652858717908,
+     "far_rate_matched": 0.14851299372575752,
+     "mh_z": -15.020839198716565,
+     "mh_p_one_sided": 2.68122431185745e-51
+    },
+    "all3": {
+     "ratio_wp": 0.8972679092054422,
+     "ratio_wp_ci": [
+      0.8734783965946207,
+      0.9204214365249979
+     ],
+     "ratio_pooled": 0.8852993556269805,
+     "n_adjacent_matched": 35916,
+     "coverage": 0.4398667515798756,
+     "n_proofs_matched": 6512,
+     "adjacent_rate": 0.1301926717897316,
+     "far_rate_matched": 0.14509899490891315,
+     "mh_z": -9.137691616159591,
+     "mh_p_one_sided": 3.189978298476228e-20
+    }
+   },
+   "rho_wp_bins": {
+    "1-7": {
+     "proofs": 201,
+     "ratio_wp": 0.8556149732620321,
+     "ratio_wp_ci": [
+      0.42857142857142855,
+      1.3935227584943675
+     ],
+     "n_adjacent_matched": 285
+    },
+    "8-11": {
+     "proofs": 3569,
+     "ratio_wp": 0.869984217303379,
+     "ratio_wp_ci": [
+      0.8154054323251198,
+      0.9299450704116868
+     ],
+     "n_adjacent_matched": 7212
+    },
+    "12-15": {
+     "proofs": 1614,
+     "ratio_wp": 0.9186384467454738,
+     "ratio_wp_ci": [
+      0.8512696723734137,
+      0.9855508986982747
+     ],
+     "n_adjacent_matched": 6125
+    },
+    "16-31": {
+     "proofs": 1912,
+     "ratio_wp": 0.8943639329039752,
+     "ratio_wp_ci": [
+      0.8602582149733197,
+      0.9330802706212536
+     ],
+     "n_adjacent_matched": 13904
+    },
+    "32+": {
+     "proofs": 483,
+     "ratio_wp": 0.9043712504154143,
+     "ratio_wp_ci": [
+      0.8571587370354349,
+      0.9546749709834099
+     ],
+     "n_adjacent_matched": 8390
+    }
+   },
+   "standardised": {
+    "ratio": 0.7133446553328613,
+    "ratio_ci": [
+     0.7017941124176774,
+     0.7243187973617189
+    ],
+    "prevalence": 0.3632884666138823,
+    "prevalence_ci": [
+     0.35304901968161834,
+     0.37332215992924506
+    ]
+   }
+  },
+  "pnt": {
+   "project": "pnt",
+   "name": "PNT+",
+   "authorship": "human",
+   "nested_share_of_steps": 0.21746108767869807,
+   "labels": {
+    "steps": 17848,
+    "steps_labelled_by_both": 13315,
+    "consensus_steps": 9889,
+    "consensus_share_of_both": 0.742696207285017
+   },
+   "labels_all_lengths": {
+    "steps": 20965,
+    "steps_labelled_by_both": 16432,
+    "consensus_steps": 12244,
+    "consensus_share_of_both": 0.7451314508276533
+   },
+   "main": {
+    "proofs": 668,
+    "labelled_steps": 9887,
+    "moves": 9219,
+    "switches": 1943,
+    "median_labelled_length": 12.0,
+    "median_tactics": 16.5,
+    "switch_rate": 0.21684114865659873,
+    "switch_rate_ci": [
+     0.20170424380620688,
+     0.2324311415575855
+    ],
+    "shuffle_rate": 0.33377934995555825,
+    "shuffle_rate_ci": [
+     0.31298671412388746,
+     0.354552934605209
+    ],
+    "ratio": 0.6496541762858322,
+    "ratio_ci": [
+     0.6265941783028561,
+     0.6757779273832469
+    ],
+    "prevalence": 0.7110778443113772,
+    "prevalence_ci": [
+     0.6755757861362788,
+     0.7441660983100411
+    ],
+    "tactic_proofs": 678,
+    "detours": {
+     "switches": 1943,
+     "observed": {
+      "detour": 0.6186309830159548,
+      "immediate_return": 0.2485846628924344,
+      "later_return": 0.37004632012352034,
+      "lasting_move": 0.3813690169840453
+     },
+     "ci95": {
+      "detour": [
+       0.5981732832462416,
+       0.6376756874143947
+      ],
+      "immediate_return": [
+       0.2288088188449004,
+       0.26850080457715
+      ],
+      "lasting_move": [
+       0.36232431258560527,
+       0.4018267167537583
+      ]
+     },
+     "shuffle": {
+      "detour": 0.7648424495067297,
+      "immediate_return": 0.3820384593522013,
+      "later_return": 0.3828039901545286,
+      "lasting_move": 0.23515755049327014
+     },
+     "switching_proofs": 475,
+     "switching_proofs_end_elsewhere": 0.6378947368421053
+    }
+   },
+   "all_lengths": {
+    "proofs": 1277,
+    "labelled_steps": 11977,
+    "moves": 10700,
+    "switches": 2191,
+    "median_labelled_length": 6.0,
+    "median_tactics": 8.0,
+    "switch_rate": 0.1907595045439373,
+    "switch_rate_ci": [
+     0.17750172212867302,
+     0.20411271867132857
+    ],
+    "shuffle_rate": 0.25977017269555025,
+    "shuffle_rate_ci": [
+     0.24494050867168693,
+     0.2759792942681899
+    ],
+    "ratio": 0.7343395223727506,
+    "ratio_ci": [
+     0.7091249913628409,
+     0.7573571877644433
+    ],
+    "prevalence": 0.5035238841033672,
+    "prevalence_ci": [
+     0.47613166274962454,
+     0.5308949680153264
+    ],
+    "detours": {
+     "switches": 2191,
+     "observed": {
+      "detour": 0.5796439981743496,
+      "immediate_return": 0.24418073938840712,
+      "later_return": 0.3354632587859425,
+      "lasting_move": 0.42035600182565036
+     },
+     "ci95": {
+      "detour": [
+       0.5589301142697882,
+       0.5999082876983062
+      ],
+      "immediate_return": [
+       0.22590477453416435,
+       0.26330727151674377
+      ],
+      "lasting_move": [
+       0.40009171230169377,
+       0.4410698857302118
+      ]
+     },
+     "shuffle": {
+      "detour": 0.7332541111068323,
+      "immediate_return": 0.37522204985510216,
+      "later_return": 0.3580320612517301,
+      "lasting_move": 0.2667458888931678
+     },
+     "switching_proofs": 643,
+     "switching_proofs_end_elsewhere": 0.671850699844479
+    }
+   },
+   "variants": {
+    "haiku": {
+     "proofs": 678,
+     "labelled_steps": 13315,
+     "moves": 12637,
+     "switches": 3732,
+     "median_labelled_length": 16.0,
+     "median_tactics": 16.0,
+     "switch_rate": 0.2933415338484099,
+     "switch_rate_ci": [
+      0.2789948634853505,
+      0.3076368816136867
+     ],
+     "shuffle_rate": 0.4471456843078349,
+     "shuffle_rate_ci": [
+      0.4285280010651789,
+      0.46467039503234575
+     ],
+     "ratio": 0.6560312313032648,
+     "ratio_ci": [
+      0.6377672038185254,
+      0.6742836369122036
+     ],
+     "prevalence": 0.8628318584070797,
+     "prevalence_ci": [
+      0.8348845273303979,
+      0.886690838308455
+     ]
+    },
+    "sonnet": {
+     "proofs": 678,
+     "labelled_steps": 13315,
+     "moves": 12637,
+     "switches": 3436,
+     "median_labelled_length": 16.0,
+     "median_tactics": 16.0,
+     "switch_rate": 0.26017127456351297,
+     "switch_rate_ci": [
+      0.24612419412755662,
+      0.27452447804763186
+     ],
+     "shuffle_rate": 0.3956040025876186,
+     "shuffle_rate_ci": [
+      0.376649042426247,
+      0.4140537304551965
+     ],
+     "ratio": 0.6576558196119113,
+     "ratio_ci": [
+      0.6384361126677441,
+      0.6782067646626064
+     ],
+     "prevalence": 0.8156342182890856,
+     "prevalence_ci": [
+      0.7846948939266556,
+      0.8430170095152731
+     ]
+    },
+    "nested_kept": {
+     "proofs": 770,
+     "labelled_steps": 13510,
+     "moves": 12740,
+     "switches": 2349,
+     "median_labelled_length": 14.0,
+     "median_tactics": 18.0,
+     "switch_rate": 0.18563111189964787,
+     "switch_rate_ci": [
+      0.17303475253573955,
+      0.19809061916991877
+     ],
+     "shuffle_rate": 0.3118150611740888,
+     "shuffle_rate_ci": [
+      0.29310762817474945,
+      0.32847374609339847
+     ],
+     "ratio": 0.5953243926085038,
+     "ratio_ci": [
+      0.5731853439009553,
+      0.6174747628217832
+     ],
+     "prevalence": 0.6844155844155844,
+     "prevalence_ci": [
+      0.6507427149998983,
+      0.7162575235380635
+     ]
+    }
+   },
+   "bins": {
+    "1-7": {
+     "proofs": 609,
+     "labelled_steps": 2090,
+     "moves": 1481,
+     "switches": 248,
+     "median_labelled_length": 3.0,
+     "median_tactics": 4.0,
+     "switch_rate": 0.1621510673234811,
+     "switch_rate_ci": [
+      0.13764846743295017,
+      0.18484742747673782
+     ],
+     "shuffle_rate": 0.17859097662053328,
+     "shuffle_rate_ci": [
+      0.1534903041676441,
+      0.20191668621471576
+     ],
+     "ratio": 0.907946584938704,
+     "ratio_ci": [
+      0.865316257297251,
+      0.953703672427461
+     ],
+     "prevalence": 0.27586206896551724,
+     "prevalence_ci": [
+      0.2418532125981905,
+      0.31268084177478783
+     ]
+    },
+    "8-11": {
+     "proofs": 203,
+     "labelled_steps": 1454,
+     "moves": 1251,
+     "switches": 209,
+     "median_labelled_length": 7.0,
+     "median_tactics": 9.0,
+     "switch_rate": 0.18685589178200016,
+     "switch_rate_ci": [
+      0.15762940808507314,
+      0.21838704159824854
+     ],
+     "shuffle_rate": 0.26458320005118036,
+     "shuffle_rate_ci": [
+      0.2281426154578864,
+      0.3013571321945706
+     ],
+     "ratio": 0.7062273483193763,
+     "ratio_ci": [
+      0.6477908371252883,
+      0.7691997706377895
+     ],
+     "prevalence": 0.5369458128078818,
+     "prevalence_ci": [
+      0.46830290929190965,
+      0.6042164013005008
+     ]
+    },
+    "12-15": {
+     "proofs": 110,
+     "labelled_steps": 1116,
+     "moves": 1006,
+     "switches": 189,
+     "median_labelled_length": 10.0,
+     "median_tactics": 13.0,
+     "switch_rate": 0.2144988849534304,
+     "switch_rate_ci": [
+      0.17464758347712891,
+      0.25414094239094237
+     ],
+     "shuffle_rate": 0.2957189275371094,
+     "shuffle_rate_ci": [
+      0.24794117877072422,
+      0.33797242277924094
+     ],
+     "ratio": 0.7253471623878833,
+     "ratio_ci": [
+      0.6535223897578324,
+      0.8008108762957298
+     ],
+     "prevalence": 0.6818181818181818,
+     "prevalence_ci": [
+      0.5899034163850911,
+      0.7614624251376227
+     ]
+    },
+    "16-31": {
+     "proofs": 215,
+     "labelled_steps": 3507,
+     "moves": 3292,
+     "switches": 665,
+     "median_labelled_length": 16.0,
+     "median_tactics": 22.0,
+     "switch_rate": 0.21714515512538093,
+     "switch_rate_ci": [
+      0.19530210681701454,
+      0.2398765970655863
+     ],
+     "shuffle_rate": 0.3623572398533369,
+     "shuffle_rate_ci": [
+      0.3286484907496321,
+      0.3937237287638198
+     ],
+     "ratio": 0.5992571176810758,
+     "ratio_ci": [
+      0.561235645068494,
+      0.6384652523124281
+     ],
+     "prevalence": 0.7813953488372093,
+     "prevalence_ci": [
+      0.721475403836001,
+      0.8314362821788177
+     ]
+    },
+    "32+": {
+     "proofs": 140,
+     "labelled_steps": 3810,
+     "moves": 3670,
+     "switches": 880,
+     "median_labelled_length": 27.0,
+     "median_tactics": 51.0,
+     "switch_rate": 0.2616932541001977,
+     "switch_rate_ci": [
+      0.2344167264625435,
+      0.2908921641860828
+     ],
+     "shuffle_rate": 0.4201309111598131,
+     "shuffle_rate_ci": [
+      0.3840157878932019,
+      0.45892351734849984
+     ],
+     "ratio": 0.6228850273781749,
+     "ratio_ci": [
+      0.5852822794017565,
+      0.6593927309323978
+     ],
+     "prevalence": 0.8785714285714286,
+     "prevalence_ci": [
+      0.8141350623350259,
+      0.9227873856462314
+     ]
+    }
+   },
+   "rho_wp": {
+    "proofs_2plus": 668,
+    "subsampled": false,
+    "steps": 17740,
+    "proofs": 668,
+    "pairs": 64180,
+    "n_boot": 1000,
+    "headline": {
+     "ratio_wp": 0.8762125343803603,
+     "ratio_wp_ci": [
+      0.8274428448455401,
+      0.9249869407472076
+     ],
+     "ratio_pooled": 0.7594374929893454,
+     "n_adjacent_matched": 5173,
+     "coverage": 0.5611237661351557,
+     "n_proofs_matched": 593,
+     "adjacent_rate": 0.2433790837038469,
+     "far_rate_matched": 0.2777626136973259,
+     "mh_z": -5.801946093538446,
+     "mh_p_one_sided": 3.2774818690895583e-09
+    },
+    "all3": {
+     "ratio_wp": 0.907869237736791,
+     "ratio_wp_ci": [
+      0.8613060666480771,
+      0.9523551244471767
+     ],
+     "ratio_pooled": 0.8448709015245126,
+     "n_adjacent_matched": 4791,
+     "coverage": 0.5196876016921576,
+     "n_proofs_matched": 594,
+     "adjacent_rate": 0.2584011688582759,
+     "far_rate_matched": 0.2846237741268104,
+     "mh_z": -3.968024326848435,
+     "mh_p_one_sided": 3.623546880585687e-05
+    }
+   },
+   "rho_wp_all_lengths": {
+    "proofs_2plus": 1277,
+    "subsampled": false,
+    "steps": 20239,
+    "proofs": 1277,
+    "pairs": 67332,
+    "n_boot": 1000,
+    "headline": {
+     "ratio_wp": 0.8793008023475374,
+     "ratio_wp_ci": [
+      0.8309670893940557,
+      0.9298102386576989
+     ],
+     "ratio_pooled": 0.7414337843210519,
+     "n_adjacent_matched": 5335,
+     "coverage": 0.4985981308411215,
+     "n_proofs_matched": 706,
+     "adjacent_rate": 0.24123711340206186,
+     "far_rate_matched": 0.27435106707285206,
+     "mh_z": -5.613804835216799,
+     "mh_p_one_sided": 9.896272126112772e-09
+    },
+    "all3": {
+     "ratio_wp": 0.9194947849959255,
+     "ratio_wp_ci": [
+      0.8737904193432615,
+      0.9686947742309728
+     ],
+     "ratio_pooled": 0.8344369734499671,
+     "n_adjacent_matched": 4931,
+     "coverage": 0.4608411214953271,
+     "n_proofs_matched": 702,
+     "adjacent_rate": 0.25897383897789494,
+     "far_rate_matched": 0.28164796930201463,
+     "mh_z": -3.776041143304041,
+     "mh_p_one_sided": 7.967034128751282e-05
+    }
+   },
+   "rho_wp_bins": {
+    "1-7": {
+     "proofs": 609,
+     "ratio_wp": 1.1020408163265307,
+     "ratio_wp_ci": [
+      0.8100527893639208,
+      1.5272984562607204
+     ],
+     "n_adjacent_matched": 156
+    },
+    "8-11": {
+     "proofs": 203,
+     "ratio_wp": 0.7928391013426684,
+     "ratio_wp_ci": [
+      0.6567382073262166,
+      0.9576179845893156
+     ],
+     "n_adjacent_matched": 348
+    },
+    "12-15": {
+     "proofs": 110,
+     "ratio_wp": 0.9447733797090072,
+     "ratio_wp_ci": [
+      0.7720634612630012,
+      1.148134532590965
+     ],
+     "n_adjacent_matched": 385
+    },
+    "16-31": {
+     "proofs": 215,
+     "ratio_wp": 0.9044238136537275,
+     "ratio_wp_ci": [
+      0.832912937982137,
+      0.9826877336863838
+     ],
+     "n_adjacent_matched": 1659
+    },
+    "32+": {
+     "proofs": 140,
+     "ratio_wp": 0.9334610982155996,
+     "ratio_wp_ci": [
+      0.8657499499493415,
+      1.0042477803466539
+     ],
+     "n_adjacent_matched": 2383
+    }
+   },
+   "standardised": {
+    "ratio": 0.6708858243116684,
+    "ratio_ci": [
+     0.6414397838425631,
+     0.7024776210111382
+    ],
+    "prevalence": 0.6512525809372683,
+    "prevalence_ci": [
+     0.6105766318118007,
+     0.6884802732114896
+    ]
+   }
+  },
+  "carleson": {
+   "project": "carleson",
+   "name": "Carleson",
+   "authorship": "human",
+   "nested_share_of_steps": 0.1213780375269148,
+   "labels": {
+    "steps": 24484,
+    "steps_labelled_by_both": 19656,
+    "consensus_steps": 11896,
+    "consensus_share_of_both": 0.6052096052096052
+   },
+   "labels_all_lengths": {
+    "steps": 28564,
+    "steps_labelled_by_both": 23736,
+    "consensus_steps": 14440,
+    "consensus_share_of_both": 0.6083586113919784
+   },
+   "main": {
+    "proofs": 855,
+    "labelled_steps": 11884,
+    "moves": 11029,
+    "switches": 2279,
+    "median_labelled_length": 11.0,
+    "median_tactics": 18.0,
+    "switch_rate": 0.20515201605050204,
+    "switch_rate_ci": [
+     0.19098422050999797,
+     0.21774674683829784
+    ],
+    "shuffle_rate": 0.32701392256809314,
+    "shuffle_rate_ci": [
+     0.30871743394727025,
+     0.34406356684899625
+    ],
+    "ratio": 0.6273494854268287,
+    "ratio_ci": [
+     0.6035289205688636,
+     0.6509297956489825
+    ],
+    "prevalence": 0.6912280701754386,
+    "prevalence_ci": [
+     0.6594635546469894,
+     0.7212819212711639
+    ],
+    "tactic_proofs": 901,
+    "detours": {
+     "switches": 2279,
+     "observed": {
+      "detour": 0.6086002632733655,
+      "immediate_return": 0.23080298376480912,
+      "later_return": 0.3777972795085564,
+      "lasting_move": 0.3913997367266345
+     },
+     "ci95": {
+      "detour": [
+       0.5870640294271311,
+       0.6275767935209413
+      ],
+      "immediate_return": [
+       0.21446882775070425,
+       0.24831870921035107
+      ],
+      "lasting_move": [
+       0.37242320647905874,
+       0.41293597057286885
+      ]
+     },
+     "shuffle": {
+      "detour": 0.7726253920341063,
+      "immediate_return": 0.3843588162812723,
+      "later_return": 0.38826657575283396,
+      "lasting_move": 0.22737460796589373
+     },
+     "switching_proofs": 591,
+     "switching_proofs_end_elsewhere": 0.6818950930626058
+    }
+   },
+   "all_lengths": {
+    "proofs": 1532,
+    "labelled_steps": 14140,
+    "moves": 12608,
+    "switches": 2500,
+    "median_labelled_length": 6.0,
+    "median_tactics": 9.0,
+    "switch_rate": 0.175677746120439,
+    "switch_rate_ci": [
+     0.16341822133830422,
+     0.1880565275458768
+    ],
+    "shuffle_rate": 0.25180700546158497,
+    "shuffle_rate_ci": [
+     0.23796595445929739,
+     0.26656056458388144
+    ],
+    "ratio": 0.6976682233220868,
+    "ratio_ci": [
+     0.6736578453502247,
+     0.722312038020091
+    ],
+    "prevalence": 0.48890339425587465,
+    "prevalence_ci": [
+     0.46393125367888965,
+     0.5139310446700783
+    ],
+    "detours": {
+     "switches": 2500,
+     "observed": {
+      "detour": 0.5764,
+      "immediate_return": 0.2256,
+      "later_return": 0.3508,
+      "lasting_move": 0.4236
+     },
+     "ci95": {
+      "detour": [
+       0.5566755413383461,
+       0.5941062037327313
+      ],
+      "immediate_return": [
+       0.20826551132814153,
+       0.24132759399453654
+      ],
+      "lasting_move": [
+       0.40589379626726874,
+       0.44332445866165404
+      ]
+     },
+     "shuffle": {
+      "detour": 0.747228479747052,
+      "immediate_return": 0.37864982166256633,
+      "later_return": 0.36857865808448564,
+      "lasting_move": 0.252771520252948
+     },
+     "switching_proofs": 749,
+     "switching_proofs_end_elsewhere": 0.7062750333778371
+    }
+   },
+   "variants": {
+    "haiku": {
+     "proofs": 901,
+     "labelled_steps": 19656,
+     "moves": 18755,
+     "switches": 5742,
+     "median_labelled_length": 17.0,
+     "median_tactics": 17.0,
+     "switch_rate": 0.30662100904392886,
+     "switch_rate_ci": [
+      0.29427757323227727,
+      0.3176926293954648
+     ],
+     "shuffle_rate": 0.4868199974524928,
+     "shuffle_rate_ci": [
+      0.47154837102754243,
+      0.5016456230173443
+     ],
+     "ratio": 0.6298447283358589,
+     "ratio_ci": [
+      0.6135692753569223,
+      0.6454142911934255
+     ],
+     "prevalence": 0.9056603773584906,
+     "prevalence_ci": [
+      0.8848149927547831,
+      0.9230613405243909
+     ]
+    },
+    "sonnet": {
+     "proofs": 901,
+     "labelled_steps": 19657,
+     "moves": 18756,
+     "switches": 5288,
+     "median_labelled_length": 17.0,
+     "median_tactics": 17.0,
+     "switch_rate": 0.27520828123709057,
+     "switch_rate_ci": [
+      0.263368666737576,
+      0.28643658207717215
+     ],
+     "shuffle_rate": 0.44273025847188313,
+     "shuffle_rate_ci": [
+      0.42743299755718805,
+      0.4580957084191702
+     ],
+     "ratio": 0.6216161555954922,
+     "ratio_ci": [
+      0.6048857058140145,
+      0.6376112837738114
+     ],
+     "prevalence": 0.8634850166481687,
+     "prevalence_ci": [
+      0.8395180063689694,
+      0.8843657122327527
+     ]
+    },
+    "nested_kept": {
+     "proofs": 921,
+     "labelled_steps": 14173,
+     "moves": 13252,
+     "switches": 2611,
+     "median_labelled_length": 12.0,
+     "median_tactics": 19.0,
+     "switch_rate": 0.1931402652084555,
+     "switch_rate_ci": [
+      0.18091658805093272,
+      0.20450357677774875
+     ],
+     "shuffle_rate": 0.32113127351739423,
+     "shuffle_rate_ci": [
+      0.30292404188682576,
+      0.33673586746394807
+     ],
+     "ratio": 0.6014371104158249,
+     "ratio_ci": [
+      0.5756551730943102,
+      0.6241421394942906
+     ],
+     "prevalence": 0.6905537459283387,
+     "prevalence_ci": [
+      0.6599593205763318,
+      0.7195651877913788
+     ]
+    }
+   },
+   "bins": {
+    "1-7": {
+     "proofs": 677,
+     "labelled_steps": 2256,
+     "moves": 1579,
+     "switches": 221,
+     "median_labelled_length": 3.0,
+     "median_tactics": 4.0,
+     "switch_rate": 0.13845396356474646,
+     "switch_rate_ci": [
+      0.11676206302314131,
+      0.1608591826686361
+     ],
+     "shuffle_rate": 0.15682633466976156,
+     "shuffle_rate_ci": [
+      0.1347680593655483,
+      0.18011007948230992
+     ],
+     "ratio": 0.882848941514173,
+     "ratio_ci": [
+      0.8436016692420395,
+      0.9211261322898596
+     ],
+     "prevalence": 0.23338257016248154,
+     "prevalence_ci": [
+      0.20307899294981124,
+      0.2666947770066097
+     ]
+    },
+    "8-11": {
+     "proofs": 207,
+     "labelled_steps": 1292,
+     "moves": 1085,
+     "switches": 213,
+     "median_labelled_length": 7.0,
+     "median_tactics": 9.0,
+     "switch_rate": 0.19473775017253278,
+     "switch_rate_ci": [
+      0.1626533145464305,
+      0.22840177133655395
+     ],
+     "shuffle_rate": 0.2518574286690229,
+     "shuffle_rate_ci": [
+      0.21563625384277557,
+      0.29021363566653424
+     ],
+     "ratio": 0.7732062985064712,
+     "ratio_ci": [
+      0.7101067743645254,
+      0.8396558104902253
+     ],
+     "prevalence": 0.5072463768115942,
+     "prevalence_ci": [
+      0.4396312061055465,
+      0.5745974945300767
+     ]
+    },
+    "12-15": {
+     "proofs": 150,
+     "labelled_steps": 1309,
+     "moves": 1159,
+     "switches": 206,
+     "median_labelled_length": 9.0,
+     "median_tactics": 13.0,
+     "switch_rate": 0.2027831242831243,
+     "switch_rate_ci": [
+      0.16696956746956745,
+      0.24195562169312163
+     ],
+     "shuffle_rate": 0.2949151589151589,
+     "shuffle_rate_ci": [
+      0.25184453231953235,
+      0.3415884707884707
+     ],
+     "ratio": 0.6875981724000186,
+     "ratio_ci": [
+      0.6244030371258307,
+      0.7532692198400278
+     ],
+     "prevalence": 0.58,
+     "prevalence_ci": [
+      0.4999848047998785,
+      0.656019956039775
+     ]
+    },
+    "16-31": {
+     "proofs": 266,
+     "labelled_steps": 3766,
+     "moves": 3500,
+     "switches": 641,
+     "median_labelled_length": 14.0,
+     "median_tactics": 22.0,
+     "switch_rate": 0.18827650340461252,
+     "switch_rate_ci": [
+      0.16669696987837482,
+      0.20775331296172134
+     ],
+     "shuffle_rate": 0.32773419245014673,
+     "shuffle_rate_ci": [
+      0.29748263345150694,
+      0.3590808010644695
+     ],
+     "ratio": 0.5744792815087556,
+     "ratio_ci": [
+      0.535873124860592,
+      0.6118344609020809
+     ],
+     "prevalence": 0.7218045112781954,
+     "prevalence_ci": [
+      0.6650876349670852,
+      0.7722061763293787
+     ]
+    },
+    "32+": {
+     "proofs": 232,
+     "labelled_steps": 5517,
+     "moves": 5285,
+     "switches": 1219,
+     "median_labelled_length": 24.0,
+     "median_tactics": 50.0,
+     "switch_rate": 0.23532431417831634,
+     "switch_rate_ci": [
+      0.2140268817006457,
+      0.25681738596133424
+     ],
+     "shuffle_rate": 0.41399934065611643,
+     "shuffle_rate_ci": [
+      0.38455940729698407,
+      0.4424245148084105
+     ],
+     "ratio": 0.5684171230934052,
+     "ratio_ci": [
+      0.5404449499959811,
+      0.5997547462594313
+     ],
+     "prevalence": 0.8922413793103449,
+     "prevalence_ci": [
+      0.8457664477650393,
+      0.9259384122002499
+     ]
+    }
+   },
+   "rho_wp": {
+    "proofs_2plus": 855,
+    "subsampled": false,
+    "steps": 23856,
+    "proofs": 855,
+    "pairs": 75912,
+    "n_boot": 1000,
+    "headline": {
+     "ratio_wp": 0.788439139489035,
+     "ratio_wp_ci": [
+      0.7512207759104222,
+      0.8247690079539886
+     ],
+     "ratio_pooled": 0.7303125207185861,
+     "n_adjacent_matched": 6545,
+     "coverage": 0.5934354882582283,
+     "n_proofs_matched": 714,
+     "adjacent_rate": 0.23086325439266617,
+     "far_rate_matched": 0.2928104945960472,
+     "mh_z": -12.101182735640661,
+     "mh_p_one_sided": 5.205020644063539e-34
+    },
+    "all3": {
+     "ratio_wp": 0.8341545720493279,
+     "ratio_wp_ci": [
+      0.7977951685078999,
+      0.8717095838637476
+     ],
+     "ratio_pooled": 0.8372469059933448,
+     "n_adjacent_matched": 6071,
+     "coverage": 0.5504578837609937,
+     "n_proofs_matched": 720,
+     "adjacent_rate": 0.2467468291879427,
+     "far_rate_matched": 0.2958046835153608,
+     "mh_z": -9.19183862369014,
+     "mh_p_one_sided": 1.9309155966502563e-20
+    }
+   },
+   "rho_wp_all_lengths": {
+    "proofs_2plus": 1532,
+    "subsampled": false,
+    "steps": 26683,
+    "proofs": 1532,
+    "pairs": 79224,
+    "n_boot": 1000,
+    "headline": {
+     "ratio_wp": 0.7745837909024859,
+     "ratio_wp_ci": [
+      0.7381251163284872,
+      0.81287755182591
+     ],
+     "ratio_pooled": 0.7053245815585261,
+     "n_adjacent_matched": 6726,
+     "coverage": 0.5334708121827412,
+     "n_proofs_matched": 825,
+     "adjacent_rate": 0.2264347308950342,
+     "far_rate_matched": 0.2923308408393232,
+     "mh_z": -12.715803715358495,
+     "mh_p_one_sided": 2.415582489199402e-37
+    },
+    "all3": {
+     "ratio_wp": 0.842325674776603,
+     "ratio_wp_ci": [
+      0.8033420390917619,
+      0.8794490897910834
+     ],
+     "ratio_pooled": 0.816999820035698,
+     "n_adjacent_matched": 6231,
+     "coverage": 0.4942100253807107,
+     "n_proofs_matched": 830,
+     "adjacent_rate": 0.24426255817685766,
+     "far_rate_matched": 0.28998588727767277,
+     "mh_z": -8.953183232712826,
+     "mh_p_one_sided": 1.7268794876269914e-19
+    }
+   },
+   "rho_wp_bins": {
+    "1-7": {
+     "proofs": 677,
+     "ratio_wp": 0.9473684210526315,
+     "ratio_wp_ci": [
+      0.64,
+      1.3171008869179601
+     ],
+     "n_adjacent_matched": 176
+    },
+    "8-11": {
+     "proofs": 207,
+     "ratio_wp": 0.8952149382276758,
+     "ratio_wp_ci": [
+      0.7219996438411221,
+      1.090518758637959
+     ],
+     "n_adjacent_matched": 302
+    },
+    "12-15": {
+     "proofs": 150,
+     "ratio_wp": 0.7570945100316607,
+     "ratio_wp_ci": [
+      0.6277298126205378,
+      0.918455714933363
+     ],
+     "n_adjacent_matched": 476
+    },
+    "16-31": {
+     "proofs": 266,
+     "ratio_wp": 0.8244375336376965,
+     "ratio_wp_ci": [
+      0.7582415339382753,
+      0.8976030390057309
+     ],
+     "n_adjacent_matched": 1823
+    },
+    "32+": {
+     "proofs": 232,
+     "ratio_wp": 0.8532446046616681,
+     "ratio_wp_ci": [
+      0.8042934729338821,
+      0.9023154906697134
+     ],
+     "n_adjacent_matched": 3454
+    }
+   },
+   "standardised": {
+    "ratio": 0.6795291147292031,
+    "ratio_ci": [
+     0.6466868733717706,
+     0.7124811366184954
+    ],
+    "prevalence": 0.6014152983124025,
+    "prevalence_ci": [
+     0.562618681128042,
+     0.6379275028593295
+    ]
+   }
+  },
+  "sphere_packing": {
+   "project": "sphere_packing",
+   "name": "Sphere packing",
+   "authorship": "human",
+   "nested_share_of_steps": 0.12453320344211723,
+   "labels": {
+    "steps": 3926,
+    "steps_labelled_by_both": 3736,
+    "consensus_steps": 2595,
+    "consensus_share_of_both": 0.694593147751606
+   },
+   "labels_all_lengths": {
+    "steps": 5392,
+    "steps_labelled_by_both": 5202,
+    "consensus_steps": 3588,
+    "consensus_share_of_both": 0.6897347174163783
+   },
+   "main": {
+    "proofs": 221,
+    "labelled_steps": 2593,
+    "moves": 2372,
+    "switches": 519,
+    "median_labelled_length": 9.0,
+    "median_tactics": 14.0,
+    "switch_rate": 0.22202465300305804,
+    "switch_rate_ci": [
+     0.1948765868195762,
+     0.2504136419202281
+    ],
+    "shuffle_rate": 0.3108186138520572,
+    "shuffle_rate_ci": [
+     0.27698910516699077,
+     0.34423636615177317
+    ],
+    "ratio": 0.7143222545504847,
+    "ratio_ci": [
+     0.667836978874176,
+     0.7661425732422629
+    ],
+    "prevalence": 0.6742081447963801,
+    "prevalence_ci": [
+     0.60989950120012,
+     0.7325640301393195
+    ],
+    "tactic_proofs": 224,
+    "detours": {
+     "switches": 519,
+     "observed": {
+      "detour": 0.581888246628131,
+      "immediate_return": 0.25626204238921,
+      "later_return": 0.325626204238921,
+      "lasting_move": 0.41811175337186895
+     },
+     "ci95": {
+      "detour": [
+       0.5417494059742024,
+       0.617469503899873
+      ],
+      "immediate_return": [
+       0.21935386512624133,
+       0.29378800621037654
+      ],
+      "lasting_move": [
+       0.38253049610012696,
+       0.4582505940257977
+      ]
+     },
+     "shuffle": {
+      "detour": 0.7292197499924193,
+      "immediate_return": 0.370811838547247,
+      "later_return": 0.35840791144517237,
+      "lasting_move": 0.2707802500075806
+     },
+     "switching_proofs": 149,
+     "switching_proofs_end_elsewhere": 0.6174496644295302
+    }
+   },
+   "all_lengths": {
+    "proofs": 482,
+    "labelled_steps": 3419,
+    "moves": 2937,
+    "switches": 617,
+    "median_labelled_length": 5.0,
+    "median_tactics": 6.5,
+    "switch_rate": 0.1935700864045833,
+    "switch_rate_ci": [
+     0.17079776070399486,
+     0.21760198617954726
+    ],
+    "shuffle_rate": 0.24644429825008868,
+    "shuffle_rate_ci": [
+     0.22070656265010002,
+     0.27363476294818273
+    ],
+    "ratio": 0.7854516731734273,
+    "ratio_ci": [
+     0.7455244803355002,
+     0.8239066276617818
+    ],
+    "prevalence": 0.45850622406639,
+    "prevalence_ci": [
+     0.41452631589642197,
+     0.5031422995154771
+    ],
+    "detours": {
+     "switches": 617,
+     "observed": {
+      "detour": 0.5235008103727715,
+      "immediate_return": 0.24149108589951376,
+      "later_return": 0.2820097244732577,
+      "lasting_move": 0.47649918962722854
+     },
+     "ci95": {
+      "detour": [
+       0.4848433136829041,
+       0.5602420319576177
+      ],
+      "immediate_return": [
+       0.20811769673492994,
+       0.27371656439890385
+      ],
+      "lasting_move": [
+       0.43975796804238226,
+       0.5151566863170959
+      ]
+     },
+     "shuffle": {
+      "detour": 0.680206578962433,
+      "immediate_return": 0.35906830326028466,
+      "later_return": 0.32113827570214826,
+      "lasting_move": 0.31979342103756714
+     },
+     "switching_proofs": 221,
+     "switching_proofs_end_elsewhere": 0.6923076923076923
+    }
+   },
+   "variants": {
+    "haiku": {
+     "proofs": 224,
+     "labelled_steps": 3736,
+     "moves": 3512,
+     "switches": 1100,
+     "median_labelled_length": 13.5,
+     "median_tactics": 13.5,
+     "switch_rate": 0.3221011338126149,
+     "switch_rate_ci": [
+      0.2951585187813402,
+      0.3478014676088634
+     ],
+     "shuffle_rate": 0.4582943394301058,
+     "shuffle_rate_ci": [
+      0.4266262278758351,
+      0.4877075002868243
+     ],
+     "ratio": 0.7028259048827689,
+     "ratio_ci": [
+      0.6681030068468781,
+      0.7388375780471361
+     ],
+     "prevalence": 0.8973214285714286,
+     "prevalence_ci": [
+      0.8506437013441402,
+      0.930601296269472
+     ]
+    },
+    "sonnet": {
+     "proofs": 224,
+     "labelled_steps": 3736,
+     "moves": 3512,
+     "switches": 1020,
+     "median_labelled_length": 13.5,
+     "median_tactics": 13.5,
+     "switch_rate": 0.2871174100163885,
+     "switch_rate_ci": [
+      0.26214541429583915,
+      0.31481290888821695
+     ],
+     "shuffle_rate": 0.4189026929474897,
+     "shuffle_rate_ci": [
+      0.38802518714065487,
+      0.4492772756290054
+     ],
+     "ratio": 0.6854035909775812,
+     "ratio_ci": [
+      0.6447213542339304,
+      0.726300128548824
+     ],
+     "prevalence": 0.8660714285714286,
+     "prevalence_ci": [
+      0.8152480561623028,
+      0.9045507056839468
+     ]
+    },
+    "nested_kept": {
+     "proofs": 241,
+     "labelled_steps": 3154,
+     "moves": 2913,
+     "switches": 582,
+     "median_labelled_length": 11.0,
+     "median_tactics": 15.0,
+     "switch_rate": 0.20900462947169426,
+     "switch_rate_ci": [
+      0.18394675146817066,
+      0.23563179927166547
+     ],
+     "shuffle_rate": 0.31092633780121554,
+     "shuffle_rate_ci": [
+      0.2776272347384077,
+      0.3451072750675602
+     ],
+     "ratio": 0.6721998237579897,
+     "ratio_ci": [
+      0.6260620041516194,
+      0.7151890004012099
+     ],
+     "prevalence": 0.6763485477178424,
+     "prevalence_ci": [
+      0.6149121098630566,
+      0.7322513173946192
+     ]
+    }
+   },
+   "bins": {
+    "1-7": {
+     "proofs": 261,
+     "labelled_steps": 826,
+     "moves": 565,
+     "switches": 98,
+     "median_labelled_length": 3.0,
+     "median_tactics": 4.0,
+     "switch_rate": 0.1694763729246488,
+     "switch_rate_ci": [
+      0.13293582375478924,
+      0.20747605363984678
+     ],
+     "shuffle_rate": 0.1919357781426747,
+     "shuffle_rate_ci": [
+      0.15341361065498996,
+      0.2314769202700237
+     ],
+     "ratio": 0.8829847908745246,
+     "ratio_ci": [
+      0.8225764786085358,
+      0.9398920311716076
+     ],
+     "prevalence": 0.27586206896551724,
+     "prevalence_ci": [
+      0.22518661105691673,
+      0.33303965572844985
+     ]
+    },
+    "8-11": {
+     "proofs": 84,
+     "labelled_steps": 605,
+     "moves": 521,
+     "switches": 110,
+     "median_labelled_length": 8.0,
+     "median_tactics": 9.0,
+     "switch_rate": 0.2099253590325019,
+     "switch_rate_ci": [
+      0.16025238567649283,
+      0.25583262471655327
+     ],
+     "shuffle_rate": 0.26404864976293546,
+     "shuffle_rate_ci": [
+      0.20521415258022402,
+      0.3208245078334364
+     ],
+     "ratio": 0.7950253077263383,
+     "ratio_ci": [
+      0.7212176281259957,
+      0.8740137755896048
+     ],
+     "prevalence": 0.5476190476190477,
+     "prevalence_ci": [
+      0.4414303693212117,
+      0.6496427993383703
+     ]
+    },
+    "12-15": {
+     "proofs": 48,
+     "labelled_steps": 416,
+     "moves": 368,
+     "switches": 81,
+     "median_labelled_length": 9.0,
+     "median_tactics": 13.0,
+     "switch_rate": 0.22670575951825953,
+     "switch_rate_ci": [
+      0.1683408605283605,
+      0.29746778828810083
+     ],
+     "shuffle_rate": 0.2995391182891183,
+     "shuffle_rate_ci": [
+      0.2284126752876753,
+      0.3813326285982535
+     ],
+     "ratio": 0.7568485906386383,
+     "ratio_ci": [
+      0.6531480157841236,
+      0.8602001007188508
+     ],
+     "prevalence": 0.6458333333333334,
+     "prevalence_ci": [
+      0.5043905689849699,
+      0.7656635595467234
+     ]
+    },
+    "16-31": {
+     "proofs": 70,
+     "labelled_steps": 1063,
+     "moves": 993,
+     "switches": 204,
+     "median_labelled_length": 15.0,
+     "median_tactics": 20.0,
+     "switch_rate": 0.22227950767180715,
+     "switch_rate_ci": [
+      0.17436036906850935,
+      0.26961778352809496
+     ],
+     "shuffle_rate": 0.3366009616412285,
+     "shuffle_rate_ci": [
+      0.2765843294624146,
+      0.3923399719472102
+     ],
+     "ratio": 0.660365040515622,
+     "ratio_ci": [
+      0.5727043228125094,
+      0.7452875509841729
+     ],
+     "prevalence": 0.7857142857142857,
+     "prevalence_ci": [
+      0.6760881364169021,
+      0.8656129703326555
+     ]
+    },
+    "32+": {
+     "proofs": 19,
+     "labelled_steps": 509,
+     "moves": 490,
+     "switches": 124,
+     "median_labelled_length": 27.0,
+     "median_tactics": 46.0,
+     "switch_rate": 0.2627513768969849,
+     "switch_rate_ci": [
+      0.18849727461799443,
+      0.3300722233433642
+     ],
+     "shuffle_rate": 0.45109905728707295,
+     "shuffle_rate_ci": [
+      0.34211799166942813,
+      0.5564540548026397
+     ],
+     "ratio": 0.582469354906618,
+     "ratio_ci": [
+      0.5070307388760552,
+      0.6556530001190721
+     ],
+     "prevalence": 0.8947368421052632,
+     "prevalence_ci": [
+      0.6860591708809097,
+      0.9706414399668032
+     ]
+    }
+   },
+   "rho_wp": {
+    "proofs_2plus": 221,
+    "subsampled": false,
+    "steps": 3895,
+    "proofs": 221,
+    "pairs": 14694,
+    "n_boot": 1000,
+    "headline": {
+     "ratio_wp": 0.8719215618949184,
+     "ratio_wp_ci": [
+      0.788394833291148,
+      0.9793440964894077
+     ],
+     "ratio_pooled": 0.7831310025258853,
+     "n_adjacent_matched": 1232,
+     "coverage": 0.5193929173693086,
+     "n_proofs_matched": 180,
+     "adjacent_rate": 0.24107142857142858,
+     "far_rate_matched": 0.27648293046855726,
+     "mh_z": -2.6612384156756717,
+     "mh_p_one_sided": 0.003892690425178944
+    },
+    "all3": {
+     "ratio_wp": 0.9347099417086184,
+     "ratio_wp_ci": [
+      0.852203812472125,
+      1.0264258521335694
+     ],
+     "ratio_pooled": 0.891444314264672,
+     "n_adjacent_matched": 1061,
+     "coverage": 0.44730185497470487,
+     "n_proofs_matched": 179,
+     "adjacent_rate": 0.2648444863336475,
+     "far_rate_matched": 0.2833440348880003,
+     "mh_z": -1.2964963465953008,
+     "mh_p_one_sided": 0.0974022689549241
+    }
+   },
+   "rho_wp_all_lengths": {
+    "proofs_2plus": 482,
+    "subsampled": false,
+    "steps": 4907,
+    "proofs": 482,
+    "pairs": 15837,
+    "n_boot": 1000,
+    "headline": {
+     "ratio_wp": 0.8421546542299849,
+     "ratio_wp_ci": [
+      0.768023744242114,
+      0.9310522610545469
+     ],
+     "ratio_pooled": 0.7356838318367639,
+     "n_adjacent_matched": 1281,
+     "coverage": 0.43615934627170583,
+     "n_proofs_matched": 216,
+     "adjacent_rate": 0.24355971896955503,
+     "far_rate_matched": 0.2892102035489565,
+     "mh_z": -2.748105700441097,
+     "mh_p_one_sided": 0.0029970341018866085
+    },
+    "all3": {
+     "ratio_wp": 0.9426611147677973,
+     "ratio_wp_ci": [
+      0.8713574919672477,
+      1.0251699739327522
+     ],
+     "ratio_pooled": 0.861587434867239,
+     "n_adjacent_matched": 1089,
+     "coverage": 0.3707865168539326,
+     "n_proofs_matched": 211,
+     "adjacent_rate": 0.27548209366391185,
+     "far_rate_matched": 0.29223873706912207,
+     "mh_z": -0.9569233713574145,
+     "mh_p_one_sided": 0.1693029669051061
+    }
+   },
+   "rho_wp_bins": {
+    "1-7": {
+     "proofs": 261,
+     "ratio_wp": 0.6666666666666666,
+     "ratio_wp_ci": [
+      0.3448275862068966,
+      1.0746268656716418
+     ],
+     "n_adjacent_matched": 47
+    },
+    "8-11": {
+     "proofs": 84,
+     "ratio_wp": 1.0133741196556876,
+     "ratio_wp_ci": [
+      0.8214884561716285,
+      1.2605860296668638
+     ],
+     "n_adjacent_matched": 128
+    },
+    "12-15": {
+     "proofs": 48,
+     "ratio_wp": 0.9885016293603672,
+     "ratio_wp_ci": [
+      0.8018301774276518,
+      1.2367628866581037
+     ],
+     "n_adjacent_matched": 133
+    },
+    "16-31": {
+     "proofs": 70,
+     "ratio_wp": 0.8886988854892133,
+     "ratio_wp_ci": [
+      0.7901344478507342,
+      1.0039135524775538
+     ],
+     "n_adjacent_matched": 485
+    }
+   },
+   "standardised": {
+    "ratio": 0.7288193326542718,
+    "ratio_ci": [
+     0.6811355247920056,
+     0.7789251784370024
+    ],
+    "prevalence": 0.6507351530713827,
+    "prevalence_ci": [
+     0.5878510262758012,
+     0.7060109237079077
+    ]
+   }
+  },
+  "pfr": {
+   "project": "pfr",
+   "name": "PFR",
+   "authorship": "human",
+   "nested_share_of_steps": 0.1488141592920354,
+   "labels": {
+    "steps": 10558,
+    "steps_labelled_by_both": 7771,
+    "consensus_steps": 4815,
+    "consensus_share_of_both": 0.6196113756273324
+   },
+   "labels_all_lengths": {
+    "steps": 12023,
+    "steps_labelled_by_both": 9236,
+    "consensus_steps": 5877,
+    "consensus_share_of_both": 0.636314421827631
+   },
+   "main": {
+    "proofs": 352,
+    "labelled_steps": 4814,
+    "moves": 4462,
+    "switches": 1369,
+    "median_labelled_length": 11.0,
+    "median_tactics": 19.5,
+    "switch_rate": 0.2999109903171227,
+    "switch_rate_ci": [
+     0.27673549615880505,
+     0.3241710444346679
+    ],
+    "shuffle_rate": 0.45345208377881946,
+    "shuffle_rate_ci": [
+     0.425382655080224,
+     0.4815965416152999
+    ],
+    "ratio": 0.6613951088675787,
+    "ratio_ci": [
+     0.6298094676983129,
+     0.6910701171924056
+    ],
+    "prevalence": 0.8039772727272727,
+    "prevalence_ci": [
+     0.7593181350627247,
+     0.8420732842305161
+    ],
+    "tactic_proofs": 364,
+    "detours": {
+     "switches": 1369,
+     "observed": {
+      "detour": 0.6077428780131483,
+      "immediate_return": 0.21183345507669832,
+      "later_return": 0.39590942293645,
+      "lasting_move": 0.3922571219868517
+     },
+     "ci95": {
+      "detour": [
+       0.5771291712504584,
+       0.6330918325815285
+      ],
+      "immediate_return": [
+       0.18810415125797594,
+       0.23790633989860407
+      ],
+      "lasting_move": [
+       0.3669081674184715,
+       0.42287082874954157
+      ]
+     },
+     "shuffle": {
+      "detour": 0.7568689978585291,
+      "immediate_return": 0.33129969230221745,
+      "later_return": 0.4255693055563118,
+      "lasting_move": 0.24313100214147085
+     },
+     "switching_proofs": 283,
+     "switching_proofs_end_elsewhere": 0.6819787985865724
+    }
+   },
+   "all_lengths": {
+    "proofs": 629,
+    "labelled_steps": 5721,
+    "moves": 5092,
+    "switches": 1514,
+    "median_labelled_length": 6.0,
+    "median_tactics": 9.0,
+    "switch_rate": 0.25718389283247567,
+    "switch_rate_ci": [
+     0.23713816999743903,
+     0.2786027312858853
+    ],
+    "shuffle_rate": 0.35525912660254616,
+    "shuffle_rate_ci": [
+     0.3334755717231205,
+     0.3802953706121224
+    ],
+    "ratio": 0.7239332463939926,
+    "ratio_ci": [
+     0.6980119329126064,
+     0.7555440684606861
+    ],
+    "prevalence": 0.6073131955484896,
+    "prevalence_ci": [
+     0.5686083574951134,
+     0.6447152136859623
+    ],
+    "detours": {
+     "switches": 1514,
+     "observed": {
+      "detour": 0.5759577278731837,
+      "immediate_return": 0.2120211360634082,
+      "later_return": 0.36393659180977544,
+      "lasting_move": 0.4240422721268164
+     },
+     "ci95": {
+      "detour": [
+       0.5477963996978684,
+       0.602448685156217
+      ],
+      "immediate_return": [
+       0.1873173266009678,
+       0.23665326445438972
+      ],
+      "lasting_move": [
+       0.39755131484378303,
+       0.4522036003021316
+      ]
+     },
+     "shuffle": {
+      "detour": 0.7286531431994074,
+      "immediate_return": 0.32576073452288296,
+      "later_return": 0.40289240867652454,
+      "lasting_move": 0.27134685680059256
+     },
+     "switching_proofs": 382,
+     "switching_proofs_end_elsewhere": 0.6963350785340314
+    }
+   },
+   "variants": {
+    "haiku": {
+     "proofs": 364,
+     "labelled_steps": 7771,
+     "moves": 7407,
+     "switches": 2481,
+     "median_labelled_length": 19.0,
+     "median_tactics": 19.0,
+     "switch_rate": 0.3334238091351952,
+     "switch_rate_ci": [
+      0.31147678531376904,
+      0.3540636190040708
+     ],
+     "shuffle_rate": 0.5240815609373017,
+     "shuffle_rate_ci": [
+      0.4995968409064053,
+      0.5465546397417523
+     ],
+     "ratio": 0.6362059533994637,
+     "ratio_ci": [
+      0.6097469996971034,
+      0.6586639423800228
+     ],
+     "prevalence": 0.9148351648351648,
+     "prevalence_ci": [
+      0.8816512470488925,
+      0.9393546311858844
+     ]
+    },
+    "sonnet": {
+     "proofs": 364,
+     "labelled_steps": 7771,
+     "moves": 7407,
+     "switches": 2690,
+     "median_labelled_length": 19.0,
+     "median_tactics": 19.0,
+     "switch_rate": 0.35315727219048904,
+     "switch_rate_ci": [
+      0.3310764505731264,
+      0.3731053282923498
+     ],
+     "shuffle_rate": 0.5550425179618141,
+     "shuffle_rate_ci": [
+      0.5310016329696766,
+      0.5755936921009619
+     ],
+     "ratio": 0.6362706653308775,
+     "ratio_ci": [
+      0.6077288732034561,
+      0.6626107724491052
+     ],
+     "prevalence": 0.9285714285714286,
+     "prevalence_ci": [
+      0.8973993855149426,
+      0.9507921178269464
+     ]
+    },
+    "nested_kept": {
+     "proofs": 385,
+     "labelled_steps": 5980,
+     "moves": 5595,
+     "switches": 1616,
+     "median_labelled_length": 12.0,
+     "median_tactics": 20.0,
+     "switch_rate": 0.28002381615450633,
+     "switch_rate_ci": [
+      0.2590938233694911,
+      0.301477304961679
+     ],
+     "shuffle_rate": 0.43942749633801664,
+     "shuffle_rate_ci": [
+      0.41331233833504766,
+      0.4672058974937821
+     ],
+     "ratio": 0.6372469144240949,
+     "ratio_ci": [
+      0.6063012467627797,
+      0.6677550533540896
+     ],
+     "prevalence": 0.8,
+     "prevalence_ci": [
+      0.7571681615765675,
+      0.8369042932089672
+     ]
+    }
+   },
+   "bins": {
+    "1-7": {
+     "proofs": 277,
+     "labelled_steps": 907,
+     "moves": 630,
+     "switches": 145,
+     "median_labelled_length": 3.0,
+     "median_tactics": 4.0,
+     "switch_rate": 0.20288808664259927,
+     "switch_rate_ci": [
+      0.16432009626955474,
+      0.24057460890493376
+     ],
+     "shuffle_rate": 0.23047962867457453,
+     "shuffle_rate_ci": [
+      0.19229800584493728,
+      0.2699093175176208
+     ],
+     "ratio": 0.8802864175430745,
+     "ratio_ci": [
+      0.8237028873301476,
+      0.9324767478650575
+     ],
+     "prevalence": 0.3574007220216607,
+     "prevalence_ci": [
+      0.3032686506933691,
+      0.4154338503024289
+     ]
+    },
+    "8-11": {
+     "proofs": 87,
+     "labelled_steps": 586,
+     "moves": 499,
+     "switches": 163,
+     "median_labelled_length": 7.0,
+     "median_tactics": 9.0,
+     "switch_rate": 0.3573481116584565,
+     "switch_rate_ci": [
+      0.3005739144316731,
+      0.4183544289363256
+     ],
+     "shuffle_rate": 0.44190592294040576,
+     "shuffle_rate_ci": [
+      0.38296493257700154,
+      0.4978964729395764
+     ],
+     "ratio": 0.8086520073790626,
+     "ratio_ci": [
+      0.7386304899100373,
+      0.8848545137459621
+     ],
+     "prevalence": 0.7816091954022989,
+     "prevalence_ci": [
+      0.6839094267960438,
+      0.8554918620365045
+     ]
+    },
+    "12-15": {
+     "proofs": 52,
+     "labelled_steps": 489,
+     "moves": 437,
+     "switches": 135,
+     "median_labelled_length": 9.0,
+     "median_tactics": 13.0,
+     "switch_rate": 0.30901955950032867,
+     "switch_rate_ci": [
+      0.2600538523976024,
+      0.3603038307846
+     ],
+     "shuffle_rate": 0.4608701127931898,
+     "shuffle_rate_ci": [
+      0.3915229241911935,
+      0.523617696406158
+     ],
+     "ratio": 0.6705133418772974,
+     "ratio_ci": [
+      0.620741507199397,
+      0.7263834212359986
+     ],
+     "prevalence": 0.8269230769230769,
+     "prevalence_ci": [
+      0.7026913576409708,
+      0.9061752565403474
+     ]
+    },
+    "16-31": {
+     "proofs": 123,
+     "labelled_steps": 1559,
+     "moves": 1436,
+     "switches": 347,
+     "median_labelled_length": 13.0,
+     "median_tactics": 21.0,
+     "switch_rate": 0.22131491767164754,
+     "switch_rate_ci": [
+      0.18460707273394514,
+      0.2546583838272433
+     ],
+     "shuffle_rate": 0.3669460574373752,
+     "shuffle_rate_ci": [
+      0.31613728597878665,
+      0.41473995643550265
+     ],
+     "ratio": 0.6031265718379281,
+     "ratio_ci": [
+      0.5533242194750613,
+      0.6512227418603144
+     ],
+     "prevalence": 0.6991869918699187,
+     "prevalence_ci": [
+      0.6131159089562022,
+      0.773193113599715
+     ]
+    },
+    "32+": {
+     "proofs": 90,
+     "labelled_steps": 2180,
+     "moves": 2090,
+     "switches": 724,
+     "median_labelled_length": 24.0,
+     "median_tactics": 48.5,
+     "switch_rate": 0.3465403434412416,
+     "switch_rate_ci": [
+      0.31141888127463774,
+      0.38498092440742304
+     ],
+     "shuffle_rate": 0.5785523029365125,
+     "shuffle_rate_ci": [
+      0.5397625803498273,
+      0.61398088041706
+     ],
+     "ratio": 0.5989784185152043,
+     "ratio_ci": [
+      0.5537076580879992,
+      0.6465148652200509
+     ],
+     "prevalence": 0.9555555555555556,
+     "prevalence_ci": [
+      0.891231448986594,
+      0.9825827582682745
+     ]
+    }
+   },
+   "rho_wp": {
+    "proofs_2plus": 352,
+    "subsampled": false,
+    "steps": 10367,
+    "proofs": 352,
+    "pairs": 30303,
+    "n_boot": 1000,
+    "headline": {
+     "ratio_wp": 0.8166387917961492,
+     "ratio_wp_ci": [
+      0.7707408039271941,
+      0.8641161996989374
+     ],
+     "ratio_pooled": 0.7782796228600818,
+     "n_adjacent_matched": 2292,
+     "coverage": 0.5136709995517705,
+     "n_proofs_matched": 298,
+     "adjacent_rate": 0.35820244328097733,
+     "far_rate_matched": 0.4386302082137588,
+     "mh_z": -8.423196731932821,
+     "mh_p_one_sided": 1.8317427613764234e-17
+    },
+    "all3": {
+     "ratio_wp": 0.871859839221054,
+     "ratio_wp_ci": [
+      0.8280224666904551,
+      0.9133844568399371
+     ],
+     "ratio_pooled": 0.8864230100594136,
+     "n_adjacent_matched": 2260,
+     "coverage": 0.5064993276557598,
+     "n_proofs_matched": 298,
+     "adjacent_rate": 0.3893805309734513,
+     "far_rate_matched": 0.44660909180234254,
+     "mh_z": -6.22241844714371,
+     "mh_p_one_sided": 2.4477463164669747e-10
+    }
+   },
+   "rho_wp_all_lengths": {
+    "proofs_2plus": 629,
+    "subsampled": false,
+    "steps": 11474,
+    "proofs": 629,
+    "pairs": 31621,
+    "n_boot": 1000,
+    "headline": {
+     "ratio_wp": 0.8263608179717823,
+     "ratio_wp_ci": [
+      0.7781384221194106,
+      0.8729692851550657
+     ],
+     "ratio_pooled": 0.7573295353180766,
+     "n_adjacent_matched": 2328,
+     "coverage": 0.45718774548311075,
+     "n_proofs_matched": 328,
+     "adjacent_rate": 0.35352233676975947,
+     "far_rate_matched": 0.42780626704620833,
+     "mh_z": -7.785234071896257,
+     "mh_p_one_sided": 3.4792129040939063e-15
+    },
+    "all3": {
+     "ratio_wp": 0.8736130595997128,
+     "ratio_wp_ci": [
+      0.8314899242141575,
+      0.9140398704386788
+     ],
+     "ratio_pooled": 0.8622023286878886,
+     "n_adjacent_matched": 2307,
+     "coverage": 0.4530636292223095,
+     "n_proofs_matched": 333,
+     "adjacent_rate": 0.3866493281317729,
+     "far_rate_matched": 0.44258647908598636,
+     "mh_z": -6.038946144717483,
+     "mh_p_one_sided": 7.756200191144375e-10
+    }
+   },
+   "rho_wp_bins": {
+    "1-7": {
+     "proofs": 277,
+     "ratio_wp": 0.7202572347266881,
+     "ratio_wp_ci": [
+      0.42895941106247515,
+      1.0210477941176468
+     ],
+     "n_adjacent_matched": 56
+    },
+    "8-11": {
+     "proofs": 87,
+     "ratio_wp": 1.051175853671543,
+     "ratio_wp_ci": [
+      0.8799556139204782,
+      1.2872894207730876
+     ],
+     "n_adjacent_matched": 129
+    },
+    "12-15": {
+     "proofs": 52,
+     "ratio_wp": 0.8057519958142754,
+     "ratio_wp_ci": [
+      0.6882100654388064,
+      0.9192583962938553
+     ],
+     "n_adjacent_matched": 162
+    },
+    "16-31": {
+     "proofs": 123,
+     "ratio_wp": 0.8401444800674027,
+     "ratio_wp_ci": [
+      0.7693776166360449,
+      0.9089387108371917
+     ],
+     "n_adjacent_matched": 679
+    },
+    "32+": {
+     "proofs": 90,
+     "ratio_wp": 0.8832287613161783,
+     "ratio_wp_ci": [
+      0.8297088877628699,
+      0.9453825086082728
+     ],
+     "n_adjacent_matched": 1281
+    }
+   },
+   "standardised": {
+    "ratio": 0.7161210033198394,
+    "ratio_ci": [
+     0.6773480225518885,
+     0.7519243676034224
+    ],
+    "prevalence": 0.7815513230843585,
+    "prevalence_ci": [
+     0.7277171289206527,
+     0.8308365322310882
+    ]
+   }
+  },
+  "navier_stokes": {
+   "project": "navier_stokes",
+   "name": "Navier-Stokes",
+   "authorship": "AI",
+   "nested_share_of_steps": 0.13373020743832084,
+   "labels": {
+    "steps": 8242,
+    "steps_labelled_by_both": 8177,
+    "consensus_steps": 5169,
+    "consensus_share_of_both": 0.6321389262565733
+   },
+   "labels_all_lengths": {
+    "steps": 14115,
+    "steps_labelled_by_both": 14048,
+    "consensus_steps": 8637,
+    "consensus_share_of_both": 0.6148206150341685
+   },
+   "main": {
+    "proofs": 529,
+    "labelled_steps": 5150,
+    "moves": 4621,
+    "switches": 646,
+    "median_labelled_length": 8.0,
+    "median_tactics": 12.0,
+    "switch_rate": 0.15815548615936229,
+    "switch_rate_ci": [
+     0.1410417782389162,
+     0.1777665606559074
+    ],
+    "shuffle_rate": 0.2284280061026152,
+    "shuffle_rate_ci": [
+     0.20637383097746503,
+     0.25200492870595104
+    ],
+    "ratio": 0.6923646923062277,
+    "ratio_ci": [
+     0.6498845317699444,
+     0.7342029416573858
+    ],
+    "prevalence": 0.4839319470699433,
+    "prevalence_ci": [
+     0.4416155103367604,
+     0.5264800653421825
+    ],
+    "tactic_proofs": 582,
+    "detours": {
+     "switches": 646,
+     "observed": {
+      "detour": 0.5201238390092879,
+      "immediate_return": 0.24458204334365324,
+      "later_return": 0.2755417956656347,
+      "lasting_move": 0.47987616099071206
+     },
+     "ci95": {
+      "detour": [
+       0.48371314552941375,
+       0.5518811563793204
+      ],
+      "immediate_return": [
+       0.2125215070149738,
+       0.27559110388650804
+      ],
+      "lasting_move": [
+       0.4481188436206796,
+       0.5162868544705863
+      ]
+     },
+     "shuffle": {
+      "detour": 0.705833677960421,
+      "immediate_return": 0.4041015830554061,
+      "later_return": 0.30173209490501496,
+      "lasting_move": 0.29416632203957904
+     },
+     "switching_proofs": 256,
+     "switching_proofs_end_elsewhere": 0.61328125
+    }
+   },
+   "all_lengths": {
+    "proofs": 1505,
+    "labelled_steps": 8375,
+    "moves": 6870,
+    "switches": 951,
+    "median_labelled_length": 4.0,
+    "median_tactics": 6.0,
+    "switch_rate": 0.15097292503541704,
+    "switch_rate_ci": [
+     0.13712478772936282,
+     0.1649253840016803
+    ],
+    "shuffle_rate": 0.18838496186660186,
+    "shuffle_rate_ci": [
+     0.1727490340912644,
+     0.20405129334294397
+    ],
+    "ratio": 0.8014064580288695,
+    "ratio_ci": [
+     0.7744850386055769,
+     0.8292244516218656
+    ],
+    "prevalence": 0.32624584717607974,
+    "prevalence_ci": [
+     0.30302763675998523,
+     0.3503488018833636
+    ],
+    "detours": {
+     "switches": 951,
+     "observed": {
+      "detour": 0.4153522607781283,
+      "immediate_return": 0.2082018927444795,
+      "later_return": 0.20715036803364878,
+      "lasting_move": 0.5846477392218717
+     },
+     "ci95": {
+      "detour": [
+       0.3796728971962617,
+       0.4462196766580506
+      ],
+      "immediate_return": [
+       0.1790974539069359,
+       0.23655072700953364
+      ],
+      "lasting_move": [
+       0.5537803233419494,
+       0.6203271028037384
+      ]
+     },
+     "shuffle": {
+      "detour": 0.6132640037897742,
+      "immediate_return": 0.3730488738979561,
+      "later_return": 0.24021512989181804,
+      "lasting_move": 0.38673599621022575
+     },
+     "switching_proofs": 491,
+     "switching_proofs_end_elsewhere": 0.7026476578411406
+    }
+   },
+   "variants": {
+    "haiku": {
+     "proofs": 582,
+     "labelled_steps": 8177,
+     "moves": 7595,
+     "switches": 1915,
+     "median_labelled_length": 11.5,
+     "median_tactics": 11.5,
+     "switch_rate": 0.261265916266222,
+     "switch_rate_ci": [
+      0.24442371687307732,
+      0.2780105445517411
+     ],
+     "shuffle_rate": 0.39307675149157495,
+     "shuffle_rate_ci": [
+      0.3717116151938381,
+      0.4134307285503779
+     ],
+     "ratio": 0.6646689616590612,
+     "ratio_ci": [
+      0.6394678704040658,
+      0.6914801847273008
+     ],
+     "prevalence": 0.7766323024054983,
+     "prevalence_ci": [
+      0.7410427719103893,
+      0.8085939858139289
+     ]
+    },
+    "sonnet": {
+     "proofs": 582,
+     "labelled_steps": 8177,
+     "moves": 7595,
+     "switches": 1780,
+     "median_labelled_length": 11.5,
+     "median_tactics": 11.5,
+     "switch_rate": 0.24275985765749772,
+     "switch_rate_ci": [
+      0.22548278023404156,
+      0.26054636289439426
+     ],
+     "shuffle_rate": 0.34535615271663644,
+     "shuffle_rate_ci": [
+      0.32433901505657253,
+      0.36679790519213284
+     ],
+     "ratio": 0.7029261119221506,
+     "ratio_ci": [
+      0.6773749485330871,
+      0.7310599410087427
+     ],
+     "prevalence": 0.7353951890034365,
+     "prevalence_ci": [
+      0.6980978493481722,
+      0.7696054786532665
+     ]
+    },
+    "nested_kept": {
+     "proofs": 628,
+     "labelled_steps": 5622,
+     "moves": 4994,
+     "switches": 703,
+     "median_labelled_length": 7.0,
+     "median_tactics": 13.0,
+     "switch_rate": 0.15955029540069424,
+     "switch_rate_ci": [
+      0.14173747919167298,
+      0.17706216488349863
+     ],
+     "shuffle_rate": 0.22633505609599278,
+     "shuffle_rate_ci": [
+      0.20453254349517425,
+      0.24754659031296003
+     ],
+     "ratio": 0.7049296655707903,
+     "ratio_ci": [
+      0.666213684455908,
+      0.7447754005494058
+     ],
+     "prevalence": 0.46656050955414013,
+     "prevalence_ci": [
+      0.42786408893041267,
+      0.5056635398605773
+     ]
+    }
+   },
+   "bins": {
+    "1-7": {
+     "proofs": 976,
+     "labelled_steps": 3225,
+     "moves": 2249,
+     "switches": 305,
+     "median_labelled_length": 3.0,
+     "median_tactics": 4.0,
+     "switch_rate": 0.1470799180327869,
+     "switch_rate_ci": [
+      0.12868852459016392,
+      0.16779456967213113
+     ],
+     "shuffle_rate": 0.1666813036690086,
+     "shuffle_rate_ci": [
+      0.14708906615925058,
+      0.187865681108509
+     ],
+     "ratio": 0.8824020138746597,
+     "ratio_ci": [
+      0.8517108650891426,
+      0.913189092500569
+     ],
+     "prevalence": 0.24077868852459017,
+     "prevalence_ci": [
+      0.21500475346561146,
+      0.26858517282949557
+     ]
+    },
+    "8-11": {
+     "proofs": 257,
+     "labelled_steps": 1561,
+     "moves": 1304,
+     "switches": 189,
+     "median_labelled_length": 6.0,
+     "median_tactics": 9.0,
+     "switch_rate": 0.16158359582484097,
+     "switch_rate_ci": [
+      0.13403970570069795,
+      0.1922972639120499
+     ],
+     "shuffle_rate": 0.2048211408133587,
+     "shuffle_rate_ci": [
+      0.1732827019500171,
+      0.24144968304501377
+     ],
+     "ratio": 0.7889009659021599,
+     "ratio_ci": [
+      0.716215934693016,
+      0.8654728555514574
+     ],
+     "prevalence": 0.39299610894941633,
+     "prevalence_ci": [
+      0.335279020452882,
+      0.4538649283814578
+     ]
+    },
+    "12-15": {
+     "proofs": 124,
+     "labelled_steps": 1149,
+     "moves": 1025,
+     "switches": 140,
+     "median_labelled_length": 10.0,
+     "median_tactics": 13.0,
+     "switch_rate": 0.14509670437089792,
+     "switch_rate_ci": [
+      0.11413571923148536,
+      0.17886941127868547
+     ],
+     "shuffle_rate": 0.23919552669552668,
+     "shuffle_rate_ci": [
+      0.19723545607618187,
+      0.2857746017423437
+     ],
+     "ratio": 0.6066029176021854,
+     "ratio_ci": [
+      0.5342667461010729,
+      0.6802902330790318
+     ],
+     "prevalence": 0.5080645161290323,
+     "prevalence_ci": [
+      0.42116044143653475,
+      0.5944839357279738
+     ]
+    },
+    "16-31": {
+     "proofs": 126,
+     "labelled_steps": 1797,
+     "moves": 1671,
+     "switches": 253,
+     "median_labelled_length": 14.0,
+     "median_tactics": 20.0,
+     "switch_rate": 0.17142331245846373,
+     "switch_rate_ci": [
+      0.14158720721661136,
+      0.20302581293344776
+     ],
+     "shuffle_rate": 0.2653799015004351,
+     "shuffle_rate_ci": [
+      0.22510421601239677,
+      0.30771234002894743
+     ],
+     "ratio": 0.6459543902505468,
+     "ratio_ci": [
+      0.5786898856551558,
+      0.7076136680669646
+     ],
+     "prevalence": 0.626984126984127,
+     "prevalence_ci": [
+      0.539959646707264,
+      0.7064947621981004
+     ]
+    },
+    "32+": {
+     "proofs": 22,
+     "labelled_steps": 643,
+     "moves": 621,
+     "switches": 64,
+     "median_labelled_length": 28.0,
+     "median_tactics": 40.5,
+     "switch_rate": 0.11572451543457922,
+     "switch_rate_ci": [
+      0.062315925104157247,
+      0.18402247665845572
+     ],
+     "shuffle_rate": 0.2318758699977329,
+     "shuffle_rate_ci": [
+      0.1339768538921282,
+      0.3405662466067673
+     ],
+     "ratio": 0.4990795956289487,
+     "ratio_ci": [
+      0.36977351878705367,
+      0.6206897255079445
+     ],
+     "prevalence": 0.5909090909090909,
+     "prevalence_ci": [
+      0.387348183298974,
+      0.7674418391364541
+     ]
+    }
+   },
+   "rho_wp": {
+    "proofs_2plus": 529,
+    "subsampled": false,
+    "steps": 7632,
+    "proofs": 529,
+    "pairs": 26498,
+    "n_boot": 1000,
+    "headline": {
+     "ratio_wp": 0.8477150451103509,
+     "ratio_wp_ci": [
+      0.7657978267908204,
+      0.9409951092773088
+     ],
+     "ratio_pooled": 0.8680221456922723,
+     "n_adjacent_matched": 1823,
+     "coverage": 0.39450335425232635,
+     "n_proofs_matched": 369,
+     "adjacent_rate": 0.14755896873285793,
+     "far_rate_matched": 0.17406670977940414,
+     "mh_z": -3.7311222505098716,
+     "mh_p_one_sided": 9.531434243891901e-05
+    },
+    "all3": {
+     "ratio_wp": 0.8465633382712193,
+     "ratio_wp_ci": [
+      0.7781421139863235,
+      0.9277501647764493
+     ],
+     "ratio_pooled": 0.8113161426458516,
+     "n_adjacent_matched": 1895,
+     "coverage": 0.4100843973165981,
+     "n_proofs_matched": 380,
+     "adjacent_rate": 0.16147757255936676,
+     "far_rate_matched": 0.19074482116024857,
+     "mh_z": -4.403269995798695,
+     "mh_p_one_sided": 5.331566225857911e-06
+    }
+   },
+   "rho_wp_all_lengths": {
+    "proofs_2plus": 1505,
+    "subsampled": false,
+    "steps": 11711,
+    "proofs": 1505,
+    "pairs": 31124,
+    "n_boot": 1000,
+    "headline": {
+     "ratio_wp": 0.8112430976137102,
+     "ratio_wp_ci": [
+      0.7417220411004046,
+      0.9017786652708278
+     ],
+     "ratio_pooled": 0.8242581444268906,
+     "n_adjacent_matched": 2038,
+     "coverage": 0.29665211062590974,
+     "n_proofs_matched": 513,
+     "adjacent_rate": 0.15014720314033367,
+     "far_rate_matched": 0.18508287291687908,
+     "mh_z": -5.09928779537467,
+     "mh_p_one_sided": 1.704669235892338e-07
+    },
+    "all3": {
+     "ratio_wp": 0.8559056051687715,
+     "ratio_wp_ci": [
+      0.7851251616367325,
+      0.9333473029186701
+     ],
+     "ratio_pooled": 0.7891376361972419,
+     "n_adjacent_matched": 2142,
+     "coverage": 0.31179039301310046,
+     "n_proofs_matched": 536,
+     "adjacent_rate": 0.16059757236227826,
+     "far_rate_matched": 0.187634677693939,
+     "mh_z": -4.494214337589944,
+     "mh_p_one_sided": 3.491363480021449e-06
+    }
+   },
+   "rho_wp_bins": {
+    "1-7": {
+     "proofs": 976,
+     "ratio_wp": 0.8063021316033364,
+     "ratio_wp_ci": [
+      0.6538878941222266,
+      0.9687694771468144
+     ],
+     "n_adjacent_matched": 230
+    },
+    "8-11": {
+     "proofs": 257,
+     "ratio_wp": 0.8678273829686335,
+     "ratio_wp_ci": [
+      0.654915679845855,
+      1.1024640572369135
+     ],
+     "n_adjacent_matched": 334
+    },
+    "12-15": {
+     "proofs": 124,
+     "ratio_wp": 0.8067431272213642,
+     "ratio_wp_ci": [
+      0.678423727162123,
+      0.9607410581134013
+     ],
+     "n_adjacent_matched": 383
+    },
+    "16-31": {
+     "proofs": 126,
+     "ratio_wp": 0.8954981833368787,
+     "ratio_wp_ci": [
+      0.7792056257359339,
+      1.0310884401579445
+     ],
+     "n_adjacent_matched": 787
+    },
+    "32+": {
+     "proofs": 22,
+     "ratio_wp": 0.8227026134090047,
+     "ratio_wp_ci": [
+      0.7027006212383219,
+      0.9541004081320362
+     ],
+     "n_adjacent_matched": 408
+    }
+   },
+   "standardised": {
+    "ratio": 0.6879092656948322,
+    "ratio_ci": [
+     0.6463522200700687,
+     0.7289007546935061
+    ],
+    "prevalence": 0.4891557117412862,
+    "prevalence_ci": [
+     0.44687193871632613,
+     0.5337344263788576
+    ]
+   }
+  },
+  "euler": {
+   "project": "euler",
+   "name": "Euler",
+   "authorship": "AI",
+   "nested_share_of_steps": 0.17619825708061002,
+   "labels": {
+    "steps": 3626,
+    "steps_labelled_by_both": 3525,
+    "consensus_steps": 2078,
+    "consensus_share_of_both": 0.5895035460992908
+   },
+   "labels_all_lengths": {
+    "steps": 6050,
+    "steps_labelled_by_both": 5949,
+    "consensus_steps": 3365,
+    "consensus_share_of_both": 0.5656412842494537
+   },
+   "main": {
+    "proofs": 205,
+    "labelled_steps": 2072,
+    "moves": 1867,
+    "switches": 333,
+    "median_labelled_length": 8.0,
+    "median_tactics": 12.0,
+    "switch_rate": 0.18957991216821915,
+    "switch_rate_ci": [
+     0.15797801244783963,
+     0.22385958251354474
+    ],
+    "shuffle_rate": 0.2722687314553378,
+    "shuffle_rate_ci": [
+     0.23499212301119485,
+     0.31244775305228817
+    ],
+    "ratio": 0.6962970413637722,
+    "ratio_ci": [
+     0.6346240162092415,
+     0.7596901533293683
+    ],
+    "prevalence": 0.5463414634146342,
+    "prevalence_ci": [
+     0.47796306126734006,
+     0.61301504289731
+    ],
+    "tactic_proofs": 238,
+    "detours": {
+     "switches": 333,
+     "observed": {
+      "detour": 0.5495495495495496,
+      "immediate_return": 0.24024024024024024,
+      "later_return": 0.30930930930930933,
+      "lasting_move": 0.45045045045045046
+     },
+     "ci95": {
+      "detour": [
+       0.48866784914115013,
+       0.6010380635253255
+      ],
+      "immediate_return": [
+       0.18338956170703577,
+       0.2904156421964641
+      ],
+      "lasting_move": [
+       0.39896193647467454,
+       0.5113321508588499
+      ]
+     },
+     "shuffle": {
+      "detour": 0.7205438510956508,
+      "immediate_return": 0.39387295857439414,
+      "later_return": 0.3266708925212568,
+      "lasting_move": 0.279456148904349
+     },
+     "switching_proofs": 112,
+     "switching_proofs_end_elsewhere": 0.7053571428571429
+    }
+   },
+   "all_lengths": {
+    "proofs": 585,
+    "labelled_steps": 3265,
+    "moves": 2680,
+    "switches": 464,
+    "median_labelled_length": 4.0,
+    "median_tactics": 6.0,
+    "switch_rate": 0.17842828830966084,
+    "switch_rate_ci": [
+     0.15490914494679134,
+     0.2032228082852291
+    ],
+    "shuffle_rate": 0.2162406909983907,
+    "shuffle_rate_ci": [
+     0.1921939334315637,
+     0.24342554683369938
+    ],
+    "ratio": 0.8251374312847934,
+    "ratio_ci": [
+     0.7828505596241864,
+     0.8664755176722421
+    ],
+    "prevalence": 0.3606837606837607,
+    "prevalence_ci": [
+     0.3227964186761601,
+     0.40038883341245174
+    ],
+    "detours": {
+     "switches": 464,
+     "observed": {
+      "detour": 0.44396551724137934,
+      "immediate_return": 0.21551724137931033,
+      "later_return": 0.22844827586206898,
+      "lasting_move": 0.5560344827586207
+     },
+     "ci95": {
+      "detour": [
+       0.38630152953886393,
+       0.49618464099179244
+      ],
+      "immediate_return": [
+       0.17370459197702484,
+       0.2561527507641011
+      ],
+      "lasting_move": [
+       0.5038153590082075,
+       0.613698470461136
+      ]
+     },
+     "shuffle": {
+      "detour": 0.6231944380410195,
+      "immediate_return": 0.3551673799015017,
+      "later_return": 0.2680270581395177,
+      "lasting_move": 0.3768055619589806
+     },
+     "switching_proofs": 211,
+     "switching_proofs_end_elsewhere": 0.7488151658767772
+    }
+   },
+   "variants": {
+    "haiku": {
+     "proofs": 238,
+     "labelled_steps": 3525,
+     "moves": 3287,
+     "switches": 868,
+     "median_labelled_length": 11.0,
+     "median_tactics": 11.0,
+     "switch_rate": 0.2708781479363912,
+     "switch_rate_ci": [
+      0.24438756634400782,
+      0.2988465098716821
+     ],
+     "shuffle_rate": 0.41930963185217496,
+     "shuffle_rate_ci": [
+      0.3871368799921385,
+      0.451150369422402
+     ],
+     "ratio": 0.6460098394111958,
+     "ratio_ci": [
+      0.6080277046867324,
+      0.6841533112836723
+     ],
+     "prevalence": 0.819327731092437,
+     "prevalence_ci": [
+      0.7655003281983593,
+      0.8630106008338988
+     ]
+    },
+    "sonnet": {
+     "proofs": 238,
+     "labelled_steps": 3526,
+     "moves": 3288,
+     "switches": 899,
+     "median_labelled_length": 11.0,
+     "median_tactics": 11.0,
+     "switch_rate": 0.27955854616694514,
+     "switch_rate_ci": [
+      0.2541005315621307,
+      0.3073590570467238
+     ],
+     "shuffle_rate": 0.4054923177409712,
+     "shuffle_rate_ci": [
+      0.37411714097293586,
+      0.43842123810741807
+     ],
+     "ratio": 0.6894299446272798,
+     "ratio_ci": [
+      0.6567031690384879,
+      0.7291972282275989
+     ],
+     "prevalence": 0.8025210084033614,
+     "prevalence_ci": [
+      0.7473129652416332,
+      0.8481184412099799
+     ]
+    },
+    "nested_kept": {
+     "proofs": 254,
+     "labelled_steps": 2303,
+     "moves": 2049,
+     "switches": 361,
+     "median_labelled_length": 7.0,
+     "median_tactics": 13.0,
+     "switch_rate": 0.18647197635623988,
+     "switch_rate_ci": [
+      0.15758369398360353,
+      0.21667727389494154
+     ],
+     "shuffle_rate": 0.26475757197510863,
+     "shuffle_rate_ci": [
+      0.22992644263009615,
+      0.30094919502352857
+     ],
+     "ratio": 0.7043121560797936,
+     "ratio_ci": [
+      0.651740233829308,
+      0.7617648051030429
+     ],
+     "prevalence": 0.5196850393700787,
+     "prevalence_ci": [
+      0.45840860381446846,
+      0.58037491860038
+     ]
+    }
+   },
+   "bins": {
+    "1-7": {
+     "proofs": 380,
+     "labelled_steps": 1193,
+     "moves": 813,
+     "switches": 131,
+     "median_labelled_length": 3.0,
+     "median_tactics": 4.0,
+     "switch_rate": 0.17241228070175438,
+     "switch_rate_ci": [
+      0.140125,
+      0.2068662280701754
+     ],
+     "shuffle_rate": 0.18601503759398497,
+     "shuffle_rate_ci": [
+      0.15368327067669174,
+      0.22019768170426066
+     ],
+     "ratio": 0.9268728105631905,
+     "ratio_ci": [
+      0.8775112998134034,
+      0.9841310499609678
+     ],
+     "prevalence": 0.26052631578947366,
+     "prevalence_ci": [
+      0.2189480117972613,
+      0.3068978920547143
+     ]
+    },
+    "8-11": {
+     "proofs": 98,
+     "labelled_steps": 588,
+     "moves": 490,
+     "switches": 86,
+     "median_labelled_length": 6.0,
+     "median_tactics": 9.0,
+     "switch_rate": 0.19529073534175573,
+     "switch_rate_ci": [
+      0.14316417638483966,
+      0.2527313127632005
+     ],
+     "shuffle_rate": 0.25144962747003563,
+     "shuffle_rate_ci": [
+      0.19758260447035958,
+      0.31389131843213475
+     ],
+     "ratio": 0.7766594737350638,
+     "ratio_ci": [
+      0.6785284722294589,
+      0.8652097612726364
+     ],
+     "prevalence": 0.45918367346938777,
+     "prevalence_ci": [
+      0.36392694501795014,
+      0.5575195848346455
+     ]
+    },
+    "12-15": {
+     "proofs": 42,
+     "labelled_steps": 367,
+     "moves": 325,
+     "switches": 61,
+     "median_labelled_length": 9.0,
+     "median_tactics": 13.0,
+     "switch_rate": 0.17847800347800347,
+     "switch_rate_ci": [
+      0.12201022192093622,
+      0.23565594788809074
+     ],
+     "shuffle_rate": 0.28602971102971103,
+     "shuffle_rate_ci": [
+      0.20384979438550868,
+      0.36130950398807543
+     ],
+     "ratio": 0.6239841407925075,
+     "ratio_ci": [
+      0.5367100591780589,
+      0.7244434087031719
+     ],
+     "prevalence": 0.5476190476190477,
+     "prevalence_ci": [
+      0.39949118924719623,
+      0.6877660686502409
+     ]
+    },
+    "16-31": {
+     "proofs": 47,
+     "labelled_steps": 659,
+     "moves": 612,
+     "switches": 110,
+     "median_labelled_length": 14.0,
+     "median_tactics": 21.0,
+     "switch_rate": 0.19970008984827994,
+     "switch_rate_ci": [
+      0.14150874581731734,
+      0.26205192446643516
+     ],
+     "shuffle_rate": 0.2933316743638857,
+     "shuffle_rate_ci": [
+      0.22079635396296954,
+      0.36002197754941456
+     ],
+     "ratio": 0.6807996111614824,
+     "ratio_ci": [
+      0.5644721570357822,
+      0.8119849980131723
+     ],
+     "prevalence": 0.6595744680851063,
+     "prevalence_ci": [
+      0.5167092444816402,
+      0.7783255623483881
+     ]
+    },
+    "32+": {
+     "proofs": 18,
+     "labelled_steps": 458,
+     "moves": 440,
+     "switches": 76,
+     "median_labelled_length": 24.5,
+     "median_tactics": 39.0,
+     "switch_rate": 0.15796719789153107,
+     "switch_rate_ci": [
+      0.09522509567758956,
+      0.22634442849517764
+     ],
+     "shuffle_rate": 0.2985105498850149,
+     "shuffle_rate_ci": [
+      0.1954051153630896,
+      0.3975490642988091
+     ],
+     "ratio": 0.5291846400483313,
+     "ratio_ci": [
+      0.40136129549842997,
+      0.6531200682057142
+     ],
+     "prevalence": 0.7222222222222222,
+     "prevalence_ci": [
+      0.4912734325899035,
+      0.8750024669953034
+     ]
+    }
+   },
+   "rho_wp": {
+    "proofs_2plus": 205,
+    "subsampled": false,
+    "steps": 3288,
+    "proofs": 205,
+    "pairs": 11067,
+    "n_boot": 1000,
+    "headline": {
+     "ratio_wp": 0.8438095228127387,
+     "ratio_wp_ci": [
+      0.7079948177289144,
+      0.988253995764217
+     ],
+     "ratio_pooled": 0.8432674205366167,
+     "n_adjacent_matched": 804,
+     "coverage": 0.4306373861810391,
+     "n_proofs_matched": 140,
+     "adjacent_rate": 0.1853233830845771,
+     "far_rate_matched": 0.21962703438902142,
+     "mh_z": -2.1378425724201007,
+     "mh_p_one_sided": 0.01626476122771355
+    },
+    "all3": {
+     "ratio_wp": 0.8488026289732032,
+     "ratio_wp_ci": [
+      0.7375953844636066,
+      0.9668959626249943
+     ],
+     "ratio_pooled": 0.936366786559917,
+     "n_adjacent_matched": 727,
+     "coverage": 0.3893947509373326,
+     "n_proofs_matched": 140,
+     "adjacent_rate": 0.22145804676753783,
+     "far_rate_matched": 0.26090641005133985,
+     "mh_z": -2.122268534454638,
+     "mh_p_one_sided": 0.016907597111727773
+    }
+   },
+   "rho_wp_all_lengths": {
+    "proofs_2plus": 585,
+    "subsampled": false,
+    "steps": 4883,
+    "proofs": 585,
+    "pairs": 12689,
+    "n_boot": 1000,
+    "headline": {
+     "ratio_wp": 0.8327684392560769,
+     "ratio_wp_ci": [
+      0.6999273978420186,
+      0.9793673348376019
+     ],
+     "ratio_pooled": 0.8319931593447638,
+     "n_adjacent_matched": 893,
+     "coverage": 0.3332089552238806,
+     "n_proofs_matched": 193,
+     "adjacent_rate": 0.18477043673012317,
+     "far_rate_matched": 0.22187492707478332,
+     "mh_z": -1.9804084527385235,
+     "mh_p_one_sided": 0.023828825460981338
+    },
+    "all3": {
+     "ratio_wp": 0.8816214227251643,
+     "ratio_wp_ci": [
+      0.7609070931215948,
+      1.0252411938526305
+     ],
+     "ratio_pooled": 0.9031149498802582,
+     "n_adjacent_matched": 793,
+     "coverage": 0.2958955223880597,
+     "n_proofs_matched": 191,
+     "adjacent_rate": 0.21941992433795712,
+     "far_rate_matched": 0.24888225113644824,
+     "mh_z": -1.5822300431543175,
+     "mh_p_one_sided": 0.05679853213493561
+    }
+   },
+   "rho_wp_bins": {
+    "1-7": {
+     "proofs": 380,
+     "ratio_wp": 0.8461538461538461,
+     "ratio_wp_ci": [
+      0.47619047619047616,
+      1.5
+     ],
+     "n_adjacent_matched": 69
+    },
+    "8-11": {
+     "proofs": 98,
+     "ratio_wp": 0.5869565217391304,
+     "ratio_wp_ci": [
+      0.34853060671722647,
+      0.84766641484093
+     ],
+     "n_adjacent_matched": 117
+    },
+    "12-15": {
+     "proofs": 42,
+     "ratio_wp": 0.9517148771890561,
+     "ratio_wp_ci": [
+      0.6216283878383367,
+      1.373066297622292
+     ],
+     "n_adjacent_matched": 106
+    },
+    "16-31": {
+     "proofs": 47,
+     "ratio_wp": 0.9325176210025776,
+     "ratio_wp_ci": [
+      0.7269120130851789,
+      1.2158021863586637
+     ],
+     "n_adjacent_matched": 272
+    }
+   },
+   "standardised": {
+    "ratio": 0.6991794796676626,
+    "ratio_ci": [
+     0.6367948297009471,
+     0.7625774872025349
+    ],
+    "prevalence": 0.5453448653710009,
+    "prevalence_ci": [
+     0.47389201792024277,
+     0.6161485677049685
+    ]
+   }
+  }
+ },
+ "bridges": {
+  "pnt": {
+   "moves": 2191,
+   "lasting": 921,
+   "detour": 1270,
+   "expected": [
+    {
+     "pair": "11-30",
+     "why": "number theory and complex analysis (the analytic route to the prime number theorem)",
+     "lasting": 55,
+     "detour": 45,
+     "lasting_share": 0.05971769815418024,
+     "detour_share": 0.03543307086614173,
+     "lasting_rank": 4,
+     "detour_rank": 7,
+     "lasting_lift_vs_mathlib": 9.48213189822027,
+     "pairs_with_lasting": 63,
+     "pairs_with_detour": 49
+    }
+   ],
+   "examples": [
+    {
+     "pair": "26-30",
+     "theorem": "Complex.Hadamard.norm_div_le_half_of_norm_le_of_two_mul_lt",
+     "file": "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorConvergence.lean",
+     "step": 12,
+     "move": "30 -> 26",
+     "tactic": "simp [div_eq_mul_inv]",
+     "cited": [
+      "div_eq_mul_inv"
+     ],
+     "proof_tactics": 9
+    },
+    {
+     "pair": "11-26",
+     "theorem": "BrunTitchmarsh.card_range_filter_prime_isBigO",
+     "file": "PrimeNumberTheoremAnd/BrunTitchmarsh.lean",
+     "step": 2,
+     "move": "11 -> 26",
+     "tactic": "simp only [RCLike.norm_natCast, one_div, Real.norm_eq_abs]",
+     "cited": [
+      "RCLike.norm_natCast",
+      "one_div",
+      "Real.norm_eq_abs"
+     ],
+     "proof_tactics": 8
+    },
+    {
+     "pair": "26-28",
+     "theorem": "Complex.CartanBound.intervalIntegrable_phi_dyadic_small",
+     "file": "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanBound.lean",
+     "step": 9,
+     "move": "26 -> 28",
+     "tactic": "exact phi_le_log_two_on_dyadic_of_le_quarter hA ht",
+     "cited": [
+      "Complex.CartanBound.phi_le_log_two_on_dyadic_of_le_quarter"
+     ],
+     "proof_tactics": 8
+    }
+   ],
+   "top": 8,
+   "area_mix": {
+    "26": 0.41710225416530544,
+    "30": 0.2409343351845802,
+    "11": 0.16383534792551455,
+    "28": 0.07097353805945769,
+    "54": 0.03422084286180987,
+    "40": 0.026380267886311662,
+    "42": 0.012904279647174126,
+    "33": 0.0070238484155504734
+   },
+   "consensus_steps": 12244
+  },
+  "carleson": {
+   "moves": 2500,
+   "lasting": 1059,
+   "detour": 1441,
+   "expected": [
+    {
+     "pair": "28-42",
+     "why": "measure and integration and harmonic analysis",
+     "lasting": 171,
+     "detour": 274,
+     "lasting_share": 0.16147308781869688,
+     "detour_share": 0.19014573213046496,
+     "lasting_rank": 2,
+     "detour_rank": 2,
+     "lasting_lift_vs_mathlib": 73.71246458923513,
+     "pairs_with_lasting": 51,
+     "pairs_with_detour": 46
+    },
+    {
+     "pair": "26-42",
+     "why": "real functions and harmonic analysis",
+     "lasting": 99,
+     "detour": 117,
+     "lasting_share": 0.09348441926345609,
+     "detour_share": 0.08119361554476058,
+     "lasting_rank": 3,
+     "detour_rank": 4,
+     "lasting_lift_vs_mathlib": 56.90084985835694,
+     "pairs_with_lasting": 51,
+     "pairs_with_detour": 46
+    }
+   ],
+   "examples": [
+    {
+     "pair": "26-28",
+     "theorem": "MeasureTheory.IsDoubling.measure_ball_lt_top",
+     "file": "Carleson/ToMathlib/MeasureTheory/Measure/IsDoubling.lean",
+     "step": 8,
+     "move": "26 -> 28",
+     "tactic": "rw [div_mul_cancel\u2080 _ h\u03b5.ne']",
+     "cited": [
+      "div_mul_cancel\u2080"
+     ],
+     "proof_tactics": 8
+    },
+    {
+     "pair": "28-42",
+     "theorem": "Bornology.IsBounded.exists_bound_of_norm_Ks",
+     "file": "Carleson/Psi.lean",
+     "step": 7,
+     "move": "42 -> 28",
+     "tactic": "convert norm_Ks_le_of_dist_le hr\u2080 (h hx) s",
+     "cited": [
+      "_private.Carleson.Psi.0.norm_Ks_le_of_dist_le"
+     ],
+     "proof_tactics": 8
+    },
+    {
+     "pair": "26-42",
+     "theorem": "wiggle_order_11_10",
+     "file": "Carleson/TileStructure.lean",
+     "step": 5,
+     "move": "42 -> 26",
+     "tactic": "apply smul_mono_left",
+     "cited": [
+      "smul_mono_left"
+     ],
+     "proof_tactics": 8
+    }
+   ],
+   "top": 8,
+   "area_mix": {
+    "28": 0.41945983379501384,
+    "26": 0.2615650969529086,
+    "42": 0.11080332409972299,
+    "54": 0.06911357340720221,
+    "06": 0.03054016620498615,
+    "11": 0.028254847645429362,
+    "03": 0.02236842105263158,
+    "46": 0.021814404432132964
+   },
+   "consensus_steps": 14440
+  },
+  "sphere_packing": {
+   "moves": 617,
+   "lasting": 294,
+   "detour": 323,
+   "expected": [
+    {
+     "pair": "42-52",
+     "why": "harmonic analysis and convex and discrete geometry (Fourier side of the linear programming bound)",
+     "lasting": 0,
+     "detour": 0,
+     "lasting_share": 0.0,
+     "detour_share": 0.0,
+     "lasting_rank": 0,
+     "detour_rank": 0,
+     "lasting_lift_vs_mathlib": null,
+     "pairs_with_lasting": 55,
+     "pairs_with_detour": 39
+    },
+    {
+     "pair": "33-52",
+     "why": "special functions and convex and discrete geometry",
+     "lasting": 0,
+     "detour": 0,
+     "lasting_share": 0.0,
+     "detour_share": 0.0,
+     "lasting_rank": 0,
+     "detour_rank": 0,
+     "lasting_lift_vs_mathlib": null,
+     "pairs_with_lasting": 55,
+     "pairs_with_detour": 39
+    },
+    {
+     "pair": "11-52",
+     "why": "number theory (modular forms) and convex and discrete geometry",
+     "lasting": 2,
+     "detour": 6,
+     "lasting_share": 0.006802721088435374,
+     "detour_share": 0.018575851393188854,
+     "lasting_rank": 25,
+     "detour_rank": 13,
+     "lasting_lift_vs_mathlib": 24.843537414965986,
+     "pairs_with_lasting": 55,
+     "pairs_with_detour": 39
+    }
+   ],
+   "examples": [
+    {
+     "pair": "26-30",
+     "theorem": "MagicFunction.a.IntegralEstimates.I\u2081.I\u2081'_bounding_aux_1",
+     "file": "SpherePacking/MagicFunction/a/IntegralEstimates/I1.lean",
+     "step": 2,
+     "move": "30 -> 26",
+     "tactic": "simp only [g, neg_mul, Int.reduceNeg, zpow_neg, norm_neg, norm_mul, norm_I, one_mul, norm_inv, norm_zpow, norm_real, norm_eq_abs, norm_exp, neg_re, mul_re, ofRe...",
+     "cited": [
+      "neg_mul",
+      "zpow_neg",
+      "norm_neg",
+      "norm_mul"
+     ],
+     "proof_tactics": 8
+    },
+    {
+     "pair": "11-30",
+     "theorem": "neg_one_zpow_im_eq_zero",
+     "file": "SpherePacking/ModularForms/JacobiTheta/Basic.lean",
+     "step": 1,
+     "move": "11 -> 30",
+     "tactic": "rcases Int.even_or_odd n with hn | hn",
+     "cited": [
+      "Int.even_or_odd"
+     ],
+     "proof_tactics": 8
+    },
+    {
+     "pair": "26-28",
+     "theorem": "MagicFunction.a.IntegralEstimates.I\u2085.Bound_integrableOn",
+     "file": "SpherePacking/MagicFunction/a/IntegralEstimates/I5.lean",
+     "step": 10,
+     "move": "26 -> 28",
+     "tactic": "simp [abs_div, abs_neg, abs_mul, abs_of_nonneg Real.pi_pos.le, abs_of_nonneg (zero_le_one.trans hs)]",
+     "cited": [
+      "abs_div",
+      "abs_neg",
+      "abs_mul",
+      "abs_of_nonneg"
+     ],
+     "proof_tactics": 8
+    }
+   ],
+   "top": 8,
+   "area_mix": {
+    "30": 0.253901895206243,
+    "11": 0.23216276477146042,
+    "26": 0.16276477146042365,
+    "52": 0.08333333333333333,
+    "28": 0.07915273132664437,
+    "15": 0.0532329988851728,
+    "40": 0.048773690078037904,
+    "42": 0.020066889632107024,
+    "33": 0.004738015607580825
+   },
+   "consensus_steps": 3588
+  },
+  "pfr": {
+   "moves": 1514,
+   "lasting": 642,
+   "detour": 872,
+   "expected": [
+    {
+     "pair": "05-60",
+     "why": "combinatorics and probability (entropy of random variables)",
+     "lasting": 13,
+     "detour": 33,
+     "lasting_share": 0.020249221183800622,
+     "detour_share": 0.03784403669724771,
+     "lasting_rank": 12,
+     "detour_rank": 6,
+     "lasting_lift_vs_mathlib": 73.95015576323988,
+     "pairs_with_lasting": 38,
+     "pairs_with_detour": 31
+    },
+    {
+     "pair": "05-94",
+     "why": "combinatorics and information theory (entropy)",
+     "lasting": 13,
+     "detour": 16,
+     "lasting_share": 0.020249221183800622,
+     "detour_share": 0.01834862385321101,
+     "lasting_rank": 12,
+     "detour_rank": 13,
+     "lasting_lift_vs_mathlib": null,
+     "pairs_with_lasting": 38,
+     "pairs_with_detour": 31
+    }
+   ],
+   "examples": [
+    {
+     "pair": "28-60",
+     "theorem": "ProbabilityTheory.IsUniform.restrict",
+     "file": "PFR/ForMathlib/Uniform.lean",
+     "step": 7,
+     "move": "60 -> 28",
+     "tactic": "simp only [cond, smul_apply, smul_eq_mul]",
+     "cited": [
+      "smul_apply",
+      "smul_eq_mul",
+      "ProbabilityTheory.cond"
+     ],
+     "proof_tactics": 8
+    },
+    {
+     "pair": "28-94",
+     "theorem": "ProbabilityTheory.condEntropy_eq_kernel_entropy",
+     "file": "PFR/ForMathlib/Entropy/Basic.lean",
+     "step": 0,
+     "move": "94 -> 28",
+     "tactic": "rw [condEntropy_def, Kernel.entropy]",
+     "cited": [
+      "ProbabilityTheory.condEntropy_def",
+      "ProbabilityTheory.Kernel.entropy.eq_1",
+      "ProbabilityTheory.Kernel.entropy"
+     ],
+     "proof_tactics": 8
+    },
+    {
+     "pair": "60-94",
+     "theorem": "condRho_prod_le",
+     "file": "PFR/RhoFunctional.lean",
+     "step": 7,
+     "move": "60 -> 94",
+     "tactic": "have h\u03bc : IsProbabilityMeasure (\u03bc[|T \u207b\u00b9' {g}]) := cond_isProbabilityMeasure_of_real hpg",
+     "cited": [
+      "ProbabilityTheory.cond_isProbabilityMeasure_of_real",
+      "MeasureTheory.IsProbabilityMeasure",
+      "ProbabilityTheory.cond",
+      "Set.preimage"
+     ],
+     "proof_tactics": 10
+    }
+   ],
+   "top": 8,
+   "area_mix": {
+    "60": 0.30985196528841247,
+    "28": 0.24842606772162668,
+    "94": 0.22290284158584311,
+    "26": 0.0580228007486813,
+    "05": 0.048323974817083545,
+    "20": 0.04560149736259997,
+    "03": 0.044750723158073845,
+    "15": 0.011060064658839543
+   },
+   "consensus_steps": 5877
+  },
+  "navier_stokes": {
+   "moves": 951,
+   "lasting": 556,
+   "detour": 395,
+   "expected": [
+    {
+     "pair": "35-46",
+     "why": "partial differential equations and functional analysis",
+     "lasting": 7,
+     "detour": 1,
+     "lasting_share": 0.012589928057553957,
+     "detour_share": 0.002531645569620253,
+     "lasting_rank": 11,
+     "detour_rank": 22,
+     "lasting_lift_vs_mathlib": null,
+     "pairs_with_lasting": 64,
+     "pairs_with_detour": 37
+    }
+   ],
+   "examples": [
+    {
+     "pair": "26-35",
+     "theorem": "NavierStokes.ActualMeanStageData.coefficient_vanishes",
+     "file": "NavierStokes/ActualMeanStageData.lean",
+     "step": 7,
+     "move": "35 -> 26",
+     "tactic": "rw [radialSection_slow, radialSection_radius hr] at hb",
+     "cited": [
+      "NavierStokes.ActualMeanStageData.radialSection_slow",
+      "NavierStokes.ActualMeanStageData.radialSection_radius"
+     ],
+     "proof_tactics": 8
+    },
+    {
+     "pair": "26-28",
+     "theorem": "NavierStokes.CorrectionStep.streamPotential_const_mul",
+     "file": "NavierStokes/CorrectionStep.lean",
+     "step": 6,
+     "move": "28 -> 26",
+     "tactic": "rw [TransportPrimitive.compactIntegral_smul]",
+     "cited": [
+      "NavierStokes.TransportPrimitive.compactIntegral_smul"
+     ],
+     "proof_tactics": 8
+    },
+    {
+     "pair": "26-54",
+     "theorem": "NavierStokes.ActivationContinuation.expJet_uniform",
+     "file": "NavierStokes/ActivationContinuation.lean",
+     "step": 1,
+     "move": "54 -> 26",
+     "tactic": "have hc : Continuous (fun q : Metric.closedBall (0 : \u211d \u00d7 \u211d) B \u00d7 (\u211d \u00d7 \u211d) => expJet (q.1.val + q.2)) := expJet_continuous.comp ((continuous_subtype_val.comp conti...",
+     "cited": [
+      "NavierStokes.ActivationContinuation.expJet_continuous",
+      "continuous_subtype_val",
+      "continuous_fst",
+      "continuous_snd"
+     ],
+     "proof_tactics": 8
+    }
+   ],
+   "top": 8,
+   "area_mix": {
+    "26": 0.49496352900312607,
+    "35": 0.3053143452587704,
+    "28": 0.050364709968739145,
+    "54": 0.03241866388792405,
+    "76": 0.03172397823318282,
+    "46": 0.017482922310987612,
+    "30": 0.01088340859094593,
+    "42": 0.010536065763575315
+   },
+   "consensus_steps": 8637
+  },
+  "euler": {
+   "moves": 464,
+   "lasting": 258,
+   "detour": 206,
+   "expected": [
+    {
+     "pair": "35-46",
+     "why": "partial differential equations and functional analysis",
+     "lasting": 16,
+     "detour": 12,
+     "lasting_share": 0.06201550387596899,
+     "detour_share": 0.05825242718446602,
+     "lasting_rank": 6,
+     "detour_rank": 6,
+     "lasting_lift_vs_mathlib": null,
+     "pairs_with_lasting": 43,
+     "pairs_with_detour": 26
+    }
+   ],
+   "examples": [
+    {
+     "pair": "26-35",
+     "theorem": "EulerPacketInitial.high_scaled_support",
+     "file": "Euler/PacketInitialSupport.lean",
+     "step": 3,
+     "move": "35 -> 26",
+     "tactic": "apply high_zero_outside G t \u03ba t x _ (k*inner \u211d m x)",
+     "cited": [
+      "EulerPacketInitial.high_zero_outside",
+      "Inner.inner",
+      "Real"
+     ],
+     "proof_tactics": 8
+    },
+    {
+     "pair": "28-46",
+     "theorem": "EulerLpOperatorField.supported_quadratic_upper",
+     "file": "Euler/LpOperatorFieldPath.lean",
+     "step": 3,
+     "move": "28 -> 46",
+     "tactic": "filter_upwards [full_ae \u03bc A (u : Lp E 2 \u03bc), (mem_supportedSpace_ae \u03bc S hS (u : Lp E 2 \u03bc)).1 u.property] with x hx hu",
+     "cited": [
+      "Filter.mp_mem",
+      "EulerLpSupportedSubspace.mem_supportedSpace_ae",
+      "EulerLpOperatorField.full_ae",
+      "Set.mem_ofPred_eq"
+     ],
+     "proof_tactics": 8
+    },
+    {
+     "pair": "26-46",
+     "theorem": "EulerSpatialCutoffs.tensorCutoff_gevrey",
+     "file": "Euler/EulerProof.lean",
+     "step": 3,
+     "move": "46 -> 26",
+     "tactic": "simpa [Real.norm_eq_abs, abs_of_nonneg ha] using mul_le_mul_of_nonneg_left (PiLp.norm_apply_le y i) ha",
+     "cited": [
+      "Real.norm_eq_abs",
+      "abs_of_nonneg",
+      "mul_le_mul_of_nonneg_left",
+      "PiLp.norm_apply_le"
+     ],
+     "proof_tactics": 8
+    }
+   ],
+   "top": 8,
+   "area_mix": {
+    "26": 0.4261515601783061,
+    "46": 0.17028231797919763,
+    "35": 0.17028231797919763,
+    "28": 0.0736998514115899,
+    "34": 0.04487369985141159,
+    "15": 0.025557206537890044,
+    "47": 0.0237741456166419,
+    "11": 0.01575037147102526
+   },
+   "consensus_steps": 3365
+  }
+ }
+}
