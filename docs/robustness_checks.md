@@ -8,6 +8,7 @@ Four scripts re-analyse labels that already exist. None of them calls an API or 
 | `python -m markov_lean.reviewer_checks` | `results/robustness/reviewer/` | reviewer-bank questions A1-A2, B1-B4, C7, D5, D9 and twelve-question #5 (prevalence, clustered intervals, a judge-free label, dropped steps, matched vs dropped pairs, cut and sampled steps) | the pilot files and `data/leandojo/` |
 | `python -m markov_lean.case_checks --root <case-labels>` | `results/robustness/case/` | case-study ratios per judge, AI minus human with each project left out, and RH analysed vs missing proofs | branch `case-labels` (data only) |
 | `python -m markov_lean.judge_checks` | `results/robustness/judge/` | every judge on the gold set before selection (C3-C5), and the shuffled-order control in the headline metric (D3) | `results/gold/` and `results/context_control/claude/` from branch `mac-results`, plus the pilot files |
+| `python -m markov_lean.area_dynamics` | `results/robustness/area_dynamics/` | how proofs move: detours that return against lasting moves, dwell and return hazards, whether a first-order area chain fits (Chapman-Kolmogorov), direction of moves between area pairs, tactics at switches, and offline next-area prediction (grouped by Mathlib file) | `data/pilot3/{judge_labels,sample_steps}.parquet` |
 
 Commands used for the committed outputs (2,000 bootstrap resamples, 1,000 per specification, seed 0):
 
@@ -19,6 +20,8 @@ python -m markov_lean.reviewer_checks --labels data/pilot3/judge_labels.parquet 
 python -m markov_lean.case_checks --root <checkout of case-labels> --out results/robustness/case
 python -m markov_lean.judge_checks --gold-labels results/gold --gold data/gold/msc_gold.csv \
     --control results/context_control/claude/labels.parquet --out results/robustness/judge
+python -m markov_lean.area_dynamics --labels data/pilot3/judge_labels.parquet \
+    --steps data/pilot3/sample_steps.parquet --out results/robustness/area_dynamics
 ```
 
 ## Summary
