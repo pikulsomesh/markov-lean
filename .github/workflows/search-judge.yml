@@ -31,12 +31,12 @@ env:
 jobs:
   label:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       max-parallel: 3
       matrix:
-        model: ["nvidia/nemotron-3.5-super-vl-120b-a12b", "stepfun-ai/step-5-preview", "z-ai/glm-5.3-flash"]
+        model: ["stepfun-ai/step-5-preview", "z-ai/glm-5.3-flash"]
     env:
       MODEL: ${{ matrix.model }}
     steps:
@@ -57,7 +57,7 @@ jobs:
       - name: Label
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-        timeout-minutes: 90
+        timeout-minutes: 220
         run: |
           python -m markov_lean.nim_judge label --steps "$STEPS" --stratify-by none --all --prompt v1 --seed 0 \
             --model "$MODEL" --rpm 12 --workers 6 --timeout 300 --out "out/$SLUG" || echo "::warning ::label stopped early"
