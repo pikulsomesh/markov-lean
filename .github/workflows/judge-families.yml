@@ -1,0 +1,161 @@
+# Free NVIDIA-hosted judges on the gold step tables (judge-family comparison, appendix).
+# Settings: configs/judge_families_run.yaml. Runs when a pull request changes that file, or by hand.
+# Each model is its own job; labels are saved to the results branch the config names, under
+# results/judge_families/<set>/<model slug>/, and a rerun resumes from there. Needs the repository
+# secret NVIDIA_API_KEY; without it the label jobs stop at once and say so. No paid API is called.
+name: Judge families
+
+on:
+  pull_request:
+    paths:
+      - configs/judge_families_run.yaml
+      - .github/workflows/judge-families.yml
+  workflow_dispatch:
+
+concurrency:
+  group: judge-families-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      branch: ${{ steps.m.outputs.branch }}
+      n_models: ${{ steps.m.outputs.n_models }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - id: m
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, re, yaml
+          c = yaml.safe_load(open("configs/judge_families_run.yaml"))
+          b = c["results_branch"]
+          assert re.fullmatch(r"[A-Za-z0-9._/-]+", b) and b != "main", b
+          inc = []
+          for m in c.get("models") or []:
+              assert re.fullmatch(r"[A-Za-z0-9._/:-]+", m["model"]), m
+              for s in m["sets"]:
+                  assert re.fullmatch(r"[a-z_]+", s), s
+              inc.append({"model": m["model"], "sets": " ".join(m["sets"]), "rpm": float(m.get("rpm", 8))})
+          print("matrix=" + json.dumps({"include": inc}))
+          print("branch=" + b)
+          print(f"n_models={len(inc)}")
+          PY
+      - name: Model list
+        if: always()
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          [ -n "$NVIDIA_API_KEY" ] || { echo "::error ::the repository secret NVIDIA_API_KEY is not set; nothing sent"; exit 1; }
+          python -m markov_lean.nim_judge models > models.txt || true
+          { echo '```'; cat models.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: models
+          path: models.txt
+
+  label:
+    needs: plan
+    if: needs.plan.outputs.n_models != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      MODEL: ${{ matrix.model }}
+      SETS: ${{ matrix.sets }}
+      RPM: ${{ matrix.rpm }}
+      BRANCH: ${{ needs.plan.outputs.branch }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Earlier progress from the results branch
+        run: |
+          SLUG=$(python -c "from markov_lean.nim_judge import slug; import os; print(slug(os.environ['MODEL']))")
+          echo "SLUG=$SLUG" >> "$GITHUB_ENV"
+          mkdir -p out
+          if git fetch --depth 1 origin "$BRANCH" 2>/dev/null; then
+            for s in $SETS; do
+              d="results/judge_families/$s/$SLUG"
+              git archive FETCH_HEAD "$d" 2>/dev/null | tar -x -C out 2>/dev/null || true
+            done
+          fi
+          find out -type f | head -20
+      - name: Label
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          [ -n "$NVIDIA_API_KEY" ] || { echo "::error ::the repository secret NVIDIA_API_KEY is not set; nothing sent"; exit 1; }
+          MIN=$(python -c "import yaml; print(yaml.safe_load(open('configs/judge_families_run.yaml')).get('minutes', 320))")
+          W=$(python -c "import yaml; print(yaml.safe_load(open('configs/judge_families_run.yaml')).get('workers', 6))")
+          if ! python -m markov_lean.nim_judge check --model "$MODEL" --steps data/judge_families/gold_strict_steps.parquet; then
+            echo "::warning ::$MODEL is not served or not answering; skipped"
+            mkdir -p "out/results/judge_families/skipped"; echo "$MODEL" > "out/results/judge_families/skipped/$SLUG.txt"
+            exit 0
+          fi
+          start=$(date +%s)
+          for s in $SETS; do
+            left=$(( MIN * 60 - ($(date +%s) - start) ))
+            [ "$left" -gt 120 ] || { echo "out of time before $s"; break; }
+            o="out/results/judge_families/$s/$SLUG"
+            for pass in 1 2; do
+              timeout --signal=INT "$left" python -m markov_lean.nim_judge label --steps "data/judge_families/${s}_steps.parquet" \
+                --all --stratify-by none --model "$MODEL" --out "$o" --rpm "$RPM" --workers "$W" --retry-failed || true
+              python -m markov_lean.nim_judge status --out "$o" --check && break
+              left=$(( MIN * 60 - ($(date +%s) - start) )); [ "$left" -gt 120 ] || break
+            done
+            python -m markov_lean.nim_judge export --out "$o" || true
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: labels-${{ env.SLUG }}
+          path: out/results
+          if-no-files-found: ignore
+
+  save:
+    needs: [plan, label]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BRANCH: ${{ needs.plan.outputs.branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/art
+      - name: Commit to the results branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth 1 origin "$BRANCH" 2>/dev/null; then git checkout -B "$BRANCH" FETCH_HEAD; else git checkout --orphan "$BRANCH"; git rm -rq --cached . ; rm -rf ./* .github; fi
+          mkdir -p results/judge_families
+          A="$RUNNER_TEMP/art"
+          [ -f "$A/models/models.txt" ] && cp "$A/models/models.txt" results/judge_families/models.txt
+          for d in "$A"/labels-*; do [ -d "$d" ] && cp -r "$d"/. results/; done
+          git add results/judge_families
+          git commit -qm "judge families: labels from run ${{ github.run_id }}" || { echo "nothing new"; exit 0; }
+          git push origin "HEAD:$BRANCH"

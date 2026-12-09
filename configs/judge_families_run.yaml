@@ -1,0 +1,32 @@
+# Settings for .github/workflows/judge-families.yml (a free NVIDIA-hosted run, no paid API).
+# Each model labels the step tables named in its `sets`; labels go to `results_branch` under
+# results/judge_families/<set>/<model slug>/. A rerun of the workflow resumes from what that branch holds.
+#
+# Sets (data/judge_families/, built by `python -m markov_lean.judge_families steps`):
+#   gold_strict       the 546 strict gold problems (statement only, one label per problem)
+#   gold_strict_rest  the 370 of them that the earlier NVIDIA-hosted judges have not labelled
+#                     (they already labelled the other 176, results/gold/nim on the mac-results branch)
+#   expert            the 150 pilot proofs holding the 303 expert-labelled steps (all their steps)
+#
+# rpm is each model's share of the key's limit (about 40 requests a minute per key, shared with the Mac).
+results_branch: claude/judge-families-results
+minutes: 320          # stop labelling after this long so the job can save its progress (hosted jobs end at 6 h)
+workers: 6
+list_models: true     # write the endpoint's model list to the results branch
+# Every model shares one key (about 40 requests a minute, also used by the Mac and other runs); the limiter
+# backs off on HTTP 429, so the shares below add up to a little under the limit.
+models:
+  # judges already in the paper's checks: the rest of the strict gold set, and the expert proofs
+  - {model: nvidia/nemotron-3.5-super-vl-120b-a12b, sets: [gold_strict_rest, expert], rpm: 5}
+  - {model: z-ai/glm-5.3-flash, sets: [gold_strict_rest, expert], rpm: 5}
+  - {model: stepfun-ai/step-5-preview, sets: [gold_strict_rest, expert], rpm: 2}   # the Mac is running Step tonight
+  - {model: mistralai/mistral-large-4-1t-a52b, sets: [gold_strict_rest, expert], rpm: 5}
+  - {model: minimaxai/minimax-m3.1-flash, sets: [gold_strict_rest], rpm: 3}
+  # size within a family: the Nemotron line at three sizes (as Haiku beside Sonnet)
+  - {model: nvidia/nemotron-3-ultra-550b-a55b, sets: [gold_strict, expert], rpm: 4}
+  - {model: nvidia/nemotron-3.5-lightning-30b-a3b, sets: [gold_strict, expert], rpm: 5}
+  # new families (Meta's Llama chat models are not in the key's model list on Dec 8). A model the endpoint lists
+  # but does not serve (Gemma 3 answered 404 before) is skipped and named under skipped/.
+  - {model: moonshotai/kimi-k3.1-pro, sets: [gold_strict, expert], rpm: 4}
+  - {model: google/gemma-3-12b-it, sets: [gold_strict, expert], rpm: 2}
+  - {model: google/gemma-3-4b-it, sets: [gold_strict, expert], rpm: 2}
