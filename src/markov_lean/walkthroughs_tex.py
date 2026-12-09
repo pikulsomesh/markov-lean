@@ -219,7 +219,7 @@ def case_tex(case: dict) -> str:
 
 def stats_table(built: dict) -> str:
     lines = [r"\begin{table}[h]", r"\centering", r"\small",
-             r"\caption{Case-study switch rates with the judge used for the walkthroughs. The raw ratio $\\rho$ is the mean "
+             r"\caption{Case-study switch rates with the judge used for the walkthroughs. The raw ratio $\rho$ is the mean "
              r"switch rate over the mean within-proof shuffled rate, with a 95\% bootstrap interval over proofs; "
              r"returns are the share of switches that go straight back to the area they left, observed and in "
              r"shuffled proofs.}",

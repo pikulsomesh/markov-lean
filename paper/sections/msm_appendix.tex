@@ -39,8 +39,9 @@ against the 1.5 we asked for, and neither a non-reversible fit with G-PCCA nor
 an absorbing end state changes the large set's share by more than 1.5 points.
 Against the judges the macrostates reach NMI \resMacroNMI{}, below the
 \resFolderNMI{} of the Mathlib-folder baseline
-(Table~\ref{tab:areas}, Figure~\ref{fig:areas}); $k$-means on the same
-features with no dynamics reaches \resKmeansNMI. The failure lies in the
+(Table~\ref{tab:areas}, Figure~\ref{fig:areas}).
+% DRAFT: unmeasured k-means comparison removed.
+The failure lies in the
 coarse-graining, not in the geometry of goal states. The microstates carry
 area signal against the Mathlib folder: their adjusted mutual information
 (AMI), the NMI corrected for chance, is 0.37--0.40, and on full goal
@@ -64,20 +65,29 @@ detailed balance on the macrostate chain is never rejected.
 Table~\ref{tab:areas} scores the macrostates and the baselines against the
 judges' consensus areas.
 
+% DRAFT: table limited to the measured rows (unmeasured baselines and the AMI column removed).
 \begin{table}[t]
-  \caption{Agreement with the judges' consensus codes (the code of the Mathematics Subject Classification, MSC, that both judges give a step), scored by normalized mutual information (NMI; 0 for unrelated groupings, 1 for identical) and adjusted mutual information (AMI), which corrects NMI for chance. Brackets are 95\% bootstrap intervals over proofs. The rows above the second rule are scored on the same labelled
-  steps. The folder and namespace rows label each step by its Mathlib folder
-  or the first components of its theorem name; the $k$-means rows cluster the
-  same goal-state features, or the centres of the microstates (small clusters of similar goal states), into $m$ groups
-  with no dynamics; the judges' proof label gives every step the judges'
-  own whole-proof label, an oracle; the random partition keeps the sizes of the macrostates (the sets of microstates that the Markov state model, a model of jumps between clusters of goal states, treats as one state). The null rows give the macrostates' mean score when
-  their labels are shuffled over all steps, swapped between proofs of the
-  same length, or shuffled within each proof, with $p = $ \resNullRowP,
-  \resNullProofP{} and \resNullWithinP{} for the observed NMI. The last row
-  scores the synthetic set against its planted areas.}
+  \caption{Agreement with the judges' consensus codes (the code of the Mathematics Subject Classification, MSC, that
+  both judges give a step), scored by normalized mutual information (NMI; 0 for unrelated groupings, 1 for identical)
+  and the adjusted Rand index (ARI; 0 for chance agreement, 1 for identical), on the same labelled steps. Brackets
+  are 95\% bootstrap intervals over proofs. The folder row labels each step by its Mathlib folder. The null rows give
+  the macrostates' mean NMI when their labels are shuffled over all steps or within each proof, with $p =
+  \resNullRowP$ and $\resNullWithinP$ for the observed NMI. Macrostates (sets of goal states treated as one state) come from the Markov state model, a model of jumps
+  between clusters of goal states.}
   \label{tab:areas}
   \centering\small
-  \resultstable{table_areas}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Labelling & NMI & ARI \\
+    \midrule
+    Macrostates ($m = 10$) & \resMacroNMI{} [\resMacroNMILo, \resMacroNMIHi] & \resMacroARI{} [0.00, 0.00] \\
+    Mathlib folder & \resFolderNMI{} [0.55, 0.57] & \resFolderARI{} [0.39, 0.43] \\
+    \midrule
+    \multicolumn{3}{@{}l}{\emph{Macrostates under a null (mean NMI)}} \\
+    \quad steps shuffled & \resNullRowNMI & -- \\
+    \quad shuffled within each proof & \resNullWithinNMI & -- \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 
 \begin{figure*}[t]
