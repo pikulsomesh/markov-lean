@@ -12,12 +12,14 @@ to settle a side condition, while 40\% of switches
 are lasting changes of subject (25\% under the stricter definition of Appendix~\ref{app:triggers}).
 % DRAFT: one effect-size headline from the primary estimand; matched and calibrated values no longer mixed.
 With the primary estimand, adjacent steps switch area 10\% less often than equally similar far steps
-($\rho_{\mathrm{wp}} = \resCoherenceWP$), a true effect of 5 to 10\% by simulation
+($\rho_{\mathrm{wp}} = \resCoherenceWP$), a true effect of 5 to 10\% by simulation if judge errors are independent
 (Appendix~\ref{app:confound-calibration}); other matching and calibration choices give 0.83 to 0.94,
 while the raw comparison with a shuffle suggests 29\%. Most of the apparent coherence of a proof is therefore
-% DRAFT: the open context question stated as in Section 4.2.
-the similarity of consecutive goals and each proof's mix of areas, and whether the remaining short-range
-stickiness lives in the proofs or in the judges' reading of whole proofs is open.
+the similarity of consecutive goals and each proof's mix of areas.
+% DRAFT: the order answer is maybe, as in the abstract and Section 4.2 (App. goal_focus, order_sim).
+Is the movement ordered? Maybe: the remaining short-range stickiness sits in moves that keep one goal, and it may
+live in the proofs, in the judges' reading of whole proofs or in errors they repeat over neighbouring steps; a
+relabel with one goal per call can tell these apart.
 
 % DRAFT: like-for-like next-area numbers.
 For machine learning, the next area is predictable
@@ -25,16 +27,12 @@ beyond an area chain only from judge labels of past steps, which were made with 
 against 50\% top-3). A hard filter to
 the step's area costs retrieval recall, because the lemmas a step cites come from
 several areas, and soft area bonuses help little.
-% DRAFT: move bonus tied to plain BM25 and to judged switch timing.
-Favouring lemmas cited after past moves between the same two areas raises plain BM25's recall@100 at switch
-steps by about 5 points, but only with the switch's timing and origin from the judges.
+% DRAFT: move-bonus sentence cut for space (Section 4.4).
 % DRAFT: miniF2F count given with the problems that elaborate.
 Area priors on tactic candidates in best-first search changed at most two of 244
 miniF2F problems, 212 of which elaborate under the prover's Lean version (Appendix~\ref{sec:search}).
 
-% DRAFT: "as much as or more than" changed to "comparable to".
-Research formalizations keep their areas in runs to a degree comparable to Mathlib, and
-more of their proofs touch several areas.
+% DRAFT: research-formalization summary cut for space (Section 4.5 states it).
 
 \paragraph{Limitations.}
 % DRAFT: clock sentence shortened for space.
@@ -45,6 +43,9 @@ A judge labels all
 steps of a proof in one call and gives bookkeeping goals the surrounding
 area. The shuffled-order relabel shows this shapes Haiku's runs and cannot rule out an effect on the consensus as
 large as the order effect (Section~\ref{sec:switches}).
+% DRAFT: persistent-error limitation (App. order_sim).
+Judge errors repeated over a few neighbouring steps, on a few percent of steps, would alone produce the order
+effect (Appendix~\ref{app:order_sim}).
 % DRAFT: name cues and contamination.
 The judge prompt shows the theorem's name, which can encode its area, and
 the judges may have seen Mathlib and the benchmarks in training; both could raise gold accuracy and pull step
@@ -60,5 +61,6 @@ one model family. The matched ratio's stratified permutation test rejects too of
 bootstrap intervals only.
 % DRAFT: premise-area sentence cut for space (it is in Section 4.4).
 % DRAFT: research projects traced with another extractor on their own Lean and Mathlib versions.
-The Mathlib proofs come from LeanDojo's trace of one commit, filtered to 8 or more tactics; the research
-projects were extracted by our own tool on their own Lean and Mathlib versions.
+% DRAFT: shortened by a line for space.
+The Mathlib proofs come from LeanDojo's trace of one commit; the research projects from our own extractor on their
+own Lean and Mathlib versions.

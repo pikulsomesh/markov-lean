@@ -15,9 +15,8 @@ On the \resGoldStrict{} gold problems with one known class they reach \resGoldAc
 \resGoldAccSonnet\% [\resGoldAccSonnetLo, \resGoldAccSonnetHi] exact
 accuracy (\resGoldFamAccHaiku\% and \resGoldFamAccSonnet\% on the
 \resGoldFamily{} problems whose metadata name only a group of neighbouring classes, where any class of the group counts), against \resGoldMajority\% for always answering
-the majority class; on 176 problems balanced across areas they reach 83.0\%
-and 81.8\%
-% DRAFT: Fleiss kappa sentence moved to the appendix pointer for space.
+the majority class
+% DRAFT: Fleiss kappa sentence moved to the appendix pointer for space; balanced-set accuracy cut for space (App. third-judge).
 (other judges: Appendix~\ref{app:third-judge}).
 % DRAFT: third-judge replication of switches added (App. judge-switch-replication).
 Single switches replicate poorly across model families: another family's judge
@@ -29,16 +28,17 @@ seeing each step's goal with the theorem's statement but no judge label.
 The consensus agrees with these labels on 77\% of steps ($\kappa = 0.76$), yet
 the expert gives both sides of only 26\% [9, 43] of 23 sampled judge switches
 different areas.
-% DRAFT: expert-corrected rate kept with its weakness; no longer read as lower than the judges' rate.
-A difference estimator puts the adjacent switch rate, pooled over moves, at 0.046 [0.014, 0.089] against the
-judges' 0.109, but it rests on 23 switch pairs and one discordant pair among 52 stays, so its interval is likely
-too narrow and it does not show that the true rate is lower.
+% DRAFT: exact interval (App. ppi_exact) replaces the bootstrap interval [0.014, 0.089], which under-covers.
+A difference estimator puts the adjacent switch rate, pooled over moves, at 0.046 against the judges' 0.109, but
+it rests on 23 switch pairs and one discordant pair among 52 stays, and its exact 95\% interval, [0.011, 0.122],
+contains the judges' rate (Appendix~\ref{app:ppi_exact}).
 % DRAFT: "upper bound" dropped; the check cannot bound the prevalence.
 The labels took a median 3.3\,s a step and nearly always match
 the statement, so this check lowers our confidence in
 the step-level counts without bounding them (Appendix~\ref{app:expert}).
 
-\subsection{Proofs are area-coherent at fixed goal similarity}
+% DRAFT: heading says the labels, not the proofs, are coherent (order not yet separated from judge errors).
+\subsection{Labels are area-coherent at fixed goal similarity}
 \label{sec:switches}
 % Floats and captions from `markov-lean switches` and `python -m markov_lean.confound`.
 % DRAFT: names the estimand as the primary prevalence.
@@ -86,17 +86,27 @@ and, as a point estimate with cosine cells, in all 17 Mathlib folders with at le
 the goal changes most: for the fifth of adjacent moves whose targets share
 least ($\mathrm{Jaccard}<0.25$) the ratio is 0.94 [0.92, 0.97]
 (Figure~\ref{fig:coherence}A).
+% DRAFT: where the coherence comes from (results/robustness/goal_focus, App. goal_focus).
+It sits in moves where the next step keeps working on the goal the last one produced (calibrated 0.84 [0.77,
+0.91]); the 39\% of moves where the proof turns to another goal, mostly after closing one, carry 53\% of switches
+and show no order effect beyond goal content (calibrated 0.99 [0.95, 1.03]; Appendix~\ref{app:goal_focus}).
 % DRAFT: simulation sentence states the order effect as 5 to 10% fewer adjacent switches.
-A simulation with a known order effect maps the judges' 0.90 to a true effect between 0.90 and 0.95, that is 5
-to 10\% fewer adjacent switches (Appendix~\ref{app:confound-calibration}). Resampling Mathlib files instead
-of proofs gives [0.873, 0.920]; over 5{,}760 analysis specifications the
-median is 0.849 and 99.8\% lie below 1 (Appendix~\ref{app:spec-curve}).
+% DRAFT: simulation result conditioned on independent judge errors; file-resampling and specification-curve sentence cut for space (App. spec-curve).
+With judge errors independent across steps, a simulation with a known order effect maps the judges' 0.90 to a
+true effect between 0.90 and 0.95, that is 5 to 10\% fewer adjacent switches
+(Appendix~\ref{app:confound-calibration}).
 % DRAFT: shuffled-order control stated as inconclusive, the same wording as the Limitations and App. D.2.
 Relabelling 257 proofs with their steps shuffled and positions hidden moves
-the consensus $\rho_{\mathrm{wp}}$ by $-0.028$ [$-0.068$, 0.013] ($+0.023$ [$-0.037$, 0.110] against a fresh
-in-order run), and Haiku's own ratio by $+0.090$ [0.011, 0.175] (Appendix~\ref{app:context-free}). This control
+the consensus $\rho_{\mathrm{wp}}$ by $-0.028$ [$-0.068$, 0.013]
+% DRAFT: comparison with a fresh in-order run cut for space (App. context-free).
+and Haiku's own ratio by $+0.090$ [0.011, 0.175] (Appendix~\ref{app:context-free}). This control
 cannot rule out a context effect as large as the order effect, so the order effect is not yet separated from the
 judges reading the whole proof.
+% DRAFT: persistent-error caveat (results/robustness/order_sim, App. order_sim).
+Nor is it separated from persistent judge errors: in simulation, errors that give one wrong area to runs of 1 to
+4 neighbouring steps, on 0.6\% to 4.1\% of steps, produce the judges' ratio with no order in the proofs, while
+independent errors leave it near 1 (Appendix~\ref{app:order_sim}). A relabel with one goal per call, whose errors
+are independent across steps, can separate the two.
 
 \begin{figure*}[t]
   \centering
@@ -145,19 +155,15 @@ share is 82\% (Figure~\ref{fig:area-moves}D).
 % DRAFT: new comparison with the within-proof shuffle (App. home-nulls).
 Shuffling each proof's own areas, which keeps its mix and removes all order, gives 83\% and matches the observed curve from lag 2 on, so the slow decay reflects each proof's mix of areas; % DRAFT: stay shares labelled as pooled over moves.
 order matters at short range, where 89.1\% of moves, pooled over proofs, stay against 83.4\% under the shuffle.
-% DRAFT: home-and-excursion model demoted to one sentence; details in App. J.
-A home-and-excursion model, a hidden semi-Markov model that gives each proof a hidden home area which it leaves
-on excursions, predicts held-out next areas better than first- and second-order chains, but chains with no home
-that learn each proof's own areas do as well or better (Appendices~\ref{app:home-model} and~\ref{app:home-nulls}),
-so a per-proof mix of areas with short-range stickiness fits as well as a hidden home.
+% DRAFT: home-and-excursion model shortened for space; details in App. J.
+A home-and-excursion model, a hidden semi-Markov model that gives each proof a hidden home area, predicts held-out
+next areas no better than chains with no home that learn each proof's own areas
+(Appendices~\ref{app:home-model} and~\ref{app:home-nulls}).
 Switches come at tactics that close a side
 goal or apply a lemma (\texttt{exact}, \texttt{simpa}, \texttt{linarith},
 \texttt{positivity}) and rarely at setup tactics (\texttt{intro},
 \texttt{constructor}, \texttt{ext}).
-% DRAFT: third directional pair corrected (probability to measure and integration); correction glossed.
-Three area pairs run clearly one way after a false-discovery-rate correction over pairs (Benjamini--Hochberg
-$q < 0.05$): measure theory and functional analysis into real functions, and probability into measure theory
-(Appendix~\ref{app:dynamics}).
+% DRAFT: directional area pairs cut for space (App. dynamics).
 
 \paragraph{The next area is predictable from judged areas.} For a prover, what matters is
 whether the area of the next step can be anticipated.
@@ -172,9 +178,7 @@ step being predicted. Like for like, a next-area tool that pools the home-and-ex
 classifier ranks the destination in its top three for 87\% of switches on judged past areas but 50.0\% [48.8,
 51.2] when it labels past steps itself, below the chain on judged areas, so the per-goal classifier is the
 bottleneck (Appendix~\ref{sec:suggest}).
-Whether a switch comes next is predictable with an area under the receiver operating characteristic curve
-(AUROC), where 0.5 is chance, of 0.77 for a goal-text model and 0.81 for the tool on judged areas
-(Appendices~\ref{app:dynamics} and~\ref{sec:suggest}).
+% DRAFT: switch-timing AUROC sentence cut for space (Apps. dynamics and suggest).
 
 
 \subsection{Cited lemmas mix areas}
@@ -193,9 +197,9 @@ noise of that size alone could put them near 1 (Appendix~\ref{app:context-free})
 What the lemmas show is that a step's goal tends to stay in one area while
 the lemmas it cites come from several. Limiting retrieval to lemmas from the
 goal's own area would exclude a cited lemma on 33.1\% [31.9, 34.4] of steps.
-Part of this is library plumbing, such as casts and algebra maps: without
-those the share is 26.9\% [25.8, 28.1], and without a broad list of such
-lemmas 19.3\% [18.4, 20.3]. Switch steps still cite other areas more often
+% DRAFT: plumbing shares shortened for space (intervals in App. lemma-kinds).
+Without library plumbing, such as casts and algebra maps, it is still 19\% to 27\% by how broadly plumbing is
+defined. Switch steps still cite other areas more often
 than stays do, but
 % DRAFT: destination-lemma share now states its denominator.
 among switches that cite a lemma outside library plumbing, one from the destination
@@ -210,9 +214,8 @@ area keeps only 59.2\% [58.0, 60.4] of cited lemmas and lowers recall@10 by
 4.6 [4.0, 5.4] points. Filtering to the area of the theorem's file costs less
 ($-1.4$ points), and a soft bonus for the step's area helps only on switch
 steps, by 1.5 [0.4, 2.7] points
-% DRAFT: all-step value sourced (retrieval report); the null predicted-next-area bonus added.
-($+0.2$ [$-0.1$, $+0.5$] over all steps), and a bonus for the three predicted next areas changes recall@10 on switch
-steps by $+0.2$ [$-0.6$, $+0.9$] even when tuned on them (Appendix~\ref{app:retrieval}).
+% DRAFT: all-step value and the predicted-next-area bonus cut for space (App. retrieval).
+(Appendix~\ref{app:retrieval}).
 % DRAFT: move bonus tied to plain BM25 and its own evaluation steps.
 Using the area move works better: at the first step after a switch from $A$ to $B$, adding to plain BM25 a
 bonus for lemmas cited after past $A$-to-$B$ moves raises recall@100, the same share for the top 100, from
@@ -265,11 +268,9 @@ the 7{,}578 Mathlib proofs under the same rule, comparable to Mathlib, with its 
 project but sphere packing, the smallest. Research proofs differ in how many areas they touch, not in how
 long they stay: 67\% to 80\% of human-written research proofs and 48\% to
 55\% of AI-written ones switch at least once, against 36\% in Mathlib, and a
-project switches in more proofs than Mathlib in 23 of 24 length bins. Expected
-moves between fields show up as lasting moves: in Carleson's theorem, the
-pairs of harmonic analysis with measure theory and with real functions
-(\msc{42}--\msc{28}, \msc{42}--\msc{26}) rank second and third among its
-lasting moves. In every project, as in Mathlib, detours are rarer than in
+project switches in more proofs than Mathlib in 23 of 24 length bins.
+% DRAFT: Carleson lasting-move example cut for space (App. projects-like).
+In every project, as in Mathlib, detours are rarer than in
 shuffled order (Appendix~\ref{app:projects-like}).
 
 % DRAFT: AI-versus-human comparison cut to one sentence; details in App. Q.

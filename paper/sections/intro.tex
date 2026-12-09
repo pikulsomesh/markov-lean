@@ -74,7 +74,8 @@ further apart in the same proof whose goals are equally similar
   which the next area depends only on the current one, decays to 0.47 at $k = 8$ when simulated with the
   observed proof lengths; a model
   with a home area per proof (Section~\ref{sec:home}) follows the data, but so
-  does shuffling each proof's own steps from $k = 2$ on (Appendix~\ref{app:home-nulls}),
+  % DRAFT: the within-proof shuffle is now drawn in panel D.
+  does shuffling each proof's own areas (grey triangles) from $k = 2$ on (Appendix~\ref{app:home-nulls}),
   so the curve reflects each proof's mix of areas more than its order.
   Intervals and bands are 95\% bootstrap intervals over the
   \resSwitchJudgeProofs{} proofs.}
@@ -91,8 +92,12 @@ $\rho_{\mathrm{wp}}$ near 1, would have answered no.
 % DRAFT: prevalence given as a range; the order effect stated with its size and the open context question.
 The prevalence is \resSwitchJudgeHas\% [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] but runs from 1.8\% to 62\%
 with the label rule and proof length, so we report it as a range. $\rho_{\mathrm{wp}}$ is \resCoherenceWP{}
-[\resCoherenceWPLo, \resCoherenceWPHi], which a simulation maps to an order effect of 5 to 10\%; labellers without
-proof context barely show it, and we cannot yet separate it from the judges reading the whole proof.
+[\resCoherenceWPLo, \resCoherenceWPHi], an order effect of 5 to 10\% by simulation if judge errors are independent,
+% DRAFT: where the effect sits (App. goal_focus) and the persistent-error answer (App. order_sim).
+found mostly where the next step keeps working on the same goal. Judge errors that repeat one wrong area over a
+few neighbouring steps, on a few percent of steps, would produce it with no order in the proofs, so our answer to
+whether the movement is ordered is maybe: we cannot yet separate it from the judges reading the whole proof and
+the persistence of their errors.
 % DRAFT: "home area" claim reframed; a hidden home fits no better than heterogeneity-aware chains.
 Each proof keeps a dominant area, which a first-order area chain cannot reproduce
 but a shuffle of the proof's own steps nearly can (Figure~\ref{fig:area-moves}D).
@@ -105,8 +110,9 @@ Research formalizations keep their areas in runs to a degree comparable to Mathl
 \paragraph{What could make this wrong.}
 % DRAFT: threats shortened; the full list is in the Limitations.
 The answer rests on the judges' labels. A judge reads the whole proof and may
-smooth its labels into runs, and a relabel with the steps shuffled is too small to rule this out
-(Section~\ref{sec:switches}). The gold set checks statements, not steps, and single switches replicate poorly
+% DRAFT: persistent errors named as a threat to the order effect (App. order_sim).
+smooth its labels into runs or repeat an error over neighbouring steps, and a relabel with the steps shuffled is
+too small to rule this out (Section~\ref{sec:switches}). The gold set checks statements, not steps, and single switches replicate poorly
 (Section~\ref{sec:data}), so the prevalence is a range over label choices.
 
 \paragraph{Contributions.}
@@ -119,7 +125,9 @@ smooth its labels into runs, and a relabel with the steps shuffled is too small 
   that single switches replicate poorly.
   % DRAFT: M2 removed from the contributions; the order effect stated as small.
   \item A within-proof, goal-matched switch ratio $\rho_{\mathrm{wp}}$, checked against classifiers that label
-  each goal on its own and by simulation, which shows that the order beyond goal content is small, and a description of detours,
+  each goal on its own and by simulation, which shows that the order beyond goal content is small, sits in moves
+  % DRAFT: contribution states what the order effect is not yet separated from.
+  that keep one goal and is not yet separable from persistent judge errors, and a description of detours,
   lasting moves and a dominant area per proof.
   % DRAFT: provers bullet gives like-for-like numbers.
   \item For provers, like-for-like next-area prediction (87\% top-3 with judge labels of past
