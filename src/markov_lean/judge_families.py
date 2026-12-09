@@ -707,7 +707,8 @@ def figure_switch(sim: pd.DataFrame, stem: Path, judges: list[str]) -> list[Path
     judges = [j for j in judges if j in set(s.judge)]
     models = [("step", "result"), ("proof", "baseline"), ("step, uniform errors", "control")]
     with style.context():
-        fig, ax = plt.subplots(figsize=(style.COLUMN_WIDTH, 0.28 * len(judges) + 1.0), layout="constrained")
+        # full text width and short: the appendix is one column, so the figure prints at this size
+        fig, ax = plt.subplots(figsize=(style.TEXT_WIDTH, 0.23 * len(judges) + 0.75), layout="constrained")
         y0 = np.arange(len(judges))
         for k, (mname, role) in enumerate(models):
             c, mk = style.ROLE[role]
@@ -718,11 +719,11 @@ def figure_switch(sim: pd.DataFrame, stem: Path, judges: list[str]) -> list[Path
                                        "step, uniform errors": "same rate, no structure"}[mname])
         ax.axvline(base, **style.REFERENCE_LINE)
         ax.axvline(1.0, color=style.COLORS["gray_light"], lw=0.6)
-        ax.text(base, -0.75, f"as read\n{base:.2f}", fontsize=6.5, ha="center", va="bottom", color=style.COLORS["gray_dark"])
+        ax.text(base, -0.75, f"  as read {base:.2f}", fontsize=8, ha="left", va="center", color=style.COLORS["gray_dark"])
         ax.set_yticks(y0, [short(j) for j in judges])
         ax.set_xlabel(r"Within-proof matched ratio $\rho_{wp}$")
-        ax.set_ylim(len(judges) - 0.4, -1.4)
-        fig.legend(*ax.get_legend_handles_labels(), frameon=False, fontsize=6.5, loc="outside lower center", ncol=1)
+        ax.set_ylim(len(judges) - 0.5, -1.1)
+        fig.legend(*ax.get_legend_handles_labels(), frameon=False, fontsize=8, loc="outside right upper", ncol=1)
         out = style.save(fig, stem)
         style.check(fig, PREVIEW / Path(stem).name)
         plt.close(fig)
@@ -1024,7 +1025,18 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--expert-items", default=DEFAULT_EXPERT)
     s.add_argument("--pilot-steps", default="data/pilot3/sample_steps.parquet")
     s.add_argument("--out-dir", default="data/judge_families")
+    d = sub.add_parser("redraw", help="redraw the switch figure from <out>/switch_sim.csv and summary.json")
+    d.add_argument("--out", default=DEFAULT_OUT)
+    d.add_argument("--figures", default=DEFAULT_FIGURES)
     a = ap.parse_args(argv)
+    if a.cmd == "redraw":
+        global PREVIEW
+        PREVIEW = Path(a.out) / "preview"
+        judges = json.loads((Path(a.out) / "summary.json").read_text())["sets"]["shared"]["judges"]
+        for p in figure_switch(pd.read_csv(Path(a.out) / "switch_sim.csv"), Path(a.figures) / "judge_families_switch",
+                               judges):
+            print(p)
+        return 0
     if a.cmd == "steps":
         for p in build_steps(a.gold_steps, a.gold_csv, a.done_steps, a.expert_items, a.pilot_steps, a.out_dir):
             print(p)

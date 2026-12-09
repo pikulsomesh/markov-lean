@@ -642,7 +642,8 @@ def fig_coherence_folders(S: dict):
 
     head = _coh_value(S, "matched:consensus")
     fol = sorted(S.get("folders", []), key=lambda r: r["ratio_wp"])
-    fig, ax = plt.subplots(figsize=(style.COLUMN_WIDTH, 3.3), layout="constrained")
+    # full text width and short: the appendix is one column, so the figure prints at this size
+    fig, ax = plt.subplots(figsize=(style.TEXT_WIDTH, 0.135 * len(fol) + 0.75), layout="constrained")
     yc = np.arange(len(fol))[::-1]
     for yy, r in zip(yc, fol):
         sig = (r.get("holm") or 1) < 0.05
@@ -654,13 +655,13 @@ def fig_coherence_folders(S: dict):
     ax.axvline(1.0, **style.REFERENCE_LINE)
     if head:
         ax.axvline(head[0], color=style.HERO, lw=0.8, ls=":", alpha=0.8)
-    ax.set_ylim(-2.4, len(fol) - 0.4)  # two empty rows at the bottom hold the legend
+    ax.set_ylim(-1.4, len(fol) - 0.4)  # an empty row at the bottom holds the legend
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("Matched ratio, cosine cells")
     ax.legend([Line2D([], [], marker="o", ls="", color=style.HERO, ms=4),
                Line2D([], [], marker="o", ls="", color=style.COLORS["gray"], mfc="white", ms=4)],
-              ["Holm p < 0.05", "not significant"], loc="lower left", ncol=1,
+              ["Holm p < 0.05", "not significant"], loc="lower left", ncol=2,
               frameon=False, handletextpad=0.1, borderaxespad=0.2, columnspacing=1.0)
     fig.meta = {"folders": [(r["folder"], r["ratio_wp"], r["ratio_wp_ci"], r.get("holm"), r["n_proofs_matched"])
                             for r in fol], "all_folders_cosine": head}
@@ -841,7 +842,8 @@ def fig_project_gaps(diffs: pd.DataFrame):
     yc = {c: -i for i, c in enumerate(contrasts)}
     nj = max(len(judges), 1)
     offc = {j: (i - (nj - 1) / 2) * 0.2 for i, j in enumerate(judges)}
-    fig, ax = plt.subplots(figsize=(style.COLUMN_WIDTH, 0.75 + 0.5 * len(contrasts)), layout="constrained")
+    # full text width and short: the appendix is one column, so the figure prints at this size
+    fig, ax = plt.subplots(figsize=(style.TEXT_WIDTH, 0.6 + 0.36 * len(contrasts)), layout="constrained")
     for r in diffs.itertuples():
         if r.contrast not in yc:
             continue
@@ -856,9 +858,9 @@ def fig_project_gaps(diffs: pd.DataFrame):
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("Ratio difference, length-adjusted")
-    ax.legend([Line2D([], [], marker=JUDGE_STYLE.get(j, ("k", "o"))[1], color=JUDGE_STYLE.get(j, ("k", "o"))[0],
-                      ls="-", lw=1.0, ms=4.2) for j in judges], judges, loc="lower center", bbox_to_anchor=(0.5, 1.0),
-              ncol=len(judges), frameon=False, handlelength=1.4, columnspacing=1.0, borderaxespad=0.1)
+    fig.legend([Line2D([], [], marker=JUDGE_STYLE.get(j, ("k", "o"))[1], color=JUDGE_STYLE.get(j, ("k", "o"))[0],
+                       ls="-", lw=1.0, ms=4.2) for j in judges], judges, loc="outside right upper", ncol=1,
+               frameon=False, handlelength=1.4, labelspacing=0.3)
     fig.meta = {"diffs": diffs.to_dict("records")}
     return fig
 
