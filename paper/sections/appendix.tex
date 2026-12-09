@@ -1,14 +1,24 @@
+% DRAFT: \FloatBarrier (placeins) before each appendix section keeps its floats inside it.
 \input{sections/appendix_toc}
 \section{Reproducibility}
 \label{app:repro}
 
+% DRAFT: data table limited to measured rows (no placeholder rows).
 \begin{table}[t]
   \caption{Data. Proof counts are after filtering to at least 8 tactics;
   benchmark sets contribute statements only.}
   \label{tab:data}
   \centering\small
   \setlength{\tabcolsep}{5pt}
-  \resultstable{table_data}
+  \begin{tabular}{@{}lrrl@{}}
+    \toprule
+    Source & Proofs & Steps & Use \\
+    \midrule
+    LeanDojo Benchmark 4 & \resNumProofs & \resNumSteps & area labels, transitions \\
+    miniF2F (test) & \resSearchProblemsMiniF & -- & search \\
+    miniF2F, PutnamBench, ProofNet & \resGoldProblems & -- & gold set \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 
 % Moved from the Method section (Dec 9) so the main text stays within 8 pages.
@@ -108,6 +118,7 @@ State after the last shown step:
 \end{verbatim}}
 
 
+\FloatBarrier
 \section{Area switching}
 \label{app:area-chord}
 
@@ -195,27 +206,54 @@ behind Figure~\ref{fig:area-moves}C and D.
 \end{figure*}
 
 
+\FloatBarrier
 \input{sections/confound}
+\FloatBarrier
 \input{sections/review_checks}
+\FloatBarrier
 \input{sections/judges_ai_human}
+\FloatBarrier
 \input{appendix_drafts/judge_switch_replication}
+\FloatBarrier
 \input{appendix_drafts/judge_families}
+\FloatBarrier
 \input{appendix_drafts/goal_constants}
+\FloatBarrier
 \input{sections/expert_appendix}
+\FloatBarrier
 \input{sections/dynamics_appendix}
+\FloatBarrier
+\input{appendix_drafts/home_nulls}
+\FloatBarrier
 \input{appendix_drafts/transition_structure}
+\FloatBarrier
 \input{appendix_drafts/move_triggers}
+\FloatBarrier
 \input{sections/lemma_kinds_appendix}
+\FloatBarrier
 \input{appendix_drafts/lemma_reuse_history}
+\FloatBarrier
 \input{sections/retrieval_appendix}
+\FloatBarrier
 \input{sections/projects}
+\FloatBarrier
 \input{sections/projects_like_appendix}
+\FloatBarrier
 \IfFileExists{sections/case_studies_appendix.tex}{\input{sections/case_studies_appendix}}{}
+\FloatBarrier
 \input{sections/msm_appendix}
+\FloatBarrier
 \input{sections/search_appendix}
+\FloatBarrier
 \input{appendix_drafts/search_paths}
+\FloatBarrier
 \input{sections/suggest_appendix}
+\FloatBarrier
 \input{sections/step_embedding}
+\FloatBarrier
 \input{sections/formal}
+\FloatBarrier
 \input{sections/lean_formal}
+\FloatBarrier
 \input{sections/related_extended}
+\FloatBarrier

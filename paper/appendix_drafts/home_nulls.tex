@@ -1,10 +1,12 @@
 % DRAFT: wording is the author's to rewrite
-% Not included by main.tex. Every number is copied from results/robustness/home_nulls/REPORT.md
-% (src/markov_lean/home_nulls.py), computed from the saved judge labels in data/repro with no API call.
-% To include: \input{appendix_drafts/home_nulls} after Appendix~\ref{app:home-model}.
+% Included by sections/appendix.tex right after sections/dynamics_appendix, as its last subsection
+% (a separate \section would exceed the 26 appendix letters). Every number is copied from
+% results/robustness/home_nulls/REPORT.md (src/markov_lean/home_nulls.py), computed from the saved
+% judge labels in data/repro with no API call.
 % Figure: paper/figures/fig_home_nulls.pdf (a copy of results/robustness/home_nulls/home_nulls.pdf).
 
-\section{Home area or dominant area? Heterogeneity-aware baselines}
+% DRAFT: folded into the dynamics appendix as a subsection.
+\subsection{Home area or dominant area? Heterogeneity-aware baselines}
 \label{app:home-nulls}
 
 \paragraph{Question.} A step's \emph{area} is the two-digit class of the Mathematics Subject Classification
@@ -106,11 +108,12 @@ every statistic. The cache chain switches too often (0.147 switches per move aga
 against 0.891 of moves staying in the same area) and has too few proofs that never switch (0.561 against 0.641); the
 mixture matches the share that never switch (0.640) and the stay rate (0.893) but has too few detours.
 
+% DRAFT: wording aligned with the renamed persistence paragraph.
 \paragraph{Reading.} On these data, the evidence supports ``each proof has its own dominant area, or mix of
 areas'' more than ``each proof keeps a hidden home area it returns to''. Models that learn a proof's area mix, with
 no home state and no dependence on the time spent away, match or improve on M2 in held-out prediction and reproduce
-the detour share that M2 misses. The slow decay of the same-area share, which Appendix~\ref{app:dynamics} read as
-memory, is reproduced by the within-proof shuffle from lag 2 onwards, so it is largely what each proof's own mix of
+the detour share that M2 misses. The slow decay of the same-area share, which Appendix~\ref{app:dynamics} first read
+as dependence on more than the current area, is reproduced by the within-proof shuffle from lag 2 onwards, so it is largely what each proof's own mix of
 areas implies. Order still matters at short range: the observed share of moves that stay in the same area (0.891)
 is well above the shuffle's 0.834, and a first-order chain term is needed to reproduce it. What these models leave
 open is the timing of switches. The dwell hazard, the chance of leaving an area as a function of the time already
@@ -124,8 +127,8 @@ home-and-excursion model as one description of that structure rather than as evi
   \caption{Models that learn each proof's own area mix, with no hidden home area, predict and reproduce Mathlib area
   sequences at least as well as the home-and-excursion model (M2). (A) Held-out log loss of the next area, in nats
   per move (lower is better), with 95\% bootstrap intervals over proofs; folds are grouped by Mathlib file. (B) Share
-  of labelled steps in the same area as the step $k$ labelled steps earlier (the Chapman--Kolmogorov same-area
-  curve): observed with 95\% bootstrap intervals, the within-proof shuffle (each proof's own areas in random order),
+  of labelled steps in the same area as the step $k$ labelled steps earlier (the Chapman--Kolmogorov test checks whether this curve matches the $k$-th power of a chain's transition
+  matrix): observed with 95\% bootstrap intervals, the within-proof shuffle (each proof's own areas in random order),
   the first-order area chain (M0), M2 and the four heterogeneity-aware models, each simulated 20 times with the
   observed proof lengths, first areas and Mathlib folders. (C) Share of switches that are detours (the proof later
   returns to the area it left), share of switches that are immediate returns, and share of proofs that never switch;
