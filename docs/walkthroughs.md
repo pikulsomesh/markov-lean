@@ -98,7 +98,9 @@ no longer selected is ignored; a selected proof without one is listed when the e
 
 ## Paper output
 
-With `--tex DIR` the export also writes `appendix_case_studies.tex` (one section, a subsection per case),
+With `--tex DIR` the export also writes `appendix_case_studies.tex` (one section, a subsection per case; each
+subsection walks through the typical switching proof and lists all five chosen proofs in a table, and
+`--full-tex` walks through all five instead),
 `main_case_studies.tex` (a main-text paragraph that points to it), `case_stats.csv` (every judge's ratio and
 interval per case) and `walkthrough_steps.csv` (every shown step with every judge's label, ready for a strip
 figure). The LaTeX needs `booktabs`, `longtable` and the paper's `\msc` macro, cites the paper's `eq:shuffle-main`, and builds with pdflatex. Step tables are longtables, so a long proof breaks across pages with its header repeated.

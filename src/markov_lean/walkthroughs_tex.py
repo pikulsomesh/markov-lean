@@ -3,8 +3,9 @@
 ``write_tex(built, out_dir)`` takes the per-case dictionaries that ``walkthroughs.build_case`` returns and writes:
 
 * ``appendix_case_studies.tex``: one appendix section with a subsection per case study (ratio and 95% interval,
-  most frequent area pairs, return share, and five walked-through proofs, each with a step table and the notes
-  at its switches);
+  most frequent area pairs, return share, a table of the five chosen proofs, and the walkthrough of one of them,
+  the typical switching proof by default, with a step table and the notes at its switches; ``full=True`` walks
+  through all five);
 * ``main_case_studies.tex``: a short main-text paragraph that points to it;
 * ``case_stats.csv`` and ``walkthrough_steps.csv``: the numbers behind both, ready for a figure.
 
@@ -25,6 +26,8 @@ CASE_ORDER = ["rh", "navier_stokes", "euler", "sphere_packing", "pnt", "carleson
 AUTHORSHIP = {"ai": "AI-written", "human": "human-written", "mixed": "mixed"}
 ROLE_NAME = {"typical": "Typical", "typical_switching": "Typical switching", "long_coherent": "Long, coherent",
              "frequent_switcher": "Frequent switcher", "back_and_forth": "Back and forth"}
+# The proof each case walks through in the paper when not every walkthrough is printed.
+SHOWN_ROLE = "typical_switching"
 # Characters that cases.tex_escape does not know; it would print them as "?".
 _EXTRA = {
     "−": "$-$", "–": "--", "—": "---", "’": "'", "‘": "`", "“": "``", "”": "''", "×": r"$\times$",
@@ -187,7 +190,41 @@ def _pairs_text(case: dict) -> str:
     return ", ".join(bits)
 
 
-def case_tex(case: dict) -> str:
+def shown_walkthroughs(case: dict, full: bool) -> list[dict]:
+    """The walkthroughs printed for a case: all of them, or the one with ``SHOWN_ROLE`` (else the first that
+    switches, else the first)."""
+    ws = case["walkthroughs"]
+    if full or not ws:
+        return list(ws)
+    pick = next((w for w in ws if w["role"] == SHOWN_ROLE), None)
+    pick = pick or next((w for w in ws if w.get("n_switches")), None) or ws[0]
+    return [pick]
+
+
+def chosen_table(case: dict) -> str:
+    """One row per chosen proof: role, theorem, labelled steps, switches, immediate returns and switch rates."""
+    c = case["case"]
+    # a caption stands alone, so it names the case in full, with the short name where the full one lacks it
+    full_name = case.get("long_title") or case["title"]
+    if case["title"] not in full_name:
+        full_name += f" ({case['title']})"
+    lines = [r"\begin{table}[!htbp]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
+             rf"\caption{{{esc(full_name)}: the five proofs chosen by the fixed rule, with {esc(case['primary_judge'])} "
+             r"as the judge, and for each its labelled steps, switches, immediate returns, and the switch rate against the rate when "
+             r"the proof's own labels are shuffled.}",
+             rf"\label{{tab:wt-chosen:{c}}}", r"\begin{tabular}{l l r r r r r}", r"\toprule",
+             r"Role & Theorem & Steps & Switches & Returns & Rate & Shuffled \\", r"\midrule"]
+    for w in case["walkthroughs"]:
+        # an unnamed declaration keeps the name of the declaration that holds it
+        name = w["theorem"].split(":anon@")[0].split(".")[-1] + (" (unnamed)" if ":anon@" in w["theorem"] else "")
+        lines.append(" & ".join([ROLE_NAME.get(w["role"], w["role"]), r"\texttt{" + esc(_cut(name, 34), "._") + "}",
+                                 str(w["n_labelled"]), str(w["n_switches"]), str(w.get("n_returns") or 0),
+                                 num(w["switch_rate"], 2), num(w["shuffle_rate"], 2)]) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    return "\n".join(lines)
+
+
+def case_tex(case: dict, full: bool = False) -> str:
     c = case["case"]
     s = _primary_stats(case)
     primary = case["primary_judge"]
@@ -212,8 +249,10 @@ def case_tex(case: dict) -> str:
     out.append(intro.strip())
     if case.get("case_summary"):
         out.append(prose(case["case_summary"]))
-    for w in case["walkthroughs"]:
+    for w in shown_walkthroughs(case, full):
         out.append(walkthrough_tex(case, w))
+    if not full:
+        out.append(chosen_table(case))
     return "\n\n".join(out)
 
 
@@ -259,15 +298,20 @@ def judge_table(built: dict) -> str:
     return "\n".join(lines)
 
 
-def appendix_tex(built: dict) -> str:
+def appendix_tex(built: dict, full: bool = False) -> str:
     any_case = built[next(iter(built))]
     rule = any_case["selection_rule"].replace(any_case["primary_judge"] + " judge's", "case's main judge's")
     intro = [
         r"\section{Case-study walkthroughs}",
         r"\label{app:walkthroughs}",
         "% Written by `python -m markov_lean.walkthroughs export --tex DIR`; numbers come from the judges' labels.",
-        r"For each case study we walk through five of its proofs step by step, with every judge's area label for "
-        r"each step and a short note on the mathematics at each switch. Table~\ref{tab:wt-stats} gives each "
+        (r"For each case study we walk through five of its proofs step by step, with every judge's area label for "
+         r"each step and a short note on the mathematics at each switch. " if full else
+         r"For each case study a fixed rule picks five proofs, listed in a table per case; we walk through one of "
+         r"them, the typical switching proof, step by step, with every judge's area label for each step and a short "
+         r"note on the mathematics at each switch. The walkthroughs of all five, with the same notes, are in the "
+         r"released walkthrough files. ") +
+        r"Table~\ref{tab:wt-stats} gives each "
         r"case's switch rate under the judge used for its walkthroughs (Step, the only judge that labelled every "
         r"project except PFR; for PFR, the steps where Claude Haiku and Claude Sonnet agree), and "
         r"Table~\ref{tab:wt-judges} gives $\rho$ under every judge.",
@@ -285,10 +329,10 @@ def appendix_tex(built: dict) -> str:
         stats_table(built),
         judge_table(built),
     ]
-    return "\n\n".join(intro + [case_tex(built[c]) for c in CASE_ORDER if c in built]) + "\n"
+    return "\n\n".join(intro + [case_tex(built[c], full) for c in CASE_ORDER if c in built]) + "\n"
 
 
-def main_tex(built: dict) -> str:
+def main_tex(built: dict, full: bool = False) -> str:
     ratios = []
     for c in CASE_ORDER:
         if c in built:
@@ -304,9 +348,10 @@ def main_tex(built: dict) -> str:
         f"In all seven case studies a proof switches area less often than its own steps would in random order: "
         f"the raw ratio $\\rho$ (Equation~\\ref{{eq:shuffle-main}}) runs from {lo:.2f} to {hi:.2f} "
         f"(Table~\\ref{{tab:wt-stats}}). "
-        r"Appendix~\ref{app:walkthroughs} walks through five proofs from each, chosen by a fixed rule rather "
-        r"than by hand: a typical proof, a typical proof that switches, a long coherent proof, the proof that "
-        r"switches most often and the proof with the most immediate returns. "
+        r"Appendix~\ref{app:walkthroughs} picks five proofs from each by a fixed rule rather "
+        r"than by hand (a typical proof, a typical proof that switches, a long coherent proof, the proof that "
+        r"switches most often and the proof with the most immediate returns) and walks through "
+        + (r"each. " if full else r"the typical switching one. ")
     )
     never = sorted((1 - s["share_with_switch"], t) for t, s, j in ratios if s.get("share_with_switch") is not None)
     most = [n for n, t in never if n >= 0.5]
@@ -386,9 +431,9 @@ def write_csvs(built: dict, out: Path) -> None:
                                  s.get("switch_from")] + [(s.get("labels") or {}).get(j) for j in judges])
 
 
-def write_tex(built: dict, out_dir) -> None:
+def write_tex(built: dict, out_dir, full: bool = False) -> None:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "appendix_case_studies.tex").write_text(appendix_tex(built))
-    (out / "main_case_studies.tex").write_text(main_tex(built))
+    (out / "appendix_case_studies.tex").write_text(appendix_tex(built, full))
+    (out / "main_case_studies.tex").write_text(main_tex(built, full))
     write_csvs(built, out)
