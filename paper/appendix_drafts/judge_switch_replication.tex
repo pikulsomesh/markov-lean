@@ -1,0 +1,62 @@
+% DRAFT for the authors' wording. Not yet \input by main.tex; the paper loop
+% decides where it goes. Numbers come from results/robustness/judge_switch/
+% (REPORT.md, summary.json, third_judge.csv, pairs.csv, positions.csv), made by
+%   python -m markov_lean.judge_switch
+% from existing labels only (no API call). Sentences marked "(speculative)" are
+% readings of the numbers, not tested claims.
+\section{Do other judges see the same switches?}
+\label{app:judge-switch-replication}
+
+A switch could be a real move between fields or two judges agreeing on a
+wrong code. This appendix asks how often a judge from another model family
+sees the same switch, and which parts of a switch survive.
+
+\paragraph{Terms.}
+A \emph{consensus} step is one where Claude Haiku~5.5 and Claude Sonnet~5.5 give
+the same two-digit Mathematics Subject Classification (MSC 2020) code. A
+\emph{move} joins two consecutive consensus steps; a \emph{switch} is a move
+between different areas and a \emph{stay} one within an area. A \emph{third
+judge} is a model from another family (Nemotron~3.5 Super, Step~5 preview,
+GLM~5.3 Flash) that labelled the same steps on a subsample of 125 proofs. It
+\emph{replicates} a move when it gives both of the Claude areas at its two
+steps. The \emph{confusability} of an area pair is the number of steps one
+Claude judge labels with one area of the pair and the other judge with the
+other, over the number of steps either judge labels with either area.
+Intervals are 95\% bootstrap intervals over proofs unless marked Wilson.
+
+\paragraph{Step level.}
+A third judge replicates 20.2\% [12.4, 28.8] of 312 switches and 80.1\%
+[74.9, 85.2] of stays, a ratio of 0.25 [0.15, 0.36]. If an unrelated judge
+never reproduces a switch that only the Claude judges made, at most about
+three quarters of individual step-level switches could be specific to the
+Claude judges. The same ratio holds inside one family: Sonnet gives both of
+Haiku's areas at Haiku's own switches at a ratio of 0.26 to 0.35 to stays.
+Third judges that change code rarely (2.4\% of moves) and often (13.2\%)
+reach similar ratios (0.22 to 0.28). The exact step and pair of codes at a
+field boundary is therefore poorly defined for any judge (speculative).
+
+\paragraph{Proof level.}
+When a third judge sees a proof change area, the Claude consensus agrees in
+68\% [51, 80] of proofs for Nemotron (37 proofs), 89\% [67, 97] for Step
+(18) and 100\% [72, 100] for GLM (10) (Wilson). When a third judge switches on
+a consensus move, the Claude judges switch there too in 50.5\% [37.2, 64.3]
+of cases, against a base rate of 9.3\%. Lasting moves replicate more often
+than detours (25.5\% against 16.0\%; difference $+9.5$ points [$-3.8$, 18.9]).
+
+\paragraph{Confusable pairs.}
+Switch rate rises with confusability (Spearman 0.64 [0.57, 0.66] over 138
+pairs), which real moves between neighbouring fields would also give. The five
+most confusable pairs hold 20.1\% of disagreements but 2.7\% of switches,
+close to the 2.5\% expected under independent draws, and a third judge
+replicates switches on the ten most confusable pairs about as often as on
+others (21.1\% of 57 against 20.0\% of 255). One-sided code preferences, such
+as Haiku using 03 (mathematical logic) where Sonnet uses 68 (computer science),
+remove steps from the consensus rather than create switches.
+
+\paragraph{Reading.}
+That a proof leaves its starting area is reproduced across model families;
+the exact step and code pair at which it does so is not. The main text
+therefore states proof-level results first and reports step-level counts as
+what the judges see, with the replication rate above beside them. An expert
+relabel of switch steps would tell judge error from goals that no single code
+fits (speculative).
