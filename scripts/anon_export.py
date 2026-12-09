@@ -184,14 +184,14 @@ NEUTRAL_TEXT = [(re.compile(p), r) for p, r in [
     (r" ?\(review[- ][23]\)", ""),
     (r"\(review[- ][23](?:,\s*|\s+)", "("),
     (r"\b([Tt])he review's\b", r"\1he original"),
-    (r"\bthe_review_edges\b", "the_original_edges"),
+    (r"the_review_edges", "the_original_edges"),                          # test names: no \b after "_"
     (r"\breview checks\b", "coherence checks"),
     (r"The question comes from a reviewer: ", "The question: "),
     (r"\bthe reviewer's own (list|definition)\b", r"the narrow \1"),
     (r"\b([Tt])he reviewer's narrow\b", r"\1he narrow"),
     (r"The reviewer's question: retrieval", "Retrieval"),
     (r"\bthe reviewer's retrieval question\b", "the retrieval question"),
-    (r"\breviewers_list\b", "narrow_list"),
+    (r"reviewers_list", "narrow_list"),
     (r"\b([Aa]) reviewer\b", r"\1 reader"),
     (r"\breview([23])\b", r"checks\1"),                                    # results/review2, branch names
     (r"\breviewer_checks\b", "robustness_extra"),
@@ -339,8 +339,10 @@ TEXT_RULES = [
     ("repo url", re.compile(r"(?i)github\.com/[^/\s]+/markov-lean"), ["github.com/"]),
     ("co-author", re.compile(r"(?i)Co-Authored-By:"), ["co-authored-by:"]),
     # internal mock-review or rebuttal material, or the writing skill (NEUTRAL_TEXT rewrites the known cases)
-    ("review material", re.compile(r"(?i)\breviewer|\brebuttal|\bmock[-_ ]?reviews?\b|\barea[-_ ]chairs?\b|"
-                                   r"\breview[-_ ]?[23]\b|\breview[-_ ]checks\b|\bthe review's\b|"
+    # (a letter may not precede a word, "_" may: identifiers like test_..._reviewers_list count)
+    ("review material", re.compile(r"(?i)(?<![a-z])(?:reviewer|rebuttal|mock[-_ ]?reviews?(?![a-z])|"
+                                   r"area[-_ ]chairs?(?![a-z])|review[-_ ]?[23](?![0-9])|review[-_]checks|"
+                                   r"the[-_ ]review(?:'s|[-_]))|"
                                    r"(?<![\w.~/-])skills/"),
      ["review", "rebuttal", "area chair", "area-chair", "area_chair", "skills/"]),
 ]

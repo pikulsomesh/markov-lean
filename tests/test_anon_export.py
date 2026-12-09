@@ -142,7 +142,8 @@ def test_review_material_gets_neutral_names():
               "(mock reviews D4 and C8) (reviewer bank C3-C5) (review-3 confound analysis) (review 3, check)\n"
               "the review's bins; a reviewer would push; A reviewer can say; the reviewer's own list;\n"
               "Robustness and reviewer checks; App. review checks; results/robustness/{judge,reviewer,case}/\n"
-              "| `skills/iclr-paper-writing/` | the writing skill |\nkept line\n")
+              "| `skills/iclr-paper-writing/` | the writing skill |\nkept line\n"
+              "def test_narrow_set_is_the_reviewers_list(): def test_bins_follow_the_review_edges():\n")
     assert "results/checks3/confound" in t and "from .robustness_extra import" in t
     assert "results/robustness/extra/x" in t and "checks2-analyses" in t
     assert "\\input{sections/coherence_appendix}" in t and "\\ref{app:coherence-checks}" in t
@@ -150,6 +151,7 @@ def test_review_material_gets_neutral_names():
     assert "(confound analysis)" in t and "(check)" in t and "the original bins" in t
     assert "a reader would push" in t and "the narrow list" in t and "{judge,extra,case}" in t
     assert "skills/" not in t and "kept line" in t
+    assert "test_narrow_set_is_the_narrow_list" in t and "test_bins_follow_the_original_edges" in t
     assert not fails(ae.Checker(NEEDLES).check_text("notes.md", t)), t
 
 
@@ -179,7 +181,8 @@ def test_checker_flags_review_material(tmp_path):
     ck = ae.Checker(NEEDLES)
     for bad in ("as the reviewer asked", "Reviewers: see", "the rebuttal", "after the mock review", "mock-reviews",
                 "the Area Chair", "results/review2/x", "review-3 analysis", "app:review-checks",
-                "the review's bins", "see skills/iclr-paper-writing", "`skills/x`", "reviewer_checks.py"):
+                "the review's bins", "see skills/iclr-paper-writing", "`skills/x`", "reviewer_checks.py",
+                "def test_narrow_set_is_the_reviewers_list", "def test_bins_follow_the_review_edges"):
         assert [f.rule for f in fails(ck.check_text("docs/x.md", bad))] == ["review material"], bad
     ok = ("preview figures; Under double-blind review; peer-reviewed; reviewed and authorized by the authors; "
           "Mathematical Reviews; ~/.agents/skills/x; a pull request for review; the mock Ollama server; review of x")
