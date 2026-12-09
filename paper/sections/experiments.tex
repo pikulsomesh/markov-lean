@@ -71,7 +71,8 @@ $\rho_{\mathrm{wp}} = \resCoherenceWP{}$ [\resCoherenceWPLo, \resCoherenceWPHi];
 \resCoherenceWPCos{} [\resCoherenceWPCosLo, \resCoherenceWPCosHi] (Figure~\ref{fig:coherence}B). Matching keeps the 45\% of
 adjacent pairs that have an equally similar far pair in their own proof, and
 weights pairs, not proofs. The goal-only classifier gives 0.96
-[0.93, 0.99] on the same pairs and the next-tactic classifier 0.99
+% DRAFT: the 0.99 row is each step's own tactic name (control:tactic@all3, results/review3/confound), not a classifier.
+[0.93, 0.99] on the same pairs and each step's own tactic name 0.99
 (Figure~\ref{fig:coherence}B), so
 calibrating against the classifier leaves \resCoherenceCal{}
 % DRAFT: cosine-cell calibrated ratio reported beside the headline.
@@ -114,7 +115,8 @@ judges reading the whole proof.
   cells on all three similarity measures, to $\rho_{\mathrm{wp}}$ divided by
   that of a classifier that labels each goal on its own (calibrated); then
   $\rho_{\mathrm{wp}}$ for three labellers with no proof context: that
-  classifier, the same classifier trained to predict the next tactic, and the
+  % DRAFT: second no-context labeller is the step's true tactic name (control:tactic@all3), not a classifier.
+  classifier, the name of each step's own tactic, and the
   Mathlib folders of the lemmas a step cites. (C) $\rho_{\mathrm{wp}}$ under
   other cells, for each judge alone and by proof length.
   Consensus labels are the areas both judges give a step; every row uses
