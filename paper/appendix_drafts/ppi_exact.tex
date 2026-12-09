@@ -1,0 +1,71 @@
+% DRAFT: wording is the author's to rewrite
+% Every number is copied from results/robustness/ppi_exact/REPORT.md (src/markov_lean/ppi_exact.py), computed from
+% the expert design in data/expert and the expert labels in results/calibration/expert/labels.csv; no API call.
+
+\subsection{Exact intervals for the expert-corrected switch rate}
+\label{app:ppi_exact}
+
+\paragraph{Question.} Appendix~\ref{app:expert} corrects the judges' adjacent switch rate with one expert's labels
+by a difference (prediction-powered) estimator, which adds to the judges' count over all moves a correction
+estimated on a labelled sample \citep{angelopoulos2023prediction}, and reports 0.046 [0.014, 0.089] against the
+judges' 0.109. Its interval is a percentile bootstrap, and the stay stratum holds a single expert switch, so we
+recompute the interval with methods that do not rely on large samples.
+
+\paragraph{Estimator.} A move is a pair of consecutive consensus-labelled steps of one proof, and a switch is a
+move whose two areas differ. The expert labelled pairs drawn uniformly with replacement from two strata of the
+83{,}269 moves: the $N_1=9{,}069$ moves where the judges switch and the $N_0=74{,}200$ where they stay. With
+$x_h$ expert switches among the $n_h$ usable pairs of stratum $h$, the difference estimator reduces to the
+stratified mean $\hat r = w_1 x_1/n_1 + w_0 x_0/n_0$ with known weights $w_h=N_h/(N_1+N_0)$ ($w_1=0.109$,
+$w_0=0.891$), and each $x_h$ is exactly binomial. The sample has $x_1=6$ of $n_1=23$ (one drawn pair lost a
+skipped step) and $x_0=1$ of $n_0=52$, so $\hat r=0.046$.
+
+\paragraph{Intervals.} We compute five 95\% intervals. The exact interval inverts an exact test: a rate $r$ is
+kept when neither one-sided tail probability of $\hat r$ falls below 2.5\% for any split of $r$ into stratum
+shares $(p_1,p_0)$ with $w_1p_1+w_0p_0=r$, so its coverage is at least 95\% whatever the shares. The
+Clopper-Pearson interval takes an exact binomial interval at 97.5\% in each stratum and adds the weighted ends
+(a Bonferroni combination, also guaranteed); the Wilson interval does the same with Wilson score intervals; the
+Jeffreys interval is the equal-tailed interval of $w_1p_1+w_0p_0$ under Beta$(x_h+\tfrac12, n_h-x_h+\tfrac12)$
+posteriors; and the stratified bootstrap resamples the drawn pairs within each stratum. The population counts
+$N_h$ are fixed, because the judges' labels of all moves are known, so the intervals concern this finite set of
+moves; resampling proofs, as the earlier interval did, changes almost nothing.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{With exact per-stratum intervals, the expert-corrected adjacent switch rate (share of moves whose two
+  steps the expert places in different areas) is 0.046 with a 95\% interval that reaches past the judges' 0.109.
+  Exact = inversion of an exact test that maximises over the split between the two strata (judge switches and
+  judge stays); Clopper-Pearson and Wilson = per-stratum intervals at 97.5\%, combined with weights; Jeffreys =
+  Bayesian posterior interval; bootstrap = stratified resampling of the drawn pairs. Coverage is the share of
+  2{,}000 simulated samples at the observed stratum shares whose interval contains the true rate.}
+  \label{tab:ppi-exact}
+  \begin{tabular}{lccc}
+    \toprule
+    Method & All usable pairs & Without unsure steps & Coverage \\
+    \midrule
+    Exact (test inversion) & [0.011, 0.122] & [0.000, 0.065] & 0.996 \\
+    Clopper-Pearson, combined & [0.010, 0.160] & [0.000, 0.114] & 1.000 \\
+    Wilson, combined & [0.015, 0.161] & [0.001, 0.119] & 0.999 \\
+    Jeffreys & [0.023, 0.109] & [0.002, 0.057] & 0.970 \\
+    Stratified bootstrap & [0.014, 0.089] & [0.000, 0.023] & 0.853 \\
+    \midrule
+    Estimate & 0.046 & 0.008 & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Results.} Table~\ref{tab:ppi-exact} gives the intervals. The exact interval is [0.011, 0.122], and it
+contains the judges' 0.109: on this sample the expert's switch rate cannot be told apart from the judges' at the
+5\% level (exact two-sided $p=0.093$ for a rate of 0.109). The guaranteed Clopper-Pearson combination is wider,
+[0.010, 0.160]. The Jeffreys interval ends at 0.1090, at the judges' value (0.1089). The stratified bootstrap
+reproduces the earlier [0.014, 0.089], but it covers the true rate in only 85\% of simulated samples at the
+observed shares, because 36\% of its resamples draw no expert switch among the 52 stays; the exact interval
+covers it in 99.6\%. As a ratio, the expert-corrected rate is 0.42 of the judges' (exact interval 0.10 to 1.12).
+Without the 47 steps the expert marked unsure, the estimate is 0.008 with exact interval [0.000, 0.065], which
+excludes 0.109 ($p=0.003$), but that sample keeps 14 of the 23 judge-switch pairs (one an expert switch) and 51 of the 52 stays (none), and
+the expert's sure answers need not be a random subset.
+
+\paragraph{Reading.} The expert pass points to fewer adjacent switches than the judges report, about four in ten
+of theirs, but with all usable pairs an exact interval does not exclude the judges' rate. The uncertainty is set
+by the stay stratum, which carries 89\% of the weight and one expert switch in 52 pairs; a larger sample of judge
+stays would narrow it most.
