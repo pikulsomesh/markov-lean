@@ -10,10 +10,13 @@ counted once (the extractor for the research projects records a nested block bot
 child), and proofs of 8 or more tactics, the threshold the Mathlib sample was drawn with. The Riemann hypothesis
 project has no Claude labels and is left out.
 
+% DRAFT: caption explains the Mathlib count.
 \begin{table}[h]
   \caption{Mathlib and the research projects under one rule (95\% intervals over proofs). Raw ratio: switch rate over
   its shuffle expectation (the rate expected when the proof's own labels are shuffled). $\rho_{\mathrm{wp}}$: within-proof
-  matched ratio (adjacent steps against equally similar steps further apart in the same proof). Switching: share of proofs that change area at least once.}
+  matched ratio (adjacent steps against equally similar steps further apart in the same proof). Switching: share of proofs that change area at least once.
+  Mathlib has 7{,}578 proofs rather than the 7{,}781 of the main analysis because, with nested parents dropped, some
+  proofs fall below 8 tactics; everything is recomputed on them (8{,}942 switches): the ratios round to the same values and 36.3\% switch against 35.9\%.}
   \label{tab:projects-like}
   \centering\small
   \begin{tabular}{@{}llrrrrr@{}}
@@ -56,7 +59,7 @@ length filters and are not comparable with Mathlib.
   labelled steps over its shuffle expectation (the rate expected when the proof's own labels are shuffled), per project
   and judge. Carleson, the prime number theorem and beyond
   (PNT+) and sphere packing are human-written; Navier--Stokes and Euler are AI-written; the Riemann hypothesis
-  project (RH) mixes both and was labelled by the Step judge only. (B) Within-proof matched ratio
+  project (RH) mixes both and was labelled by the Step~5 judge only. (B) Within-proof matched ratio
   $\rho_{\mathrm{wp}}$ (adjacent steps against equally similar steps further apart in the same proof). (C) The ratio of A by proof length for each kind of author, all judges pooled. Judges: the
   Claude consensus (the area both Claude judges give a step) and each judge from another model family that meets the judge check
   (Appendix~\ref{app:third-judge}). Lines are 95\% bootstrap intervals over proofs; dashed lines at 1. Proof length

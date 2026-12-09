@@ -1,5 +1,4 @@
-% DRAFT for the author's wording. Not \input in main.tex yet: add \input{sections/suggest_appendix} to the
-% appendix if it stays. Every number is from results/robustness/suggest_eval/REPORT.md
+% DRAFT for the author's wording. Included by sections/appendix.tex. Every number is from results/robustness/suggest_eval/REPORT.md
 % (python -m markov_lean.suggest_eval; no API call). Figure: results/robustness/suggest_eval/suggest_eval.pdf.
 \section{A next-area tool, evaluated offline}
 \label{sec:suggest}
@@ -30,6 +29,7 @@ switches; and the expected calibration error (ECE), the gap between predicted pr
 frequency averaged over ten equal-width bins weighted by their share of moves.
 
 \paragraph{Next area.}
+% DRAFT: baselines tied to folds 1-4 and told apart from the five-fold table.
 On held-out Mathlib files the tool ranks the true destination of a switch in its top three for 87.2\%
 [86.2, 88.3] of switches, against 59.7\% [57.8, 61.3] for a first-order Markov chain on areas and
 78.8\% [77.6, 80.0] for the home-and-excursion model alone (paired differences $+27.5$ [26.1, 29.1] and
@@ -38,7 +38,9 @@ visited (top-3 93.4\% against 61.0\%); on moves to a new area it is 78.2\% again
 is 0.807 [0.802, 0.814] (chain 0.664 [0.655, 0.674]) and the switch probability is well calibrated below
 0.4 but overconfident above it (Figure~\ref{fig:suggest}B; ECE 0.012 [0.010, 0.015]). Two simple
 baselines do worse: always predicting the most frequent next area (top-3 36.2\%) and using the current
-area only (44.7\%).
+area only (44.7\%). These baselines are scored on folds 1--4 only, so they differ slightly from the five-fold
+Table~\ref{tab:next-area} (60.7\%, 79.3\% and 37.2\% for the chain, M2 and the most frequent area); the tool's
+switch AUROC of 0.807 is likewise above M2's 0.778 there.
 
 \paragraph{Research projects.}
 Fitted on Mathlib alone, the tool's top-3 on the projects ranges from 72.5\% (Euler) to 86.3\% (PNT+),
@@ -48,9 +50,11 @@ ahead of the tool on top-3 for four of the six projects (71.1--87.5\%), but has 
 AUROC than the tool on every project (all intervals in the report).
 
 \paragraph{Without judges.}
+% DRAFT: the 73% is named as a separate fit.
 A user has no judges, so the deployable version also tags the areas of steps $1,\dots,i$ itself. Its
 top-3 falls to 50.0\% [48.8, 51.2], below the chain on judged areas: a goal-text tagger of this kind agrees with the
-judges on about 73\% of goals (retrieval check), and its errors look like switches to the sequence model. Changing area only when the
+judges on 73.4\% of goals (top-1, in the retrieval check of Appendix~\ref{app:retrieval}; a separate fit from
+the 75\% classifier of Appendix~\ref{app:confound}), and its errors look like switches to the sequence model. Changing area only when the
 tagger is at least 50\% sure did not help (49.4\%). The bottleneck for a usable tool is the per-goal
 area tagger, not the sequence model.
 

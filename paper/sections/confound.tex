@@ -34,17 +34,20 @@ has mean 1.000 [0.977, 1.024] and no permutation reaches the observed value
 ones with an equally similar far pair in their own proof.
 
 \paragraph{Calibration against goal-only labellers.}
+% DRAFT: classifier accuracy corrected to 75% (0.746); effect size stated per reference labeller.
 Two labellers that see one goal at a time show how far matching itself leaves
 a residue. A linear classifier trained on single goals to predict the judges'
-area (cross-fitted by file, accuracy 74\%) gives a within-proof ratio of 0.96
+area (cross-fitted by file, accuracy 75\%) gives a within-proof ratio of 0.96
 [0.93, 0.99] with all three measures matched (0.98 [0.95, 1.01] in cosine
 cells), and the true head tactic, a goal-local label, gives 0.98
 [0.98, 0.99] in cosine cells. Pooled matching is not calibrated: the classifier gives 1.09
 under it. Dividing the judges' ratio by the classifier's on the same pairs
 gives 0.94 [0.90, 0.98] with all three measures matched (0.84 in cosine
 cells); dividing by the tactic's gives 0.91 [0.88, 0.93]. We read this as the
-order effect beyond goal content: about 6--9\% fewer switches than goal
-similarity predicts, against 22\% for the pooled ratio $\rho_{\mathrm{cm}}$.
+order effect beyond goal content: with all three measures matched, 6\% fewer switches than goal
+similarity predicts against the classifier and 9\% against the tactic, within the 5\% to 10\% range of the
+simulation in Appendix~\ref{app:confound-calibration}, and 16\% in cosine cells, against 22\% for the pooled ratio
+$\rho_{\mathrm{cm}}$.
 
 \paragraph{Robustness.}
 The ratio holds for each judge alone (Haiku 0.80, Sonnet 0.83; 0.85 and 0.87
@@ -68,8 +71,9 @@ both switches and stays, 200 bootstrap resamples).
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{figures/fig_coherence_folders.pdf}
-  \caption{The order effect holds in 14 of the 17 Mathlib folders with at
-  least 100 labelled proofs. Within-proof matched ratio $\rho_{\mathrm{wp}}$
+  % DRAFT: caption separates "below 1" (all 17) from the Holm-corrected test (14).
+  \caption{The order effect is below 1 in all 17 Mathlib folders with at
+  least 100 labelled proofs, and significant after Holm's correction in 14. Within-proof matched ratio $\rho_{\mathrm{wp}}$
   with cosine cells (adjacent steps against equally similar far steps of the
   same proof) per folder, with its number of proofs that have a matched pair,
   and for the pooled smaller folders (other); filled where the permutation
@@ -81,11 +85,12 @@ both switches and stays, 200 bootstrap resamples).
 \end{figure}
 
 \paragraph{No judge-free replication.}
+% DRAFT: all-three-measures premise ratio added, as in the main text.
 Premise-folder labels, which name the Mathlib folder of the lemmas a step
-uses, show no order effect at fixed similarity: 1.00 [0.97, 1.02] on the
+uses, show no order effect at fixed similarity: in cosine cells 1.00 [0.97, 1.02] on the
 labelled Mathlib proofs and 1.01 [0.99, 1.03] on all LeanDojo proofs (16,298 proofs
 with two or more labelled steps; matching covers 21\% of their adjacent
-pairs). Whatever the judges' order
+pairs), and 1.02 [1.00, 1.04] on the LeanDojo proofs with all three measures matched. Whatever the judges' order
 effect is, the lemmas a step cites do not carry it.
 
 

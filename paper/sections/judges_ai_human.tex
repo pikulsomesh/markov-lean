@@ -14,8 +14,10 @@ labelled 160 of the 176 problems, 89.4\% of them correctly, before its run
 stopped; it has no agreement measure and its labels are not used. On the 160 problems
 that every judge labelled, GLM and Mistral reach 89.4\%, Step 88.1\%, Sonnet
 87.5\%, Haiku 86.9\%, Nemotron 82.5\% and MiniMax 78.1\%, so the ordering of
-the first five changes with the problem set. On all
-\resGoldProblems{} gold problems the Claude judges reach \resGoldAccHaiku\%
+the first five changes with the problem set.
+% DRAFT: Claude gold accuracy is on the strict gold problems, as in the main text.
+On the
+\resGoldStrict{} strict gold problems (one known class) the Claude judges reach \resGoldAccHaiku\%
 and \resGoldAccSonnet\%; that is a different problem set, and those figures
 are not comparable with the ones above. We use an other-family judge's labels
 when its accuracy on the 176 problems is within 5 points of the better Claude
@@ -28,7 +30,8 @@ human-written projects timed out at NVIDIA's service, so GLM does not enter
 the project comparison below. On the 1{,}365 steps of 96 Mathlib proofs that
 the two Claude judges and GLM all labelled, Cohen's $\kappa$ is 0.754
 [0.688, 0.811] between Haiku and Sonnet, 0.681 [0.591, 0.760] between Haiku
-and GLM and 0.737 [0.646, 0.815] between Sonnet and GLM, and Fleiss' $\kappa$
+and GLM and 0.737 [0.646, 0.815] between Sonnet and GLM, and Fleiss' $\kappa$, the extension of Cohen's
+$\kappa$ to more than two raters,
 over the \resThreeJudges{} judges is \resThreeFleiss{} [\resThreeFleissLo,
 \resThreeFleissHi], against $\kappa = \resJudgeKappa$ between the two
 Claude judges on all labelled steps. The per-project ratios of each judge are
@@ -36,11 +39,14 @@ in Figure~\ref{fig:projects}.
 
 Figure~\ref{fig:project-gaps} gives the length-adjusted differences between
 the groups under each judge, and Figure~\ref{fig:ai-vs-human} compares
-AI-written and human-written projects under premise labels. On the AI side, Navier--Stokes
+AI-written and human-written projects under premise labels.
+% DRAFT: Math Inc's project scope stated.
+On the AI side, Navier--Stokes
 and Euler were written by one model in one field (partial differential
 equations), and Math Inc's completion of sphere packing, a separate repository
 from the human-written project of Section~\ref{sec:projects}, was written
-largely by its own system. FLT regular, sphere eversion and LeanAPAP add
+largely by its own system; it has no Claude labels, so it enters only this premise-label comparison and not the
+Claude-consensus comparison of Appendix~\ref{app:projects-like}, and the main text counts two AI-written projects. FLT regular, sphere eversion and LeanAPAP add
 human-written projects that have premise labels only; the Riemann
 hypothesis project mixes AI and human authorship and sits in neither group.
 Exact extraction records a nested tactic block twice, once as the parent step
@@ -57,9 +63,9 @@ and 0.94 [0.88, 0.99] (Euler), against 1.02 for premise areas on all LeanDojo
 proofs, so on this measure the AI-written proofs are, if anything, more
 ordered than Mathlib's.
 
-The Riemann hypothesis project (RH) has a raw Step-judge ratio of
+The Riemann hypothesis project (RH) has a raw Step~5 judge ratio of
 \resPJStepRH. A bootstrap over its proofs gives no interval at the project
-level, since it is one project. The Step judge labelled only part of the
+level, since it is one project. The Step~5 judge labelled only part of the
 2{,}319 sampled proofs, and \resPJStepRHProofs{} of them enter the analysis.
 The requests it did not answer timed out or ran past the output limit, which
 may favour the longer proofs, and a length adjustment cannot recover proofs
@@ -79,7 +85,7 @@ coherent than reported, not less.
   shuffle expectation, the rate if the proof's own labels were in random
   order) after reweighting each project's proofs
   to a common mix of labelled lengths: AI $-$ human under each judge, and
-  RH $-$ human and RH $-$ AI under the Step judge, the only judge that
+  RH $-$ human and RH $-$ AI under the Step~5 judge, the only judge that
   labelled RH. Positive means fewer runs. Lines are 95\% bootstrap intervals
   over proofs within projects, which understate the uncertainty about
   authorship with two AI-written projects; dashed line at 0.}

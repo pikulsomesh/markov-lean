@@ -27,10 +27,12 @@ fifth of moves where the goal changes most. Keeping a step only when its goal
 target differs from the last kept one (Jaccard $<0.5$) raises $\rho$ to 0.88
 [0.87, 0.89]. Stricter confidence filters also move $\rho$ toward 1 (0.79 and
 0.88 when both judges report confidence $\ge 0.7$ and $\ge 0.8$), where
-switches become rare. For scale, the two judges agree at step level with
+switches become rare.
+% DRAFT: NMI of the folder stated against a single judge and against the consensus.
+For scale, the two judges agree at step level with
 normalized mutual information (NMI; 0 for unrelated groupings, 1 for identical
 ones) 0.62 and $\kappa = 0.71$, the Mathlib folder reaches NMI 0.45--0.49 against a
-single judge, and the macrostates (sets of goal states treated as one) of the Markov state
+single judge (0.56 against the consensus; Table~\ref{tab:areas}), and the macrostates (sets of goal states treated as one) of the Markov state
 model reach 0.05. Two other facts bound the
 claim: 79.5\% of agreed step labels equal the judge's own label for the whole
 proof, and the folder-pool null gives 0.545 switches per move against 0.115
@@ -50,6 +52,7 @@ negative at long lags. (C) $\rho$ per Mathlib folder ($\geq$100 proofs).}
 \end{figure*}
 
 \subsection{Specification curve and resampling unit}
+\label{app:spec-resampling}
 \label{app:spec-curve}
 The within-proof matched ratio $\rho_{\mathrm{wp}}$ involves several choices.
 A specification is one combination of them: the label source (consensus, Haiku
@@ -113,19 +116,24 @@ a disagreement sits between two consecutive agreed steps in 34.3\% of consensus
 switches and in 8.7\% of stays, so switches tend to lie where the area is
 ambiguous.
 
-\paragraph{A label that uses no judge.} Each identifier in a goal, other than
+% DRAFT: this labeller is named and told apart from the definition labeller of App. H.
+\paragraph{A label that uses no judge.} The \emph{identifier-file labeller} works as follows. Each identifier in a goal, other than
 names bound in the goal itself, is placed in the Mathlib file that declares it,
 and the step takes the most common MSC code of those files. This labels 85.6\%
 of steps and agrees with the consensus on 60.8\% of them (Cohen's $\kappa$
 0.58). As a content-only labeller it gives a matched ratio of 0.969 [0.921,
 1.020], and the judges' ratio on the same pairs divided by it is 0.933 [0.872,
-0.997], close to the 0.937 calibrated against the goal-only classifier.
+0.997], close to the 0.937 calibrated against the goal-only classifier. It differs from the definition labeller of
+Appendix~\ref{app:goal-constants}, which reads the area of the definitions a goal mentions and gives its own ratio.
 
-\paragraph{Shuffled-order control by judge.} On the 257 to 300 control proofs,
+% DRAFT: denominators per judge.
+\paragraph{Shuffled-order control by judge.} On the control proofs with steps labelled in every run, 257 for the
+consensus, 280 for Haiku and 300 for Sonnet,
 with the matching of the main analysis, the matched ratio of labels made with
 the steps shuffled minus that of labels made in order is $-0.028$ [$-0.068$,
 0.013] for the consensus, $+0.000$ [$-0.061$, 0.065] for Sonnet and $+0.090$
-[0.011, 0.175] for Haiku. Haiku's labels are partly shaped by the order in
+[0.011, 0.175] for Haiku. Against a fresh in-order run instead of the production labels, the consensus difference is
+$+0.023$ [$-0.037$, 0.110]. Haiku's labels are partly shaped by the order in
 which it reads the steps; the consensus labels are not detectably shaped by it.
 
 \subsection{Is coherence made by the judge's context?}
@@ -181,12 +189,19 @@ positions hidden. The raw ratio is \resCtlOrdered{} [\resCtlOrderedLo,
 \resCtlOrderedHi] for the labels made in order and \resCtlShuffled{}
 [\resCtlShuffledLo, \resCtlShuffledHi] for the shuffled ones; matched within
 proof, the two give \resCtlMatchedOrdered{} and \resCtlMatchedShuffled{}
-[\resCtlMatchedShuffledLo, \resCtlMatchedShuffledHi]. A shuffled-order
+[\resCtlMatchedShuffledLo, \resCtlMatchedShuffledHi].
+% DRAFT: the matched values above use an earlier pooled content reweighting, not Equation 3; the Equation 3 version added.
+These matched values compare a fresh in-order run with the shuffled run under an earlier reweighting that pools
+content across proofs, not Equation~\ref{eq:within-proof}. With Equation~\ref{eq:within-proof}, on the 257 proofs
+with consensus steps in every run, the shuffled-minus-in-order difference is $-0.028$ [$-0.068$, 0.013] against the
+production labels and $+0.023$ [$-0.037$, 0.110] against the fresh in-order run (paragraph \emph{Shuffled-order
+control by judge} above). A shuffled-order
 ratio near 1 would mean that the order effect comes from the judges' context,
 and one near the in-order value that it comes from the goals.
 
-\emph{(iv) Premise labels.} On the same steps the judges' ratio is 0.90 and
-the premise labels' 0.98. Premise labels agree with the judges on 60\% of
+% DRAFT: raw ratios given to three digits with their sample.
+\emph{(iv) Premise labels.} On the same steps, in the 5{,}664 proofs with premise-labelled steps, the judges' raw
+ratio is 0.896 [0.882, 0.909] and the premise labels' 0.977 [0.970, 0.985]. Premise labels agree with the judges on 60\% of
 steps, and passing the judges' sequences through that confusion gives 0.99,
 so premise-label noise is enough to explain why they sit near 1. Premise
 errors are themselves correlated along a proof, which weakens this argument.
@@ -233,6 +248,7 @@ misplaces root lemmas (for example \texttt{le\_refl} as
 \texttt{ManyOneDegree.le\_refl}) and inflates every cross-area count, so we
 report it only as a variant.
 
+% DRAFT: denominator of the 17.8% stated.
 On steps whose resolved premises all sit in one area, the judges' step label
 equals that area 78.4\% of the time ($\kappa=0.76$), rising to 92.8\% at
 consensus confidence $\geq0.8$: a step-level check the statement-level gold
@@ -242,8 +258,8 @@ goal-area retriever loses a premise on 33.1\% of steps ($k=0$) and 13.6\% at
 $k=3$ (Figure~\ref{fig:bridge}b); anchoring on the theorem file's area
 instead of the judge label gives 33.2\% and 14.9\%. Judge switches and
 premise-area changes are coupled (odds ratio 7.3 [6.4, 8.6]) and the
-destination lift is $\lambda=2.7$ [2.3, 3.2], but only 17.8\% of switches
-cite a lemma from the destination area. On the same pairs, premise areas
+destination lift is $\lambda=2.7$ [2.3, 3.2], but only 17.8\% of the 1{,}205 switches
+whose tactic cites a lemma the resolver places cite one from the destination area. On the same pairs, premise areas
 switch at 0.98 [0.97, 1.00] of the shuffle rate and judge areas at 0.91
 [0.89, 0.93]. Cross-area citations sit on fewer lemmas than their popularity
 predicts (Gini 0.83 against 0.67 when every lemma has the same cross-area
