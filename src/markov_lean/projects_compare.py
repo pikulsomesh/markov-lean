@@ -635,7 +635,7 @@ def gap_rows(res: dict) -> pd.DataFrame:
     return t
 
 
-def draw(tab: pd.DataFrame, out: Path) -> list[Path]:
+def draw(tab: pd.DataFrame, out: Path, name: str = "projects") -> list[Path]:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -646,7 +646,7 @@ def draw(tab: pd.DataFrame, out: Path) -> list[Path]:
     colour = {"human (library)": style.ROLE["control"], "human": style.ROLE["baseline"],
               "AI": style.ROLE["result"], "mixed": style.ROLE["context"]}
     with style.context():
-        fig, axes = plt.subplots(1, 2, figsize=(style.TEXT_WIDTH, 2.7), layout="constrained", sharey=True)
+        fig, axes = plt.subplots(1, 2, figsize=(style.TEXT_WIDTH, 1.95), layout="constrained", sharey=True)
         y = np.arange(len(t))[::-1]
         for ax, (col, lo, hi, xlabel, ref) in zip(axes, [
                 ("rho_wp_all3", "rho_wp_all3_lo", "rho_wp_all3_hi", r"within-proof matched ratio $\rho_{\mathrm{wp}}$", 1.0),
@@ -663,9 +663,11 @@ def draw(tab: pd.DataFrame, out: Path) -> list[Path]:
         axes[0].set_yticks(y, [f"{n} ({p:,})" for n, p in zip(t["name"], t["proofs"])])
         handles = [plt.Line2D([], [], color=colour[k][0], marker=colour[k][1], ls="", label=k)
                    for k in ("human (library)", "human", "AI") if k in set(t["authorship"])]
-        axes[1].legend(handles=handles, loc="lower right", frameon=False)
+        # in the empty left of B, under the Mathlib row (the projects' shares all sit further right)
+        axes[1].legend(handles=handles, loc="upper left", bbox_to_anchor=(0.0, 0.9), frameon=False,
+                       borderaxespad=0.0, handletextpad=0.2, labelspacing=0.3)
         style.panel_labels(axes)
-        paths = style.save(fig, out / "projects")
+        paths = style.save(fig, out / name)
         plt.close(fig)
     return paths
 
@@ -1168,7 +1170,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--no-rho", action="store_true", help="skip rho_wp (fast)")
     ap.add_argument("--no-bin-rho", action="store_true", help="skip rho_wp within tactic-count bins")
+    ap.add_argument("--redraw", action="store_true",
+                    help="only redraw the figure from <out>/projects.csv (no computation)")
+    ap.add_argument("--paper-figure", default=None, metavar="STEM",
+                    help="with --redraw, also write the figure here (e.g. paper/figures/fig_projects_like)")
     a = ap.parse_args(argv)
+    if a.redraw:
+        tab = pd.read_csv(Path(a.out) / "projects.csv")
+        paths = draw(tab, Path(a.out))
+        if a.paper_figure:
+            paths += draw(tab, Path(a.paper_figure).parent, name=Path(a.paper_figure).name)
+        print("\n".join(map(str, paths)))
+        return 0
     cmd = "python -m markov_lean.projects_compare " + " ".join(argv if argv is not None else __import__("sys").argv[1:])
     run(a.cases_root, a.mathlib_labels, a.mathlib_steps, a.mathlib_premises, a.out, projects=a.projects,
         n_boot=a.n_boot, seed=a.seed, rho=not a.no_rho, bins_rho=not a.no_bin_rho, command=cmd,

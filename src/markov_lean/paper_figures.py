@@ -165,12 +165,12 @@ def _draw_strips(ax, examples: list[tuple[str, np.ndarray]], colors: dict[str, s
     from matplotlib.patches import Rectangle
 
     max_len = max(len(y) for _, y in examples)
-    row_h, pitch = 1.0, 2.6
+    row_h, pitch = 1.0, 2.85
     for r, (title, y) in enumerate(examples):
         y0 = -r * pitch
         n_sw = int(np.sum(y[1:] != y[:-1]))
-        ax.text(0.04, y0 + row_h + 0.2, title, ha="left", va="bottom", fontsize=style.TICK_PT, color="black")
-        ax.text(max_len + 0.05, y0 + row_h + 0.2, f"{n_sw} switch" + ("" if n_sw == 1 else "es"), ha="right",
+        ax.text(0.04, y0 + row_h + 0.12, title, ha="left", va="bottom", fontsize=style.TICK_PT, color="black")
+        ax.text(max_len + 0.05, y0 + row_h + 0.12, f"{n_sw} switch" + ("" if n_sw == 1 else "es"), ha="right",
                 va="bottom", fontsize=8, color=style.HERO if n_sw else style.COLORS["gray"])
         for t, a in enumerate(y):
             c = colors.get(a, style.COLORS["gray_light"])
@@ -181,16 +181,16 @@ def _draw_strips(ax, examples: list[tuple[str, np.ndarray]], colors: dict[str, s
                 n = t - start
                 name = area_name(y[start])
                 fits = len(name) * 7 * 0.55 / 72 <= n * cell_in - 0.04  # 7 pt text, ~0.55 em per character
-                ax.plot([start + 0.1, t - 0.1], [y0 - 0.16, y0 - 0.16], color=style.COLORS["gray"], lw=0.6)
+                ax.plot([start + 0.1, t - 0.1], [y0 - 0.13, y0 - 0.13], color=style.COLORS["gray"], lw=0.6)
                 if fits or y[start] not in named:  # a short run of an area already named in the row needs no label
-                    ax.text((start + t) / 2, y0 - 0.25, name if fits else y[start], ha="center", va="top",
+                    ax.text((start + t) / 2, y0 - 0.2, name if fits else y[start], ha="center", va="top",
                             fontsize=7, color=style.COLORS["gray_dark"])
                 named.add(y[start])
                 if t < len(y):
                     ax.plot([t, t], [y0 - 0.08, y0 + row_h + 0.08], color="black", lw=2.0, solid_capstyle="butt")
                 start = t
     ax.set_xlim(-0.05, max_len + 0.1)
-    ax.set_ylim(-(len(examples) - 1) * pitch - 0.85, row_h + 0.7)
+    ax.set_ylim(-(len(examples) - 1) * pitch - 0.8, row_h + 0.85)
     ax.axis("off")
 
 
@@ -353,8 +353,9 @@ def _by_length(ax, st: pd.DataFrame) -> dict:
     ns = [int(st["L"].between(lo, hi).sum()) for lo, hi, _ in LENGTH_BANDS]
     ax.set_xticks(x, [b[2] for b in LENGTH_BANDS])
     ax.set_xlabel("Labelled steps per proof")
-    ax.set_ylabel("Area switches per move")
-    ax.set_ylim(0, 0.3)
+    ax.set_ylabel("Area switches\nper move", linespacing=1.0)
+    ax.set_ylim(0, 0.36)  # headroom above the data holds the legend
+    ax.set_yticks([0, 0.1, 0.2, 0.3])
     ax.legend(frameon=False, loc="upper left", handlelength=1.6, borderaxespad=0.1, labelspacing=0.25)
     return {"series": out, "n_proofs": ns}
 
@@ -382,7 +383,8 @@ def _home_panel(ax, sim: pd.DataFrame, detours: dict | None = None, max_lag: int
     ax.set_xlabel("Labelled steps later")
     ax.set_ylabel("Same area as now")
     ax.set_xticks(range(1, max_lag + 1))
-    ax.set_ylim(0.2, 0.95)
+    ax.set_ylim(0.2, 1.02)  # headroom above the curves holds the detour note
+    ax.set_yticks([0.2, 0.4, 0.6, 0.8])
     ax.legend(frameon=False, loc="lower left", handlelength=1.8, borderaxespad=0.1, labelspacing=0.25)
     if detours:
         o, sh = detours["observed"], detours["shuffle"]
@@ -420,32 +422,33 @@ def fig_area_moves(labels: pd.DataFrame, steps: pd.DataFrame, n_areas: int = 8, 
     colors = {a: style.COLORS[order[i % len(order)]] for i, a in enumerate(ex_areas)}
 
     ratio, lo, hi = _boot_ratio_ci(st)
-    W, H = style.TEXT_WIDTH, 4.85
+    W, H = style.TEXT_WIDTH, 3.98
     fig = plt.figure(figsize=(W, H))
 
     def box(x, y, w, h):  # inches from the bottom-left corner
         return fig.add_axes([x / W, y / H, w / W, h / H])
 
-    axA = box(0.0, 2.68, 4.2, 1.9)
-    axD = box(4.83, 2.85, 1.84, 1.72)
-    axB = box(1.76, 0.1, 1.82, 1.82)
-    cax = box(3.66, 0.18, 0.07, 1.55)
-    axC = box(4.3, 0.0, 2.4, 2.3)
+    # top row: A (strips) and B (by length); bottom row: C (heatmap) and D (home area), no empty bands between
+    axA = box(0.0, 2.29, 4.0, 1.47)
+    axD = box(4.83, 2.62, 1.84, 1.22)
+    axB = box(1.76, 0.02, 1.56, 1.56)
+    cax = box(3.42, 0.08, 0.07, 1.22)
+    axC = box(4.3, 0.0, 2.4, 2.0)
     # key for A: what a box, its colour and a bar mean
-    fig.text(0.3 / W, (H - 0.03) / H, "Box = one proof step, coloured by its area of mathematics; black bar = a switch",
+    fig.text(0.3 / W, (H - 0.02) / H, "Box = one proof step, coloured by its area; black bar = a switch",
              ha="left", va="top", fontsize=8, color=style.COLORS["gray_dark"])
     max_len = max(len(y) for _, y in ex)
-    _draw_strips(axA, ex, colors, cell_in=4.2 / (max_len + 0.15))
+    _draw_strips(axA, ex, colors, cell_in=4.0 / (max_len + 0.15))
     hm = _heatmap(axB, mc, areas, cax=cax)
     if home_sim is not None:  # panel D: memory of a home area (results/robustness/home_model, area_dynamics)
-        axC.set_position([4.85 / W, 0.42 / H, 1.82 / W, 1.82 / H])
+        axC.set_position([4.85 / W, 0.42 / H, 1.82 / W, 1.5 / H])
         net = _home_panel(axC, home_sim, detours)
     else:
         net = _network(axC, mc, areas, steps_per_area, top_edges=top_edges)
     bl = _by_length(axD, st)
     axD.text(0.97, 0.05, f"observed / shuffle\n{ratio:.2f} [{lo:.2f}, {hi:.2f}]", transform=axD.transAxes,
              ha="right", va="bottom", fontsize=8, color=style.HERO)
-    for x, y, letter in ((0.0, 4.62, "A"), (4.3, 4.62, "B"), (0.0, 2.3, "C"), (4.2, 2.3, "D")):
+    for x, y, letter in ((0.0, H - 0.19, "A"), (4.1, H - 0.19, "B"), (0.0, 2.0, "C"), (4.2, 2.0, "D")):
         fig.text(x / W, y / H, letter, fontweight="bold", fontsize=style.LETTER_PT, va="bottom", ha="left")
     meta = {
         "source": "pilot judge labels, consensus of claude-haiku-5-5 and claude-sonnet-5-5 (steps where they agree)",
@@ -582,15 +585,16 @@ def fig_coherence(S: dict, raw: tuple[float, float, float] | None = None):
 
     S = dict(S, _raw=raw)
     head = _coh_value(S, "matched:consensus@all3")
-    W, H = style.TEXT_WIDTH, 2.95
+    W, H = style.TEXT_WIDTH, 2.3
     fig = plt.figure(figsize=(W, H))
 
     def box(x, y, w, h):
         return fig.add_axes([x / W, y / H, w / W, h / H])
 
-    axA = box(0.45, 1.18, 1.55, 1.55)
-    axB = box(3.55, 0.45, 0.9, 2.3)
-    axC = box(5.78, 0.45, 0.82, 2.3)
+    top = H - 0.18  # panel tops; the letters sit just above
+    axA = box(0.45, 0.64, 1.55, top - 0.64)
+    axB = box(3.55, 0.42, 0.9, top - 0.42)
+    axC = box(5.78, 0.42, 0.82, top - 0.42)
     # A: by goal-target Jaccard bin
     bins = S.get("bins", [])
     x = np.arange(len(bins))
@@ -609,11 +613,10 @@ def fig_coherence(S: dict, raw: tuple[float, float, float] | None = None):
     axA.set_xticks(x, [names.get(b["bin"], b["bin"]) for b in bins])
     axA.set_xlabel("Goal-target Jaccard", labelpad=2)
     axA.set_ylabel("Switch ratio")
-    axA.set_ylim(0.2, 1.2)
+    axA.set_ylim(0.2, 1.24)  # headroom above the reference line holds the legend
     axA.set_yticks([0.2, 0.6, 1.0])
-    fig.legend(handles, ["Raw: against the proof's own shuffle", ("Matched: against equally similar\n"
-                         "far steps of the same proof")], loc="upper left", bbox_to_anchor=(0.05 / W, 0.5 / H),
-               frameon=False, handlelength=1.0, labelspacing=0.35, borderaxespad=0, handletextpad=0.4)
+    axA.legend(handles, ["Raw", "Matched"], loc="upper right", ncol=2, frameon=False, handlelength=1.0,
+               borderaxespad=0.0, handletextpad=0.3, columnspacing=0.8)
     # B and C: grouped forests
     rowsB = [(g, lab, _coh_value(S, k), role) for g, lab, k, role in COHERENCE_CHAIN]
     _forest(axB, rowsB, ref=head[0] if head else None, head_x=-(3.55 - 2.2) / 0.9)
@@ -625,7 +628,7 @@ def fig_coherence(S: dict, raw: tuple[float, float, float] | None = None):
     axC.set_xlim(0.72, 1.04)
     axC.set_xticks([0.8, 0.9, 1.0], ["0.8", "0.9", "1.0"])
     axC.set_xlabel("Matched ratio")
-    for xx, yy, letter in ((0.0, 2.72, "A"), (2.2, 2.72, "B"), (4.62, 2.72, "C")):
+    for xx, yy, letter in ((0.0, top + 0.01, "A"), (2.2, top + 0.01, "B"), (4.62, top + 0.01, "C")):
         fig.text(xx / W, yy / H, letter, fontweight="bold", fontsize=style.LETTER_PT, va="bottom", ha="left")
     fig.meta = {"panel_B": [(g, lab, _coh_value(S, k)) for g, lab, k, _ in COHERENCE_CHAIN],
                 "panel_C": [(g, lab, _coh_value(S, k)) for g, lab, k, _ in COHERENCE_ROWS]}
