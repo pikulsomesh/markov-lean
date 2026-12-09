@@ -1,0 +1,107 @@
+% DRAFT: wording is the author's to rewrite
+% Every number is copied from results/robustness/goal_focus/REPORT.md (src/markov_lean/goal_focus.py), computed from
+% the saved judge labels and LeanDojo states in data/repro with no API call.
+% Figure: paper/figures/fig_goal_focus.pdf (a copy of results/robustness/goal_focus/goal_focus.pdf).
+
+\subsection{Switches within one goal and switches where the goal in focus changes}
+\label{app:goal_focus}
+
+\paragraph{Question.} A step's \emph{area} is the two-digit class of the Mathematics Subject Classification
+(MSC 2020) on which both Claude judges agree (the consensus label). A \emph{move} is a pair of consecutive
+consensus-labelled steps of one proof, and a \emph{switch} is a move whose two areas differ. A Lean proof often
+works on several goals: tactics such as \texttt{constructor}, \texttt{refine}, \texttt{cases} or \texttt{have}
+open new goals, and when a goal is closed (at the end of a \texttt{\textperiodcentered} bullet or of a nested
+\texttt{by} block) the next tactic works on another goal. A switch can therefore mean that the same goal was
+rewritten into another area, or only that the proof turned to a different goal. We separate the two.
+
+\paragraph{Rule.} LeanDojo prints a tactic state as goal blocks separated by blank lines, each ending in a line
+that starts with the turnstile $\vdash$, and prints \texttt{no goals} when none is left. For consecutive tactic
+steps $t$ and $t+1$ of a proof, let $n_b$ and $n_a$ be the numbers of goals shown before and after $t$. The
+transition is a \emph{goal closed} when $n_a=0$ or $n_a<n_b$ (the goal in focus was closed and step $t+1$ works
+on another one); a \emph{split} when $n_a>n_b$ (step $t$ opened goals and step $t+1$ works on one of them); a
+\emph{same-goal} transition when $n_a=n_b$ and the first goal before $t+1$ is the first goal after $t$ (the
+same block, or the same target with hypotheses added by a step the trace does not record); and an \emph{other
+goal} transition when $n_a=n_b$ and the next goal is a different one (\texttt{swap}, \texttt{case}, or the start
+of a nested block). A move between labelled steps that are not consecutive (13.4\% of moves skip steps where the
+judges disagree) spans several transitions; it is a same-goal move only if every one of them is, and otherwise a
+\emph{focus change}, labelled goal closed if any transition closes a goal, else other goal, else split. The rule
+reads only the printed states and needs no model. Of the 120{,}136 transitions between consecutive tactic steps,
+64.5\% keep the goal, 25.2\% close it, 9.7\% split it and 0.7\% turn to another goal.
+
+\paragraph{Open goals in the printed states.} The state before a step lists several goals in 0.85\% of the
+128{,}559 steps (0.84\% of consensus-labelled steps; counting turnstile lines and counting goal blocks agree on
+every state), so the figure in Appendix~\ref{app:coherence-robustness} is right as a count of printed goals. That
+state is, however, the focused view: inside a bullet or a nested block only that block's goals are printed. After
+a step, 29.8\% of states show \texttt{no goals} and 9.5\% show several goals, so the proof often has other goals
+waiting outside the printed state, and a one-goal state does not mean a one-goal proof.
+
+\paragraph{Results.} Table~\ref{tab:goal-focus} and Figure~\ref{fig:goal-focus} give the measures for each kind
+of move. Intervals are 95\% percentile bootstraps over proofs (2{,}000 resamples). Of the 83{,}269 moves, 38.8\%
+change the goal in focus, and these carry 53.3\% [52.2, 54.5] of all switches: they switch at 0.150 [0.144,
+0.157] against 0.083 [0.079, 0.087] for same-goal moves, 1.81 times as often. Most of the excess comes from
+closed goals, which switch at 0.173 [0.166, 0.180] and carry 44.5\% of switches; splits switch about as often as
+same-goal moves (0.087). Proofs with at least one switch are 35.9\% of the 7{,}781 proofs; 26.3\% have a switch
+within a goal and 28.5\% a switch at a focus change.
+
+The order effect sits in the same-goal moves. The within-proof matched ratio $\rho_{\mathrm{wp}}$ compares the
+switch rate of adjacent steps with that of far steps (3 to 10 labelled steps apart) of the same proof in the same
+goal-similarity cell, here with all three similarity measures matched; below 1, neighbours switch less than goal
+similarity predicts. It is 0.761 [0.720, 0.804] for same-goal moves and 0.968 [0.944, 0.994] for focus changes
+(0.897 over all moves). Dividing by the ratio of a goal-only classifier on the same pairs (a linear classifier
+that sees one goal state at a time) gives a calibrated ratio of 0.840 [0.773, 0.912] for same-goal moves and
+0.986 [0.945, 1.026] for focus changes, whose interval includes 1. Within focus changes, closed goals show no
+order effect (calibrated 1.022 [0.975, 1.067]), while splits keep one (0.823 [0.733, 0.923]), as expected of a
+move to a goal that the previous step has just produced. Switches at focus changes are also less often detours,
+switches after which the proof later returns to the area it left: 52.9\% [51.6, 54.2] against 67.3\% [65.9,
+68.6] within one goal (59.6\% over all switches).
+
+\paragraph{Sensitivity.} Restricted to moves between consecutive tactic steps (72{,}128 moves), focus changes
+are 34.6\% of moves and carry 47.7\% [46.3, 49.1] of switches (switch rate 0.110 against 0.063); the calibrated
+ratio is 0.736 [0.665, 0.812] within one goal and 0.953 [0.903, 1.005] at focus changes.
+
+\paragraph{Reading.} About half of the area switches in the headline happen where the proof turns to a different
+goal, most often after closing one, and there the switch rate of neighbours is what goal content predicts. The
+coherence beyond goal content measured in Appendix~\ref{app:confound} comes from moves that keep transforming one
+goal, where it is larger than the headline suggests (16\% fewer switches than the goal-only calibration predicts,
+against 6\% over all moves). The classification depends on what LeanDojo traces: a \texttt{have} whose proof is
+written inline is one step, so its side proof is invisible and the move counts as same-goal.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{About half of all area switches happen where the goal in focus changes, and the order effect is in the
+  moves that keep one goal. Moves (pairs of consecutive consensus-labelled steps) by kind: share of moves, switch
+  rate, share of all switches, detour share (switches after which the proof returns to the area it left), the
+  within-proof matched ratio $\rho_{\mathrm{wp}}$ (adjacent against far steps of the same proof at matched goal
+  similarity, all three measures; below 1 means neighbours switch less) and the calibrated ratio
+  ($\rho_{\mathrm{wp}}$ over that of a goal-only classifier on the same pairs). 95\% bootstrap intervals over
+  7{,}781 proofs.}
+  \label{tab:goal-focus}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    Kind & Moves & Switch rate & Switches & Detours & $\rho_{\mathrm{wp}}$ & Calibrated \\
+    \midrule
+    All moves & 100\% & 0.109 & 100\% & 59.6\% & 0.897 [0.874, 0.919] & 0.937 [0.899, 0.976] \\
+    Same goal & 61.2\% & 0.083 & 46.7\% & 67.3\% & 0.761 [0.720, 0.804] & 0.840 [0.773, 0.912] \\
+    Focus change & 38.8\% & 0.150 & 53.3\% & 52.9\% & 0.968 [0.944, 0.994] & 0.986 [0.945, 1.026] \\
+    \quad split & 10.0\% & 0.087 & 8.0\% & 75.2\% & 0.830 [0.764, 0.902] & 0.823 [0.733, 0.923] \\
+    \quad goal closed & 28.1\% & 0.173 & 44.5\% & 48.5\% & 0.996 [0.970, 1.023] & 1.022 [0.975, 1.067] \\
+    \quad other goal & 0.7\% & 0.136 & 0.9\% & 74.7\% & 0.771 [0.592, 0.977] & 0.718 [0.507, 0.985] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_goal_focus.pdf}
+  \caption{Switches where the goal in focus changes, mostly after a goal is closed, are about half of all area
+  switches and show no order effect beyond goal content; moves that keep one goal do. Moves are pairs of
+  consecutive consensus-labelled steps; a move keeps the same goal when the next step works on the goal the
+  previous step produced, and otherwise changes focus by a split (new goals opened), a closed goal, or a turn to
+  another goal. (A) Share of moves and of switches of each kind. (B) Switch rate (dashed: all moves). (C)
+  Within-proof matched ratio $\rho_{\mathrm{wp}}$ (adjacent against far steps of the same proof at matched goal
+  similarity, all three measures) for the judges (filled) and for a goal-only classifier on the same pairs
+  (open); dashed line at 1. Bars are 95\% bootstrap intervals over proofs.}
+  \label{fig:goal-focus}
+\end{figure*}
