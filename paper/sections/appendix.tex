@@ -11,6 +11,27 @@
   \resultstable{table_data}
 \end{table}
 
+% Moved from the Method section (Dec 9) so the main text stays within 8 pages.
+\begin{table}[t]
+  \caption{The quantities we estimate, on the \resSwitchJudgeProofs{} Mathlib
+  proofs of 8 or more tactics (\resSwitchPremiseProofs{} for the areas of cited lemmas),
+  averaged over the unit given; intervals are 95\% bootstrap intervals over
+  proofs.}
+  \label{tab:estimands}
+  \centering\small
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Quantity & Unit & No-order value & Moves with \\
+    \midrule
+    Prevalence & proof: changes area at least once & none & label granularity, judge confidence, proof length \\
+    Raw ratio $\rho$ & proof (Eq.~\ref{eq:shuffle-main}) & 1 & goal similarity of neighbours; label noise pulls it to 1 \\
+    Matched ratio $\rho_{\mathrm{wp}}$ & step pair in a cell (Eq.~\ref{eq:within-proof}) & 1 & how finely content is matched \\
+    Calibrated ratio & judges' over goal-only $\rho_{\mathrm{wp}}$ & 1 & content that the cells miss \\
+    Premise ratio & $\rho$ or $\rho_{\mathrm{wp}}$ on premise areas & 1 & premise-label noise pulls it to 1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 
 All settings are in the code's configuration files: \texttt{configs/pilot.yaml}
 for the data filter and the Markov state model, \texttt{configs/judge.yaml}

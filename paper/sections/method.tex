@@ -106,24 +106,4 @@ trained on the judges' labels and cross-fitted over Mathlib files, and the
 same classifier trained to predict the next tactic. The calibrated ratio
 divides the judges' $\rho_{\mathrm{wp}}$ by the goal-only classifier's on the
 same pairs, with a paired bootstrap over proofs. It is 1 if the judges order
-their labels no more than a labeller without context does. Table~\ref{tab:estimands} lists these quantities with their units and nulls.
-
-\begin{table*}[t]
-  \caption{The quantities we estimate, on the \resSwitchJudgeProofs{} Mathlib
-  proofs of 8 or more tactics (\resSwitchPremiseProofs{} for the areas of cited lemmas),
-  averaged over the unit given; intervals are 95\% bootstrap intervals over
-  proofs.}
-  \label{tab:estimands}
-  \centering\small
-  \begin{tabular}{@{}llll@{}}
-    \toprule
-    Quantity & Unit & No-order value & Moves with \\
-    \midrule
-    Prevalence & proof: changes area at least once & none & label granularity, judge confidence, proof length \\
-    Raw ratio $\rho$ & proof (Eq.~\ref{eq:shuffle-main}) & 1 & goal similarity of neighbours; label noise pulls it to 1 \\
-    Matched ratio $\rho_{\mathrm{wp}}$ & step pair in a cell (Eq.~\ref{eq:within-proof}) & 1 & how finely content is matched \\
-    Calibrated ratio & judges' over goal-only $\rho_{\mathrm{wp}}$ & 1 & content that the cells miss \\
-    Premise ratio & $\rho$ or $\rho_{\mathrm{wp}}$ on premise areas & 1 & premise-label noise pulls it to 1 \\
-    \bottomrule
-  \end{tabular}
-\end{table*}
+their labels no more than a labeller without context does. Table~\ref{tab:estimands} in Appendix~\ref{app:repro} lists these quantities with their units and nulls.
