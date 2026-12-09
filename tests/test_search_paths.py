@@ -132,3 +132,21 @@ def test_majority():
     b = pd.Series(["11", "26", None, "26"], dtype=object)
     c = pd.Series(["26", "34", "11", None], dtype=object)
     assert list(sp.majority([a, b, c])) == ["11", None, None, "26"]
+
+
+def test_judge_agreement_and_human_reference():
+    members = pd.DataFrame({"window_id": ["w0", "w1", "w2"], "proof_id": ["t0", "t1", "t1"]})
+    a = pd.DataFrame({"proof_id": ["w0", "w0", "w1", "w1", "w2"], "step": [-1, 0, -1, 0, -1],
+                      "msc": ["11", "11", "26", "26", "12"]})
+    b = pd.DataFrame({"proof_id": ["w0", "w0", "w1", "w1"], "step": [-1, 0, -1, 0],
+                      "msc": ["11", "12", "11", "26"]})
+    ag = sp.judge_agreement({"a": a, "b": b}, members, n_boot=50, seed=0)["a vs b"]
+    assert ag["windows"] == 2
+    assert ag["window_area"]["value"] == 0.5 and ag["step_area"]["value"] == 0.5
+    h = pd.DataFrame({"proof_id": ["p:x"] * 5 + ["p:y"] * 4 + ["q:z"] * 2,
+                      "step": [-1, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1],
+                      "msc": ["11", "11", "11", "26", "26", "11", "11", "11", "11", "11", "11"]})
+    r = sp.human_window_reference(h, k=4, n_boot=50, seed=0)
+    assert r["proofs"] == 2 and r["projects"] == ["p"]  # q:z has only 2 steps
+    assert r["multi_area"]["value"] == 0.5
+    assert abs(r["switch_per_edge"]["value"] - (1 / 3) / 2) < 1e-9

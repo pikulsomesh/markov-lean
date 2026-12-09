@@ -1,6 +1,7 @@
 % DRAFT for the author's wording. Not \input by main.tex.
 % Suggested table-of-contents entry: "Area paths of proof-search attempts".
-% Numbers from: python -m markov_lean.search_paths (results/search_paths/REPORT.md, 2,000 bootstrap resamples).
+% Numbers from: python -m markov_lean.search_paths (results/search_paths/REPORT.md, 2,000 bootstrap resamples);
+% judge paragraph from the same run with --judge-labels and --human-judge-labels (see results/search_paths/README.md).
 % Figure: paper/figures/search_paths.pdf. Speculative statements are marked [speculative].
 \section{Area paths of proof-search attempts}
 \label{app:search-paths}
@@ -78,6 +79,32 @@ difference of +5.2 points [0.0, +17.5]; over eight expansions (614 attempts,
 only 34 solved later) it is +7.4 points [0.0, +21.5]. \emph{[speculative]}
 The direction would fit failed attempts drifting slightly, but both intervals
 reach zero and the label covers few states.
+
+\paragraph{Judge labels show the same picture.}
+The free labels cover few search states, so we also asked two of the judges,
+Nemotron and Step (served free through NVIDIA's API), to label the 833
+four-expansion windows. Attempts on the same theorem whose first four expanded
+states are identical share one \emph{window}, which leaves 162 distinct
+windows; a judge labels each window's four states as one short proof.
+Nemotron labelled all 162 windows and Step 131. Each judge almost never moves a
+window between areas. Nemotron switches area on 2.6\% [0.7, 5.0] of edges that
+keep the target and on 5.0\% [1.2, 10.6] of edges that change it; Step on
+1.8\% [0.0, 4.1] and on none of 561. Under Nemotron 8.0\% [2.9, 13.8] of
+attempts that end unsolved span two areas, against 6.2\% [0.0, 15.4] of those
+solved later; under Step 3.3\% [0.0, 7.5] against none. No area measure
+separates the two groups (AUROC 0.48--0.52 under either judge), and adding the
+area measures to the search model changes its AUROC by $-0.033$
+[$-0.119$, $+0.025$] with Nemotron's labels and by $+0.009$
+[$-0.002$, $+0.023$] with Step's. The two judges give a window the same area
+62.6\% [53.5, 72.1] of the time; the most common split is number theory
+(Nemotron) against field theory and polynomials (Step). On the roughly half of window states
+where they agree, no attempt changes area. \emph{[speculative]} As a rough
+scale, the same judges' labels of the first four steps of human research
+formalisations (Carleson's theorem, the prime number theorem and sphere
+packing) span two areas in 26.5\% [22.9, 30.3] of proofs under Nemotron and
+14.7\% [11.7, 18.0] under Step. Those judges saw whole proofs, and the
+material is research mathematics rather than competition problems, so the
+gap only suggests that search windows move less than human proofs do.
 
 \paragraph{What does separate failed attempts early.}
 Over the same four expansions, the share of sampled tactics that Lean rejected
