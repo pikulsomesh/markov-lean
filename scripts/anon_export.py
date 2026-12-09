@@ -13,16 +13,20 @@ Steps:
    temporary ``code/`` folder. With ``--results-ref``, ``git archive`` of that ref's ``results/`` is
    laid over it (files the main ref already has win). Nothing is checked out and no branch changes.
 2. Drop what should not travel: the built ``paper/main.pdf``, ``MAC_*.md`` machine notes, patches,
-   and this tooling itself (it lists the identity strings).
+   this tooling itself (it lists the identity strings), and writing-process material (``skills/``,
+   ``docs/draft_mismatches.md``). Then give internal review-round names neutral ones (``RENAMES``:
+   ``results/review2`` -> ``results/checks2``, ``reviewer_checks.py`` -> ``robustness_extra.py``, ...).
 3. Scrub every text file (and the text inside ``.gz``): the author's names and accounts, repo URLs,
    the named author block of the paper, home folders (``/Users/<u>/...`` and ``/home/<u>/...``
    become ``~/...``, or repo-relative inside a checkout of the repo), workspace paths
    (``/mnt/project-files/...`` becomes repo-relative), Anthropic batch ids, ``"commit": "<sha>"``
    fields, ``commit <sha>`` and ``PR <n>`` references, claude.ai links, ``Co-Authored-By`` lines;
-   local time-zone offsets in timestamps become UTC.
+   local time-zone offsets in timestamps become UTC; the moved names and wording that reads as
+   mock-review or rebuttal material become neutral (``NEUTRAL_TEXT``).
 4. Check the tree (``check_tree``): the regexes of the anonymity audit with their allowlists, on
    every file (text, the text in ``.gz``, string columns of ``.parquet``, raw bytes and deflated PDF
-   streams of other binaries); no symlinks; every file ``scripts/rebuild.py`` and the reproduce
+   streams of other binaries), including words that read as review material (reviewer, rebuttal,
+   mock review, area chair, review2/3, ``skills/``) in text and in file names; no symlinks; every file ``scripts/rebuild.py`` and the reproduce
    workflow read is present; ``data/repro/SHA256SUMS`` still matches. Any FAIL: no zip is written.
 5. Write the zip (neutral name, default ``dist/code-anon.zip``).
 
@@ -75,8 +79,25 @@ REDACTED = "<redacted>"
 FAKE_USERS = ("someone", "s", "x", "alex", "ada", "ubuntu")
 ANY_PLACE_USERS = ("ubuntu",)
 
-DROP_EXACT = {"paper/main.pdf": "built paper"}
+DROP_EXACT = {"paper/main.pdf": "built paper", "docs/draft_mismatches.md": "writing-process notes"}
+DROP_PREFIX = {"skills/": "writing-process skill"}
 TOOLING = {"scripts/anon_export.py", "scripts/anon_export.sh", "tests/test_anon_export.py"}
+
+# Neutral names: nothing in the export should read as internal mock-review or rebuttal material.
+# Each (old, new) path prefix is moved in the tree, and NEUTRAL_TEXT rewrites the same strings in
+# every text file, so imports, CLI defaults, rebuild outputs and repro/expected.json still point at
+# the moved files. The private repo keeps its own names.
+RENAMES = [
+    ("results/review2/", "results/checks2/"),
+    ("results/review3/", "results/checks3/"),
+    ("results/robustness/reviewer/", "results/robustness/extra/"),
+    ("src/markov_lean/reviewer_checks.py", "src/markov_lean/robustness_extra.py"),
+    ("paper/sections/review_checks.tex", "paper/sections/coherence_appendix.tex"),
+]
+# Files whose headings carry the ids of an internal question list ("(A1, B2)", "(C3-C5)"); the ids
+# are dropped in these files only (Lean code and other reports use such names for real things).
+QUESTION_ID_FILES = re.compile(r"^(?:src/markov_lean/(?:robustness_extra|judge_checks)\.py|"
+                               r"results/robustness/(?:extra|judge)/|docs/robustness_checks\.md)")
 TEXT_SUFFIXES_SKIP_EMAIL = (".sty", ".bst", ".cls")
 GITHUB_IO_OK = ("teorth.github.io", "thefundamentaltheor3m.github.io")
 EMAIL_OK = re.compile(r"^(anon\.email@(domain|example)\.com|[\w.+-]+@example\.(com|org)|someone@uni\.edu)$", re.I)
@@ -146,6 +167,41 @@ TIMESTAMP = re.compile(r"(\d{4}-\d{2}-\d{2})([T ])(\d{2}:\d{2}:\d{2})(\.\d{1,6})
 TEX_AUTHOR = re.compile(r"\\(icmlauthor|icmlcorrespondingauthor)\{(?!Anonymous)[^{}#]*\}")
 TEX_ARTICLE_AUTHOR = re.compile(r"\\author\{(?!Anonymous)[^{}#]*\}")
 INDEPENDENT = re.compile(r"(?i)independent researcher")
+# (pattern, replacement), in order: wording first, then the moved names of RENAMES. Every rule needs
+# "review" or "skills/" in the text; REVIEW_MATERIAL in the checker catches whatever these miss.
+NEUTRAL_TEXT = [(re.compile(p), r) for p, r in [
+    (r"(?m)^\|\s*`skills/[^\n]*\n", ""),                                   # README row of the skill
+    (r"(?m)^Each section names the question it answers \(the reviewer bank's ids\)\.\n\n?", ""),
+    (r"Answers to the reviewer-bank questions that need", "Robustness checks that need"),
+    (r"Reviewer-bank checks on the existing labels", "Further robustness checks on the existing labels"),
+    (r"reviewer-bank questions [^(|\n]*\(", "further checks ("),
+    (r" ?\(reviewer bank [A-Z]\d+(?:-[A-Z]?\d+)?\)", ""),
+    (r" ?\(mock reviews? [A-Z]\d+(?: and [A-Z]\d+)*\)", ""),
+    (r"The second mock review's main point: ", "One objection: "),
+    (r"Both mock reviews asked the same two things of", "Two questions apply to"),
+    (r"reviewers' \"", "the \""),
+    (r"(?i)\b(robustness) and reviewer checks\b", r"\1 checks"),
+    (r" ?\(review[- ][23]\)", ""),
+    (r"\(review[- ][23](?:,\s*|\s+)", "("),
+    (r"\b([Tt])he review's\b", r"\1he original"),
+    (r"\bthe_review_edges\b", "the_original_edges"),
+    (r"\breview checks\b", "coherence checks"),
+    (r"The question comes from a reviewer: ", "The question: "),
+    (r"\bthe reviewer's own (list|definition)\b", r"the narrow \1"),
+    (r"\b([Tt])he reviewer's narrow\b", r"\1he narrow"),
+    (r"The reviewer's question: retrieval", "Retrieval"),
+    (r"\bthe reviewer's retrieval question\b", "the retrieval question"),
+    (r"\breviewers_list\b", "narrow_list"),
+    (r"\b([Aa]) reviewer\b", r"\1 reader"),
+    (r"\breview([23])\b", r"checks\1"),                                    # results/review2, branch names
+    (r"\breviewer_checks\b", "robustness_extra"),
+    (r"\brobustness/reviewer\b", "robustness/extra"),
+    (r"(robustness/\{[^}\n]*?)\breviewer\b", r"\1extra"),             # results/robustness/{judge,reviewer}/
+    (r"\breview_checks\b", "coherence_appendix"),
+    (r"\bapp:review-checks\b", "app:coherence-checks"),
+]]
+QUESTION_IDS = re.compile(r" ?\((?:(?:[A-D]\d+(?:-[A-D]?\d+)?|[A-D]?\d+ of the twelve|twelve-question #\d+)"
+                          r"(?:,\s*|\s+and\s+)?)+\)")
 
 
 def _to_utc(m: re.Match) -> str:
@@ -225,11 +281,16 @@ class Scrubber:
         t = sub("batch id", BATCH, REDACTED, t, ["msgbatch_"])
         t = sub("commit field", COMMIT_FIELD, r'\1"anonymous"', t, ['commit'])
         t = sub("commit ref", COMMIT_REF, lambda m: "at an earlier commit" if m.group(1) else "an earlier commit",
-                t, ["commit "])
+                t, ["commit"])   # "commit" may end a line, with the hash on the next
         if "PR" in text or "pull request" in low:
             t = sub("PR ref", PR_REF, lambda m: m.group(0) if upstream_pr(m)
                     else ("" if m.group(0).lstrip().startswith("(") else "an earlier change"), t)
         t = sub("tz offset", TIMESTAMP, _to_utc, t, [":00"])
+        if "review" in low or "skills/" in low:
+            for rx, repl in NEUTRAL_TEXT:
+                t = sub("neutral name", rx, repl, t)
+        if QUESTION_ID_FILES.match(path):
+            t = sub("question id", QUESTION_IDS, "", t)
         return t, c
 
 
@@ -277,7 +338,15 @@ TEXT_RULES = [
     ("PR ref", re.compile(r"\bPR\s*#?\d+\b|(?i:\bpull request\s*#?\d+\b)"), ["pr"]),
     ("repo url", re.compile(r"(?i)github\.com/[^/\s]+/markov-lean"), ["github.com/"]),
     ("co-author", re.compile(r"(?i)Co-Authored-By:"), ["co-authored-by:"]),
+    # internal mock-review or rebuttal material, or the writing skill (NEUTRAL_TEXT rewrites the known cases)
+    ("review material", re.compile(r"(?i)\breviewer|\brebuttal|\bmock[-_ ]?reviews?\b|\barea[-_ ]chairs?\b|"
+                                   r"\breview[-_ ]?[23]\b|\breview[-_ ]checks\b|\bthe review's\b|"
+                                   r"(?<![\w.~/-])skills/"),
+     ["review", "rebuttal", "area chair", "area-chair", "area_chair", "skills/"]),
 ]
+# a file or folder name that reads as review material ("preview" is fine)
+REVIEW_NAME = re.compile(r"(?i)(?<![a-z])(?:reviewer|rebuttal|mock[-_]?review|review[-_]?[23](?![0-9])|"
+                         r"review[-_]checks|area[-_]chair)")
 WARN_RULES = [
     ("tz offset", re.compile(r"[+-]0[4-8]:00\""), [':00"']),
     ("github.io", re.compile(r"(?i)\b[\w.-]*github\.io\b"), ["github.io"]),
@@ -348,6 +417,8 @@ class Checker:
             return upstream_pr(m)
         if rule == "workspace path":
             return m.group(0).startswith("/opt/homebrew/bin")   # the stock Homebrew PATH entry
+        if rule == "review material":
+            return suffix in TEXT_SUFFIXES_SKIP_EMAIL         # LaTeX style files ("review version")
         if rule == "github.io":
             return m.group(0).lower() in GITHUB_IO_OK
         return False
@@ -455,10 +526,13 @@ def required_paths(tree: Path) -> set[str]:
         spec = importlib.util.spec_from_file_location("_anon_rebuild", rb)
         mod = importlib.util.module_from_spec(spec)
         sys.modules["_anon_rebuild"] = mod
+        dont_write = sys.dont_write_bytecode
+        sys.dont_write_bytecode = True       # no scripts/__pycache__ (with the tree's path) in the zip
         try:
             spec.loader.exec_module(mod)
         finally:
             sys.modules.pop("_anon_rebuild", None)
+            sys.dont_write_bytecode = dont_write
         for st in mod.STAGES:
             req.add("src/" + st.module.replace(".", "/") + ".py")
             for a in st.args:
@@ -487,6 +561,8 @@ def check_tree(tree: Path, needles: list[str]) -> list[Finding]:
             if p.is_symlink():
                 out.append(Finding("FAIL", "symlink", rel, 0, f"-> {os.readlink(p)}"))
                 continue
+            if REVIEW_NAME.search(name) or rel == "skills":
+                out.append(Finding("FAIL", "review material", rel, 0, "file or folder name"))
             if name in filenames:
                 if any(n.lower() in name.lower() for n in needles):
                     out.append(Finding("FAIL", "name", rel, 0, "file name"))
@@ -548,7 +624,7 @@ def drop_files(tree: Path) -> list[str]:
         for name in filenames:
             p = Path(dirpath) / name
             rel = p.relative_to(tree).as_posix()
-            why = DROP_EXACT.get(rel)
+            why = DROP_EXACT.get(rel) or next((w for pre, w in DROP_PREFIX.items() if rel.startswith(pre)), None)
             if rel in TOOLING:
                 why = "export tooling"
             elif "/" not in rel and re.match(r"MAC_.*\.md$", name):
@@ -559,6 +635,23 @@ def drop_files(tree: Path) -> list[str]:
                 p.unlink()
                 dropped.append(f"{rel}  ({why})")
     return dropped
+
+
+def rename_paths(tree: Path) -> list[str]:
+    """Move every file under an old prefix of ``RENAMES`` to the new one (the text that names them is
+    rewritten by the scrub). Refuses to overwrite: a clash is an error in ``RENAMES``."""
+    moved = []
+    for old, new in RENAMES:
+        src = tree / old.rstrip("/")
+        if not (src.exists() or src.is_symlink()):
+            continue
+        dst = tree / new.rstrip("/")
+        if dst.exists() or dst.is_symlink():
+            raise SystemExit(f"anon_export: cannot rename {old} to {new}: {new} exists")
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        os.rename(src, dst)
+        moved.append(f"{old} -> {new}")
+    return moved
 
 
 def scrub_tree(tree: Path, scrubber: Scrubber) -> dict[str, Counter]:
@@ -624,6 +717,7 @@ def export(ref: str, out: Path | None, tree: Path, needles: list[str], results_r
             added, kept = overlay(Path(tmp) / results_prefix, tree / results_prefix)
         log(f"results from {results_ref}: added {added} file(s), kept {kept} from {ref} where both have one")
     dropped = drop_files(tree)
+    moved = rename_paths(tree)
     changed = scrub_tree(tree, Scrubber(needles))
     findings = check_tree(tree, needles)
     fails = [f for f in findings if f.level == "FAIL"]
@@ -632,6 +726,9 @@ def export(ref: str, out: Path | None, tree: Path, needles: list[str], results_r
     log(f"dropped {len(dropped)} file(s):")
     for d in dropped:
         log("  " + d)
+    log(f"renamed {len(moved)} path(s):")
+    for m in moved:
+        log("  " + m)
     total = Counter()
     for c in changed.values():
         total.update(c)
