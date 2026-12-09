@@ -2,30 +2,42 @@
 \label{sec:discussion}
 
 % DRAFT for the author to rewrite (Dec 8).
-Do Lean proofs move between areas of mathematics? Yes. About a third of
-Mathlib proofs of 8 or more tactics change area under the judges, a share
-that a first expert check suggests is an upper bound, and the moves have a
-shape. A proof keeps a home area and leaves it mostly on short detours, often
-to settle a side condition with a closing tactic, while four in ten switches
-are lasting changes of subject. At matched goal similarity, adjacent steps
-switch area about 5 to 10\% less often than far steps of the same proof, the
-range of the calibrated ratio and of the simulation in
-Appendix~\ref{app:confound-calibration}, while the raw comparison with a
+Do Lean proofs move between areas of mathematics? Yes.
+% DRAFT: prevalence as a range; "upper bound" removed.
+About a third of
+Mathlib proofs of 8 or more tactics change area under the judges, 7\% to 23\% under
+confident or coarse labels, and the moves have a
+% DRAFT: dominant area instead of home area; lasting share given with both definitions.
+shape. A proof keeps a dominant area and leaves it mostly on short detours, often
+to settle a side condition with a closing tactic, while 40\% of switches
+are lasting changes of subject (25\% under the stricter definition of Appendix~\ref{app:triggers}).
+% DRAFT: one effect-size headline, with the cosine-cell value beside it.
+At matched goal similarity, adjacent steps
+switch area about 5 to 10\% less often than far steps of the same proof with all three
+similarity measures (Appendix~\ref{app:confound-calibration}), and 16\% less with cosine cells,
+while the raw comparison with a
 shuffle suggests 29\%. Most of the apparent coherence of a proof is therefore
-the similarity of consecutive goals; what the order adds is the return home.
+% DRAFT: "the return home" replaced by what the home-area nulls support.
+the similarity of consecutive goals and each proof's mix of areas; what the order adds is
+short-range stickiness (Appendix~\ref{app:home-nulls}).
 
-For machine learning, two consequences follow. The next area is predictable
-from the goal and the home area, well beyond an area chain. A hard filter to
+For machine learning, two consequences follow.
+% DRAFT: next-area claim tied to judge labels, with the deployable number.
+The next area is predictable
+well beyond an area chain when past steps carry judge labels, but not yet from a goal-text classifier's labels. A hard filter to
 the step's area is the wrong way to use it: the lemmas a step cites come from
 several areas, only partly through library plumbing, and filtering costs
-retrieval recall, while a soft bonus helps a little on switch steps. Our
-earlier test of area priors inside best-first search, the strategy that
-expands the most promising partial proof first, changed at most two of 244
-miniF2F problems; it reweighted tactic candidates rather than premises, and
-we report it in Appendix~\ref{sec:search}. Using the predicted area to suggest
-lemmas at a likely switch is the natural next test.
+retrieval recall, while a soft bonus helps a little on switch steps.
+% DRAFT: "natural next test" replaced by the App. V result.
+Favouring lemmas cited after past moves between the same two areas raises recall@100 at switch
+steps by 5.4 [4.2, 6.5] points, or 5.1 [3.8, 6.3] with the destination predicted,
+with the switch's timing and origin still from the judges.
+% DRAFT: "Our earlier test" now points to the appendix.
+Area priors on tactic candidates in best-first search changed at most two of 244
+miniF2F problems (Appendix~\ref{sec:search}).
 
-Research formalizations keep their areas in runs about as Mathlib does, but
+% DRAFT: "about as Mathlib" changed to "as much as or more than".
+Research formalizations keep their areas in runs as much as or more than Mathlib does, and
 more of their proofs touch several areas. For authorship this design cannot
 tell: with two AI-written projects from one system and one field, the project
 permutation cannot go below $p = \resPJClaudeAIHP$. A sharper test needs
@@ -44,9 +56,10 @@ one model family. The content-matched ratio
 depends on how finely similarity is matched (0.83 with cosine cells, 0.90
 with all three measures), and its permutation test rejects too often for a
 labeller that is a near-deterministic function of the goal, which is why we
-report the calibrated ratio beside it. Premise areas measure what a step
-uses, not what it is about, and label a third of steps. Steps with several open goals,
-whose area is ill-defined, are 0.85\% of steps and do not move the raw ratio. The traced proofs come from one Mathlib snapshot, filtered to 8 or
+report the calibrated ratio beside it.
+% DRAFT: open-goal sentence cut for space (it is in the appendix checks).
+Premise areas measure what a step
+uses, not what it is about, and label a third of steps. The traced proofs come from one Mathlib snapshot, filtered to 8 or
 more tactics, which may over-represent some areas. The AI-written
 projects share one system and one field, and RH has partial labels from one
 judge.

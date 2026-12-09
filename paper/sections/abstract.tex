@@ -4,21 +4,31 @@ Lean is a proof assistant in which a proof is a sequence of tactics, commands
 that each turn the current goal, the proposition still to be proved, into
 new goals; we ask whether a proof moves between areas of mathematics, taking
 a goal's area to be its top-level class in the Mathematics Subject
+% DRAFT: judges label all 8,423 proofs; prevalence uses the 7,781 with two agreed steps.
 Classification (MSC 2020). Two large language model (LLM) judges, models that name the area of each
-goal, label the steps of \resSwitchJudgeProofs{} proofs from Mathlib, Lean's mathematics
+goal, label the steps of \resNumProofs{} proofs from Mathlib, Lean's mathematics
 library, with \resGoldAccHaiku\% and \resGoldAccSonnet\% accuracy on
-benchmark statements of known area. Our answer is yes: \resSwitchJudgeHas\%
-of these proofs change area at least once, an upper bound by a first expert
-check, and steps in one area come in runs, with adjacent steps switching at
+benchmark statements of known area.
+% DRAFT: prevalence given as a range of label choices; "upper bound" removed.
+Our answer is yes, but how often depends on the labels: \resSwitchJudgeHas\%
+of the \resSwitchJudgeProofs{} proofs with two agreed steps change area at least once,
+22.6\% with six coarse groups of classes and 6.6\% with confident labels only, and a
+first expert check finds adjacent switches at 0.046 against the judges' 0.109;
+% DRAFT: merged with the previous sentence to keep six sentences.
+steps in one area come in runs, with adjacent steps switching at
 0.83 to 0.90 times the rate of equally similar steps further apart in the
 same proof, and \resCoherenceCal{} after calibrating against a classifier that labels
-each goal on its own. Proofs keep a home area: 60\% of switches are
-detours that later return, and six steps on, 82\% of steps share an earlier
-step's area against 56\% under a first-order area chain. For provers, the
-next area is predictable, among the top three for 84\% of switches from the
-goal text and the current and home areas, but the lemmas a step cites mix
+each goal on its own.
+% DRAFT: home-area claim reframed as a dominant area plus short-range stickiness.
+Each proof keeps a dominant area: six steps on, 82\% of steps share an earlier
+step's area against 56\% under a Markov chain on areas and 83\% when a proof's own
+steps are shuffled.
+% DRAFT: 84% qualified by its use of judge labels; deployable 50% and the transition-lemma gain added.
+For provers, the next area is among the top three for 84\% of switches when
+past steps carry judge labels but 50\% when a classifier labels them, and the lemmas a step cites mix
 areas, so filtering retrieval to the step's area loses 4.6 points of
-recall@10, the share of cited lemmas ranked in the top ten. Research
-formalizations keep their areas in runs as Mathlib does, and whether
+recall@10, the share of cited lemmas ranked in the top ten.
+% DRAFT: "as Mathlib does" changed to "as much as or more than".
+Research formalizations keep their areas in runs as much as or more than Mathlib does, and whether
 AI-written proofs move more than human-written ones is a maybe this design
 cannot settle.

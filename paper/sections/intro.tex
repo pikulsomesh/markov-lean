@@ -53,11 +53,12 @@ further apart in the same proof whose goals are equally similar
   \label{fig:overview}
 \end{figure*}
 
+% DRAFT: caption reframed from a remembered home area to a dominant area per proof.
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_area_moves.pdf}
   \caption{Proofs in Mathlib, Lean's mathematics library, move between areas
-  of mathematics, come in runs and return to a home area. Each step of a proof is
+  of mathematics, come in runs and keep a dominant area. Each step of a proof is
   labelled with an area, the top-level class of the Mathematics Subject
   Classification (MSC 2020), by two large language model judges, and we keep
   the steps where both agree. A switch is a change of area between
@@ -68,28 +69,37 @@ further apart in the same proof whose goals are equally similar
   next step goes, for the eight areas with most steps: each row gives the
   share of a step's moves into each area, and the boxed diagonal is the
   share that stays (all counts: Figure~\ref{fig:area-matrix}). (D) Proofs
-  remember a home area: the share of steps in the same area as the step $k$
+  keep a dominant area: the share of steps in the same area as the step $k$
   labelled steps earlier stays near 0.8, while a first-order area chain, in
   which the next area depends only on the current one, decays to 0.47; a model
-  with a home area per proof (Section~\ref{sec:home}) follows the data.
+  with a home area per proof (Section~\ref{sec:home}) follows the data, but so
+  does shuffling each proof's own steps from $k = 2$ on (Appendix~\ref{app:home-nulls}),
+  so the curve reflects each proof's mix of areas more than its order.
   Intervals and bands are 95\% bootstrap intervals over the
   \resSwitchJudgeProofs{} proofs.}
   \label{fig:area-moves}
 \end{figure*}
 
 % DRAFT for the author to rewrite (Dec 8).
-Our answer is yes, and the moves have a shape. Under the judges,
+Our answer is yes, and the moves have a shape.
+% DRAFT: prevalence given as a range over label choices.
+Under the judges,
 \resSwitchJudgeHas\% of Mathlib proofs of 8 or more tactics change area at
-least once (the prevalence). At matched goal similarity, adjacent steps switch
+least once (the prevalence), 22.6\% with coarse groups of areas and 6.6\% with confident labels only. At matched goal similarity, adjacent steps switch
 area at 0.83 to 0.90 times the rate of far steps of the same proof, and
 calibrating against a classifier that labels each goal on its own leaves
 \resCoherenceCal{} [\resCoherenceCalLo, \resCoherenceCalHi]. Most switches
-are detours: 60\% return later to the area they left, and a proof keeps a home
-area that a first-order area chain cannot reproduce (Figure~\ref{fig:area-moves}D).
-The next area is predictable from the goal and the home area, while the
+are detours: 60\% return later to the area they left.
+% DRAFT: "home area" claim reframed; a hidden home fits no better than heterogeneity-aware chains.
+Each proof keeps a dominant area, which a first-order area chain cannot reproduce
+but a shuffle of the proof's own steps nearly can (Figure~\ref{fig:area-moves}D).
+% DRAFT: next-area claim tied to judge labels of past steps.
+The next area is predictable when past steps carry judge labels, while the
 lemmas a step cites (its premises) come from several areas, so limiting
-premise retrieval to the step's area loses recall. Research formalizations
-outside Mathlib keep their areas in runs about as Mathlib does, and more of
+premise retrieval to the step's area loses recall.
+% DRAFT: "about as Mathlib" changed to "as much as or more than".
+Research formalizations
+outside Mathlib keep their areas in runs as much as or more than Mathlib does, and more of
 their proofs switch. Whether AI-written proofs move more than human-written
 ones is a maybe: with two AI-written projects from one system, this design
 cannot tell.
@@ -101,9 +111,11 @@ smooth its labels into runs; relabelling with the steps shuffled tests this
 (Section~\ref{sec:switches}). Consecutive goals share text, so any labeller
 that reads one goal at a time forms runs; the matched and calibrated ratios
 address this (Section~\ref{sec:coherence-def}). The gold set checks
-statements, not steps, and a first expert check of single steps confirms few
-judged switches, so the prevalence is likely an upper bound until the
-goal-only check is in (Section~\ref{sec:data}). Proofs from one Mathlib file
+statements, not steps.
+% DRAFT: "upper bound" removed; prevalence reported as a range.
+A first expert check of single steps confirms few
+judged switches, so we report the prevalence as a range over label choices
+(Sections~\ref{sec:data} and~\ref{sec:switches}). Proofs from one Mathlib file
 are not independent; resampling files gives nearly the same intervals.
 
 \paragraph{Contributions.}
@@ -115,10 +127,15 @@ are not independent; resampling files gives nearly the same intervals.
   model families and a first expert check of single steps.
   \item A within-proof, goal-matched switch ratio $\rho_{\mathrm{wp}}$ with a
   calibration against goal-only labellers, and a description of how proofs
-  move: detours and lasting moves, a home area, and a home-and-excursion model
-  that predicts held-out next areas better than area chains.
-  \item For provers, evidence that the next area is predictable from the
-  goal and that a hard area filter costs premise-retrieval recall.
-  \item The same measurement on four human-written research formalizations,
-  two AI-written ones and one of mixed authorship, under one rule.
+  move: detours and lasting moves, a dominant area per proof, and
+  % DRAFT: contribution restated after the heterogeneity-aware comparison.
+  a home-and-excursion model that beats first- and second-order area chains on held-out next areas
+  but not chains that allow for each proof's mix of areas.
+  % DRAFT: provers bullet states which labels the prediction needs and adds the transition-lemma gain.
+  \item For provers, evidence that the next area is predictable from judged
+  areas but less so from a goal-text classifier, that a hard area filter costs premise-retrieval
+  recall, and that favouring lemmas cited after the same move raises it.
+  % DRAFT: RH moved out of the comparison and kept as a case study.
+  \item The same measurement on four human-written research formalizations and
+  two AI-written ones under one rule, with a project of mixed authorship as a case study.
 \end{itemize}
