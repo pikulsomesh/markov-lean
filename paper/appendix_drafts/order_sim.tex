@@ -1,0 +1,80 @@
+% DRAFT: wording is the author's to rewrite
+% Every number is copied from results/robustness/order_sim/REPORT.md (src/markov_lean/order_sim.py), computed from
+% the saved judge labels in data/repro with no API call. It extends Appendix C.1 (confound_sim.py).
+% Figure: paper/figures/fig_order_sim.pdf (a copy of results/robustness/order_sim/order_sim.pdf).
+
+\subsection{Persistent judge errors without order, and a calibrated test}
+\label{app:order_sim}
+
+\paragraph{Question.} The within-proof matched ratio $\rho_{\mathrm{wp}}$ compares how often adjacent
+consensus-labelled steps switch area with how often far steps (3 to 10 labelled steps apart) of the same proof
+switch at matched goal similarity; below 1, neighbours agree more than goal similarity predicts. The simulation of
+Appendix~\ref{app:confound-calibration} adds judge errors independently at each step. A judge that reads a whole
+proof may instead make the same mistake on several neighbouring steps. Such persistent errors make neighbours agree
+with no order in the proof, so we ask how small a $\rho_{\mathrm{wp}}$ they alone produce. We also check how often
+the stratified permutation test of $\rho_{\mathrm{wp}}$ rejects when there is no order effect, and give a test
+calibrated against goal-only labellers.
+
+\paragraph{Model.} We keep the 91{,}050 consensus-labelled steps of the 7{,}781 pilot proofs, their pairs and their
+similarity cells, and replace the labels. Each step first takes the area a goal-only labeller gives its goal alone,
+so the content has no order: draws from the softened scores of the full-state classifier (soft full-state), that
+classifier's own label (full-state), or the label of the same classifier trained on the goal target only (target
+only), as in Appendix~\ref{app:confound-calibration}. Errors then come in runs: a run starts at a step not already
+in one with probability $s$, lasts $L$ labelled steps (cut at the proof's end), and gives each of its steps the same
+wrong area, drawn once from the judges' area mix. $L$ is 1 (independent errors), 2, 3, 4, or uniform on 1 to 4, and
+$s$ is set so that a share $\varepsilon$ of steps lies in a run. The main error rate is the one implied by the
+judges' accuracy on the gold problems, $\varepsilon = 1-(0.888+0.875)/2 = 0.119$, with 0.086 and 0.154 (the ends of
+the gold intervals), 0.229 (one minus the consensus's step agreement with the expert) and smaller rates (0.01 to
+0.04) besides. Each cell has 100 replicates. The calibrated ratio divides $\rho_{\mathrm{wp}}$ by the goal-only
+classifier's ratio on the real pairs (0.957), as in Appendix~\ref{app:confound}.
+
+\paragraph{Persistent errors alone.} Independent errors leave $\rho_{\mathrm{wp}}$ near 1 (0.990 to 1.002 across
+the three labellers at $\varepsilon=0.119$). Runs do not: with runs of 1 to 4 steps at $\varepsilon=0.119$,
+$\rho_{\mathrm{wp}}$ (all three similarity measures) is 0.562 to 0.772 (calibrated 0.588 to 0.807), and with runs of
+4 it is 0.455 to 0.719, all below the judges' 0.897 (calibrated 0.937); replicate standard deviations are below
+0.012. Far smaller shares of steps in error runs of 1 to 4 already give the judges' value: 0.6\% for the full-state
+labeller, 1.8\% for the soft full-state labeller and 4.1\% for the target-only labeller
+(Figure~\ref{fig:order-sim}A, B). The gold-implied rate is also more error than these labellers leave room for: on
+top of the full-state labeller it makes far pairs switch at 0.308 against the judges' 0.180. Matching the judges'
+far switch rate needs $\varepsilon=0.040$ in runs of 1 to 4, and that null still gives $\rho_{\mathrm{wp}} = 0.692$
+(standard deviation 0.010), with adjacent pairs switching at 0.095 against the judges' 0.109.
+
+\paragraph{Calibrating the permutation test.} With independent errors at 0.02 and no order effect, the
+permutation test (200 stratified permutations) rejects at the 5\% level in 66\% [56, 75] of replicates for the
+full-state labeller, 6\% [2, 13] for the soft full-state labeller and 0\% [0, 4] for the target-only labeller
+(Clopper-Pearson intervals; Figure~\ref{fig:order-sim}C). The appendix's earlier run gave 74\%, 14\% and 0\% with
+other seeds. The test is therefore liberal when labels are a near-deterministic function of the full goal. A
+calibrated test compares the judges' $\rho_{\mathrm{wp}}$ with the distribution of $\rho_{\mathrm{wp}}$ over null
+replicates of a goal-only labeller, with p-value $(1 + \#\{\text{null} \le \text{observed}\})/(R+1)$ for $R=100$
+replicates. Against each of the three labellers with independent errors at 0.02, no null replicate reaches the
+judges' 0.897 ($p = 0.0099$, the smallest value 100 replicates can give); the null means are 0.973, 0.994 and 1.003,
+and the judges' value lies 8.9, 11.9 and 36.2 null standard deviations below them. The calibrated effect, the
+judges' $\rho_{\mathrm{wp}}$ over the null mean, is 0.922 [0.894, 0.950], 0.902 [0.876, 0.929] and 0.894 [0.870,
+0.917] (intervals from the proof bootstrap of the judges' ratio and the null's spread), and 0.828 to 0.880 in
+cosine cells. Against nulls with persistent errors the test goes the other way: with error runs at the gold rate (all three
+labellers), or at the rate that matches the judges' far switching (full-state labeller), the null
+$\rho_{\mathrm{wp}}$ lies below the judges' value (calibrated $p=1$), and the permutation test rejects in all 100
+replicates. The soft full-state labeller already switches at far lags as often as the judges, so it leaves no room
+for added errors.
+
+\paragraph{Reading.} Neighbours in the judges' labels agree more than goal content and independent errors explain,
+and a test calibrated against goal-only labellers confirms this clearly. The same agreement is also what judges
+would produce if a small share of their labels, a few percent of steps, were wrong in runs of a few steps. These
+labels cannot tell an order effect in the proofs from persistence in the judges' errors; separating them needs
+labels whose errors are known to be independent across steps, such as one goal per call.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_order_sim.pdf}
+  \caption{Judge errors that persist over a few neighbouring steps push the within-proof matched ratio
+  $\rho_{\mathrm{wp}}$ (adjacent against far steps of the same proof at matched goal similarity, all three measures;
+  below 1 means neighbours agree more) below the judges' value with no order in the proofs, and the permutation test
+  needs calibration. Synthetic labels on the real pilot proofs: each step takes the area of a goal-only labeller
+  (soft full-state, full-state, target only), and errors replace it in runs that hold one wrong area. (A)
+  $\rho_{\mathrm{wp}}$ against run length at the error rate implied by gold accuracy (0.119). (B) $\rho_{\mathrm{wp}}$
+  against the share of steps in error runs of 1 to 4 steps (grey line at 0.119). Dash-dotted line: the judges' 0.897;
+  dashed line at 1; means of 100 replicates. (C) Share of no-order replicates in which the permutation test rejects
+  at 5\% (dashed line), with 95\% Clopper-Pearson intervals, for independent errors at 0.02, error runs at the rate
+  that matches the judges' far switch rate, and error runs at 0.119.}
+  \label{fig:order-sim}
+\end{figure*}
