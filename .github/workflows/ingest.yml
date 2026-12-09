@@ -1,0 +1,72 @@
+name: Ingest results into paper numbers
+# When the Mac pushes the one-goal labels or the goal-only expert pass, score them with the existing analyses and
+# put the new paper/numbers/*.tex and the diff report (results/ingest/) on a branch ingest/<result> with a pull
+# request for review. Free: no API keys. Math Inc analyses are committed by another workflow's token, which starts
+# no workflow, so run this one by hand for them (result: ai-cases). docs/ingest.md has the details.
+on:
+  push:
+    branches: [one-goal-labels, expert-labels-goal]
+  workflow_dispatch:
+    inputs:
+      result:
+        description: "one-goal, goal-pass, ai-cases or all"
+        required: true
+        default: all
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: ingest-${{ github.ref_name }}-${{ inputs.result }}
+  cancel-in-progress: false
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Which result
+        id: which
+        run: |
+          case "${{ github.event_name }}:${{ github.ref_name }}" in
+            push:one-goal-labels) r=one-goal ;;
+            push:expert-labels-goal) r=goal-pass ;;
+            *) r="${{ inputs.result }}" ;;
+          esac
+          echo "result=$r" >> "$GITHUB_OUTPUT"
+      - name: Ingest
+        env:
+          PY: python
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          bash scripts/ingest.sh "${{ steps.which.outputs.result }}"
+          python -m markov_lean.ingest summary > /dev/null
+          cat results/ingest/SUMMARY.md >> "$GITHUB_STEP_SUMMARY"
+          for f in results/ingest/*/DIFF.md; do printf '\n' >> "$GITHUB_STEP_SUMMARY"; cat "$f" >> "$GITHUB_STEP_SUMMARY"; done
+      - name: Branch and pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RESULT: ${{ steps.which.outputs.result }}
+        run: |
+          branch="ingest/$RESULT"
+          git checkout -B "$branch"
+          git add -f paper/numbers results/ingest
+          # the analyses' own outputs, text only (no parquet)
+          find results/calibration -type f \( -name '*.json' -o -name '*.csv' -o -name '*.md' \) -size -5M \
+            -print0 | xargs -0 -r git add -f --
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -q -m "Ingest $RESULT: paper numbers and diff report" -m "From ${{ github.event_name }} on ${{ github.ref_name }} at ${{ github.sha }}."
+          git push -f origin "$branch"
+          body="New numbers for $RESULT. Before: the paper types these values by hand. After: paper/numbers/*.tex holds them and results/ingest/$RESULT/DIFF.md lists what moved and where old values are still typed. Run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}."
+          existing="$(gh api "repos/${{ github.repository }}/pulls?head=${{ github.repository_owner }}:$branch&state=open" --jq 'length')"
+          if [ "$existing" = 0 ]; then
+            gh api "repos/${{ github.repository }}/pulls" -f title="Ingest $RESULT into paper numbers" \
+              -f head="$branch" -f base=main -f body="$body" --jq .html_url >> "$GITHUB_STEP_SUMMARY" \
+              || echo "Could not open a pull request; compare main...$branch on GitHub." >> "$GITHUB_STEP_SUMMARY"
+          fi
