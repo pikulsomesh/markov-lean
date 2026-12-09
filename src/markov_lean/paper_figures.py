@@ -361,23 +361,36 @@ def _by_length(ax, st: pd.DataFrame) -> dict:
 
 
 
-def _home_panel(ax, sim: pd.DataFrame, detours: dict | None = None, max_lag: int = 8) -> dict:
-    """Same area k labelled steps later: observed, a first-order area chain, and the home-and-excursion model."""
+def _shuffle_curve(nulls: pd.DataFrame, lags: np.ndarray) -> np.ndarray:
+    """The within-proof shuffle's share of steps in the same area k labelled steps later (home_nulls run)."""
+    sh = nulls[nulls["series"] == "Within-proof shuffle"].copy()
+    sh = sh[sh["statistic"].str.startswith("same_area_lag_")]
+    sh["lag"] = sh["statistic"].str.extract(r"lag_(\d+)").astype(int)
+    return sh.set_index("lag")["value"].reindex(lags).to_numpy()
+
+
+def _home_panel(ax, sim: pd.DataFrame, detours: dict | None = None, max_lag: int = 8,
+                nulls: pd.DataFrame | None = None) -> dict:
+    """Same area k labelled steps later: observed, a first-order area chain, the home-and-excursion model and,
+    when ``nulls`` (results/robustness/home_nulls/simulation.csv) is given, the within-proof shuffle."""
     rows = sim[sim["statistic"].str.startswith("same area at lag")].copy()
     rows["lag"] = rows["statistic"].str.extract(r"lag (\d+)").astype(int)
     rows = rows[rows["lag"] <= max_lag].sort_values("lag")
     k = rows["lag"].to_numpy()
     out = {"lag": k.tolist()}
-    series = (("observed", "result", "Observed", "-"),
+    series = [("observed", "result", "Observed", "-"),
               ("M0 first-order chain", "baseline", "First-order area chain", "--"),
-              ("M2 home and excursion", "control", "Home-area model", ":"))
+              ("M2 home and excursion", "control", "Home-area model", ":")]
+    if nulls is not None:
+        rows["within-proof shuffle"] = _shuffle_curve(nulls, k)
+        series.append(("within-proof shuffle", "context", "Shuffled within proof", "-."))
     for col, role, lab, ls in series:
         c, mk = style.ROLE[role]
         y = rows[col].to_numpy()
-        lo, hi = rows[f"{col} lo"].to_numpy(), rows[f"{col} hi"].to_numpy()
         if role == "result":
+            lo, hi = rows[f"{col} lo"].to_numpy(), rows[f"{col} hi"].to_numpy()
             ax.fill_between(k, lo, hi, color=c, alpha=0.18, lw=0)
-        ax.plot(k, y, ls=ls, marker=mk, color=c, ms=4, lw=1.3, label=lab,
+        ax.plot(k, y, ls=ls, marker=mk, color=c, ms=3.5 if role == "context" else 4, lw=1.3, label=lab,
                 mfc=c if role == "result" else "white", mew=1.0)
         out[col] = np.round(y, 4).tolist()
     ax.set_xlabel("Labelled steps later")
@@ -397,7 +410,7 @@ def _home_panel(ax, sim: pd.DataFrame, detours: dict | None = None, max_lag: int
 # ------------------------------------------------------------------------------------------------ Figure 1
 def fig_area_moves(labels: pd.DataFrame, steps: pd.DataFrame, n_areas: int = 8, top_edges: int = 10,
                    examples: list[str] | None = None, home_sim: pd.DataFrame | None = None,
-                   detours: dict | None = None):
+                   detours: dict | None = None, home_nulls: pd.DataFrame | None = None):
     import matplotlib.pyplot as plt
 
     cons = consensus_steps(labels)
@@ -442,7 +455,7 @@ def fig_area_moves(labels: pd.DataFrame, steps: pd.DataFrame, n_areas: int = 8, 
     hm = _heatmap(axB, mc, areas, cax=cax)
     if home_sim is not None:  # panel D: memory of a home area (results/robustness/home_model, area_dynamics)
         axC.set_position([4.85 / W, 0.42 / H, 1.82 / W, 1.5 / H])
-        net = _home_panel(axC, home_sim, detours)
+        net = _home_panel(axC, home_sim, detours, nulls=home_nulls)
     else:
         net = _network(axC, mc, areas, steps_per_area, top_edges=top_edges)
     bl = _by_length(axD, st)
@@ -507,7 +520,7 @@ COHERENCE_CHAIN = [  # panel B: from the raw ratio to the calibrated one, then l
     ("Raw to calibrated", "Matched, all 3 measures", "matched:consensus@all3", "result"),
     ("Raw to calibrated", "Calibrated by classifier", "calibrated:judge/classifier@all3", "result"),
     ("No proof context", "Goal-only classifier", "matched:control:classifier@all3", "control"),
-    ("No proof context", "Next-tactic classifier", "matched:control:tactic@all3", "control"),
+    ("No proof context", "Own tactic", "matched:control:tactic@all3", "control"),
     ("No proof context", "Premise folders", "matched:premise_leandojo@all3", "control"),
 ]
 COHERENCE_ROWS = [  # panel C: sensitivity of the matched ratio
@@ -982,6 +995,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--confound", default="results/review3/confound/summary.json")
     ap.add_argument("--home-model", default="results/robustness/home_model",
                     help="Figure 1D: simulation.csv of the home-and-excursion models ('' for the area network)")
+    ap.add_argument("--home-nulls", default="results/robustness/home_nulls",
+                    help="Figure 1D: simulation.csv with the within-proof shuffle curve ('' to leave it out)")
     ap.add_argument("--area-dynamics", default="results/robustness/area_dynamics",
                     help="Figure 1D: summary.json with the detour shares")
     ap.add_argument("--judge-run", action="append", default=[], metavar="NAME=DIR",
@@ -1012,8 +1027,10 @@ def main(argv: list[str] | None = None) -> int:
                                     columns=["proof_id", "step", "theorem", "file_path", "tactic"])
             home = Path(a.home_model) / "simulation.csv" if a.home_model else None
             dyn = Path(a.area_dynamics) / "summary.json" if a.area_dynamics else None
+            nul = Path(a.home_nulls) / "simulation.csv" if a.home_nulls else None
             made += _save(fig_area_moves(labels, steps,
                                          home_sim=pd.read_csv(home) if home and home.exists() else None,
+                                         home_nulls=pd.read_csv(nul) if nul and nul.exists() else None,
                                          detours=json.loads(dyn.read_text())["detours"] if dyn and dyn.exists()
                                          else None), out, "fig_area_moves", checks)
         if "area_matrix" in which:

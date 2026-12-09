@@ -66,6 +66,27 @@ def test_area_figures_render(tmp_path):
             assert (tmp_path / f"{name}.pdf").exists() and (tmp_path / f"{name}.json").exists(), paths
 
 
+def test_home_panel_draws_within_proof_shuffle(tmp_path):
+    labels, steps = _synthetic()
+    lags = range(1, 9)
+    sim = pd.DataFrame({"statistic": [f"same area at lag {k}" for k in lags]})
+    for col, v in (("observed", 0.8), ("M0 first-order chain", 0.6), ("M2 home and excursion", 0.79)):
+        sim[col], sim[f"{col} lo"], sim[f"{col} hi"] = v, v - 0.01, v + 0.01
+    nulls = pd.DataFrame({"series": ["Within-proof shuffle"] * 10 + ["Observed"],
+                          "statistic": [f"same_area_lag_{k}" for k in range(1, 11)] + ["same_area_lag_1"],
+                          "value": [0.83 - 0.001 * k for k in range(1, 11)] + [0.9]})
+    with style.context():
+        fig = pf.fig_area_moves(labels, steps, home_sim=sim, home_nulls=nulls)
+        pf._save(fig, tmp_path, "fig_area_moves", None)
+    home = json.loads((tmp_path / "fig_area_moves.json").read_text())["home"]
+    assert home["within-proof shuffle"] == pytest.approx([0.829, 0.828, 0.827, 0.826, 0.825, 0.824, 0.823, 0.822])
+
+
+def test_coherence_chain_names_own_tactic():
+    labels = {key: name for _, name, key, _ in pf.COHERENCE_CHAIN}
+    assert labels["matched:control:tactic@all3"] == "Own tactic"
+
+
 @pytest.mark.skipif(not CONFOUND.exists(), reason="confound summary not in this checkout")
 def test_coherence_figures_render(tmp_path):
     S = json.loads(CONFOUND.read_text())
