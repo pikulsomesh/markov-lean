@@ -63,6 +63,7 @@ to 0.823 against 0.778), and the dominant-area model and the cache chain rank th
 more often (0.623 and 0.632 against 0.552). The folder chain gains on M0 (0.513 against 0.575) but stays well behind
 M2, so the proof's own areas carry information that its folder does not.
 
+% DRAFT: caption says which folds the table uses.
 \begin{table*}[t]
   \caption{Models with a per-proof area mix and no home state predict the next area at least as well as the
   home-and-excursion model (M2), and the cache chain reproduces the observed detour share, which M2 does not.
@@ -72,7 +73,8 @@ M2, so the proof's own areas carry information that its folder does not.
   runs with the observed proof lengths, first areas and folders (observed 95\% intervals are in the text).
   Lag 6: share of labelled steps in the same area as the step 6 labelled steps earlier. Detours: share of switches
   after which the proof returns to the area it left. Imm.\ ret.: share of switches that return at the next labelled step. Never sw.: share of proofs with no
-  switch. M0 and M1: first- and second-order area chains.}
+  switch. M0 and M1: first- and second-order area chains. Folds are those of the M2 evaluation, so the chains'
+  held-out values differ slightly from Table~\ref{tab:next-area}, which uses another five-fold split.}
   \label{tab:home-nulls}
   \centering\footnotesize\setlength{\tabcolsep}{2.5pt}
   \begin{tabular}{@{}lllrr|rrrr@{}}
@@ -96,6 +98,7 @@ M2, so the proof's own areas carry information that its folder does not.
   \end{tabular}
 \end{table*}
 
+% DRAFT: observed switch rate labelled as pooled over moves.
 \paragraph{Simulated against observed.} Figure~\ref{fig:home-nulls} compares the simulations. The same-area share at
 lags 2 to 10 is matched about equally well by M2 (mean absolute gap 0.013), the within-proof shuffle (0.013) and the
 cache chain (0.021), and less well by the mixture (0.029) and the dominant-area model (0.065), whose simulated proofs
@@ -104,7 +107,7 @@ clearly. M2 gives 0.420 against 0.596 [0.586, 0.606] observed, the mixture 0.522
 switches that leave an area other than the first one, M2 gives 0.141 detours against 0.544 observed, while the cache
 chain gives 0.489 and the mixture 0.449: real proofs return to side areas as well as to their first area, and a
 model that remembers the proof's whole area mix reproduces this where a single home does not. No model reproduces
-every statistic. The cache chain switches too often (0.147 switches per move against 0.109 observed, with 0.853
+every statistic. The cache chain switches too often (0.147 switches per move against 0.109 observed, pooled over moves, with 0.853
 against 0.891 of moves staying in the same area) and has too few proofs that never switch (0.561 against 0.641); the
 mixture matches the share that never switch (0.640) and the stay rate (0.893) but has too few detours.
 

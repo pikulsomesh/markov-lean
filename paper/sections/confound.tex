@@ -57,8 +57,11 @@ for structural moves, where the step opens, splits or closes goals
 \texttt{refine}, \texttt{constructor}, \texttt{intro}, \texttt{apply} and
 similar; 0.89 [0.85, 0.92], and 0.93 [0.89, 0.98] for the goal-splitting six
  listed first),
-including those where the goal target also changes most (0.91 [0.87, 0.95]). It is below 1 in all 17 Mathlib folders with at least 100
-proofs (Holm-adjusted $p<0.05$ in 14) and above 1 only for the pooled smaller folders, and leaving any one folder out keeps it
+including those where the goal target also changes most (0.91 [0.87, 0.95]).
+% DRAFT: folder p-values qualified as coming from the liberal permutation test.
+It is below 1 in all 17 Mathlib folders with at least 100
+proofs (the stratified permutation test with Holm's step-down correction gives $p<0.05$ in 14, but
+Appendix~\ref{app:confound-calibration} shows that test to be liberal) and above 1 only for the pooled smaller folders, and leaving any one folder out keeps it
 between 0.82 and 0.83 (Figure~\ref{fig:coherence-folders}).
 A logistic regression of switching on lag band, with proof fixed effects,
 splines of the three similarity measures, identical targets, goal-count change
@@ -71,14 +74,14 @@ both switches and stays, 200 bootstrap resamples).
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{figures/fig_coherence_folders.pdf}
-  % DRAFT: caption separates "below 1" (all 17) from the Holm-corrected test (14).
+  % DRAFT: caption says the filled markers come from a test that Appendix C.1 shows to be liberal.
   \caption{The order effect is below 1 in all 17 Mathlib folders with at
-  least 100 labelled proofs, and significant after Holm's correction in 14. Within-proof matched ratio $\rho_{\mathrm{wp}}$
+  least 100 labelled proofs as a point estimate. Within-proof matched ratio $\rho_{\mathrm{wp}}$
   with cosine cells (adjacent steps against equally similar far steps of the
   same proof) per folder, with its number of proofs that have a matched pair,
-  and for the pooled smaller folders (other); filled where the permutation
-  $p < 0.05$ after Holm's correction for the 17 folders (the permutation test
-  and the bootstrap interval can disagree near 1). Consensus labels; 95\% bootstrap
+  and for the pooled smaller folders (other); filled where the stratified permutation
+  $p < 0.05$ after Holm's step-down correction for the 17 folders, a test that
+  Appendix~\ref{app:confound-calibration} shows to be liberal, so the bootstrap intervals are the evidence. Consensus labels; 95\% bootstrap
   intervals over proofs; dotted line at the ratio over all folders, dashed
   at 1.}
   \label{fig:coherence-folders}

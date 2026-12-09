@@ -50,8 +50,10 @@ ahead of the tool on top-3 for four of the six projects (71.1--87.5\%), but has 
 AUROC than the tool on every project (all intervals in the report).
 
 \paragraph{Without judges.}
-% DRAFT: the 73% is named as a separate fit.
-A user has no judges, so the deployable version also tags the areas of steps $1,\dots,i$ itself. Its
+% DRAFT: the 73% is named as a separate fit; the look-ahead in judged past areas stated.
+The judged areas of steps $1,\dots,i$ above come from judges that read the whole proof, including step $i+1$, so
+the 87.2\% may hold some look-ahead. A user has no judges, so the deployable version also tags the areas of steps
+$1,\dots,i$ itself. Its
 top-3 falls to 50.0\% [48.8, 51.2], below the chain on judged areas: a goal-text tagger of this kind agrees with the
 judges on 73.4\% of goals (top-1, in the retrieval check of Appendix~\ref{app:retrieval}; a separate fit from
 the 75\% classifier of Appendix~\ref{app:confound}), and its errors look like switches to the sequence model. Changing area only when the
@@ -72,10 +74,12 @@ adding the area readouts lowers it by 0.066 [0.010, 0.117]; the prover's own pat
 [0.61, 0.79]. Search attempts on these short problems stay in their starting area (Appendix~\ref{app:search-paths}), so area signals carry little here; the demo therefore shows no stall score. Whether area dynamics signal saturation in research-scale
 proofs, where areas do move, needs failed attempts at that scale, which our data do not contain.
 
+% DRAFT: the retriever named as plain BM25, without the popularity prior of Appendix O; steps told apart.
 \paragraph{Lemmas.}
 At the first step after a switch from area $A$ to area $B$ (1{,}801 held-out steps with a cited premise
-in the 61{,}540-theorem retrieval corpus), adding a bonus for lemmas cited after past $A$-to-$B$ moves to
-a bag-of-words ranking of the goal (BM25) raises recall@100 from 32.6\% to 38.0\% (paired $+5.4$ [4.2,
+in the 61{,}540-theorem retrieval corpus; Appendix~\ref{app:retrieval} instead scores the 1{,}172 steps after which
+the area changes), adding a bonus for lemmas cited after past $A$-to-$B$ moves to
+plain BM25, a bag-of-words ranking of the goal without the popularity prior of Appendix~\ref{app:retrieval}, raises recall@100 from 32.6\% to 38.0\% (paired $+5.4$ [4.2,
 6.5] points) and recall@10 by 1.2 [0.4, 2.1] points. With the destination predicted by the tool instead
 of the judged one, the gain at 100 is $+5.1$ [3.8, 6.3] points. Ranking by the lemmas cited right after the same move alone is
 well below BM25 (recall@10 7.2\% against 18.3\%).
