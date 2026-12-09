@@ -6,7 +6,7 @@ print size, bold A/B/C panel letters, and a second cue (marker, line style or di
 
 Figures (``python -m markov_lean.paper_figures all --out paper/figures``):
 
-* ``fig_area_moves`` (main text, Figure 1).  What the paper measures, on real proofs: (A) three Mathlib proofs as
+* ``fig_area_moves`` (main text, Figure 2; Figure 1 is the schematic in ``schematic.py``).  What the paper measures, on real proofs: (A) three Mathlib proofs as
   strips of steps coloured by the judges' area, a black bar at each switch and the MSC code under each run;
   (B) switches per move against the within-proof shuffle expectation by proof length, with the overall ratio;
   (C) where steps go when they change area: a row-normalized transition heatmap of the eight largest areas, the

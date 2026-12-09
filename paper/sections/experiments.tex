@@ -175,6 +175,24 @@ area keeps only 59.2\% [58.0, 60.4] of cited lemmas and lowers recall@10 by
 ($-1.4$ points), and a soft bonus for the step's area helps only on switch
 steps, by 1.5 [0.4, 2.7] points (Appendix~\ref{app:retrieval}).
 
+% Float placed before its section (Dec 9) so it can print on page 8.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_projects_like.pdf}
+  \caption{Research formalizations keep their areas in runs about as Mathlib
+  does, but more of their proofs switch at all. Every row uses the same rule:
+  the area both Claude judges give a step, nested tactic blocks counted once,
+  and proofs of 8 or more tactics (number of proofs in brackets). Human:
+  the prime number theorem and beyond (PNT+), Carleson's theorem, sphere
+  packing in dimension 8 and the polynomial Freiman--Ruzsa conjecture (PFR);
+  AI: Navier--Stokes and Euler, written largely by one AI system.
+  (A) Within-proof matched ratio $\rho_{\mathrm{wp}}$ (adjacent steps against
+  equally similar steps 3 to 10 apart in the same proof); below 1 (dashed)
+  means steps in one area come in runs. (B) Share of proofs that change area
+  at least once. Lines are 95\% bootstrap intervals over proofs.}
+  \label{fig:projects-like}
+\end{figure*}
+
 \subsection{Research formalizations and AI-written proofs}
 \label{sec:projects}
 % DRAFT for the author to rewrite. Numbers from `python -m markov_lean.projects_figure` via `markov-lean paper`.
@@ -215,21 +233,5 @@ $p = \resPJClaudeAIHP$. The Riemann hypothesis project, of mixed authorship
 and labelled only by the Step judge, is closest to a shuffle; we keep it as a
 case study (Appendix~\ref{app:third-judge}).
 
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{figures/fig_projects_like.pdf}
-  \caption{Research formalizations keep their areas in runs about as Mathlib
-  does, but more of their proofs switch at all. Every row uses the same rule:
-  the area both Claude judges give a step, nested tactic blocks counted once,
-  and proofs of 8 or more tactics (number of proofs in brackets). Human:
-  the prime number theorem and beyond (PNT+), Carleson's theorem, sphere
-  packing in dimension 8 and the polynomial Freiman--Ruzsa conjecture (PFR);
-  AI: Navier--Stokes and Euler, written largely by one AI system.
-  (A) Within-proof matched ratio $\rho_{\mathrm{wp}}$ (adjacent steps against
-  equally similar steps 3 to 10 apart in the same proof); below 1 (dashed)
-  means steps in one area come in runs. (B) Share of proofs that change area
-  at least once. Lines are 95\% bootstrap intervals over proofs.}
-  \label{fig:projects-like}
-\end{figure*}
 
 \IfFileExists{sections/case_studies_main.tex}{\input{sections/case_studies_main}}{}

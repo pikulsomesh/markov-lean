@@ -30,7 +30,28 @@ steps in one area come in runs. Shuffling each proof's areas is the wrong
 comparison, because consecutive goals share most of their text and any
 labeller that reads one goal at a time also produces runs. Our main statistic,
 the within-proof matched ratio, therefore compares adjacent steps with steps
-further apart in the same proof whose goals are equally similar.
+further apart in the same proof whose goals are equally similar
+% DRAFT (Dec 9): pointer to the new overview figure, for the author's wording.
+(Figure~\ref{fig:overview}).
+
+% DRAFT caption for the author to rewrite (Dec 9). Drawn by `python -m markov_lean.schematic`.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_overview.pdf}
+  \caption{How the analysis works, on one made-up proof. (A) Proofs of 8 or
+  more tactics from Mathlib, Lean's mathematics library, and from research
+  formalizations are traced into the goal before each tactic. (B) Two large
+  language model (LLM) judges give each goal a top-level code of the
+  Mathematics Subject Classification (MSC 2020), here 26 real functions, 03
+  logic and set theory and 54 general topology; a step keeps an area only
+  where both agree. (C) The within-proof matched ratio $\rho_{\mathrm{wp}}$
+  compares adjacent labelled steps with equally similar steps 3 to 10 apart in
+  the same proof: it divides the rate at which the first change area by that
+  of the second. The Mathlib value has a 95\% bootstrap interval over proofs. (D) A switch is a detour if the proof
+  later returns to the area it left and a lasting move if not; the home area
+  is the one a proof starts in and returns to.}
+  \label{fig:overview}
+\end{figure*}
 
 \begin{figure*}[t]
   \centering
