@@ -563,6 +563,44 @@ def judge_analysis(nodes: pd.DataFrame, S: pd.DataFrame, members: pd.DataFrame, 
     return out, att
 
 
+def judge_agreement(labels: dict[str, pd.DataFrame], members: pd.DataFrame, *, n_boot: int,
+                    seed: int) -> dict:
+    """Pairwise agreement of judges on the windows both answered: the window-level area (``step == -1``) and the
+    per-step areas, with intervals over theorems."""
+    thm = members.drop_duplicates("window_id").set_index("window_id")["proof_id"]
+    out = {}
+    names = list(labels)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            m = labels[a].merge(labels[b], on=["proof_id", "step"], suffixes=("_a", "_b"))
+            m = m.assign(same=(m["msc_a"].astype(str) == m["msc_b"].astype(str)).astype(float),
+                         theorem=m["proof_id"].map(thm))
+            w, st = m[m["step"] == -1], m[m["step"] >= 0]
+            out[f"{a} vs {b}"] = {
+                "windows": int(len(w)),
+                "window_area": _ci(*cluster_boot(w, lambda z: z["same"].mean(), cluster="theorem", n_boot=n_boot,
+                                                 seed=seed)),
+                "step_area": _ci(*cluster_boot(st, lambda z: z["same"].mean(), cluster="theorem", n_boot=n_boot,
+                                               seed=seed))}
+    return out
+
+
+def human_window_reference(labels: pd.DataFrame, k: int = 4, *, n_boot: int, seed: int) -> dict:
+    """Judge step labels of human proofs (e.g. the research-project case labels), cut to their first ``k`` steps:
+    share of proofs whose ``k`` steps span 2+ areas and the switch rate per step-to-step edge. Only proofs with all
+    ``k`` steps labelled count; intervals resample proofs. A rough reference: the judge saw the whole proof, and
+    these are research formalisations, not competition problems."""
+    d = labels[(labels["step"] >= 0) & (labels["step"] < k)]
+    w = d.pivot_table(index="proof_id", columns="step", values="msc", aggfunc="first").dropna()
+    if w.shape[1] < k:
+        return {"proofs": 0}
+    t = pd.DataFrame({"proof_id": w.index, "span": (w.nunique(axis=1) >= 2).astype(float).to_numpy(),
+                      "sw": np.mean([(w[i] != w[i + 1]).astype(float).to_numpy() for i in range(k - 1)], axis=0)})
+    return {"proofs": int(len(t)), "projects": sorted({str(x).split(":")[0] for x in t["proof_id"]}),
+            "multi_area": _ci(*cluster_boot(t, lambda z: z["span"].mean(), n_boot=n_boot, seed=seed)),
+            "switch_per_edge": _ci(*cluster_boot(t, lambda z: z["sw"].mean(), n_boot=n_boot, seed=seed))}
+
+
 def majority(cols: Sequence[pd.Series]) -> pd.Series:
     """Per node, the area a strict majority of judges gave (``None`` on a tie or with fewer than two labels)."""
     out = []
@@ -723,6 +761,19 @@ def report(s: dict) -> str:
                      f"{_f(v['switch_keeps_target'])} ({v['switch_keeps_target']['edges']}) | "
                      f"{_f(v['switch_changes_target'])} ({v['switch_changes_target']['edges']}) | "
                      f"{_f(v['multi_area_failed'])} | {_f(v['multi_area_solved_later'])} |")
+        if s.get("judge_agreement"):
+            L += ["", "Judge agreement on the windows both answered (majority is defined only where they agree):", "",
+                  "| judges | windows | same window area | same step area |", "|---|---|---|---|"]
+            for pr, v in s["judge_agreement"].items():
+                L.append(f"| {pr} | {v['windows']} | {_f(v['window_area'])} | {_f(v['step_area'])} |")
+        if s.get("human_reference"):
+            L += ["", "Rough reference, same judges on human proofs (research-project case labels, first 4 steps; "
+                  "the judge saw the whole proof):", "",
+                  "| judge | proofs | projects | 2+ areas | switch per edge |", "|---|---|---|---|---|"]
+            for j, v in s["human_reference"].items():
+                if v.get("proofs"):
+                    L.append(f"| {j} | {v['proofs']} | {', '.join(v['projects'])} | {_f(v['multi_area'])} | "
+                             f"{_f(v['switch_per_edge'])} |")
         for j, v in s["judges"].items():
             w = v["stall_or_wander"]
             L += ["", f"### {j}: stall or wander and early signal (first 4 expansions)", "",
@@ -753,7 +804,7 @@ def _jsonable(o):
 
 def run(runs: Sequence[str], classifier: str, leandojo_train: str | None, leandojo_test: str, out: str,
         figures: str | None, *, k: int = 8, min_p: float = 0.5, n_boot: int = 2000, seed: int = 0,
-        judges: dict[str, str] | None = None, log=print) -> dict:
+        judges: dict[str, str] | None = None, human_judges: dict[str, str] | None = None, log=print) -> dict:
     t0 = time.time()
     outp = Path(out)
     outp.mkdir(parents=True, exist_ok=True)
@@ -790,12 +841,17 @@ def run(runs: Sequence[str], classifier: str, leandojo_train: str | None, leando
             nodes[f"judge:{name}"] = cols[name] = judge_node_labels(nodes, members, pd.read_parquet(path), k=4)
         if len(cols) >= 2:
             nodes["judge:majority"] = majority(list(cols.values()))
+            summary["judge_agreement"] = judge_agreement({n: pd.read_parquet(p) for n, p in judges.items()},
+                                                         members, n_boot=n_boot, seed=seed)
         summary["judges"] = {}
         for c in [c for c in nodes.columns if c.startswith("judge:")]:
             summary["judges"][c.removeprefix("judge:")], att = judge_analysis(nodes, S, members, c, k=4,
                                                                              n_boot=n_boot, seed=seed)
             atts.append(att.assign(label=c))
         log(f"  judge labels done ({time.time() - t0:.0f}s)")
+    if human_judges:
+        summary["human_reference"] = {n: human_window_reference(pd.read_parquet(p), k=4, n_boot=n_boot, seed=seed)
+                                      for n, p in human_judges.items()}
     pd.concat(atts).to_csv(outp / "attempts.csv", index=False)
     E.drop(columns=["state", "target", "p_target"], errors="ignore").to_csv(outp / "edges.csv", index=False)
     summary = _jsonable(summary)
@@ -825,10 +881,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--judge-labels", nargs="*", default=[], metavar="NAME=PATH",
                     help="judge labels.parquet for the four-expansion windows (window_steps), e.g. nemotron=...")
+    ap.add_argument("--human-judge-labels", nargs="*", default=[], metavar="NAME=PATH",
+                    help="the same judges' step labels of human proofs (rough reference for the windows)")
     a = ap.parse_args(argv)
     judges = dict(x.split("=", 1) for x in a.judge_labels)
+    human = dict(x.split("=", 1) for x in a.human_judge_labels)
     run(a.runs, a.classifier, a.leandojo_train or None, a.leandojo_test, a.out, a.figures, k=a.k, min_p=a.min_p,
-        n_boot=a.n_boot, seed=a.seed, judges=judges)
+        n_boot=a.n_boot, seed=a.seed, judges=judges, human_judges=human)
     return 0
 
 
