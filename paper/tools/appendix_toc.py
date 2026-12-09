@@ -24,7 +24,7 @@ GROUPS = {
     "app:related": "Related work",
 }
 
-INPUT = re.compile(r"^\\input\{(sections/[^}]+)\}|^\\IfFileExists\{(sections/[^}]+)\}", re.M)
+INPUT = re.compile(r"^\\input\{((?:sections|appendix_drafts)/[^}]+)\}|^\\IfFileExists\{((?:sections|appendix_drafts)/[^}]+)\}", re.M)
 SECTION = re.compile(r"^\\section\{(.+?)\}\s*\n(?:\s*%[^\n]*\n)*\s*\\label\{([^}]+)\}", re.M)
 
 

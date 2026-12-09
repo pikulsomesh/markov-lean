@@ -46,7 +46,7 @@ The other five judges have false positive rates of at most 2.7\% in every area.
 \begin{figure*}[t]
   \centering
   \maybefigure{judge_families_areas}{\textwidth}
-  \caption{\textcolor{red}{[DRAFT]} Per-area accuracy of seven judges on 160 strict gold problems.
+  \caption{Per-area accuracy of seven judges on 160 strict gold problems.
   (A)~True positive rate (recall) per gold area; the number of problems of each area is under its code.
   (B)~False positive rate, the percentage of problems from other areas that the judge gives this code.
   All judges miss the two logic problems (03) and half of the sequences-and-series problems (40); the lower
@@ -95,8 +95,8 @@ answers best (area under the ROC curve 0.89); Haiku's (0.77) lies within the ran
 \begin{figure*}[t]
   \centering
   \maybefigure{judge_families_errors}{\textwidth}
-  \caption{\textcolor{red}{[DRAFT]} The judges' errors are shared across families (160 strict gold problems).
-  (A)~Cohen's kappa of the error indicators for each pair of judges.
+  \caption{The judges' errors are shared across families (160 strict gold problems).
+  (A)~Cohen's $\kappa$ (agreement corrected for chance) of the error indicators for each pair of judges.
   (B)~Share of problems by the number of judges wrong on them, observed (solid) and expected if each judge
   erred independently at its own rate (hatched); bars, 95\% bootstrap intervals over problems.
   (C)~Recall of the two Claude judges minus the mean recall of the five other judges, per gold area (problems in
@@ -107,7 +107,7 @@ answers best (area under the ROC curve 0.89); Haiku's (0.77) lies within the ran
 \paragraph{What the errors do to the switch ratio.}
 An area switch is a change of label between two steps of a proof; $\rho_{\mathrm{wp}}$ is the switch rate of
 adjacent steps divided by the switch rate of far-apart steps with matched content, within the same proof.
-To see how a judge's errors would move it, we take the Claude consensus labels of the pilot proofs, replace
+To see how a judge's errors would move it, we take the Claude consensus labels of the pilot set, the Mathlib proofs both Claude judges labelled, replace
 each label with a draw from the judge's gold confusion matrix (the probability of each answer given the true
 area), and recompute $\rho_{\mathrm{wp}}$ on the same step pairs.
 We draw the errors in two ways.
@@ -130,8 +130,8 @@ order effect give ratios between 0.96 and 1.00.
 \begin{figure}[t]
   \centering
   \maybefigure{judge_families_switch}{\columnwidth}
-  \caption{\textcolor{red}{[DRAFT]} Within-proof matched ratio $\rho_{\mathrm{wp}}$ of the pilot proofs after
-  their Claude consensus labels are corrupted with each judge's gold confusion matrix (mean and range over 10
+  \caption{Within-proof matched ratio $\rho_{\mathrm{wp}}$ (adjacent steps against equally similar steps further apart in the same proof) of the pilot set, the Mathlib proofs both Claude judges labelled, after
+  their Claude consensus (the area both Claude judges give a step) is corrupted with each judge's gold confusion matrix (mean and range over 10
   draws; dashed line, the labels as read).
   Red: a new error at every step.
   Blue: one error per proof and area, kept along the proof.
@@ -143,6 +143,6 @@ order effect give ratios between 0.96 and 1.00.
 The comparison rests on 160 problems, with fewer than 15 problems in six of the eleven areas; the per-area
 intervals in those areas are wide.
 The gold label is a problem's area, while the paper labels proof steps; on the 254 expert-labelled steps
-where the author was sure, the Claude consensus agrees with the author on 0.815 [0.77, 0.86] of steps, and
-the other families' agreement on these steps is \tbd.
+where the author was sure, the Claude consensus agrees with the author on 0.815 [0.77, 0.86] of steps;
+the other families' agreement on these steps is not yet measured.
 The expert steps were drawn where Haiku and Sonnet agree, so they cannot separate the two Claude judges.

@@ -1,7 +1,7 @@
 % DRAFT for the author's wording. Not \input in main.tex yet: add \input{sections/suggest_appendix} to the
 % appendix if it stays. Every number is from results/robustness/suggest_eval/REPORT.md
 % (python -m markov_lean.suggest_eval; no API call). Figure: results/robustness/suggest_eval/suggest_eval.pdf.
-\section{A next-area tool, evaluated offline (draft)}
+\section{A next-area tool, evaluated offline}
 \label{sec:suggest}
 
 \paragraph{What the tool does.}
@@ -10,8 +10,7 @@ Given the goal states of a proof so far, the tool returns (i) the area of each g
 an excursion, (iii) the probability that the next step changes area, and (iv) a ranked list of
 destination areas with lemmas that Mathlib proofs cited right after the same move. An \emph{area} is a
 two-digit Mathematics Subject Classification (MSC 2020) code. It combines two models. The
-\emph{home-and-excursion model} is a hidden semi-Markov model fitted to area sequences (% TODO: cite its appendix once in the paper
-): its hidden state is the home area, whether the proof is on an excursion and for how long. The
+\emph{home-and-excursion model} is a hidden semi-Markov model fitted to area sequences (Appendix~\ref{app:home-model}): its hidden state is the home area, whether the proof is on an excursion and for how long. The
 \emph{area tagger} is a multinomial logistic regression on term frequency--inverse document frequency
 (TF-IDF) features of the identifiers in a goal, trained to predict the area the two Claude judges agreed
 on. The tool pools the two forecasts: destinations by a weighted geometric mean, the switch probability by
@@ -66,8 +65,7 @@ Appendix~\ref{sec:search}: in 75 solved miniF2F problems (7 search runs), an exp
 \emph{stalled} if no proof was found below it (783 of 1{,}989 nodes). Depth and goal shape (length,
 number of goals and hypotheses, relative to the root and the parent) give AUROC 0.61 [0.49, 0.70];
 adding the area readouts lowers it by 0.066 [0.010, 0.117]; the prover's own path score gives 0.71
-[0.61, 0.79]. Search attempts on these short problems stay in their starting area (% TODO: cite the search-trajectory analysis
-), so area signals carry little here; the demo therefore shows no stall score. Whether area dynamics signal saturation in research-scale
+[0.61, 0.79]. Search attempts on these short problems stay in their starting area (Appendix~\ref{app:search-paths}), so area signals carry little here; the demo therefore shows no stall score. Whether area dynamics signal saturation in research-scale
 proofs, where areas do move, needs failed attempts at that scale, which our data do not contain.
 
 \paragraph{Lemmas.}
@@ -75,7 +73,7 @@ At the first step after a switch from area $A$ to area $B$ (1{,}801 held-out ste
 in the 61{,}540-theorem retrieval corpus), adding a bonus for lemmas cited after past $A$-to-$B$ moves to
 a bag-of-words ranking of the goal (BM25) raises recall@100 from 32.6\% to 38.0\% (paired $+5.4$ [4.2,
 6.5] points) and recall@10 by 1.2 [0.4, 2.1] points. With the destination predicted by the tool instead
-of the judged one, the gain at 100 is $+5.1$ [3.8, 6.3] points. Ranking by these bridge lemmas alone is
+of the judged one, the gain at 100 is $+5.1$ [3.8, 6.3] points. Ranking by the lemmas cited right after the same move alone is
 well below BM25 (recall@10 7.2\% against 18.3\%).
 
 \begin{figure}[t]

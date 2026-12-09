@@ -105,7 +105,7 @@ popular at a switch than elsewhere.
   popular plumbing is over-represented at switches. (A) Within-file ratio of
   reuse (other traced proofs citing the lemma) between crossing lemmas and
   one-area lemmas, standardized over file~$\times$ proof length; red rows
-  use consensus judge labels (7{,}781 pilot proofs; detour and
+  use consensus (the area both Claude judges give a step) (7{,}781 pilot proofs, the Mathlib sample both judges labelled; detour and
   ends-elsewhere rows compare with proofs that never switch), the blue row
   uses the areas of cited lemmas (10{,}199 proofs). Log scale; dashed line at 1.
   (B) Share of citations made at a switch, by the number of other proofs
@@ -119,17 +119,17 @@ popular at a switch than elsewhere.
 Table~\ref{tab:lh-bridges} lists the non-plumbing lemmas cited from the most
 areas. They are elementary facts about products, divisibility, neighbourhood
 filters and linear maps: \texttt{List.prod\_cons} is cited by 97 proofs in 15
-areas, \texttt{Finset.prod\_mul\_distrib} from 11 areas and \texttt{map\_inv₀}
+areas, \texttt{Finset.prod\_mul\_distrib} from 11 areas and \texttt{map\_inv$_0$}
 from 10. Only one of them, \texttt{nhdsWithin\_le\_nhds}, is cited often at
 switches in the pilot (10 of 45 pilot citations). The lemmas that the whole
 library shares are general tools, not results from one field that others
 import (speculative).
 
 \begin{table}[t]
-  \caption{Non-plumbing lemmas cited from the most MSC areas. Reuse counts
+  \caption{Non-plumbing lemmas cited from the most Mathematics Subject Classification (MSC) areas. Reuse counts
   other traced proofs citing the lemma; ``other areas'' counts those filed in
   an area different from the lemma's own; the last column counts citations in
-  the labelled pilot, with those at a switch in parentheses.}
+  the labelled pilot set, the Mathlib proofs both Claude judges labelled, with those at a switch in parentheses.}
   \label{tab:lh-bridges}
   \centering\small
   \setlength{\tabcolsep}{4pt}
@@ -139,7 +139,7 @@ import (speculative).
     \midrule
     \texttt{List.prod\_cons}          & 05 & 97 & 70 & 15 & 45 (1) \\
     \texttt{Finset.prod\_mul\_distrib} & 05 & 23 & 18 & 11 & 9 (2) \\
-    \texttt{map\_inv₀}               & 20 & 21 & 20 & 10 & 12 (3) \\
+    \texttt{map\_inv$_0$}               & 20 & 21 & 20 & 10 & 12 (3) \\
     \texttt{Finset.prod\_congr}       & 05 & 60 & 36 & 9 & 21 (2) \\
     \texttt{nhdsWithin\_le\_nhds}     & 54 & 58 & 47 & 8 & 45 (10) \\
     \texttt{LinearMap.range\_eq\_top} & 15 & 35 & 19 & 8 & 9 (2) \\
@@ -219,11 +219,11 @@ snapshot of one commit.
   \centering
   \includegraphics[width=\textwidth]{figures/library_history.pdf}
   \caption{Switching depends on where a file sits in Mathlib, while the
-  within-proof matched ratio does not. Pilot proofs grouped by their file's
+  within-proof matched ratio does not. The pilot proofs, the Mathlib proofs both Claude judges labelled, are grouped by their file's
   copyright year, import depth (longest import chain, terciles over files) and
   number of dependent files (terciles). (A) Within-proof matched ratio
-  $\rho_{\mathrm{wp}}$, cells on all three similarity measures; dashed line
-  at the all-proof value 0.897. (B) Adjacent switch rate of consensus labels.
+  $\rho_{\mathrm{wp}}$ (adjacent steps against equally similar steps further apart in the same proof), cells on all three similarity measures; dashed line
+  at the all-proof value 0.897. (B) Adjacent switch rate of consensus (the area both Claude judges give a step).
   Intervals are 95\% bootstrap intervals over proofs (7{,}651 pilot proofs
   with file metadata).}
   \label{fig:lh-history}
