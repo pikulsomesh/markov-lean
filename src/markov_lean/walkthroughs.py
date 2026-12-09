@@ -51,7 +51,7 @@ import pandas as pd
 from . import msc
 
 ROOT = Path(__file__).resolve().parents[2]
-SCHEMA = "markov-lean/case-walkthrough/v1"
+SCHEMA = "case-walkthrough/v1"
 
 CASES: dict[str, dict] = {
     "rh": {"title": "Riemann hypothesis", "long_title": "The Riemann hypothesis and GRH for Dirichlet L-functions",

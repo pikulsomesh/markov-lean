@@ -41,7 +41,7 @@ then one, when fewer than 30 qualify. From the pool, in order:
 
 Each proof is used once; remaining ties go to the smallest SHA-1 of the proof id.
 
-## JSON schema (`markov-lean/case-walkthrough/v1`)
+## JSON schema (`case-walkthrough/v1`)
 
 `index.json`:
 
