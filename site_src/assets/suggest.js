@@ -1,5 +1,5 @@
 /* "Try it": the saturation and next-area tool, run in the browser from assets/suggest_model.json.
-   The same arithmetic as markov_lean.suggest_tool.Suggester (Python); no server and no API call. */
+   The same arithmetic as the Python Suggester in suggest_tool.py; no server and no API call. */
 (function () {
   "use strict";
   const S = window.Site;
