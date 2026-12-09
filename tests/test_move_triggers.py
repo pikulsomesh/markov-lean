@@ -21,3 +21,11 @@ def test_boot_ratio_recovers_pooled_ratio():
     r = boot.ratio(idx, np.array([1.0, 0.0, 1.0, 1.0]), np.array([1.0, 1.0, 1.0, 1.0]))
     assert abs(r["est"] - 0.75) < 1e-9
     assert r["lo"] <= r["est"] <= r["hi"]
+
+
+def test_noise_subtraction_moves_ratio_away_from_one():
+    from markov_lean.unchanged_goals import _subtract
+
+    W = np.ones((5, 2))
+    r = _subtract(np.array([4.0, 4.0]), np.array([50.0, 50.0]), np.array([5.0, 5.0]), 0.04, W)
+    assert abs(r["ratio"] - (8 - 4) / (10 - 4)) < 1e-9   # 0.67, below the raw 0.8

@@ -258,6 +258,51 @@ pairs where they saw none (15 of 208). The sample is small and the expert saw th
 context, so we read this only as a hint that switch points are harder for a person too
 (speculative).
 
+\subsection{Switches between equal goals}
+\label{app:triggers-equal-goals}
+
+A judge that gives two different areas to the same goal is making a labelling error, or at least
+reading something other than the goal. We therefore looked at adjacent labelled steps whose goals did
+not change. Two definitions matter. The \emph{target} is the statement after the turnstile; two steps
+have the \emph{same target} when these statements are identical, although a hypothesis may have been
+added in between (as \texttt{have} and \texttt{obtain} do). Two steps have the \emph{same state} when
+the whole goal, hypotheses included, is identical.
+
+Same-target pairs are common: 26\% of adjacent pairs under the consensus labels and 27\% under each
+judge alone. The judges switch on them almost as often as on pairs whose target changed: Sonnet
+16.5\% [15.8, 17.1] against 18.5\% [18.0, 19.1], Haiku 19.3\% [18.6, 19.9] against 21.0\% [20.4, 21.5],
+and the consensus 8.8\% [8.2, 9.3] against 11.6\% [11.2, 12.1]. About a fifth of all adjacent switches
+(21\% for the consensus, 25--26\% for each judge alone) fall between steps with the same target. Almost
+all same-target pairs differ in their hypotheses, though; pairs with the same state are rare (0.1\% of
+adjacent pairs). On those the switch rate is lower, 3.4\% [0.8, 6.9] for the consensus, 5.7\% for
+Sonnet and 12.0\% for Haiku, on 118 to 175 pairs. A same-target switch is therefore not always an
+error: a new hypothesis can bring a new area into the goal. A same-state switch is an error, or a
+response to the step's position rather than to its content.
+
+The within-proof matched ratio already compares adjacent and far pairs with equally similar goals,
+and one of its similarity bins is ``identical target'', so switches between equal targets appear on
+both sides of Equation~\eqref{eq:within-proof}. Counting them as noise in either of two direct ways
+leaves the headline where it is. If no pair with the same target may switch, the ratio is 0.894
+[0.872, 0.916] against 0.897 [0.874, 0.919]; dropping those pairs gives the same 0.894. With the same
+state as the definition, both treatments give 0.897. Each judge alone moves by less than 0.01
+(Haiku 0.846 to 0.853, Sonnet 0.865 to 0.870).
+
+A stronger reading takes the switch rate between equal targets as a noise rate $c$ that every pair
+carries, the additive noise of Proposition~\ref{prop:noise}, and removes it from both sides:
+$\rho = (\sum A - c N)/(\sum F - c N)$, with $c$ re-estimated in each bootstrap resample. This moves
+the ratio away from 1, to 0.73 [0.68, 0.79] for the consensus and to 0.46 and 0.58 for Haiku and
+Sonnet alone, because noise that does not depend on position adds the same amount to adjacent and far
+pairs and so hides runs rather than making them. The assumption that every pair carries the same noise
+rate is strong, so we read this as a direction, not an estimate. What it does show is that the
+absolute switch rates are less certain than the ratio: if $c$ applies to every pair, most of the
+consensus's 12.9\% adjacent switch rate in the matched pairs would be noise.
+
+Restricted to pairs with the same target, adjacent steps still share an area more often than far
+steps with the same target (0.91 [0.82, 1.01] for the consensus, 0.82 [0.78, 0.86] for Haiku, 0.84
+[0.79, 0.90] for Sonnet). Because the target is the same in both cases, this part of the effect comes
+from the hypotheses or from the judges' context rather than from the target; the calibrated ratio of
+the main text addresses the context.
+
 \subsection{Limitations and next data}
 \label{app:triggers-limits}
 
