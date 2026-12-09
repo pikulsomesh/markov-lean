@@ -1,65 +1,64 @@
 \section{Discussion}
 \label{sec:discussion}
 
-% DRAFT for the author to rewrite (Dec 8).
-Do Lean proofs move between areas of mathematics? Yes.
-% DRAFT: prevalence as a range; "upper bound" removed.
-About a third of
-Mathlib proofs of 8 or more tactics change area under the judges, 7\% to 23\% under
-confident or coarse labels, and the moves have a
+% DRAFT: answer qualified by the label rule and by the size of the order effect.
+Do Lean proofs move between areas of mathematics? Under the judges' labels they do, at a rate that depends on
+the label rule: about a third of
+Mathlib proofs of 8 or more tactics change area under the consensus, 2\% to 23\% under
+confident or coarse labels.
 % DRAFT: dominant area instead of home area; lasting share given with both definitions.
-shape. A proof keeps a dominant area and leaves it mostly on short detours, often
-to settle a side condition with a closing tactic, while 40\% of switches
+A proof keeps a dominant area and leaves it mostly on short detours, often
+to settle a side condition, while 40\% of switches
 are lasting changes of subject (25\% under the stricter definition of Appendix~\ref{app:triggers}).
-% DRAFT: one effect-size headline, with the cosine-cell value beside it.
-At matched goal similarity, adjacent steps
-switch area about 5 to 10\% less often than far steps of the same proof with all three
-similarity measures (Appendix~\ref{app:confound-calibration}), and 16\% less with cosine cells,
-while the raw comparison with a
-shuffle suggests 29\%. Most of the apparent coherence of a proof is therefore
-% DRAFT: "the return home" replaced by what the home-area nulls support.
-the similarity of consecutive goals and each proof's mix of areas; what the order adds is
-short-range stickiness (Appendix~\ref{app:home-nulls}).
+% DRAFT: one effect-size headline from the primary estimand; matched and calibrated values no longer mixed.
+With the primary estimand, adjacent steps switch area 10\% less often than equally similar far steps
+($\rho_{\mathrm{wp}} = \resCoherenceWP$), a true effect of 5 to 10\% by simulation
+(Appendix~\ref{app:confound-calibration}); other matching and calibration choices give 0.83 to 0.94,
+while the raw comparison with a shuffle suggests 29\%. Most of the apparent coherence of a proof is therefore
+% DRAFT: the open context question stated as in Section 4.2.
+the similarity of consecutive goals and each proof's mix of areas, and whether the remaining short-range
+stickiness lives in the proofs or in the judges' reading of whole proofs is open.
 
-For machine learning, two consequences follow.
-% DRAFT: next-area claim tied to judge labels, with the deployable number.
-The next area is predictable
-well beyond an area chain when past steps carry judge labels, but not yet from a goal-text classifier's labels. A hard filter to
-the step's area is the wrong way to use it: the lemmas a step cites come from
-several areas, only partly through library plumbing, and filtering costs
-retrieval recall, while a soft bonus helps a little on switch steps.
-% DRAFT: "natural next test" replaced by the App. V result.
-Favouring lemmas cited after past moves between the same two areas raises recall@100 at switch
-steps by 5.4 [4.2, 6.5] points, or 5.1 [3.8, 6.3] with the destination predicted,
-with the switch's timing and origin still from the judges.
-% DRAFT: "Our earlier test" now points to the appendix.
+% DRAFT: like-for-like next-area numbers.
+For machine learning, the next area is predictable
+beyond an area chain only from judge labels of past steps, which were made with the whole proof in view (87\%
+against 50\% top-3). A hard filter to
+the step's area costs retrieval recall, because the lemmas a step cites come from
+several areas, and soft area bonuses help little.
+% DRAFT: move bonus tied to plain BM25 and to judged switch timing.
+Favouring lemmas cited after past moves between the same two areas raises plain BM25's recall@100 at switch
+steps by about 5 points, but only with the switch's timing and origin from the judges.
+% DRAFT: miniF2F count given with the problems that elaborate.
 Area priors on tactic candidates in best-first search changed at most two of 244
-miniF2F problems (Appendix~\ref{sec:search}).
+miniF2F problems, 212 of which elaborate under the prover's Lean version (Appendix~\ref{sec:search}).
 
-% DRAFT: "about as Mathlib" changed to "as much as or more than".
-Research formalizations keep their areas in runs as much as or more than Mathlib does, and
-more of their proofs touch several areas. For authorship this design cannot
-tell: with two AI-written projects from one system and one field, the project
-permutation cannot go below $p = \resPJClaudeAIHP$. A sharper test needs
-AI-written projects from more systems and fields.
+% DRAFT: "as much as or more than" changed to "comparable to".
+Research formalizations keep their areas in runs to a degree comparable to Mathlib, and
+more of their proofs touch several areas.
 
 \paragraph{Limitations.}
-Proof depth is a crude clock: one automation tactic such as \texttt{simp} can
-close a goal that would take a person several steps, so switch rates per move
-reflect Mathlib's proof style as much as the mathematics. A judge labels all
+% DRAFT: clock sentence shortened for space.
+Proof depth is a crude clock: one \texttt{simp} can do the work of several steps, so switch rates per move
+reflect Mathlib's proof style as much as the mathematics.
+% DRAFT: context sentence made consistent with Section 4.2 and App. D.2.
+A judge labels all
 steps of a proof in one call and gives bookkeeping goals the surrounding
-area, which shapes Haiku's runs but not the consensus
-(Section~\ref{sec:switches}). The
+area. The shuffled-order relabel shows this shapes Haiku's runs and cannot rule out an effect on the consensus as
+large as the order effect (Section~\ref{sec:switches}).
+% DRAFT: name cues and contamination.
+The judge prompt shows the theorem's name, which can encode its area, and
+the judges may have seen Mathlib and the benchmarks in training; both could raise gold accuracy and pull step
+labels toward the statement's area.
+% DRAFT: MSC classes mix subject with Mathlib idiom.
+MSC classes mix the subject with Mathlib's idiom: real analysis written through filters, measures or normed
+spaces can read as topology, measure theory or functional analysis, and many switches fall among these classes.
+The
 gold set checks whole statements, the first expert pass is one labeller on
 301 steps who mostly labelled the statement, and both main judges come from
-one model family. The content-matched ratio
-depends on how finely similarity is matched (0.83 with cosine cells, 0.90
-with all three measures), and its permutation test rejects too often for a
-labeller that is a near-deterministic function of the goal, which is why we
-report the calibrated ratio beside it.
-% DRAFT: open-goal sentence cut for space (it is in the appendix checks).
-Premise areas measure what a step
-uses, not what it is about, and label a third of steps. The traced proofs come from one Mathlib snapshot, filtered to 8 or
-more tactics, which may over-represent some areas. The AI-written
-projects share one system and one field, and RH has partial labels from one
-judge.
+% DRAFT: permutation test reason restated; intervals only.
+one model family. The matched ratio's stratified permutation test rejects too often in simulation, so we report
+bootstrap intervals only.
+% DRAFT: premise-area sentence cut for space (it is in Section 4.4).
+% DRAFT: research projects traced with another extractor on their own Lean and Mathlib versions.
+The Mathlib proofs come from LeanDojo's trace of one commit, filtered to 8 or more tactics; the research
+projects were extracted by our own tool on their own Lean and Mathlib versions.

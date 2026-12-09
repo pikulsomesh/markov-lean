@@ -26,47 +26,49 @@ gives both Claude areas at 20.2\% [12.4, 28.8] of 312 sampled switches and
 % DRAFT for the author to rewrite (Dec 8): first expert pass, results/calibration/expert (PR 110).
 A first expert check is provisional. One author labelled 301 sampled steps,
 seeing each step's goal with the theorem's statement but no judge label.
-% DRAFT: 0.109 explained as pooled over moves; interval method stated.
 The consensus agrees with these labels on 77\% of steps ($\kappa = 0.76$), yet
 the expert gives both sides of only 26\% [9, 43] of 23 sampled judge switches
-different areas, which puts the adjacent switch rate at 0.046 [0.014, 0.089]
-against the judges' 0.109 (over all adjacent moves).
+different areas.
+% DRAFT: expert-corrected rate kept with its weakness; no longer read as lower than the judges' rate.
+A difference estimator puts the adjacent switch rate, pooled over moves, at 0.046 [0.014, 0.089] against the
+judges' 0.109, but it rests on 23 switch pairs and one discordant pair among 52 stays, so its interval is likely
+too narrow and it does not show that the true rate is lower.
 % DRAFT: "upper bound" dropped; the check cannot bound the prevalence.
-The labels took a median 3\,s a step and nearly always match
-the statement, which favours no switch, so this check lowers our confidence in
+The labels took a median 3.3\,s a step and nearly always match
+the statement, so this check lowers our confidence in
 the step-level counts without bounding them (Appendix~\ref{app:expert}).
 
 \subsection{Proofs are area-coherent at fixed goal similarity}
 \label{sec:switches}
 % Floats and captions from `markov-lean switches` and `python -m markov_lean.confound`.
-Most proofs stay in one area. \resSwitchJudgeHas\%
+% DRAFT: names the estimand as the primary prevalence.
+Most proofs stay in one area. The primary prevalence is \resSwitchJudgeHas\%
 [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] of the \resSwitchJudgeProofs{}
 proofs with two or more consensus-labelled steps change area at least once, against \resSwitchJudgeHasMarkov\%
 under a first-order Markov chain fit per Mathlib folder and
 \resSwitchJudgeHasPooled\% when each folder's areas are dealt to its proofs at
 random (Table~\ref{tab:switches} in Appendix~\ref{app:area-chord}).
-% DRAFT: prevalence stated as a range of label choices, with the expert-corrected switch rate.
-This share is a property of the labels as much as of the proofs: it is
-22.6\% with six coarse MSC groups on the same steps, 6.6\% of the 3{,}437
-proofs on which both judges report a confidence of at least 0.7, and 62.0\% for proofs of 32 or more tactics (Table~\ref{tab:prevalence}).
+% DRAFT: primary prevalence named; the full range of Table 3 given.
+This primary prevalence is a property of the labels as much as of the proofs: it is
+22.6\% with six coarse MSC groups on the same steps, 6.6\% and 1.8\% on the 3{,}437 and 1{,}873
+proofs on which both judges report a confidence of at least 0.7 and 0.8, and 62.0\% for proofs of 32 or more
+tactics (Table~\ref{tab:prevalence}).
 % DRAFT: interval added to the 30.6% (from the robustness reports).
 Counting a switch only when the new area lasts at least two labelled steps
-gives 30.6\% [29.6, 31.7]. Averaged over proofs, consecutive steps
-change area \resSwitchJudgeRate{} times per move against \resSwitchJudgeRateShuffle{} under a shuffle of the proof's own areas
-(Figure~\ref{fig:area-moves}B).
+gives 30.6\% [29.6, 31.7]. % DRAFT: switch rate labelled by its weighting; the Markov null's rate per move added.
+Averaged per proof, consecutive steps
+change area \resSwitchJudgeRate{} times per move (0.109 pooled over moves) against \resSwitchJudgeRateShuffle{} under a
+shuffle of the proof's own areas (Figure~\ref{fig:area-moves}B); the per-folder Markov chain reproduces this rate
+(0.112), so it differs from the data in how switches spread over proofs, not in how many there are.
 
 That raw comparison overstates coherence. A classifier that reads one goal at
 a time and never sees the proof gives almost the same raw ratio as the judges
 (Appendix~\ref{app:context-free}), because consecutive goals share most of
-their text. At matched goal similarity within the proof
-(Equation~\ref{eq:within-proof}), adjacent steps switch area at 0.83 to 0.90
-times the far rate, depending on how finely content is matched:
-$\rho_{\mathrm{wp}} = \resCoherenceWPCos$ [\resCoherenceWPCosLo,
-\resCoherenceWPCosHi] with cosine cells and \resCoherenceWP{} [\resCoherenceWPLo,
-\resCoherenceWPHi] with all three similarity measures (Figure~\ref{fig:coherence}B).
-% DRAFT: permutation p dropped from the main text (liberal for near-deterministic labellers).
-Its stratified permutation null is centred at 1.000 [0.977, 1.024]
-(Appendix~\ref{app:confound}). Matching keeps the 45\% of
+their text. % DRAFT: primary order estimand stated first; cosine cells as a sensitivity row; permutation null removed.
+At matched goal similarity within the proof
+(Equation~\ref{eq:within-proof}), the primary estimand, with all three similarity measures, is
+$\rho_{\mathrm{wp}} = \resCoherenceWP{}$ [\resCoherenceWPLo, \resCoherenceWPHi]; with cosine cells only it is
+\resCoherenceWPCos{} [\resCoherenceWPCosLo, \resCoherenceWPCosHi] (Figure~\ref{fig:coherence}B). Matching keeps the 45\% of
 adjacent pairs that have an equally similar far pair in their own proof, and
 weights pairs, not proofs. The goal-only classifier gives 0.96
 [0.93, 0.99] on the same pairs and the next-tactic classifier 0.99
@@ -74,25 +76,26 @@ weights pairs, not proofs. The goal-only classifier gives 0.96
 calibrating against the classifier leaves \resCoherenceCal{}
 % DRAFT: cosine-cell calibrated ratio reported beside the headline.
 [\resCoherenceCalLo, \resCoherenceCalHi], and 0.84 with cosine cells.
-% DRAFT: folder count now says which statistic and test.
-The order effect holds for each
-judge alone (0.85 for Haiku, 0.87 for Sonnet), in every proof-length band
+% DRAFT: per-judge values name their cells; folder claim kept to point estimates, no permutation p-values.
+The ratio is below 1 for each
+judge alone (0.85 for Haiku, 0.87 for Sonnet, all three measures), in every proof-length band
 (Figure~\ref{fig:coherence}C)
-and in every Mathlib folder with at least 100 proofs: with cosine cells
-$\rho_{\mathrm{wp}}$ is below 1 in all 17, at $p < 0.05$ after Holm's correction for the 17 tests in 14
+and, as a point estimate with cosine cells, in all 17 Mathlib folders with at least 100 proofs
 (Figure~\ref{fig:coherence-folders}). It is weakest where
 the goal changes most: for the fifth of adjacent moves whose targets share
 least ($\mathrm{Jaccard}<0.25$) the ratio is 0.94 [0.92, 0.97]
 (Figure~\ref{fig:coherence}A).
-% DRAFT: simulation sentence shortened for space.
-A simulation with a known order effect maps the judges' 0.90 to a true effect between 0.90 and 0.95, and shows that the permutation test also rejects for a goal-only labeller
-(Appendix~\ref{app:confound-calibration}). Resampling Mathlib files instead
+% DRAFT: simulation sentence states the order effect as 5 to 10% fewer adjacent switches.
+A simulation with a known order effect maps the judges' 0.90 to a true effect between 0.90 and 0.95, that is 5
+to 10\% fewer adjacent switches (Appendix~\ref{app:confound-calibration}). Resampling Mathlib files instead
 of proofs gives [0.873, 0.920]; over 5{,}760 analysis specifications the
 median is 0.849 and 99.8\% lie below 1 (Appendix~\ref{app:spec-curve}).
-% DRAFT: shuffled-order control reported once, with both comparisons and the proof count.
+% DRAFT: shuffled-order control stated as inconclusive, the same wording as the Limitations and App. D.2.
 Relabelling 257 proofs with their steps shuffled and positions hidden moves
-the consensus $\rho_{\mathrm{wp}}$ by $-0.028$ [$-0.068$, 0.013] ($+0.023$ [$-0.037$, 0.110] against a fresh in-order run), so this control cannot rule out a context effect as large as the order effect; Haiku's own ratio
-rises by 0.090 [0.011, 0.175] (Appendix~\ref{app:context-free}).
+the consensus $\rho_{\mathrm{wp}}$ by $-0.028$ [$-0.068$, 0.013] ($+0.023$ [$-0.037$, 0.110] against a fresh
+in-order run), and Haiku's own ratio by $+0.090$ [0.011, 0.175] (Appendix~\ref{app:context-free}). This control
+cannot rule out a context effect as large as the order effect, so the order effect is not yet separated from the
+judges reading the whole proof.
 
 \begin{figure*}[t]
   \centering
@@ -136,22 +139,23 @@ step. Proofs thus return to an area they left less often than their own mix of a
 They do stay within that mix. Under a first-order area
 chain, in which the next area depends only on the current one through one transition matrix pooled over proofs, 56\% of steps
 would share the area of the step six labelled steps earlier; the observed
-share is 82\% (Figure~\ref{fig:area-moves}D), and the gap to the chain holds for each judge alone and for
-high-confidence labels.
+share is 82\% (Figure~\ref{fig:area-moves}D).
 % DRAFT: new comparison with the within-proof shuffle (App. home-nulls).
-Shuffling each proof's own areas, which keeps its mix and removes all order, gives 83\% and matches the observed curve from lag 2 on, so the slow decay reflects each proof's mix of areas; order matters at short range, where 89.1\% of moves stay against 83.4\% under the shuffle.
-% DRAFT: M2 compared with heterogeneity-aware chains; claim reframed.
-A home-and-excursion model (M2) gives each proof a hidden
-home area that it leaves on excursions whose length is modelled directly.
-Held out by Mathlib file, it predicts the next area with log loss 0.459, against 0.575 and 0.527 for first- and second-order chains,
-but chains with no home state that learn each proof's own areas do as well: a mixture of 64 chains reaches 0.454, a model that draws each step from the proof's own area counts 0.457, and a cache chain that mixes the pooled chain with those counts 0.416, $0.044$ [0.040, 0.047] below M2, with 62\% detours where M2 gives 42\% (Appendix~\ref{app:home-nulls}).
-Each proof has a dominant area, or mix of areas, with short-range stickiness; a hidden home fits no better.
+Shuffling each proof's own areas, which keeps its mix and removes all order, gives 83\% and matches the observed curve from lag 2 on, so the slow decay reflects each proof's mix of areas; % DRAFT: stay shares labelled as pooled over moves.
+order matters at short range, where 89.1\% of moves, pooled over proofs, stay against 83.4\% under the shuffle.
+% DRAFT: home-and-excursion model demoted to one sentence; details in App. J.
+A home-and-excursion model, a hidden semi-Markov model that gives each proof a hidden home area which it leaves
+on excursions, predicts held-out next areas better than first- and second-order chains, but chains with no home
+that learn each proof's own areas do as well or better (Appendices~\ref{app:home-model} and~\ref{app:home-nulls}),
+so a per-proof mix of areas with short-range stickiness fits as well as a hidden home.
 Switches come at tactics that close a side
 goal or apply a lemma (\texttt{exact}, \texttt{simpa}, \texttt{linarith},
 \texttt{positivity}) and rarely at setup tactics (\texttt{intro},
-\texttt{constructor}, \texttt{ext}). The three area pairs that run clearly
-one way all lead into real functions, for example from measure theory (503
-moves against 385; Benjamini--Hochberg $q < 0.05$).
+\texttt{constructor}, \texttt{ext}).
+% DRAFT: third directional pair corrected (probability to measure and integration); correction glossed.
+Three area pairs run clearly one way after a false-discovery-rate correction over pairs (Benjamini--Hochberg
+$q < 0.05$): measure theory and functional analysis into real functions, and probability into measure theory
+(Appendix~\ref{app:dynamics}).
 
 \paragraph{The next area is predictable from judged areas.} For a prover, what matters is
 whether the area of the next step can be anticipated.
@@ -160,11 +164,15 @@ With Mathlib files held out and the judges' labels for the steps so far, a first
 areas for 61\% of switches, and adding the proof's first area raises this to 73\%. A
 logistic regression on the text of the goal before the step, with the current and first areas,
 reaches 84\% (75\% when the destination is new to the proof).
-% DRAFT: deployable (tagged) number added next to the 84%.
-A tool that pools M2 with a goal-text classifier reaches 87\% on judged areas but 50.0\% [48.8, 51.2] when it tags past steps itself, so the per-goal classifier is the bottleneck (Appendix~\ref{sec:suggest}).
-% DRAFT: AUROC now names which model gives which value.
-Whether a switch comes next is predictable with an area under the receiver operating characteristic curve (AUROC), where 0.5 is chance, of
-0.77 for a goal-text model, 0.78 for M2, 0.81 for the tool and 0.82 for the cache chain (Appendices~\ref{app:dynamics} and~\ref{app:home-nulls}).
+% DRAFT: look-ahead in the judge labels stated; like-for-like tool numbers; the tool defined.
+These use the judges' labels of past steps, which the judges made with the whole proof in view, including the
+step being predicted. Like for like, a next-area tool that pools the home-and-excursion model with a goal-text
+classifier ranks the destination in its top three for 87\% of switches on judged past areas but 50.0\% [48.8,
+51.2] when it labels past steps itself, below the chain on judged areas, so the per-goal classifier is the
+bottleneck (Appendix~\ref{sec:suggest}).
+Whether a switch comes next is predictable with an area under the receiver operating characteristic curve
+(AUROC), where 0.5 is chance, of 0.77 for a goal-text model and 0.81 for the tool on judged areas
+(Appendices~\ref{app:dynamics} and~\ref{sec:suggest}).
 
 
 \subsection{Cited lemmas mix areas}
@@ -192,24 +200,30 @@ among switches that cite a lemma outside library plumbing, one from the destinat
 area appears in only 16\% to 17\%, so the move shows in the goal more than
 in a lemma that joins two fields (Appendix~\ref{app:lemma-kinds}).
 
+% DRAFT: the two retrievers named apart (BM25 with a popularity prior here, plain BM25 for the move bonus).
 A real retriever confirms the cost. BM25, a bag-of-words ranking of the
-61{,}540 Mathlib lemmas by the goal's text, with a popularity prior, finds
-28.6\% of cited lemmas among its top ten (recall@10). Filtering to the step's
+61{,}540 uniquely filed Mathlib lemmas by the goal's text, plus a prior on how often each lemma is cited (BM25
+with popularity), finds 28.6\% of cited lemmas among its top ten (recall@10). Filtering to the step's
 area keeps only 59.2\% [58.0, 60.4] of cited lemmas and lowers recall@10 by
 4.6 [4.0, 5.4] points. Filtering to the area of the theorem's file costs less
 ($-1.4$ points), and a soft bonus for the step's area helps only on switch
 steps, by 1.5 [0.4, 2.7] points
-% DRAFT: soft bonus over all steps added, and the transition-lemma result of App. V.
-($+0.2$ [$-0.1$, $+0.5$] over all steps; Appendix~\ref{app:retrieval}).
-Using the area move itself works better: at the first step after a switch from $A$ to $B$, a bonus for lemmas cited after past $A$-to-$B$ moves raises recall@100, the same share for the top 100, by 5.4 [4.2, 6.5] points, and by 5.1 [3.8, 6.3] with the destination predicted rather than judged; both still take the switch's timing and origin from the judges (Appendix~\ref{sec:suggest}).
+% DRAFT: all-step value sourced (retrieval report); the null predicted-next-area bonus added.
+($+0.2$ [$-0.1$, $+0.5$] over all steps), and a bonus for the three predicted next areas changes recall@10 on switch
+steps by $+0.2$ [$-0.6$, $+0.9$] even when tuned on them (Appendix~\ref{app:retrieval}).
+% DRAFT: move bonus tied to plain BM25 and its own evaluation steps.
+Using the area move works better: at the first step after a switch from $A$ to $B$, adding to plain BM25 a
+bonus for lemmas cited after past $A$-to-$B$ moves raises recall@100, the same share for the top 100, from
+32.6\% to 38.0\%, and by 5.1 [3.8, 6.3] points with the destination predicted rather than judged; both take the
+switch's timing and origin from the judges (Appendix~\ref{sec:suggest}).
 
 % Float placed before its section (Dec 9) so it can print on page 8.
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_projects_like.pdf}
-  % DRAFT: caption says "as much as or more than" and explains the Mathlib count.
-  \caption{Research formalizations keep their areas in runs as much as or more than Mathlib
-  does, and more of their proofs switch at all. Every row uses the same rule:
+  % DRAFT: caption says "comparable to Mathlib" and explains the Mathlib count.
+  \caption{Research formalizations keep their areas in runs to a degree comparable to Mathlib,
+  and more of their proofs switch at all. Every row uses the same rule:
   the area both Claude judges give a step, nested tactic blocks (recorded both as one step and as their inner steps) counted once,
   and proofs of 8 or more tactics (number of proofs in brackets; Mathlib keeps 7{,}578 of its 7{,}781 once nested blocks count once). Human:
   the prime number theorem and beyond (PNT+), Carleson's theorem, sphere
@@ -232,19 +246,21 @@ with LeanDojo's rules: sphere packing in dimension 8
 \citep{pntplus}, the polynomial Freiman--Ruzsa conjecture (PFR)
 \citep{pfrlean} and Carleson's theorem \citep{carlesonlean}. Two further
 projects, on the Navier--Stokes and Euler equations, were written largely by
-one AI system, an internal OpenAI model by its release notes. A project on the Riemann hypothesis (RH) mixes AI and human authorship.
+one AI system, an internal OpenAI model by its release notes. % DRAFT: RH pointer moved here from the cut authorship paragraph.
+A project on the Riemann hypothesis (RH) mixes AI and human authorship
+and, labelled only by the Step~5 judge, is a case study (Appendix~\ref{app:third-judge}).
 Long research proofs cite many Mathlib folders whatever their subject, so we
 rely on judge labels rather than premise areas.
-% DRAFT: scope of AI-written projects stated (a third enters only App. E).
-A third AI-written project, from another system, has only premise labels (Appendix~\ref{app:third-judge}).
 
-% DRAFT for the author to rewrite (Dec 8). Like-for-like numbers: results/robustness/projects_compare (PR 113).
+% Like-for-like numbers: results/robustness/projects_compare (PR 113).
+% DRAFT: nested tactic blocks defined; "comparable to Mathlib"; Mathlib value on the 7,578 proofs of the same rule.
 We compare the projects with Mathlib under one rule: the Claude consensus,
-nested tactic blocks counted once, and proofs of 8 or more tactics, the
+nested tactic blocks (a tactic that contains its own tactic proof, which the projects' extractor records both
+as one step and as its inner steps) counted once, and proofs of 8 or more tactics, the
 threshold of the Mathlib sample (Figure~\ref{fig:projects-like}). The matched
 ratio is 0.83 to 0.93 in the research projects against 0.90 [0.87, 0.92] in
-Mathlib, with its whole interval below 1 in every project but sphere packing,
-the smallest. Research proofs differ in how many areas they touch, not in how
+the 7{,}578 Mathlib proofs under the same rule, comparable to Mathlib, with its whole interval below 1 in every
+project but sphere packing, the smallest. Research proofs differ in how many areas they touch, not in how
 long they stay: 67\% to 80\% of human-written research proofs and 48\% to
 55\% of AI-written ones switch at least once, against 36\% in Mathlib, and a
 project switches in more proofs than Mathlib in 23 of 24 length bins. Expected
@@ -254,16 +270,11 @@ pairs of harmonic analysis with measure theory and with real functions
 lasting moves. In every project, as in Mathlib, detours are rarer than in
 shuffled order (Appendix~\ref{app:projects-like}).
 
-Whether AI-written proofs move more than human-written ones is a maybe. The
-AI $-$ human difference in the raw ratio is $+0.078$ [$+0.050$, $+0.106$] over
-all proofs but $+0.031$ [$-0.009$, $+0.075$] at 8 or more tactics, so most of
-it is proof length, and the matched ratio does not separate the groups. With
-two AI-written projects from one system and one field, partial differential
-equations, an exact permutation of authorship over projects cannot go below
-$p = \resPJClaudeAIHP$.
-% DRAFT: RH comparison dropped; it has no Claude labels and no length filter.
-The Riemann hypothesis project, labelled only by the Step~5 judge, is a case study, not a comparison
-(Appendix~\ref{app:third-judge}).
+% DRAFT: AI-versus-human comparison cut to one sentence; details in App. Q.
+Whether AI-written proofs move more than human-written ones this design cannot settle: most of the difference in
+the raw ratio is proof length, and with two AI-written projects from one system an exact permutation of
+authorship over projects cannot go below $p = \resPJClaudeAIHP$
+(Appendices~\ref{app:third-judge} and~\ref{app:projects-like}).
 
 
 \IfFileExists{sections/case_studies_main.tex}{\input{sections/case_studies_main}}{}

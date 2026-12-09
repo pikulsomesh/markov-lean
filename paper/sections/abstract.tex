@@ -1,34 +1,25 @@
 % Every number is a macro or from results/robustness (Dec 8). ICML asks for one paragraph of 4 to 6 sentences.
-% DRAFT for the author to rewrite (Dec 8): home areas, next-area prediction and retrieval added; search removed.
+% DRAFT: abstract cut to the question, the design and the two primary estimands, each with its caveat.
 Lean is a proof assistant in which a proof is a sequence of tactics, commands
 that each turn the current goal, the proposition still to be proved, into
 new goals; we ask whether a proof moves between areas of mathematics, taking
 a goal's area to be its top-level class in the Mathematics Subject
-% DRAFT: judges label all 8,423 proofs; prevalence uses the 7,781 with two agreed steps.
-Classification (MSC 2020). Two large language model (LLM) judges, models that name the area of each
-goal, label the steps of \resNumProofs{} proofs from Mathlib, Lean's mathematics
+Classification (MSC 2020).
+% DRAFT: judges and their checks in one sentence; the expert comparison with 0.109 removed.
+Two large language model (LLM) judges, models that name the area of each
+goal after reading the whole proof, label the steps of \resNumProofs{} proofs from Mathlib, Lean's mathematics
 library, with \resGoldAccHaiku\% and \resGoldAccSonnet\% accuracy on
-benchmark statements of known area.
-% DRAFT: prevalence given as a range of label choices; "upper bound" removed.
-Our answer is yes, but how often depends on the labels: \resSwitchJudgeHas\%
-of the \resSwitchJudgeProofs{} proofs with two agreed steps change area at least once,
-22.6\% with six coarse groups of classes and 6.6\% with confident labels only, and a
-first expert check finds adjacent switches at 0.046 against the judges' 0.109;
-% DRAFT: merged with the previous sentence to keep six sentences.
-steps in one area come in runs, with adjacent steps switching at
-0.83 to 0.90 times the rate of equally similar steps further apart in the
-same proof, and \resCoherenceCal{} after calibrating against a classifier that labels
-each goal on its own.
-% DRAFT: home-area claim reframed as a dominant area plus short-range stickiness.
-Each proof keeps a dominant area: six steps on, 82\% of steps share an earlier
-step's area against 56\% under a Markov chain on areas and 83\% when a proof's own
-steps are shuffled.
-% DRAFT: 84% qualified by its use of judge labels; deployable 50% and the transition-lemma gain added.
-For provers, the next area is among the top three for 84\% of switches when
-past steps carry judge labels but 50\% when a classifier labels them, and the lemmas a step cites mix
-areas, so filtering retrieval to the step's area loses 4.6 points of
-recall@10, the share of cited lemmas ranked in the top ten.
-% DRAFT: "as Mathlib does" changed to "as much as or more than".
-Research formalizations keep their areas in runs as much as or more than Mathlib does, and whether
-AI-written proofs move more than human-written ones is a maybe this design
-cannot settle.
+benchmark statements of known area, though other judges and a first expert check reproduce few of their single switches.
+% DRAFT: one primary prevalence estimand, reported with the range of Table 3.
+Our primary prevalence, the share of proofs of 8 or more tactics whose labels, kept where both judges agree,
+change area at least once, is \resSwitchJudgeHas\% [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi], but it runs from 1.8\% to
+62\% as the label rule and proof length change, so it describes the labels as much as the proofs.
+% DRAFT: one primary order estimand; the effect is small and not yet separated from the judges' context.
+Our primary order statistic, the within-proof matched ratio, compares adjacent steps with equally similar
+steps further apart in the same proof: adjacent steps switch at \resCoherenceWP{}
+[\resCoherenceWPLo, \resCoherenceWPHi] times the far rate, an order effect of 5 to 10\% by simulation, which
+labellers without proof context barely show and which we cannot yet separate from the judges' whole-proof context.
+% DRAFT: like-for-like prover numbers (tool on judged against self-labelled past steps).
+For provers, a next-area tool ranks the destination of a switch among its top three for 87\% of
+switches when past steps carry judge labels but 50\% when it labels them itself, and filtering the retrieval
+of lemmas to the step's area loses 4.6 points of recall@10, the share of cited lemmas ranked in the top ten.

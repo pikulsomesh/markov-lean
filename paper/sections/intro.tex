@@ -34,7 +34,7 @@ further apart in the same proof whose goals are equally similar
 % DRAFT (Dec 9): pointer to the new overview figure, for the author's wording.
 (Figure~\ref{fig:overview}).
 
-% DRAFT caption for the author to rewrite (Dec 9). Drawn by `python -m markov_lean.schematic`.
+% DRAFT: caption sentence on the ratio made grammatical. Drawn by `python -m markov_lean.schematic`.
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_overview.pdf}
@@ -46,14 +46,14 @@ further apart in the same proof whose goals are equally similar
   logic and set theory and 54 general topology; a step keeps an area only
   where both agree. (C) The within-proof matched ratio $\rho_{\mathrm{wp}}$
   compares adjacent labelled steps with equally similar steps 3 to 10 apart in
-  the same proof: it divides the rate at which the first change area by that
-  of the second. The Mathlib value has a 95\% bootstrap interval over proofs. (D) A switch is a detour if the proof
+  the same proof: it divides the rate at which adjacent pairs change area by that
+  of the far pairs. The Mathlib value has a 95\% bootstrap interval over proofs. (D) A switch is a detour if the proof
   later returns to the area it left and a lasting move if not; the home area
   is the one a proof starts in and returns to.}
   \label{fig:overview}
 \end{figure*}
 
-% DRAFT: caption reframed from a remembered home area to a dominant area per proof.
+% DRAFT: caption reframed to a dominant area per proof; panel D names the lag of the chain value.
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_area_moves.pdf}
@@ -71,7 +71,8 @@ further apart in the same proof whose goals are equally similar
   share that stays (all counts: Figure~\ref{fig:area-matrix}). (D) Proofs
   keep a dominant area: the share of steps in the same area as the step $k$
   labelled steps earlier stays near 0.8, while a first-order area chain, in
-  which the next area depends only on the current one, decays to 0.47; a model
+  which the next area depends only on the current one, decays to 0.47 at $k = 8$ when simulated with the
+  observed proof lengths; a model
   with a home area per proof (Section~\ref{sec:home}) follows the data, but so
   does shuffling each proof's own steps from $k = 2$ on (Appendix~\ref{app:home-nulls}),
   so the curve reflects each proof's mix of areas more than its order.
@@ -80,62 +81,49 @@ further apart in the same proof whose goals are equally similar
   \label{fig:area-moves}
 \end{figure*}
 
-% DRAFT for the author to rewrite (Dec 8).
-Our answer is yes, and the moves have a shape.
-% DRAFT: prevalence given as a range over label choices.
-Under the judges,
-\resSwitchJudgeHas\% of Mathlib proofs of 8 or more tactics change area at
-least once (the prevalence), 22.6\% with coarse groups of areas and 6.6\% with confident labels only. At matched goal similarity, adjacent steps switch
-area at 0.83 to 0.90 times the rate of far steps of the same proof, and
-calibrating against a classifier that labels each goal on its own leaves
-\resCoherenceCal{} [\resCoherenceCalLo, \resCoherenceCalHi]. Most switches
-are detours: 60\% return later to the area they left.
+% DRAFT: primary estimands declared; everything else is a sensitivity analysis; the "no" outcome stated.
+We fix one primary estimand for each half of the question and treat the rest as sensitivity analyses: the share
+of Mathlib proofs of 8 or more tactics, each weighted equally, whose labels, kept where both judges agree, change
+area at least once
+(the prevalence), and $\rho_{\mathrm{wp}}$ with all three similarity measures of
+Section~\ref{sec:coherence-def}, which weights pairs of steps. A prevalence near zero under every label rule, or
+$\rho_{\mathrm{wp}}$ near 1, would have answered no.
+% DRAFT: prevalence given as a range; the order effect stated with its size and the open context question.
+The prevalence is \resSwitchJudgeHas\% [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] but runs from 1.8\% to 62\%
+with the label rule and proof length, so we report it as a range. $\rho_{\mathrm{wp}}$ is \resCoherenceWP{}
+[\resCoherenceWPLo, \resCoherenceWPHi], which a simulation maps to an order effect of 5 to 10\%; labellers without
+proof context barely show it, and we cannot yet separate it from the judges reading the whole proof.
 % DRAFT: "home area" claim reframed; a hidden home fits no better than heterogeneity-aware chains.
 Each proof keeps a dominant area, which a first-order area chain cannot reproduce
 but a shuffle of the proof's own steps nearly can (Figure~\ref{fig:area-moves}D).
 % DRAFT: next-area claim tied to judge labels of past steps.
-The next area is predictable when past steps carry judge labels, while the
-lemmas a step cites (its premises) come from several areas, so limiting
-premise retrieval to the step's area loses recall.
-% DRAFT: "about as Mathlib" changed to "as much as or more than".
-Research formalizations
-outside Mathlib keep their areas in runs as much as or more than Mathlib does, and more of
-their proofs switch. Whether AI-written proofs move more than human-written
-ones is a maybe: with two AI-written projects from one system, this design
-cannot tell.
+The next area is predictable from judge labels of past steps, much less so from a classifier's, and the lemmas a
+step cites (its premises) come from several areas, so limiting premise retrieval to the step's area loses recall.
+% DRAFT: "as much as or more than" changed to "comparable to".
+Research formalizations keep their areas in runs to a degree comparable to Mathlib.
 
 \paragraph{What could make this wrong.}
-% DRAFT (Claude) for the author to rewrite.
-The yes rests on the judges' labels. A judge reads the whole proof and may
-smooth its labels into runs; relabelling with the steps shuffled tests this
-(Section~\ref{sec:switches}). Consecutive goals share text, so any labeller
-that reads one goal at a time forms runs; the matched and calibrated ratios
-address this (Section~\ref{sec:coherence-def}). The gold set checks
-statements, not steps.
-% DRAFT: "upper bound" removed; prevalence reported as a range.
-A first expert check of single steps confirms few
-judged switches, so we report the prevalence as a range over label choices
-(Sections~\ref{sec:data} and~\ref{sec:switches}). Proofs from one Mathlib file
-are not independent; resampling files gives nearly the same intervals.
+% DRAFT: threats shortened; the full list is in the Limitations.
+The answer rests on the judges' labels. A judge reads the whole proof and may
+smooth its labels into runs, and a relabel with the steps shuffled is too small to rule this out
+(Section~\ref{sec:switches}). The gold set checks statements, not steps, and single switches replicate poorly
+(Section~\ref{sec:data}), so the prevalence is a range over label choices.
 
 \paragraph{Contributions.}
 \begin{itemize}
-  \item Step-level MSC 2020 labels for \resSwitchJudgeProofs{} traced Mathlib
-  proofs from two LLM judges, with their agreement, their accuracy on a gold
-  set built only from benchmark metadata
-  \citep{zheng2022minif2f,tsoukalas2024putnambench}, five judges from other
-  model families and a first expert check of single steps.
-  \item A within-proof, goal-matched switch ratio $\rho_{\mathrm{wp}}$ with a
-  calibration against goal-only labellers, and a description of how proofs
-  move: detours and lasting moves, a dominant area per proof, and
-  % DRAFT: contribution restated after the heterogeneity-aware comparison.
-  a home-and-excursion model that beats first- and second-order area chains on held-out next areas
-  but not chains that allow for each proof's mix of areas.
-  % DRAFT: provers bullet states which labels the prediction needs and adds the transition-lemma gain.
-  \item For provers, evidence that the next area is predictable from judged
-  areas but less so from a goal-text classifier, that a hard area filter costs premise-retrieval
-  recall, and that favouring lemmas cited after the same move raises it.
-  % DRAFT: RH moved out of the comparison and kept as a case study.
-  \item The same measurement on four human-written research formalizations and
-  two AI-written ones under one rule, with a project of mixed authorship as a case study.
+  % DRAFT: judge count stated as run and kept; the replication checks named.
+  \item Step-level MSC 2020 labels for \resNumProofs{} traced Mathlib
+  proofs from two LLM judges, checked on a gold set built only from benchmark metadata
+  \citep{zheng2022minif2f,tsoukalas2024putnambench}, against judges of other
+  model families (three of the five we ran pass our inclusion check) and by a first expert check, which show
+  that single switches replicate poorly.
+  % DRAFT: M2 removed from the contributions; the order effect stated as small.
+  \item A within-proof, goal-matched switch ratio $\rho_{\mathrm{wp}}$, checked against classifiers that label
+  each goal on its own and by simulation, which shows that the order beyond goal content is small, and a description of detours,
+  lasting moves and a dominant area per proof.
+  % DRAFT: provers bullet gives like-for-like numbers.
+  \item For provers, like-for-like next-area prediction (87\% top-3 with judge labels of past
+  steps, 50\% without) and premise-retrieval tests of area filters and move bonuses.
+  % DRAFT: AI-versus-human comparison moved out of the contributions.
+  \item The same measurement on four human-written and two AI-written research formalizations under one rule.
 \end{itemize}

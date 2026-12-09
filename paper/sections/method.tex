@@ -39,8 +39,10 @@ Super, GLM 5.3 Flash, Step 5 (preview), MiniMax M3.1 Flash and Mistral Large
 4, and the first three meet this check.
 
 A second, free label is the premise area: the premises of a step are the
-lemmas it cites, and its premise area is the majority Mathlib folder of the
-lemmas a step cites, mapped to MSC classes (\texttt{configs/premise\_msc.yaml}).
+lemmas it cites, and its premise area is the majority Mathlib folder (a directory of Mathlib's source tree, such
+as \texttt{Analysis} or \texttt{NumberTheory}) of the
+% DRAFT: code path moved out of the main text; Mathlib folder defined.
+lemmas a step cites, mapped to MSC classes (Appendix~\ref{app:repro}).
 It measures what a step uses, not what its goal is about.
 
 \subsection{Area coherence}
@@ -60,7 +62,8 @@ are
 The raw coherence ratio $\rho = \bar s / \bar s_{\mathrm{shuf}}$, with bars
 averaging over proofs, is 1 when a proof's areas come in random order and
 below 1 when they come in runs. Label errors that are independent across
-steps would pull $\rho$ toward 1 (Proposition~\ref{prop:noise}); the
+% DRAFT: Proposition 1 located at first mention.
+steps would pull $\rho$ toward 1 (Proposition~\ref{prop:noise} in Appendix~\ref{app:formal-noise}); the
 judges' errors are not independent (Appendix~\ref{app:formal-noise}), so
 this is a guide, not a guarantee.
 
@@ -92,9 +95,11 @@ both. Then
 the adjacent switch rate over the far switch rate reweighted to the adjacent
 pairs' strata. It is 1 when whether two steps of a proof share an area
 depends only on how similar their goals are, and below 1 when neighbours share
-an area more often than equally similar steps further apart. We test it with
-an exact permutation of the adjacent tag within strata and give 95\%
-intervals from a bootstrap over proofs. Matching within the proof removes
+an area more often than equally similar steps further apart.
+% DRAFT: permutation test demoted; intervals carry the evidence.
+We give 95\% intervals from a bootstrap over proofs. A permutation of the adjacent tag within strata
+rejects too often in our simulation (Appendix~\ref{app:confound}), so we do not use its
+$p$-values as evidence. Matching within the proof removes
 differences between proofs; matching only on goal distances pooled over
 proofs gives the cross-proof ratio $\rho_{\mathrm{cm}}$
 (Appendix~\ref{app:context-free}).
