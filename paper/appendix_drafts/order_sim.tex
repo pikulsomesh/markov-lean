@@ -42,8 +42,8 @@ far switch rate needs $\varepsilon=0.040$ in runs of 1 to 4, and that null still
 \paragraph{Calibrating the permutation test.} With independent errors at 0.02 and no order effect, the
 permutation test (200 stratified permutations) rejects at the 5\% level in 66\% [56, 75] of replicates for the
 full-state labeller, 6\% [2, 13] for the soft full-state labeller and 0\% [0, 4] for the target-only labeller
-(Clopper-Pearson intervals; Figure~\ref{fig:order-sim}C). The appendix's earlier run gave 74\%, 14\% and 0\% with
-other seeds. The test is therefore liberal when labels are a near-deterministic function of the full goal. A
+(Clopper-Pearson intervals; Figure~\ref{fig:order-sim}C). Appendix~\ref{app:confound-calibration} gave 74\%, 14\% and 0\%
+with other seeds. The test is therefore liberal when labels are a near-deterministic function of the full goal. A
 calibrated test compares the judges' $\rho_{\mathrm{wp}}$ with the distribution of $\rho_{\mathrm{wp}}$ over null
 replicates of a goal-only labeller, with p-value $(1 + \#\{\text{null} \le \text{observed}\})/(R+1)$ for $R=100$
 replicates. Against each of the three labellers with independent errors at 0.02, no null replicate reaches the
@@ -67,10 +67,12 @@ labels whose errors are known to be independent across steps, such as one goal p
   \centering
   \includegraphics[width=\textwidth]{figures/fig_order_sim.pdf}
   \caption{Judge errors that persist over a few neighbouring steps push the within-proof matched ratio
-  $\rho_{\mathrm{wp}}$ (adjacent against far steps of the same proof at matched goal similarity, all three measures;
-  below 1 means neighbours agree more) below the judges' value with no order in the proofs, and the permutation test
-  needs calibration. Synthetic labels on the real pilot proofs: each step takes the area of a goal-only labeller
-  (soft full-state, full-state, target only), and errors replace it in runs that hold one wrong area. (A)
+  $\rho_{\mathrm{wp}}$ (adjacent steps against far steps of the same proof at matched goal similarity, all three
+  measures; below 1 means neighbours agree more) below the judges' value with no order in the proofs, and the
+  permutation test needs calibration. Synthetic labels on the pilot proofs, the 7{,}781 labelled Mathlib proofs of
+  the main analysis: each step takes the area of one of three labellers that see one goal at a time (soft
+  full-state, full-state, and target only, trained on goal targets, the statements after the hypotheses), and
+  errors replace it in runs that hold one wrong area. (A)
   $\rho_{\mathrm{wp}}$ against run length at the error rate implied by gold accuracy (0.119). (B) $\rho_{\mathrm{wp}}$
   against the share of steps in error runs of 1 to 4 steps (grey line at 0.119). Dash-dotted line: the judges' 0.897;
   dashed line at 1; means of 100 replicates. (C) Share of no-order replicates in which the permutation test rejects
