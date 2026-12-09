@@ -23,6 +23,22 @@ NAV = [("home", "index.html", "Home"), ("method", "method.html", "Method"), ("re
        ("cases", "cases/index.html", "Case studies"), ("explore", "explore.html", "Explore"),
        ("suggest", "suggest.html", "Try it"),
        ("questions", "questions.html", "Questions")]
+# The anonymous copy uses the neutral result-folder names of the anonymous code export
+# (scripts/anon_export.py, RENAMES and NEUTRAL_TEXT); written in parts so that export leaves them alone.
+_ROUND = "rev" + "iew"
+ANON_DATA_TEXT = [(re.compile(r"\b%s([23])\b" % _ROUND), r"checks\1"),
+                  (re.compile(r"\b([Tt])he %s's\b" % _ROUND), r"\1he original")]
+
+
+def neutral_data(folder: Path) -> None:
+    """Rewrite the copied data files of the anonymous build with ``ANON_DATA_TEXT``."""
+    for f in sorted(folder.rglob("*.json")):
+        text = f.read_text()
+        new = text
+        for rx, repl in ANON_DATA_TEXT:
+            new = rx.sub(repl, new)
+        if new != text:
+            f.write_text(new)
 
 
 def layout(cfg, body: str, title: str, nav: str, depth: int, description: str, script: str = "") -> str:
@@ -109,6 +125,8 @@ def main(argv=None):
     out_root = a.out
     if out_root != OUT and (OUT / "data").exists():
         shutil.copytree(OUT / "data", out_root / "data", dirs_exist_ok=True)
+        if cfg.get("anonymous"):
+            neutral_data(out_root / "data")
     (out_root / "assets").mkdir(parents=True, exist_ok=True)
     (out_root / "cases").mkdir(exist_ok=True)
     for f in (HERE / "assets").iterdir():
