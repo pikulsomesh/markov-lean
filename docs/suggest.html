@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try it · Area moves in Lean proofs</title>
+<meta name="description" content="Paste the goal states of a Lean proof and see which area of mathematics it is in and where proofs like it went next.">
+<meta property="og:title" content="Do Lean proofs move between areas of mathematics?">
+<meta property="og:description" content="Paste the goal states of a Lean proof and see which area of mathematics it is in and where proofs like it went next.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/d3.min.js" defer></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in"><a class="brand" href="index.html">Lean proofs <span>across areas</span></a>
+<nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="method.html">Method</a><a href="results.html">Results</a><a href="cases/index.html">Case studies</a><a href="explore.html">Explore</a><a href="suggest.html" aria-current="page">Try it</a><a href="questions.html">Questions</a></nav></div></header>
+<main id="main">
+
+<h1>Try it: where could this proof go next?</h1>
+<p class="lede">Paste the goal states of a Lean proof you are working on, one after another. The page tags each goal with an area of mathematics, says which area the proof calls home, how likely the next step is to leave the current area, and where Mathlib proofs in the same spot went next, with lemmas they cited right after such moves.</p>
+<p class="note">Everything runs in your browser from a small model file fitted on Mathlib proofs. Nothing you paste leaves this page. The model was evaluated on Mathlib files and research projects it never saw; see <a href="#how">how well it works</a> below.</p>
+
+<label for="sg-in"><b>Goal states</b> <span class="meta">(separate goals with a line of three dashes, <code>---</code>; copy them from the Lean infoview)</span></label>
+<textarea id="sg-in" class="sg-in" rows="12" spellcheck="false" placeholder="x : ℝ&#10;hx : 0 &lt; x&#10;⊢ Real.log x ≤ x - 1&#10;---&#10;..."></textarea>
+<div class="btns"><button id="sg-run" class="btn primary" aria-disabled="true">Suggest</button> <span class="meta">or try a Mathlib proof cut just before it changed area:</span> <span id="sg-demos"></span></div>
+<p id="sg-status" class="meta" role="status">Loading the model…</p>
+<div id="sg-out" aria-live="polite"></div>
+
+<h2 id="how">How it works, and how well</h2>
+<ul>
+  <li><b>Area of each goal.</b> A text classifier over the identifiers in the goal (for example <code>MeasureTheory.integral</code>) predicts the two-digit Mathematics Subject Classification (MSC 2020) area that two Claude judges gave Mathlib steps.</li>
+  <li><b>Home area and detours.</b> The home-and-excursion model from the paper reads the sequence of areas: a proof has a home area, leaves it for short detours and sometimes moves home for good.</li>
+  <li><b>Next area.</b> The home-and-excursion model's forecast is pooled with the classifier's reading of the last goal. On Mathlib files held out from fitting, the destination of a switch is among the tool's top three 87% of the time when the areas of the earlier steps come from the judges, against 60% for a plain Markov chain on areas. On this page the areas come from the classifier instead, and that falls to 50%: the classifier is the weak link, so read the ranking as a list of places worth a look.</li>
+  <li><b>No "you are stuck" score.</b> We tried to predict, from goals alone, which branches of an automated prover's search never led to a proof. Goal length, depth and the number of goals did only a little better than chance, and adding the area readouts made it worse; the prover's own scores did better. So the page shows where proofs like yours went next, not whether you are stuck.</li>
+  <li><b>Lemmas.</b> The premises Mathlib proofs cited at the first step after the same move between areas, falling back to moves into the area, then to the area. Used as a bonus on top of a plain text search over Mathlib, they find 5 more of every 100 cited lemmas in the top 100; on their own they are a short reading list, not a search engine.</li>
+</ul>
+<p class="meta">The full evaluation, with 95% intervals from bootstrap resamples of proofs, is in the paper's appendix and in <code>results/robustness/suggest_eval/REPORT.md</code>.</p>
+
+</main>
+<footer class="site"><div class="in">
+<div>Somesh Mohapatra · Under review · <span>Paper PDF: link coming with the preprint</span> · <a href="https://github.com/pikulsomesh/markov-lean">Code and data on GitHub</a></div>
+<div>AI was used to code and draft the manuscript, and all material was reviewed and authorized by the author.</div>
+<div>Lean proofs shown here come from public repositories under their own licenses; area labels are model judgements, not ground truth. Built from the repository's results by <code>site_src/</code>.</div>
+</div></footer>
+<script src="assets/suggest.js" defer></script>
+</body>
+</html>
