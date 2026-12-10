@@ -150,3 +150,19 @@ def test_judge_agreement_and_human_reference():
     assert r["proofs"] == 2 and r["projects"] == ["p"]  # q:z has only 2 steps
     assert r["multi_area"]["value"] == 0.5
     assert abs(r["switch_per_edge"]["value"] - (1 / 3) / 2) < 1e-9
+
+
+def test_read_judge_labels_rerun_fills_only_missing(tmp_path):
+    a = pd.DataFrame({"proof_id": ["w0", "w0"], "step": [-1, 0], "judge": "j", "msc": ["11", "11"],
+                      "confidence": 0.9})
+    b = pd.DataFrame({"proof_id": ["w0", "w0", "w1"], "step": [-1, 0, -1], "judge": "j", "msc": ["12", "12", "26"],
+                      "confidence": 0.9})
+    a.to_parquet(tmp_path / "a.parquet")
+    b.to_parquet(tmp_path / "b.parquet")
+    both = f"{tmp_path / 'a.parquet'},{tmp_path / 'b.parquet'}"
+    m = sp.read_judge_labels(both)
+    assert sorted(m["proof_id"].unique()) == ["w0", "w1"]
+    assert set(m[m["proof_id"] == "w0"]["msc"]) == {"11"}  # the first run keeps its answer
+    r = sp.judge_retest(both)
+    assert r["windows"] == 1 and r["window_area"] == 0.0
+    assert sp.judge_retest(str(tmp_path / "a.parquet")) is None

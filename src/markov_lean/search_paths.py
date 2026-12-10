@@ -601,6 +601,31 @@ def human_window_reference(labels: pd.DataFrame, k: int = 4, *, n_boot: int, see
             "switch_per_edge": _ci(*cluster_boot(t, lambda z: z["sw"].mean(), n_boot=n_boot, seed=seed))}
 
 
+def read_judge_labels(paths: str) -> pd.DataFrame:
+    """One judge's labels from one or more comma-separated labels.parquet files (e.g. a first run and a rerun);
+    a window answered in an earlier file keeps that answer, later files only fill windows still missing."""
+    out: list[pd.DataFrame] = []
+    seen: set = set()
+    for path in [x for x in paths.split(",") if x]:
+        d = pd.read_parquet(path)
+        out.append(d[~d["proof_id"].isin(seen)])
+        seen |= set(d["proof_id"])
+    return pd.concat(out, ignore_index=True) if out else pd.DataFrame(columns=["proof_id", "step", "judge", "msc",
+                                                                                "confidence"])
+
+
+def judge_retest(paths: str) -> dict | None:
+    """Agreement of one judge with itself on windows answered in both of the first two files (a rerun at the same
+    prompt and temperature): window-level and per-step area."""
+    ps = [x for x in paths.split(",") if x]
+    if len(ps) < 2:
+        return None
+    m = pd.read_parquet(ps[0]).merge(pd.read_parquet(ps[1]), on=["proof_id", "step"], suffixes=("_a", "_b"))
+    same = m["msc_a"].astype(str) == m["msc_b"].astype(str)
+    return {"windows": int(m["proof_id"].nunique()), "window_area": float(same[m["step"] == -1].mean()),
+            "step_area": float(same[m["step"] >= 0].mean())}
+
+
 def majority(cols: Sequence[pd.Series]) -> pd.Series:
     """Per node, the area a strict majority of judges gave (``None`` on a tie or with fewer than two labels)."""
     out = []
@@ -766,6 +791,11 @@ def report(s: dict) -> str:
                   "| judges | windows | same window area | same step area |", "|---|---|---|---|"]
             for pr, v in s["judge_agreement"].items():
                 L.append(f"| {pr} | {v['windows']} | {_f(v['window_area'])} | {_f(v['step_area'])} |")
+        if s.get("judge_retest"):
+            L += ["", "Each judge against its own rerun (same prompt, temperature 0), windows answered in both:", "",
+                  "| judge | windows | same window area | same step area |", "|---|---|---|---|"]
+            for j, v in s["judge_retest"].items():
+                L.append(f"| {j} | {v['windows']} | {v['window_area']:.3f} | {v['step_area']:.3f} |")
         if s.get("human_reference"):
             L += ["", "Rough reference, same judges on human proofs (research-project case labels, first 4 steps; "
                   "the judge saw the whole proof):", "",
@@ -838,11 +868,14 @@ def run(runs: Sequence[str], classifier: str, leandojo_train: str | None, leando
         _, members = window_steps(T, nodes, S, k=4)
         cols = {}
         for name, path in judges.items():
-            nodes[f"judge:{name}"] = cols[name] = judge_node_labels(nodes, members, pd.read_parquet(path), k=4)
+            nodes[f"judge:{name}"] = cols[name] = judge_node_labels(nodes, members, read_judge_labels(path), k=4)
         if len(cols) >= 2:
             nodes["judge:majority"] = majority(list(cols.values()))
-            summary["judge_agreement"] = judge_agreement({n: pd.read_parquet(p) for n, p in judges.items()},
+            summary["judge_agreement"] = judge_agreement({n: read_judge_labels(p) for n, p in judges.items()},
                                                          members, n_boot=n_boot, seed=seed)
+        rt = {n: judge_retest(p) for n, p in judges.items()}
+        if any(rt.values()):
+            summary["judge_retest"] = {n: v for n, v in rt.items() if v}
         summary["judges"] = {}
         for c in [c for c in nodes.columns if c.startswith("judge:")]:
             summary["judges"][c.removeprefix("judge:")], att = judge_analysis(nodes, S, members, c, k=4,
@@ -880,7 +913,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--n-boot", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--judge-labels", nargs="*", default=[], metavar="NAME=PATH",
-                    help="judge labels.parquet for the four-expansion windows (window_steps), e.g. nemotron=...")
+                    help="judge labels.parquet for the four-expansion windows (window_steps), e.g. nemotron=...; "
+                         "comma-separate a first run and a rerun (the rerun fills missing windows only)")
     ap.add_argument("--human-judge-labels", nargs="*", default=[], metavar="NAME=PATH",
                     help="the same judges' step labels of human proofs (rough reference for the windows)")
     a = ap.parse_args(argv)
