@@ -5,6 +5,7 @@
 \newcommand{\resGoalUnsure}{22}  % steps marked unsure
 \newcommand{\resGoalMedianSec}{0.9}  % median seconds a step, goal-only pass
 \newcommand{\resGoalMedianSecFirst}{3.3}  % same steps, first pass
+\newcommand{\resGoalMinutesFirstToLast}{5.0}  % minutes from first to last answer
 \newcommand{\resGoalNGoalFirst}{93}  % goal_vs_first: steps
 \newcommand{\resGoalAgreeGoalFirst}{74.2}  % goal_vs_first: agreement (%)
 \newcommand{\resGoalKappaGoalFirst}{0.714}  % goal_vs_first: kappa
@@ -20,6 +21,18 @@
 \newcommand{\resGoalNSureGoalJudges}{54}  % sure_goal_vs_consensus: steps
 \newcommand{\resGoalAgreeSureGoalJudges}{53.7}  % sure_goal_vs_consensus: agreement (%)
 \newcommand{\resGoalKappaSureGoalJudges}{0.488}  % sure_goal_vs_consensus: kappa
+\newcommand{\resGoalNGoalOneGoal}{95}  % goal_vs_one_goal: steps
+\newcommand{\resGoalAgreeGoalOneGoal}{72.6}  % goal_vs_one_goal: agreement (%)
+\newcommand{\resGoalKappaGoalOneGoal}{0.694}  % goal_vs_one_goal: kappa
+\newcommand{\resGoalNFirstOneGoal}{94}  % first_vs_one_goal: steps
+\newcommand{\resGoalAgreeFirstOneGoal}{76.6}  % first_vs_one_goal: agreement (%)
+\newcommand{\resGoalKappaFirstOneGoal}{0.743}  % first_vs_one_goal: kappa
+\newcommand{\resGoalNOneGoalJudges}{96}  % one_goal_vs_consensus: steps
+\newcommand{\resGoalAgreeOneGoalJudges}{56.2}  % one_goal_vs_consensus: agreement (%)
+\newcommand{\resGoalKappaOneGoalJudges}{0.527}  % one_goal_vs_consensus: kappa
+\newcommand{\resGoalNSureGoalOneGoal}{54}  % sure_goal_vs_one_goal: steps
+\newcommand{\resGoalAgreeSureGoalOneGoal}{83.3}  % sure_goal_vs_one_goal: agreement (%)
+\newcommand{\resGoalKappaSureGoalOneGoal}{0.808}  % sure_goal_vs_one_goal: kappa
 \newcommand{\resGoalASwFirstPassPairs}{23}  % A1 first_pass pairs
 \newcommand{\resGoalASwFirstPassSwitchShare}{26}  % A1 first_pass switch_share (%)
 \newcommand{\resGoalASwFirstPassSurePairs}{14}  % A1 first_pass sure_pairs
@@ -42,9 +55,9 @@
 \newcommand{\resGoalSwitchJudge}{0.109}  % judges' adjacent switch rate
 \newcommand{\resGoalSwitchJudgeLo}{0.105}  % judges' adjacent switch rate (95% CI low)
 \newcommand{\resGoalSwitchJudgeHi}{0.113}  % judges' adjacent switch rate (95% CI high)
-\newcommand{\resGoalRhoAllCalFirst}{\ensuremath{+0.63}}  % estimates_first_pass: rho_wp all3 calibrated
-\newcommand{\resGoalRhoAllCalFirstLo}{\ensuremath{+0.06}}  % estimates_first_pass: rho_wp all3 calibrated (95% CI low)
-\newcommand{\resGoalRhoAllCalFirstHi}{\ensuremath{+2.65}}  % estimates_first_pass: rho_wp all3 calibrated (95% CI high)
+\newcommand{\resGoalRhoAllCalFirst}{n.e.}  % estimates_first_pass: rho_wp all3 calibrated (not estimable)
+\newcommand{\resGoalRhoAllCalFirstLo}{n.e.}  % estimates_first_pass: rho_wp all3 calibrated (95% CI low, not estimable)
+\newcommand{\resGoalRhoAllCalFirstHi}{n.e.}  % estimates_first_pass: rho_wp all3 calibrated (95% CI high, not estimable)
 \newcommand{\resGoalRhoAllEstimableFirst}{no}  % estimates_first_pass: rho_wp all3 estimable
 \newcommand{\resGoalRhoCosCalFirst}{\ensuremath{+0.33}}  % estimates_first_pass: rho_wp head calibrated
 \newcommand{\resGoalRhoCosCalFirstLo}{\ensuremath{-0.04}}  % estimates_first_pass: rho_wp head calibrated (95% CI low)
@@ -56,13 +69,13 @@
 \newcommand{\resGoalSwitchCalMixed}{\ensuremath{+0.027}}  % estimates_goal_on_switch_pairs: calibrated adjacent switch rate
 \newcommand{\resGoalSwitchCalMixedLo}{\ensuremath{+0.000}}  % estimates_goal_on_switch_pairs: calibrated adjacent switch rate (95% CI low)
 \newcommand{\resGoalSwitchCalMixedHi}{\ensuremath{+0.069}}  % estimates_goal_on_switch_pairs: calibrated adjacent switch rate (95% CI high)
-\newcommand{\resGoalRhoAllCalMixed}{\ensuremath{+0.65}}  % estimates_goal_on_switch_pairs: rho_wp all3 calibrated
-\newcommand{\resGoalRhoAllCalMixedLo}{\ensuremath{-3.49}}  % estimates_goal_on_switch_pairs: rho_wp all3 calibrated (95% CI low)
-\newcommand{\resGoalRhoAllCalMixedHi}{\ensuremath{+7.99}}  % estimates_goal_on_switch_pairs: rho_wp all3 calibrated (95% CI high)
+\newcommand{\resGoalRhoAllCalMixed}{n.e.}  % estimates_goal_on_switch_pairs: rho_wp all3 calibrated (not estimable)
+\newcommand{\resGoalRhoAllCalMixedLo}{n.e.}  % estimates_goal_on_switch_pairs: rho_wp all3 calibrated (95% CI low, not estimable)
+\newcommand{\resGoalRhoAllCalMixedHi}{n.e.}  % estimates_goal_on_switch_pairs: rho_wp all3 calibrated (95% CI high, not estimable)
 \newcommand{\resGoalRhoAllEstimableMixed}{no}  % estimates_goal_on_switch_pairs: rho_wp all3 estimable
-\newcommand{\resGoalRhoCosCalMixed}{\ensuremath{+0.16}}  % estimates_goal_on_switch_pairs: rho_wp head calibrated
-\newcommand{\resGoalRhoCosCalMixedLo}{\ensuremath{-1.00}}  % estimates_goal_on_switch_pairs: rho_wp head calibrated (95% CI low)
-\newcommand{\resGoalRhoCosCalMixedHi}{\ensuremath{+1.91}}  % estimates_goal_on_switch_pairs: rho_wp head calibrated (95% CI high)
+\newcommand{\resGoalRhoCosCalMixed}{n.e.}  % estimates_goal_on_switch_pairs: rho_wp head calibrated (not estimable)
+\newcommand{\resGoalRhoCosCalMixedLo}{n.e.}  % estimates_goal_on_switch_pairs: rho_wp head calibrated (95% CI low, not estimable)
+\newcommand{\resGoalRhoCosCalMixedHi}{n.e.}  % estimates_goal_on_switch_pairs: rho_wp head calibrated (95% CI high, not estimable)
 \newcommand{\resGoalRhoCosEstimableMixed}{no}  % estimates_goal_on_switch_pairs: rho_wp head estimable
 \newcommand{\resGoalPrecisionMixed}{9}  % estimates_goal_on_switch_pairs: share of judge switches confirmed (%)
 \newcommand{\resGoalPrecisionMixedLo}{0}  % estimates_goal_on_switch_pairs: share of judge switches confirmed (%) (95% CI low)
@@ -70,13 +83,13 @@
 \newcommand{\resGoalSwitchCalMixedSure}{\ensuremath{+0.006}}  % estimates_goal_on_switch_pairs_without_unsure: calibrated adjacent switch rate
 \newcommand{\resGoalSwitchCalMixedSureLo}{\ensuremath{-0.003}}  % estimates_goal_on_switch_pairs_without_unsure: calibrated adjacent switch rate (95% CI low)
 \newcommand{\resGoalSwitchCalMixedSureHi}{\ensuremath{+0.019}}  % estimates_goal_on_switch_pairs_without_unsure: calibrated adjacent switch rate (95% CI high)
-\newcommand{\resGoalRhoAllCalMixedSure}{\ensuremath{+223.89}}  % estimates_goal_on_switch_pairs_without_unsure: rho_wp all3 calibrated
-\newcommand{\resGoalRhoAllCalMixedSureLo}{\ensuremath{-32.82}}  % estimates_goal_on_switch_pairs_without_unsure: rho_wp all3 calibrated (95% CI low)
-\newcommand{\resGoalRhoAllCalMixedSureHi}{\ensuremath{+33.77}}  % estimates_goal_on_switch_pairs_without_unsure: rho_wp all3 calibrated (95% CI high)
+\newcommand{\resGoalRhoAllCalMixedSure}{n.e.}  % estimates_goal_on_switch_pairs_without_unsure: rho_wp all3 calibrated (not estimable)
+\newcommand{\resGoalRhoAllCalMixedSureLo}{n.e.}  % estimates_goal_on_switch_pairs_without_unsure: rho_wp all3 calibrated (95% CI low, not estimable)
+\newcommand{\resGoalRhoAllCalMixedSureHi}{n.e.}  % estimates_goal_on_switch_pairs_without_unsure: rho_wp all3 calibrated (95% CI high, not estimable)
 \newcommand{\resGoalRhoAllEstimableMixedSure}{no}  % estimates_goal_on_switch_pairs_without_unsure: rho_wp all3 estimable
-\newcommand{\resGoalRhoCosCalMixedSure}{\ensuremath{-74.56}}  % estimates_goal_on_switch_pairs_without_unsure: rho_wp head calibrated
-\newcommand{\resGoalRhoCosCalMixedSureLo}{\ensuremath{-18.03}}  % estimates_goal_on_switch_pairs_without_unsure: rho_wp head calibrated (95% CI low)
-\newcommand{\resGoalRhoCosCalMixedSureHi}{\ensuremath{+17.46}}  % estimates_goal_on_switch_pairs_without_unsure: rho_wp head calibrated (95% CI high)
+\newcommand{\resGoalRhoCosCalMixedSure}{n.e.}  % estimates_goal_on_switch_pairs_without_unsure: rho_wp head calibrated (not estimable)
+\newcommand{\resGoalRhoCosCalMixedSureLo}{n.e.}  % estimates_goal_on_switch_pairs_without_unsure: rho_wp head calibrated (95% CI low, not estimable)
+\newcommand{\resGoalRhoCosCalMixedSureHi}{n.e.}  % estimates_goal_on_switch_pairs_without_unsure: rho_wp head calibrated (95% CI high, not estimable)
 \newcommand{\resGoalRhoCosEstimableMixedSure}{no}  % estimates_goal_on_switch_pairs_without_unsure: rho_wp head estimable
 \newcommand{\resGoalPrecisionMixedSure}{5}  % estimates_goal_on_switch_pairs_without_unsure: share of judge switches confirmed (%)
 \newcommand{\resGoalPrecisionMixedSureLo}{0}  % estimates_goal_on_switch_pairs_without_unsure: share of judge switches confirmed (%) (95% CI low)
