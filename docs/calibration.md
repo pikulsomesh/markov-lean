@@ -73,7 +73,7 @@ On the Mac:
 Scoring (`python -m markov_lean.goal_pass`, writes `results/calibration/goal_only/`): agreement of the two
 passes with each other and with the judges, the share of the judges' switches confirmed in each pass, and a
 sensitivity estimate of the switch rate and `rho_wp` that takes the `A1`/`F1` corrections from the
-goal-only labels and the `A0`/`F0` corrections from the first pass.
+goal-only labels and the `A0`/`F0` corrections from the first pass. With `--one-goal <labels.parquet>` it also compares both passes with the one-goal judge. A ratio is shown as not estimable when the expert confirms too few far switches for one.
 
 ## 2. One goal per call
 
