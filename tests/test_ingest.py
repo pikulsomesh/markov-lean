@@ -108,3 +108,12 @@ def test_text_macros_escape_latex_specials():
     m = I.Macros("resT")
     m.text("P", "navier_stokes, euler")
     assert m.items["resTP"]["value"] == r"navier\_stokes, euler"
+
+
+def test_not_estimable_ratios_never_print_raw_values():
+    m = I.Macros("resT")
+    m.rho("Rho", {"calibrated": 223.89, "calibrated_ci": [-500.0, 900.0], "estimable": False}, note="x")
+    assert [v["value"] for v in m.items.values()] == [I.NE] * 3
+    assert m.items["resTRho"]["raw"] == 223.89
+    m.rho("Ok", {"calibrated": 0.63, "calibrated_ci": [0.06, 2.65], "estimable": True})
+    assert m.items["resTOk"]["value"] == r"\ensuremath{+0.63}"

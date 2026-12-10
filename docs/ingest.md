@@ -25,7 +25,7 @@ reach `paper/numbers`; their `.tex` goes to `results/ingest/<result>/` instead.
 | first expert pass (already merged) | `results/calibration/expert` on main | none | `\resExp...` | data section's expert check (experiments), expert appendix, discussion |
 
 Macro names are letters only. Each CI is three macros: `\X`, `\XLo`, `\XHi`. Shares are percentages without the
-`\%` sign. Signed differences carry their sign (`\ensuremath{+0.031}`). Judge names: `Nem`, `Step`, `GLM`,
+`\%` sign. A calibrated ratio that the analysis flags as not estimable (a near-zero denominator) is `n.e.` in all three macros; `numbers.json` keeps the raw value. Signed differences carry their sign (`\ensuremath{+0.031}`). Judge names: `Nem`, `Step`, `GLM`,
 `MiniMax`, `Mistral`, `Claude`; case names are the case slug in CamelCase without digits (`NavierStokes`,
 `SpherePacking`). `results/ingest/<result>/DIFF.md` lists every macro with a one-line note on what it is.
 
