@@ -1,0 +1,532 @@
+{
+ "name": "one-goal",
+ "source": "branch one-goal-labels 165b6b50ca8c6fe45b9a3604f95e486f0e835f55; labels /tmp/tmp.VRorw3LggC/og/results/one_goal/stepfun-ai_step-5-preview/labels.parquet",
+ "simulated": false,
+ "macros": {
+  "resOGModel": {
+   "value": "stepfun-ai/step-5-preview",
+   "raw": "stepfun-ai/step-5-preview",
+   "note": "one-goal judge model"
+  },
+  "resOGProofs": {
+   "value": "300",
+   "raw": 300,
+   "note": "proofs in the context-control sample"
+  },
+  "resOGSteps": {
+   "value": "4{,}237",
+   "raw": 4237,
+   "note": "all_common: steps labelled in every condition"
+  },
+  "resOGProofsUsed": {
+   "value": "269",
+   "raw": 269,
+   "note": "all_common: proofs"
+  },
+  "resOGRhoAllBatched": {
+   "value": "0.860",
+   "raw": 0.8601858796805986,
+   "note": "all_common: rho_wp all3 of batched"
+  },
+  "resOGRhoAllBatchedLo": {
+   "value": "0.754",
+   "raw": 0.754190420864669,
+   "note": "all_common: rho_wp all3 of batched (95% CI low)"
+  },
+  "resOGRhoAllBatchedHi": {
+   "value": "0.978",
+   "raw": 0.9779548225243906,
+   "note": "all_common: rho_wp all3 of batched (95% CI high)"
+  },
+  "resOGRhoAllOneGoal": {
+   "value": "0.945",
+   "raw": 0.9453655850357963,
+   "note": "all_common: rho_wp all3 of one_goal"
+  },
+  "resOGRhoAllOneGoalLo": {
+   "value": "0.864",
+   "raw": 0.8643279388419125,
+   "note": "all_common: rho_wp all3 of one_goal (95% CI low)"
+  },
+  "resOGRhoAllOneGoalHi": {
+   "value": "1.038",
+   "raw": 1.0381654423636653,
+   "note": "all_common: rho_wp all3 of one_goal (95% CI high)"
+  },
+  "resOGRhoAllOneGoalBare": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "all_common: rho_wp all3 of one_goal_bare"
+  },
+  "resOGRhoAllOneGoalBareLo": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "all_common: rho_wp all3 of one_goal_bare (95% CI low)"
+  },
+  "resOGRhoAllOneGoalBareHi": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "all_common: rho_wp all3 of one_goal_bare (95% CI high)"
+  },
+  "resOGRatioAllBatchedOverOneGoal": {
+   "value": "0.910",
+   "raw": 0.9098976028919306,
+   "note": "all_common: batched/one_goal all3 (below 1: coherence that reading neighbours adds)"
+  },
+  "resOGRatioAllBatchedOverOneGoalLo": {
+   "value": "0.784",
+   "raw": 0.7841539841633691,
+   "note": "all_common: batched/one_goal all3 (below 1: coherence that reading neighbours adds) (95% CI low)"
+  },
+  "resOGRatioAllBatchedOverOneGoalHi": {
+   "value": "1.040",
+   "raw": 1.0396226985162136,
+   "note": "all_common: batched/one_goal all3 (below 1: coherence that reading neighbours adds) (95% CI high)"
+  },
+  "resOGRatioAllBatchedOverOneGoalBare": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "all_common: batched/one_goal_bare all3 (below 1: coherence that reading neighbours adds)"
+  },
+  "resOGRatioAllBatchedOverOneGoalBareLo": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "all_common: batched/one_goal_bare all3 (below 1: coherence that reading neighbours adds) (95% CI low)"
+  },
+  "resOGRatioAllBatchedOverOneGoalBareHi": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "all_common: batched/one_goal_bare all3 (below 1: coherence that reading neighbours adds) (95% CI high)"
+  },
+  "resOGRhoCosBatched": {
+   "value": "0.761",
+   "raw": 0.760531308887727,
+   "note": "all_common: rho_wp head of batched"
+  },
+  "resOGRhoCosBatchedLo": {
+   "value": "0.658",
+   "raw": 0.6576011545120676,
+   "note": "all_common: rho_wp head of batched (95% CI low)"
+  },
+  "resOGRhoCosBatchedHi": {
+   "value": "0.874",
+   "raw": 0.8740185004992826,
+   "note": "all_common: rho_wp head of batched (95% CI high)"
+  },
+  "resOGRhoCosOneGoal": {
+   "value": "0.851",
+   "raw": 0.8505287880704748,
+   "note": "all_common: rho_wp head of one_goal"
+  },
+  "resOGRhoCosOneGoalLo": {
+   "value": "0.776",
+   "raw": 0.7758291522814348,
+   "note": "all_common: rho_wp head of one_goal (95% CI low)"
+  },
+  "resOGRhoCosOneGoalHi": {
+   "value": "0.931",
+   "raw": 0.9311224496547033,
+   "note": "all_common: rho_wp head of one_goal (95% CI high)"
+  },
+  "resOGRhoCosOneGoalBare": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "all_common: rho_wp head of one_goal_bare"
+  },
+  "resOGRhoCosOneGoalBareLo": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "all_common: rho_wp head of one_goal_bare (95% CI low)"
+  },
+  "resOGRhoCosOneGoalBareHi": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "all_common: rho_wp head of one_goal_bare (95% CI high)"
+  },
+  "resOGRatioCosBatchedOverOneGoal": {
+   "value": "0.894",
+   "raw": 0.8941864397242594,
+   "note": "all_common: batched/one_goal head (below 1: coherence that reading neighbours adds)"
+  },
+  "resOGRatioCosBatchedOverOneGoalLo": {
+   "value": "0.769",
+   "raw": 0.7688451221622921,
+   "note": "all_common: batched/one_goal head (below 1: coherence that reading neighbours adds) (95% CI low)"
+  },
+  "resOGRatioCosBatchedOverOneGoalHi": {
+   "value": "1.040",
+   "raw": 1.0401587096066705,
+   "note": "all_common: batched/one_goal head (below 1: coherence that reading neighbours adds) (95% CI high)"
+  },
+  "resOGRatioCosBatchedOverOneGoalBare": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "all_common: batched/one_goal_bare head (below 1: coherence that reading neighbours adds)"
+  },
+  "resOGRatioCosBatchedOverOneGoalBareLo": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "all_common: batched/one_goal_bare head (below 1: coherence that reading neighbours adds) (95% CI low)"
+  },
+  "resOGRatioCosBatchedOverOneGoalBareHi": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "all_common: batched/one_goal_bare head (below 1: coherence that reading neighbours adds) (95% CI high)"
+  },
+  "resOGAgreeBatchedVsOneGoal": {
+   "value": "89.9",
+   "raw": 0.8985130988907246,
+   "note": "all_common: step agreement batched vs one_goal (%)"
+  },
+  "resOGKappaBatchedVsOneGoal": {
+   "value": "0.842",
+   "raw": 0.8418802632519911,
+   "note": "all_common: Cohen's kappa batched vs one_goal"
+  },
+  "resOGStepsCons": {
+   "value": "3{,}329",
+   "raw": 3329,
+   "note": "claude_consensus_common: steps labelled in every condition"
+  },
+  "resOGProofsUsedCons": {
+   "value": "264",
+   "raw": 264,
+   "note": "claude_consensus_common: proofs"
+  },
+  "resOGRhoAllBatchedCons": {
+   "value": "0.842",
+   "raw": 0.8417224366532704,
+   "note": "claude_consensus_common: rho_wp all3 of batched"
+  },
+  "resOGRhoAllBatchedConsLo": {
+   "value": "0.720",
+   "raw": 0.7204582122821935,
+   "note": "claude_consensus_common: rho_wp all3 of batched (95% CI low)"
+  },
+  "resOGRhoAllBatchedConsHi": {
+   "value": "0.978",
+   "raw": 0.9777736433707125,
+   "note": "claude_consensus_common: rho_wp all3 of batched (95% CI high)"
+  },
+  "resOGRhoAllOneGoalCons": {
+   "value": "0.997",
+   "raw": 0.9974622417547462,
+   "note": "claude_consensus_common: rho_wp all3 of one_goal"
+  },
+  "resOGRhoAllOneGoalConsLo": {
+   "value": "0.896",
+   "raw": 0.8957074267283571,
+   "note": "claude_consensus_common: rho_wp all3 of one_goal (95% CI low)"
+  },
+  "resOGRhoAllOneGoalConsHi": {
+   "value": "1.103",
+   "raw": 1.102800592220579,
+   "note": "claude_consensus_common: rho_wp all3 of one_goal (95% CI high)"
+  },
+  "resOGRhoAllOneGoalBareCons": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "claude_consensus_common: rho_wp all3 of one_goal_bare"
+  },
+  "resOGRhoAllOneGoalBareConsLo": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "claude_consensus_common: rho_wp all3 of one_goal_bare (95% CI low)"
+  },
+  "resOGRhoAllOneGoalBareConsHi": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "claude_consensus_common: rho_wp all3 of one_goal_bare (95% CI high)"
+  },
+  "resOGRhoAllConsensusCons": {
+   "value": "0.915",
+   "raw": 0.9153522919385864,
+   "note": "claude_consensus_common: rho_wp all3 of consensus"
+  },
+  "resOGRhoAllConsensusConsLo": {
+   "value": "0.794",
+   "raw": 0.7942651035114567,
+   "note": "claude_consensus_common: rho_wp all3 of consensus (95% CI low)"
+  },
+  "resOGRhoAllConsensusConsHi": {
+   "value": "1.042",
+   "raw": 1.0423077849097189,
+   "note": "claude_consensus_common: rho_wp all3 of consensus (95% CI high)"
+  },
+  "resOGRatioAllBatchedOverOneGoalCons": {
+   "value": "0.844",
+   "raw": 0.8438639593740445,
+   "note": "claude_consensus_common: batched/one_goal all3 (below 1: coherence that reading neighbours adds)"
+  },
+  "resOGRatioAllBatchedOverOneGoalConsLo": {
+   "value": "0.730",
+   "raw": 0.7300470395888966,
+   "note": "claude_consensus_common: batched/one_goal all3 (below 1: coherence that reading neighbours adds) (95% CI low)"
+  },
+  "resOGRatioAllBatchedOverOneGoalConsHi": {
+   "value": "0.973",
+   "raw": 0.9734353229775669,
+   "note": "claude_consensus_common: batched/one_goal all3 (below 1: coherence that reading neighbours adds) (95% CI high)"
+  },
+  "resOGRatioAllConsensusOverOneGoalCons": {
+   "value": "0.918",
+   "raw": 0.9176811448303936,
+   "note": "claude_consensus_common: consensus/one_goal all3 (below 1: coherence that reading neighbours adds)"
+  },
+  "resOGRatioAllConsensusOverOneGoalConsLo": {
+   "value": "0.783",
+   "raw": 0.7832321386561081,
+   "note": "claude_consensus_common: consensus/one_goal all3 (below 1: coherence that reading neighbours adds) (95% CI low)"
+  },
+  "resOGRatioAllConsensusOverOneGoalConsHi": {
+   "value": "1.068",
+   "raw": 1.0683716794317377,
+   "note": "claude_consensus_common: consensus/one_goal all3 (below 1: coherence that reading neighbours adds) (95% CI high)"
+  },
+  "resOGRatioAllBatchedOverOneGoalBareCons": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "claude_consensus_common: batched/one_goal_bare all3 (below 1: coherence that reading neighbours adds)"
+  },
+  "resOGRatioAllBatchedOverOneGoalBareConsLo": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "claude_consensus_common: batched/one_goal_bare all3 (below 1: coherence that reading neighbours adds) (95% CI low)"
+  },
+  "resOGRatioAllBatchedOverOneGoalBareConsHi": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "claude_consensus_common: batched/one_goal_bare all3 (below 1: coherence that reading neighbours adds) (95% CI high)"
+  },
+  "resOGRhoCosBatchedCons": {
+   "value": "0.792",
+   "raw": 0.7924084130504022,
+   "note": "claude_consensus_common: rho_wp head of batched"
+  },
+  "resOGRhoCosBatchedConsLo": {
+   "value": "0.665",
+   "raw": 0.6654783760470139,
+   "note": "claude_consensus_common: rho_wp head of batched (95% CI low)"
+  },
+  "resOGRhoCosBatchedConsHi": {
+   "value": "0.928",
+   "raw": 0.9279206219027789,
+   "note": "claude_consensus_common: rho_wp head of batched (95% CI high)"
+  },
+  "resOGRhoCosOneGoalCons": {
+   "value": "0.875",
+   "raw": 0.8745985170804057,
+   "note": "claude_consensus_common: rho_wp head of one_goal"
+  },
+  "resOGRhoCosOneGoalConsLo": {
+   "value": "0.783",
+   "raw": 0.7827854013062155,
+   "note": "claude_consensus_common: rho_wp head of one_goal (95% CI low)"
+  },
+  "resOGRhoCosOneGoalConsHi": {
+   "value": "0.972",
+   "raw": 0.9724058564015462,
+   "note": "claude_consensus_common: rho_wp head of one_goal (95% CI high)"
+  },
+  "resOGRhoCosOneGoalBareCons": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "claude_consensus_common: rho_wp head of one_goal_bare"
+  },
+  "resOGRhoCosOneGoalBareConsLo": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "claude_consensus_common: rho_wp head of one_goal_bare (95% CI low)"
+  },
+  "resOGRhoCosOneGoalBareConsHi": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "claude_consensus_common: rho_wp head of one_goal_bare (95% CI high)"
+  },
+  "resOGRhoCosConsensusCons": {
+   "value": "0.871",
+   "raw": 0.8708869591888296,
+   "note": "claude_consensus_common: rho_wp head of consensus"
+  },
+  "resOGRhoCosConsensusConsLo": {
+   "value": "0.752",
+   "raw": 0.7515297604154104,
+   "note": "claude_consensus_common: rho_wp head of consensus (95% CI low)"
+  },
+  "resOGRhoCosConsensusConsHi": {
+   "value": "0.992",
+   "raw": 0.9920193441400503,
+   "note": "claude_consensus_common: rho_wp head of consensus (95% CI high)"
+  },
+  "resOGRatioCosBatchedOverOneGoalCons": {
+   "value": "0.906",
+   "raw": 0.9060253334245622,
+   "note": "claude_consensus_common: batched/one_goal head (below 1: coherence that reading neighbours adds)"
+  },
+  "resOGRatioCosBatchedOverOneGoalConsLo": {
+   "value": "0.764",
+   "raw": 0.763559280660006,
+   "note": "claude_consensus_common: batched/one_goal head (below 1: coherence that reading neighbours adds) (95% CI low)"
+  },
+  "resOGRatioCosBatchedOverOneGoalConsHi": {
+   "value": "1.080",
+   "raw": 1.0799689027212764,
+   "note": "claude_consensus_common: batched/one_goal head (below 1: coherence that reading neighbours adds) (95% CI high)"
+  },
+  "resOGRatioCosConsensusOverOneGoalCons": {
+   "value": "0.996",
+   "raw": 0.995756272370589,
+   "note": "claude_consensus_common: consensus/one_goal head (below 1: coherence that reading neighbours adds)"
+  },
+  "resOGRatioCosConsensusOverOneGoalConsLo": {
+   "value": "0.849",
+   "raw": 0.8494287793337733,
+   "note": "claude_consensus_common: consensus/one_goal head (below 1: coherence that reading neighbours adds) (95% CI low)"
+  },
+  "resOGRatioCosConsensusOverOneGoalConsHi": {
+   "value": "1.165",
+   "raw": 1.1646724846277028,
+   "note": "claude_consensus_common: consensus/one_goal head (below 1: coherence that reading neighbours adds) (95% CI high)"
+  },
+  "resOGRatioCosBatchedOverOneGoalBareCons": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "claude_consensus_common: batched/one_goal_bare head (below 1: coherence that reading neighbours adds)"
+  },
+  "resOGRatioCosBatchedOverOneGoalBareConsLo": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "claude_consensus_common: batched/one_goal_bare head (below 1: coherence that reading neighbours adds) (95% CI low)"
+  },
+  "resOGRatioCosBatchedOverOneGoalBareConsHi": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "claude_consensus_common: batched/one_goal_bare head (below 1: coherence that reading neighbours adds) (95% CI high)"
+  },
+  "resOGAgreeBatchedVsOneGoalCons": {
+   "value": "92.6",
+   "raw": 0.9264043256233103,
+   "note": "claude_consensus_common: step agreement batched vs one_goal (%)"
+  },
+  "resOGKappaBatchedVsOneGoalCons": {
+   "value": "0.877",
+   "raw": 0.8774084890643812,
+   "note": "claude_consensus_common: Cohen's kappa batched vs one_goal"
+  },
+  "resOGAgreeConsensusVsOneGoalCons": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "claude_consensus_common: step agreement consensus vs one_goal (%)"
+  },
+  "resOGKappaConsensusVsOneGoalCons": {
+   "value": "\\tbd",
+   "raw": null,
+   "note": "claude_consensus_common: Cohen's kappa consensus vs one_goal"
+  },
+  "resOGAgreeBatchedVsConsensusCons": {
+   "value": "85.9",
+   "raw": 0.8588164613998198,
+   "note": "claude_consensus_common: step agreement batched vs consensus (%)"
+  },
+  "resOGKappaBatchedVsConsensusCons": {
+   "value": "0.777",
+   "raw": 0.7774273622817313,
+   "note": "claude_consensus_common: Cohen's kappa batched vs consensus"
+  }
+ },
+ "stats": {
+  "macros": 86,
+  "moved": [],
+  "filled": [],
+  "emptied": [],
+  "added": [
+   "resOGModel",
+   "resOGProofs",
+   "resOGSteps",
+   "resOGProofsUsed",
+   "resOGRhoAllBatched",
+   "resOGRhoAllBatchedLo",
+   "resOGRhoAllBatchedHi",
+   "resOGRhoAllOneGoal",
+   "resOGRhoAllOneGoalLo",
+   "resOGRhoAllOneGoalHi",
+   "resOGRhoAllOneGoalBare",
+   "resOGRhoAllOneGoalBareLo",
+   "resOGRhoAllOneGoalBareHi",
+   "resOGRatioAllBatchedOverOneGoal",
+   "resOGRatioAllBatchedOverOneGoalLo",
+   "resOGRatioAllBatchedOverOneGoalHi",
+   "resOGRatioAllBatchedOverOneGoalBare",
+   "resOGRatioAllBatchedOverOneGoalBareLo",
+   "resOGRatioAllBatchedOverOneGoalBareHi",
+   "resOGRhoCosBatched",
+   "resOGRhoCosBatchedLo",
+   "resOGRhoCosBatchedHi",
+   "resOGRhoCosOneGoal",
+   "resOGRhoCosOneGoalLo",
+   "resOGRhoCosOneGoalHi",
+   "resOGRhoCosOneGoalBare",
+   "resOGRhoCosOneGoalBareLo",
+   "resOGRhoCosOneGoalBareHi",
+   "resOGRatioCosBatchedOverOneGoal",
+   "resOGRatioCosBatchedOverOneGoalLo",
+   "resOGRatioCosBatchedOverOneGoalHi",
+   "resOGRatioCosBatchedOverOneGoalBare",
+   "resOGRatioCosBatchedOverOneGoalBareLo",
+   "resOGRatioCosBatchedOverOneGoalBareHi",
+   "resOGAgreeBatchedVsOneGoal",
+   "resOGKappaBatchedVsOneGoal",
+   "resOGStepsCons",
+   "resOGProofsUsedCons",
+   "resOGRhoAllBatchedCons",
+   "resOGRhoAllBatchedConsLo",
+   "resOGRhoAllBatchedConsHi",
+   "resOGRhoAllOneGoalCons",
+   "resOGRhoAllOneGoalConsLo",
+   "resOGRhoAllOneGoalConsHi",
+   "resOGRhoAllOneGoalBareCons",
+   "resOGRhoAllOneGoalBareConsLo",
+   "resOGRhoAllOneGoalBareConsHi",
+   "resOGRhoAllConsensusCons",
+   "resOGRhoAllConsensusConsLo",
+   "resOGRhoAllConsensusConsHi",
+   "resOGRatioAllBatchedOverOneGoalCons",
+   "resOGRatioAllBatchedOverOneGoalConsLo",
+   "resOGRatioAllBatchedOverOneGoalConsHi",
+   "resOGRatioAllConsensusOverOneGoalCons",
+   "resOGRatioAllConsensusOverOneGoalConsLo",
+   "resOGRatioAllConsensusOverOneGoalConsHi",
+   "resOGRatioAllBatchedOverOneGoalBareCons",
+   "resOGRatioAllBatchedOverOneGoalBareConsLo",
+   "resOGRatioAllBatchedOverOneGoalBareConsHi",
+   "resOGRhoCosBatchedCons",
+   "resOGRhoCosBatchedConsLo",
+   "resOGRhoCosBatchedConsHi",
+   "resOGRhoCosOneGoalCons",
+   "resOGRhoCosOneGoalConsLo",
+   "resOGRhoCosOneGoalConsHi",
+   "resOGRhoCosOneGoalBareCons",
+   "resOGRhoCosOneGoalBareConsLo",
+   "resOGRhoCosOneGoalBareConsHi",
+   "resOGRhoCosConsensusCons",
+   "resOGRhoCosConsensusConsLo",
+   "resOGRhoCosConsensusConsHi",
+   "resOGRatioCosBatchedOverOneGoalCons",
+   "resOGRatioCosBatchedOverOneGoalConsLo",
+   "resOGRatioCosBatchedOverOneGoalConsHi",
+   "resOGRatioCosConsensusOverOneGoalCons",
+   "resOGRatioCosConsensusOverOneGoalConsLo",
+   "resOGRatioCosConsensusOverOneGoalConsHi",
+   "resOGRatioCosBatchedOverOneGoalBareCons",
+   "resOGRatioCosBatchedOverOneGoalBareConsLo",
+   "resOGRatioCosBatchedOverOneGoalBareConsHi",
+   "resOGAgreeBatchedVsOneGoalCons",
+   "resOGKappaBatchedVsOneGoalCons",
+   "resOGAgreeConsensusVsOneGoalCons",
+   "resOGKappaConsensusVsOneGoalCons",
+   "resOGAgreeBatchedVsConsensusCons",
+   "resOGKappaBatchedVsConsensusCons"
+  ],
+  "dropped": []
+ }
+}
