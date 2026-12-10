@@ -31,6 +31,7 @@ Share of drawn pairs the expert labels as a switch, all pairs and pairs with bot
 | labeller | items | agreement | kappa | sure: n, agreement, kappa | unsure: n, agreement, kappa | accuracy over moves |
 |---|---|---|---|---|---|---|
 | consensus | 301 | 0.771 | 0.755 | 254, 0.815, 0.801 | 47, 0.532, 0.475 | 0.885 [0.832, 0.932] |
+| one_goal | 301 | 0.831 | 0.819 | 254, 0.870, 0.860 | 47, 0.617, 0.579 | 0.887 [0.828, 0.934] |
 
 ## Without the steps marked unsure
 
