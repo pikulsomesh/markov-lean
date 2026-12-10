@@ -664,7 +664,7 @@ def render(summary: dict, pred: pd.DataFrame, sim: pd.DataFrame, hyp: pd.DataFra
         "* **Within-proof shuffle** (simulation only): each proof's own areas in random order.", "",
         "Hyperparameters (`lam`, K, `beta`, `w`) are chosen on each training fold by an inner three-fold split grouped "
         "by Mathlib file, never on the held-out fold. Chosen values:", "",
-        hyp.to_markdown(index=False), "",
+        _plain_md(hyp), "",
         *_edge_notes(hyp), 
         "## 1. Held-out prediction of the next area (5 folds grouped by Mathlib file)", "",
         "Per move, averaged over held-out moves; 95% intervals from "
@@ -828,3 +828,12 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+def _plain_md(df: pd.DataFrame) -> str:
+    """Markdown table without the optional tabulate dependency."""
+    cols = [str(c) for c in df.columns]
+    lines = ["| " + " | ".join(cols) + " |", "|" + "|".join("---" for _ in cols) + "|"]
+    for row in df.itertuples(index=False):
+        lines.append("| " + " | ".join(str(v) for v in row) + " |")
+    return "\n".join(lines)

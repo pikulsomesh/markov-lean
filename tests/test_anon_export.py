@@ -135,6 +135,34 @@ def test_tz_offset_to_utc():
     assert "-06:00" not in t and '"u": "2026-11-25T18:49:50+00:00"' in t
 
 
+def test_review_material_gets_neutral_names():
+    t = scrub("--out results/review3/confound; from .reviewer_checks import f; results/robustness/reviewer/x;\n"
+              "branch review2-analyses; \\input{sections/review_checks} \\ref{app:review-checks}\n"
+              "The second mock review's main point: x. Both mock reviews asked the same two things of y.\n"
+              "(mock reviews D4 and C8) (reviewer bank C3-C5) (review-3 confound analysis) (review 3, check)\n"
+              "the review's bins; a reviewer would push; A reviewer can say; the reviewer's own list;\n"
+              "Robustness and reviewer checks; App. review checks; results/robustness/{judge,reviewer,case}/\n"
+              "| `skills/iclr-paper-writing/` | the writing skill |\nkept line\n"
+              "def test_narrow_set_is_the_reviewers_list(): def test_bins_follow_the_review_edges():\n")
+    assert "results/checks3/confound" in t and "from .robustness_extra import" in t
+    assert "results/robustness/extra/x" in t and "checks2-analyses" in t
+    assert "\\input{sections/coherence_appendix}" in t and "\\ref{app:coherence-checks}" in t
+    assert "One objection: x." in t and "Two questions apply to y." in t
+    assert "(confound analysis)" in t and "(check)" in t and "the original bins" in t
+    assert "a reader would push" in t and "the narrow list" in t and "{judge,extra,case}" in t
+    assert "skills/" not in t and "kept line" in t
+    assert "test_narrow_set_is_the_narrow_list" in t and "test_bins_follow_the_original_edges" in t
+    assert not fails(ae.Checker(NEEDLES).check_text("notes.md", t)), t
+
+
+def test_question_ids_dropped_only_in_their_files():
+    text = "## 1. Prevalence (A1, A2, B1, D9)\n## 2. Intervals (C7 of the twelve, D9)\n## 3. Label (twelve-question #5)\n"
+    t = scrub(text, "results/robustness/extra/REPORT.md")
+    assert t == "## 1. Prevalence\n## 2. Intervals\n## 3. Label\n", t
+    assert scrub("switch pairs (A1, F1); (A1, A2)", "results/robustness/move_triggers/REPORT.md") == \
+        "switch pairs (A1, F1); (A1, A2)"
+
+
 # ---- check ----------------------------------------------------------------------------------
 
 def test_checker_allowlists():
@@ -147,6 +175,26 @@ def test_checker_allowlists():
                                       "my-mac-mini box.local sk-ant-api03-abcdefghij Co-Authored-By: x")
     rules = {f.rule for f in fails(bad)}
     assert {"email", "home path", "workspace path", "hostname", "secret", "co-author"} <= rules
+
+
+def test_checker_flags_review_material(tmp_path):
+    ck = ae.Checker(NEEDLES)
+    for bad in ("as the reviewer asked", "Reviewers: see", "the rebuttal", "after the mock review", "mock-reviews",
+                "the Area Chair", "results/review2/x", "review-3 analysis", "app:review-checks",
+                "the review's bins", "see skills/iclr-paper-writing", "`skills/x`", "reviewer_checks.py",
+                "def test_narrow_set_is_the_reviewers_list", "def test_bins_follow_the_review_edges"):
+        assert [f.rule for f in fails(ck.check_text("docs/x.md", bad))] == ["review material"], bad
+    ok = ("preview figures; Under double-blind review; peer-reviewed; reviewed and authorized by the authors; "
+          "Mathematical Reviews; ~/.agents/skills/x; a pull request for review; the mock Ollama server; review of x")
+    assert not fails(ck.check_text("docs/x.md", ok))
+    assert not fails(ck.check_text("paper/icml2027.sty", "% the reviewer version"))   # style files
+    (tmp_path / "results" / "review2").mkdir(parents=True)
+    (tmp_path / "results" / "review2" / "a.md").write_text("clean\n")
+    (tmp_path / "skills").mkdir()
+    (tmp_path / "skills" / "b.md").write_text("clean\n")
+    (tmp_path / "preview_figures.py").write_text("clean\n")
+    found = {f.path for f in fails(ae.check_tree(tmp_path, NEEDLES)) if f.rule == "review material"}
+    assert found == {"results/review2", "skills"}, found
 
 
 def test_checker_fails_on_leftover_needle(tmp_path):
@@ -252,6 +300,34 @@ def test_export_scrubs_and_writes_zip_with_results_ref(tmp_path):
     blob = "\n".join(files.values()).lower()
     assert not [n for n in NEEDLES if n.lower() in blob]
     assert all(n.startswith("code/") for n in files)
+
+
+def test_export_moves_review_names_and_drops_writing_material(tmp_path):
+    repo = make_repo(tmp_path, {
+        "src/markov_lean/reviewer_checks.py": "DEFAULT_OUT = 'results/reviewer_checks'\n",
+        "src/markov_lean/search.py": "from .reviewer_checks import constant_labels\n",
+        "results/review2/coherence/summary.json": '{"ratio": 0.71}',
+        "results/robustness/reviewer/REPORT.md": "# Reviewer-bank checks on the existing labels\n## 1. X (A1, B2)\n",
+        "repro/expected.json": '{"file": "review2/coherence/summary.json"}',
+        "skills/iclr-paper-writing/SKILL.md": "how to answer reviewers\n",
+        "docs/draft_mismatches.md": "draft notes\n",
+        "README.md": "| `skills/iclr-paper-writing/` | the skill |\n| `src/` | code |\n",
+    })
+    rc, out, log = run_export(repo, tmp_path)
+    assert rc == 0, log
+    files = zip_text(out)
+    names = {n.split("/", 1)[1] for n in files}
+    assert {"src/markov_lean/robustness_extra.py", "results/checks2/coherence/summary.json",
+            "results/robustness/extra/REPORT.md"} <= names
+    assert not [n for n in names if n.startswith("skills/") or "review" in n or "draft_mismatches" in n], names
+    assert files["code/src/markov_lean/search.py"] == "from .robustness_extra import constant_labels\n"
+    assert files["code/repro/expected.json"] == '{"file": "checks2/coherence/summary.json"}'
+    assert files["code/results/checks2/coherence/summary.json"] == '{"ratio": 0.71}'     # numbers untouched
+    assert files["code/results/robustness/extra/REPORT.md"] == \
+        "# Further robustness checks on the existing labels\n## 1. X\n"
+    assert files["code/README.md"] == "| `src/` | code |\n"
+    assert "review" not in "\n".join(files.values()).lower()
+    assert not [n for n in names if "__pycache__" in n]          # importing scripts/rebuild.py writes none
 
 
 def test_symlink_refused(tmp_path):
