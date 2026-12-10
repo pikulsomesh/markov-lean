@@ -165,12 +165,12 @@ def _draw_strips(ax, examples: list[tuple[str, np.ndarray]], colors: dict[str, s
     from matplotlib.patches import Rectangle
 
     max_len = max(len(y) for _, y in examples)
-    row_h, pitch = 1.0, 2.6
+    row_h, pitch = 1.0, 2.85
     for r, (title, y) in enumerate(examples):
         y0 = -r * pitch
         n_sw = int(np.sum(y[1:] != y[:-1]))
-        ax.text(0.04, y0 + row_h + 0.2, title, ha="left", va="bottom", fontsize=style.TICK_PT, color="black")
-        ax.text(max_len + 0.05, y0 + row_h + 0.2, f"{n_sw} switch" + ("" if n_sw == 1 else "es"), ha="right",
+        ax.text(0.04, y0 + row_h + 0.12, title, ha="left", va="bottom", fontsize=style.TICK_PT, color="black")
+        ax.text(max_len + 0.05, y0 + row_h + 0.12, f"{n_sw} switch" + ("" if n_sw == 1 else "es"), ha="right",
                 va="bottom", fontsize=8, color=style.HERO if n_sw else style.COLORS["gray"])
         for t, a in enumerate(y):
             c = colors.get(a, style.COLORS["gray_light"])
@@ -181,16 +181,16 @@ def _draw_strips(ax, examples: list[tuple[str, np.ndarray]], colors: dict[str, s
                 n = t - start
                 name = area_name(y[start])
                 fits = len(name) * 7 * 0.55 / 72 <= n * cell_in - 0.04  # 7 pt text, ~0.55 em per character
-                ax.plot([start + 0.1, t - 0.1], [y0 - 0.16, y0 - 0.16], color=style.COLORS["gray"], lw=0.6)
+                ax.plot([start + 0.1, t - 0.1], [y0 - 0.13, y0 - 0.13], color=style.COLORS["gray"], lw=0.6)
                 if fits or y[start] not in named:  # a short run of an area already named in the row needs no label
-                    ax.text((start + t) / 2, y0 - 0.25, name if fits else y[start], ha="center", va="top",
+                    ax.text((start + t) / 2, y0 - 0.2, name if fits else y[start], ha="center", va="top",
                             fontsize=7, color=style.COLORS["gray_dark"])
                 named.add(y[start])
                 if t < len(y):
                     ax.plot([t, t], [y0 - 0.08, y0 + row_h + 0.08], color="black", lw=2.0, solid_capstyle="butt")
                 start = t
     ax.set_xlim(-0.05, max_len + 0.1)
-    ax.set_ylim(-(len(examples) - 1) * pitch - 0.85, row_h + 0.7)
+    ax.set_ylim(-(len(examples) - 1) * pitch - 0.8, row_h + 0.85)
     ax.axis("off")
 
 
@@ -353,36 +353,51 @@ def _by_length(ax, st: pd.DataFrame) -> dict:
     ns = [int(st["L"].between(lo, hi).sum()) for lo, hi, _ in LENGTH_BANDS]
     ax.set_xticks(x, [b[2] for b in LENGTH_BANDS])
     ax.set_xlabel("Labelled steps per proof")
-    ax.set_ylabel("Area switches per move")
-    ax.set_ylim(0, 0.3)
+    ax.set_ylabel("Area switches\nper move", linespacing=1.0)
+    ax.set_ylim(0, 0.36)  # headroom above the data holds the legend
+    ax.set_yticks([0, 0.1, 0.2, 0.3])
     ax.legend(frameon=False, loc="upper left", handlelength=1.6, borderaxespad=0.1, labelspacing=0.25)
     return {"series": out, "n_proofs": ns}
 
 
 
-def _home_panel(ax, sim: pd.DataFrame, detours: dict | None = None, max_lag: int = 8) -> dict:
-    """Same area k labelled steps later: observed, a first-order area chain, and the home-and-excursion model."""
+def _shuffle_curve(nulls: pd.DataFrame, lags: np.ndarray) -> np.ndarray:
+    """The within-proof shuffle's share of steps in the same area k labelled steps later (home_nulls run)."""
+    sh = nulls[nulls["series"] == "Within-proof shuffle"].copy()
+    sh = sh[sh["statistic"].str.startswith("same_area_lag_")]
+    sh["lag"] = sh["statistic"].str.extract(r"lag_(\d+)").astype(int)
+    return sh.set_index("lag")["value"].reindex(lags).to_numpy()
+
+
+def _home_panel(ax, sim: pd.DataFrame, detours: dict | None = None, max_lag: int = 8,
+                nulls: pd.DataFrame | None = None) -> dict:
+    """Same area k labelled steps later: observed, a first-order area chain, the home-and-excursion model and,
+    when ``nulls`` (results/robustness/home_nulls/simulation.csv) is given, the within-proof shuffle."""
     rows = sim[sim["statistic"].str.startswith("same area at lag")].copy()
     rows["lag"] = rows["statistic"].str.extract(r"lag (\d+)").astype(int)
     rows = rows[rows["lag"] <= max_lag].sort_values("lag")
     k = rows["lag"].to_numpy()
     out = {"lag": k.tolist()}
-    series = (("observed", "result", "Observed", "-"),
+    series = [("observed", "result", "Observed", "-"),
               ("M0 first-order chain", "baseline", "First-order area chain", "--"),
-              ("M2 home and excursion", "control", "Home-area model", ":"))
+              ("M2 home and excursion", "control", "Home-area model", ":")]
+    if nulls is not None:
+        rows["within-proof shuffle"] = _shuffle_curve(nulls, k)
+        series.append(("within-proof shuffle", "context", "Shuffled within proof", "-."))
     for col, role, lab, ls in series:
         c, mk = style.ROLE[role]
         y = rows[col].to_numpy()
-        lo, hi = rows[f"{col} lo"].to_numpy(), rows[f"{col} hi"].to_numpy()
         if role == "result":
+            lo, hi = rows[f"{col} lo"].to_numpy(), rows[f"{col} hi"].to_numpy()
             ax.fill_between(k, lo, hi, color=c, alpha=0.18, lw=0)
-        ax.plot(k, y, ls=ls, marker=mk, color=c, ms=4, lw=1.3, label=lab,
+        ax.plot(k, y, ls=ls, marker=mk, color=c, ms=3.5 if role == "context" else 4, lw=1.3, label=lab,
                 mfc=c if role == "result" else "white", mew=1.0)
         out[col] = np.round(y, 4).tolist()
     ax.set_xlabel("Labelled steps later")
     ax.set_ylabel("Same area as now")
     ax.set_xticks(range(1, max_lag + 1))
-    ax.set_ylim(0.2, 0.95)
+    ax.set_ylim(0.2, 1.02)  # headroom above the curves holds the detour note
+    ax.set_yticks([0.2, 0.4, 0.6, 0.8])
     ax.legend(frameon=False, loc="lower left", handlelength=1.8, borderaxespad=0.1, labelspacing=0.25)
     if detours:
         o, sh = detours["observed"], detours["shuffle"]
@@ -395,7 +410,7 @@ def _home_panel(ax, sim: pd.DataFrame, detours: dict | None = None, max_lag: int
 # ------------------------------------------------------------------------------------------------ Figure 1
 def fig_area_moves(labels: pd.DataFrame, steps: pd.DataFrame, n_areas: int = 8, top_edges: int = 10,
                    examples: list[str] | None = None, home_sim: pd.DataFrame | None = None,
-                   detours: dict | None = None):
+                   detours: dict | None = None, home_nulls: pd.DataFrame | None = None):
     import matplotlib.pyplot as plt
 
     cons = consensus_steps(labels)
@@ -420,32 +435,33 @@ def fig_area_moves(labels: pd.DataFrame, steps: pd.DataFrame, n_areas: int = 8, 
     colors = {a: style.COLORS[order[i % len(order)]] for i, a in enumerate(ex_areas)}
 
     ratio, lo, hi = _boot_ratio_ci(st)
-    W, H = style.TEXT_WIDTH, 4.85
+    W, H = style.TEXT_WIDTH, 3.98
     fig = plt.figure(figsize=(W, H))
 
     def box(x, y, w, h):  # inches from the bottom-left corner
         return fig.add_axes([x / W, y / H, w / W, h / H])
 
-    axA = box(0.0, 2.68, 4.2, 1.9)
-    axD = box(4.83, 2.85, 1.84, 1.72)
-    axB = box(1.76, 0.1, 1.82, 1.82)
-    cax = box(3.66, 0.18, 0.07, 1.55)
-    axC = box(4.3, 0.0, 2.4, 2.3)
+    # top row: A (strips) and B (by length); bottom row: C (heatmap) and D (home area), no empty bands between
+    axA = box(0.0, 2.29, 4.0, 1.47)
+    axD = box(4.83, 2.62, 1.84, 1.22)
+    axB = box(1.76, 0.02, 1.56, 1.56)
+    cax = box(3.42, 0.08, 0.07, 1.22)
+    axC = box(4.3, 0.0, 2.4, 2.0)
     # key for A: what a box, its colour and a bar mean
-    fig.text(0.3 / W, (H - 0.03) / H, "Box = one proof step, coloured by its area of mathematics; black bar = a switch",
+    fig.text(0.3 / W, (H - 0.02) / H, "Box = one proof step, coloured by its area; black bar = a switch",
              ha="left", va="top", fontsize=8, color=style.COLORS["gray_dark"])
     max_len = max(len(y) for _, y in ex)
-    _draw_strips(axA, ex, colors, cell_in=4.2 / (max_len + 0.15))
+    _draw_strips(axA, ex, colors, cell_in=4.0 / (max_len + 0.15))
     hm = _heatmap(axB, mc, areas, cax=cax)
     if home_sim is not None:  # panel D: memory of a home area (results/robustness/home_model, area_dynamics)
-        axC.set_position([4.85 / W, 0.42 / H, 1.82 / W, 1.82 / H])
-        net = _home_panel(axC, home_sim, detours)
+        axC.set_position([4.85 / W, 0.42 / H, 1.82 / W, 1.5 / H])
+        net = _home_panel(axC, home_sim, detours, nulls=home_nulls)
     else:
         net = _network(axC, mc, areas, steps_per_area, top_edges=top_edges)
     bl = _by_length(axD, st)
     axD.text(0.97, 0.05, f"observed / shuffle\n{ratio:.2f} [{lo:.2f}, {hi:.2f}]", transform=axD.transAxes,
              ha="right", va="bottom", fontsize=8, color=style.HERO)
-    for x, y, letter in ((0.0, 4.62, "A"), (4.3, 4.62, "B"), (0.0, 2.3, "C"), (4.2, 2.3, "D")):
+    for x, y, letter in ((0.0, H - 0.19, "A"), (4.1, H - 0.19, "B"), (0.0, 2.0, "C"), (4.2, 2.0, "D")):
         fig.text(x / W, y / H, letter, fontweight="bold", fontsize=style.LETTER_PT, va="bottom", ha="left")
     meta = {
         "source": "pilot judge labels, consensus of claude-haiku-5-5 and claude-sonnet-5-5 (steps where they agree)",
@@ -504,7 +520,7 @@ COHERENCE_CHAIN = [  # panel B: from the raw ratio to the calibrated one, then l
     ("Raw to calibrated", "Matched, all 3 measures", "matched:consensus@all3", "result"),
     ("Raw to calibrated", "Calibrated by classifier", "calibrated:judge/classifier@all3", "result"),
     ("No proof context", "Goal-only classifier", "matched:control:classifier@all3", "control"),
-    ("No proof context", "Next-tactic classifier", "matched:control:tactic@all3", "control"),
+    ("No proof context", "Own tactic", "matched:control:tactic@all3", "control"),
     ("No proof context", "Premise folders", "matched:premise_leandojo@all3", "control"),
 ]
 COHERENCE_ROWS = [  # panel C: sensitivity of the matched ratio
@@ -582,15 +598,16 @@ def fig_coherence(S: dict, raw: tuple[float, float, float] | None = None):
 
     S = dict(S, _raw=raw)
     head = _coh_value(S, "matched:consensus@all3")
-    W, H = style.TEXT_WIDTH, 2.95
+    W, H = style.TEXT_WIDTH, 2.3
     fig = plt.figure(figsize=(W, H))
 
     def box(x, y, w, h):
         return fig.add_axes([x / W, y / H, w / W, h / H])
 
-    axA = box(0.45, 1.18, 1.55, 1.55)
-    axB = box(3.55, 0.45, 0.9, 2.3)
-    axC = box(5.78, 0.45, 0.82, 2.3)
+    top = H - 0.18  # panel tops; the letters sit just above
+    axA = box(0.45, 0.64, 1.55, top - 0.64)
+    axB = box(3.55, 0.42, 0.9, top - 0.42)
+    axC = box(5.78, 0.42, 0.82, top - 0.42)
     # A: by goal-target Jaccard bin
     bins = S.get("bins", [])
     x = np.arange(len(bins))
@@ -609,11 +626,10 @@ def fig_coherence(S: dict, raw: tuple[float, float, float] | None = None):
     axA.set_xticks(x, [names.get(b["bin"], b["bin"]) for b in bins])
     axA.set_xlabel("Goal-target Jaccard", labelpad=2)
     axA.set_ylabel("Switch ratio")
-    axA.set_ylim(0.2, 1.2)
+    axA.set_ylim(0.2, 1.24)  # headroom above the reference line holds the legend
     axA.set_yticks([0.2, 0.6, 1.0])
-    fig.legend(handles, ["Raw: against the proof's own shuffle", ("Matched: against equally similar\n"
-                         "far steps of the same proof")], loc="upper left", bbox_to_anchor=(0.05 / W, 0.5 / H),
-               frameon=False, handlelength=1.0, labelspacing=0.35, borderaxespad=0, handletextpad=0.4)
+    axA.legend(handles, ["Raw", "Matched"], loc="upper right", ncol=2, frameon=False, handlelength=1.0,
+               borderaxespad=0.0, handletextpad=0.3, columnspacing=0.8)
     # B and C: grouped forests
     rowsB = [(g, lab, _coh_value(S, k), role) for g, lab, k, role in COHERENCE_CHAIN]
     _forest(axB, rowsB, ref=head[0] if head else None, head_x=-(3.55 - 2.2) / 0.9)
@@ -625,7 +641,7 @@ def fig_coherence(S: dict, raw: tuple[float, float, float] | None = None):
     axC.set_xlim(0.72, 1.04)
     axC.set_xticks([0.8, 0.9, 1.0], ["0.8", "0.9", "1.0"])
     axC.set_xlabel("Matched ratio")
-    for xx, yy, letter in ((0.0, 2.72, "A"), (2.2, 2.72, "B"), (4.62, 2.72, "C")):
+    for xx, yy, letter in ((0.0, top + 0.01, "A"), (2.2, top + 0.01, "B"), (4.62, top + 0.01, "C")):
         fig.text(xx / W, yy / H, letter, fontweight="bold", fontsize=style.LETTER_PT, va="bottom", ha="left")
     fig.meta = {"panel_B": [(g, lab, _coh_value(S, k)) for g, lab, k, _ in COHERENCE_CHAIN],
                 "panel_C": [(g, lab, _coh_value(S, k)) for g, lab, k, _ in COHERENCE_ROWS]}
@@ -639,7 +655,8 @@ def fig_coherence_folders(S: dict):
 
     head = _coh_value(S, "matched:consensus")
     fol = sorted(S.get("folders", []), key=lambda r: r["ratio_wp"])
-    fig, ax = plt.subplots(figsize=(style.COLUMN_WIDTH, 3.3), layout="constrained")
+    # full text width and short: the appendix is one column, so the figure prints at this size
+    fig, ax = plt.subplots(figsize=(style.TEXT_WIDTH, 0.135 * len(fol) + 0.75), layout="constrained")
     yc = np.arange(len(fol))[::-1]
     for yy, r in zip(yc, fol):
         sig = (r.get("holm") or 1) < 0.05
@@ -651,13 +668,13 @@ def fig_coherence_folders(S: dict):
     ax.axvline(1.0, **style.REFERENCE_LINE)
     if head:
         ax.axvline(head[0], color=style.HERO, lw=0.8, ls=":", alpha=0.8)
-    ax.set_ylim(-2.4, len(fol) - 0.4)  # two empty rows at the bottom hold the legend
+    ax.set_ylim(-1.4, len(fol) - 0.4)  # an empty row at the bottom holds the legend
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("Matched ratio, cosine cells")
     ax.legend([Line2D([], [], marker="o", ls="", color=style.HERO, ms=4),
                Line2D([], [], marker="o", ls="", color=style.COLORS["gray"], mfc="white", ms=4)],
-              ["Holm p < 0.05", "not significant"], loc="lower left", ncol=1,
+              ["Holm p < 0.05", "not significant"], loc="lower left", ncol=2,
               frameon=False, handletextpad=0.1, borderaxespad=0.2, columnspacing=1.0)
     fig.meta = {"folders": [(r["folder"], r["ratio_wp"], r["ratio_wp_ci"], r.get("holm"), r["n_proofs_matched"])
                             for r in fol], "all_folders_cosine": head}
@@ -838,7 +855,8 @@ def fig_project_gaps(diffs: pd.DataFrame):
     yc = {c: -i for i, c in enumerate(contrasts)}
     nj = max(len(judges), 1)
     offc = {j: (i - (nj - 1) / 2) * 0.2 for i, j in enumerate(judges)}
-    fig, ax = plt.subplots(figsize=(style.COLUMN_WIDTH, 0.75 + 0.5 * len(contrasts)), layout="constrained")
+    # full text width and short: the appendix is one column, so the figure prints at this size
+    fig, ax = plt.subplots(figsize=(style.TEXT_WIDTH, 0.6 + 0.36 * len(contrasts)), layout="constrained")
     for r in diffs.itertuples():
         if r.contrast not in yc:
             continue
@@ -853,9 +871,9 @@ def fig_project_gaps(diffs: pd.DataFrame):
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("Ratio difference, length-adjusted")
-    ax.legend([Line2D([], [], marker=JUDGE_STYLE.get(j, ("k", "o"))[1], color=JUDGE_STYLE.get(j, ("k", "o"))[0],
-                      ls="-", lw=1.0, ms=4.2) for j in judges], judges, loc="lower center", bbox_to_anchor=(0.5, 1.0),
-              ncol=len(judges), frameon=False, handlelength=1.4, columnspacing=1.0, borderaxespad=0.1)
+    fig.legend([Line2D([], [], marker=JUDGE_STYLE.get(j, ("k", "o"))[1], color=JUDGE_STYLE.get(j, ("k", "o"))[0],
+                       ls="-", lw=1.0, ms=4.2) for j in judges], judges, loc="outside right upper", ncol=1,
+               frameon=False, handlelength=1.4, labelspacing=0.3)
     fig.meta = {"diffs": diffs.to_dict("records")}
     return fig
 
@@ -977,6 +995,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--confound", default="results/review3/confound/summary.json")
     ap.add_argument("--home-model", default="results/robustness/home_model",
                     help="Figure 1D: simulation.csv of the home-and-excursion models ('' for the area network)")
+    ap.add_argument("--home-nulls", default="results/robustness/home_nulls",
+                    help="Figure 1D: simulation.csv with the within-proof shuffle curve ('' to leave it out)")
     ap.add_argument("--area-dynamics", default="results/robustness/area_dynamics",
                     help="Figure 1D: summary.json with the detour shares")
     ap.add_argument("--judge-run", action="append", default=[], metavar="NAME=DIR",
@@ -1007,8 +1027,10 @@ def main(argv: list[str] | None = None) -> int:
                                     columns=["proof_id", "step", "theorem", "file_path", "tactic"])
             home = Path(a.home_model) / "simulation.csv" if a.home_model else None
             dyn = Path(a.area_dynamics) / "summary.json" if a.area_dynamics else None
+            nul = Path(a.home_nulls) / "simulation.csv" if a.home_nulls else None
             made += _save(fig_area_moves(labels, steps,
                                          home_sim=pd.read_csv(home) if home and home.exists() else None,
+                                         home_nulls=pd.read_csv(nul) if nul and nul.exists() else None,
                                          detours=json.loads(dyn.read_text())["detours"] if dyn and dyn.exists()
                                          else None), out, "fig_area_moves", checks)
         if "area_matrix" in which:

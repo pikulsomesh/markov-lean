@@ -1,0 +1,140 @@
+% DRAFT: wording is the author's to rewrite
+% Included by sections/appendix.tex right after sections/dynamics_appendix, as its last subsection
+% (a separate \section would exceed the 26 appendix letters). Every number is copied from
+% results/robustness/home_nulls/REPORT.md (src/markov_lean/home_nulls.py), computed from the saved
+% judge labels in data/repro with no API call.
+% Figure: paper/figures/fig_home_nulls.pdf (a copy of results/robustness/home_nulls/home_nulls.pdf).
+
+% DRAFT: folded into the dynamics appendix as a subsection.
+\subsection{Home area or dominant area? Heterogeneity-aware baselines}
+\label{app:home-nulls}
+
+\paragraph{Question.} A step's \emph{area} is the two-digit class of the Mathematics Subject Classification
+(MSC 2020) on which both Claude judges agree (the \emph{consensus} label); a \emph{move} is a pair of consecutive
+consensus-labelled steps of one proof, and a \emph{switch} is a move whose two areas differ. A switch away from area
+$a$ is a \emph{detour} when the proof later returns to $a$, and an \emph{immediate return} when it returns at the next
+labelled step. The home-and-excursion model (M2, Appendix~\ref{app:home-model}) explains why Mathlib proofs stay in
+an area far longer than a first-order area chain predicts: each proof has a hidden home area that it leaves and
+returns to, with chances that depend on the time spent at home or away. A simpler explanation is
+\emph{heterogeneity}: each proof has its own dominant area, or its own mix of areas, and pooling proofs with
+different mixes makes the share of steps in the same area $k$ steps apart fall slowly, with no hidden home and no
+excursion structure. This explanation predicts what the data already show in part: 64.1\% of the 7{,}781 proofs never
+switch, and a shuffle of each proof's own areas, which keeps the mix and destroys the order, matches the observed
+same-area share from lag 2 onwards (mean absolute gap 0.013 over lags 2 to 10). This appendix tests the two
+explanations against each other on the same data and the same evaluation.
+
+\paragraph{Models.} M0 is the first-order area chain (the next area depends only on the current area, one
+transition matrix pooled over proofs) and M1 the second-order chain; both, and M2, are unchanged from
+Appendix~\ref{app:home-model}. The heterogeneity-aware models have no home state:
+\begin{itemize}
+  \item \emph{Folder chain}: a first-order chain fitted separately for each Mathlib folder, each row backed off to the
+  pooled chain with $\lambda$ pseudo-moves.
+  \item \emph{Mixture of chains}: $K$ first-order chains, each with its own distribution of the first area and its
+  own transition matrix, mixed per proof and fitted by expectation--maximisation (EM). The next area is predicted with
+  each chain weighted by its posterior probability given the proof so far.
+  \item \emph{Dominant-area model}: each proof draws every labelled step from its own fixed area distribution, in no
+  particular order (an exchangeable P\'olya urn). The next area is predicted from the counts of the proof's own past
+  areas plus $\beta$ pseudo-steps drawn from a prior: the area mix of the proof's Mathlib folder, shrunk towards the
+  pooled mix (a variant with the pooled mix as prior is reported too).
+  \item \emph{Cache chain}: the pooled first-order chain with weight $1-w$ plus the proof's own past-area
+  frequencies, smoothed as in the dominant-area model, with weight $w$.
+\end{itemize}
+The hyperparameters $\lambda$, $K$ (1 to 64), $\beta$ and $w$ are chosen on each training fold by an inner
+three-fold split grouped by Mathlib file. The chosen values are $\lambda \in \{30, 100\}$, $K = 64$ with
+$\beta = 3$ in every fold, $\beta = 0.3$ for the dominant-area model, and $w = 0.7$ with $\beta \in \{0.1, 0.3\}$
+for the cache chain. $K = 64$ is the largest value tried, so the mixture's held-out score may improve with more
+components.
+
+\paragraph{Evaluation.} As in Appendix~\ref{app:home-model}, five folds are grouped by Mathlib file, so no file is in
+both a training and a test fold. The \emph{log loss} is minus the mean natural logarithm of the probability given to
+the area that came next, in nats per move (lower is better). The \emph{switch AUROC} (area under the receiver
+operating characteristic curve) is the chance that a random switching move gets a higher switch probability than a
+random staying move. \emph{Destination top-1} is, for switches only, the share in which the true destination is
+ranked first among the areas other than the current one. Intervals are 95\% intervals from 1{,}000 bootstrap
+resamples of proofs; differences from M2 are paired on the same resamples. Each model is then fitted on all proofs
+and simulated 20 times with the observed proof lengths, first areas and folders, and the simulated statistics are
+compared with the observed ones and with the \emph{within-proof shuffle}, which permutes each proof's own areas.
+
+\paragraph{Held-out prediction.} Table~\ref{tab:home-nulls} gives the results. Two models with no home state predict
+the next area better than M2: the cache chain lowers the log loss by 0.044 nats per move [0.040, 0.047], and the
+64-component mixture by 0.005 [0.001, 0.009]. The dominant-area model with a folder prior differs from M2 by
+$-0.003$ [$-0.008$, $+0.002$]. All three separate switching from staying moves better than M2 (switch AUROC 0.814
+to 0.823 against 0.778), and the dominant-area model and the cache chain rank the true destination of a switch first
+more often (0.623 and 0.632 against 0.552). The folder chain gains on M0 (0.513 against 0.575) but stays well behind
+M2, so the proof's own areas carry information that its folder does not.
+
+% DRAFT: caption says which folds the table uses.
+\begin{table*}[t]
+  \caption{Models with a per-proof area mix and no home state predict the next area at least as well as the
+  home-and-excursion model (M2), and the cache chain reproduces the observed detour share, which M2 does not.
+  Log loss in nats per move, held out by Mathlib file, with 95\% bootstrap intervals over proofs; ``minus M2'' is
+  paired (negative is better than M2). AUROC: area under the receiver operating characteristic curve for whether the
+  next step switches. Dest.\ top-1: share of switches whose destination is ranked first. Simulated columns: mean of 20
+  runs with the observed proof lengths, first areas and folders (observed 95\% intervals are in the text).
+  Lag 6: share of labelled steps in the same area as the step 6 labelled steps earlier. Detours: share of switches
+  after which the proof returns to the area it left. Imm.\ ret.: share of switches that return at the next labelled step. Never sw.: share of proofs with no
+  switch. M0 and M1: first- and second-order area chains. Folds are those of the M2 evaluation, so the chains'
+  held-out values differ slightly from Table~\ref{tab:next-area}, which uses another five-fold split.}
+  \label{tab:home-nulls}
+  \centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}lllrr|rrrr@{}}
+    \toprule
+    & \multicolumn{4}{c|}{Held-out prediction} & \multicolumn{4}{c}{Simulated with observed lengths} \\
+    Model & Log loss & Minus M2 & AUROC & Dest.\ top-1 & Lag 6 & Detours & Imm.\ ret. & Never sw. \\
+    \midrule
+    Observed & & & & & 0.819 & 0.596 & 0.258 & 0.641 \\
+    Within-proof shuffle & & & & & 0.829 & 0.736 & 0.397 & 0.641 \\
+    \midrule
+    M0 & 0.575 [0.557, 0.594] & $+0.116$ [$+0.111$, $+0.122$] & 0.666 & 0.298 & 0.546 & 0.114 & 0.022 & 0.411 \\
+    M1 & 0.527 [0.510, 0.546] & $+0.068$ [$+0.063$, $+0.074$] & 0.741 & 0.451 & 0.685 & 0.297 & 0.232 & 0.507 \\
+    M2 & 0.459 [0.444, 0.474] & 0 & 0.778 & 0.552 & 0.799 & 0.420 & 0.205 & 0.531 \\
+    \midrule
+    Folder chain & 0.513 [0.496, 0.532] & $+0.054$ [$+0.049$, $+0.060$] & 0.763 & 0.437 & 0.636 & 0.234 & 0.056 & 0.502 \\
+    Mixture ($K = 64$) & 0.454 [0.439, 0.471] & $-0.005$ [$-0.009$, $-0.001$] & 0.814 & 0.572 & 0.784 & 0.522 & 0.204 & 0.640 \\
+    Dominant area & 0.457 [0.442, 0.472] & $-0.003$ [$-0.008$, $+0.002$] & 0.819 & 0.623 & 0.885 & 0.716 & 0.423 & 0.690 \\
+    \quad pooled prior & 0.487 [0.472, 0.502] & $+0.028$ [$+0.023$, $+0.032$] & 0.806 & 0.542 & 0.785 & 0.710 & 0.402 & 0.490 \\
+    Cache chain & 0.416 [0.402, 0.429] & $-0.044$ [$-0.047$, $-0.040$] & 0.823 & 0.632 & 0.798 & 0.621 & 0.303 & 0.561 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+% DRAFT: observed switch rate labelled as pooled over moves.
+\paragraph{Simulated against observed.} Figure~\ref{fig:home-nulls} compares the simulations. The same-area share at
+lags 2 to 10 is matched about equally well by M2 (mean absolute gap 0.013), the within-proof shuffle (0.013) and the
+cache chain (0.021), and less well by the mixture (0.029) and the dominant-area model (0.065), whose simulated proofs
+stay in one area more than real ones (0.885 against 0.819 [0.810, 0.827] at lag 6). The detour share separates the models more
+clearly. M2 gives 0.420 against 0.596 [0.586, 0.606] observed, the mixture 0.522, the cache chain 0.621 and the shuffle 0.736. For
+switches that leave an area other than the first one, M2 gives 0.141 detours against 0.544 observed, while the cache
+chain gives 0.489 and the mixture 0.449: real proofs return to side areas as well as to their first area, and a
+model that remembers the proof's whole area mix reproduces this where a single home does not. No model reproduces
+every statistic. The cache chain switches too often (0.147 switches per move against 0.109 observed, pooled over moves, with 0.853
+against 0.891 of moves staying in the same area) and has too few proofs that never switch (0.561 against 0.641); the
+mixture matches the share that never switch (0.640) and the stay rate (0.893) but has too few detours.
+
+% DRAFT: wording aligned with the renamed persistence paragraph.
+\paragraph{Reading.} On these data, the evidence supports ``each proof has its own dominant area, or mix of
+areas'' more than ``each proof keeps a hidden home area it returns to''. Models that learn a proof's area mix, with
+no home state and no dependence on the time spent away, match or improve on M2 in held-out prediction and reproduce
+the detour share that M2 misses. The slow decay of the same-area share, which Appendix~\ref{app:dynamics} first read
+as dependence on more than the current area, is reproduced by the within-proof shuffle from lag 2 onwards, so it is largely what each proof's own mix of
+areas implies. Order still matters at short range: the observed share of moves that stay in the same area (0.891)
+is well above the shuffle's 0.834, and a first-order chain term is needed to reproduce it. What these models leave
+open is the timing of switches. The dwell hazard, the chance of leaving an area as a function of the time already
+spent in it, is described by M2 (Appendix~\ref{app:home-model}) and was not compared for the models here. We
+therefore suggest describing proofs as having a proof-specific area mix with local persistence, and treating the
+home-and-excursion model as one description of that structure rather than as evidence for a remembered home.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_home_nulls.pdf}
+  \caption{Models that learn each proof's own area mix, with no hidden home area, predict and reproduce Mathlib area
+  sequences at least as well as the home-and-excursion model (M2). (A) Held-out log loss of the next area, in nats
+  per move (lower is better), with 95\% bootstrap intervals over proofs; folds are grouped by Mathlib file. (B) Share
+  of labelled steps in the same area as the step $k$ labelled steps earlier (the Chapman--Kolmogorov test checks whether this curve matches the $k$-th power of a chain's transition
+  matrix): observed with 95\% bootstrap intervals, the within-proof shuffle (each proof's own areas in random order),
+  the first-order area chain (M0), M2 and the four heterogeneity-aware models, each simulated 20 times with the
+  observed proof lengths, first areas and Mathlib folders. (C) Share of switches that are detours (the proof later
+  returns to the area it left), share of switches that are immediate returns, and share of proofs that never switch;
+  simulated values are means of the 20 runs with their 2.5 to 97.5 percentile range.}
+  \label{fig:home-nulls}
+\end{figure*}

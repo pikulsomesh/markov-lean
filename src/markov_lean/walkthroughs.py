@@ -604,7 +604,8 @@ def selection_text(rule: Rule, primary: str) -> str:
 
 
 def export(lab: pd.DataFrame, cases: list[str], judges: list[str], bundle: Path | None, site: Path,
-           tex: Path | None, notes: dict, rule: Rule | None = None, n_boot: int = 2000) -> dict[str, dict]:
+           tex: Path | None, notes: dict, rule: Rule | None = None, n_boot: int = 2000,
+           full_tex: bool = False) -> dict[str, dict]:
     rule = rule or Rule()
     site.mkdir(parents=True, exist_ok=True)
     built: dict[str, dict] = {}
@@ -630,7 +631,7 @@ def export(lab: pd.DataFrame, cases: list[str], judges: list[str], bundle: Path 
     if tex is not None:
         from .walkthroughs_tex import write_tex
 
-        write_tex(built, tex)
+        write_tex(built, tex, full=full_tex)
     return built
 
 
@@ -647,6 +648,8 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--site", type=Path, default=ROOT / "site-data" / "case-studies")
     e.add_argument("--tex", type=Path, default=None)
     e.add_argument("--n-boot", type=int, default=2000)
+    e.add_argument("--full-tex", action="store_true",
+                   help="walk through all five chosen proofs per case in the LaTeX (default: one, plus a table)")
     a = ap.parse_args(argv)
     paths = (discover_labels(a.bundle) if a.bundle else []) + list(a.labels)
     judges = a.judges or (DEFAULT_JUDGES + (["Premise"] if a.premise else []))
@@ -655,7 +658,8 @@ def main(argv: list[str] | None = None) -> int:
         lab = pd.concat([lab] + [premise_labels(c) for c in a.cases], ignore_index=True)
     print(f"labels: {len(lab):,} step rows from {len(paths)} files; judges "
           f"{', '.join(sorted(set(lab['judge'])))}", flush=True)
-    export(lab, a.cases, judges, a.bundle, a.site, a.tex, load_notes(a.notes), n_boot=a.n_boot)
+    export(lab, a.cases, judges, a.bundle, a.site, a.tex, load_notes(a.notes), n_boot=a.n_boot,
+           full_tex=a.full_tex)
     return 0
 
 

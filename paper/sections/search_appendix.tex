@@ -43,8 +43,10 @@ the judges see it, helps search. A third condition keeps the mixing rule and
 weight with random scores in place of area scores.
 
 \paragraph{Results.}
+% DRAFT: problem count stated with the problems that elaborate; the 12-expansion run named as a second run.
 On the \resSearchProblemsMiniF{} miniF2F test problems
-\citep{zheng2022minif2f} the language model alone solves \resSearchBaseMiniF\%
+\citep{zheng2022minif2f}, \resSearchStatementErrorsMiniF{} of which fail to elaborate under the prover's Lean and
+Mathlib versions and count as unsolved in every condition, the language model alone solves \resSearchBaseMiniF\%
 and the MSM prior \resSearchAreaMiniF\%, a paired change of
 \resSearchGainMiniF{} [\resSearchGainLoMiniF, \resSearchGainHiMiniF]; random
 scores at the same weight change it by \resSearchRandomGainMiniF{}
@@ -58,8 +60,8 @@ against random scores. The language model and the three reweighted
 conditions disagree on at most 2 of the 244 problems: the MSM prior solves 2
 problems the language model misses and loses none, the classifier prior and
 random scores 1 each (Holm-adjusted $p = 1.000$ for all three). Neither prior
-changes search by more than random reweighting does at this budget. In an
-earlier run with 12 expansions per problem, the MSM prior changed the miniF2F
+changes search by more than random reweighting does at this budget. In a
+second run with 12 expansions per problem, the MSM prior changed the miniF2F
 solve rate by $-0.4$ points [$-1.2$, 0.0], and on PutnamBench
 \citep{tsoukalas2024putnambench} every condition solved the same problems, a
 floor that cannot separate the priors.

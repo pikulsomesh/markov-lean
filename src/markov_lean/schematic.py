@@ -35,8 +35,8 @@ JUDGE_2 = ["26", "26", "03", "03", "26", "11", "26", "54", "54"]
 AREA_NAMES = {"26": "real functions", "03": "logic, set theory", "54": "general topology"}
 CELL_COLOR = {"26": style.COLORS["red"], "03": style.COLORS["blue"], "54": style.COLORS["gray_light"]}
 
-W, H = style.TEXT_WIDTH, 2.30
-Y0 = 0.07                               # nothing is drawn below this; the figure is H - Y0 tall
+W, H = style.TEXT_WIDTH, 2.25
+Y0 = 0.24                               # nothing is drawn below this; the figure is H - Y0 tall
 FS, FS_SMALL, FS_HEAD = 8, 7, 8.5       # body, notes, panel headers (pt)
 CELL, GAP = 0.142, 0.022                # strip cells (inches)
 STRIP_Y = 0.98                          # bottom of the strip, the same in every panel (continuity)
@@ -136,13 +136,13 @@ def fig_overview(summary: Path | None = CONFOUND):
     for k, (lab, sub) in enumerate((("Mathlib", "library"), ("Research", "projects"))):
         bx = XA + 0.12 + k * 0.78
         for j in range(3):
-            ax.add_patch(FancyBboxPatch((bx + 0.04 * j, 1.72 - 0.035 * j), 0.24, 0.28,
+            ax.add_patch(FancyBboxPatch((bx + 0.04 * j, 1.70 - 0.035 * j), 0.24, 0.25,
                                         boxstyle="round,pad=0,rounding_size=0.025", facecolor="white",
                                         edgecolor=MUTED, lw=0.6, zorder=3 + j))
         for r in range(3):  # lines of text on the top file
-            ax.plot([bx + 0.13, bx + 0.25], [1.92 - 0.06 * r - 0.07] * 2, color=style.COLORS["gray_light"], lw=0.9,
+            ax.plot([bx + 0.13, bx + 0.25], [1.81 - 0.055 * r] * 2, color=style.COLORS["gray_light"], lw=0.9,
                     zorder=6, solid_capstyle="butt")
-        text(bx + 0.34, 1.80, f"{lab}\n{sub}", size=FS_SMALL, linespacing=1.1)
+        text(bx + 0.34, 1.775, f"{lab}\n{sub}", size=FS_SMALL, linespacing=1.1)
     text(XA + span / 2, 1.49, "proofs of 8 or more tactics", size=FS_SMALL, color=NOTE, ha="center")
     arrow(XA + span / 2, 1.41, XA + span / 2, STRIP_Y + CELL + 0.06)
     text(XA + span / 2 - 0.06, 1.27, "trace the goal\nbefore each tactic", size=FS_SMALL, color=NOTE, ha="right",
@@ -151,7 +151,7 @@ def fig_overview(summary: Path | None = CONFOUND):
     for i, x in enumerate(xa):
         text(x, STRIP_Y + CELL / 2, f"$s_{i}$", size=6.5, ha="center", color=INK)
     bracket(xa[0] - CELL / 2, xa[-1] + CELL / 2, STRIP_Y - 0.03, "one proof: goals $s_0, s_1, \\dots$")
-    text(XA, 0.62, "Goal: what is left to prove.\nTactic: a command that turns\none goal into new goals.",
+    text(XA, 0.70, "Goal: what is left to prove.\nTactic: a command that turns\none goal into new goals.",
          size=FS_SMALL, color=NOTE, va="top", linespacing=1.25)
 
     # ------------------------------------------------------------------ B: label each goal's area
@@ -172,7 +172,7 @@ def fig_overview(summary: Path | None = CONFOUND):
     x_d = xb[dropped[0]]
     ax.plot([x_d, x_d], [STRIP_Y - 0.02, STRIP_Y - 0.09], color=MUTED, lw=0.5)
     text(x_d, STRIP_Y - 0.15, "judges disagree: dropped", size=FS_SMALL - 0.5, color=NOTE, ha="center")
-    text(XB, 0.62, "Checked on gold benchmark\nstatements, judges from other\nmodel families, expert labels",
+    text(XB, 0.70, "Checked on gold benchmark\nstatements, judges from other\nmodel families, expert labels",
          size=FS_SMALL, color=NOTE, va="top", linespacing=1.25)
 
     # ------------------------------------------------------------------ C: compare neighbours at matched similarity
@@ -187,20 +187,20 @@ def fig_overview(summary: Path | None = CONFOUND):
     for i, j in ((0, 3), (2, 6), (4, 7)):
         arrow(xc[i], bot - 0.02, xc[j], bot - 0.02, color=style.CONTRAST, lw=0.8, rad=0.45, ls=(0, (2.2, 1.4)),
               head=False)
-    text(XC, 1.52, "Adjacent steps", size=FS_SMALL, color=style.HERO, fontweight="bold")
-    text(XC + 0.86, 1.52, "thick: a switch", size=FS_SMALL, color=NOTE)
-    text(XC, 0.77, "Far steps, 3 to 10 apart,\nwith equally similar goals", size=FS_SMALL,
+    text(XC, 1.44, "Adjacent steps", size=FS_SMALL, color=style.HERO, fontweight="bold")
+    text(XC + 0.86, 1.44, "thick: a switch", size=FS_SMALL, color=NOTE)
+    text(XC, 0.79, "Far steps, 3 to 10 apart,\nwith equally similar goals", size=FS_SMALL,
          color=style.CONTRAST, fontweight="bold", va="top", linespacing=1.15)
     # the statistic
-    text(XC, 1.84, r"$\rho_{\mathrm{wp}}$ = $\dfrac{\mathrm{switch\ rate,\ adjacent}}{\mathrm{switch\ rate,\ far}}$",
+    text(XC, 1.835, r"$\rho_{\mathrm{wp}}$ = $\dfrac{\mathrm{switch\ rate,\ adjacent}}{\mathrm{switch\ rate,\ far}}$",
          size=FS, va="center")
     hl = headline(summary)
     if hl is not None:
         v, lo, hi = hl
-        text(XC, 0.50, "Mathlib proofs:", size=FS_SMALL, color=NOTE, va="top")
-        text(XC, 0.36, f"$\\rho_{{\\mathrm{{wp}}}}$ = {v:.2f} [{lo:.2f}, {hi:.2f}]", size=FS, color=style.HERO,
+        text(XC, 0.525, "Mathlib proofs:", size=FS_SMALL, color=NOTE, va="top")
+        text(XC, 0.395, f"$\\rho_{{\\mathrm{{wp}}}}$ = {v:.2f} [{lo:.2f}, {hi:.2f}]", size=FS, color=style.HERO,
              fontweight="bold", va="top")
-    text(XC, 0.17, "1: no order; below 1: runs", size=FS_SMALL, color=NOTE, va="top")
+    text(XC, 1.60, "1: no order; below 1: runs", size=FS_SMALL, color=NOTE, va="center")
 
     # ------------------------------------------------------------------ D: describe the moves
     header(XD, "D", "Describe moves")
@@ -215,7 +215,7 @@ def fig_overview(summary: Path | None = CONFOUND):
     text(XD, 1.72, "Detour: the proof later\nreturns to the area it left.\nLasting move: it never does.", size=FS_SMALL,
          color=NOTE,
          linespacing=1.15)
-    text(XD, 0.62, "Next area: predicted from\nthe goal and the home area.\nCited lemmas: mix areas.",
+    text(XD, 0.70, "Next area: predicted from\nthe goal and the home area.\nCited lemmas: mix areas.",
          size=FS_SMALL, color=NOTE, va="top", linespacing=1.25)
 
     # ------------------------------------------------------------------ progression arrows between stages

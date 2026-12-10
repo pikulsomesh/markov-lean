@@ -3,14 +3,17 @@
 % `markov-lean paper` reads results/cases/<name>/summary.json, results/pfr/summary.json, each project's
 % switches/ on judge labels and results/cases/compare.json (scripts/after_case_judges.sh).
 
+% DRAFT: Carleson described as a project whose moves between harmonic analysis and measure theory are expected, as in Section 4.5.
 Mathlib is a library: its proofs are short and its lemmas are filed by area.
 To see how proofs behave where a result is known for joining fields, we
 extracted every tactic step of four research formalizations with the same
 rules as LeanDojo: sphere packing in dimension 8 \citep{spherepackinglean},
 the prime number theorem and its extensions \citep[PNT+;][]{pntplus}, the
-polynomial Freiman--Ruzsa conjecture \citep[PFR;][]{pfrlean}, and, as a
-control that stays in one field, Carleson's theorem in harmonic analysis
-\citep{carlesonlean}. Table~\ref{tab:projects} gives two kinds of area label
+polynomial Freiman--Ruzsa conjecture \citep[PFR;][]{pfrlean}, and Carleson's theorem in harmonic analysis
+\citep{carlesonlean}, whose subject is harmonic analysis but whose arguments are expected to move into measure
+theory and real analysis. At the
+two-digit level its proofs move among harmonic analysis (42), measure theory (28) and
+real functions (26), and 69.1\% of its proofs of 8 or more tactics switch (Appendix~\ref{app:projects-like}). Table~\ref{tab:projects} gives two kinds of area label
 for each. Premise areas need no judge: a step's area is the majority Mathlib
 folder of the lemmas it cites, mapped to \textsc{msc} classes, optionally also
 counting the project's own lemmas by the file that defines them. Judge areas
@@ -18,12 +21,13 @@ are the two Claude judges' agreed \textsc{msc} codes, as in
 Section~\ref{sec:switches}. The extractor records a nested tactic block twice,
 once as the parent step and once per child, and the judges skip the parents.
 
-Premise areas switch about as often in the control
+% DRAFT: "control" replaced by Carleson as the reference for the differences below.
+Premise areas switch about as often in Carleson
 (\resCaseCarlesonPremRate{} switches per move) as in sphere packing
 (\resCaseSpherePremRate{}) or PNT+ (\resCasePNTPremRate{}): long research
 proofs cite many Mathlib folders whatever their subject, so premise labels
 cannot tell a proof that crosses fields from one that only uses a lot of
-library. The judge switch rate minus the control's is
+library. The judge switch rate minus Carleson's is
 \resCaseSphereVsCtlRate{} [\resCaseSphereVsCtlRateLo, \resCaseSphereVsCtlRateHi]
 switches per move in sphere packing ($p = \resCaseSphereVsCtlRateP$),
 \resCasePNTVsCtlRate{} [\resCasePNTVsCtlRateLo, \resCasePNTVsCtlRateHi] in PNT+
@@ -34,14 +38,17 @@ rate to its shuffle expectation is \resCaseSphereJudgeRatio{} for sphere
 packing, \resCasePNTJudgeRatio{} for PNT+ and \resCasePFRJudgeRatio{} for PFR,
 against \resCaseCarlesonJudgeRatio{} for Carleson.
 
+% DRAFT: caption says which proofs the table covers and how it differs from Table 14.
 \begin{table*}[t]
   \caption{Area switching in four research formalizations. Premise areas: all
   extracted steps, switches between consecutive labelled steps, pooled over
   moves; ``with own'' also labels the project's own lemmas by their file.
   Judge areas: proofs with at least two judge-labelled steps, each proof
   weighted equally, with the mean under the within-proof shuffle and the ratio
-  of the two (below 1 means a proof's steps in one area come in runs). Carleson's
-  theorem stays in harmonic analysis and is the control.}
+  of the two (below 1 means a proof's steps in one area come in runs). Rows cover proofs of every length, so the
+  judge-area values differ from Table~\ref{tab:projects-like}, which keeps proofs of 8 or more tactics with nested
+  tactic blocks counted once. Carleson's theorem is the reference for the differences in the text; its proofs move
+  among classes 42, 28 and 26.}
   \label{tab:projects}
   \centering\small
   \setlength{\tabcolsep}{4pt}

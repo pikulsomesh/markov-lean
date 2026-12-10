@@ -26,9 +26,9 @@ and the HOL Light inference graphs \citep{irving2016deepmath,kaliszyk2015learnin
 to contrastive retrieval \citep{mikula2024magnushammer} and graph models of new
 definitions \citep{blaauwbroek2024graph2tac}. For Lean, retrievers rank
 Mathlib premises by statement features or by learned embeddings of the goal
-\citep{piotrowski2023premise,yang2023leandojo}. A retriever restricted to the goal's own area would lose a
-cited premise on a third of Mathlib steps (Appendix~\ref{app:bridge}), so filtering
-retrieval by area has a cost.
+\citep{piotrowski2023premise,yang2023leandojo}.
+% DRAFT: area-filter result cut here; it is in Section 4.4.
+These retrievers do not condition on a goal's area.
 
 \paragraph{Mining and mapping mathematics.}
 Other work measures libraries without proving anything: dependencies and proof
@@ -69,17 +69,20 @@ LLMs now annotate text at scale \citep{gilardi2023chatgpt,ziems2024can}, and
 their known failures as judges include position bias, preference for their
 own outputs, and agreement with humans that varies by task
 \citep{zheng2023judging,wang2024large,panickssery2024llm,bavaresco2025llms}.
+% DRAFT: other-family judges no longer counted here (five run, three kept, Section 3).
 Panels of judges from several model families reduce one family's bias
-\citep{verga2024replacing}, which motivates our judges from three other
-families, and we report chance-corrected agreement
+\citep{verga2024replacing}, which motivates our checks with judges from other
+families (Section~\ref{sec:method}), and we report chance-corrected agreement
 \citep{cohen1960coefficient,fleiss1971measuring}. Prediction-powered
 inference and design-based supervised learning turn model labels plus a small
 gold sample into valid intervals for population quantities
 \citep{angelopoulos2023prediction,egami2023using}. They need gold labels drawn
 from the same population as the model labels. Our gold set checks benchmark
 statements, not steps inside library proofs (Section~\ref{sec:method}), so it
-cannot anchor such a correction. A first sample of expert-labelled steps
-(Appendix~\ref{app:expert}) gives such a correction for the switch rate. % DRAFT
+cannot anchor such a correction.
+% DRAFT: expert correction called provisional.
+A first sample of expert-labelled steps
+(Appendix~\ref{app:expert}) gives a first, provisional correction for the switch rate.
 Further related work, including Markov state models (MSMs), which model
 jumps between clusters of goal states, is in
 Appendix~\ref{app:related}.

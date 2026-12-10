@@ -87,10 +87,13 @@ shuffle: when these tactics change area, the proof tends to stay in the new one.
 24.5\% [23.5, 25.5] of eligible switches are lasting against 12.5\% in the shuffle.
 
 \paragraph{Cross-area lemmas.}
+% DRAFT: denominator of the 36% contrasted with the 16-17% of the lemma-kinds appendix.
 Using the premise areas of Appendix~\ref{app:formal-premise}, we split Mathlib moves by what the
 tactic cites. Moves whose tactic cites a non-plumbing lemma from another area switch more often than
 moves that cite only lemmas of the current area (15.1\% [14.1, 16.0] against 11.2\% [10.6, 11.9]),
-and 36\% of those switches cite a lemma of the destination area. Relative to the shuffle, however,
+and 36\% of those switches cite a lemma of the destination area; this counts only switches that cite a
+non-plumbing lemma from another area, a narrower set than the switches citing any non-plumbing lemma of
+Appendix~\ref{app:lemma-kinds}, where the share is 16\% to 17\%. Relative to the shuffle, however,
 the two groups are alike (0.71 [0.67, 0.74] against 0.69 [0.66, 0.72]): proofs that cite lemmas from
 several areas contain more areas, and they move between them no more than their mix implies. Within
 exact/apply, a cross-area non-plumbing citation raises the switch rate to 19.6\% [17.6, 21.6]. A
@@ -252,10 +255,11 @@ if both judges share an error, for instance by labelling a whole proof from its 
 treatment of their disagreements can reveal it. The shuffled-order control of
 Appendix~\ref{app:context-free} and the expert labels address that case.
 
+% DRAFT: counts are steps, not pairs; what the expert saw stated.
 A small piece of evidence on real ambiguity comes from the expert labels. The expert answered
-``unsure'' on 34\% [25, 44] of pairs where the judges saw a switch (32 of 95) and on 7\% [4, 12] of
-pairs where they saw none (15 of 208). The sample is small and the expert saw the goals with their
-context, so we read this only as a hint that switch points are harder for a person too
+``unsure'' on 34\% [25, 44] of the steps in pairs where the judges saw a switch (32 of 95 steps) and on 7\% [4, 12] of
+the steps in pairs where they saw none (15 of 208). The sample is small and the expert saw each goal with the
+theorem's statement but no neighbouring step, so we read this only as a hint that switch points are harder for a person too
 (speculative).
 
 \subsection{Switches between equal goals}
@@ -283,19 +287,20 @@ The within-proof matched ratio already compares adjacent and far pairs with equa
 and one of its similarity bins is ``identical target'', so switches between equal targets appear on
 both sides of Equation~\eqref{eq:within-proof}. Counting them as noise in either of two direct ways
 leaves the headline where it is. If no pair with the same target may switch, the ratio is 0.894
-[0.872, 0.916] against 0.897 [0.874, 0.919]; dropping those pairs gives the same 0.894. With the same
+[0.872, 0.916] against \resExpRhoAllJudge{} [\resExpRhoAllJudgeLo, \resExpRhoAllJudgeHi]; dropping those pairs gives the same 0.894. With the same
 state as the definition, both treatments give 0.897. Each judge alone moves by less than 0.01
 (Haiku 0.846 to 0.853, Sonnet 0.865 to 0.870).
 
 A stronger reading takes the switch rate between equal targets as a noise rate $c$ that every pair
 carries, the additive noise of Proposition~\ref{prop:noise}, and removes it from both sides:
+% DRAFT: matched-pair rate told apart from the rate over all moves.
 $\rho = (\sum A - c N)/(\sum F - c N)$, with $c$ re-estimated in each bootstrap resample. This moves
 the ratio away from 1, to 0.73 [0.68, 0.79] for the consensus and to 0.46 and 0.58 for Haiku and
 Sonnet alone, because noise that does not depend on position adds the same amount to adjacent and far
 pairs and so hides runs rather than making them. The assumption that every pair carries the same noise
 rate is strong, so we read this as a direction, not an estimate. What it does show is that the
 absolute switch rates are less certain than the ratio: if $c$ applies to every pair, most of the
-consensus's 12.9\% adjacent switch rate in the matched pairs would be noise.
+consensus's 12.9\% adjacent switch rate in the matched pairs (10.9\% over all adjacent moves) would be noise.
 
 Restricted to pairs with the same target, adjacent steps still share an area more often than far
 steps with the same target (0.91 [0.82, 1.01] for the consensus, 0.82 [0.78, 0.86] for Haiku, 0.84
@@ -313,9 +318,7 @@ of label, not that a tactic causes it. The difficulty proxies are weak, and no c
 in the paper has step labels; the search trajectories of Section~\ref{sec:search} are the natural place
 to add one.
 
-Three pending datasets plug into the same code. The one-goal labels, which show a judge a single goal
-without the rest of the proof, test whether boundary disagreements come from context: if they do, the
-one-goal judge should agree with the Claude pair as often at boundaries as in interiors
-(\texttt{--extra-judges mathlib=results/one\_goal/<model>/labels.parquet}). The expert's goal-only
-relabel of 96 steps gives the same comparison for a person. New corpora need only a labels table in
-the case format.
+% DRAFT: process note and command-line flags replaced by the test they describe.
+Labels that show a judge a single goal without the rest of the proof would test whether boundary
+disagreements come from context: if they do, such a judge should agree with the Claude pair as often at
+boundaries as in interiors. A goal-only expert relabel would give the same comparison for a person.

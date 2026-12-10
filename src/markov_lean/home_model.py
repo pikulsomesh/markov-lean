@@ -756,7 +756,7 @@ def figure(obs: dict, sims: dict, out: Path) -> list[Path]:
              "M2 home and excursion": "M2 home and excursion", "M3 home and excursion, constant hazards":
              "M3 constant hazards"}
     with style.context():
-        fig, axes = plt.subplots(2, 2, figsize=(style.TEXT_WIDTH, 4.6), layout="constrained")
+        fig, axes = plt.subplots(2, 2, figsize=(style.TEXT_WIDTH, 3.55), layout="constrained")
         panels = [("ck_same_area", np.array(CK_LAGS), "lag k (labelled steps)", "same area k steps later"),
                   ("dwell_hazard", np.arange(1, DWELL_MAX + 1), "steps in the current area, d",
                    "P(leave at next step)"),
@@ -796,8 +796,13 @@ def figure(obs: dict, sims: dict, out: Path) -> list[Path]:
         ax.set_ylabel("share of switches")
         ax.tick_params(axis="x", labelsize=8)
         h, lab = axes[0, 0].get_legend_handles_labels()
-        fig.legend(h, lab, loc="outside lower center", ncol=5, frameon=False)
-        style.panel_labels(axes, xs=[-0.2, -0.2, -0.2, -0.2])
+        # in the empty upper right of B (a legend row under the panels made the figure wider than the text,
+        # so LaTeX shrank every font below 8 pt)
+        lo, hi = axes[0, 1].get_ylim()
+        axes[0, 1].set_ylim(lo, hi + 0.85 * (hi - lo))  # headroom above the hazards holds the legend
+        axes[0, 1].legend(h, lab, loc="upper right", ncol=1, frameon=False, borderaxespad=0.1, labelspacing=0.25,
+                          handlelength=2.2)
+        style.panel_labels(axes, xs=[-0.27, -0.27, -0.27, -0.27])
         files = style.save(fig, out / "home_model")
         style.check(fig, out / "home_model")
         plt.close(fig)

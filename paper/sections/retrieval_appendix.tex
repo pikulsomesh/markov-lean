@@ -5,7 +5,9 @@
 \section{Premise retrieval with and without the area}
 \label{app:retrieval}
 % results/robustness/retrieval_check/REPORT.md (PR 115).
-The corpus is the 61{,}540 uniquely filed theorems of the LeanDojo Benchmark 4 Mathlib tables, each with its name and
+% DRAFT: corpus count tied to the 61,542 traced lemmas of Appendix N.
+The corpus is the 61{,}540 uniquely filed theorems of the LeanDojo Benchmark 4 Mathlib tables (of the 61{,}542 traced
+lemmas, two names are filed in more than one file), each with its name and
 statement. The targets of a step are the lemmas it cites that the corpus holds (22.1\% of cited names; the rest are
 local hypotheses, definitions, instances and core names). Steps are split into five folds by hashed Mathlib file; fold 0
 tunes the two weights below and the other four give 15{,}322 evaluation steps from 4{,}889 proofs (1{,}172 switch
@@ -15,10 +17,13 @@ BM25 a weight $\gamma = 0.3$ times the premise's log citation count in the train
 step's cited lemmas among the $k$ ranked highest; recall@all under a filter is the share the filter lets through. The
 LeanDojo dense retriever could not be downloaded in our environment, so we report BM25 only.
 
+% DRAFT: caption gives the paired difference behind the 4.6 points.
 \begin{table}[h]
   \caption{Premise recall of BM25 with a popularity prior, with and without area filters (15{,}322 steps; 95\%
   intervals over proofs). The whitelist always allows infrastructure lemmas (glue folders, casts and coercions,
-  algebra maps and about 120 basic identities).}
+  algebra maps and about 120 basic identities). Rows given in points are paired changes against no filter; the
+  paired change for the step's area alone is $-4.6$ [$-5.4$, $-4.0$] points at 10 and $-10.0$ [$-11.0$, $-9.0$] at 100,
+  while its rounded levels differ by 4.7 at 10.}
   \label{tab:retrieval}
   \centering\small
   \begin{tabular}{@{}lrrr@{}}
@@ -35,8 +40,9 @@ LeanDojo dense retriever could not be downloaded in our environment, so we repor
 
 The filter costs less in the top ten than the share it removes because the unfiltered retriever already ranks
 premises from other areas low: 14.9\% of them reach its top ten, against 33.5\% of premises from the step's own area.
+% DRAFT: all-step change of the soft bonus added from the retrieval report.
 At switch steps a hard filter lets through 49.3\% of cited premises against 61.6\% at stays. A soft bonus for the
-step's area ($\beta = 0.2$, tuned on fold 0) changes recall@10 by $+1.5$ [$+0.4$, $+2.7$] points on switch steps and
-by $-0.0$ [$-0.4$, $+0.3$] on stays. A bonus for the three predicted next areas did not help on the tuning fold; tuned
+step's area ($\beta = 0.2$, tuned on fold 0) changes recall@10 by $+1.5$ [$+0.4$, $+2.7$] points on switch steps,
+by $-0.0$ [$-0.4$, $+0.3$] on stays and by $+0.2$ [$-0.1$, $+0.5$] over all steps. A bonus for the three predicted next areas did not help on the tuning fold; tuned
 on switch steps, an upper bound since a prover does not know which steps switch, it changes their recall@10 by $+0.2$
 [$-0.6$, $+0.9$] points.

@@ -4,7 +4,7 @@
 
 \section{A first expert check of the step labels (provisional)}
 \label{app:expert}
-% results/calibration/expert/REPORT.md (PR 110); design in docs/calibration.md. The goal-only pass (PR 111) is pending.
+% results/calibration/expert/REPORT.md (PR 110); design in docs/calibration.md.
 No gold label exists for a single step inside a library proof, so one author labelled a sample of steps. The sample
 draws 152 pairs of consensus-labelled steps that enter $\rho_{\mathrm{wp}}$ in four strata: adjacent pairs the judges
 call a switch (24 draws from 9{,}069) or a stay (52 from 74{,}200), and far pairs the judges call a switch (24 from
@@ -13,17 +13,27 @@ page showed one step at a time in random order, with the theorem's name and stat
 it, and no judge label or neighbouring step. The labeller labelled 301 steps (2 skipped, 47 marked unsure) in 18.8
 minutes, a median of 3.3 seconds a step.
 
+% DRAFT: usable pairs and the interval method stated.
 The consensus agrees with these labels on 77.1\% of steps (Cohen's $\kappa = 0.755$; 81.5\% on the 254 steps marked
 sure). Switches are where the two differ. The labeller gives the two steps of a sampled adjacent judge switch
-different areas in 26\% [9, 43] of 23 pairs, and of a judge stay in 2\% of 52 pairs. A difference (prediction-powered)
+different areas in 26\% [9, 43] of 23 usable pairs (24 drawn; one pair lost a skipped step), and of a judge stay in
+2\% of 52 pairs (one discordant pair). A difference (prediction-powered)
 estimator, which adds to the judges' population count a correction estimated on the sample
-\citep{angelopoulos2023prediction}, puts the adjacent switch rate at 0.046 [0.014, 0.089] against the judges' 0.109.
+\citep{angelopoulos2023prediction}, puts the adjacent switch rate at 0.046 against the judges' 0.109, the share of
+switches over all adjacent moves.
+% DRAFT: exact interval (App. ppi_exact) replaces the bootstrap interval, which under-covers with one discordant stay.
+Its exact 95\% interval, [0.011, 0.122], contains the judges' rate (Appendix~\ref{app:ppi_exact}); a bootstrap
+that resamples the sampled pairs within strata and the proofs of the population is narrower, but with one
+discordant pair among 52 stays it covers the true rate in only 85\% of simulated samples.
 The ratio $\rho_{\mathrm{wp}}$ cannot be estimated this way: the sample holds too few far switches, and its interval
 runs from near 0 past 2.
 
+% DRAFT: "likely upper bounds" removed.
 We read this pass as provisional. Its labels nearly always give both steps of a pair one area, and three seconds a
-step fits labelling from the statement rather than from the goal; the judges were asked to label the goal. A second
-pass shows the 96 steps of the 48 sampled switch pairs with the tactic and the goal only, and a judge from another
-model family labels the same steps one goal per call. Until both are in, the prevalence and switch counts of
-Section~\ref{sec:switches} are the judges' and likely upper bounds, while the order statistics, which compare the
-judges' labels with themselves, stand as measured.
+step fits labelling from the statement rather than from the goal; the judges were asked to label the goal.
+% DRAFT: process note removed; what this pass can and cannot support stated.
+A goal-only relabel of the sampled switch pairs, by people and by a judge that sees one goal per call, is not part
+of this paper. The prevalence and switch counts of
+Section~\ref{sec:switches} are therefore the judges', and this pass lowers our confidence in them without bounding
+them. The order statistics compare the judges' labels with themselves, so this pass does not test them, and they
+remain open to the context effect of Section~\ref{sec:switches}.

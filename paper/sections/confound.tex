@@ -34,17 +34,21 @@ has mean 1.000 [0.977, 1.024] and no permutation reaches the observed value
 ones with an equally similar far pair in their own proof.
 
 \paragraph{Calibration against goal-only labellers.}
+% DRAFT: classifier accuracy corrected to 75% (0.746); effect size stated per reference labeller; tactic value with all three measures (0.990 [0.984, 0.997], results/review3/confound/REPORT.md) tied to Figure 3B.
 Two labellers that see one goal at a time show how far matching itself leaves
 a residue. A linear classifier trained on single goals to predict the judges'
-area (cross-fitted by file, accuracy 74\%) gives a within-proof ratio of 0.96
+area (cross-fitted by file, accuracy 75\%) gives a within-proof ratio of 0.96
 [0.93, 0.99] with all three measures matched (0.98 [0.95, 1.01] in cosine
 cells), and the true head tactic, a goal-local label, gives 0.98
-[0.98, 0.99] in cosine cells. Pooled matching is not calibrated: the classifier gives 1.09
+[0.98, 0.99] in cosine cells (0.99 [0.98, 1.00] with all three measures, the
+value in Figure~\ref{fig:coherence}B). Pooled matching is not calibrated: the classifier gives 1.09
 under it. Dividing the judges' ratio by the classifier's on the same pairs
 gives 0.94 [0.90, 0.98] with all three measures matched (0.84 in cosine
 cells); dividing by the tactic's gives 0.91 [0.88, 0.93]. We read this as the
-order effect beyond goal content: about 6--9\% fewer switches than goal
-similarity predicts, against 22\% for the pooled ratio $\rho_{\mathrm{cm}}$.
+order effect beyond goal content: with all three measures matched, 6\% fewer switches than goal
+similarity predicts against the classifier and 9\% against the tactic, within the 5\% to 10\% range of the
+simulation in Appendix~\ref{app:confound-calibration}, and 16\% in cosine cells, against 22\% for the pooled ratio
+$\rho_{\mathrm{cm}}$.
 
 \paragraph{Robustness.}
 The ratio holds for each judge alone (Haiku 0.80, Sonnet 0.83; 0.85 and 0.87
@@ -54,8 +58,11 @@ for structural moves, where the step opens, splits or closes goals
 \texttt{refine}, \texttt{constructor}, \texttt{intro}, \texttt{apply} and
 similar; 0.89 [0.85, 0.92], and 0.93 [0.89, 0.98] for the goal-splitting six
  listed first),
-including those where the goal target also changes most (0.91 [0.87, 0.95]). It is below 1 in all 17 Mathlib folders with at least 100
-proofs (Holm-adjusted $p<0.05$ in 14) and above 1 only for the pooled smaller folders, and leaving any one folder out keeps it
+including those where the goal target also changes most (0.91 [0.87, 0.95]).
+% DRAFT: folder p-values qualified as coming from the liberal permutation test.
+It is below 1 in all 17 Mathlib folders with at least 100
+proofs (the stratified permutation test with Holm's step-down correction gives $p<0.05$ in 14, but
+Appendix~\ref{app:confound-calibration} shows that test to be liberal) and above 1 only for the pooled smaller folders, and leaving any one folder out keeps it
 between 0.82 and 0.83 (Figure~\ref{fig:coherence-folders}).
 A logistic regression of switching on lag band, with proof fixed effects,
 splines of the three similarity measures, identical targets, goal-count change
@@ -68,24 +75,26 @@ both switches and stays, 200 bootstrap resamples).
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{figures/fig_coherence_folders.pdf}
-  \caption{The order effect holds in 14 of the 17 Mathlib folders with at
-  least 100 labelled proofs. Within-proof matched ratio $\rho_{\mathrm{wp}}$
+  % DRAFT: caption says the filled markers come from a test that Appendix C.1 shows to be liberal.
+  \caption{The order effect is below 1 in all 17 Mathlib folders with at
+  least 100 labelled proofs as a point estimate. Within-proof matched ratio $\rho_{\mathrm{wp}}$
   with cosine cells (adjacent steps against equally similar far steps of the
   same proof) per folder, with its number of proofs that have a matched pair,
-  and for the pooled smaller folders (other); filled where the permutation
-  $p < 0.05$ after Holm's correction for the 17 folders (the permutation test
-  and the bootstrap interval can disagree near 1). Consensus labels; 95\% bootstrap
+  and for the pooled smaller folders (other); filled where the stratified permutation
+  $p < 0.05$ after Holm's step-down correction for the 17 folders, a test that
+  Appendix~\ref{app:confound-calibration} shows to be liberal, so the bootstrap intervals are the evidence. Consensus labels; 95\% bootstrap
   intervals over proofs; dotted line at the ratio over all folders, dashed
   at 1.}
   \label{fig:coherence-folders}
 \end{figure}
 
 \paragraph{No judge-free replication.}
+% DRAFT: all-three-measures premise ratio added, as in the main text.
 Premise-folder labels, which name the Mathlib folder of the lemmas a step
-uses, show no order effect at fixed similarity: 1.00 [0.97, 1.02] on the
+uses, show no order effect at fixed similarity: in cosine cells 1.00 [0.97, 1.02] on the
 labelled Mathlib proofs and 1.01 [0.99, 1.03] on all LeanDojo proofs (16,298 proofs
 with two or more labelled steps; matching covers 21\% of their adjacent
-pairs). Whatever the judges' order
+pairs), and 1.02 [1.00, 1.04] on the LeanDojo proofs with all three measures matched. Whatever the judges' order
 effect is, the lemmas a step cites do not carry it.
 
 

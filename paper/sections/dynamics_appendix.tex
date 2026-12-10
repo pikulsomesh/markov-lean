@@ -36,17 +36,24 @@ tends to stay. The chance of returning to the first area falls from 0.36 one ste
   \end{tabular}
 \end{table}
 
-\paragraph{Memory.} A first-order area chain is a Markov chain on areas: the next area depends only on the current
+% DRAFT: "Memory" paragraph renamed and rephrased after the heterogeneity-aware baselines; confidence rule stated.
+\paragraph{Persistence beyond a first-order chain.} A first-order area chain is a Markov chain on areas: the next area depends only on the current
 one, with one transition matrix $T$ pooled over proofs. A Chapman--Kolmogorov test checks whether $k$ steps of the
 data match $T^k$: if proofs followed the chain, the share of steps in the same area as the step $k$ labelled steps
 earlier would be the one $T^k$ gives. Table~\ref{tab:ck} compares the two. The observed share decays far more slowly, so
-proofs remember more than their current area. The gap holds for labels on which both judges report a confidence of at
-least 0.7 (0.969 observed against 0.886 predicted at lag 6, 4{,}995 proofs) and for Haiku alone (0.680 against
-0.331) and Sonnet alone (0.708 against 0.376). This memory also explains why the label-free Markov state model of
-Appendix~\ref{app:msm} found single proofs as its slowest sets: each proof has its own home.
+a proof's next area depends on more than its current area. The gap holds for labels whose consensus confidence, the
+mean of the two judges' confidences, is at least 0.7 (0.969 observed against 0.886 predicted at lag 6, 4{,}995 proofs;
+the stricter rule of Table~\ref{tab:prevalence}, both judges at least 0.7, keeps 3{,}437) and for Haiku alone (0.680 against
+0.331) and Sonnet alone (0.708 against 0.376). A shuffle of each proof's own areas reproduces the observed share from
+lag 2 on (Section~\ref{app:home-nulls}), so the slow decay mostly reflects each proof's own mix of areas, with a
+dominant area in most proofs, rather than the order of its steps. This also fits the label-free Markov state model of
+Appendix~\ref{app:msm}, whose slowest sets were single proofs.
 
 \begin{table}[h]
-  \caption{Share of labelled steps in the same area as the step $k$ labelled steps earlier.}
+  % DRAFT: caption says how the chain row is computed.
+  \caption{Share of labelled steps in the same area as the step $k$ labelled steps earlier, observed and as $T^k$
+  predicts for the pooled first-order chain (simulating that chain with the observed proof lengths gives 0.546 at
+  $k = 6$; Section~\ref{app:home-nulls}).}
   \label{tab:ck}
   \centering\small
   \begin{tabular}{@{}lrrrr@{}}
@@ -59,11 +66,12 @@ Appendix~\ref{app:msm} found single proofs as its slowest sets: each proof has i
   \end{tabular}
 \end{table}
 
+% DRAFT: base switch rate labelled as pooled over moves.
 \paragraph{Direction and tactics.} Among area pairs with at least 50 moves either way, three run clearly one way after
 the Benjamini--Hochberg correction for the number of pairs ($q < 0.05$): measure and integration to real functions (503
 moves against 385), functional analysis to real functions (193 against 130) and probability to measure and
 integration (187 against 126). The tactic that carries a move predicts whether it switches. Against a base switch
-rate of 10.9\%, the rate is 17\% to 27\% for \texttt{exact}, \texttt{filter\_upwards}, \texttt{simpa},
+rate of 10.9\% (pooled over moves), the rate is 17\% to 27\% for \texttt{exact}, \texttt{filter\_upwards}, \texttt{simpa},
 \texttt{positivity}, \texttt{linarith}, \texttt{convert}, \texttt{ring} and \texttt{norm\_num}, and 3\% to 5\% for
 \texttt{intro}, \texttt{rintro}, \texttt{constructor}, \texttt{by\_cases}, \texttt{ext} and \texttt{use}; areas
 change when a step closes a side goal or applies a lemma, not during setup.
@@ -77,7 +85,11 @@ inverse document frequency (TF-IDF) features of the goal's identifiers, with the
 features. 59.6\% of switch destinations are areas the proof has already visited.
 
 \begin{table}[h]
-  \caption{Predicting the next area, held out by Mathlib file. ``New area'': destinations the proof has not visited.}
+  % DRAFT: caption says which evaluation each row comes from and how it relates to Table 9.
+  \caption{Predicting the next area, held out by Mathlib file. ``New area'': destinations the proof has not visited.
+  All rows but M2 come from one five-fold evaluation; the M2 row comes from the evaluation of
+  Appendix~\ref{app:home-model}, whose folds Table~\ref{tab:home-nulls} also uses, so the chains' values there differ
+  slightly from these.}
   \label{tab:next-area}
   \centering\small
   \begin{tabular}{@{}lrrrrr@{}}
@@ -92,7 +104,8 @@ features. 59.6\% of switch destinations are areas the proof has already visited.
     Goal text, current and home area & -- & 0.770$^{*}$ & 0.597 & 0.838 & 0.754 \\
     \bottomrule
   \end{tabular}\\[2pt]
-  {\footnotesize The M2 row comes from the evaluation of Appendix~\ref{app:home-model}, where the second-order chain scores 0.527.\\ $^{*}$ A separate goal-text model of whether the next step switches, with the area and the time spent in it.}
+  % DRAFT: footnote says the folds differ.
+  {\footnotesize The M2 row comes from the evaluation of Appendix~\ref{app:home-model}, with other folds, where the second-order chain scores 0.527.\\ $^{*}$ A separate goal-text model of whether the next step switches, with the area and the time spent in it.}
 \end{table}
 
 \subsection{A home-and-excursion model}
@@ -117,8 +130,10 @@ an area matters. Simulated forward with the observed proof lengths, M2 reproduce
 \begin{figure}[h]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_home_model.pdf}
-  \caption{A model with a home area per proof reproduces how Mathlib proofs stay in and return to areas, and area
-  chains do not. Observed (95\% bootstrap band over proofs) against simulations of the first- and second-order area
+  % DRAFT: caption qualified after the heterogeneity-aware baselines.
+  \caption{A model with a home area per proof reproduces how Mathlib proofs stay in and return to areas better than
+  pooled area chains, though models of each proof's own area mix with no home do as well
+  (Section~\ref{app:home-nulls}). Observed (95\% bootstrap band over proofs) against simulations of the first- and second-order area
   chains and the home-and-excursion model, each run 20 times with the observed proof lengths. (A) Share of steps in
   the same area as the step $k$ labelled steps earlier. (B) Chance of leaving the current area after $d$ steps in
   it. (C) Chance of returning to the first area after $d$ steps away. (D) Share of switches that are detours, overall,

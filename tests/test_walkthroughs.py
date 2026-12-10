@@ -103,7 +103,12 @@ def test_export_writes_json_tex_and_csvs(bundle, tmp_path):
     assert r"\subsection{PNT+}" in app and r"\label{app:wt:pnt}" in app
     assert "?" not in app.replace("?_", "")   # every symbol escaped
     assert r"\texttt{linarith}" in app
-    assert app.count(r"\begin{longtable}") == 5 and app.count(r"\endhead") == 5   # long proofs break across pages
+    # by default one proof per case is walked through and all five are listed in a table
+    assert app.count(r"\begin{longtable}") == 1 and app.count(r"\endhead") == 1   # long proofs break across pages
+    assert r"\label{tab:wt-chosen:pnt}" in app
+    assert all(wtex.ROLE_NAME[w["role"]] in app for w in d["walkthroughs"])
+    full = wtex.appendix_tex(built, full=True)
+    assert full.count(r"\begin{longtable}") == 5 and "tab:wt-chosen" not in full
     assert "switch-to-shuffle" not in app
     main = (tex / "main_case_studies.tex").read_text()
     assert r"\ref{app:walkthroughs}" in main and r"raw ratio $\rho$" in main
