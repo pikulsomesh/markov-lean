@@ -86,19 +86,26 @@ Nemotron and Step (served free through NVIDIA's API), to label the 833
 four-expansion windows. Attempts on the same theorem whose first four expanded
 states are identical share one \emph{window}, which leaves 162 distinct
 windows; a judge labels each window's four states as one short proof.
-Nemotron labelled all 162 windows and Step 131. Each judge almost never moves a
+Nemotron labelled all 162 windows and Step 161, over a first run and a rerun
+that filled the windows the first run missed. Each judge almost never moves a
 window between areas. Nemotron switches area on 2.6\% [0.7, 5.0] of edges that
 keep the target and on 5.0\% [1.2, 10.6] of edges that change it; Step on
-1.8\% [0.0, 4.1] and on none of 561. Under Nemotron 8.0\% [2.9, 13.8] of
+1.8\% [0.3, 3.8] and on none of 697. Under Nemotron 8.0\% [2.9, 13.8] of
 attempts that end unsolved span two areas, against 6.2\% [0.0, 15.4] of those
-solved later; under Step 3.3\% [0.0, 7.5] against none. No area measure
-separates the two groups (AUROC 0.48--0.52 under either judge), and adding the
+solved later; under Step 3.5\% [0.8, 7.3] against none. Under Step the share
+of expansions off the root area is 1.8 points [0.2, 3.9] higher for attempts
+that end unsolved, a small difference that Nemotron's labels do not show
+(+1.1 points [$-2.6$, $+4.5$]). No area measure separates the two groups (AUROC
+0.48--0.52 under either judge), and adding the
 area measures to the search model changes its AUROC by $-0.033$
-[$-0.119$, $+0.025$] with Nemotron's labels and by $+0.009$
-[$-0.002$, $+0.023$] with Step's. The two judges give a window the same area
-62.6\% [53.5, 72.1] of the time; the most common split is number theory
-(Nemotron) against field theory and polynomials (Step). On the roughly half of window states
-where they agree, no attempt changes area. \emph{[speculative]} As a rough
+[$-0.119$, $+0.025$] with Nemotron's labels and by $+0.010$
+[$-0.002$, $+0.025$] with Step's. The two judges give a window the same area
+64.0\% [54.5, 72.6] of the time; the most common split is number theory
+(Nemotron) against field theory and polynomials (Step). The disagreement is
+between judges rather than noise within one: on the 130 windows Step answered
+in both runs, at the same prompt and temperature 0, it gave the same window
+area 96.9\% of the time. On the 61\% of window states where the two judges
+agree, no attempt changes area. \emph{[speculative]} As a rough
 scale, the same judges' labels of the first four steps of human research
 formalisations (Carleson's theorem, the prime number theorem and sphere
 packing) span two areas in 26.5\% [22.9, 30.3] of proofs under Nemotron and
