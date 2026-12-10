@@ -2,20 +2,15 @@
 
 Source: `results/calibration/expert`. Lands in: Sec. data (first expert check paragraph, experiments.tex), app:expert (dynamics_appendix.tex), intro limitations paragraph.
 
-67 macros: 0 moved, 8 newly filled, 0 now missing, 0 new names, 0 dropped names, 59 unchanged.
+67 macros: 3 moved, 0 newly filled, 0 now missing, 0 new names, 0 dropped names, 64 unchanged.
 
 ## Changed
 
 | macro | old | new | old value still typed in |
 |---|---|---|---|
-| `\resExpAgreeOneGoal` | \tbd | 83.1 |  |
-| `\resExpKappaOneGoal` | \tbd | 0.819 |  |
-| `\resExpSureNOneGoal` | \tbd | 254 |  |
-| `\resExpSureAgreeOneGoal` | \tbd | 87.0 |  |
-| `\resExpSureKappaOneGoal` | \tbd | 0.860 |  |
-| `\resExpAccMovesOneGoal` | \tbd | 0.887 |  |
-| `\resExpAccMovesOneGoalLo` | \tbd | 0.828 |  |
-| `\resExpAccMovesOneGoalHi` | \tbd | 0.934 |  |
+| `\resExpRhoAllCal` | +0.63 | n.e. |  |
+| `\resExpRhoAllCalLo` | +0.06 | n.e. |  |
+| `\resExpRhoAllCalHi` | +2.65 | n.e. |  |
 
 ## Current values typed as literals (swap in the macro)
 
