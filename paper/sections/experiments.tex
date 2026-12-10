@@ -98,15 +98,18 @@ true effect between 0.90 and 0.95, that is 5 to 10\% fewer adjacent switches
 % DRAFT: shuffled-order control stated as inconclusive, the same wording as the Limitations and App. D.2.
 Relabelling 257 proofs with their steps shuffled and positions hidden moves
 the consensus $\rho_{\mathrm{wp}}$ by $-0.028$ [$-0.068$, 0.013]
-% DRAFT: comparison with a fresh in-order run cut for space (App. context-free).
-and Haiku's own ratio by $+0.090$ [0.011, 0.175] (Appendix~\ref{app:context-free}). This control
-cannot rule out a context effect as large as the order effect, so the order effect is not yet separated from the
-judges reading the whole proof.
+% DRAFT: shuffled-order control read against both in-order runs (App. context-free).
+and Haiku's own ratio by $+0.090$ [0.011, 0.175] (Appendix~\ref{app:context-free}). Against these labels the
+consensus interval excludes a context effect as large as the order effect, but against a fresh in-order run it
+does not.
 % DRAFT: persistent-error caveat (results/robustness/order_sim, App. order_sim).
 Nor is it separated from persistent judge errors: in simulation, errors that give one wrong area to runs of 1 to
 4 neighbouring steps, on 0.6\% to 4.1\% of steps, produce the judges' ratio with no order in the proofs, while
-independent errors leave it near 1 (Appendix~\ref{app:order_sim}). A relabel with one goal per call, whose errors
-are independent across steps, can separate the two.
+independent errors leave it near 1 (Appendix~\ref{app:order_sim}).
+% DRAFT: one-goal relabel result (App. one-goal).
+A judge that sees one goal per call removes both its context and persistent errors: on \resOGProofsUsed{}
+proofs it gives $\rho_{\mathrm{wp}} = \resOGRhoAllOneGoal$ [\resOGRhoAllOneGoalLo, \resOGRhoAllOneGoalHi], against
+\resOGRhoAllBatched{} for the same judge reading whole proofs (Appendix~\ref{app:one-goal}).
 
 \begin{figure*}[t]
   \centering
@@ -265,7 +268,7 @@ as one step and as its inner steps) counted once, and proofs of 8 or more tactic
 threshold of the Mathlib sample (Figure~\ref{fig:projects-like}). The matched
 ratio is 0.83 to 0.93 in the research projects against 0.90 [0.87, 0.92] in
 the 7{,}578 Mathlib proofs under the same rule, comparable to Mathlib, with its whole interval below 1 in every
-project but sphere packing, the smallest. Research proofs differ in how many areas they touch, not in how
+project but sphere packing. Research proofs differ in how many areas they touch, not in how
 long they stay: 67\% to 80\% of human-written research proofs and 48\% to
 55\% of AI-written ones switch at least once, against 36\% in Mathlib, and a
 project switches in more proofs than Mathlib in 23 of 24 length bins.

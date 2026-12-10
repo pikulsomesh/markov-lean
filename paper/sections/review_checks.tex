@@ -134,10 +134,13 @@ the steps shuffled minus that of labels made in order is $-0.028$ [$-0.068$,
 0.013] for the consensus, $+0.000$ [$-0.061$, 0.065] for Sonnet and $+0.090$
 [0.011, 0.175] for Haiku. Against a fresh in-order run instead of the production labels, the consensus difference is
 $+0.023$ [$-0.037$, 0.110].
-% DRAFT: conclusion made consistent with Section 4.2 and the Limitations.
+% DRAFT: reading of the control corrected: the production-label comparison excludes a shift as large as the order effect.
 Haiku's labels are partly shaped by the order in
-which it reads the steps. For the consensus the intervals hold both 0 and a shift as large as the order effect
-itself, so this control neither shows nor rules out that the judges' context makes the order effect.
+which it reads the steps. If the judges' context made the order effect, shuffling would move the consensus ratio
+toward 1, a shift of about $+0.10$. The comparison with the production labels excludes a shift that large; the
+comparison with the fresh in-order run does not, and the 0.05 between the two comparisons is the judges' own
+run-to-run variation. This control therefore argues against, but does not rule out, a context-made order effect;
+Appendix~\ref{app:one-goal} removes the context altogether.
 
 \subsection{Is coherence made by the judge's context?}
 \label{app:context-free}
@@ -222,6 +225,32 @@ area against the pair's goal distance, for adjacent (lag 1) and far
 (lag $\geq 3$) pairs.}
 \label{fig:context-free}
 \end{figure*}
+
+% DRAFT: new subsection, one goal per call (results/one_goal, PR 132; numbers/one-goal.tex).
+\subsection{One goal per call}
+\label{app:one-goal}
+The judges read a whole proof in one call, so a judge can give neighbouring steps one area because it reads them
+together. To remove that context, one judge from another model family (\resOGModel{}, the Step judge of
+Appendix~\ref{app:judge-families}) labelled \resOGProofs{} sampled Mathlib proofs twice: once as in production,
+the whole proof in one call, and once with one goal per call, showing the theorem statement and that goal only.
+On the \resOGSteps{} steps of \resOGProofsUsed{} proofs labelled in both conditions the two agree on
+\resOGAgreeBatchedVsOneGoal\% of steps ($\kappa = \resOGKappaBatchedVsOneGoal$).
+
+With the matching of the main analysis (cells on all three similarity measures), the whole-proof labels give
+$\rho_{\mathrm{wp}} = \resOGRhoAllBatched$ [\resOGRhoAllBatchedLo, \resOGRhoAllBatchedHi] and the one-goal
+labels $\rho_{\mathrm{wp}} = \resOGRhoAllOneGoal$ [\resOGRhoAllOneGoalLo, \resOGRhoAllOneGoalHi]; their ratio is
+\resOGRatioAllBatchedOverOneGoal{} [\resOGRatioAllBatchedOverOneGoalLo, \resOGRatioAllBatchedOverOneGoalHi].
+On the \resOGStepsCons{} steps that also carry a Claude consensus label (\resOGProofsUsedCons{} proofs), the
+consensus gives \resOGRhoAllConsensusCons{} [\resOGRhoAllConsensusConsLo, \resOGRhoAllConsensusConsHi], the Step
+whole-proof labels \resOGRhoAllBatchedCons{} [\resOGRhoAllBatchedConsLo, \resOGRhoAllBatchedConsHi] and the Step
+one-goal labels \resOGRhoAllOneGoalCons{} [\resOGRhoAllOneGoalConsLo, \resOGRhoAllOneGoalConsHi].
+
+Reading one goal at a time thus weakens the order effect, and its interval holds no effect at all, while the
+whole-proof labels of the same judge keep one. The sample is small: the ratio of the two conditions holds both
+1 and the full gap. One goal per call also makes the errors of different steps independent, so this run
+speaks to the persistent-error explanation of Appendix~\ref{app:order_sim} as well. The judge still sees the
+theorem statement, and with it the theorem's name; a run with both hidden, and with the Claude judges, is not
+part of this version.
 
 \subsection{Bridge lemmas and premise retrieval}
 \label{app:bridge}

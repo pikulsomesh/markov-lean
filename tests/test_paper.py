@@ -288,7 +288,12 @@ def test_paper_text_uses_only_known_macros_and_tables():
         text = tex.read_text()
         used |= set(re.findall(r"\\(res[A-Z]\w*)", text))
         tables |= set(re.findall(r"\\resultstable\{(\w+)\}", text))
-    assert used and used <= set(P.MACROS), used - set(P.MACROS)
+    # Macros the ingest workflow writes to paper/numbers/*.tex are known too.
+    ingested = set()
+    for tex in (REPO / "paper" / "numbers").glob("*.tex"):
+        ingested |= set(re.findall(r"\\newcommand\{\\(res[A-Z]\w*)\}", tex.read_text()))
+    known = set(P.MACROS) | ingested
+    assert used and used <= known, used - known
     # table_data and table_areas are set by hand in the paper while their robustness inputs are missing,
     # so the paper may use a subset of the generated tables.
     assert tables and tables <= set(P.TABLES), tables - set(P.TABLES)
