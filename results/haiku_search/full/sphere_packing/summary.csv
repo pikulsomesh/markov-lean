@@ -1,0 +1,595 @@
+proof_id,theorem,source,split,solved,stop_reason,n_tactics,expansions,nodes,elapsed,proof,arm,file_path,ref_length,api_calls,cache_hits,usd_total
+sphere_packing:Submodule.mem_E8'',Submodule.mem_E8'',sphere_packing,research,False,budget,0,64,89,168.531,,lm,SpherePacking/Basic/E8.lean,6,64,0,0.0187
+sphere_packing:Submodule.mem_E8'',Submodule.mem_E8'',sphere_packing,research,False,budget,0,64,86,17.581,,classifier_l0.3,SpherePacking/Basic/E8.lean,6,2,62,0.019200000000000002
+sphere_packing:E8Matrix_row_mem_E8,E8Matrix_row_mem_E8,sphere_packing,research,False,exhausted,0,57,57,174.481,,lm,SpherePacking/Basic/E8.lean,3,57,0,0.0407
+sphere_packing:E8Matrix_row_mem_E8,E8Matrix_row_mem_E8,sphere_packing,research,False,exhausted,0,57,57,57.426,,classifier_l0.3,SpherePacking/Basic/E8.lean,3,6,51,0.042
+sphere_packing:E8_integral,E8_integral,sphere_packing,research,False,budget,0,64,157,185.366,,lm,SpherePacking/Basic/E8.lean,2,64,0,0.058
+sphere_packing:E8_integral,E8_integral,sphere_packing,research,False,budget,0,64,156,77.842,,classifier_l0.3,SpherePacking/Basic/E8.lean,2,11,53,0.061500000000000006
+sphere_packing:E8_integral_self,E8_integral_self,sphere_packing,research,False,budget,0,64,121,153.354,,lm,SpherePacking/Basic/E8.lean,7,64,0,0.0785
+sphere_packing:E8_integral_self,E8_integral_self,sphere_packing,research,False,budget,0,64,123,17.864,,classifier_l0.3,SpherePacking/Basic/E8.lean,7,5,59,0.0799
+sphere_packing:span_E8Matrix_eq_E8Lattice,span_E8Matrix_eq_E8Lattice,sphere_packing,research,False,budget,0,64,95,204.706,,lm,SpherePacking/Basic/E8.lean,2,64,0,0.1087
+sphere_packing:span_E8Matrix_eq_E8Lattice,span_E8Matrix_eq_E8Lattice,sphere_packing,research,False,budget,0,64,95,66.07,,classifier_l0.3,SpherePacking/Basic/E8.lean,2,3,61,0.1107
+sphere_packing:E8Basis_apply_norm,E8Basis_apply_norm,sphere_packing,research,True,solved,2,3,4,19.453,"lemma E8Basis_apply_norm : ∀ i : Fin 8, ‖WithLp.toLp 2 (E8Basis ℝ i)‖ ≤ 2 := by
+  (
+    intro i
+    rw [EuclideanSpace.norm_eq]
+    apply Real.sqrt_le_iff.mpr
+    fin_cases i <;> simp [E8Basis, Fin.sum_univ_eight] <;> norm_num)
+  all_goals (unfold E8Matrix; simp [Fin.sum_univ_eight]; norm_num)
+",lm,SpherePacking/Basic/E8.lean,4,3,0,0.1119
+sphere_packing:E8Basis_apply_norm,E8Basis_apply_norm,sphere_packing,research,True,solved,2,3,4,3.213,"lemma E8Basis_apply_norm : ∀ i : Fin 8, ‖WithLp.toLp 2 (E8Basis ℝ i)‖ ≤ 2 := by
+  (
+    intro i
+    rw [EuclideanSpace.norm_eq]
+    apply Real.sqrt_le_iff.mpr
+    fin_cases i <;> simp [E8Basis, Fin.sum_univ_eight] <;> norm_num)
+  all_goals (unfold E8Matrix; simp [Fin.sum_univ_eight]; norm_num)
+",classifier_l0.3,SpherePacking/Basic/E8.lean,4,0,3,0.1119
+sphere_packing:E8Basis_volume,E8Basis_volume,sphere_packing,research,False,wall_time,0,31,42,401.617,,lm,SpherePacking/Basic/E8.lean,2,31,0,0.1217
+sphere_packing:E8Basis_volume,E8Basis_volume,sphere_packing,research,False,wall_time,0,19,30,400.168,,classifier_l0.3,SpherePacking/Basic/E8.lean,2,1,18,0.122
+sphere_packing:preimage_fundamentalDomain_E8_ℤBasis,preimage_fundamentalDomain_E8_ℤBasis,sphere_packing,research,False,budget,0,64,77,185.881,,lm,SpherePacking/Basic/E8.lean,4,64,0,0.1394
+sphere_packing:preimage_fundamentalDomain_E8_ℤBasis,preimage_fundamentalDomain_E8_ℤBasis,sphere_packing,research,False,budget,0,64,79,65.587,,classifier_l0.3,SpherePacking/Basic/E8.lean,4,2,62,0.14020000000000002
+sphere_packing:PeriodicSpherePacking.orbitRel_fract,PeriodicSpherePacking.orbitRel_fract,sphere_packing,research,True,solved,7,53,72,176.397,"theorem PeriodicSpherePacking.orbitRel_fract
+    {ι : Type*} [Fintype ι] (b : Basis ι ℤ S.lattice) (a : S.centers) :
+    (S.addAction.orbitRel).r ⟨fract (b.ofZLatticeBasis ℝ _) a, S.fract_centers _ _⟩ a := by
+  rw [AddAction.orbitRel_apply]
+  refine ⟨⟨-∑ i, ⌊(b.ofZLatticeBasis ℝ S.lattice).repr (a : EuclideanSpace ℝ (Fin d)) i⌋ • b.ofZLatticeBasis ℝ S.lattice i, ?_⟩, ?_⟩
+  refine Submodule.neg_mem _ (Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (by simp))
+  (
+    apply Subtype.ext
+    simp only [vadd_eq_add, fract]
+    rw [sub_eq_add_neg, add_comm])
+  simp only [vadd_eq_add, AddSubgroup.coe_add, Subtype.coe_mk, floor, fract, sub_eq_add_neg, add_comm]
+  simp only [vadd_eq_add, AddSubgroup.coe_add, Subtype.coe_mk, Basis.restrictScalars_apply, Submodule.coe_sum, Submodule.coe_smul, Int.cast_smul_eq_zsmul, Finset.sum_neg_distrib, add_comm, sub_eq_add_neg]
+  (
+    show (-∑ i, ⌊((Basis.ofZLatticeBasis ℝ S.lattice b).repr ↑a) i⌋ • (Basis.ofZLatticeBasis ℝ S.lattice b) i) + (a : EuclideanSpace ℝ (Fin d)) = _
+    rw [add_comm])
+",lm,SpherePacking/Basic/PeriodicPacking.lean,5,53,0,0.1575
+sphere_packing:PeriodicSpherePacking.orbitRel_fract,PeriodicSpherePacking.orbitRel_fract,sphere_packing,research,True,solved,7,53,72,43.792,"theorem PeriodicSpherePacking.orbitRel_fract
+    {ι : Type*} [Fintype ι] (b : Basis ι ℤ S.lattice) (a : S.centers) :
+    (S.addAction.orbitRel).r ⟨fract (b.ofZLatticeBasis ℝ _) a, S.fract_centers _ _⟩ a := by
+  rw [AddAction.orbitRel_apply]
+  refine ⟨⟨-∑ i, ⌊(b.ofZLatticeBasis ℝ S.lattice).repr (a : EuclideanSpace ℝ (Fin d)) i⌋ • b.ofZLatticeBasis ℝ S.lattice i, ?_⟩, ?_⟩
+  refine Submodule.neg_mem _ (Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (by simp))
+  (
+    apply Subtype.ext
+    simp only [vadd_eq_add, fract]
+    rw [sub_eq_add_neg, add_comm])
+  simp only [vadd_eq_add, AddSubgroup.coe_add, Subtype.coe_mk, floor, fract, sub_eq_add_neg, add_comm]
+  simp only [vadd_eq_add, AddSubgroup.coe_add, Subtype.coe_mk, Basis.restrictScalars_apply, Submodule.coe_sum, Submodule.coe_smul, Int.cast_smul_eq_zsmul, Finset.sum_neg_distrib, add_comm, sub_eq_add_neg]
+  (
+    show (-∑ i, ⌊((Basis.ofZLatticeBasis ℝ S.lattice b).repr ↑a) i⌋ • (Basis.ofZLatticeBasis ℝ S.lattice b) i) + (a : EuclideanSpace ℝ (Fin d)) = _
+    rw [add_comm])
+",classifier_l0.3,SpherePacking/Basic/PeriodicPacking.lean,5,2,51,0.1585
+sphere_packing:PeriodicSpherePacking.card_centers_inter_isFundamentalDomain,PeriodicSpherePacking.card_centers_inter_isFundamentalDomain,sphere_packing,research,False,exhausted,0,15,15,42.565,,lm,SpherePacking/Basic/PeriodicPacking.lean,3,15,0,0.1633
+sphere_packing:PeriodicSpherePacking.card_centers_inter_isFundamentalDomain,PeriodicSpherePacking.card_centers_inter_isFundamentalDomain,sphere_packing,research,False,exhausted,0,15,15,2.038,,classifier_l0.3,SpherePacking/Basic/PeriodicPacking.lean,3,0,15,0.1633
+sphere_packing:PeriodicSpherePacking.numReps_eq_numReps',PeriodicSpherePacking.numReps_eq_numReps',sphere_packing,research,False,exhausted,0,2,2,10.065,,lm,SpherePacking/Basic/PeriodicPacking.lean,4,2,0,0.1638
+sphere_packing:PeriodicSpherePacking.numReps_eq_numReps',PeriodicSpherePacking.numReps_eq_numReps',sphere_packing,research,False,exhausted,0,2,2,1.23,,classifier_l0.3,SpherePacking/Basic/PeriodicPacking.lean,4,0,2,0.1638
+sphere_packing:aux,aux,sphere_packing,research,False,exhausted,0,1,1,10.059,,lm,SpherePacking/Basic/PeriodicPacking.lean,6,1,0,0.1645
+sphere_packing:aux,aux,sphere_packing,research,False,exhausted,0,1,1,0.329,,classifier_l0.3,SpherePacking/Basic/PeriodicPacking.lean,6,0,1,0.1645
+sphere_packing:aux',aux',sphere_packing,research,False,exhausted,0,1,1,10.537,,lm,SpherePacking/Basic/PeriodicPacking.lean,7,1,0,0.1652
+sphere_packing:aux',aux',sphere_packing,research,False,exhausted,0,1,1,0.327,,classifier_l0.3,SpherePacking/Basic/PeriodicPacking.lean,7,0,1,0.1652
+sphere_packing:hD_isAddFundamentalDomain,hD_isAddFundamentalDomain,sphere_packing,research,False,"statement error: statement does not elaborate: unsolved goals
+d : ℕ
+S : PeriodicSpherePacking d
+D : Set (EuclideanSpace ℝ (Fin d))
+hD_unique_covers : ∀ (x : EuclideanSpace ℝ (Fin d)), ∃! g, g +ᵥ x ∈ D
+hD_measurable : MeasurableSet D
+⊢ Pairwise (Function.onFun (AEDisjoint volume) fun g => g +ᵥ D) | unexpected token 'sorry'; expected command",0,0,0,13.271,,lm,SpherePacking/Basic/PeriodicPacking.lean,6,0,0,0.1652
+sphere_packing:hD_isAddFundamentalDomain,hD_isAddFundamentalDomain,sphere_packing,research,False,"statement error: statement does not elaborate: unsolved goals
+d : ℕ
+S : PeriodicSpherePacking d
+D : Set (EuclideanSpace ℝ (Fin d))
+hD_unique_covers : ∀ (x : EuclideanSpace ℝ (Fin d)), ∃! g, g +ᵥ x ∈ D
+hD_measurable : MeasurableSet D
+⊢ Pairwise (Function.onFun (AEDisjoint volume) fun g => g +ᵥ D) | unexpected token 'sorry'; expected command",0,0,0,6.179,,classifier_l0.3,SpherePacking/Basic/PeriodicPacking.lean,6,0,0,0.1652
+sphere_packing:aux_big_le,aux_big_le,sphere_packing,research,False,"statement error: statement does not elaborate: unexpected end of input; expected ':=' | unsolved goals
+d : ℕ
+S : PeriodicSpherePacking d
+ι : Type u_2
+inst✝ : Finite ι
+b : Basis ι ℤ ↥S.lattice
+L R : ℝ
+hL : ∀ x ∈ fundamentalDomain (Basis.ofZLatticeBasis ℝ S.lattice b), ‖x‖ ≤ L
+hd : 0 < d
+⊢ ↑(S.centers ∩ ball 0 (R + S.separation / 2)).encard * volume (ball 0 (S.separation / 2)) / volume (ball 0 R) ≤
+    S.numReps • ↑(↑S.lattice ∩ ball 0 (R + S.separation / 2 + L)).encard * volume (ball 0 (S.separation / 2)) /
+      volume (ball 0 R)",0,0,0,8.121,,lm,SpherePacking/Basic/PeriodicPacking.lean,6,0,0,0.1652
+sphere_packing:aux_big_le,aux_big_le,sphere_packing,research,False,"statement error: statement does not elaborate: unexpected end of input; expected ':=' | unsolved goals
+d : ℕ
+S : PeriodicSpherePacking d
+ι : Type u_2
+inst✝ : Finite ι
+b : Basis ι ℤ ↥S.lattice
+L R : ℝ
+hL : ∀ x ∈ fundamentalDomain (Basis.ofZLatticeBasis ℝ S.lattice b), ‖x‖ ≤ L
+hd : 0 < d
+⊢ ↑(S.centers ∩ ball 0 (R + S.separation / 2)).encard * volume (ball 0 (S.separation / 2)) / volume (ball 0 R) ≤
+    S.numReps • ↑(↑S.lattice ∩ ball 0 (R + S.separation / 2 + L)).encard * volume (ball 0 (S.separation / 2)) /
+      volume (ball 0 R)",0,0,0,8.19,,classifier_l0.3,SpherePacking/Basic/PeriodicPacking.lean,6,0,0,0.1652
+sphere_packing:aux_big_ge,aux_big_ge,sphere_packing,research,False,"statement error: statement does not elaborate: unexpected end of input; expected ':=' | unsolved goals
+d : ℕ
+S : PeriodicSpherePacking d
+ι : Type u_2
+inst✝ : Finite ι
+b : Basis ι ℤ ↥S.lattice
+L R : ℝ
+hL : ∀ x ∈ fundamentalDomain (Basis.ofZLatticeBasis ℝ S.lattice b), ‖x‖ ≤ L
+hd : 0 < d
+⊢ ↑(S.centers ∩ ball 0 (R - S.separation / 2)).encard * volume (ball 0 (S.separation / 2)) / volume (ball 0 R) ≥
+    S.numReps • ↑(↑S.lattice ∩ ball 0 (R - S.separation / 2 - L)).encard * volume (ball 0 (S.separation / 2)) /
+      volume (ball 0 R)",0,0,0,8.818,,lm,SpherePacking/Basic/PeriodicPacking.lean,7,0,0,0.1652
+sphere_packing:aux_big_ge,aux_big_ge,sphere_packing,research,False,"statement error: statement does not elaborate: unexpected end of input; expected ':=' | unsolved goals
+d : ℕ
+S : PeriodicSpherePacking d
+ι : Type u_2
+inst✝ : Finite ι
+b : Basis ι ℤ ↥S.lattice
+L R : ℝ
+hL : ∀ x ∈ fundamentalDomain (Basis.ofZLatticeBasis ℝ S.lattice b), ‖x‖ ≤ L
+hd : 0 < d
+⊢ ↑(S.centers ∩ ball 0 (R - S.separation / 2)).encard * volume (ball 0 (S.separation / 2)) / volume (ball 0 R) ≥
+    S.numReps • ↑(↑S.lattice ∩ ball 0 (R - S.separation / 2 - L)).encard * volume (ball 0 (S.separation / 2)) /
+      volume (ball 0 R)",0,0,0,8.555,,classifier_l0.3,SpherePacking/Basic/PeriodicPacking.lean,7,0,0,0.1652
+sphere_packing:volume_ball_ratio_tendsto_nhds_one',volume_ball_ratio_tendsto_nhds_one',sphere_packing,research,False,exhausted,0,1,1,13.157,,lm,SpherePacking/Basic/PeriodicPacking.lean,7,1,0,0.16570000000000001
+sphere_packing:volume_ball_ratio_tendsto_nhds_one',volume_ball_ratio_tendsto_nhds_one',sphere_packing,research,False,exhausted,0,1,1,9.64,,classifier_l0.3,SpherePacking/Basic/PeriodicPacking.lean,7,0,1,0.16570000000000001
+sphere_packing:SpherePacking.density_of_centers_empty,SpherePacking.density_of_centers_empty,sphere_packing,research,True,solved,2,2,3,16.595,"theorem SpherePacking.density_of_centers_empty (S : SpherePacking d) (hd : 0 < d)
+  [instEmpty : IsEmpty S.centers] : S.density = 0 := by
+  simp [SpherePacking.density]
+  (
+    have h : S.finiteDensity = fun _ => 0 := by funext r; simp [SpherePacking.finiteDensity]
+    rw [h]
+    simp)
+",lm,SpherePacking/Basic/PeriodicPacking.lean,7,2,0,0.1663
+sphere_packing:SpherePacking.density_of_centers_empty,SpherePacking.density_of_centers_empty,sphere_packing,research,True,solved,2,2,3,11.473,"theorem SpherePacking.density_of_centers_empty (S : SpherePacking d) (hd : 0 < d)
+  [instEmpty : IsEmpty S.centers] : S.density = 0 := by
+  simp [SpherePacking.density]
+  (
+    have h : S.finiteDensity = fun _ => 0 := by funext r; simp [SpherePacking.finiteDensity]
+    rw [h]
+    simp)
+",classifier_l0.3,SpherePacking/Basic/PeriodicPacking.lean,7,0,2,0.1663
+sphere_packing:scale_lattice_discrete,scale_lattice_discrete,sphere_packing,research,False,exhausted,0,1,1,5.282,,lm,SpherePacking/Basic/SpherePacking.lean,3,1,0,0.1666
+sphere_packing:scale_lattice_discrete,scale_lattice_discrete,sphere_packing,research,False,exhausted,0,1,1,0.156,,classifier_l0.3,SpherePacking/Basic/SpherePacking.lean,3,0,1,0.1666
+sphere_packing:SpherePacking.finiteDensity_le_one,SpherePacking.finiteDensity_le_one,sphere_packing,research,True,solved,2,2,5,6.497,"lemma finiteDensity_le_one {d : ℕ} (S : SpherePacking d) (R : ℝ) : S.finiteDensity R ≤ 1 := by
+  unfold finiteDensity
+  (
+    have h := measure_mono (μ := volume) (Set.inter_subset_right : S.balls ∩ ball 0 R ⊆ ball 0 R)
+    exact ENNReal.div_le_of_le_mul (by simpa using h))
+",lm,SpherePacking/Basic/SpherePacking.lean,4,2,0,0.167
+sphere_packing:SpherePacking.finiteDensity_le_one,SpherePacking.finiteDensity_le_one,sphere_packing,research,True,solved,2,2,5,0.682,"lemma finiteDensity_le_one {d : ℕ} (S : SpherePacking d) (R : ℝ) : S.finiteDensity R ≤ 1 := by
+  unfold finiteDensity
+  (
+    have h := measure_mono (μ := volume) (Set.inter_subset_right : S.balls ∩ ball 0 R ⊆ ball 0 R)
+    exact ENNReal.div_le_of_le_mul (by simpa using h))
+",classifier_l0.3,SpherePacking/Basic/SpherePacking.lean,4,0,2,0.167
+sphere_packing:SpherePacking.scale_finiteDensity,SpherePacking.scale_finiteDensity,sphere_packing,research,False,budget,0,64,84,221.58,,lm,SpherePacking/Basic/SpherePacking.lean,8,64,0,0.1872
+sphere_packing:SpherePacking.scale_finiteDensity,SpherePacking.scale_finiteDensity,sphere_packing,research,False,budget,0,64,77,66.513,,classifier_l0.3,SpherePacking/Basic/SpherePacking.lean,8,3,61,0.1883
+sphere_packing:SpherePacking.volume_iUnion_balls_eq_tsum,SpherePacking.volume_iUnion_balls_eq_tsum,sphere_packing,research,False,exhausted,0,1,1,4.984,,lm,SpherePacking/Basic/SpherePacking.lean,5,1,0,0.18860000000000002
+sphere_packing:SpherePacking.volume_iUnion_balls_eq_tsum,SpherePacking.volume_iUnion_balls_eq_tsum,sphere_packing,research,False,exhausted,0,1,1,0.457,,classifier_l0.3,SpherePacking/Basic/SpherePacking.lean,5,0,1,0.18860000000000002
+sphere_packing:f_nonneg_at_zero,f_nonneg_at_zero,sphere_packing,research,False,exhausted,0,1,1,13.665,,lm,SpherePacking/CohnElkies/LPBound.lean,5,1,0,0.1888
+sphere_packing:f_nonneg_at_zero,f_nonneg_at_zero,sphere_packing,research,False,exhausted,0,1,1,5.809,,classifier_l0.3,SpherePacking/CohnElkies/LPBound.lean,5,0,1,0.1888
+sphere_packing:calc_steps',calc_steps',sphere_packing,research,False,exhausted,0,21,21,175.628,,lm,SpherePacking/CohnElkies/LPBound.lean,8,21,0,0.1971
+sphere_packing:calc_steps',calc_steps',sphere_packing,research,False,exhausted,0,21,21,120.291,,classifier_l0.3,SpherePacking/CohnElkies/LPBound.lean,8,0,21,0.1971
+sphere_packing:SchwartzMap.integral_zero_iff_zero_of_nonneg,SchwartzMap.integral_zero_iff_zero_of_nonneg,sphere_packing,research,False,exhausted,0,1,1,8.794,,lm,SpherePacking/CohnElkies/Prereqs.lean,2,1,0,0.1976
+sphere_packing:SchwartzMap.integral_zero_iff_zero_of_nonneg,SchwartzMap.integral_zero_iff_zero_of_nonneg,sphere_packing,research,False,exhausted,0,1,1,0.842,,classifier_l0.3,SpherePacking/CohnElkies/Prereqs.lean,2,0,1,0.1976
+sphere_packing:ENat.tsum_const,ENat.tsum_const,sphere_packing,research,False,exhausted,0,1,1,3.58,,lm,SpherePacking/ForMathlib/ENat.lean,7,1,0,0.1978
+sphere_packing:ENat.tsum_const,ENat.tsum_const,sphere_packing,research,False,exhausted,0,1,1,0.321,,classifier_l0.3,SpherePacking/ForMathlib/ENat.lean,7,0,1,0.1978
+sphere_packing:ENat.tsum_eq_top_of_support_infinite,ENat.tsum_eq_top_of_support_infinite,sphere_packing,research,False,exhausted,0,1,1,4.448,,lm,SpherePacking/ForMathlib/Encard.lean,6,1,0,0.198
+sphere_packing:ENat.tsum_eq_top_of_support_infinite,ENat.tsum_eq_top_of_support_infinite,sphere_packing,research,False,exhausted,0,1,1,0.093,,classifier_l0.3,SpherePacking/ForMathlib/Encard.lean,6,0,1,0.198
+sphere_packing:hasFourierSeries_iff_has2PiFourierSeries,hasFourierSeries_iff_has2PiFourierSeries,sphere_packing,research,False,budget,0,64,98,172.92,,lm,SpherePacking/ForMathlib/Fourier.lean,5,64,0,0.215
+sphere_packing:hasFourierSeries_iff_has2PiFourierSeries,hasFourierSeries_iff_has2PiFourierSeries,sphere_packing,research,False,budget,0,64,96,38.338,,classifier_l0.3,SpherePacking/ForMathlib/Fourier.lean,5,3,61,0.2159
+sphere_packing:DecayingMap.Summable.subset,DecayingMap.Summable.subset,sphere_packing,research,True,solved,1,1,2,5.524,"lemma Summable.subset {α β : Type*}
+    [AddCommGroup β] [UniformSpace β] [IsUniformAddGroup β] [CompleteSpace β]
+    (f : α → β)
+    {X X' : Set α}
+    (hX : Summable (fun x : X => f x)) (hX' : X' ⊆ X) :
+    Summable (fun x : X' => f x) := by
+  exact (Summable.comp_injective hX (Set.inclusion_injective hX') ).congr (fun x => rfl)
+",lm,SpherePacking/ForMathlib/InvPowSummability.lean,5,1,0,0.21610000000000001
+sphere_packing:DecayingMap.Summable.subset,DecayingMap.Summable.subset,sphere_packing,research,True,solved,1,1,2,1.385,"lemma Summable.subset {α β : Type*}
+    [AddCommGroup β] [UniformSpace β] [IsUniformAddGroup β] [CompleteSpace β]
+    (f : α → β)
+    {X X' : Set α}
+    (hX : Summable (fun x : X => f x)) (hX' : X' ⊆ X) :
+    Summable (fun x : X' => f x) := by
+  exact (Summable.comp_injective hX (Set.inclusion_injective hX') ).congr (fun x => rfl)
+",classifier_l0.3,SpherePacking/ForMathlib/InvPowSummability.lean,5,0,1,0.21610000000000001
+sphere_packing:Summable_Inverse_Powers_of_Finite_Orbits,Summable_Inverse_Powers_of_Finite_Orbits,sphere_packing,research,False,exhausted,0,32,32,171.496,,lm,SpherePacking/ForMathlib/InvPowSummability.lean,3,32,0,0.2273
+sphere_packing:Summable_Inverse_Powers_of_Finite_Orbits,Summable_Inverse_Powers_of_Finite_Orbits,sphere_packing,research,False,exhausted,0,32,32,88.635,,classifier_l0.3,SpherePacking/ForMathlib/InvPowSummability.lean,3,0,32,0.2273
+sphere_packing:ModularForm.slash_neg',ModularForm.slash_neg',sphere_packing,research,False,exhausted,0,1,1,4.083,,lm,SpherePacking/ForMathlib/SlashActions.lean,3,1,0,0.2275
+sphere_packing:ModularForm.slash_neg',ModularForm.slash_neg',sphere_packing,research,False,exhausted,0,1,1,0.074,,classifier_l0.3,SpherePacking/ForMathlib/SlashActions.lean,3,0,1,0.2275
+sphere_packing:hasProd_le_nonneg,hasProd_le_nonneg,sphere_packing,research,False,exhausted,0,1,1,3.802,,lm,SpherePacking/ForMathlib/tprod.lean,2,1,0,0.2277
+sphere_packing:hasProd_le_nonneg,hasProd_le_nonneg,sphere_packing,research,False,exhausted,0,1,1,0.041,,classifier_l0.3,SpherePacking/ForMathlib/tprod.lean,2,0,1,0.2277
+sphere_packing:MagicFunction.Parametrisations.im_z₁'_pos,MagicFunction.Parametrisations.im_z₁'_pos,sphere_packing,research,False,exhausted,0,1,1,4.37,,lm,SpherePacking/MagicFunction/IntegralParametrisations.lean,3,1,0,0.228
+sphere_packing:MagicFunction.Parametrisations.im_z₁'_pos,MagicFunction.Parametrisations.im_z₁'_pos,sphere_packing,research,False,exhausted,0,1,1,0.112,,classifier_l0.3,SpherePacking/MagicFunction/IntegralParametrisations.lean,3,0,1,0.228
+sphere_packing:MagicFunction.Parametrisations.im_z₃'_pos,MagicFunction.Parametrisations.im_z₃'_pos,sphere_packing,research,False,exhausted,0,1,1,2.676,,lm,SpherePacking/MagicFunction/IntegralParametrisations.lean,2,1,0,0.2283
+sphere_packing:MagicFunction.Parametrisations.im_z₃'_pos,MagicFunction.Parametrisations.im_z₃'_pos,sphere_packing,research,False,exhausted,0,1,1,0.146,,classifier_l0.3,SpherePacking/MagicFunction/IntegralParametrisations.lean,2,0,1,0.2283
+sphere_packing:MagicFunction.Parametrisations.im_z₆'_pos,MagicFunction.Parametrisations.im_z₆'_pos,sphere_packing,research,False,exhausted,0,1,1,3.083,,lm,SpherePacking/MagicFunction/IntegralParametrisations.lean,3,1,0,0.2286
+sphere_packing:MagicFunction.Parametrisations.im_z₆'_pos,MagicFunction.Parametrisations.im_z₆'_pos,sphere_packing,research,False,exhausted,0,1,1,0.147,,classifier_l0.3,SpherePacking/MagicFunction/IntegralParametrisations.lean,3,0,1,0.2286
+sphere_packing:MagicFunction.PolyFourierCoeffBound.hpoly',MagicFunction.PolyFourierCoeffBound.hpoly',sphere_packing,research,False,exhausted,0,1,1,5.619,,lm,SpherePacking/MagicFunction/PolyFourierCoeffBound.lean,7,1,0,0.2291
+sphere_packing:MagicFunction.PolyFourierCoeffBound.hpoly',MagicFunction.PolyFourierCoeffBound.hpoly',sphere_packing,research,False,exhausted,0,1,1,0.132,,classifier_l0.3,SpherePacking/MagicFunction/PolyFourierCoeffBound.lean,7,0,1,0.2291
+sphere_packing:MagicFunction.PolyFourierCoeffBound.aux_3,MagicFunction.PolyFourierCoeffBound.aux_3,sphere_packing,research,False,exhausted,0,7,7,17.87,,lm,SpherePacking/MagicFunction/PolyFourierCoeffBound.lean,5,7,0,0.2311
+sphere_packing:MagicFunction.PolyFourierCoeffBound.aux_3,MagicFunction.PolyFourierCoeffBound.aux_3,sphere_packing,research,False,exhausted,0,7,7,1.4849999999999999,,classifier_l0.3,SpherePacking/MagicFunction/PolyFourierCoeffBound.lean,5,0,7,0.2311
+sphere_packing:MagicFunction.PolyFourierCoeffBound.aux_7,MagicFunction.PolyFourierCoeffBound.aux_7,sphere_packing,research,True,solved,1,1,2,4.32,"lemma aux_7 (a : ℤ) :
+    norm (cexp (↑π * I * a * z)) ≤ rexp (-π * a * z.im) := by
+  (
+    simp only [Complex.norm_exp, Complex.mul_re, Complex.mul_im, Complex.re_ofReal_mul, Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im, Complex.intCast_re, Complex.intCast_im, UpperHalfPlane.coe_re, UpperHalfPlane.coe_im, Complex.exp_re]
+    ring_nf
+    exact le_refl _)
+",lm,SpherePacking/MagicFunction/PolyFourierCoeffBound.lean,3,1,0,0.2315
+sphere_packing:MagicFunction.PolyFourierCoeffBound.aux_7,MagicFunction.PolyFourierCoeffBound.aux_7,sphere_packing,research,True,solved,1,1,2,0.111,"lemma aux_7 (a : ℤ) :
+    norm (cexp (↑π * I * a * z)) ≤ rexp (-π * a * z.im) := by
+  (
+    simp only [Complex.norm_exp, Complex.mul_re, Complex.mul_im, Complex.re_ofReal_mul, Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im, Complex.intCast_re, Complex.intCast_im, UpperHalfPlane.coe_re, UpperHalfPlane.coe_im, Complex.exp_re]
+    ring_nf
+    exact le_refl _)
+",classifier_l0.3,SpherePacking/MagicFunction/PolyFourierCoeffBound.lean,3,0,1,0.2315
+sphere_packing:MagicFunction.PolyFourierCoeffBound.aux_misc,MagicFunction.PolyFourierCoeffBound.aux_misc,sphere_packing,research,True,solved,2,3,5,6.679,"lemma aux_misc (x : ℍ) : norm (cexp (I * x)) ≤ rexp (x.im) := by
+  simp [Complex.norm_exp, Complex.mul_re, Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im]
+  exact x.im_pos.le
+",lm,SpherePacking/MagicFunction/PolyFourierCoeffBound.lean,3,3,0,0.2323
+sphere_packing:MagicFunction.PolyFourierCoeffBound.aux_misc,MagicFunction.PolyFourierCoeffBound.aux_misc,sphere_packing,research,True,solved,2,3,5,0.16,"lemma aux_misc (x : ℍ) : norm (cexp (I * x)) ≤ rexp (x.im) := by
+  simp [Complex.norm_exp, Complex.mul_re, Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im]
+  exact x.im_pos.le
+",classifier_l0.3,SpherePacking/MagicFunction/PolyFourierCoeffBound.lean,3,0,3,0.2323
+sphere_packing:MagicFunction.PolyFourierCoeffBound.step_9,MagicFunction.PolyFourierCoeffBound.step_9,sphere_packing,research,False,exhausted,0,10,10,35.969,,lm,SpherePacking/MagicFunction/PolyFourierCoeffBound.lean,5,10,0,0.2369
+sphere_packing:MagicFunction.PolyFourierCoeffBound.step_9,MagicFunction.PolyFourierCoeffBound.step_9,sphere_packing,research,False,exhausted,0,10,10,4.226,,classifier_l0.3,SpherePacking/MagicFunction/PolyFourierCoeffBound.lean,5,0,10,0.2369
+sphere_packing:MagicFunction.a.RadialFunctions.I₅'_eq',MagicFunction.a.RadialFunctions.I₅'_eq',sphere_packing,research,True,solved,8,38,91,112.297,"lemma I₅'_eq' (r : ℝ) : I₅' r = 2 * I * ∫ t in (0 : ℝ)..1,
+    φ₀'' (-1 / (I * t))
+    * t ^ 2
+    * cexp (-π * r * t) := by
+  unfold I₅'
+  simp only [Φ₅]
+  simp only [Φ₅', z₅']
+  rw [show (2 : ℂ) * I = -(-2 * I) by ring, neg_mul, ← intervalIntegral.integral_const_mul]
+  (
+    simp only [neg_mul, ← intervalIntegral.integral_neg, ← intervalIntegral.integral_const_mul]
+    ring_nf)
+  (
+    simp only [IccExtend, ← neg_mul, neg_mul_eq_mul_neg, mul_comm, mul_assoc, mul_left_comm]
+    ring_nf)
+  (
+    apply intervalIntegral.integral_congr
+    intro x hx
+    simp only [z₅, projIcc, Function.comp, Set.uIcc_of_le zero_le_one] at hx ⊢
+    ring_nf)
+  (
+    have hx' : max 0 (min 1 x) = x := by rw [min_eq_right hx.2, max_eq_right hx.1]
+    rw [hx']; ring_nf; simp [I_sq, pow_three]; ring_nf)
+",lm,SpherePacking/MagicFunction/a/Basic.lean,4,38,0,0.249
+sphere_packing:MagicFunction.a.RadialFunctions.I₅'_eq',MagicFunction.a.RadialFunctions.I₅'_eq',sphere_packing,research,False,budget,0,64,163,90.271,,classifier_l0.3,SpherePacking/MagicFunction/a/Basic.lean,4,27,37,0.25720000000000004
+sphere_packing:MagicFunction.a.RadialFunctions.I₆'_eq,MagicFunction.a.RadialFunctions.I₆'_eq,sphere_packing,research,False,budget,0,64,188,202.277,,lm,SpherePacking/MagicFunction/a/Basic.lean,8,64,0,0.2727
+sphere_packing:MagicFunction.a.RadialFunctions.I₆'_eq,MagicFunction.a.RadialFunctions.I₆'_eq,sphere_packing,research,False,budget,0,64,180,55.645,,classifier_l0.3,SpherePacking/MagicFunction/a/Basic.lean,8,14,50,0.2763
+sphere_packing:MagicFunction.a.ComplexIntegrands.φ₀''_holo,MagicFunction.a.ComplexIntegrands.φ₀''_holo,sphere_packing,research,False,exhausted,0,11,11,37.756,,lm,SpherePacking/MagicFunction/a/Integrability/ComplexIntegrands.lean,6,11,0,0.2795
+sphere_packing:MagicFunction.a.ComplexIntegrands.φ₀''_holo,MagicFunction.a.ComplexIntegrands.φ₀''_holo,sphere_packing,research,False,exhausted,0,11,11,4.228,,classifier_l0.3,SpherePacking/MagicFunction/a/Integrability/ComplexIntegrands.lean,6,0,11,0.2795
+sphere_packing:integrableOn_mul_exp_neg_Ici,integrableOn_mul_exp_neg_Ici,sphere_packing,research,False,exhausted,0,1,1,5.32,,lm,SpherePacking/MagicFunction/a/Integrability/RealDecay.lean,3,1,0,0.2798
+sphere_packing:integrableOn_mul_exp_neg_Ici,integrableOn_mul_exp_neg_Ici,sphere_packing,research,False,exhausted,0,1,1,0.046,,classifier_l0.3,SpherePacking/MagicFunction/a/Integrability/RealDecay.lean,3,0,1,0.2798
+sphere_packing:integrableOn_sq_mul_exp_neg_Ici,integrableOn_sq_mul_exp_neg_Ici,sphere_packing,research,False,exhausted,0,1,1,4.729,,lm,SpherePacking/MagicFunction/a/Integrability/RealDecay.lean,3,1,0,0.2801
+sphere_packing:integrableOn_sq_mul_exp_neg_Ici,integrableOn_sq_mul_exp_neg_Ici,sphere_packing,research,False,exhausted,0,1,1,0.915,,classifier_l0.3,SpherePacking/MagicFunction/a/Integrability/RealDecay.lean,3,0,1,0.2801
+sphere_packing:MagicFunction.a.RealIntegrands.Φ₄_contDiffOn,MagicFunction.a.RealIntegrands.Φ₄_contDiffOn,sphere_packing,research,False,exhausted,0,1,1,4.937,,lm,SpherePacking/MagicFunction/a/Integrability/RealIntegrands.lean,5,1,0,0.28040000000000004
+sphere_packing:MagicFunction.a.RealIntegrands.Φ₄_contDiffOn,MagicFunction.a.RealIntegrands.Φ₄_contDiffOn,sphere_packing,research,False,exhausted,0,1,1,0.186,,classifier_l0.3,SpherePacking/MagicFunction/a/Integrability/RealIntegrands.lean,5,0,1,0.28040000000000004
+sphere_packing:MagicFunction.a.RealIntegrands.Φ₆_contDiffOn,MagicFunction.a.RealIntegrands.Φ₆_contDiffOn,sphere_packing,research,False,exhausted,0,2,2,6.455,,lm,SpherePacking/MagicFunction/a/Integrability/RealIntegrands.lean,3,2,0,0.281
+sphere_packing:MagicFunction.a.RealIntegrands.Φ₆_contDiffOn,MagicFunction.a.RealIntegrands.Φ₆_contDiffOn,sphere_packing,research,False,exhausted,0,2,2,0.557,,classifier_l0.3,SpherePacking/MagicFunction/a/Integrability/RealIntegrands.lean,3,0,2,0.281
+sphere_packing:MagicFunction.a.IntegralEstimates.I₁.I₁'_bounding_aux_1,MagicFunction.a.IntegralEstimates.I₁.I₁'_bounding_aux_1,sphere_packing,research,True,solved,3,12,19,43.776,"lemma I₁'_bounding_aux_1 (r : ℝ) : ∀ x ∈ Ici 1, ‖g r x‖ ≤ ‖φ₀'' (I * ↑x)‖ * rexp (-π * r / x) := by
+  (
+    intro x hx
+    have hx1 : (1:ℝ) ≤ x := hx)
+  (
+    unfold g
+    norm_num [norm_mul, Complex.norm_exp])
+  (
+    rw [abs_of_pos (by linarith : (0:ℝ) < x)]
+    have h4 : (1:ℝ) ≤ x ^ 4 := one_le_pow₀ hx1
+    have hinv : (x ^ 4)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ h4
+    have hnn : 0 ≤ ‖φ₀'' (I * ↑x)‖ * rexp (-(π * r) / x) := by positivity
+    have := mul_le_mul_of_nonneg_left hinv hnn
+    nlinarith [this])
+",lm,SpherePacking/MagicFunction/a/IntegralEstimates/I1.lean,8,12,0,0.2861
+sphere_packing:MagicFunction.a.IntegralEstimates.I₁.I₁'_bounding_aux_1,MagicFunction.a.IntegralEstimates.I₁.I₁'_bounding_aux_1,sphere_packing,research,True,solved,3,10,18,2.029,"lemma I₁'_bounding_aux_1 (r : ℝ) : ∀ x ∈ Ici 1, ‖g r x‖ ≤ ‖φ₀'' (I * ↑x)‖ * rexp (-π * r / x) := by
+  (
+    intro x hx
+    have hx1 : (1:ℝ) ≤ x := hx)
+  (
+    unfold g
+    norm_num [norm_mul, Complex.norm_exp])
+  (
+    rw [abs_of_pos (by linarith : (0:ℝ) < x)]
+    have h4 : (1:ℝ) ≤ x ^ 4 := one_le_pow₀ hx1
+    have hinv : (x ^ 4)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ h4
+    have hnn : 0 ≤ ‖φ₀'' (I * ↑x)‖ * rexp (-(π * r) / x) := by positivity
+    have := mul_le_mul_of_nonneg_left hinv hnn
+    nlinarith [this])
+",classifier_l0.3,SpherePacking/MagicFunction/a/IntegralEstimates/I1.lean,8,0,10,0.2861
+sphere_packing:MagicFunction.a.IntegralEstimates.I₁.I₁'_bounding_1_aux_3,MagicFunction.a.IntegralEstimates.I₁.I₁'_bounding_1_aux_3,sphere_packing,research,False,exhausted,0,25,25,67.336,,lm,SpherePacking/MagicFunction/a/IntegralEstimates/I1.lean,6,25,0,0.2937
+sphere_packing:MagicFunction.a.IntegralEstimates.I₁.I₁'_bounding_1_aux_3,MagicFunction.a.IntegralEstimates.I₁.I₁'_bounding_1_aux_3,sphere_packing,research,False,exhausted,0,25,25,2.591,,classifier_l0.3,SpherePacking/MagicFunction/a/IntegralEstimates/I1.lean,6,0,25,0.2937
+sphere_packing:MagicFunction.a.IntegralEstimates.I₁.I₁'_bounding,MagicFunction.a.IntegralEstimates.I₁.I₁'_bounding,sphere_packing,research,False,budget,0,64,111,163.076,,lm,SpherePacking/MagicFunction/a/IntegralEstimates/I1.lean,4,64,0,0.3125
+sphere_packing:MagicFunction.a.IntegralEstimates.I₁.I₁'_bounding,MagicFunction.a.IntegralEstimates.I₁.I₁'_bounding,sphere_packing,research,False,budget,0,64,100,15.427,,classifier_l0.3,SpherePacking/MagicFunction/a/IntegralEstimates/I1.lean,4,5,59,0.3135
+sphere_packing:MagicFunction.a.IntegralEstimates.I₂.im_parametrisation_upper,MagicFunction.a.IntegralEstimates.I₂.im_parametrisation_upper,sphere_packing,research,False,exhausted,0,1,1,6.231,,lm,SpherePacking/MagicFunction/a/IntegralEstimates/I2.lean,5,1,0,0.314
+sphere_packing:MagicFunction.a.IntegralEstimates.I₂.im_parametrisation_upper,MagicFunction.a.IntegralEstimates.I₂.im_parametrisation_upper,sphere_packing,research,False,exhausted,0,1,1,1.29,,classifier_l0.3,SpherePacking/MagicFunction/a/IntegralEstimates/I2.lean,5,0,1,0.314
+sphere_packing:MagicFunction.a.IntegralEstimates.I₂.I₂'_bounding_aux_4,MagicFunction.a.IntegralEstimates.I₂.I₂'_bounding_aux_4,sphere_packing,research,False,budget,0,64,158,181.765,,lm,SpherePacking/MagicFunction/a/IntegralEstimates/I2.lean,7,64,0,0.3327
+sphere_packing:MagicFunction.a.IntegralEstimates.I₂.I₂'_bounding_aux_4,MagicFunction.a.IntegralEstimates.I₂.I₂'_bounding_aux_4,sphere_packing,research,False,budget,0,64,161,43.843,,classifier_l0.3,SpherePacking/MagicFunction/a/IntegralEstimates/I2.lean,7,8,56,0.33480000000000004
+sphere_packing:MagicFunction.a.IntegralEstimates.I₂.I₂'_bounding,MagicFunction.a.IntegralEstimates.I₂.I₂'_bounding,sphere_packing,research,False,budget,0,64,125,158.536,,lm,SpherePacking/MagicFunction/a/IntegralEstimates/I2.lean,5,64,0,0.3538
+sphere_packing:MagicFunction.a.IntegralEstimates.I₂.I₂'_bounding,MagicFunction.a.IntegralEstimates.I₂.I₂'_bounding,sphere_packing,research,False,budget,0,64,123,16.244,,classifier_l0.3,SpherePacking/MagicFunction/a/IntegralEstimates/I2.lean,5,4,60,0.3549
+sphere_packing:MagicFunction.a.IntegralEstimates.I₃.I₃'_bounding_aux_1,MagicFunction.a.IntegralEstimates.I₃.I₃'_bounding_aux_1,sphere_packing,research,True,solved,6,27,39,103.914,"lemma I₃'_bounding_aux_1 (r : ℝ) : ∀ x ∈ Ici 1, ‖g r x‖ ≤ ‖φ₀'' (I * ↑x)‖ * rexp (-π * r / x) := by
+  (
+    intro x hx
+    have hpos : (0:ℝ) < x := lt_of_lt_of_le one_pos hx)
+  (
+    unfold g
+    have hx1 : (1:ℝ) ≤ x := hx
+    rw [norm_mul]
+    gcongr)
+  norm_num [Complex.norm_exp, Complex.exp_re]
+  (
+    have hx4 : (|x| ^ 4)⁻¹ ≤ 1 := by rw [abs_of_pos hpos]; exact inv_le_one_of_one_le₀ (one_le_pow₀ hx1)
+    exact mul_le_of_le_one_right (norm_nonneg _) hx4)
+  (
+    rw [Complex.norm_exp]; congr 1; push_cast; ring_nf)
+  (
+    apply Real.exp_le_exp.mpr; simp [Complex.neg_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im])
+",lm,SpherePacking/MagicFunction/a/IntegralEstimates/I3.lean,8,27,0,0.3679
+sphere_packing:MagicFunction.a.IntegralEstimates.I₃.I₃'_bounding_aux_1,MagicFunction.a.IntegralEstimates.I₃.I₃'_bounding_aux_1,sphere_packing,research,True,solved,6,24,39,4.308,"lemma I₃'_bounding_aux_1 (r : ℝ) : ∀ x ∈ Ici 1, ‖g r x‖ ≤ ‖φ₀'' (I * ↑x)‖ * rexp (-π * r / x) := by
+  (
+    intro x hx
+    have hpos : (0:ℝ) < x := lt_of_lt_of_le one_pos hx)
+  (
+    unfold g
+    have hx1 : (1:ℝ) ≤ x := hx
+    rw [norm_mul]
+    gcongr)
+  norm_num [Complex.norm_exp, Complex.exp_re]
+  (
+    have hx4 : (|x| ^ 4)⁻¹ ≤ 1 := by rw [abs_of_pos hpos]; exact inv_le_one_of_one_le₀ (one_le_pow₀ hx1)
+    exact mul_le_of_le_one_right (norm_nonneg _) hx4)
+  (
+    rw [Complex.norm_exp]; congr 1; push_cast; ring_nf)
+  (
+    apply Real.exp_le_exp.mpr; simp [Complex.neg_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im])
+",classifier_l0.3,SpherePacking/MagicFunction/a/IntegralEstimates/I3.lean,8,0,24,0.3679
+sphere_packing:MagicFunction.a.IntegralEstimates.I₃.I₃'_bounding_1_aux_3,MagicFunction.a.IntegralEstimates.I₃.I₃'_bounding_1_aux_3,sphere_packing,research,False,exhausted,0,1,1,7.054,,lm,SpherePacking/MagicFunction/a/IntegralEstimates/I3.lean,7,1,0,0.3684
+sphere_packing:MagicFunction.a.IntegralEstimates.I₃.I₃'_bounding_1_aux_3,MagicFunction.a.IntegralEstimates.I₃.I₃'_bounding_1_aux_3,sphere_packing,research,False,exhausted,0,1,1,0.041,,classifier_l0.3,SpherePacking/MagicFunction/a/IntegralEstimates/I3.lean,7,0,1,0.3684
+sphere_packing:MagicFunction.a.IntegralEstimates.I₄.im_parametrisation_upper,MagicFunction.a.IntegralEstimates.I₄.im_parametrisation_upper,sphere_packing,research,False,exhausted,0,1,1,6.522,,lm,SpherePacking/MagicFunction/a/IntegralEstimates/I4.lean,5,1,0,0.36910000000000004
+sphere_packing:MagicFunction.a.IntegralEstimates.I₄.im_parametrisation_upper,MagicFunction.a.IntegralEstimates.I₄.im_parametrisation_upper,sphere_packing,research,False,exhausted,0,1,1,1.291,,classifier_l0.3,SpherePacking/MagicFunction/a/IntegralEstimates/I4.lean,5,0,1,0.36910000000000004
+sphere_packing:MagicFunction.a.IntegralEstimates.I₄.I₄'_bounding_aux_3,MagicFunction.a.IntegralEstimates.I₄.I₄'_bounding_aux_3,sphere_packing,research,False,budget,0,64,177,198.258,,lm,SpherePacking/MagicFunction/a/IntegralEstimates/I4.lean,8,64,0,0.3929
+sphere_packing:MagicFunction.a.IntegralEstimates.I₄.I₄'_bounding_aux_3,MagicFunction.a.IntegralEstimates.I₄.I₄'_bounding_aux_3,sphere_packing,research,False,budget,0,64,187,50.249,,classifier_l0.3,SpherePacking/MagicFunction/a/IntegralEstimates/I4.lean,8,12,52,0.397
+sphere_packing:MagicFunction.a.IntegralEstimates.I₄.I₄'_bounding,MagicFunction.a.IntegralEstimates.I₄.I₄'_bounding,sphere_packing,research,False,budget,0,64,94,147.434,,lm,SpherePacking/MagicFunction/a/IntegralEstimates/I4.lean,4,64,0,0.41450000000000004
+sphere_packing:MagicFunction.a.IntegralEstimates.I₄.I₄'_bounding,MagicFunction.a.IntegralEstimates.I₄.I₄'_bounding,sphere_packing,research,False,budget,0,64,92,16.908,,classifier_l0.3,SpherePacking/MagicFunction/a/IntegralEstimates/I4.lean,4,3,61,0.4152
+sphere_packing:MagicFunction.a.IntegralEstimates.I₅.I₅'_bounding_aux_1,MagicFunction.a.IntegralEstimates.I₅.I₅'_bounding_aux_1,sphere_packing,research,True,solved,3,7,17,27.428,"lemma I₅'_bounding_aux_1 (r : ℝ) : ∀ x ∈ Ici 1, ‖g r x‖ ≤ ‖φ₀'' (I * ↑x)‖ * rexp (-π * r / x) := by
+  (
+    intro x hx
+    have hx1 : (1:ℝ) ≤ x := hx)
+  (
+    have hx0 : (0:ℝ) < x := by linarith
+    unfold g
+    simp [norm_mul, Complex.norm_exp, hx0.ne'])
+  (
+    have hx4 : (|x| ^ 4)⁻¹ ≤ 1 := by rw [abs_of_pos hx0]; exact inv_le_one_of_one_le₀ (one_le_pow₀ hx1)
+    exact mul_le_mul_of_nonneg_right (mul_le_of_le_one_right (norm_nonneg _) hx4) (Real.exp_pos _).le)
+",lm,SpherePacking/MagicFunction/a/IntegralEstimates/I5.lean,7,7,0,0.4182
+sphere_packing:MagicFunction.a.IntegralEstimates.I₅.I₅'_bounding_aux_1,MagicFunction.a.IntegralEstimates.I₅.I₅'_bounding_aux_1,sphere_packing,research,True,solved,3,9,25,9.409,"lemma I₅'_bounding_aux_1 (r : ℝ) : ∀ x ∈ Ici 1, ‖g r x‖ ≤ ‖φ₀'' (I * ↑x)‖ * rexp (-π * r / x) := by
+  (
+    intro x hx
+    have hx1 : (1:ℝ) ≤ x := hx)
+  (
+    have hx0 : (0:ℝ) < x := by linarith
+    unfold g
+    simp [norm_mul, Complex.norm_exp, hx0.ne'])
+  (
+    have hx4 : (|x| ^ 4)⁻¹ ≤ 1 := by rw [abs_of_pos hx0]; exact inv_le_one_of_one_le₀ (one_le_pow₀ hx1)
+    exact mul_le_mul_of_nonneg_right (mul_le_of_le_one_right (norm_nonneg _) hx4) (Real.exp_pos _).le)
+",classifier_l0.3,SpherePacking/MagicFunction/a/IntegralEstimates/I5.lean,7,2,7,0.4187
+sphere_packing:MagicFunction.a.IntegralEstimates.I₅.I₅'_bounding_1_aux_3,MagicFunction.a.IntegralEstimates.I₅.I₅'_bounding_1_aux_3,sphere_packing,research,False,exhausted,0,1,1,5.823,,lm,SpherePacking/MagicFunction/a/IntegralEstimates/I5.lean,7,1,0,0.4192
+sphere_packing:MagicFunction.a.IntegralEstimates.I₅.I₅'_bounding_1_aux_3,MagicFunction.a.IntegralEstimates.I₅.I₅'_bounding_1_aux_3,sphere_packing,research,False,exhausted,0,1,1,0.17200000000000001,,classifier_l0.3,SpherePacking/MagicFunction/a/IntegralEstimates/I5.lean,7,0,1,0.4192
+sphere_packing:MagicFunction.a.IntegralEstimates.I₆.I₆'_bounding_aux_2,MagicFunction.a.IntegralEstimates.I₆.I₆'_bounding_aux_2,sphere_packing,research,False,budget,0,64,105,206.192,,lm,SpherePacking/MagicFunction/a/IntegralEstimates/I6.lean,6,64,0,0.4398
+sphere_packing:MagicFunction.a.IntegralEstimates.I₆.I₆'_bounding_aux_2,MagicFunction.a.IntegralEstimates.I₆.I₆'_bounding_aux_2,sphere_packing,research,False,budget,0,64,100,44.573,,classifier_l0.3,SpherePacking/MagicFunction/a/IntegralEstimates/I6.lean,6,6,58,0.4415
+sphere_packing:MagicFunction.b.RadialFunctions.J₁'_eq₀,MagicFunction.b.RadialFunctions.J₁'_eq₀,sphere_packing,research,False,budget,0,64,220,200.839,,lm,SpherePacking/MagicFunction/b/Basic.lean,5,64,0,0.45580000000000004
+sphere_packing:MagicFunction.b.RadialFunctions.J₁'_eq₀,MagicFunction.b.RadialFunctions.J₁'_eq₀,sphere_packing,research,False,budget,0,64,219,92.329,,classifier_l0.3,SpherePacking/MagicFunction/b/Basic.lean,5,10,54,0.458
+sphere_packing:MagicFunction.b.RadialFunctions.J₂'_eq₀,MagicFunction.b.RadialFunctions.J₂'_eq₀,sphere_packing,research,False,budget,0,64,237,151.224,,lm,SpherePacking/MagicFunction/b/Basic.lean,2,64,0,0.47040000000000004
+sphere_packing:MagicFunction.b.RadialFunctions.J₂'_eq₀,MagicFunction.b.RadialFunctions.J₂'_eq₀,sphere_packing,research,False,budget,0,64,221,65.782,,classifier_l0.3,SpherePacking/MagicFunction/b/Basic.lean,2,15,49,0.4736
+sphere_packing:MagicFunction.b.RadialFunctions.J₃'_eq₀,MagicFunction.b.RadialFunctions.J₃'_eq₀,sphere_packing,research,False,budget,0,64,218,184.032,,lm,SpherePacking/MagicFunction/b/Basic.lean,3,64,0,0.488
+sphere_packing:MagicFunction.b.RadialFunctions.J₃'_eq₀,MagicFunction.b.RadialFunctions.J₃'_eq₀,sphere_packing,research,False,budget,0,64,225,81.872,,classifier_l0.3,SpherePacking/MagicFunction/b/Basic.lean,3,9,55,0.4899
+sphere_packing:MagicFunction.b.RadialFunctions.J₄'_eq₀,MagicFunction.b.RadialFunctions.J₄'_eq₀,sphere_packing,research,False,budget,0,64,207,222.483,,lm,SpherePacking/MagicFunction/b/Basic.lean,5,64,0,0.5059
+sphere_packing:MagicFunction.b.RadialFunctions.J₄'_eq₀,MagicFunction.b.RadialFunctions.J₄'_eq₀,sphere_packing,research,False,budget,0,64,204,103.222,,classifier_l0.3,SpherePacking/MagicFunction/b/Basic.lean,5,11,53,0.5086
+sphere_packing:MagicFunction.b.RadialFunctions.J₅'_eq₀,MagicFunction.b.RadialFunctions.J₅'_eq₀,sphere_packing,research,False,budget,0,64,215,168.846,,lm,SpherePacking/MagicFunction/b/Basic.lean,5,64,0,0.5223
+sphere_packing:MagicFunction.b.RadialFunctions.J₅'_eq₀,MagicFunction.b.RadialFunctions.J₅'_eq₀,sphere_packing,research,False,budget,0,64,229,77.616,,classifier_l0.3,SpherePacking/MagicFunction/b/Basic.lean,5,12,52,0.5249
+sphere_packing:MagicFunction.b.Fourier.eig_b,MagicFunction.b.Fourier.eig_b,sphere_packing,research,False,exhausted,0,3,3,9.576,,lm,SpherePacking/MagicFunction/b/Eigenfunction.lean,6,3,0,0.5254
+sphere_packing:MagicFunction.b.Fourier.eig_b,MagicFunction.b.Fourier.eig_b,sphere_packing,research,False,exhausted,0,3,3,0.518,,classifier_l0.3,SpherePacking/MagicFunction/b/Eigenfunction.lean,6,0,3,0.5254
+sphere_packing:fourier_g_zero,fourier_g_zero,sphere_packing,research,False,exhausted,0,2,2,7.41,,lm,SpherePacking/MagicFunction/g/Basic.lean,3,2,0,0.5258
+sphere_packing:fourier_g_zero,fourier_g_zero,sphere_packing,research,False,exhausted,0,2,2,0.9470000000000001,,classifier_l0.3,SpherePacking/MagicFunction/g/Basic.lean,3,0,2,0.5258
+sphere_packing:DiscriminantProductFormula,DiscriminantProductFormula,sphere_packing,research,False,budget,0,64,107,226.91,,lm,SpherePacking/ModularForms/Delta.lean,4,64,0,0.5461
+sphere_packing:DiscriminantProductFormula,DiscriminantProductFormula,sphere_packing,research,False,budget,0,64,106,95.005,,classifier_l0.3,SpherePacking/ModularForms/Delta.lean,4,3,61,0.5471
+sphere_packing:E₂_transform,E₂_transform,sphere_packing,research,False,budget,0,64,154,222.626,,lm,SpherePacking/ModularForms/E2.lean,7,64,0,0.5691
+sphere_packing:E₂_transform,E₂_transform,sphere_packing,research,False,budget,0,64,152,54.873,,classifier_l0.3,SpherePacking/ModularForms/E2.lean,7,3,61,0.5700000000000001
+sphere_packing:E₄_S_transform,E₄_S_transform,sphere_packing,research,False,exhausted,0,1,1,4.267,,lm,SpherePacking/ModularForms/Eisenstein.lean,5,1,0,0.5701
+sphere_packing:E₄_S_transform,E₄_S_transform,sphere_packing,research,False,exhausted,0,1,1,0.333,,classifier_l0.3,SpherePacking/ModularForms/Eisenstein.lean,5,0,1,0.5701
+sphere_packing:sigma_qexp_summable_generic,sigma_qexp_summable_generic,sphere_packing,research,False,exhausted,0,1,1,3.792,,lm,SpherePacking/ModularForms/Eisenstein.lean,5,1,0,0.5704
+sphere_packing:sigma_qexp_summable_generic,sigma_qexp_summable_generic,sphere_packing,research,False,exhausted,0,1,1,0.079,,classifier_l0.3,SpherePacking/ModularForms/Eisenstein.lean,5,0,1,0.5704
+sphere_packing:sigma_qexp_deriv_bound_generic,sigma_qexp_deriv_bound_generic,sphere_packing,research,False,wall_time,0,45,58,400.735,,lm,SpherePacking/ModularForms/Eisenstein.lean,7,45,0,0.5888
+sphere_packing:sigma_qexp_deriv_bound_generic,sigma_qexp_deriv_bound_generic,sphere_packing,research,False,wall_time,0,63,88,403.816,,classifier_l0.3,SpherePacking/ModularForms/Eisenstein.lean,7,18,45,0.5958
+sphere_packing:sigma_qexp_term_re_pos,sigma_qexp_term_re_pos,sphere_packing,research,True,solved,1,1,2,6.4030000000000005,"lemma sigma_qexp_term_re_pos (k : ℕ) (t : ℝ) (ht : 0 < t) (n : ℕ+) :
+    0 < (n * σ k n *
+      cexp (2 * π * Complex.I * n * (⟨Complex.I * t, by simp [ht]⟩ : ℍ))).re := by
+  (
+    simp [Complex.exp_re, Complex.mul_re, Complex.mul_im, UpperHalfPlane.coe_mk, ht, mul_comm, mul_left_comm, mul_assoc]
+    have hn : (0 : ℝ) < (n : ℝ) := by exact_mod_cast n.pos
+    positivity)
+",lm,SpherePacking/ModularForms/Eisenstein.lean,6,1,0,0.5965
+sphere_packing:sigma_qexp_term_re_pos,sigma_qexp_term_re_pos,sphere_packing,research,True,solved,1,1,2,0.371,"lemma sigma_qexp_term_re_pos (k : ℕ) (t : ℝ) (ht : 0 < t) (n : ℕ+) :
+    0 < (n * σ k n *
+      cexp (2 * π * Complex.I * n * (⟨Complex.I * t, by simp [ht]⟩ : ℍ))).re := by
+  (
+    simp [Complex.exp_re, Complex.mul_re, Complex.mul_im, UpperHalfPlane.coe_mk, ht, mul_comm, mul_left_comm, mul_assoc]
+    have hn : (0 : ℝ) < (n : ℝ) := by exact_mod_cast n.pos
+    positivity)
+",classifier_l0.3,SpherePacking/ModularForms/Eisenstein.lean,6,0,1,0.5965
+sphere_packing:sigma_qexp_tsum_re_pos,sigma_qexp_tsum_re_pos,sphere_packing,research,False,exhausted,0,24,24,65.461,,lm,SpherePacking/ModularForms/Eisenstein.lean,5,24,0,0.604
+sphere_packing:sigma_qexp_tsum_re_pos,sigma_qexp_tsum_re_pos,sphere_packing,research,False,exhausted,0,24,24,5.037,,classifier_l0.3,SpherePacking/ModularForms/Eisenstein.lean,5,0,24,0.604
+sphere_packing:tendsto_zero_of_exp_decay,tendsto_zero_of_exp_decay,sphere_packing,research,True,solved,1,1,2,5.552,"lemma tendsto_zero_of_exp_decay {f : ℍ → ℂ} {c : ℝ} (hc : 0 < c)
+    (hO : f =O[atImInfty] fun τ => Real.exp (-c * τ.im)) :
+    Filter.Tendsto f atImInfty (nhds 0) := by
+  (
+    have h2 : Tendsto (fun τ : ℍ => -c * τ.im) atImInfty atBot := tendsto_im_atImInfty.const_mul_atTop_of_neg (by linarith)
+    exact hO.trans_tendsto (Real.tendsto_exp_atBot.comp h2))
+",lm,SpherePacking/ModularForms/EisensteinAsymptotics.lean,3,1,0,0.6044
+sphere_packing:tendsto_zero_of_exp_decay,tendsto_zero_of_exp_decay,sphere_packing,research,True,solved,1,1,2,0.28500000000000003,"lemma tendsto_zero_of_exp_decay {f : ℍ → ℂ} {c : ℝ} (hc : 0 < c)
+    (hO : f =O[atImInfty] fun τ => Real.exp (-c * τ.im)) :
+    Filter.Tendsto f atImInfty (nhds 0) := by
+  (
+    have h2 : Tendsto (fun τ : ℍ => -c * τ.im) atImInfty atBot := tendsto_im_atImInfty.const_mul_atTop_of_neg (by linarith)
+    exact hO.trans_tendsto (Real.tendsto_exp_atBot.comp h2))
+",classifier_l0.3,SpherePacking/ModularForms/EisensteinAsymptotics.lean,3,0,1,0.6044
+sphere_packing:modular_form_tendsto_atImInfty,modular_form_tendsto_atImInfty,sphere_packing,research,False,exhausted,0,1,1,2.67,,lm,SpherePacking/ModularForms/EisensteinAsymptotics.lean,4,1,0,0.6047
+sphere_packing:modular_form_tendsto_atImInfty,modular_form_tendsto_atImInfty,sphere_packing,research,False,exhausted,0,1,1,0.106,,classifier_l0.3,SpherePacking/ModularForms/EisensteinAsymptotics.lean,4,0,1,0.6047
+sphere_packing:summable_pow_shift,summable_pow_shift,sphere_packing,research,False,exhausted,0,1,1,8.115,,lm,SpherePacking/ModularForms/EisensteinAsymptotics.lean,8,1,0,0.6052000000000001
+sphere_packing:summable_pow_shift,summable_pow_shift,sphere_packing,research,False,exhausted,0,1,1,3.6109999999999998,,classifier_l0.3,SpherePacking/ModularForms/EisensteinAsymptotics.lean,8,0,1,0.6052000000000001
+sphere_packing:negDE₂_qexp,negDE₂_qexp,sphere_packing,research,False,exhausted,0,1,1,6.684,,lm,SpherePacking/ModularForms/FG.lean,5,1,0,0.6054
+sphere_packing:negDE₂_qexp,negDE₂_qexp,sphere_packing,research,False,exhausted,0,1,1,0.057,,classifier_l0.3,SpherePacking/ModularForms/FG.lean,5,0,1,0.6054
+sphere_packing:F_imag_axis_pos,F_imag_axis_pos,sphere_packing,research,False,budget,0,64,84,263.09,,lm,SpherePacking/ModularForms/FG.lean,2,64,0,0.6219
+sphere_packing:F_imag_axis_pos,F_imag_axis_pos,sphere_packing,research,False,budget,0,64,87,142.052,,classifier_l0.3,SpherePacking/ModularForms/FG.lean,2,7,57,0.624
+sphere_packing:D_F_div_F_tendsto,D_F_div_F_tendsto,sphere_packing,research,False,exhausted,0,1,1,8.432,,lm,SpherePacking/ModularForms/FG.lean,2,1,0,0.6242
+sphere_packing:D_F_div_F_tendsto,D_F_div_F_tendsto,sphere_packing,research,False,exhausted,0,1,1,1.401,,classifier_l0.3,SpherePacking/ModularForms/FG.lean,2,0,1,0.6242
+sphere_packing:D_G_div_G_tendsto,D_G_div_G_tendsto,sphere_packing,research,False,exhausted,0,1,1,8.346,,lm,SpherePacking/ModularForms/FG.lean,2,1,0,0.6246
+sphere_packing:D_G_div_G_tendsto,D_G_div_G_tendsto,sphere_packing,research,False,exhausted,0,1,1,0.20800000000000002,,classifier_l0.3,SpherePacking/ModularForms/FG.lean,2,0,1,0.6246
+sphere_packing:L₁₀_div_FG_tendsto,L₁₀_div_FG_tendsto,sphere_packing,research,False,budget,0,64,169,162.151,,lm,SpherePacking/ModularForms/FG.lean,8,64,0,0.6395000000000001
+sphere_packing:L₁₀_div_FG_tendsto,L₁₀_div_FG_tendsto,sphere_packing,research,False,budget,0,64,143,48.15,,classifier_l0.3,SpherePacking/ModularForms/FG.lean,8,12,52,0.6425000000000001
+sphere_packing:FmodG_rightLimitAt_zero,FmodG_rightLimitAt_zero,sphere_packing,research,False,budget,0,64,176,135.035,,lm,SpherePacking/ModularForms/FG.lean,3,64,0,0.6558
+sphere_packing:FmodG_rightLimitAt_zero,FmodG_rightLimitAt_zero,sphere_packing,research,False,budget,0,64,175,16.954,,classifier_l0.3,SpherePacking/ModularForms/FG.lean,3,5,59,0.6568
+sphere_packing:jacobiTheta₂_rel_aux,jacobiTheta₂_rel_aux,sphere_packing,research,True,solved,1,1,2,7.097,"lemma jacobiTheta₂_rel_aux (n : ℤ) (t : ℝ) :
+    rexp (-π * (n + 1 / 2) ^ 2 * t)
+      = rexp (-π * t / 4) * jacobiTheta₂_term n (I * t / 2) (I * t) := by
+  (
+    unfold jacobiTheta₂_term; push_cast; rw [← Complex.exp_add]; congr 1; ring_nf; simp [Complex.I_sq]; ring)
+",lm,SpherePacking/ModularForms/JacobiTheta/Basic.lean,5,1,0,0.6572
+sphere_packing:jacobiTheta₂_rel_aux,jacobiTheta₂_rel_aux,sphere_packing,research,True,solved,1,1,2,0.136,"lemma jacobiTheta₂_rel_aux (n : ℤ) (t : ℝ) :
+    rexp (-π * (n + 1 / 2) ^ 2 * t)
+      = rexp (-π * t / 4) * jacobiTheta₂_term n (I * t / 2) (I * t) := by
+  (
+    unfold jacobiTheta₂_term; push_cast; rw [← Complex.exp_add]; congr 1; ring_nf; simp [Complex.I_sq]; ring)
+",classifier_l0.3,SpherePacking/ModularForms/JacobiTheta/Basic.lean,5,0,1,0.6572
+sphere_packing:isBoundedAtImInfty_H₃,isBoundedAtImInfty_H₃,sphere_packing,research,False,budget,0,64,83,173.271,,lm,SpherePacking/ModularForms/JacobiTheta/Basic.lean,5,64,0,0.6727000000000001
+sphere_packing:isBoundedAtImInfty_H₃,isBoundedAtImInfty_H₃,sphere_packing,research,False,budget,0,64,80,51.458,,classifier_l0.3,SpherePacking/ModularForms/JacobiTheta/Basic.lean,5,4,60,0.6738000000000001
+sphere_packing:isBoundedAtImInfty_H₄,isBoundedAtImInfty_H₄,sphere_packing,research,False,budget,0,64,103,207.775,,lm,SpherePacking/ModularForms/JacobiTheta/Basic.lean,8,64,0,0.6955
+sphere_packing:isBoundedAtImInfty_H₄,isBoundedAtImInfty_H₄,sphere_packing,research,False,budget,0,64,106,51.791,,classifier_l0.3,SpherePacking/ModularForms/JacobiTheta/Basic.lean,8,5,59,0.6969000000000001
+sphere_packing:isBoundedAtImInfty_H_slash,isBoundedAtImInfty_H_slash,sphere_packing,research,False,exhausted,0,1,1,6.869,,lm,SpherePacking/ModularForms/JacobiTheta/Basic.lean,7,1,0,0.6975
+sphere_packing:isBoundedAtImInfty_H_slash,isBoundedAtImInfty_H_slash,sphere_packing,research,False,exhausted,0,1,1,0.046,,classifier_l0.3,SpherePacking/ModularForms/JacobiTheta/Basic.lean,7,0,1,0.6975
+sphere_packing:jacobiTheta₂_zero_apply_tendsto_atImInfty,jacobiTheta₂_zero_apply_tendsto_atImInfty,sphere_packing,research,False,budget,0,64,80,141.756,,lm,SpherePacking/ModularForms/JacobiTheta/Basic.lean,6,64,0,0.7133
+sphere_packing:jacobiTheta₂_zero_apply_tendsto_atImInfty,jacobiTheta₂_zero_apply_tendsto_atImInfty,sphere_packing,research,False,budget,0,64,81,11.959,,classifier_l0.3,SpherePacking/ModularForms/JacobiTheta/Basic.lean,6,3,61,0.7139
+sphere_packing:Θ₂_tendsto_atImInfty,Θ₂_tendsto_atImInfty,sphere_packing,research,False,budget,0,64,78,180.636,,lm,SpherePacking/ModularForms/JacobiTheta/Basic.lean,8,64,0,0.7326
+sphere_packing:Θ₂_tendsto_atImInfty,Θ₂_tendsto_atImInfty,sphere_packing,research,False,budget,0,64,79,32.608,,classifier_l0.3,SpherePacking/ModularForms/JacobiTheta/Basic.lean,8,2,62,0.7332000000000001
+sphere_packing:neg_one_zpow_im_eq_zero,neg_one_zpow_im_eq_zero,sphere_packing,research,True,solved,1,1,2,7.573,"lemma neg_one_zpow_im_eq_zero (n : ℤ) : ((-1 : ℂ) ^ n).im = 0 := by
+  rcases Int.even_or_odd n with h | h <;> simp [h.neg_one_zpow, Odd.neg_one_zpow]
+",lm,SpherePacking/ModularForms/JacobiTheta/Basic.lean,7,1,0,0.7335
+sphere_packing:neg_one_zpow_im_eq_zero,neg_one_zpow_im_eq_zero,sphere_packing,research,True,solved,1,1,2,0.06,"lemma neg_one_zpow_im_eq_zero (n : ℤ) : ((-1 : ℂ) ^ n).im = 0 := by
+  rcases Int.even_or_odd n with h | h <;> simp [h.neg_one_zpow, Odd.neg_one_zpow]
+",classifier_l0.3,SpherePacking/ModularForms/JacobiTheta/Basic.lean,7,0,1,0.7335
+sphere_packing:Θ₄_imag_axis_real,Θ₄_imag_axis_real,sphere_packing,research,False,exhausted,0,13,13,50.192,,lm,SpherePacking/ModularForms/JacobiTheta/Basic.lean,8,13,0,0.7384000000000001
+sphere_packing:Θ₄_imag_axis_real,Θ₄_imag_axis_real,sphere_packing,research,False,exhausted,0,13,13,6.101,,classifier_l0.3,SpherePacking/ModularForms/JacobiTheta/Basic.lean,8,0,13,0.7384000000000001
+sphere_packing:H₂_imag_axis_real,H₂_imag_axis_real,sphere_packing,research,True,solved,8,15,26,41.545,"theorem H₂_imag_axis_real : ResToImagAxis.Real H₂ := by
+  unfold ResToImagAxis.Real H₂
+  intro t ht
+  (
+    have h : (UpperHalfPlane.mk (Complex.I * t) (by simp [ht])) = ⟨Complex.I * t, by simp [ht]⟩ := rfl
+    simp [Function.resToImagAxis, ht])
+  simp [ResToImagAxis, Function.resToImagAxis, ht]
+  simp [Θ₂, H₂, Complex.ofReal_im, Complex.I_mul_im]
+  simp [Θ₂_term, Complex.ofReal_im, Complex.I_mul_im, Complex.exp_im]
+  (
+    have key : ∀ n : ℤ, cexp (↑π * I * (↑n + 2⁻¹) ^ 2 * (I * ↑t)) = ((Real.exp (-π * (↑n + 2⁻¹) ^ 2 * t) : ℝ) : ℂ) := by intro n; rw [show (↑π * I * (↑n + 2⁻¹) ^ 2 * (I * ↑t) : ℂ) = ((-π * (↑n + 2⁻¹) ^ 2 * t : ℝ) : ℂ) by push_cast; ring_nf; simp [Complex.I_sq]; ring, Complex.ofReal_exp])
+  (
+    rw [show (∑' (n : ℤ), cexp (↑π * I * (↑n + 2⁻¹) ^ 2 * (I * ↑t))) = ((∑' (n : ℤ), Real.exp (-π * (↑n + 2⁻¹) ^ 2 * t) : ℝ) : ℂ) by rw [Complex.ofReal_tsum]; congr 1; ext n; exact key n]
+    rw [← Complex.ofReal_pow, Complex.ofReal_im])
+",lm,SpherePacking/ModularForms/JacobiTheta/Basic.lean,2,15,0,0.7424000000000001
+sphere_packing:H₂_imag_axis_real,H₂_imag_axis_real,sphere_packing,research,True,solved,8,23,40,24.553,"theorem H₂_imag_axis_real : ResToImagAxis.Real H₂ := by
+  unfold ResToImagAxis.Real H₂
+  intro t ht
+  (
+    have h : (UpperHalfPlane.mk (Complex.I * t) (by simp [ht])) = ⟨Complex.I * t, by simp [ht]⟩ := rfl
+    simp [Function.resToImagAxis, ht])
+  simp [ResToImagAxis, Function.resToImagAxis, ht]
+  simp [Θ₂, H₂, Complex.ofReal_im, Complex.I_mul_im]
+  simp [Θ₂_term, Complex.ofReal_im, Complex.I_mul_im, Complex.exp_im]
+  (
+    have key : ∀ n : ℤ, cexp (↑π * I * (↑n + 2⁻¹) ^ 2 * (I * ↑t)) = ((Real.exp (-π * (↑n + 2⁻¹) ^ 2 * t) : ℝ) : ℂ) := by intro n; rw [show (↑π * I * (↑n + 2⁻¹) ^ 2 * (I * ↑t) : ℂ) = ((-π * (↑n + 2⁻¹) ^ 2 * t : ℝ) : ℂ) by push_cast; ring_nf; simp [Complex.I_sq]; ring, Complex.ofReal_exp])
+  (
+    rw [show (∑' (n : ℤ), cexp (↑π * I * (↑n + 2⁻¹) ^ 2 * (I * ↑t))) = ((∑' (n : ℤ), Real.exp (-π * (↑n + 2⁻¹) ^ 2 * t) : ℝ) : ℂ) by rw [Complex.ofReal_tsum]; congr 1; ext n; exact key n]
+    rw [← Complex.ofReal_pow, Complex.ofReal_im])
+",classifier_l0.3,SpherePacking/ModularForms/JacobiTheta/Basic.lean,2,8,15,0.7447
+sphere_packing:Θ₂_term_imag_axis_re_pos,Θ₂_term_imag_axis_re_pos,sphere_packing,research,True,solved,3,3,5,12.912,"lemma Θ₂_term_imag_axis_re_pos (n : ℤ) (t : ℝ) (ht : 0 < t) :
+    0 < (Θ₂_term n ⟨I * t, by simp [ht]⟩).re := by
+  unfold Θ₂_term
+  (
+    simp only [Complex.exp_re, UpperHalfPlane.coe_mk, Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im]
+    simp [Complex.exp_re, Complex.mul_re, Complex.mul_im, Real.exp_pos])
+  (
+    have h : ((↑n + 2⁻¹ : ℂ) ^ 2).im = 2 * (↑n + 2⁻¹ : ℝ) * 0 := by simp [sq, Complex.mul_im]
+    simp [h])
+",lm,SpherePacking/ModularForms/JacobiTheta/Basic.lean,2,3,0,0.7456
+sphere_packing:Θ₂_term_imag_axis_re_pos,Θ₂_term_imag_axis_re_pos,sphere_packing,research,True,solved,3,3,5,0.743,"lemma Θ₂_term_imag_axis_re_pos (n : ℤ) (t : ℝ) (ht : 0 < t) :
+    0 < (Θ₂_term n ⟨I * t, by simp [ht]⟩).re := by
+  unfold Θ₂_term
+  (
+    simp only [Complex.exp_re, UpperHalfPlane.coe_mk, Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im]
+    simp [Complex.exp_re, Complex.mul_re, Complex.mul_im, Real.exp_pos])
+  (
+    have h : ((↑n + 2⁻¹ : ℂ) ^ 2).im = 2 * (↑n + 2⁻¹ : ℝ) * 0 := by simp [sq, Complex.mul_im]
+    simp [h])
+",classifier_l0.3,SpherePacking/ModularForms/JacobiTheta/Basic.lean,2,0,3,0.7456
+sphere_packing:H₄_imag_axis_real,H₄_imag_axis_real,sphere_packing,research,False,budget,0,64,100,175.073,,lm,SpherePacking/ModularForms/JacobiTheta/Basic.lean,2,64,0,0.7639
+sphere_packing:H₄_imag_axis_real,H₄_imag_axis_real,sphere_packing,research,False,budget,0,64,99,31.748,,classifier_l0.3,SpherePacking/ModularForms/JacobiTheta/Basic.lean,2,3,61,0.7648
+sphere_packing:theta_g_MDifferentiable,theta_g_MDifferentiable,sphere_packing,research,True,solved,2,2,5,11.225,"lemma theta_g_MDifferentiable : MDiff theta_g := by
+  unfold theta_g
+  (
+    have hH₂ := H₂_MDifferentiable
+    have hH₄ := H₄_MDifferentiable
+    have hf₂ := f₂_MDifferentiable
+    have hf₄ := f₄_MDifferentiable
+    fun_prop)
+",lm,SpherePacking/ModularForms/JacobiTheta/Derivative.lean,2,2,0,0.7655000000000001
+sphere_packing:theta_g_MDifferentiable,theta_g_MDifferentiable,sphere_packing,research,True,solved,2,2,5,1.187,"lemma theta_g_MDifferentiable : MDiff theta_g := by
+  unfold theta_g
+  (
+    have hH₂ := H₂_MDifferentiable
+    have hH₄ := H₄_MDifferentiable
+    have hf₂ := f₂_MDifferentiable
+    have hf₄ := f₄_MDifferentiable
+    fun_prop)
+",classifier_l0.3,SpherePacking/ModularForms/JacobiTheta/Derivative.lean,2,0,2,0.7655000000000001
+sphere_packing:f₂_tendsto_atImInfty,f₂_tendsto_atImInfty,sphere_packing,research,False,exhausted,0,1,1,5.145,,lm,SpherePacking/ModularForms/JacobiTheta/Derivative.lean,5,1,0,0.7657
+sphere_packing:f₂_tendsto_atImInfty,f₂_tendsto_atImInfty,sphere_packing,research,False,exhausted,0,1,1,0.069,,classifier_l0.3,SpherePacking/ModularForms/JacobiTheta/Derivative.lean,5,0,1,0.7657
+sphere_packing:f₄_tendsto_atImInfty,f₄_tendsto_atImInfty,sphere_packing,research,False,budget,0,64,78,202.391,,lm,SpherePacking/ModularForms/JacobiTheta/Derivative.lean,6,64,0,0.7812
+sphere_packing:f₄_tendsto_atImInfty,f₄_tendsto_atImInfty,sphere_packing,research,False,budget,0,64,78,73.006,,classifier_l0.3,SpherePacking/ModularForms/JacobiTheta/Derivative.lean,6,0,64,0.7812
+sphere_packing:f₂_eq_zero,f₂_eq_zero,sphere_packing,research,False,budget,0,64,97,142.164,,lm,SpherePacking/ModularForms/JacobiTheta/Derivative.lean,6,64,0,0.794
+sphere_packing:f₂_eq_zero,f₂_eq_zero,sphere_packing,research,False,budget,0,64,96,24.489,,classifier_l0.3,SpherePacking/ModularForms/JacobiTheta/Derivative.lean,6,3,61,0.7945
+sphere_packing:jacobi_g_T_action,jacobi_g_T_action,sphere_packing,research,True,solved,2,2,4,6.504,"lemma jacobi_g_T_action : (jacobi_g ∣[(2 : ℤ)] T) = -jacobi_g := by
+  unfold jacobi_g
+  (
+    simp only [SlashAction.add_slash, SlashAction.sub_slash, SlashAction.neg_slash]
+    rw [H₂_T_action, H₃_T_action, H₄_T_action]
+    ring)
+",lm,SpherePacking/ModularForms/JacobiTheta/JacobiIdentity.lean,4,2,0,0.795
+sphere_packing:jacobi_g_T_action,jacobi_g_T_action,sphere_packing,research,True,solved,2,2,4,0.256,"lemma jacobi_g_T_action : (jacobi_g ∣[(2 : ℤ)] T) = -jacobi_g := by
+  unfold jacobi_g
+  (
+    simp only [SlashAction.add_slash, SlashAction.sub_slash, SlashAction.neg_slash]
+    rw [H₂_T_action, H₃_T_action, H₄_T_action]
+    ring)
+",classifier_l0.3,SpherePacking/ModularForms/JacobiTheta/JacobiIdentity.lean,4,0,2,0.795
+sphere_packing:H₄_SIF_MDifferentiable,H₄_SIF_MDifferentiable,sphere_packing,research,False,exhausted,0,1,1,4.909,,lm,SpherePacking/ModularForms/JacobiTheta/MDifferentiable.lean,2,1,0,0.7952
+sphere_packing:H₄_SIF_MDifferentiable,H₄_SIF_MDifferentiable,sphere_packing,research,False,exhausted,0,1,1,0.08700000000000001,,classifier_l0.3,SpherePacking/ModularForms/JacobiTheta/MDifferentiable.lean,2,0,1,0.7952
+sphere_packing:ResToImagAxis.SlashActionS,ResToImagAxis.SlashActionS,sphere_packing,research,False,exhausted,0,8,8,35.589,,lm,SpherePacking/ModularForms/ResToImagAxis.lean,8,8,0,0.7981
+sphere_packing:ResToImagAxis.SlashActionS,ResToImagAxis.SlashActionS,sphere_packing,research,False,exhausted,0,8,8,8.379,,classifier_l0.3,SpherePacking/ModularForms/ResToImagAxis.lean,8,0,8,0.7981
+sphere_packing:ResToImagAxis.Pos.mul,ResToImagAxis.Pos.mul,sphere_packing,research,False,exhausted,0,6,6,23.977,,lm,SpherePacking/ModularForms/ResToImagAxis.lean,4,6,0,0.801
+sphere_packing:ResToImagAxis.Pos.mul,ResToImagAxis.Pos.mul,sphere_packing,research,False,exhausted,0,6,6,1.546,,classifier_l0.3,SpherePacking/ModularForms/ResToImagAxis.lean,4,0,6,0.801
+sphere_packing:ResToImagAxis.EventuallyPos.from_pos,ResToImagAxis.EventuallyPos.from_pos,sphere_packing,research,False,exhausted,0,1,1,2.846,,lm,SpherePacking/ModularForms/ResToImagAxis.lean,2,1,0,0.8012
+sphere_packing:ResToImagAxis.EventuallyPos.from_pos,ResToImagAxis.EventuallyPos.from_pos,sphere_packing,research,False,exhausted,0,1,1,0.053,,classifier_l0.3,SpherePacking/ModularForms/ResToImagAxis.lean,2,0,1,0.8012
+sphere_packing:ResToImagAxis.EventuallyPos.mul,ResToImagAxis.EventuallyPos.mul,sphere_packing,research,False,exhausted,0,1,1,5.603,,lm,SpherePacking/ModularForms/ResToImagAxis.lean,8,1,0,0.8019000000000001
+sphere_packing:ResToImagAxis.EventuallyPos.mul,ResToImagAxis.EventuallyPos.mul,sphere_packing,research,False,exhausted,0,1,1,0.019,,classifier_l0.3,SpherePacking/ModularForms/ResToImagAxis.lean,8,0,1,0.8019000000000001
+sphere_packing:cuspForm_rpow_mul_resToImagAxis_tendsto_zero,cuspForm_rpow_mul_resToImagAxis_tendsto_zero,sphere_packing,research,False,exhausted,0,1,1,17.107,,lm,SpherePacking/ModularForms/ResToImagAxis.lean,3,1,0,0.8022
+sphere_packing:cuspForm_rpow_mul_resToImagAxis_tendsto_zero,cuspForm_rpow_mul_resToImagAxis_tendsto_zero,sphere_packing,research,False,exhausted,0,1,1,8.922,,classifier_l0.3,SpherePacking/ModularForms/ResToImagAxis.lean,3,0,1,0.8022
+sphere_packing:slashaction_generators,slashaction_generators,sphere_packing,research,False,exhausted,0,1,1,10.705,,lm,SpherePacking/ModularForms/SlashActionAuxil.lean,6,1,0,0.8029000000000001
+sphere_packing:slashaction_generators,slashaction_generators,sphere_packing,research,False,exhausted,0,1,1,0.025,,classifier_l0.3,SpherePacking/ModularForms/SlashActionAuxil.lean,6,0,1,0.8029000000000001
+sphere_packing:slashaction_generators_SL2Z,slashaction_generators_SL2Z,sphere_packing,research,False,exhausted,0,1,1,11.134,,lm,SpherePacking/ModularForms/SlashActionAuxil.lean,8,1,0,0.8032
+sphere_packing:slashaction_generators_SL2Z,slashaction_generators_SL2Z,sphere_packing,research,False,exhausted,0,1,1,0.646,,classifier_l0.3,SpherePacking/ModularForms/SlashActionAuxil.lean,8,0,1,0.8032
+sphere_packing:slashaction_generators_GL2R,slashaction_generators_GL2R,sphere_packing,research,False,exhausted,0,1,1,8.728,,lm,SpherePacking/ModularForms/SlashActionAuxil.lean,8,1,0,0.8038000000000001
+sphere_packing:slashaction_generators_GL2R,slashaction_generators_GL2R,sphere_packing,research,False,exhausted,0,1,1,0.09,,classifier_l0.3,SpherePacking/ModularForms/SlashActionAuxil.lean,8,0,1,0.8038000000000001
