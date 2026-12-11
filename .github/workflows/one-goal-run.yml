@@ -9,7 +9,7 @@
 # restores the progress log from the results branch (one-goal-bare-labels), labels only what is still missing, and pushes the progress log,
 # labels.parquet and labels.csv back to the results branch before its time is up. A pass that finds the run complete
 # does nothing. If the last pass ends with work left and this workflow is on main, it starts the workflow again (at most
-# three rounds); once nothing is left it starts the ingest workflow, which opens a pull request with the numbers.
+# eight rounds); once nothing is left it starts the ingest workflow, which opens a pull request with the numbers.
 # The pilot steps and the Claude labels used to draw the sample come from the mac-results branch (never committed).
 name: One goal per call (free NVIDIA judge)
 
@@ -28,7 +28,7 @@ on:
         description: "NVIDIA-hosted judge"
         default: "stepfun-ai/step-5-preview"
       round:
-        description: "restart count (the workflow stops restarting itself after round 3)"
+        description: "restart count (the workflow stops restarting itself after round 8)"
         default: "1"
 
 permissions:
@@ -172,7 +172,7 @@ jobs:
           python -m markov_lean.one_goal status --out "$OUT" | tee -a "$GITHUB_STEP_SUMMARY" || true
           if ! grep -q ": 0 requests to send" estimate.txt; then
             [[ "$ROUND" =~ ^[0-9]+$ ]] || ROUND=1
-            if [ "$ROUND" -ge 3 ]; then
+            if [ "$ROUND" -ge 8 ]; then
               echo "::warning ::work is left after round $ROUND; not restarting again (start it by hand to go on)"; exit 0
             fi
             echo "Work left: starting round $((ROUND + 1)) on main." | tee -a "$GITHUB_STEP_SUMMARY"
