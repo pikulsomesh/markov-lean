@@ -6,6 +6,8 @@
 #
 #   scripts/ingest.sh one-goal [DIR]   # one-goal judge: branch one-goal-labels (or DIR with labels.parquet,
 #                                      #   sample.json) -> calibration one-goal + expert rescored with it
+#   scripts/ingest.sh one-goal-bare [DIR]  # the same with theorem names hidden (view goal): branch
+#                                      #   one-goal-bare-labels (GitHub runner, .github/workflows/one-goal-run.yml)
 #   scripts/ingest.sh goal-pass [CSV]  # goal-only expert pass: branch expert-labels-goal (or a labels.csv)
 #                                      #   -> goal_pass
 #   scripts/ingest.sh ai-cases [REF..] # AI vs human per judge: analysis folders on case-labels, mac-results and
@@ -74,6 +76,24 @@ do_one_goal() {
   source_note one-goal "branch one-goal-labels $sha" "labels $src/labels.parquet"
   numbers one-goal --src "results/calibration/one_goal/$slug"
   numbers expert
+}
+
+do_one_goal_bare() {
+  local src="${1:-}" sha="local"
+  if [ -z "$src" ]; then
+    has_ref one-goal-bare-labels || { echo "no one-goal-bare-labels branch yet (Actions: one-goal-run.yml)"; return 3; }
+    sha="$(fetch one-goal-bare-labels "$TMP/ogb" '^results/one_goal/[^/]+_goal/(labels\.parquet|sample\.json|summary\.json|nim_stats\.json)$')"
+    src="$(dirname "$(ls "$TMP"/ogb/results/one_goal/*_goal/labels.parquet | head -1)")"
+  fi
+  [ -f "$src/labels.parquet" ] && [ -f "$src/sample.json" ] || { echo "no labels.parquet and sample.json in $src" >&2; return 1; }
+  need_pilot
+  local slug; slug="$(basename "$src")"
+  case "$slug" in *_goal) ;; *) slug="${slug}_goal" ;; esac
+  say "one-goal-bare: calibration one-goal on $src"
+  "$PY" -m markov_lean.calibration one-goal --labels "$src/labels.parquet" --out "results/calibration/one_goal/$slug" "${boot[@]}" >/dev/null
+  [ -f "$src/SIMULATED" ] && cp "$src/SIMULATED" "results/calibration/one_goal/$slug/"
+  source_note one-goal-bare "branch one-goal-bare-labels $sha" "labels $src/labels.parquet"
+  numbers one-goal-bare --src "results/calibration/one_goal/$slug"
 }
 
 do_goal_pass() {
@@ -151,10 +171,12 @@ run_test() {
 case "${1:-}" in
   expert) do_expert ;;
   one-goal) do_one_goal "${2:-}" ;;
+  one-goal-bare) do_one_goal_bare "${2:-}" ;;
   goal-pass) do_goal_pass "${2:-}" ;;
   ai-cases) shift; do_ai_cases "$@" ;;
   all)
     do_one_goal || [ $? = 3 ]
+    do_one_goal_bare || [ $? = 3 ]
     do_goal_pass || [ $? = 3 ]
     do_ai_cases
     do_expert

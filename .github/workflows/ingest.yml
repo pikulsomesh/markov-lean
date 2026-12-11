@@ -5,11 +5,11 @@ name: Ingest results into paper numbers
 # no workflow, so run this one by hand for them (result: ai-cases). docs/ingest.md has the details.
 on:
   push:
-    branches: [one-goal-labels, expert-labels-goal]
+    branches: [one-goal-labels, one-goal-bare-labels, expert-labels-goal]
   workflow_dispatch:
     inputs:
       result:
-        description: "one-goal, goal-pass, ai-cases or all"
+        description: "one-goal, one-goal-bare, goal-pass, ai-cases or all"
         required: true
         default: all
 permissions:
@@ -35,6 +35,7 @@ jobs:
         run: |
           case "${{ github.event_name }}:${{ github.ref_name }}" in
             push:one-goal-labels) r=one-goal ;;
+            push:one-goal-bare-labels) r=one-goal-bare ;;
             push:expert-labels-goal) r=goal-pass ;;
             *) r="${{ inputs.result }}" ;;
           esac

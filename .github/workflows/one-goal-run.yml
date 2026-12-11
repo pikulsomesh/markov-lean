@@ -1,0 +1,186 @@
+# One goal per call on a GitHub runner, with the free NVIDIA judge (markov_lean.one_goal): each sampled Mathlib proof
+# once in one request (batched) and every step again in a request of its own. With view "goal" the request shows
+# only that step's tactic and goal: no theorem name, no statement, no neighbouring steps, no position.
+#
+# Runs on a push to a branch named one-goal-run/<anything>, or by hand (Actions > Run workflow) once on main.
+# Needs the repository secret NVIDIA_API_KEY; the NVIDIA API is free and no other key is read.
+#
+# Resumable: the run is split into up to PASSES passes of at most MINUTES each, one after another. Every pass first
+# restores the progress log from the results branch (one-goal-bare-labels), labels only what is still missing, and pushes the progress log,
+# labels.parquet and labels.csv back to the results branch before its time is up. A pass that finds the run complete
+# does nothing. If the last pass ends with work left and this workflow is on main, it starts the workflow again (at most
+# eight rounds); once nothing is left it starts the ingest workflow, which opens a pull request with the numbers.
+# The pilot steps and the Claude labels used to draw the sample come from the mac-results branch (never committed).
+name: One goal per call (free NVIDIA judge)
+
+on:
+  push:
+    branches: ["one-goal-run/**"]
+  workflow_dispatch:
+    inputs:
+      proofs:
+        description: "proofs in the sample (the first 300 are the earlier context-control sample)"
+        default: "1000"
+      view:
+        description: "goal (theorem name and statement hidden) or statement"
+        default: "goal"
+      model:
+        description: "NVIDIA-hosted judge"
+        default: "stepfun-ai/step-5-preview"
+      round:
+        description: "restart count (the workflow stops restarting itself after round 8)"
+        default: "1"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: one-goal-run
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PYTHONUNBUFFERED: "1"
+  PROOFS: ${{ inputs.proofs || '1000' }}
+  VIEW: ${{ inputs.view || 'goal' }}
+  MODEL: ${{ inputs.model || 'stepfun-ai/step-5-preview' }}
+  ROUND: ${{ inputs.round || '1' }}
+  RESULTS_BRANCH: one-goal-bare-labels
+  MINUTES: "320"
+  RPM: "35"
+  WORKERS: "10"
+  STEPS: results/pilot3/judge/sample_steps.parquet
+  LABELS: results/pilot3/judge/labels.parquet
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        pass: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Settings
+        run: |
+          [[ "$PROOFS" =~ ^[0-9]+$ ]] || { echo "::error ::proofs must be a number"; exit 1; }
+          [[ "$VIEW" =~ ^(goal|statement)$ ]] || { echo "::error ::view must be goal or statement"; exit 1; }
+          [[ "$MODEL" =~ ^[A-Za-z0-9._/:-]+$ ]] || { echo "::error ::bad model name"; exit 1; }
+          OUT=$(python -c 'import sys; from markov_lean.one_goal import default_out; print(default_out(sys.argv[1], sys.argv[2]))' "$MODEL" "$VIEW")
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+      - name: Pilot steps and Claude labels (mac-results)
+        run: |
+          git fetch --quiet --depth 1 origin mac-results
+          git archive FETCH_HEAD -- "$STEPS" "$LABELS" | tar -x
+          ls -la "$(dirname "$STEPS")"
+      - name: Earlier progress (results branch)
+        run: |
+          mkdir -p "$OUT"
+          if git fetch --quiet --depth 1 origin "$RESULTS_BRANCH" 2>/dev/null; then
+            git archive FETCH_HEAD -- "$OUT" 2>/dev/null | tar -x || echo "no earlier progress for $OUT"
+          fi
+          [ -f "$OUT/progress.jsonl" ] && wc -l "$OUT/progress.jsonl" || echo "starting fresh"
+      - name: Done already?
+        id: done
+        run: |
+          python -m markov_lean.one_goal estimate --steps "$STEPS" --labels "$LABELS" --model "$MODEL" --view "$VIEW" \
+            --proofs "$PROOFS" --items '' --out "$OUT" | tee estimate.txt
+          if grep -q ": 0 requests to send" estimate.txt; then echo "done=1" >> "$GITHUB_OUTPUT"; else echo "done=0" >> "$GITHUB_OUTPUT"; fi
+      - name: Label (stops before the time limit)
+        if: steps.done.outputs.done != '1'
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          [ -n "$NVIDIA_API_KEY" ] || { echo "::error ::the repository secret NVIDIA_API_KEY is not set; nothing sent"; exit 1; }
+          start=$(date +%s)
+          for attempt in 1 2; do
+            left=$(( MINUTES * 60 - ($(date +%s) - start) ))
+            [ "$left" -gt 300 ] || break
+            retry=(); [ "$attempt" = 2 ] && retry=(--retry-failed)
+            timeout --signal=INT --kill-after=60 "$left" python -m markov_lean.one_goal label --steps "$STEPS" \
+              --labels "$LABELS" --model "$MODEL" --view "$VIEW" --proofs "$PROOFS" --items '' --rpm "$RPM" \
+              --workers "$WORKERS" --timeout 300 --out "$OUT" "${retry[@]}" || echo "::warning ::label stopped (pass ${{ matrix.pass }}, attempt $attempt)"
+          done
+      - name: Export
+        if: always()
+        run: |
+          [ -f "$OUT/progress.jsonl" ] || exit 0
+          python -m markov_lean.one_goal export --out "$OUT" || true
+          [ -f "$OUT/labels.parquet" ] && python -c 'import sys, pandas as pd; pd.read_parquet(sys.argv[1]).to_csv(sys.argv[2], index=False)' \
+            "$OUT/labels.parquet" "$OUT/labels.csv" || true
+          python -m markov_lean.one_goal status --out "$OUT" | tee -a "$GITHUB_STEP_SUMMARY" || true
+      - name: Save to the results branch
+        if: always()
+        run: |
+          [ -f "$OUT/progress.jsonl" ] || { echo "nothing to save"; exit 0; }
+          wt=$(mktemp -d)/results
+          if git fetch --quiet origin "$RESULTS_BRANCH" 2>/dev/null; then
+            git worktree add --quiet -B save "$wt" FETCH_HEAD
+          else
+            git worktree add --quiet --detach "$wt" HEAD
+            (cd "$wt" && git checkout --quiet --orphan save && git rm -rfq . && git clean -fdxq)
+          fi
+          rm -rf "${wt:?}/$OUT" && mkdir -p "$wt/$(dirname "$OUT")" && cp -r "$OUT" "$wt/$OUT"
+          cd "$wt"
+          git add -f "$OUT"
+          git commit -q -m "One goal per call ($VIEW, $MODEL): pass ${{ matrix.pass }} of run ${{ github.run_id }}" || { echo "no change"; exit 0; }
+          for i in 1 2 3 4 5; do git push -q origin "save:$RESULTS_BRANCH" && exit 0; sleep $((i * 15)); done
+          echo "::error ::could not push to $RESULTS_BRANCH; the artifact below still holds this pass"; exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: one-goal-${{ env.VIEW }}-pass-${{ matrix.pass }}
+          path: ${{ env.OUT }}
+          if-no-files-found: ignore
+          retention-days: 14
+
+  next:
+    needs: label
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Restart if work is left, else fold the labels into the paper numbers
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          OUT=$(python -c 'import sys; from markov_lean.one_goal import default_out; print(default_out(sys.argv[1], sys.argv[2]))' "$MODEL" "$VIEW")
+          git fetch --quiet --depth 1 origin mac-results && git archive FETCH_HEAD -- "$STEPS" "$LABELS" | tar -x
+          mkdir -p "$OUT"
+          git fetch --quiet --depth 1 origin "$RESULTS_BRANCH" && git archive FETCH_HEAD -- "$OUT" | tar -x || true
+          python -m markov_lean.one_goal estimate --steps "$STEPS" --labels "$LABELS" --model "$MODEL" --view "$VIEW" \
+            --proofs "$PROOFS" --items '' --out "$OUT" | tee estimate.txt
+          python -m markov_lean.one_goal status --out "$OUT" | tee -a "$GITHUB_STEP_SUMMARY" || true
+          if ! grep -q ": 0 requests to send" estimate.txt; then
+            [[ "$ROUND" =~ ^[0-9]+$ ]] || ROUND=1
+            if [ "$ROUND" -ge 8 ]; then
+              echo "::warning ::work is left after round $ROUND; not restarting again (start it by hand to go on)"; exit 0
+            fi
+            echo "Work left: starting round $((ROUND + 1)) on main." | tee -a "$GITHUB_STEP_SUMMARY"
+            gh workflow run one-goal-run.yml --ref main -f proofs="$PROOFS" -f view="$VIEW" -f model="$MODEL" \
+              -f round="$((ROUND + 1))" \
+              || echo "::warning ::could not restart (the workflow must be on main); push the run branch again"
+          else
+            echo "Complete: asking the ingest workflow to fold the labels in." | tee -a "$GITHUB_STEP_SUMMARY"
+            gh workflow run ingest.yml --ref main -f result=one-goal-bare \
+              || echo "::warning ::could not start the ingest workflow; run scripts/ingest.sh one-goal-bare"
+          fi
