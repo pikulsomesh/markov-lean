@@ -240,4 +240,9 @@ def test_sequences_become_one_tactic():
     assert as_one_tactic("have h : p := by\n  simp\nexact h") == "(\n  have h : p := by\n    simp\n  exact h)"
     assert as_one_tactic("have h : p := by\n  simp") == "have h : p := by\n  simp"
     assert as_one_tactic("unfold f; exact h") == "(\n  unfold f; exact h)"
+    # a sequence written with its later lines indented under a line that opens no block
+    assert as_one_tactic("rw [h]\n  exact foo") == "(\n  rw [h]\n  exact foo)"
+    assert as_one_tactic("refine ⟨?_, ?_⟩\n  · simp\n  · simp") == "(\n  refine ⟨?_, ?_⟩\n  · simp\n  · simp)"
+    assert as_one_tactic("calc a ≤ b := by simp\n  _ ≤ c := by simp") == "calc a ≤ b := by simp\n  _ ≤ c := by simp"
+    assert as_one_tactic("rcases h with h | h\n  | inl => x") == "rcases h with h | h\n  | inl => x"
     assert parse_tactics(answer(["rw [h]; simp"]), 3) == ["(\n  rw [h]; simp)"]

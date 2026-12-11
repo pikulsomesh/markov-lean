@@ -46,8 +46,10 @@ SYSTEM_PROMPT = (
     "You are an expert Lean 4 and Mathlib user helping a proof search. You see a theorem from a research "
     "formalization project, the tactics applied so far, and the current goal state. Propose the next single "
     "tactic, several different ways. Each tactic must run on the current goal state as it stands: one tactic "
-    "(it may span lines, e.g. a `have ... := by` block or a `calc`), no `sorry`, no `admit`, no comments, no "
-    "code fences. Order them from most to least likely to make progress, and make them genuinely different."
+    "(it may span lines, e.g. a `have ... := by` block or a `calc`) or a short sequence of tactics that run in "
+    "order (one per line at the same indentation). Never use `sorry` or `admit`, not even inside a `have`: to "
+    "set a fact aside, write `have h : T` with no proof, which makes `T` the next goal. No comments, no code "
+    "fences. Order them from most to least likely to make progress, and make them genuinely different."
 )
 SCHEMA = {
     "type": "object",
@@ -102,12 +104,30 @@ def _top_level_semicolon(t: str) -> bool:
     return False
 
 
+_OPENERS = (":= by", " by", ":=", "=>", " with", " then", " else", " do", " from", ",", "(", "[", "{", "\u2190", "<;>")
+
+
 def as_one_tactic(t: str) -> str:
     """The REPL runs one tactic per step. A proposal that is a sequence (tactics joined by ``;``, or several
-    lines at the first line's indentation) is wrapped as ``(`` + the sequence indented + ``)``, which Lean
-    reads as one tactic that runs them in order; anything else is returned unchanged."""
+    lines at one indentation) is wrapped as ``(`` + the sequence indented + ``)``, which Lean reads as one
+    tactic that runs them in order; anything else is returned unchanged.
+
+    Lines after the first count as the sequence's next tactics when they sit at column 0, or when they are all
+    indented by the same amount under a first line that opens no block (it does not end in ``by``, ``:=``,
+    ``=>`` and the like), which is how a model often writes ``rw [h]\n  exact foo``. Calc steps (``_``) and
+    match alternatives (``|``) stay with the line above."""
     lines = t.split("\n")
-    top = [l for l in lines[1:] if l.strip() and not l[0].isspace()]
+    rest = [l for l in lines[1:] if l.strip()]
+    top = [l for l in rest if not l[0].isspace()]
+    if rest and not top:
+        ind = min(len(l) - len(l.lstrip()) for l in rest)
+        first = lines[0].rstrip()
+        at_ind = [l for l in rest if len(l) - len(l.lstrip()) == ind]
+        if (not first.endswith(_OPENERS) and not first.lstrip().startswith(("calc", "conv", "match"))
+                and not any(l.lstrip().startswith(("_ ", "|")) for l in at_ind)
+                and len(lines[1]) - len(lines[1].lstrip()) == ind):
+            lines = [lines[0]] + [l[ind:] if l.strip() else l for l in lines[1:]]
+            top = at_ind
     if not top and not _top_level_semicolon(t):
         return t
     return "(\n" + "\n".join("  " + l if l.strip() else l for l in lines) + ")"
