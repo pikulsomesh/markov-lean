@@ -1,0 +1,218 @@
+"""The Haiku tactic proposer, the project goal loader and the two-arm runner, with no network and no Lean."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+from markov_lean.search.best_first import SearchConfig
+from markov_lean.search.haiku_prover import (BudgetExceeded, CostMeter, HaikuProposer, clean_tactic, parse_tactics,
+                                             rank_logprobs)
+from markov_lean.search.haiku_search import report, run
+from markov_lean.search.lean_env import TacticResult, TheoremState
+from markov_lean.search.project_goals import (context_lines, demodule, extract_decl, import_modules, pick_goals,
+                                              read_goals, split_imports)
+
+FILE = """module
+
+public import Mathlib.Data.Nat.Basic
+public import Foo.Bar
+
+@[expose] public section
+
+open Nat Real
+
+namespace Foo
+
+theorem easy (n : ℕ) : n + 0 = n := by
+  simp
+
+/-- A docstring. -/
+@[simp, blueprint "x"
+  (title := "hard")]
+theorem hard (n : ℕ) :
+    n * 1 = n := by
+  rw [Nat.mul_one]
+  done
+
+include n in
+lemma other : True := by
+  trivial
+
+end Foo
+"""
+
+
+def answer(tactics, usage=None):
+    return {"content": [{"type": "text", "text": json.dumps({"tactics": tactics})}],
+            "stop_reason": "end_turn", "usage": usage or {"input_tokens": 1000, "output_tokens": 100}}
+
+
+def test_rank_logprobs_and_clean():
+    lp = rank_logprobs(4)
+    assert len(lp) == 4 and lp == sorted(lp, reverse=True)
+    assert abs(sum(pow(2.718281828, x) for x in lp) - 1) < 1e-6
+    assert clean_tactic("```lean\nsimp\n```") == "simp"
+    assert clean_tactic("-- comment\n  rw [h]") == "rw [h]"
+
+
+def test_parse_tactics_dedupes_and_caps():
+    assert parse_tactics(answer(["simp", "simp", "ring", "omega"]), 2) == ["simp", "ring"]
+    assert parse_tactics({"content": [], "stop_reason": "refusal"}, 3) == []
+    assert parse_tactics({"content": [{"type": "text", "text": 'x {"tactics": ["linarith"]} y'}]}, 3) == ["linarith"]
+
+
+def test_meter_stops_and_persists(tmp_path):
+    m = CostMeter("claude-haiku-5-5", 0.0002, tmp_path / "cost.json")
+    m.check()
+    m.add({"input_tokens": 1000, "output_tokens": 200, "cache_creation_input_tokens": 0})
+    assert m.usd == pytest.approx((1000 * 0.10 + 200 * 0.50) / 1e6)
+    with pytest.raises(BudgetExceeded):
+        m.check()
+    again = CostMeter("claude-haiku-5-5", 1.0, tmp_path / "cost.json")
+    assert again.requests == 1 and again.usd == pytest.approx(m.usd)
+
+
+def test_proposer_caches_and_sends_no_sampling_params(tmp_path):
+    bodies = []
+
+    def post(body):
+        bodies.append(body)
+        return answer(["simp", "ring"])
+
+    p = HaikuProposer(post=post, out_dir=tmp_path, max_usd=1.0)
+    c1 = p.propose("theorem t : True := by", [], "⊢ True", n=2)
+    c2 = p.propose("theorem t : True := by", [], "⊢  True", n=2)  # same state up to spacing
+    assert [c.tactic for c in c1] == ["simp", "ring"] == [c.tactic for c in c2]
+    assert c1[0].logprob > c1[1].logprob
+    assert len(bodies) == 1 and p.cache_hits == 1
+    b = bodies[0]
+    for k in ("temperature", "top_p", "top_k"):
+        assert k not in b
+    assert b["thinking"] == {"type": "disabled"}
+    assert b["output_config"]["format"]["type"] == "json_schema"
+    # a fresh proposer reads the cache from disk
+    p2 = HaikuProposer(post=lambda b: pytest.fail("should be cached"), out_dir=tmp_path, max_usd=1.0)
+    assert [c.tactic for c in p2.propose("theorem t : True := by", [], "⊢ True", n=2)] == ["simp", "ring"]
+
+
+def test_extract_decl_cuts_docstring_attributes_and_in_lines():
+    line = FILE.splitlines().index("  rw [Nat.mul_one]") + 1
+    decl_line, pre, stmt = extract_decl(FILE, "Foo.hard", line)
+    assert stmt.startswith("theorem hard") and stmt.endswith(":= by")
+    assert "easy" in pre and "docstring" not in pre and "blueprint" not in pre
+    line = FILE.splitlines().index("  trivial") + 1
+    _, pre, stmt = extract_decl(FILE, "Foo.other", line)
+    assert stmt.startswith("include n in\nlemma other")
+    assert not pre.rstrip().endswith(" in")
+    assert extract_decl(FILE, "Foo.nothere", line) is None
+    imports, rest = split_imports(pre)
+    assert imports[0] == "module" and import_modules(imports) == ["Mathlib.Data.Nat.Basic", "Foo.Bar"]
+    assert "open Nat Real" in context_lines(rest) and "namespace Foo" in context_lines(rest)
+
+
+def test_demodule():
+    d = demodule(FILE)
+    assert "module\n" not in d and "import Foo.Bar" in d and "public" not in d
+    assert "\nsection\n" in d
+
+
+def _case(tmp_path: Path) -> tuple[Path, Path]:
+    data, src = tmp_path / "data", tmp_path / "src"
+    (src / "Foo").mkdir(parents=True)
+    (src / "Foo" / "A.lean").write_text(FILE)
+    (data / "switches").mkdir(parents=True)
+    (data / "raw").mkdir()
+    lines = FILE.splitlines()
+    pd.DataFrame({"proof_id": ["x:Foo.hard", "x:Foo.easy"], "length": [2, 1], "has_switch": [1, 1],
+                  "source": ["judge", "judge"]}).to_csv(data / "switches" / "proofs.csv", index=False)
+    pd.DataFrame({"proof_id": ["x:Foo.hard", "x:Foo.hard"], "step": [0, 1], "theorem": ["Foo.hard"] * 2,
+                  "file_path": ["Foo/A.lean"] * 2, "tactic": ["rw [Nat.mul_one]", "done"]}
+                 ).to_parquet(data / "steps.parquet")
+    (data / "raw" / "Foo.A.jsonl").write_text(json.dumps(
+        {"file_path": "Foo/A.lean", "theorem": "Foo.hard", "line": lines.index("  rw [Nat.mul_one]") + 1}) + "\n")
+    return data, src
+
+
+def test_pick_goals(tmp_path):
+    data, src = _case(tmp_path)
+    goals = pick_goals("x", data, src, n=5, log=lambda *_: None)
+    assert len(goals) == 1   # easy has length 1
+    g = goals[0]
+    assert g.module == "Foo.A" and g.ref_length == 2 and g.ref_tactics[0] == "rw [Nat.mul_one]"
+    (tmp_path / "g.jsonl").write_text(g.to_json() + "\n")
+    assert read_goals(tmp_path / "g.jsonl")[0] == g
+
+
+class FakeEnv:
+    """Solves a goal when the tactics so far plus this one contain ``rw [Nat.mul_one]``."""
+
+    def __init__(self):
+        self.generation = 0
+        self.files = []
+        self.states: dict[int, list[str]] = {}
+
+    def set_file(self, header, preamble):
+        self.files.append(header)
+
+    def close(self):
+        pass
+
+    def init_theorem(self, statement):
+        self.states[0] = []
+        return TheoremState(statement, 0, ["n : ℕ\n⊢ n * 1 = n"], 0)
+
+    def run_tactic(self, ps, tactic):
+        if tactic == "rw [Nat.mul_one]":
+            return TacticResult(ok=True, proof_state=99, goals=[], generation=0)
+        if tactic == "skip":
+            nid = len(self.states) + 1
+            self.states[nid] = self.states.get(ps, []) + [tactic]
+            return TacticResult(ok=True, proof_state=nid, goals=[f"n : ℕ\n⊢ n * 1 = n -- {nid}"], generation=0)
+        return TacticResult(ok=False, error="nope", generation=0)
+
+    def replay(self, statement, tactics):
+        raise AssertionError("no restarts in the fake")
+
+
+def test_run_two_arms_shares_cache_and_reports(tmp_path, monkeypatch):
+    data, src = _case(tmp_path)
+    goals = pick_goals("x", data, src, n=5, log=lambda *_: None)
+    gpath = tmp_path / "goals.jsonl"
+    gpath.write_text("".join(g.to_json() + "\n" for g in goals))
+    calls = []
+
+    def post(body):
+        calls.append(body)
+        return answer(["skip", "rw [Nat.mul_one]"])
+
+    import markov_lean.search.haiku_search as hs
+    monkeypatch.setitem(hs.ARMS, "lm2", {"factory": "lm", "kwargs": {"temperature": 2.0}})
+    out = tmp_path / "out"
+    prover = HaikuProposer(post=post, out_dir=out, max_usd=1.0)
+    stats = run(gpath, out, src, tmp_path, ["lm", "lm2"], 1.0, SearchConfig(max_expansions=4, n_candidates=2),
+                env=FakeEnv(), prover=prover)
+    assert stats == {"searched": 2, "solved": 2, "stopped": "finished"}
+    assert len(calls) == 1   # the second arm reuses the root's proposals
+    r = report(out)
+    assert r["paired_goals"] == 1 and r["arms"]["lm"]["solved"] == 1 and r["arms"]["lm2"]["minus_lm"] == 0
+    # resume does nothing more
+    stats = run(gpath, out, src, tmp_path, ["lm", "lm2"], 1.0, SearchConfig(max_expansions=4, n_candidates=2),
+                env=FakeEnv(), prover=prover)
+    assert stats["searched"] == 0
+
+
+def test_run_stops_at_cap(tmp_path):
+    data, src = _case(tmp_path)
+    goals = pick_goals("x", data, src, n=5, log=lambda *_: None)
+    gpath = tmp_path / "goals.jsonl"
+    gpath.write_text("".join(g.to_json() + "\n" for g in goals))
+    out = tmp_path / "out"
+    prover = HaikuProposer(post=lambda b: answer(["skip"], {"input_tokens": 10**6, "output_tokens": 0}),
+                           out_dir=out, max_usd=0.05)
+    stats = run(gpath, out, src, tmp_path, ["lm"], 0.05, SearchConfig(max_expansions=10, n_candidates=1),
+                env=FakeEnv(), prover=prover)
+    assert stats["stopped"] == "budget" and prover.meter.requests == 1
+    assert not (out / "summary.jsonl").exists()
