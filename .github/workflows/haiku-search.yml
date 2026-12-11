@@ -145,7 +145,7 @@ jobs:
             git cat-file -e "FETCH_HEAD:$DATA/$f" 2>/dev/null && paths+=("$DATA/$f")
           done
           git archive FETCH_HEAD -- "${paths[@]}" results/pilot3/classifier_prior results/pilot3/msm | tar -x
-          ls "$DATA" "$DATA/raw" | head
+          ls "$DATA" || true
 
       - name: Read the case config
         if: steps.done.outputs.done != '1'
