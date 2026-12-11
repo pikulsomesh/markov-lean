@@ -13,6 +13,8 @@ Results (``NAMES``):
   rerun when the one-goal judge lands, because it adds the one-goal judge as a labeller.
 * ``one-goal``: the one-goal-per-call judge against the same judge reading whole proofs
   (``results/calibration/one_goal/<model>/summary.json``).
+* ``one-goal-bare``: the same with theorem name and statement hidden (``--view goal``), from its own run
+  (``results/calibration/one_goal/<model>_goal/summary.json``); macros ``resOGB``.
 * ``goal-pass``: the expert's goal-only second pass of the judges' switch pairs
   (``results/calibration/goal_only/summary.json``).
 * ``ai-cases``: AI-written against human-written projects under each free judge, for every analysis folder
@@ -48,7 +50,7 @@ from typing import Any, Callable, Iterable
 import numpy as np
 import pandas as pd
 
-NAMES = ("expert", "one-goal", "goal-pass", "ai-cases")
+NAMES = ("expert", "one-goal", "one-goal-bare", "goal-pass", "ai-cases")
 OUT = Path("results") / "ingest"
 PAPER = Path("paper")
 TBD = r"\tbd"
@@ -61,6 +63,8 @@ LANDS = {
               "intro limitations paragraph",
     "one-goal": "app:expert (the one-goal judge paragraph), Sec. coherence-def / experiments.tex (coherence that "
                 "reading neighbouring goals produces), confound.tex (calibration against goal-only labellers)",
+    "one-goal-bare": "app:one-goal (review_checks.tex: the larger relabel with theorem names hidden), "
+                     "experiments.tex and discussion.tex (the order-effect sentences that point to it)",
     "goal-pass": "app:expert (second pass), Sec. data first expert check, intro 'upper bound' sentence",
     "ai-cases": "Sec. projects (AI vs human paragraph, experiments.tex), app:third-judge (judges_ai_human.tex), "
                 "fig:project-gaps, case_studies_appendix.tex table, discussion.tex (one system, one field)",
@@ -243,9 +247,15 @@ def expert_macros(src: Path) -> Macros:
     return m
 
 
-def one_goal_macros(src: Path) -> Macros:
+OG_CONDS = ("batched", "one_goal", "one_goal_bare", "consensus")
+OG_PAIRS = ("batched/one_goal", "consensus/one_goal", "batched/one_goal_bare")
+OG_KAPPAS = ("batched vs one_goal", "consensus vs one_goal", "batched vs consensus")
+
+
+def one_goal_macros(src: Path, prefix: str = "resOG", conds: tuple = OG_CONDS, pairs: tuple = OG_PAIRS,
+                    kappas: tuple = OG_KAPPAS) -> Macros:
     """``calibration one-goal`` summary: results/calibration/one_goal/<model>/summary.json."""
-    m = Macros("resOG")
+    m = Macros(prefix)
     f = src / "summary.json"
     d = json.loads(f.read_text()) if f.exists() else {}
     m.text("Model", d.get("model"), "one-goal judge model")
@@ -255,19 +265,19 @@ def one_goal_macros(src: Path) -> Macros:
         m.int_(f"Steps{rn}", r.get("steps"), f"{ref}: steps labelled in every condition")
         m.int_(f"ProofsUsed{rn}", r.get("proofs"), f"{ref}: proofs")
         for kind, kn in (("all3", "All"), ("head", "Cos")):
-            for cond in ("batched", "one_goal", "one_goal_bare", "consensus"):
+            for cond in conds:
                 if ref == "all_common" and cond == "consensus":
                     continue
                 v = g(r, "rho_wp", kind, cond, default={})
                 m.ci(f"Rho{kn}{camel(cond)}{rn}", v.get("ratio"), v.get("ci"), 3,
                      f"{ref}: rho_wp {kind} of {cond}")
-            for pair in ("batched/one_goal", "consensus/one_goal", "batched/one_goal_bare"):
+            for pair in pairs:
                 if ref == "all_common" and pair.startswith("consensus"):
                     continue
                 v = g(r, "paired", kind, pair, default={})
                 m.ci(f"Ratio{kn}{camel(pair.replace('/', ' over '))}{rn}", v.get("ratio"), v.get("ci"), 3,
                      f"{ref}: {pair} {kind} (below 1: coherence that reading neighbours adds)")
-        for pair in ("batched vs one_goal", "consensus vs one_goal", "batched vs consensus"):
+        for pair in kappas:
             if ref == "all_common" and "consensus" in pair:
                 continue
             v = g(r, "kappa", pair, default={})
@@ -275,6 +285,13 @@ def one_goal_macros(src: Path) -> Macros:
             m.pct(f"Agree{pn}{rn}", v.get("agreement"), 1, f"{ref}: step agreement {pair} (%)")
             m.num(f"Kappa{pn}{rn}", v.get("kappa"), 3, f"{ref}: Cohen's kappa {pair}")
     return m
+
+
+def one_goal_bare_macros(src: Path) -> Macros:
+    """The one-goal run with theorem names hidden (view goal): results/calibration/one_goal/<model>_goal/."""
+    return one_goal_macros(src, "resOGB", ("batched", "one_goal_bare", "consensus"),
+                           ("batched/one_goal_bare", "consensus/one_goal_bare"),
+                           ("batched vs one_goal_bare", "consensus vs one_goal_bare", "batched vs consensus"))
 
 
 def goal_pass_macros(src: Path) -> Macros:
@@ -387,15 +404,18 @@ def ai_cases_macros(src: Path) -> Macros:
 
 
 EXTRACT: dict[str, Callable[[Path], Macros]] = {"expert": expert_macros, "one-goal": one_goal_macros,
+                                                 "one-goal-bare": one_goal_bare_macros,
                                                  "goal-pass": goal_pass_macros, "ai-cases": ai_cases_macros}
 DEFAULT_SRC = {"expert": Path("results/calibration/expert"), "goal-pass": Path("results/calibration/goal_only"),
-               "ai-cases": Path("."), "one-goal": None}
+               "ai-cases": Path("."), "one-goal": None, "one-goal-bare": None}
 
 
 def default_src(name: str) -> Path:
-    if name == "one-goal":
-        found = sorted(Path("results/calibration/one_goal").glob("*/summary.json"))
-        return found[0].parent if found else Path("results/calibration/one_goal/missing")
+    if name in ("one-goal", "one-goal-bare"):
+        # the run with theorem names hidden (view goal) sits in <model>_goal; the statement-view run in <model>
+        found = [f.parent for f in sorted(Path("results/calibration/one_goal").glob("*/summary.json"))
+                 if f.parent.name.endswith("_goal") == (name == "one-goal-bare")]
+        return found[0] if found else Path("results/calibration/one_goal/missing")
     return DEFAULT_SRC[name]
 
 
