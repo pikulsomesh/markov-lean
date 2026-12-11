@@ -1,0 +1,905 @@
+proof_id,theorem,source,split,solved,stop_reason,n_tactics,expansions,nodes,elapsed,proof,arm,file_path,ref_length,api_calls,cache_hits,usd_total
+carleson:dens1_antichain,dens1_antichain,carleson,research,False,exhausted,0,19,19,60.968,,lm,Carleson/Antichain/AntichainOperator.lean,5,19,0,0.0071
+carleson:dens1_antichain,dens1_antichain,carleson,research,False,exhausted,0,19,19,3.191,,classifier_l0.3,Carleson/Antichain/AntichainOperator.lean,5,0,19,0.0071
+carleson:antichain_operator_le_volume,antichain_operator_le_volume,carleson,research,False,exhausted,0,1,1,21.901,,lm,Carleson/Antichain/AntichainOperator.lean,5,1,0,0.0074
+carleson:antichain_operator_le_volume,antichain_operator_le_volume,carleson,research,False,exhausted,0,1,1,0.139,,classifier_l0.3,Carleson/Antichain/AntichainOperator.lean,5,0,1,0.0074
+carleson:Antichain.s_L_le_s_p',Antichain.s_L_le_s_p',carleson,research,False,exhausted,0,1,1,12.593,,lm,Carleson/Antichain/AntichainTileCount.lean,4,1,0,0.0077
+carleson:Antichain.s_L_le_s_p',Antichain.s_L_le_s_p',carleson,research,False,exhausted,0,1,1,0.132,,classifier_l0.3,Carleson/Antichain/AntichainTileCount.lean,4,0,1,0.0077
+carleson:Antichain.L'_le_I_p',Antichain.L'_le_I_p',carleson,research,False,exhausted,0,1,1,11.261,,lm,Carleson/Antichain/AntichainTileCount.lean,6,1,0,0.0079
+carleson:Antichain.L'_le_I_p',Antichain.L'_le_I_p',carleson,research,False,exhausted,0,1,1,0.082,,classifier_l0.3,Carleson/Antichain/AntichainTileCount.lean,6,0,1,0.0079
+carleson:Antichain.eq_6_3_35,Antichain.eq_6_3_35,carleson,research,False,statement error: file above the lemma does not elaborate: unexpected end of input,0,0,0,9.985,,lm,Carleson/Antichain/AntichainTileCount.lean,2,0,0,0.0079
+carleson:Antichain.eq_6_3_35,Antichain.eq_6_3_35,carleson,research,False,statement error: file above the lemma does not elaborate: unexpected end of input,0,0,0,10.116,,classifier_l0.3,Carleson/Antichain/AntichainTileCount.lean,2,0,0,0.0079
+carleson:Antichain.eq_6_3_37,Antichain.eq_6_3_37,carleson,research,False,exhausted,0,1,1,13.284,,lm,Carleson/Antichain/AntichainTileCount.lean,2,1,0,0.0082
+carleson:Antichain.eq_6_3_37,Antichain.eq_6_3_37,carleson,research,False,exhausted,0,1,1,0.5690000000000001,,classifier_l0.3,Carleson/Antichain/AntichainTileCount.lean,2,0,1,0.0082
+carleson:Antichain.le_C6_1_6,Antichain.le_C6_1_6,carleson,research,False,budget,0,64,130,200.337,,lm,Carleson/Antichain/AntichainTileCount.lean,8,64,0,0.0297
+carleson:Antichain.le_C6_1_6,Antichain.le_C6_1_6,carleson,research,False,budget,0,64,130,35.765,,classifier_l0.3,Carleson/Antichain/AntichainTileCount.lean,8,7,57,0.0318
+carleson:Tile.mem_ball_of_correlation_ne_zero,Tile.mem_ball_of_correlation_ne_zero,carleson,research,True,solved,4,29,43,88.935,"lemma mem_ball_of_correlation_ne_zero {s₁ s₂ : ℤ} {x₁ x₂ y : X}
+    (hy : correlation s₁ s₂ x₁ x₂ y ≠ 0) : y ∈ ball x₁ (D ^ s₁) := by
+  (
+    by_contra h
+    simp only [correlation, indicator_apply, mem_ball, not_lt] at h hy
+    simp_all)
+  (
+    obtain ⟨h1, _⟩ := hy; unfold Ks at h1; simp_all)
+  simp_all [«ψ», Real.dist_eq, dist_comm]
+  (
+    have hpos : (0:ℝ) < (2 ^ (𝕔 * a ^ 2)) ^ s₁ := by positivity
+    nlinarith [h1.2.1, h1.2.2, h, hpos, mul_inv_cancel₀ hpos.ne'])
+",lm,Carleson/Antichain/TileCorrelation.lean,5,29,0,0.0403
+carleson:Tile.mem_ball_of_correlation_ne_zero,Tile.mem_ball_of_correlation_ne_zero,carleson,research,True,solved,4,27,39,12.952,"lemma mem_ball_of_correlation_ne_zero {s₁ s₂ : ℤ} {x₁ x₂ y : X}
+    (hy : correlation s₁ s₂ x₁ x₂ y ≠ 0) : y ∈ ball x₁ (D ^ s₁) := by
+  (
+    by_contra h
+    simp only [correlation, indicator_apply, mem_ball, not_lt] at h hy
+    simp_all)
+  (
+    obtain ⟨h1, _⟩ := hy; unfold Ks at h1; simp_all)
+  simp_all [«ψ», Real.dist_eq, dist_comm]
+  (
+    have hpos : (0:ℝ) < (2 ^ (𝕔 * a ^ 2)) ^ s₁ := by positivity
+    nlinarith [h1.2.1, h1.2.2, h, hpos, mul_inv_cancel₀ hpos.ne'])
+",classifier_l0.3,Carleson/Antichain/TileCorrelation.lean,5,0,27,0.0403
+carleson:Tile.aux_6_2_3,Tile.aux_6_2_3,carleson,research,False,exhausted,0,3,3,5.942,,lm,Carleson/Antichain/TileCorrelation.lean,3,3,0,0.041100000000000005
+carleson:Tile.aux_6_2_3,Tile.aux_6_2_3,carleson,research,False,exhausted,0,3,3,0.326,,classifier_l0.3,Carleson/Antichain/TileCorrelation.lean,3,0,3,0.041100000000000005
+carleson:Tile.range_support,Tile.range_support,carleson,research,False,budget,0,64,109,207.077,,lm,Carleson/Antichain/TileCorrelation.lean,8,64,0,0.06380000000000001
+carleson:Tile.range_support,Tile.range_support,carleson,research,False,budget,0,64,102,62.708,,classifier_l0.3,Carleson/Antichain/TileCorrelation.lean,8,4,60,0.0653
+carleson:Tile.complex_exp_lintegral,Tile.complex_exp_lintegral,carleson,research,False,exhausted,0,1,1,7.752,,lm,Carleson/Antichain/TileCorrelation.lean,7,1,0,0.0658
+carleson:Tile.complex_exp_lintegral,Tile.complex_exp_lintegral,carleson,research,False,exhausted,0,1,1,0.9510000000000001,,classifier_l0.3,Carleson/Antichain/TileCorrelation.lean,7,0,1,0.0658
+carleson:Tile.bound_6_2_26_aux,Tile.bound_6_2_26_aux,carleson,research,False,exhausted,0,52,52,135.9,,lm,Carleson/Antichain/TileCorrelation.lean,4,52,0,0.0826
+carleson:Tile.bound_6_2_26_aux,Tile.bound_6_2_26_aux,carleson,research,False,exhausted,0,52,52,8.758,,classifier_l0.3,Carleson/Antichain/TileCorrelation.lean,4,1,51,0.083
+carleson:Tile.correlation_zero_of_ne_subset,Tile.correlation_zero_of_ne_subset,carleson,research,False,budget,0,64,122,178.596,,lm,Carleson/Antichain/TileCorrelation.lean,4,64,0,0.10160000000000001
+carleson:Tile.correlation_zero_of_ne_subset,Tile.correlation_zero_of_ne_subset,carleson,research,False,budget,0,64,125,51.923,,classifier_l0.3,Carleson/Antichain/TileCorrelation.lean,4,10,54,0.105
+carleson:calculation_13,calculation_13,carleson,research,True,solved,1,1,2,6.784,"lemma calculation_13 : (2 : ℝ) ^ (2 * 𝕔 * a ^ 3 + 4 * a) = (defaultA a) ^ (2 * 𝕔 * a ^ 2 + 4) := by
+  (
+    rw [defaultA, Nat.cast_pow, Nat.cast_ofNat, ← pow_mul]; ring_nf)
+",lm,Carleson/Calculations.lean,4,1,0,0.1052
+carleson:calculation_13,calculation_13,carleson,research,True,solved,1,1,2,0.07100000000000001,"lemma calculation_13 : (2 : ℝ) ^ (2 * 𝕔 * a ^ 3 + 4 * a) = (defaultA a) ^ (2 * 𝕔 * a ^ 2 + 4) := by
+  (
+    rw [defaultA, Nat.cast_pow, Nat.cast_ofNat, ← pow_mul]; ring_nf)
+",classifier_l0.3,Carleson/Calculations.lean,4,0,1,0.1052
+carleson:calculation_convexity_bound,calculation_convexity_bound,carleson,research,False,exhausted,0,1,1,6.811,,lm,Carleson/Calculations.lean,7,1,0,0.1057
+carleson:calculation_convexity_bound,calculation_convexity_bound,carleson,research,False,exhausted,0,1,1,0.085,,classifier_l0.3,Carleson/Calculations.lean,7,0,1,0.1057
+carleson:continuous_bounded,continuous_bounded,carleson,research,True,solved,1,1,2,6.76,"lemma continuous_bounded {f : ℝ → ℂ} (hf : ContinuousOn f (Set.Icc 0 (2 * π))) :
+    ∃ C, ∀ x ∈ Set.Icc 0 (2 * π), ‖f x‖ ≤ C := by
+  (
+    obtain ⟨C, hC⟩ := (isCompact_Icc.bddAbove_image (f := fun x => ‖f x‖) hf.norm); exact ⟨C, fun x hx => hC ⟨x, hx, rfl⟩⟩)
+",lm,Carleson/Classical/Approximation.lean,5,1,0,0.1061
+carleson:continuous_bounded,continuous_bounded,carleson,research,True,solved,1,1,2,0.036000000000000004,"lemma continuous_bounded {f : ℝ → ℂ} (hf : ContinuousOn f (Set.Icc 0 (2 * π))) :
+    ∃ C, ∀ x ∈ Set.Icc 0 (2 * π), ‖f x‖ ≤ C := by
+  (
+    obtain ⟨C, hC⟩ := (isCompact_Icc.bddAbove_image (f := fun x => ‖f x‖) hf.norm); exact ⟨C, fun x hx => hC ⟨x, hx, rfl⟩⟩)
+",classifier_l0.3,Carleson/Classical/Approximation.lean,5,0,1,0.1061
+carleson:fourierCoeffOn_bound,fourierCoeffOn_bound,carleson,research,False,budget,0,64,75,168.894,,lm,Carleson/Classical/Approximation.lean,3,64,0,0.1254
+carleson:fourierCoeffOn_bound,fourierCoeffOn_bound,carleson,research,False,budget,0,64,76,14.883,,classifier_l0.3,Carleson/Classical/Approximation.lean,3,1,63,0.1258
+carleson:partialFourierSum'_eq_partialFourierSumLp,partialFourierSum'_eq_partialFourierSumLp,carleson,research,False,exhausted,0,15,15,49.329,,lm,Carleson/Classical/Basic.lean,4,15,0,0.13040000000000002
+carleson:partialFourierSum'_eq_partialFourierSumLp,partialFourierSum'_eq_partialFourierSumLp,carleson,research,False,exhausted,0,15,15,9.085,,classifier_l0.3,Carleson/Classical/Basic.lean,4,0,15,0.13040000000000002
+carleson:fourierCoeffOn_add,fourierCoeffOn_add,carleson,research,False,exhausted,0,3,3,9.015,,lm,Carleson/Classical/Basic.lean,8,3,0,0.1315
+carleson:fourierCoeffOn_add,fourierCoeffOn_add,carleson,research,False,exhausted,0,3,3,0.322,,classifier_l0.3,Carleson/Classical/Basic.lean,8,0,3,0.1315
+carleson:lower_secant_bound,lower_secant_bound,carleson,research,False,exhausted,0,5,5,20.159,,lm,Carleson/Classical/Basic.lean,8,5,0,0.1332
+carleson:lower_secant_bound,lower_secant_bound,carleson,research,False,exhausted,0,5,5,2.113,,classifier_l0.3,Carleson/Classical/Basic.lean,8,0,5,0.1332
+carleson:Real.vol_real_eq,Real.vol_real_eq,carleson,research,True,solved,2,2,5,8.73,"lemma Real.vol_real_eq {x y : ℝ} : Real.vol x y = 2 * |x - y| := by
+  (
+    unfold Real.vol; simp [Real.vol_real_eq])
+  exact Real.dist_eq x y
+",lm,Carleson/Classical/CarlesonOnTheRealLineBasic.lean,2,2,0,0.1335
+carleson:Real.vol_real_eq,Real.vol_real_eq,carleson,research,True,solved,2,2,5,0.107,"lemma Real.vol_real_eq {x y : ℝ} : Real.vol x y = 2 * |x - y| := by
+  (
+    unfold Real.vol; simp [Real.vol_real_eq])
+  exact Real.dist_eq x y
+",classifier_l0.3,Carleson/Classical/CarlesonOnTheRealLineBasic.lean,2,0,2,0.1335
+carleson:Real.vol_eq,Real.vol_eq,carleson,research,False,exhausted,0,10,10,30.023,,lm,Carleson/Classical/CarlesonOnTheRealLineBasic.lean,2,10,0,0.1365
+carleson:Real.vol_eq,Real.vol_eq,carleson,research,False,exhausted,0,10,10,0.904,,classifier_l0.3,Carleson/Classical/CarlesonOnTheRealLineBasic.lean,2,0,10,0.1365
+carleson:rcarleson,rcarleson,carleson,research,False,budget,0,64,94,154.312,,lm,Carleson/Classical/CarlesonOnTheRealLineContinuous.lean,7,64,0,0.1559
+carleson:rcarleson,rcarleson,carleson,research,False,budget,0,64,94,19.404,,classifier_l0.3,Carleson/Classical/CarlesonOnTheRealLineContinuous.lean,7,1,63,0.1562
+carleson:sup_eq_sup_dense_of_continuous,sup_eq_sup_dense_of_continuous,carleson,research,False,exhausted,0,2,2,8.267,,lm,Carleson/Classical/CarlesonOperatorReal.lean,5,2,0,0.1568
+carleson:sup_eq_sup_dense_of_continuous,sup_eq_sup_dense_of_continuous,carleson,research,False,exhausted,0,2,2,0.227,,classifier_l0.3,Carleson/Classical/CarlesonOperatorReal.lean,5,0,2,0.1568
+carleson:carlesonOperatorReal_mul,carlesonOperatorReal_mul,carleson,research,False,exhausted,0,2,2,10.211,,lm,Carleson/Classical/CarlesonOperatorReal.lean,6,2,0,0.1579
+carleson:carlesonOperatorReal_mul,carlesonOperatorReal_mul,carleson,research,False,exhausted,0,2,2,0.194,,classifier_l0.3,Carleson/Classical/CarlesonOperatorReal.lean,6,0,2,0.1579
+carleson:le_iSup_of_tendsto,le_iSup_of_tendsto,carleson,research,True,solved,1,1,2,5.134,"lemma le_iSup_of_tendsto {α β} [TopologicalSpace α] [CompleteLinearOrder α] [OrderTopology α]
+    [Nonempty β] [SemilatticeSup β] {f : β → α} {a : α} (ha : Tendsto f atTop (𝓝 a)) : a ≤ iSup f := by
+  refine le_of_tendsto ha (Filter.Eventually.of_forall fun b => le_iSup f b)
+",lm,Carleson/Classical/ControlApproximationEffectBasic.lean,4,1,0,0.1582
+carleson:le_iSup_of_tendsto,le_iSup_of_tendsto,carleson,research,True,solved,1,1,2,0.082,"lemma le_iSup_of_tendsto {α β} [TopologicalSpace α] [CompleteLinearOrder α] [OrderTopology α]
+    [Nonempty β] [SemilatticeSup β] {f : β → α} {a : α} (ha : Tendsto f atTop (𝓝 a)) : a ≤ iSup f := by
+  refine le_of_tendsto ha (Filter.Eventually.of_forall fun b => le_iSup f b)
+",classifier_l0.3,Carleson/Classical/ControlApproximationEffectBasic.lean,4,0,1,0.1582
+carleson:rcarleson_exceptional_set_estimate_specific'',rcarleson_exceptional_set_estimate_specific'',carleson,research,False,exhausted,0,1,1,4.92,,lm,Carleson/Classical/ControlApproximationEffectContinuous.lean,4,1,0,0.1585
+carleson:rcarleson_exceptional_set_estimate_specific'',rcarleson_exceptional_set_estimate_specific'',carleson,research,False,exhausted,0,1,1,0.229,,classifier_l0.3,Carleson/Classical/ControlApproximationEffectContinuous.lean,4,0,1,0.1585
+carleson:C_control_approximation_effect'_property,C_control_approximation_effect'_property,carleson,research,False,exhausted,0,6,6,18.947,,lm,Carleson/Classical/ControlApproximationEffectContinuous.lean,2,6,0,0.1607
+carleson:C_control_approximation_effect'_property,C_control_approximation_effect'_property,carleson,research,False,exhausted,0,6,6,0.342,,classifier_l0.3,Carleson/Classical/ControlApproximationEffectContinuous.lean,2,0,6,0.1607
+carleson:dirichletKernel_eq_ae,dirichletKernel_eq_ae,carleson,research,False,budget,0,64,154,171.885,,lm,Carleson/Classical/DirichletKernel.lean,7,64,0,0.1769
+carleson:dirichletKernel_eq_ae,dirichletKernel_eq_ae,carleson,research,False,budget,0,64,163,35.517,,classifier_l0.3,Carleson/Classical/DirichletKernel.lean,7,6,58,0.17830000000000001
+carleson:norm_dirichletKernel_le,norm_dirichletKernel_le,carleson,research,True,solved,3,4,5,15.753,"lemma norm_dirichletKernel_le {x : ℝ} : ‖dirichletKernel N x‖ ≤ 2 * N + 1 := by
+  (
+    unfold dirichletKernel
+    refine (norm_sum_le _ _).trans (le_of_eq ?_)
+    simp [Complex.norm_exp_ofReal_mul_I, Int.card_Icc]
+    ring)
+  (
+    simp [Complex.norm_exp, Int.card_Icc]
+    ring_nf)
+  norm_cast
+",lm,Carleson/Classical/DirichletKernel.lean,5,4,0,0.17980000000000002
+carleson:norm_dirichletKernel_le,norm_dirichletKernel_le,carleson,research,True,solved,3,4,5,2.084,"lemma norm_dirichletKernel_le {x : ℝ} : ‖dirichletKernel N x‖ ≤ 2 * N + 1 := by
+  (
+    unfold dirichletKernel
+    refine (norm_sum_le _ _).trans (le_of_eq ?_)
+    simp [Complex.norm_exp_ofReal_mul_I, Int.card_Icc]
+    ring)
+  (
+    simp [Complex.norm_exp, Int.card_Icc]
+    ring_nf)
+  norm_cast
+",classifier_l0.3,Carleson/Classical/DirichletKernel.lean,5,0,4,0.17980000000000002
+carleson:norm_dirichletKernel'_le,norm_dirichletKernel'_le,carleson,research,False,exhausted,0,5,5,17.766,,lm,Carleson/Classical/DirichletKernel.lean,5,5,0,0.18150000000000002
+carleson:norm_dirichletKernel'_le,norm_dirichletKernel'_le,carleson,research,False,exhausted,0,5,5,1.5590000000000002,,classifier_l0.3,Carleson/Classical/DirichletKernel.lean,5,0,5,0.18150000000000002
+carleson:partialFourierSum_eq_conv_dirichletKernel',partialFourierSum_eq_conv_dirichletKernel',carleson,research,False,exhausted,0,4,4,13.696,,lm,Carleson/Classical/DirichletKernel.lean,8,4,0,0.1829
+carleson:partialFourierSum_eq_conv_dirichletKernel',partialFourierSum_eq_conv_dirichletKernel',carleson,research,False,exhausted,0,4,4,0.548,,classifier_l0.3,Carleson/Classical/DirichletKernel.lean,8,0,4,0.1829
+carleson:niceKernel_pos,niceKernel_pos,carleson,research,False,exhausted,0,1,1,4.128,,lm,Carleson/Classical/HilbertStrongType.lean,7,1,0,0.183
+carleson:niceKernel_pos,niceKernel_pos,carleson,research,False,exhausted,0,1,1,0.215,,classifier_l0.3,Carleson/Classical/HilbertStrongType.lean,7,0,1,0.183
+carleson:niceKernel_le_inv,niceKernel_le_inv,carleson,research,False,exhausted,0,1,1,1.892,,lm,Carleson/Classical/HilbertStrongType.lean,4,1,0,0.1832
+carleson:niceKernel_le_inv,niceKernel_le_inv,carleson,research,False,exhausted,0,1,1,0.016,,classifier_l0.3,Carleson/Classical/HilbertStrongType.lean,4,0,1,0.1832
+carleson:niceKernel_intervalIntegrable,niceKernel_intervalIntegrable,carleson,research,False,exhausted,0,1,1,2.884,,lm,Carleson/Classical/HilbertStrongType.lean,8,1,0,0.1834
+carleson:niceKernel_intervalIntegrable,niceKernel_intervalIntegrable,carleson,research,False,exhausted,0,1,1,0.402,,classifier_l0.3,Carleson/Classical/HilbertStrongType.lean,8,0,1,0.1834
+carleson:niceKernel_upperBound,niceKernel_upperBound,carleson,research,False,exhausted,0,6,6,21.988,,lm,Carleson/Classical/HilbertStrongType.lean,7,6,0,0.1857
+carleson:niceKernel_upperBound,niceKernel_upperBound,carleson,research,False,exhausted,0,6,6,1.411,,classifier_l0.3,Carleson/Classical/HilbertStrongType.lean,7,0,6,0.1857
+carleson:niceKernel_lowerBound',niceKernel_lowerBound',carleson,research,False,exhausted,0,10,10,37.494,,lm,Carleson/Classical/HilbertStrongType.lean,6,10,0,0.1897
+carleson:niceKernel_lowerBound',niceKernel_lowerBound',carleson,research,False,exhausted,0,10,10,3.414,,classifier_l0.3,Carleson/Classical/HilbertStrongType.lean,6,0,10,0.1897
+carleson:young_convolution,young_convolution,carleson,research,False,exhausted,0,8,8,35.659,,lm,Carleson/Classical/HilbertStrongType.lean,2,8,0,0.1925
+carleson:young_convolution,young_convolution,carleson,research,False,exhausted,0,8,8,8.728,,classifier_l0.3,Carleson/Classical/HilbertStrongType.lean,2,0,8,0.1925
+carleson:periodic_dirichletApprox,periodic_dirichletApprox,carleson,research,True,solved,2,5,6,22.5,"lemma periodic_dirichletApprox (n : ℕ) : (dirichletApprox n).Periodic (2 * π) := by
+  (
+    intro x
+    simp [dirichletApprox, Real.cos_add_two_pi, Real.sin_add_two_pi])
+  (
+    left
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [dirichletKernel_periodic]
+    rw [show I * ↑k * (↑x + 2 * ↑π) = I * ↑k * ↑x + k * (2 * π * I) by push_cast; ring, Complex.exp_add, Complex.exp_nat_mul_two_pi_mul_I, mul_one])
+",lm,Carleson/Classical/HilbertStrongType.lean,8,5,0,0.1948
+carleson:periodic_dirichletApprox,periodic_dirichletApprox,carleson,research,True,solved,2,5,6,1.431,"lemma periodic_dirichletApprox (n : ℕ) : (dirichletApprox n).Periodic (2 * π) := by
+  (
+    intro x
+    simp [dirichletApprox, Real.cos_add_two_pi, Real.sin_add_two_pi])
+  (
+    left
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [dirichletKernel_periodic]
+    rw [show I * ↑k * (↑x + 2 * ↑π) = I * ↑k * ↑x + k * (2 * π * I) by push_cast; ring, Complex.exp_add, Complex.exp_nat_mul_two_pi_mul_I, mul_one])
+",classifier_l0.3,Carleson/Classical/HilbertStrongType.lean,8,0,5,0.1948
+carleson:norm_dirichletApproxAux_le,norm_dirichletApproxAux_le,carleson,research,False,exhausted,0,1,1,32.611,,lm,Carleson/Classical/HilbertStrongType.lean,8,1,0,0.1951
+carleson:norm_dirichletApproxAux_le,norm_dirichletApproxAux_le,carleson,research,False,exhausted,0,1,1,24.106,,classifier_l0.3,Carleson/Classical/HilbertStrongType.lean,8,0,1,0.1951
+carleson:partialFourierSumL2_norm,partialFourierSumL2_norm,carleson,research,False,budget,0,64,105,193.094,,lm,Carleson/Classical/SpectralProjectionBound.lean,7,64,0,0.21730000000000002
+carleson:partialFourierSumL2_norm,partialFourierSumL2_norm,carleson,research,False,budget,0,64,107,38.809,,classifier_l0.3,Carleson/Classical/SpectralProjectionBound.lean,7,3,61,0.21830000000000002
+carleson:disjoint_ℭ_of_ne,disjoint_ℭ_of_ne,carleson,research,False,exhausted,0,6,6,25.663,,lm,Carleson/Discrete/Defs.lean,4,6,0,0.2212
+carleson:disjoint_ℭ_of_ne,disjoint_ℭ_of_ne,carleson,research,False,exhausted,0,6,6,1.908,,classifier_l0.3,Carleson/Discrete/Defs.lean,4,0,6,0.2212
+carleson:dens1_le_dens',dens1_le_dens',carleson,research,False,exhausted,0,2,2,8.027,,lm,Carleson/Discrete/Defs.lean,5,2,0,0.222
+carleson:dens1_le_dens',dens1_le_dens',carleson,research,False,exhausted,0,2,2,0.773,,classifier_l0.3,Carleson/Discrete/Defs.lean,5,0,2,0.222
+carleson:𝔏₀_disjoint_ℭ₁,𝔏₀_disjoint_ℭ₁,carleson,research,False,exhausted,0,27,27,95.143,,lm,Carleson/Discrete/Defs.lean,2,27,0,0.23090000000000002
+carleson:𝔏₀_disjoint_ℭ₁,𝔏₀_disjoint_ℭ₁,carleson,research,False,exhausted,0,27,27,21.41,,classifier_l0.3,Carleson/Discrete/Defs.lean,2,0,27,0.23090000000000002
+carleson:highDensityTiles_empty,highDensityTiles_empty,carleson,research,True,solved,5,10,17,34.216,"set_option backward.isDefEq.respectTransparency.types false in
+lemma highDensityTiles_empty (hF : volume F = 0) : highDensityTiles = (∅ : Set (𝔓 X)) := by
+  refine Set.eq_empty_of_forall_notMem fun p hp => ?_
+  simp only [highDensityTiles, Set.mem_setOf_eq] at hp
+  simp [hF] at hp
+  (
+    rw [dens₂] at hp
+    simp [hF] at hp)
+  (
+    rcases hp with hp
+    simp_all [measure_mono_null inter_subset_left hF])
+",lm,Carleson/Discrete/Defs.lean,3,10,0,0.2335
+carleson:highDensityTiles_empty,highDensityTiles_empty,carleson,research,True,solved,5,9,14,6.547,"set_option backward.isDefEq.respectTransparency.types false in
+lemma highDensityTiles_empty (hF : volume F = 0) : highDensityTiles = (∅ : Set (𝔓 X)) := by
+  refine Set.eq_empty_of_forall_notMem fun p hp => ?_
+  simp only [highDensityTiles, Set.mem_setOf_eq] at hp
+  simp [hF] at hp
+  (
+    rw [dens₂] at hp
+    simp [hF] at hp)
+  (
+    rcases hp with hp
+    simp_all [measure_mono_null inter_subset_left hF])
+",classifier_l0.3,Carleson/Discrete/Defs.lean,3,0,9,0.2335
+carleson:highDensityTiles_empty',highDensityTiles_empty',carleson,research,True,solved,8,20,25,60.637,"lemma highDensityTiles_empty' (hG : volume G = 0) :
+    highDensityTiles = (∅ : Set (𝔓 X)) := by
+  simp only [highDensityTiles, Set.eq_empty_iff_forall_notMem]
+  (
+    intro p hp
+    simp only [Set.mem_setOf_eq] at hp
+    simp [hG] at hp)
+  rw [ENNReal.div_zero] at hp
+  exact absurd hp (not_lt.mpr le_top)
+  (
+    intro h
+    simp [h] at hp)
+  rw [dens₂] at hp
+  (
+    have h0 : volume F = 0 := by
+      simpa using h
+    simp [h0] at hp)
+  simp [dens₂, h0, measure_mono_null (inter_subset_left) h0] at hp
+",lm,Carleson/Discrete/Defs.lean,6,20,0,0.23900000000000002
+carleson:highDensityTiles_empty',highDensityTiles_empty',carleson,research,True,solved,8,24,30,19.779,"lemma highDensityTiles_empty' (hG : volume G = 0) :
+    highDensityTiles = (∅ : Set (𝔓 X)) := by
+  simp only [highDensityTiles, Set.eq_empty_iff_forall_notMem]
+  (
+    intro p hp
+    simp only [Set.mem_setOf_eq] at hp
+    simp [hG] at hp)
+  rw [ENNReal.div_zero] at hp
+  exact absurd hp (not_lt.mpr le_top)
+  (
+    intro h
+    simp [h] at hp)
+  rw [dens₂] at hp
+  (
+    have h0 : volume F = 0 := by
+      simpa using h
+    simp [h0] at hp)
+  simp [dens₂, h0, measure_mono_null (inter_subset_left) h0] at hp
+",classifier_l0.3,Carleson/Discrete/Defs.lean,6,4,20,0.2401
+carleson:lintegral_Ioc_layervol_one,lintegral_Ioc_layervol_one,carleson,research,False,"statement error: statement does not elaborate: unexpected end of input; expected ':=' | unsolved goals
+X : Type u_1
+inst✝² : MetricSpace X
+a : ℕ
+q : ℝ
+K : X → X → ℂ
+σ₁ σ₂ : X → ℤ
+F G : Set X
+inst✝¹ : ProofData a q K σ₁ σ₂ F G
+inst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)
+k n l : ℕ
+⊢ ?m.123 = ∫⁻ (t : ℝ) in Ioc (↑l) (↑l + 1), layervol k n (↑l + 1)",0,0,0,14.496,,lm,Carleson/Discrete/ExceptionalSet.lean,8,0,0,0.2401
+carleson:lintegral_Ioc_layervol_one,lintegral_Ioc_layervol_one,carleson,research,False,"statement error: statement does not elaborate: unexpected end of input; expected ':=' | unsolved goals
+X : Type u_1
+inst✝² : MetricSpace X
+a : ℕ
+q : ℝ
+K : X → X → ℂ
+σ₁ σ₂ : X → ℤ
+F G : Set X
+inst✝¹ : ProofData a q K σ₁ σ₂ F G
+inst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)
+k n l : ℕ
+⊢ ?m.123 = ∫⁻ (t : ℝ) in Ioc (↑l) (↑l + 1), layervol k n (↑l + 1)",0,0,0,6.425,,classifier_l0.3,Carleson/Discrete/ExceptionalSet.lean,8,0,0,0.2401
+carleson:lintegral_Ioc_layervol_le,lintegral_Ioc_layervol_le,carleson,research,False,exhausted,0,1,1,9.782,,lm,Carleson/Discrete/ExceptionalSet.lean,7,1,0,0.2404
+carleson:lintegral_Ioc_layervol_le,lintegral_Ioc_layervol_le,carleson,research,False,exhausted,0,1,1,6.485,,classifier_l0.3,Carleson/Discrete/ExceptionalSet.lean,7,0,1,0.2404
+carleson:card_𝔘m_le,card_𝔘m_le,carleson,research,False,exhausted,0,1,1,11.361,,lm,Carleson/Discrete/ExceptionalSet.lean,7,1,0,0.24070000000000003
+carleson:card_𝔘m_le,card_𝔘m_le,carleson,research,False,exhausted,0,1,1,9.304,,classifier_l0.3,Carleson/Discrete/ExceptionalSet.lean,7,0,1,0.24070000000000003
+carleson:exists_E₂_volume_pos_of_mem_𝔓pos,exists_E₂_volume_pos_of_mem_𝔓pos,carleson,research,False,exhausted,0,1,1,5.473,,lm,Carleson/Discrete/ForestComplement.lean,8,1,0,0.2409
+carleson:exists_E₂_volume_pos_of_mem_𝔓pos,exists_E₂_volume_pos_of_mem_𝔓pos,carleson,research,False,exhausted,0,1,1,0.34600000000000003,,classifier_l0.3,Carleson/Discrete/ForestComplement.lean,8,0,1,0.2409
+carleson:dens'_pos_of_mem_𝔓pos,dens'_pos_of_mem_𝔓pos,carleson,research,False,exhausted,0,1,1,9.486,,lm,Carleson/Discrete/ForestComplement.lean,7,1,0,0.24130000000000001
+carleson:dens'_pos_of_mem_𝔓pos,dens'_pos_of_mem_𝔓pos,carleson,research,False,exhausted,0,1,1,5.753,,classifier_l0.3,Carleson/Discrete/ForestComplement.lean,7,0,1,0.24130000000000001
+carleson:lt_quotient_rearrange,lt_quotient_rearrange,carleson,research,False,exhausted,0,1,1,10.374,,lm,Carleson/Discrete/ForestComplement.lean,4,1,0,0.2419
+carleson:lt_quotient_rearrange,lt_quotient_rearrange,carleson,research,False,exhausted,0,1,1,0.311,,classifier_l0.3,Carleson/Discrete/ForestComplement.lean,4,0,1,0.2419
+carleson:l_upper_bound,l_upper_bound,carleson,research,False,exhausted,0,1,1,30.179,,lm,Carleson/Discrete/ForestComplement.lean,6,1,0,0.24230000000000002
+carleson:l_upper_bound,l_upper_bound,carleson,research,False,exhausted,0,1,1,21.166,,classifier_l0.3,Carleson/Discrete/ForestComplement.lean,6,0,1,0.24230000000000002
+carleson:carlesonSum_𝔓pos_eq_sum,carlesonSum_𝔓pos_eq_sum,carleson,research,False,exhausted,0,42,42,119.985,,lm,Carleson/Discrete/ForestComplement.lean,4,42,0,0.257
+carleson:carlesonSum_𝔓pos_eq_sum,carlesonSum_𝔓pos_eq_sum,carleson,research,False,exhausted,0,42,42,10.185,,classifier_l0.3,Carleson/Discrete/ForestComplement.lean,4,0,42,0.257
+carleson:carlesonSum_𝔓pos_inter_𝔏₀_eq_sum,carlesonSum_𝔓pos_inter_𝔏₀_eq_sum,carleson,research,False,exhausted,0,1,1,12.817,,lm,Carleson/Discrete/ForestComplement.lean,6,1,0,0.25730000000000003
+carleson:carlesonSum_𝔓pos_inter_𝔏₀_eq_sum,carlesonSum_𝔓pos_inter_𝔏₀_eq_sum,carleson,research,False,exhausted,0,1,1,0.192,,classifier_l0.3,Carleson/Discrete/ForestComplement.lean,6,0,1,0.25730000000000003
+carleson:carlesonSum_𝔓pos_inter_ℭ₁_eq_add_sum,carlesonSum_𝔓pos_inter_ℭ₁_eq_add_sum,carleson,research,False,budget,0,64,73,208.094,,lm,Carleson/Discrete/ForestComplement.lean,7,64,0,0.28350000000000003
+carleson:carlesonSum_𝔓pos_inter_ℭ₁_eq_add_sum,carlesonSum_𝔓pos_inter_ℭ₁_eq_add_sum,carleson,research,False,budget,0,64,78,60.21,,classifier_l0.3,Carleson/Discrete/ForestComplement.lean,7,4,60,0.2852
+carleson:lintegral_carlesonSum_𝔓₁_compl_le_sum_aux2,lintegral_carlesonSum_𝔓₁_compl_le_sum_aux2,carleson,research,False,exhausted,0,6,6,31.277,,lm,Carleson/Discrete/ForestComplement.lean,7,6,0,0.28700000000000003
+carleson:lintegral_carlesonSum_𝔓₁_compl_le_sum_aux2,lintegral_carlesonSum_𝔓₁_compl_le_sum_aux2,carleson,research,False,exhausted,0,6,6,1.121,,classifier_l0.3,Carleson/Discrete/ForestComplement.lean,7,0,6,0.28700000000000003
+carleson:ordConnected_C1,ordConnected_C1,carleson,research,False,exhausted,0,6,6,25.999,,lm,Carleson/Discrete/ForestUnion.lean,5,6,0,0.2894
+carleson:ordConnected_C1,ordConnected_C1,carleson,research,False,exhausted,0,6,6,6.227,,classifier_l0.3,Carleson/Discrete/ForestUnion.lean,5,0,6,0.2894
+carleson:forest_geometry,forest_geometry,carleson,research,False,exhausted,0,1,1,7.172,,lm,Carleson/Discrete/ForestUnion.lean,5,1,0,0.2896
+carleson:forest_geometry,forest_geometry,carleson,research,False,exhausted,0,1,1,0.332,,classifier_l0.3,Carleson/Discrete/ForestUnion.lean,5,0,1,0.2896
+carleson:stackSize_𝔘₄_le,stackSize_𝔘₄_le,carleson,research,False,exhausted,0,10,10,77.139,,lm,Carleson/Discrete/ForestUnion.lean,2,10,0,0.29250000000000004
+carleson:stackSize_𝔘₄_le,stackSize_𝔘₄_le,carleson,research,False,exhausted,0,10,10,38.693,,classifier_l0.3,Carleson/Discrete/ForestUnion.lean,2,0,10,0.29250000000000004
+carleson:hundred_lt_D,hundred_lt_D,carleson,research,False,exhausted,0,3,3,18.257,,lm,Carleson/DoublingMeasure.lean,7,3,0,0.2937
+carleson:hundred_lt_D,hundred_lt_D,carleson,research,False,exhausted,0,3,3,2.576,,classifier_l0.3,Carleson/DoublingMeasure.lean,7,0,3,0.2937
+carleson:carlesonOperatorIntegrand_const_smul,carlesonOperatorIntegrand_const_smul,carleson,research,True,solved,2,2,4,7.85,"private lemma carlesonOperatorIntegrand_const_smul [FunctionDistances ℝ X] (K : X → X → ℂ)
+    (θ : Θ X) (R₁ R₂ : ℝ) (f : X → ℂ) (z : ℂ) :
+    carlesonOperatorIntegrand (z • K) θ R₁ R₂ f = z • carlesonOperatorIntegrand K θ R₁ R₂ f := by
+  (
+    unfold carlesonOperatorIntegrand; simp only [Pi.smul_apply, smul_eq_mul]; ring)
+  (
+    funext x; simp only [Pi.smul_apply, smul_eq_mul]; rw [← integral_const_mul]; congr 1; ext y; ring)
+",lm,Carleson/DoublingMeasure.lean,3,2,0,0.29450000000000004
+carleson:carlesonOperatorIntegrand_const_smul,carlesonOperatorIntegrand_const_smul,carleson,research,True,solved,2,2,4,0.5720000000000001,"private lemma carlesonOperatorIntegrand_const_smul [FunctionDistances ℝ X] (K : X → X → ℂ)
+    (θ : Θ X) (R₁ R₂ : ℝ) (f : X → ℂ) (z : ℂ) :
+    carlesonOperatorIntegrand (z • K) θ R₁ R₂ f = z • carlesonOperatorIntegrand K θ R₁ R₂ f := by
+  (
+    unfold carlesonOperatorIntegrand; simp only [Pi.smul_apply, smul_eq_mul]; ring)
+  (
+    funext x; simp only [Pi.smul_apply, smul_eq_mul]; rw [← integral_const_mul]; congr 1; ext y; ring)
+",classifier_l0.3,Carleson/DoublingMeasure.lean,3,0,2,0.29450000000000004
+carleson:isOneSidedKernel_const_smul,isOneSidedKernel_const_smul,carleson,research,False,"statement error: statement does not elaborate: Fields missing: `norm_K_sub_le` | unsolved goals
+X : Type u_1
+inst✝² : PseudoMetricSpace X
+inst✝¹ : MeasureSpace X
+a : ℕ
+K : X → X → ℂ
+inst✝ : IsOneSidedKernel a K
+r : ℝ
+hr : |r| ≤ 1
+x y : X
+⊢ ‖(r • K) x y‖ ≤ ↑(C_K ↑a) / Real.vol x y | unexpected token 'sorry'; expected command",0,0,0,5.397,,lm,Carleson/DoublingMeasure.lean,5,0,0,0.29450000000000004
+carleson:isOneSidedKernel_const_smul,isOneSidedKernel_const_smul,carleson,research,False,"statement error: statement does not elaborate: Fields missing: `norm_K_sub_le` | unsolved goals
+X : Type u_1
+inst✝² : PseudoMetricSpace X
+inst✝¹ : MeasureSpace X
+a : ℕ
+K : X → X → ℂ
+inst✝ : IsOneSidedKernel a K
+r : ℝ
+hr : |r| ≤ 1
+x y : X
+⊢ ‖(r • K) x y‖ ≤ ↑(C_K ↑a) / Real.vol x y | unexpected token 'sorry'; expected command",0,0,0,2.7199999999999998,,classifier_l0.3,Carleson/DoublingMeasure.lean,5,0,0,0.29450000000000004
+carleson:enorm_K_le_ball_complement,enorm_K_le_ball_complement,carleson,research,False,exhausted,0,1,1,5.373,,lm,Carleson/DoublingMeasure.lean,2,1,0,0.2948
+carleson:enorm_K_le_ball_complement,enorm_K_le_ball_complement,carleson,research,False,exhausted,0,1,1,2.947,,classifier_l0.3,Carleson/DoublingMeasure.lean,2,0,1,0.2948
+carleson:enorm_K_le_ball_complement',enorm_K_le_ball_complement',carleson,research,False,exhausted,0,1,1,5.6,,lm,Carleson/DoublingMeasure.lean,4,1,0,0.2952
+carleson:enorm_K_le_ball_complement',enorm_K_le_ball_complement',carleson,research,False,exhausted,0,1,1,3.108,,classifier_l0.3,Carleson/DoublingMeasure.lean,4,0,1,0.2952
+carleson:enorm_K_sub_le,enorm_K_sub_le,carleson,research,False,exhausted,0,1,1,4.99,,lm,Carleson/DoublingMeasure.lean,3,1,0,0.29550000000000004
+carleson:enorm_K_sub_le,enorm_K_sub_le,carleson,research,False,exhausted,0,1,1,3.039,,classifier_l0.3,Carleson/DoublingMeasure.lean,3,0,1,0.29550000000000004
+carleson:integrableOn_K_Icc,integrableOn_K_Icc,carleson,research,False,exhausted,0,1,1,6.556,,lm,Carleson/DoublingMeasure.lean,3,1,0,0.2959
+carleson:integrableOn_K_Icc,integrableOn_K_Icc,carleson,research,False,exhausted,0,1,1,3.527,,classifier_l0.3,Carleson/DoublingMeasure.lean,3,0,1,0.2959
+carleson:integrable_tile_sum_operator,integrable_tile_sum_operator,carleson,research,False,exhausted,0,4,4,15.84,,lm,Carleson/FinitaryCarleson.lean,7,4,0,0.2977
+carleson:integrable_tile_sum_operator,integrable_tile_sum_operator,carleson,research,False,exhausted,0,4,4,0.587,,classifier_l0.3,Carleson/FinitaryCarleson.lean,7,0,4,0.2977
+carleson:finitary_carleson,finitary_carleson,carleson,research,False,exhausted,0,14,14,36.976,,lm,Carleson/FinitaryCarleson.lean,7,14,0,0.30210000000000004
+carleson:finitary_carleson,finitary_carleson,carleson,research,False,exhausted,0,14,14,4.874,,classifier_l0.3,Carleson/FinitaryCarleson.lean,7,0,14,0.30210000000000004
+carleson:TileStructure.Forest.adjoint_tile_support2,TileStructure.Forest.adjoint_tile_support2,carleson,research,False,budget,0,64,100,198.304,,lm,Carleson/ForestOperator/AlmostOrthogonality.lean,4,64,0,0.3352
+carleson:TileStructure.Forest.adjoint_tile_support2,TileStructure.Forest.adjoint_tile_support2,carleson,research,False,budget,0,64,102,49.13,,classifier_l0.3,Carleson/ForestOperator/AlmostOrthogonality.lean,4,3,61,0.33690000000000003
+carleson:TileStructure.Forest.enorm_adjointCarleson_le_mul_indicator,TileStructure.Forest.enorm_adjointCarleson_le_mul_indicator,carleson,research,False,exhausted,0,1,1,4.967,,lm,Carleson/ForestOperator/AlmostOrthogonality.lean,8,1,0,0.3373
+carleson:TileStructure.Forest.enorm_adjointCarleson_le_mul_indicator,TileStructure.Forest.enorm_adjointCarleson_le_mul_indicator,carleson,research,False,exhausted,0,1,1,0.45,,classifier_l0.3,Carleson/ForestOperator/AlmostOrthogonality.lean,8,0,1,0.3373
+carleson:TileStructure.Forest.adjoint_tree_estimate,TileStructure.Forest.adjoint_tree_estimate,carleson,research,False,exhausted,0,1,1,5.216,,lm,Carleson/ForestOperator/AlmostOrthogonality.lean,4,1,0,0.3377
+carleson:TileStructure.Forest.adjoint_tree_estimate,TileStructure.Forest.adjoint_tree_estimate,carleson,research,False,exhausted,0,1,1,0.198,,classifier_l0.3,Carleson/ForestOperator/AlmostOrthogonality.lean,4,0,1,0.3377
+carleson:TileStructure.Forest.adjoint_tree_control,TileStructure.Forest.adjoint_tree_control,carleson,research,False,exhausted,0,1,1,6.064,,lm,Carleson/ForestOperator/AlmostOrthogonality.lean,7,1,0,0.3381
+carleson:TileStructure.Forest.adjoint_tree_control,TileStructure.Forest.adjoint_tree_control,carleson,research,False,exhausted,0,1,1,0.14400000000000002,,classifier_l0.3,Carleson/ForestOperator/AlmostOrthogonality.lean,7,0,1,0.3381
+carleson:TileStructure.Forest.cst_disjoint,TileStructure.Forest.cst_disjoint,carleson,research,False,budget,0,64,120,195.158,,lm,Carleson/ForestOperator/Forests.lean,3,64,0,0.35660000000000003
+carleson:TileStructure.Forest.cst_disjoint,TileStructure.Forest.cst_disjoint,carleson,research,False,budget,0,64,122,80.29,,classifier_l0.3,Carleson/ForestOperator/Forests.lean,3,13,51,0.3602
+carleson:TileStructure.Forest.stackSize_remainder_ge_one_of_exists,TileStructure.Forest.stackSize_remainder_ge_one_of_exists,carleson,research,False,exhausted,0,1,1,7.999,,lm,Carleson/ForestOperator/Forests.lean,6,1,0,0.3607
+carleson:TileStructure.Forest.stackSize_remainder_ge_one_of_exists,TileStructure.Forest.stackSize_remainder_ge_one_of_exists,carleson,research,False,exhausted,0,1,1,0.666,,classifier_l0.3,Carleson/ForestOperator/Forests.lean,6,0,1,0.3607
+carleson:TileStructure.Forest.indicator_row_bound,TileStructure.Forest.indicator_row_bound,carleson,research,False,budget,0,64,107,155.962,,lm,Carleson/ForestOperator/Forests.lean,7,64,0,0.3799
+carleson:TileStructure.Forest.indicator_row_bound,TileStructure.Forest.indicator_row_bound,carleson,research,False,budget,0,64,110,60.099,,classifier_l0.3,Carleson/ForestOperator/Forests.lean,7,19,45,0.3861
+carleson:TileStructure.Forest.adjointCarlesonRowSum_rowSupport,TileStructure.Forest.adjointCarlesonRowSum_rowSupport,carleson,research,False,budget,0,64,88,212.747,,lm,Carleson/ForestOperator/Forests.lean,8,64,0,0.4073
+carleson:TileStructure.Forest.adjointCarlesonRowSum_rowSupport,TileStructure.Forest.adjointCarlesonRowSum_rowSupport,carleson,research,False,budget,0,64,90,52.111,,classifier_l0.3,Carleson/ForestOperator/Forests.lean,8,6,58,0.4092
+carleson:forest_operator_le_volume,forest_operator_le_volume,carleson,research,False,budget,0,64,122,210.318,,lm,Carleson/ForestOperator/Forests.lean,6,64,0,0.4289
+carleson:forest_operator_le_volume,forest_operator_le_volume,carleson,research,False,budget,0,64,122,66.35,,classifier_l0.3,Carleson/ForestOperator/Forests.lean,6,4,60,0.4303
+carleson:K'.integrableOn_mul_f,K'.integrableOn_mul_f,carleson,research,False,exhausted,0,1,1,5.955,,lm,Carleson/ForestOperator/L2Estimate.lean,4,1,0,0.43060000000000004
+carleson:K'.integrableOn_mul_f,K'.integrableOn_mul_f,carleson,research,False,exhausted,0,1,1,0.193,,classifier_l0.3,Carleson/ForestOperator/L2Estimate.lean,4,0,1,0.43060000000000004
+carleson:TileStructure.Forest.volume_le_of_kissing,TileStructure.Forest.volume_le_of_kissing,carleson,research,False,exhausted,0,1,1,12.216,,lm,Carleson/ForestOperator/L2Estimate.lean,7,1,0,0.431
+carleson:TileStructure.Forest.volume_le_of_kissing,TileStructure.Forest.volume_le_of_kissing,carleson,research,False,exhausted,0,1,1,0.311,,classifier_l0.3,Carleson/ForestOperator/L2Estimate.lean,7,0,1,0.431
+carleson:TileStructure.Forest.boundedCompactSupport_eI𝒬u_mul,TileStructure.Forest.boundedCompactSupport_eI𝒬u_mul,carleson,research,False,exhausted,0,1,1,18.145,,lm,Carleson/ForestOperator/L2Estimate.lean,3,1,0,0.4313
+carleson:TileStructure.Forest.boundedCompactSupport_eI𝒬u_mul,TileStructure.Forest.boundedCompactSupport_eI𝒬u_mul,carleson,research,False,exhausted,0,1,1,0.107,,classifier_l0.3,Carleson/ForestOperator/L2Estimate.lean,3,0,1,0.4313
+carleson:TileStructure.Forest.union_𝓙₅,TileStructure.Forest.union_𝓙₅,carleson,research,False,exhausted,0,1,1,26.977,,lm,Carleson/ForestOperator/LargeSeparation.lean,3,1,0,0.43170000000000003
+carleson:TileStructure.Forest.union_𝓙₅,TileStructure.Forest.union_𝓙₅,carleson,research,False,exhausted,0,1,1,16.663,,classifier_l0.3,Carleson/ForestOperator/LargeSeparation.lean,3,0,1,0.43170000000000003
+carleson:TileStructure.Forest.sum_χ,TileStructure.Forest.sum_χ,carleson,research,False,budget,0,64,89,155.845,,lm,Carleson/ForestOperator/LargeSeparation.lean,5,64,0,0.452
+carleson:TileStructure.Forest.sum_χ,TileStructure.Forest.sum_χ,carleson,research,False,budget,0,64,86,25.291,,classifier_l0.3,Carleson/ForestOperator/LargeSeparation.lean,5,2,62,0.45270000000000005
+carleson:TileStructure.Forest.χ_le_indicator,TileStructure.Forest.χ_le_indicator,carleson,research,False,exhausted,0,3,3,14.183,,lm,Carleson/ForestOperator/LargeSeparation.lean,5,3,0,0.4539
+carleson:TileStructure.Forest.χ_le_indicator,TileStructure.Forest.χ_le_indicator,carleson,research,False,exhausted,0,3,3,1.596,,classifier_l0.3,Carleson/ForestOperator/LargeSeparation.lean,5,0,3,0.4539
+carleson:TileStructure.Forest.volume_cpDsp_bound,TileStructure.Forest.volume_cpDsp_bound,carleson,research,False,budget,0,64,86,236.563,,lm,Carleson/ForestOperator/LargeSeparation.lean,5,64,0,0.484
+carleson:TileStructure.Forest.volume_cpDsp_bound,TileStructure.Forest.volume_cpDsp_bound,carleson,research,False,budget,0,64,86,19.769,,classifier_l0.3,Carleson/ForestOperator/LargeSeparation.lean,5,1,63,0.4844
+carleson:TileStructure.Forest.le_C7_5_4,TileStructure.Forest.le_C7_5_4,carleson,research,False,budget,0,64,101,186.81,,lm,Carleson/ForestOperator/LargeSeparation.lean,6,64,0,0.5013000000000001
+carleson:TileStructure.Forest.le_C7_5_4,TileStructure.Forest.le_C7_5_4,carleson,research,False,budget,0,64,105,51.419,,classifier_l0.3,Carleson/ForestOperator/LargeSeparation.lean,6,9,55,0.5041
+carleson:TileStructure.Forest.S_eq_zero_of_topCube_mem_𝓙₀,TileStructure.Forest.S_eq_zero_of_topCube_mem_𝓙₀,carleson,research,False,exhausted,0,2,2,7.09,,lm,Carleson/ForestOperator/PointwiseEstimate.lean,3,2,0,0.5045000000000001
+carleson:TileStructure.Forest.S_eq_zero_of_topCube_mem_𝓙₀,TileStructure.Forest.S_eq_zero_of_topCube_mem_𝓙₀,carleson,research,False,exhausted,0,2,2,0.486,,classifier_l0.3,Carleson/ForestOperator/PointwiseEstimate.lean,3,0,2,0.5045000000000001
+carleson:TileStructure.Forest.ijIntegral_lt_top,TileStructure.Forest.ijIntegral_lt_top,carleson,research,False,exhausted,0,1,1,6.569,,lm,Carleson/ForestOperator/PointwiseEstimate.lean,3,1,0,0.5048
+carleson:TileStructure.Forest.ijIntegral_lt_top,TileStructure.Forest.ijIntegral_lt_top,carleson,research,False,exhausted,0,1,1,0.161,,classifier_l0.3,Carleson/ForestOperator/PointwiseEstimate.lean,3,0,1,0.5048
+carleson:TileStructure.Forest.Grid_subset_ball',TileStructure.Forest.Grid_subset_ball',carleson,research,False,budget,0,64,86,216.198,,lm,Carleson/ForestOperator/PointwiseEstimate.lean,3,64,0,0.5265000000000001
+carleson:TileStructure.Forest.Grid_subset_ball',TileStructure.Forest.Grid_subset_ball',carleson,research,False,budget,0,64,89,47.842,,classifier_l0.3,Carleson/ForestOperator/PointwiseEstimate.lean,3,2,62,0.5273
+carleson:TileStructure.Forest.sum_p_eq_sum_I_sum_p,TileStructure.Forest.sum_p_eq_sum_I_sum_p,carleson,research,False,exhausted,0,1,1,22.647,,lm,Carleson/ForestOperator/PointwiseEstimate.lean,6,1,0,0.5278
+carleson:TileStructure.Forest.sum_p_eq_sum_I_sum_p,TileStructure.Forest.sum_p_eq_sum_I_sum_p,carleson,research,False,exhausted,0,1,1,0.5,,classifier_l0.3,Carleson/ForestOperator/PointwiseEstimate.lean,6,0,1,0.5278
+carleson:TileStructure.Forest.volume_bound_of_Grid_lt,TileStructure.Forest.volume_bound_of_Grid_lt,carleson,research,False,exhausted,0,1,1,6.046,,lm,Carleson/ForestOperator/QuantativeEstimate.lean,8,1,0,0.5282
+carleson:TileStructure.Forest.volume_bound_of_Grid_lt,TileStructure.Forest.volume_bound_of_Grid_lt,carleson,research,False,exhausted,0,1,1,0.198,,classifier_l0.3,Carleson/ForestOperator/QuantativeEstimate.lean,8,0,1,0.5282
+carleson:TileStructure.Forest.local_dens2_tree_bound_aux,TileStructure.Forest.local_dens2_tree_bound_aux,carleson,research,False,exhausted,0,11,11,41.317,,lm,Carleson/ForestOperator/QuantativeEstimate.lean,5,11,0,0.5332
+carleson:TileStructure.Forest.local_dens2_tree_bound_aux,TileStructure.Forest.local_dens2_tree_bound_aux,carleson,research,False,exhausted,0,11,11,1.424,,classifier_l0.3,Carleson/ForestOperator/QuantativeEstimate.lean,5,0,11,0.5332
+carleson:TileStructure.Forest.density_tree_bound1,TileStructure.Forest.density_tree_bound1,carleson,research,False,exhausted,0,1,1,14.249,,lm,Carleson/ForestOperator/QuantativeEstimate.lean,4,1,0,0.5336000000000001
+carleson:TileStructure.Forest.density_tree_bound1,TileStructure.Forest.density_tree_bound1,carleson,research,False,exhausted,0,1,1,0.498,,classifier_l0.3,Carleson/ForestOperator/QuantativeEstimate.lean,4,0,1,0.5336000000000001
+carleson:TileStructure.Forest.density_tree_bound2,TileStructure.Forest.density_tree_bound2,carleson,research,False,exhausted,0,1,1,13.473,,lm,Carleson/ForestOperator/QuantativeEstimate.lean,5,1,0,0.534
+carleson:TileStructure.Forest.density_tree_bound2,TileStructure.Forest.density_tree_bound2,carleson,research,False,exhausted,0,1,1,0.183,,classifier_l0.3,Carleson/ForestOperator/QuantativeEstimate.lean,5,0,1,0.534
+carleson:Grid.dist_strictMono_iterate,Grid.dist_strictMono_iterate,carleson,research,False,exhausted,0,1,1,9.234,,lm,Carleson/GridStructure.lean,4,1,0,0.5344
+carleson:Grid.dist_strictMono_iterate,Grid.dist_strictMono_iterate,carleson,research,False,exhausted,0,1,1,0.176,,classifier_l0.3,Carleson/GridStructure.lean,4,0,1,0.5344
+carleson:continuous_of_iHolENorm_ne_top',continuous_of_iHolENorm_ne_top',carleson,research,False,exhausted,0,1,1,4.618,,lm,Carleson/HolderNorm.lean,6,1,0,0.5347000000000001
+carleson:continuous_of_iHolENorm_ne_top',continuous_of_iHolENorm_ne_top',carleson,research,False,exhausted,0,1,1,0.057,,classifier_l0.3,Carleson/HolderNorm.lean,6,0,1,0.5347000000000001
+carleson:cutoff_eq_zero,cutoff_eq_zero,carleson,research,False,exhausted,0,2,2,7.325,,lm,Carleson/HolderVanDerCorput.lean,3,2,0,0.5352
+carleson:cutoff_eq_zero,cutoff_eq_zero,carleson,research,False,exhausted,0,2,2,0.606,,classifier_l0.3,Carleson/HolderVanDerCorput.lean,3,0,2,0.5352
+carleson:integrable_cutoff_mul,integrable_cutoff_mul,carleson,research,False,exhausted,0,2,2,9.791,,lm,Carleson/HolderVanDerCorput.lean,8,2,0,0.5362
+carleson:integrable_cutoff_mul,integrable_cutoff_mul,carleson,research,False,exhausted,0,2,2,0.58,,classifier_l0.3,Carleson/HolderVanDerCorput.lean,8,0,2,0.5362
+carleson:support_holderApprox_subset_aux,support_holderApprox_subset_aux,carleson,research,False,exhausted,0,6,6,18.846,,lm,Carleson/HolderVanDerCorput.lean,5,6,0,0.5385
+carleson:support_holderApprox_subset_aux,support_holderApprox_subset_aux,carleson,research,False,exhausted,0,6,6,0.382,,classifier_l0.3,Carleson/HolderVanDerCorput.lean,5,0,6,0.5385
+carleson:iLipENorm_le_add,iLipENorm_le_add,carleson,research,False,exhausted,0,2,2,7.558,,lm,Carleson/LipschitzNorm.lean,3,2,0,0.5391
+carleson:iLipENorm_le_add,iLipENorm_le_add,carleson,research,False,exhausted,0,2,2,0.257,,classifier_l0.3,Carleson/LipschitzNorm.lean,3,0,2,0.5391
+carleson:MetricΘ.cdist_le_dist,MetricΘ.cdist_le_dist,carleson,research,False,exhausted,0,1,1,5.371,,lm,Carleson/MetricCarleson/Basic.lean,3,1,0,0.5394
+carleson:MetricΘ.cdist_le_dist,MetricΘ.cdist_le_dist,carleson,research,False,exhausted,0,1,1,0.10200000000000001,,classifier_l0.3,Carleson/MetricCarleson/Basic.lean,3,0,1,0.5394
+carleson:carlesonOperatorIntegrand_congr_ae,carlesonOperatorIntegrand_congr_ae,carleson,research,False,exhausted,0,1,1,2.968,,lm,Carleson/MetricCarleson/Basic.lean,5,1,0,0.5397000000000001
+carleson:carlesonOperatorIntegrand_congr_ae,carlesonOperatorIntegrand_congr_ae,carleson,research,False,exhausted,0,1,1,0.218,,classifier_l0.3,Carleson/MetricCarleson/Basic.lean,5,0,1,0.5397000000000001
+carleson:linearized_metric_carleson,linearized_metric_carleson,carleson,research,False,budget,0,64,71,150.971,,lm,Carleson/MetricCarleson/Linearized.lean,7,64,0,0.5614
+carleson:linearized_metric_carleson,linearized_metric_carleson,carleson,research,False,budget,0,64,76,30.254,,classifier_l0.3,Carleson/MetricCarleson/Linearized.lean,7,8,56,0.5643
+carleson:lowerSemicontinuous_LNT,lowerSemicontinuous_LNT,carleson,research,False,exhausted,0,35,35,96.585,,lm,Carleson/MetricCarleson/Main.lean,6,35,0,0.5750000000000001
+carleson:lowerSemicontinuous_LNT,lowerSemicontinuous_LNT,carleson,research,False,exhausted,0,35,35,8.663,,classifier_l0.3,Carleson/MetricCarleson/Main.lean,6,0,35,0.5750000000000001
+carleson:metric_carleson',metric_carleson',carleson,research,False,budget,0,64,111,178.505,,lm,Carleson/MetricCarleson/Main.lean,3,64,0,0.5971000000000001
+carleson:metric_carleson',metric_carleson',carleson,research,False,budget,0,64,110,38.509,,classifier_l0.3,Carleson/MetricCarleson/Main.lean,3,4,60,0.5983
+carleson:exists_volume_slice_lt_eps,exists_volume_slice_lt_eps,carleson,research,False,exhausted,0,1,1,10.715,,lm,Carleson/MetricCarleson/Truncation.lean,7,1,0,0.5986
+carleson:exists_volume_slice_lt_eps,exists_volume_slice_lt_eps,carleson,research,False,exhausted,0,1,1,1.666,,classifier_l0.3,Carleson/MetricCarleson/Truncation.lean,7,0,1,0.5986
+carleson:MeasureTheory.BoundedCompactSupport.carlesonOn,MeasureTheory.BoundedCompactSupport.carlesonOn,carleson,research,False,"statement error: statement does not elaborate: Fields missing: `hasCompactSupport` | unsolved goals
+X : Type u_1
+a : ℕ
+q : ℝ
+K : X → X → ℂ
+σ₁ σ₂ : X → ℤ
+F G : Set X
+inst✝² : PseudoMetricSpace X
+inst✝¹ : ProofData a q K σ₁ σ₂ F G
+inst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)
+p : 𝔓 X
+f : X → ℂ
+hf : BoundedCompactSupport f volume
+⊢ MemLp (_root_.carlesonOn p f) ⊤ volume | unexpected token 'sorry'; expected command",0,0,0,5.251,,lm,Carleson/Operators.lean,3,0,0,0.5986
+carleson:MeasureTheory.BoundedCompactSupport.carlesonOn,MeasureTheory.BoundedCompactSupport.carlesonOn,carleson,research,False,"statement error: statement does not elaborate: Fields missing: `hasCompactSupport` | unsolved goals
+X : Type u_1
+a : ℕ
+q : ℝ
+K : X → X → ℂ
+σ₁ σ₂ : X → ℤ
+F G : Set X
+inst✝² : PseudoMetricSpace X
+inst✝¹ : ProofData a q K σ₁ σ₂ F G
+inst✝ : TileStructure Q D κ (defaultS X) (cancelPt X)
+p : 𝔓 X
+f : X → ℂ
+hf : BoundedCompactSupport f volume
+⊢ MemLp (_root_.carlesonOn p f) ⊤ volume | unexpected token 'sorry'; expected command",0,0,0,1.709,,classifier_l0.3,Carleson/Operators.lean,3,0,0,0.5986
+carleson:adjointCarlesonSum_inter,adjointCarlesonSum_inter,carleson,research,False,exhausted,0,1,1,6.175,,lm,Carleson/Operators.lean,8,1,0,0.599
+carleson:adjointCarlesonSum_inter,adjointCarlesonSum_inter,carleson,research,False,exhausted,0,1,1,2.436,,classifier_l0.3,Carleson/Operators.lean,8,0,1,0.599
+carleson:adjoint_eq_adjoint_indicator,adjoint_eq_adjoint_indicator,carleson,research,False,exhausted,0,1,1,5.4,,lm,Carleson/Operators.lean,3,1,0,0.5994
+carleson:adjoint_eq_adjoint_indicator,adjoint_eq_adjoint_indicator,carleson,research,False,exhausted,0,1,1,2.609,,classifier_l0.3,Carleson/Operators.lean,3,0,1,0.5994
+carleson:DκZ_le_two_rpow_100,DκZ_le_two_rpow_100,carleson,research,False,budget,0,64,133,143.773,,lm,Carleson/ProofData.lean,6,64,0,0.6181
+carleson:DκZ_le_two_rpow_100,DκZ_le_two_rpow_100,carleson,research,False,budget,0,64,144,26.532,,classifier_l0.3,Carleson/ProofData.lean,6,7,57,0.6203000000000001
+carleson:ψ_formula₀,ψ_formula₀,carleson,research,False,exhausted,0,3,3,12.442,,lm,Carleson/Psi.lean,2,3,0,0.6212
+carleson:ψ_formula₀,ψ_formula₀,carleson,research,False,exhausted,0,3,3,1.6880000000000002,,classifier_l0.3,Carleson/Psi.lean,2,0,3,0.6212
+carleson:sum_ψ₁,sum_ψ₁,carleson,research,False,budget,0,64,131,220.607,,lm,Carleson/Psi.lean,8,64,0,0.6433
+carleson:sum_ψ₁,sum_ψ₁,carleson,research,False,budget,0,64,148,67.571,,classifier_l0.3,Carleson/Psi.lean,8,8,56,0.6455000000000001
+carleson:kernel_bound,kernel_bound,carleson,research,False,exhausted,0,1,1,6.229,,lm,Carleson/Psi.lean,4,1,0,0.6457
+carleson:kernel_bound,kernel_bound,carleson,research,False,exhausted,0,1,1,0.135,,classifier_l0.3,Carleson/Psi.lean,4,0,1,0.6457
+carleson:DoublingMeasure.volume_real_ball_two_le_same_repeat',DoublingMeasure.volume_real_ball_two_le_same_repeat',carleson,research,False,exhausted,0,1,1,6.851,,lm,Carleson/Psi.lean,2,1,0,0.6459
+carleson:DoublingMeasure.volume_real_ball_two_le_same_repeat',DoublingMeasure.volume_real_ball_two_le_same_repeat',carleson,research,False,exhausted,0,1,1,0.109,,classifier_l0.3,Carleson/Psi.lean,2,0,1,0.6459
+carleson:enorm_ψ_sub_ψ_le_two,enorm_ψ_sub_ψ_le_two,carleson,research,False,exhausted,0,1,1,10.57,,lm,Carleson/Psi.lean,2,1,0,0.6463
+carleson:enorm_ψ_sub_ψ_le_two,enorm_ψ_sub_ψ_le_two,carleson,research,False,exhausted,0,1,1,0.04,,classifier_l0.3,Carleson/Psi.lean,2,0,1,0.6463
+carleson:enorm_Ks_sub_Ks_le_close_pt2,enorm_Ks_sub_Ks_le_close_pt2,carleson,research,False,budget,0,64,115,181.445,,lm,Carleson/Psi.lean,8,64,0,0.6674
+carleson:enorm_Ks_sub_Ks_le_close_pt2,enorm_Ks_sub_Ks_le_close_pt2,carleson,research,False,budget,0,64,120,43.506,,classifier_l0.3,Carleson/Psi.lean,8,6,58,0.6696000000000001
+carleson:enorm_Ks_sub_Ks_le,enorm_Ks_sub_Ks_le,carleson,research,False,budget,0,64,92,177.045,,lm,Carleson/Psi.lean,8,64,0,0.6911
+carleson:enorm_Ks_sub_Ks_le,enorm_Ks_sub_Ks_le,carleson,research,False,budget,0,64,94,28.129,,classifier_l0.3,Carleson/Psi.lean,8,4,60,0.6921
+carleson:Ks_eq_zero_of_le_dist,Ks_eq_zero_of_le_dist,carleson,research,False,exhausted,0,6,6,32.703,,lm,Carleson/Psi.lean,8,6,0,0.6939000000000001
+carleson:Ks_eq_zero_of_le_dist,Ks_eq_zero_of_le_dist,carleson,research,False,exhausted,0,6,6,5.776,,classifier_l0.3,Carleson/Psi.lean,8,0,6,0.6939000000000001
+carleson:zorn_apply_maximal_set,zorn_apply_maximal_set,carleson,research,False,exhausted,0,1,1,9.408,,lm,Carleson/TileExistence.lean,4,1,0,0.6942
+carleson:zorn_apply_maximal_set,zorn_apply_maximal_set,carleson,research,False,exhausted,0,1,1,0.20400000000000001,,classifier_l0.3,Carleson/TileExistence.lean,4,0,1,0.6942
+carleson:Yk_finite,Yk_finite,carleson,research,False,budget,0,64,72,144.54,,lm,Carleson/TileExistence.lean,2,64,0,0.7136
+carleson:Yk_finite,Yk_finite,carleson,research,False,budget,0,64,72,10.334,,classifier_l0.3,Carleson/TileExistence.lean,2,1,63,0.7139
+carleson:I3_nonempty,I3_nonempty,carleson,research,False,exhausted,0,1,1,11.06,,lm,Carleson/TileExistence.lean,3,1,0,0.7142000000000001
+carleson:I3_nonempty,I3_nonempty,carleson,research,False,exhausted,0,1,1,1.35,,classifier_l0.3,Carleson/TileExistence.lean,3,0,1,0.7142000000000001
+carleson:volume_tile_le_volume_ball,volume_tile_le_volume_ball,carleson,research,False,exhausted,0,1,1,12.306,,lm,Carleson/TileExistence.lean,6,1,0,0.7144
+carleson:volume_tile_le_volume_ball,volume_tile_le_volume_ball,carleson,research,False,exhausted,0,1,1,0.135,,classifier_l0.3,Carleson/TileExistence.lean,6,0,1,0.7144
+carleson:Construction.disjoint_frequency_cubes,Construction.disjoint_frequency_cubes,carleson,research,False,exhausted,0,1,1,22.385,,lm,Carleson/TileExistence.lean,2,1,0,0.7149
+carleson:Construction.disjoint_frequency_cubes,Construction.disjoint_frequency_cubes,carleson,research,False,exhausted,0,1,1,0.358,,classifier_l0.3,Carleson/TileExistence.lean,2,0,1,0.7149
+carleson:volume_xDsp_bound,volume_xDsp_bound,carleson,research,False,exhausted,0,2,2,9.587,,lm,Carleson/TileStructure.lean,6,2,0,0.7156
+carleson:volume_xDsp_bound,volume_xDsp_bound,carleson,research,False,exhausted,0,2,2,0.278,,classifier_l0.3,Carleson/TileStructure.lean,6,0,2,0.7156
+carleson:volume_xDsp_bound_4,volume_xDsp_bound_4,carleson,research,False,exhausted,0,1,1,5.594,,lm,Carleson/TileStructure.lean,6,1,0,0.7162000000000001
+carleson:volume_xDsp_bound_4,volume_xDsp_bound_4,carleson,research,False,exhausted,0,1,1,0.066,,classifier_l0.3,Carleson/TileStructure.lean,6,0,1,0.7162000000000001
+carleson:dist_LTSeries,dist_LTSeries,carleson,research,False,exhausted,0,1,1,7.099,,lm,Carleson/TileStructure.lean,7,1,0,0.7166
+carleson:dist_LTSeries,dist_LTSeries,carleson,research,False,exhausted,0,1,1,0.124,,classifier_l0.3,Carleson/TileStructure.lean,7,0,1,0.7166
+carleson:wiggle_order_11_10,wiggle_order_11_10,carleson,research,False,exhausted,0,1,1,13.476,,lm,Carleson/TileStructure.lean,5,1,0,0.7168
+carleson:wiggle_order_11_10,wiggle_order_11_10,carleson,research,False,exhausted,0,1,1,3.464,,classifier_l0.3,Carleson/TileStructure.lean,5,0,1,0.7168
+carleson:fourierCoeff_comp_equivAddCircle,fourierCoeff_comp_equivAddCircle,carleson,research,False,exhausted,0,2,2,7.514,,lm,Carleson/ToMathlib/Analysis/Fourier/AddCircle.lean,3,2,0,0.7174
+carleson:fourierCoeff_comp_equivAddCircle,fourierCoeff_comp_equivAddCircle,carleson,research,False,exhausted,0,2,2,0.426,,classifier_l0.3,Carleson/ToMathlib/Analysis/Fourier/AddCircle.lean,3,0,2,0.7174
+carleson:RCLike.component_one_add_neg_one,RCLike.component_one_add_neg_one,carleson,research,True,solved,2,2,4,8.329,"private lemma component_one_add_neg_one {𝕂 : Type*} [RCLike 𝕂] (a : 𝕂) :
+    algebraMap ℝ 𝕂 (component 1 a).toReal +
+      (-1 : 𝕂) * algebraMap ℝ 𝕂 (component (-1) a).toReal = algebraMap ℝ 𝕂 (re a) := by
+  (
+    simp [component, algebraMap_eq_ofReal]; ring)
+  rcases le_total (re a) 0 with h | h <;> simp [h, max_eq_left, max_eq_right, sub_eq_add_neg]
+",lm,Carleson/ToMathlib/Analysis/RCLike/Components.lean,6,2,0,0.7179
+carleson:RCLike.component_one_add_neg_one,RCLike.component_one_add_neg_one,carleson,research,True,solved,2,2,4,1.084,"private lemma component_one_add_neg_one {𝕂 : Type*} [RCLike 𝕂] (a : 𝕂) :
+    algebraMap ℝ 𝕂 (component 1 a).toReal +
+      (-1 : 𝕂) * algebraMap ℝ 𝕂 (component (-1) a).toReal = algebraMap ℝ 𝕂 (re a) := by
+  (
+    simp [component, algebraMap_eq_ofReal]; ring)
+  rcases le_total (re a) 0 with h | h <;> simp [h, max_eq_left, max_eq_right, sub_eq_add_neg]
+",classifier_l0.3,Carleson/ToMathlib/Analysis/RCLike/Components.lean,6,0,2,0.7179
+carleson:RCLike.norm_posIm_le,RCLike.norm_posIm_le,carleson,research,False,budget,0,64,91,176.224,,lm,Carleson/ToMathlib/Analysis/RCLike/Components.lean,3,64,0,0.7373000000000001
+carleson:RCLike.norm_posIm_le,RCLike.norm_posIm_le,carleson,research,False,budget,0,64,83,35.125,,classifier_l0.3,Carleson/ToMathlib/Analysis/RCLike/Components.lean,3,5,59,0.7386
+carleson:RCLike.norm_negIm_le,RCLike.norm_negIm_le,carleson,research,False,exhausted,0,6,6,18.915,,lm,Carleson/ToMathlib/Analysis/RCLike/Components.lean,4,6,0,0.7406
+carleson:RCLike.norm_negIm_le,RCLike.norm_negIm_le,carleson,research,False,exhausted,0,6,6,2.043,,classifier_l0.3,Carleson/ToMathlib/Analysis/RCLike/Components.lean,4,0,6,0.7406
+carleson:MeasureTheory.setLIntegral_Iio_rpow,MeasureTheory.setLIntegral_Iio_rpow,carleson,research,False,budget,0,64,118,149.091,,lm,Carleson/ToMathlib/Analysis/SpecialFunctions/Integrals/Basic.lean,7,64,0,0.7555000000000001
+carleson:MeasureTheory.setLIntegral_Iio_rpow,MeasureTheory.setLIntegral_Iio_rpow,carleson,research,False,budget,0,64,127,26.608,,classifier_l0.3,Carleson/ToMathlib/Analysis/SpecialFunctions/Integrals/Basic.lean,7,9,55,0.7576
+carleson:MeasureTheory.lintegral_rpow_of_gt,MeasureTheory.lintegral_rpow_of_gt,carleson,research,True,solved,7,31,42,93.246,"lemma lintegral_rpow_of_gt {β γ : ℝ} (hβ : 0 ≤ β) (hγ : -1 < γ) :
+    ∫⁻ s : ℝ in Set.Ioo 0 β, ENNReal.ofReal (s ^ γ) =
+    ENNReal.ofReal (β ^ (γ + 1) / (γ + 1)) := by
+  simp only [Set.Ioo, MeasureTheory.lintegral_indicator]
+  have h := integral_rpow (r := γ) (a := 0) (b := β)
+  (
+    have h0 : (0:ℝ) ^ (γ + 1) = 0 := Real.zero_rpow (by linarith)
+    rw [← ofReal_integral_eq_lintegral_ofReal])
+  have hnn : 0 ≤ᵐ[volume.restrict (Set.Ioo 0 β)] fun s : ℝ => s ^ γ := by
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
+    exact Real.rpow_nonneg hs.1.le γ
+  (
+    have hset : {x : ℝ | 0 < x ∧ x < β} = Set.Ioo 0 β := rfl
+    rw [hset]
+    congr 1
+    rw [← MeasureTheory.integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le hβ]
+    exact (h (Or.inl hγ)).trans (by rw [h0, sub_zero]))
+  exact (intervalIntegral.intervalIntegrable_rpow' hγ).1.mono_set Set.Ioo_subset_Ioc_self
+  exact (ae_restrict_mem measurableSet_Ioo).mono fun s hs => Real.rpow_nonneg hs.1.le γ
+",lm,Carleson/ToMathlib/Analysis/SpecialFunctions/Integrals/Basic.lean,4,31,0,0.7671
+carleson:MeasureTheory.lintegral_rpow_of_gt,MeasureTheory.lintegral_rpow_of_gt,carleson,research,True,solved,7,31,44,16.559,"lemma lintegral_rpow_of_gt {β γ : ℝ} (hβ : 0 ≤ β) (hγ : -1 < γ) :
+    ∫⁻ s : ℝ in Set.Ioo 0 β, ENNReal.ofReal (s ^ γ) =
+    ENNReal.ofReal (β ^ (γ + 1) / (γ + 1)) := by
+  simp only [Set.Ioo, MeasureTheory.lintegral_indicator]
+  have h := integral_rpow (r := γ) (a := 0) (b := β)
+  (
+    have h0 : (0:ℝ) ^ (γ + 1) = 0 := Real.zero_rpow (by linarith)
+    rw [← ofReal_integral_eq_lintegral_ofReal])
+  have hnn : 0 ≤ᵐ[volume.restrict (Set.Ioo 0 β)] fun s : ℝ => s ^ γ := by
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
+    exact Real.rpow_nonneg hs.1.le γ
+  (
+    have hset : {x : ℝ | 0 < x ∧ x < β} = Set.Ioo 0 β := rfl
+    rw [hset]
+    congr 1
+    rw [← MeasureTheory.integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le hβ]
+    exact (h (Or.inl hγ)).trans (by rw [h0, sub_zero]))
+  exact (intervalIntegral.intervalIntegrable_rpow' hγ).1.mono_set Set.Ioo_subset_Ioc_self
+  exact (ae_restrict_mem measurableSet_Ioo).mono fun s hs => Real.rpow_nonneg hs.1.le γ
+",classifier_l0.3,Carleson/ToMathlib/Analysis/SpecialFunctions/Integrals/Basic.lean,4,1,30,0.7674000000000001
+carleson:Set.Annulus.pairwise_disjoint_on_co_succ,Set.Annulus.pairwise_disjoint_on_co_succ,carleson,research,False,exhausted,0,1,1,14.265,,lm,Carleson/ToMathlib/Annulus.lean,3,1,0,0.7679
+carleson:Set.Annulus.pairwise_disjoint_on_co_succ,Set.Annulus.pairwise_disjoint_on_co_succ,carleson,research,False,exhausted,0,1,1,2.925,,classifier_l0.3,Carleson/ToMathlib/Annulus.lean,3,0,1,0.7679
+carleson:CoveredByBalls.zero_left,CoveredByBalls.zero_left,carleson,research,True,solved,3,3,5,7.659,"lemma zero_left : CoveredByBalls s 0 r ↔ s = ∅ := by
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  (
+    obtain ⟨t, ht⟩ := h
+    simp_all [Set.eq_empty_iff_forall_notMem])
+  (
+    subst h
+    exact ⟨∅, by simp, by simp⟩)
+",lm,Carleson/ToMathlib/CoveredByBalls.lean,4,3,0,0.7686000000000001
+carleson:CoveredByBalls.zero_left,CoveredByBalls.zero_left,carleson,research,True,solved,3,3,5,0.254,"lemma zero_left : CoveredByBalls s 0 r ↔ s = ∅ := by
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  (
+    obtain ⟨t, ht⟩ := h
+    simp_all [Set.eq_empty_iff_forall_notMem])
+  (
+    subst h
+    exact ⟨∅, by simp, by simp⟩)
+",classifier_l0.3,Carleson/ToMathlib/CoveredByBalls.lean,4,0,3,0.7686000000000001
+carleson:CoveredByBalls.ball,CoveredByBalls.ball,carleson,research,True,solved,1,1,2,2.322,"protected lemma ball (x : X) (r : ℝ) : CoveredByBalls (ball x r) 1 r := by
+  exact ⟨{x}, by simp, by simp⟩
+",lm,Carleson/ToMathlib/CoveredByBalls.lean,5,1,0,0.7688
+carleson:CoveredByBalls.ball,CoveredByBalls.ball,carleson,research,True,solved,1,1,2,0.034,"protected lemma ball (x : X) (r : ℝ) : CoveredByBalls (ball x r) 1 r := by
+  exact ⟨{x}, by simp, by simp⟩
+",classifier_l0.3,Carleson/ToMathlib/CoveredByBalls.lean,5,0,1,0.7688
+carleson:AllBallsCoverBalls.ballsCoverBalls_pow,AllBallsCoverBalls.ballsCoverBalls_pow,carleson,research,False,exhausted,0,1,1,6.697,,lm,Carleson/ToMathlib/CoveredByBalls.lean,2,1,0,0.7691
+carleson:AllBallsCoverBalls.ballsCoverBalls_pow,AllBallsCoverBalls.ballsCoverBalls_pow,carleson,research,False,exhausted,0,1,1,0.09,,classifier_l0.3,Carleson/ToMathlib/CoveredByBalls.lean,2,0,1,0.7691
+carleson:AllBallsCoverBalls.ballsCoverBalls,AllBallsCoverBalls.ballsCoverBalls,carleson,research,False,budget,0,64,89,146.349,,lm,Carleson/ToMathlib/CoveredByBalls.lean,8,64,0,0.7867000000000001
+carleson:AllBallsCoverBalls.ballsCoverBalls,AllBallsCoverBalls.ballsCoverBalls,carleson,research,False,budget,0,64,88,16.22,,classifier_l0.3,Carleson/ToMathlib/CoveredByBalls.lean,8,4,60,0.7878000000000001
+carleson:MeasureTheory.superlevelSet_antitone,MeasureTheory.superlevelSet_antitone,carleson,research,False,exhausted,0,1,1,4.982,,lm,Carleson/ToMathlib/Distribution.lean,4,1,0,0.788
+carleson:MeasureTheory.superlevelSet_antitone,MeasureTheory.superlevelSet_antitone,carleson,research,False,exhausted,0,1,1,0.432,,classifier_l0.3,Carleson/ToMathlib/Distribution.lean,4,0,1,0.788
+carleson:MeasureTheory.distribution_add_le_of_enorm,MeasureTheory.distribution_add_le_of_enorm,carleson,research,False,exhausted,0,4,4,16.9,,lm,Carleson/ToMathlib/Distribution.lean,7,4,0,0.7902
+carleson:MeasureTheory.distribution_add_le_of_enorm,MeasureTheory.distribution_add_le_of_enorm,carleson,research,False,exhausted,0,4,4,1.086,,classifier_l0.3,Carleson/ToMathlib/Distribution.lean,7,0,4,0.7902
+carleson:MeasureTheory.approx_above_superset,MeasureTheory.approx_above_superset,carleson,research,False,exhausted,0,1,1,4.574,,lm,Carleson/ToMathlib/Distribution.lean,4,1,0,0.7907000000000001
+carleson:MeasureTheory.approx_above_superset,MeasureTheory.approx_above_superset,carleson,research,False,exhausted,0,1,1,0.169,,classifier_l0.3,Carleson/ToMathlib/Distribution.lean,4,0,1,0.7907000000000001
+carleson:MeasureTheory.tendsto_measure_iUnion_distribution,MeasureTheory.tendsto_measure_iUnion_distribution,carleson,research,False,exhausted,0,2,2,6.5969999999999995,,lm,Carleson/ToMathlib/Distribution.lean,3,2,0,0.7915000000000001
+carleson:MeasureTheory.tendsto_measure_iUnion_distribution,MeasureTheory.tendsto_measure_iUnion_distribution,carleson,research,False,exhausted,0,2,2,0.43,,classifier_l0.3,Carleson/ToMathlib/Distribution.lean,3,0,2,0.7915000000000001
+carleson:MeasureTheory.distribution_pow,MeasureTheory.distribution_pow,carleson,research,False,exhausted,0,4,4,13.992,,lm,Carleson/ToMathlib/Distribution.lean,6,4,0,0.7928000000000001
+carleson:MeasureTheory.distribution_pow,MeasureTheory.distribution_pow,carleson,research,False,exhausted,0,4,4,2.013,,classifier_l0.3,Carleson/ToMathlib/Distribution.lean,6,0,4,0.7928000000000001
+carleson:MeasureTheory.distribution_mono_left,MeasureTheory.distribution_mono_left,carleson,research,True,solved,1,1,2,3.801,"lemma distribution_mono_left (h : ∀ᵐ x ∂μ, ‖f x‖ₑ ≤ ‖g x‖ₑ) :
+    distribution f t μ ≤ distribution g t μ := by
+  (
+    simp only [distribution]
+    refine measure_mono_ae ?_
+    filter_upwards [h] with x hx
+    intro hlt
+    exact lt_of_lt_of_le hlt hx)
+",lm,Carleson/ToMathlib/Distribution.lean,6,1,0,0.7931
+carleson:MeasureTheory.distribution_mono_left,MeasureTheory.distribution_mono_left,carleson,research,True,solved,1,1,2,0.039,"lemma distribution_mono_left (h : ∀ᵐ x ∂μ, ‖f x‖ₑ ≤ ‖g x‖ₑ) :
+    distribution f t μ ≤ distribution g t μ := by
+  (
+    simp only [distribution]
+    refine measure_mono_ae ?_
+    filter_upwards [h] with x hx
+    intro hlt
+    exact lt_of_lt_of_le hlt hx)
+",classifier_l0.3,Carleson/ToMathlib/Distribution.lean,6,0,1,0.7931
+carleson:MeasureTheory.distribution_add_le,MeasureTheory.distribution_add_le,carleson,research,False,"statement error: statement does not elaborate: unexpected end of input; expected ':=' | unsolved goals
+α : Type u_1
+m : MeasurableSpace α
+μ : Measure α
+t s : ℝ≥0∞
+ε : Type u_13
+inst✝¹ : TopologicalSpace ε
+inst✝ : ESeminormedAddMonoid ε
+f g : α → ε
+⊢ ?m.32 ≤ μ ({x | t < ‖f x‖ₑ} ∪ {x | s < ‖g x‖ₑ})",0,0,0,2.531,,lm,Carleson/ToMathlib/Distribution.lean,3,0,0,0.7931
+carleson:MeasureTheory.distribution_add_le,MeasureTheory.distribution_add_le,carleson,research,False,"statement error: statement does not elaborate: unexpected end of input; expected ':=' | unsolved goals
+α : Type u_1
+m : MeasurableSpace α
+μ : Measure α
+t s : ℝ≥0∞
+ε : Type u_13
+inst✝¹ : TopologicalSpace ε
+inst✝ : ESeminormedAddMonoid ε
+f g : α → ε
+⊢ ?m.32 ≤ μ ({x | t < ‖f x‖ₑ} ∪ {x | s < ‖g x‖ₑ})",0,0,0,1.275,,classifier_l0.3,Carleson/ToMathlib/Distribution.lean,3,0,0,0.7931
+carleson:MeasureTheory.distribution_smul_left',MeasureTheory.distribution_smul_left',carleson,research,False,exhausted,0,1,1,6.308,,lm,Carleson/ToMathlib/Distribution.lean,4,1,0,0.7935
+carleson:MeasureTheory.distribution_smul_left',MeasureTheory.distribution_smul_left',carleson,research,False,exhausted,0,1,1,3.802,,classifier_l0.3,Carleson/ToMathlib/Distribution.lean,4,0,1,0.7935
+carleson:tr_union,tr_union,carleson,research,True,solved,2,2,4,8.633,"lemma tr_union (𝓑) (r : ι → ℝ) : 𝓑 = ⋃ k, tr 𝓑 r k := by
+  (
+    unfold tr
+    ext i
+    simp)
+  exact fun hi => ⟨⌈r i⌉₊, Nat.le_ceil (r i)⟩
+",lm,Carleson/ToMathlib/HardyLittlewood.lean,6,2,0,0.7941
+carleson:tr_union,tr_union,carleson,research,True,solved,2,2,4,0.34800000000000003,"lemma tr_union (𝓑) (r : ι → ℝ) : 𝓑 = ⋃ k, tr 𝓑 r k := by
+  (
+    unfold tr
+    ext i
+    simp)
+  exact fun hi => ⟨⌈r i⌉₊, Nat.le_ceil (r i)⟩
+",classifier_l0.3,Carleson/ToMathlib/HardyLittlewood.lean,6,0,2,0.7941
+carleson:MeasureTheory.MemLp.maximalFunction_lt_top,MeasureTheory.MemLp.maximalFunction_lt_top,carleson,research,False,budget,0,64,78,178.891,,lm,Carleson/ToMathlib/HardyLittlewood.lean,6,64,0,0.8122
+carleson:MeasureTheory.MemLp.maximalFunction_lt_top,MeasureTheory.MemLp.maximalFunction_lt_top,carleson,research,False,budget,0,64,84,31.731,,classifier_l0.3,Carleson/ToMathlib/HardyLittlewood.lean,6,3,61,0.8131
+carleson:maximalFunction_ae_lt_top,maximalFunction_ae_lt_top,carleson,research,False,budget,0,64,77,188.313,,lm,Carleson/ToMathlib/HardyLittlewood.lean,2,64,0,0.8337
+carleson:maximalFunction_ae_lt_top,maximalFunction_ae_lt_top,carleson,research,False,budget,0,64,75,42.348,,classifier_l0.3,Carleson/ToMathlib/HardyLittlewood.lean,2,1,63,0.8342
+carleson:MeasureTheory.eLorentzNorm'_mono_enorm_ae,MeasureTheory.eLorentzNorm'_mono_enorm_ae,carleson,research,False,exhausted,0,2,2,8.139,,lm,Carleson/ToMathlib/MeasureTheory/Function/LorentzSeminorm/Defs.lean,3,2,0,0.8348
+carleson:MeasureTheory.eLorentzNorm'_mono_enorm_ae,MeasureTheory.eLorentzNorm'_mono_enorm_ae,carleson,research,False,exhausted,0,2,2,0.548,,classifier_l0.3,Carleson/ToMathlib/MeasureTheory/Function/LorentzSeminorm/Defs.lean,3,0,2,0.8348
+carleson:MeasureTheory.SimpleFunc.approx_le,MeasureTheory.SimpleFunc.approx_le,carleson,research,False,exhausted,0,2,2,10.044,,lm,Carleson/ToMathlib/MeasureTheory/Function/SimpleFunc.lean,5,2,0,0.8355
+carleson:MeasureTheory.SimpleFunc.approx_le,MeasureTheory.SimpleFunc.approx_le,carleson,research,False,exhausted,0,2,2,0.255,,classifier_l0.3,Carleson/ToMathlib/MeasureTheory/Function/SimpleFunc.lean,5,0,2,0.8355
+carleson:MeasureTheory.Antitone.antitone_eapprox,MeasureTheory.Antitone.antitone_eapprox,carleson,research,False,exhausted,0,1,1,5.9879999999999995,,lm,Carleson/ToMathlib/MeasureTheory/Function/SimpleFunc.lean,7,1,0,0.8359000000000001
+carleson:MeasureTheory.Antitone.antitone_eapprox,MeasureTheory.Antitone.antitone_eapprox,carleson,research,False,exhausted,0,1,1,0.10400000000000001,,classifier_l0.3,Carleson/ToMathlib/MeasureTheory/Function/SimpleFunc.lean,7,0,1,0.8359000000000001
+carleson:enorm_integral_norm_eq_integral_enorm,enorm_integral_norm_eq_integral_enorm,carleson,research,True,solved,1,1,2,5.711,"lemma enorm_integral_norm_eq_integral_enorm {α 𝕜 : Type*} [MeasurableSpace α] [RCLike 𝕜]
+    {μ : Measure α} {f : α → 𝕜} (hf : Integrable f μ) : ‖∫ x, ‖f x‖ ∂μ‖ₑ = ∫⁻ x, ‖f x‖ₑ ∂μ := by
+  exact ofReal_integral_norm_eq_lintegral_enorm hf ▸ (Real.enorm_of_nonneg (integral_nonneg fun x => norm_nonneg _))
+",lm,Carleson/ToMathlib/MeasureTheory/Integral/Bochner/ContinuousLinearMap.lean,5,1,0,0.8363
+carleson:enorm_integral_norm_eq_integral_enorm,enorm_integral_norm_eq_integral_enorm,carleson,research,True,solved,1,1,2,0.166,"lemma enorm_integral_norm_eq_integral_enorm {α 𝕜 : Type*} [MeasurableSpace α] [RCLike 𝕜]
+    {μ : Measure α} {f : α → 𝕜} (hf : Integrable f μ) : ‖∫ x, ‖f x‖ ∂μ‖ₑ = ∫⁻ x, ‖f x‖ₑ ∂μ := by
+  exact ofReal_integral_norm_eq_lintegral_enorm hf ▸ (Real.enorm_of_nonneg (integral_nonneg fun x => norm_nonneg _))
+",classifier_l0.3,Carleson/ToMathlib/MeasureTheory/Integral/Bochner/ContinuousLinearMap.lean,5,0,1,0.8363
+carleson:enorm_integral_mul_starRingEnd_comm,enorm_integral_mul_starRingEnd_comm,carleson,research,False,exhausted,0,1,1,3.324,,lm,Carleson/ToMathlib/MeasureTheory/Integral/Bochner/ContinuousLinearMap.lean,3,1,0,0.8366
+carleson:enorm_integral_mul_starRingEnd_comm,enorm_integral_mul_starRingEnd_comm,carleson,research,False,exhausted,0,1,1,0.135,,classifier_l0.3,Carleson/ToMathlib/MeasureTheory/Integral/Bochner/ContinuousLinearMap.lean,3,0,1,0.8366
+carleson:Function.Periodic.setIntegral_Ioc_add_eq,Function.Periodic.setIntegral_Ioc_add_eq,carleson,research,False,exhausted,0,3,3,7.09,,lm,Carleson/ToMathlib/MeasureTheory/Integral/IntervalIntegral/Periodic.lean,6,3,0,0.8372
+carleson:Function.Periodic.setIntegral_Ioc_add_eq,Function.Periodic.setIntegral_Ioc_add_eq,carleson,research,False,exhausted,0,3,3,0.314,,classifier_l0.3,Carleson/ToMathlib/MeasureTheory/Integral/IntervalIntegral/Periodic.lean,6,0,3,0.8372
+carleson:AddCircle.volume_preimage_equivIoc,AddCircle.volume_preimage_equivIoc,carleson,research,False,exhausted,0,1,1,4.65,,lm,Carleson/ToMathlib/MeasureTheory/Integral/IntervalIntegral/Periodic.lean,4,1,0,0.8374
+carleson:AddCircle.volume_preimage_equivIoc,AddCircle.volume_preimage_equivIoc,carleson,research,False,exhausted,0,1,1,0.184,,classifier_l0.3,Carleson/ToMathlib/MeasureTheory/Integral/IntervalIntegral/Periodic.lean,4,0,1,0.8374
+carleson:MeasureTheory.lintegral_pow_mul_distribution,MeasureTheory.lintegral_pow_mul_distribution,carleson,research,False,exhausted,0,10,10,28.552,,lm,Carleson/ToMathlib/MeasureTheory/Integral/Layercake.lean,4,10,0,0.8406
+carleson:MeasureTheory.lintegral_pow_mul_distribution,MeasureTheory.lintegral_pow_mul_distribution,carleson,research,False,exhausted,0,10,10,0.713,,classifier_l0.3,Carleson/ToMathlib/MeasureTheory/Integral/Layercake.lean,4,0,10,0.8406
+carleson:MeasureTheory.lintegral_scale_constant_halfspace,MeasureTheory.lintegral_scale_constant_halfspace,carleson,research,False,exhausted,0,1,1,4.584,,lm,Carleson/ToMathlib/MeasureTheory/Integral/Lebesgue.lean,4,1,0,0.8409000000000001
+carleson:MeasureTheory.lintegral_scale_constant_halfspace,MeasureTheory.lintegral_scale_constant_halfspace,carleson,research,False,exhausted,0,1,1,0.1,,classifier_l0.3,Carleson/ToMathlib/MeasureTheory/Integral/Lebesgue.lean,4,0,1,0.8409000000000001
+carleson:MeasureTheory.lintegral_set_mono_fn,MeasureTheory.lintegral_set_mono_fn,carleson,research,True,solved,1,1,2,3.127,"lemma lintegral_set_mono_fn {α : Type*} {m : MeasurableSpace α} {μ : Measure α} {s : Set α}
+    (hs : MeasurableSet s) ⦃f g : α → ℝ≥0∞⦄ (hfg : ∀ x ∈ s, f x ≤ g x) :
+    ∫⁻ (a : α) in s, f a ∂μ ≤ ∫⁻ (a : α) in s, g a ∂μ := by
+  exact lintegral_mono_ae (ae_restrict_of_forall_mem hs hfg)
+",lm,Carleson/ToMathlib/MeasureTheory/Integral/Lebesgue.lean,6,1,0,0.8412000000000001
+carleson:MeasureTheory.lintegral_set_mono_fn,MeasureTheory.lintegral_set_mono_fn,carleson,research,True,solved,1,1,2,0.027,"lemma lintegral_set_mono_fn {α : Type*} {m : MeasurableSpace α} {μ : Measure α} {s : Set α}
+    (hs : MeasurableSet s) ⦃f g : α → ℝ≥0∞⦄ (hfg : ∀ x ∈ s, f x ≤ g x) :
+    ∫⁻ (a : α) in s, f a ∂μ ≤ ∫⁻ (a : α) in s, g a ∂μ := by
+  exact lintegral_mono_ae (ae_restrict_of_forall_mem hs hfg)
+",classifier_l0.3,Carleson/ToMathlib/MeasureTheory/Integral/Lebesgue.lean,6,0,1,0.8412000000000001
+carleson:ENNReal.Lp_add_le_sum,ENNReal.Lp_add_le_sum,carleson,research,False,exhausted,0,1,1,5.532,,lm,Carleson/ToMathlib/MeasureTheory/Integral/MeanInequalities.lean,5,1,0,0.8415
+carleson:ENNReal.Lp_add_le_sum,ENNReal.Lp_add_le_sum,carleson,research,False,exhausted,0,1,1,0.782,,classifier_l0.3,Carleson/ToMathlib/MeasureTheory/Integral/MeanInequalities.lean,5,0,1,0.8415
+carleson:ENNReal.eLpNorm_eq_eLpNorm_rpow,ENNReal.eLpNorm_eq_eLpNorm_rpow,carleson,research,False,exhausted,0,1,1,4.339,,lm,Carleson/ToMathlib/MeasureTheory/Integral/MeanInequalities.lean,5,1,0,0.842
+carleson:ENNReal.eLpNorm_eq_eLpNorm_rpow,ENNReal.eLpNorm_eq_eLpNorm_rpow,carleson,research,False,exhausted,0,1,1,0.042,,classifier_l0.3,Carleson/ToMathlib/MeasureTheory/Integral/MeanInequalities.lean,5,0,1,0.842
+carleson:MeasureTheory.aemeasurable_Ici_of_forall_Icc,MeasureTheory.aemeasurable_Ici_of_forall_Icc,carleson,research,False,exhausted,0,1,1,4.42,,lm,Carleson/ToMathlib/MeasureTheory/Measure/AEMeasurable.lean,6,1,0,0.8422000000000001
+carleson:MeasureTheory.aemeasurable_Ici_of_forall_Icc,MeasureTheory.aemeasurable_Ici_of_forall_Icc,carleson,research,False,exhausted,0,1,1,0.10300000000000001,,classifier_l0.3,Carleson/ToMathlib/MeasureTheory/Measure/AEMeasurable.lean,6,0,1,0.8422000000000001
+carleson:MeasureTheory.one_le_A,MeasureTheory.one_le_A,carleson,research,False,exhausted,0,1,1,8.149,,lm,Carleson/ToMathlib/MeasureTheory/Measure/IsDoubling.lean,7,1,0,0.8426
+carleson:MeasureTheory.one_le_A,MeasureTheory.one_le_A,carleson,research,False,exhausted,0,1,1,0.152,,classifier_l0.3,Carleson/ToMathlib/MeasureTheory/Measure/IsDoubling.lean,7,0,1,0.8426
+carleson:map_restrict_Ioi_eq_restrict_Ioi,map_restrict_Ioi_eq_restrict_Ioi,carleson,research,False,exhausted,0,22,22,52.646,,lm,Carleson/ToMathlib/MeasureTheory/Measure/NNReal.lean,8,22,0,0.8486
+carleson:map_restrict_Ioi_eq_restrict_Ioi,map_restrict_Ioi_eq_restrict_Ioi,carleson,research,False,exhausted,0,22,22,1.643,,classifier_l0.3,Carleson/ToMathlib/MeasureTheory/Measure/NNReal.lean,8,0,22,0.8486
+carleson:NNReal.volume_Ioo,NNReal.volume_Ioo,carleson,research,False,exhausted,0,3,3,9.273,,lm,Carleson/ToMathlib/MeasureTheory/Measure/NNReal.lean,3,3,0,0.8496
+carleson:NNReal.volume_Ioo,NNReal.volume_Ioo,carleson,research,False,exhausted,0,3,3,0.265,,classifier_l0.3,Carleson/ToMathlib/MeasureTheory/Measure/NNReal.lean,3,0,3,0.8496
+carleson:lintegral_nnreal_toReal_eq_lintegral_Ioi,lintegral_nnreal_toReal_eq_lintegral_Ioi,carleson,research,False,exhausted,0,11,11,27.06,,lm,Carleson/ToMathlib/MeasureTheory/Measure/NNReal.lean,5,11,0,0.8521000000000001
+carleson:lintegral_nnreal_toReal_eq_lintegral_Ioi,lintegral_nnreal_toReal_eq_lintegral_Ioi,carleson,research,False,exhausted,0,11,11,1.437,,classifier_l0.3,Carleson/ToMathlib/MeasureTheory/Measure/NNReal.lean,5,0,11,0.8521000000000001
+carleson:MeasureTheory.NoAtoms'.of_metric_of_borelSpace,MeasureTheory.NoAtoms'.of_metric_of_borelSpace,carleson,research,False,budget,0,64,105,171.869,,lm,Carleson/ToMathlib/MeasureTheory/Measure/NoAtoms/Metric.lean,5,64,0,0.871
+carleson:MeasureTheory.NoAtoms'.of_metric_of_borelSpace,MeasureTheory.NoAtoms'.of_metric_of_borelSpace,carleson,research,False,budget,0,64,111,19.184,,classifier_l0.3,Carleson/ToMathlib/MeasureTheory/Measure/NoAtoms/Metric.lean,5,3,61,0.8715
+carleson:MeasureTheory.essProjSnd_subset,MeasureTheory.essProjSnd_subset,carleson,research,False,exhausted,0,1,1,4.134,,lm,Carleson/ToMathlib/MeasureTheory/Measure/NoAtoms/Prod.lean,3,1,0,0.8718
+carleson:MeasureTheory.essProjSnd_subset,MeasureTheory.essProjSnd_subset,carleson,research,False,exhausted,0,1,1,0.311,,classifier_l0.3,Carleson/ToMathlib/MeasureTheory/Measure/NoAtoms/Prod.lean,3,0,1,0.8718
+carleson:MeasureTheory.NoAtoms'.exists_forall_nhds_measure_pos,MeasureTheory.NoAtoms'.exists_forall_nhds_measure_pos,carleson,research,False,statement error: file above the lemma does not elaborate: unexpected end of input; expected 'lemma',0,0,0,1.643,,lm,Carleson/ToMathlib/MeasureTheory/Measure/NoAtoms/Regular.lean,6,0,0,0.8718
+carleson:MeasureTheory.NoAtoms'.exists_forall_nhds_measure_pos,MeasureTheory.NoAtoms'.exists_forall_nhds_measure_pos,carleson,research,False,statement error: file above the lemma does not elaborate: unexpected end of input; expected 'lemma',0,0,0,0.006,,classifier_l0.3,Carleson/ToMathlib/MeasureTheory/Measure/NoAtoms/Regular.lean,6,0,0,0.8718
+carleson:ENNReal.sum_geometric_two_pow_toNNReal,ENNReal.sum_geometric_two_pow_toNNReal,carleson,research,False,exhausted,0,3,3,9.943,,lm,Carleson/ToMathlib/Misc.lean,6,3,0,0.8727
+carleson:ENNReal.sum_geometric_two_pow_toNNReal,ENNReal.sum_geometric_two_pow_toNNReal,carleson,research,False,exhausted,0,3,3,0.309,,classifier_l0.3,Carleson/ToMathlib/Misc.lean,6,0,3,0.8727
+carleson:Set.eq_indicator_one_mul_of_norm_le,Set.eq_indicator_one_mul_of_norm_le,carleson,research,True,solved,1,1,2,6.366,"lemma eq_indicator_one_mul_of_norm_le {X : Type*} {F : Set X} {f : X → ℂ}
+    (hf : ∀ x, ‖f x‖ ≤ F.indicator 1 x) :
+    f = (F.indicator 1) * f := by
+  (
+    funext x
+    by_cases hx : x ∈ F
+    · simp [Set.indicator_of_mem hx]
+    · have h0 := hf x
+      simp [Set.indicator_of_notMem hx] at h0 ⊢
+      simpa using h0)
+",lm,Carleson/ToMathlib/Misc.lean,5,1,0,0.8733000000000001
+carleson:Set.eq_indicator_one_mul_of_norm_le,Set.eq_indicator_one_mul_of_norm_le,carleson,research,True,solved,1,1,2,0.05,"lemma eq_indicator_one_mul_of_norm_le {X : Type*} {F : Set X} {f : X → ℂ}
+    (hf : ∀ x, ‖f x‖ ≤ F.indicator 1 x) :
+    f = (F.indicator 1) * f := by
+  (
+    funext x
+    by_cases hx : x ∈ F
+    · simp [Set.indicator_of_mem hx]
+    · have h0 := hf x
+      simp [Set.indicator_of_notMem hx] at h0 ⊢
+      simpa using h0)
+",classifier_l0.3,Carleson/ToMathlib/Misc.lean,5,0,1,0.8733000000000001
+carleson:Set.indicator_one_le_one,Set.indicator_one_le_one,carleson,research,True,solved,1,1,2,4.693,"lemma indicator_one_le_one {X : Type*} {G : Set X} (x : X) :
+    G.indicator (1 : X → ℝ) x ≤ 1 := by
+  by_cases hx : x ∈ G <;> simp [Set.indicator_of_mem, Set.indicator_of_notMem, hx]
+",lm,Carleson/ToMathlib/Misc.lean,3,1,0,0.8736
+carleson:Set.indicator_one_le_one,Set.indicator_one_le_one,carleson,research,True,solved,1,1,2,0.032,"lemma indicator_one_le_one {X : Type*} {G : Set X} (x : X) :
+    G.indicator (1 : X → ℝ) x ≤ 1 := by
+  by_cases hx : x ∈ G <;> simp [Set.indicator_of_mem, Set.indicator_of_notMem, hx]
+",classifier_l0.3,Carleson/ToMathlib/Misc.lean,3,0,1,0.8736
+carleson:Finset.prod_finset_product_filter_right,Finset.prod_finset_product_filter_right,carleson,research,True,solved,2,2,4,8.949,"lemma Finset.prod_finset_product_filter_right {α β γ : Type*} {s : Finset α} {t : Finset β}
+    {p : α → Prop} {q : α → β → Prop} [DecidablePred p] [DecidableRel q]
+    [DecidablePred fun r : α × β ↦ p r.1 ∧ q r.1 r.2] {f : α → β → γ} [CommMonoid γ] :
+    ∏ x ∈ s with p x, ∏ y ∈ t with q x y, f x y =
+    ∏ r ∈ s ×ˢ t with p r.1 ∧ q r.1 r.2, f r.1 r.2 := by
+  simp only [Finset.prod_filter, Finset.prod_product, Finset.filter_product]
+  (
+    refine Finset.prod_congr rfl fun x _ => ?_
+    split_ifs with hp <;> simp [hp])
+",lm,Carleson/ToMathlib/Misc.lean,7,2,0,0.8743000000000001
+carleson:Finset.prod_finset_product_filter_right,Finset.prod_finset_product_filter_right,carleson,research,True,solved,2,2,4,0.163,"lemma Finset.prod_finset_product_filter_right {α β γ : Type*} {s : Finset α} {t : Finset β}
+    {p : α → Prop} {q : α → β → Prop} [DecidablePred p] [DecidableRel q]
+    [DecidablePred fun r : α × β ↦ p r.1 ∧ q r.1 r.2] {f : α → β → γ} [CommMonoid γ] :
+    ∏ x ∈ s with p x, ∏ y ∈ t with q x y, f x y =
+    ∏ r ∈ s ×ˢ t with p r.1 ∧ q r.1 r.2, f r.1 r.2 := by
+  simp only [Finset.prod_filter, Finset.prod_product, Finset.filter_product]
+  (
+    refine Finset.prod_congr rfl fun x _ => ?_
+    split_ifs with hp <;> simp [hp])
+",classifier_l0.3,Carleson/ToMathlib/Misc.lean,7,0,2,0.8743000000000001
+carleson:Finset.pow_sum_comm,Finset.pow_sum_comm,carleson,research,False,exhausted,0,1,1,23.437,,lm,Carleson/ToMathlib/Misc.lean,8,1,0,0.8747
+carleson:Finset.pow_sum_comm,Finset.pow_sum_comm,carleson,research,False,exhausted,0,1,1,13.597,,classifier_l0.3,Carleson/ToMathlib/Misc.lean,8,0,1,0.8747
+carleson:ComputationsChoiceExponent.ζ_equality₈,ComputationsChoiceExponent.ζ_equality₈,carleson,research,False,budget,0,64,114,209.48,,lm,Carleson/ToMathlib/RealInterpolation/InterpolatedExponents.lean,4,64,0,0.8989
+carleson:ComputationsChoiceExponent.ζ_equality₈,ComputationsChoiceExponent.ζ_equality₈,carleson,research,False,budget,0,64,112,70.435,,classifier_l0.3,Carleson/ToMathlib/RealInterpolation/InterpolatedExponents.lean,4,5,59,0.9008
+carleson:ComputationsChoiceExponent.ζ_pos_iff_aux₀,ComputationsChoiceExponent.ζ_pos_iff_aux₀,carleson,research,False,budget,0,64,118,241.881,,lm,Carleson/ToMathlib/RealInterpolation/InterpolatedExponents.lean,2,64,0,0.9319000000000001
+carleson:ComputationsChoiceExponent.ζ_pos_iff_aux₀,ComputationsChoiceExponent.ζ_pos_iff_aux₀,carleson,research,False,budget,0,64,123,76.637,,classifier_l0.3,Carleson/ToMathlib/RealInterpolation/InterpolatedExponents.lean,2,6,58,0.9346000000000001
+carleson:ComputationsChoiceExponent.ζ_neg_iff_aux₀,ComputationsChoiceExponent.ζ_neg_iff_aux₀,carleson,research,False,wall_time,0,54,91,401.067,,lm,Carleson/ToMathlib/RealInterpolation/InterpolatedExponents.lean,8,54,0,0.9645
+carleson:ComputationsChoiceExponent.ζ_neg_iff_aux₀,ComputationsChoiceExponent.ζ_neg_iff_aux₀,carleson,research,False,budget,0,64,95,307.413,,classifier_l0.3,Carleson/ToMathlib/RealInterpolation/InterpolatedExponents.lean,8,15,49,0.9727
+carleson:MeasureTheory.truncCut_mono,MeasureTheory.truncCut_mono,carleson,research,False,exhausted,0,1,1,11.417,,lm,Carleson/ToMathlib/RealInterpolation/Minkowski.lean,8,1,0,0.9729000000000001
+carleson:MeasureTheory.truncCut_mono,MeasureTheory.truncCut_mono,carleson,research,False,exhausted,0,1,1,3.023,,classifier_l0.3,Carleson/ToMathlib/RealInterpolation/Minkowski.lean,8,0,1,0.9729000000000001
+carleson:ChoiceScale.d_ne_zero_aux₃,ChoiceScale.d_ne_zero_aux₃,carleson,research,False,exhausted,0,2,2,11.292,,lm,Carleson/ToMathlib/RealInterpolation/Misc.lean,8,2,0,0.974
+carleson:ChoiceScale.d_ne_zero_aux₃,ChoiceScale.d_ne_zero_aux₃,carleson,research,False,exhausted,0,2,2,0.5660000000000001,,classifier_l0.3,Carleson/ToMathlib/RealInterpolation/Misc.lean,8,0,2,0.974
+carleson:MeasureTheory.power_aux_2,MeasureTheory.power_aux_2,carleson,research,True,solved,1,1,2,5.0,"lemma power_aux_2 {p q : ℝ} :
+    (fun s ↦ ENNReal.ofReal (s ^ (p + q))) =ᶠ[ae (volume.restrict (Ioi (0 : ℝ)))]
+    (fun s ↦ ENNReal.ofReal (s ^ p) * ENNReal.ofReal (s ^ q)) := by
+  (
+    filter_upwards [ae_restrict_mem measurableSet_Ioi] with s hs
+    simp only [mem_Ioi] at hs
+    rw [← ENNReal.ofReal_mul (Real.rpow_nonneg hs.le _), Real.rpow_add hs])
+",lm,Carleson/ToMathlib/RealInterpolation/Misc.lean,3,1,0,0.9745
+carleson:MeasureTheory.power_aux_2,MeasureTheory.power_aux_2,carleson,research,True,solved,1,1,2,0.042,"lemma power_aux_2 {p q : ℝ} :
+    (fun s ↦ ENNReal.ofReal (s ^ (p + q))) =ᶠ[ae (volume.restrict (Ioi (0 : ℝ)))]
+    (fun s ↦ ENNReal.ofReal (s ^ p) * ENNReal.ofReal (s ^ q)) := by
+  (
+    filter_upwards [ae_restrict_mem measurableSet_Ioi] with s hs
+    simp only [mem_Ioi] at hs
+    rw [← ENNReal.ofReal_mul (Real.rpow_nonneg hs.le _), Real.rpow_add hs])
+",classifier_l0.3,Carleson/ToMathlib/RealInterpolation/Misc.lean,3,0,1,0.9745
+carleson:MeasureTheory.trunc_le,MeasureTheory.trunc_le,carleson,research,True,solved,1,1,2,4.047,"lemma trunc_le {f : α → ε} (x : α) : ‖trunc f t x‖ₑ ≤ max 0 t := by
+  (
+    unfold trunc
+    split_ifs with h
+    · simp [h]
+    · simp [h])
+",lm,Carleson/ToMathlib/RealInterpolation/Misc.lean,4,1,0,0.9748
+carleson:MeasureTheory.trunc_le,MeasureTheory.trunc_le,carleson,research,True,solved,1,1,2,0.051000000000000004,"lemma trunc_le {f : α → ε} (x : α) : ‖trunc f t x‖ₑ ≤ max 0 t := by
+  (
+    unfold trunc
+    split_ifs with h
+    · simp [h]
+    · simp [h])
+",classifier_l0.3,Carleson/ToMathlib/RealInterpolation/Misc.lean,4,0,1,0.9748
+carleson:MeasureTheory.res_subset_Ioi,MeasureTheory.res_subset_Ioi,carleson,research,True,solved,3,5,12,15.643,"lemma res_subset_Ioi {j : Bool} {β : ℝ≥0∞} : res j β ⊆ Ioi 0 := by
+  (
+    simp only [subset_def, mem_Ioi]
+    intro x hx)
+  (
+    simp only [res] at hx; split_ifs at hx <;> simp_all)
+  exact lt_of_le_of_lt (ENNReal.toReal_nonneg) hx
+",lm,Carleson/ToMathlib/RealInterpolation/Misc.lean,5,5,0,0.976
+carleson:MeasureTheory.res_subset_Ioi,MeasureTheory.res_subset_Ioi,carleson,research,True,solved,3,5,12,1.396,"lemma res_subset_Ioi {j : Bool} {β : ℝ≥0∞} : res j β ⊆ Ioi 0 := by
+  (
+    simp only [subset_def, mem_Ioi]
+    intro x hx)
+  (
+    simp only [res] at hx; split_ifs at hx <;> simp_all)
+  exact lt_of_le_of_lt (ENNReal.toReal_nonneg) hx
+",classifier_l0.3,Carleson/ToMathlib/RealInterpolation/Misc.lean,5,0,5,0.976
+carleson:MeasureTheory.res'comp,MeasureTheory.res'comp,carleson,research,True,solved,3,3,8,17.483,"lemma res'comp (j : Bool) (β : ℝ≥0∞) :
+    Ioi (0 : ℝ) \ res' j β = res (¬j) β := by
+  cases j <;> simp [res', res]
+  split_ifs with h <;> ext x <;> simp [Set.mem_diff, Set.mem_Ioi, Set.mem_Ici, Set.mem_Ioo, Set.mem_Ioc, Set.mem_inter_iff] <;> constructor <;> intro hx <;> (try simp_all) <;> (try linarith)
+  split_ifs with h <;> simp_all [Set.ext_iff] <;> intro x <;> constructor <;> intro hx <;> simp_all <;> linarith
+",lm,Carleson/ToMathlib/RealInterpolation/Misc.lean,6,3,0,0.9772000000000001
+carleson:MeasureTheory.res'comp,MeasureTheory.res'comp,carleson,research,True,solved,3,3,8,2.91,"lemma res'comp (j : Bool) (β : ℝ≥0∞) :
+    Ioi (0 : ℝ) \ res' j β = res (¬j) β := by
+  cases j <;> simp [res', res]
+  split_ifs with h <;> ext x <;> simp [Set.mem_diff, Set.mem_Ioi, Set.mem_Ici, Set.mem_Ioo, Set.mem_Ioc, Set.mem_inter_iff] <;> constructor <;> intro hx <;> (try simp_all) <;> (try linarith)
+  split_ifs with h <;> simp_all [Set.ext_iff] <;> intro x <;> constructor <;> intro hx <;> simp_all <;> linarith
+",classifier_l0.3,Carleson/ToMathlib/RealInterpolation/Misc.lean,6,0,3,0.9772000000000001
+carleson:MeasureTheory.lt_rearrangement_iff_lt_distribution,MeasureTheory.lt_rearrangement_iff_lt_distribution,carleson,research,False,exhausted,0,5,5,15.429,,lm,Carleson/ToMathlib/Rearrangement.lean,5,5,0,0.9787
+carleson:MeasureTheory.lt_rearrangement_iff_lt_distribution,MeasureTheory.lt_rearrangement_iff_lt_distribution,carleson,research,False,exhausted,0,5,5,0.198,,classifier_l0.3,Carleson/ToMathlib/Rearrangement.lean,5,0,5,0.9787
+carleson:MeasureTheory.measure_enorm_mem_eq_volume_rearrangement_mem_of_support_finite,MeasureTheory.measure_enorm_mem_eq_volume_rearrangement_mem_of_support_finite,carleson,research,False,exhausted,0,1,1,4.605,,lm,Carleson/ToMathlib/Rearrangement.lean,3,1,0,0.979
+carleson:MeasureTheory.measure_enorm_mem_eq_volume_rearrangement_mem_of_support_finite,MeasureTheory.measure_enorm_mem_eq_volume_rearrangement_mem_of_support_finite,carleson,research,False,exhausted,0,1,1,0.372,,classifier_l0.3,Carleson/ToMathlib/Rearrangement.lean,3,0,1,0.979
+carleson:MeasureTheory.lintegral_comp_rearrangement_of_strictmono,MeasureTheory.lintegral_comp_rearrangement_of_strictmono,carleson,research,True,solved,2,2,3,10.536,"lemma lintegral_comp_rearrangement_of_strictmono {ε} [TopologicalSpace ε] [ENormedAddMonoid ε] {f : α → ε}
+  (hf : AEStronglyMeasurable f μ) {g : ℝ≥0∞ → ℝ≥0∞} (hg : Measurable g) (g_zero : g 0 = 0)
+  (hg' : StrictMono g) :
+    ∫⁻ x, g ‖f x‖ₑ ∂μ = ∫⁻ t, g (rearrangement f t μ) := by
+  rw [← lintegral_comp_rearrangement hf hg g_zero]
+  (
+    intro t ht
+    exact ⟨g t, by simpa [g_zero] using hg' ht, fun y hy => hg' hy⟩)
+",lm,Carleson/ToMathlib/Rearrangement.lean,5,2,0,0.9797
+carleson:MeasureTheory.lintegral_comp_rearrangement_of_strictmono,MeasureTheory.lintegral_comp_rearrangement_of_strictmono,carleson,research,True,solved,2,2,3,0.20400000000000001,"lemma lintegral_comp_rearrangement_of_strictmono {ε} [TopologicalSpace ε] [ENormedAddMonoid ε] {f : α → ε}
+  (hf : AEStronglyMeasurable f μ) {g : ℝ≥0∞ → ℝ≥0∞} (hg : Measurable g) (g_zero : g 0 = 0)
+  (hg' : StrictMono g) :
+    ∫⁻ x, g ‖f x‖ₑ ∂μ = ∫⁻ t, g (rearrangement f t μ) := by
+  rw [← lintegral_comp_rearrangement hf hg g_zero]
+  (
+    intro t ht
+    exact ⟨g t, by simpa [g_zero] using hg' ht, fun y hy => hg' hy⟩)
+",classifier_l0.3,Carleson/ToMathlib/Rearrangement.lean,5,0,2,0.9797
+carleson:MeasureTheory.lintegral_rearrangement_pow,MeasureTheory.lintegral_rearrangement_pow,carleson,research,False,exhausted,0,1,1,7.317,,lm,Carleson/ToMathlib/Rearrangement.lean,5,1,0,0.98
+carleson:MeasureTheory.lintegral_rearrangement_pow,MeasureTheory.lintegral_rearrangement_pow,carleson,research,False,exhausted,0,1,1,0.179,,classifier_l0.3,Carleson/ToMathlib/Rearrangement.lean,5,0,1,0.98
+carleson:eLpNormEssSup_eq_iSup',eLpNormEssSup_eq_iSup',carleson,research,False,budget,0,64,100,162.809,,lm,Carleson/ToMathlib/Topology/ContinuousOn.lean,7,64,0,0.9972000000000001
+carleson:eLpNormEssSup_eq_iSup',eLpNormEssSup_eq_iSup',carleson,research,False,budget,0,64,96,17.57,,classifier_l0.3,Carleson/ToMathlib/Topology/ContinuousOn.lean,7,5,59,0.9986
+carleson:MeasureTheory.wnorm_eq_zero_iff,MeasureTheory.wnorm_eq_zero_iff,carleson,research,False,wall_time,0,22,40,412.031,,lm,Carleson/ToMathlib/WNorm.lean,2,22,0,1.0058
+carleson:MeasureTheory.wnorm_eq_zero_iff,MeasureTheory.wnorm_eq_zero_iff,carleson,research,False,wall_time,0,24,41,400.15,,classifier_l0.3,Carleson/ToMathlib/WNorm.lean,2,2,22,1.0065
+carleson:globalMaximalFunction_zero_enorm_ae_zero,globalMaximalFunction_zero_enorm_ae_zero,carleson,research,False,exhausted,0,1,1,11.936,,lm,Carleson/TwoSidedCarleson/NontangentialOperator.lean,8,1,0,1.0071
+carleson:globalMaximalFunction_zero_enorm_ae_zero,globalMaximalFunction_zero_enorm_ae_zero,carleson,research,False,exhausted,0,1,1,0.154,,classifier_l0.3,Carleson/TwoSidedCarleson/NontangentialOperator.lean,8,0,1,1.0071
+carleson:interpolation_param_interpolation,interpolation_param_interpolation,carleson,research,True,solved,1,1,2,5.625,"lemma interpolation_param_interpolation {t₀ t₁ t : ℝ} (h : t₀ ≠ t₁) :
+    t = (1 - interpolation_param t₀ t₁ t) * t₀ + interpolation_param t₀ t₁ t * t₁ := by
+  (
+    unfold interpolation_param; field_simp [sub_ne_zero.mpr h.symm]; ring)
+",lm,Carleson/TwoSidedCarleson/RestrictedWeakType.lean,2,1,0,1.0075
+carleson:interpolation_param_interpolation,interpolation_param_interpolation,carleson,research,True,solved,1,1,2,0.065,"lemma interpolation_param_interpolation {t₀ t₁ t : ℝ} (h : t₀ ≠ t₁) :
+    t = (1 - interpolation_param t₀ t₁ t) * t₀ + interpolation_param t₀ t₁ t * t₁ := by
+  (
+    unfold interpolation_param; field_simp [sub_ne_zero.mpr h.symm]; ring)
+",classifier_l0.3,Carleson/TwoSidedCarleson/RestrictedWeakType.lean,2,0,1,1.0075
+carleson:maximal_theorem',maximal_theorem',carleson,research,False,budget,0,64,95,166.574,,lm,Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean,5,64,0,1.0247
+carleson:maximal_theorem',maximal_theorem',carleson,research,False,budget,0,64,91,35.119,,classifier_l0.3,Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean,5,4,60,1.0259
+carleson:depth_bound_2,depth_bound_2,carleson,research,False,exhausted,0,1,1,5.334,,lm,Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean,6,1,0,1.0263
+carleson:depth_bound_2,depth_bound_2,carleson,research,False,exhausted,0,1,1,0.246,,classifier_l0.3,Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean,6,0,1,1.0263
+carleson:integral_czRemainder',integral_czRemainder',carleson,research,False,exhausted,0,2,2,12.919,,lm,Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean,5,2,0,1.0267
+carleson:integral_czRemainder',integral_czRemainder',carleson,research,False,exhausted,0,2,2,0.14100000000000001,,classifier_l0.3,Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean,5,0,2,1.0267
+carleson:eLpNorm_restrict_czRemainder'_le,eLpNorm_restrict_czRemainder'_le,carleson,research,False,exhausted,0,1,1,12.923,,lm,Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean,3,1,0,1.0272000000000001
+carleson:eLpNorm_restrict_czRemainder'_le,eLpNorm_restrict_czRemainder'_le,carleson,research,False,exhausted,0,1,1,0.129,,classifier_l0.3,Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean,3,0,1,1.0272000000000001
+carleson:eLpNorm_czRemainder_le,eLpNorm_czRemainder_le,carleson,research,False,exhausted,0,4,4,26.195,,lm,Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean,7,4,0,1.0287
+carleson:eLpNorm_czRemainder_le,eLpNorm_czRemainder_le,carleson,research,False,exhausted,0,4,4,4.224,,classifier_l0.3,Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean,7,0,4,1.0287
+carleson:tsum_eLpNorm_czRemainder_le,tsum_eLpNorm_czRemainder_le,carleson,research,False,budget,0,64,95,198.507,,lm,Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean,2,64,0,1.0499
+carleson:tsum_eLpNorm_czRemainder_le,tsum_eLpNorm_czRemainder_le,carleson,research,False,budget,0,64,105,44.503,,classifier_l0.3,Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean,2,6,58,1.0518
+carleson:lintegral_enorm_half_g,lintegral_enorm_half_g,carleson,research,False,"statement error: statement does not elaborate: unexpected end of input; expected ':=' | unsolved goals
+X : Type u_1
+a : ℕ
+inst✝¹ : MetricSpace X
+inst✝ : DoublingMeasure X ↑(defaultA a)
+r : ℝ
+x : X
+f : X → ℂ
+α : ℝ≥0∞
+hf : BoundedFiniteSupport f volume
+hα : 0 < α
+hX : GeneralCase f (α' a α)
+j : ℕ
+⊢ ?m.91 = 2⁻¹ * ∫⁻ (y : X) in czBall3 hX j, ‖g r x hX j y‖ₑ",0,0,0,29.538,,lm,Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean,8,0,0,1.0518
+carleson:lintegral_enorm_half_g,lintegral_enorm_half_g,carleson,research,False,"statement error: statement does not elaborate: unexpected end of input; expected ':=' | unsolved goals
+X : Type u_1
+a : ℕ
+inst✝¹ : MetricSpace X
+inst✝ : DoublingMeasure X ↑(defaultA a)
+r : ℝ
+x : X
+f : X → ℂ
+α : ℝ≥0∞
+hf : BoundedFiniteSupport f volume
+hα : 0 < α
+hX : GeneralCase f (α' a α)
+j : ℕ
+⊢ ?m.91 = 2⁻¹ * ∫⁻ (y : X) in czBall3 hX j, ‖g r x hX j y‖ₑ",0,0,0,14.473,,classifier_l0.3,Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean,8,0,0,1.0518
+carleson:A_subset,A_subset,carleson,research,False,exhausted,0,8,8,33.686,,lm,Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean,5,8,0,1.0536
+carleson:A_subset,A_subset,carleson,research,False,exhausted,0,8,8,16.96,,classifier_l0.3,Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean,5,0,8,1.0536
+carleson:czOperator_czRemainder,czOperator_czRemainder,carleson,research,False,exhausted,0,1,1,18.581,,lm,Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean,8,1,0,1.0538
+carleson:czOperator_czRemainder,czOperator_czRemainder,carleson,research,False,exhausted,0,1,1,17.389,,classifier_l0.3,Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean,8,0,1,1.0538
