@@ -1,0 +1,280 @@
+# Proof search on lemmas of the research formalization projects (configs/cases/<name>.yaml), with Claude Haiku
+# proposing tactics and Lean checking them on the runner (markov_lean.search.haiku_search). Each goal is searched
+# once per arm: lm (Haiku's own ranking) and classifier_l0.3 (the same candidates reweighted by the judge-area
+# classifier prior); both arms share one proposal cache.
+#
+# Settings are in configs/haiku_search/run.env (LABEL, CASES, GOALS, ARMS, MAX_USD, ...). Runs on a push to a
+# branch named haiku-search/<anything>, or by hand once on main. Needs the repository secret ANTHROPIC_API_KEY;
+# MAX_USD is a hard cap on the whole LABEL, counted from the API's token counts and kept in cost.json, so a restart
+# continues the same total and never spends past it.
+#
+# Resumable: each case runs in up to PASSES passes, one after another. Every pass restores the results folder
+# from the results branch (haiku-search-results), searches only goal and arm pairs not yet in summary.jsonl, and
+# pushes the folder back before its time is up. The case-study tables (steps, switches, source lines) and the
+# priors come from the mac-results branch.
+name: Haiku proof search
+
+on:
+  push:
+    branches: ["haiku-search/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: haiku-search
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PYTHONUNBUFFERED: "1"
+  RESULTS_BRANCH: haiku-search-results
+  JOB_MINUTES: "335"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          set -a; source configs/haiku_search/run.env; set +a
+          [[ "$PASSES" =~ ^[1-9]$ ]] || { echo "::error ::PASSES must be 1-9"; exit 1; }
+          [[ "$CASES" =~ ^[a-z_,]+$ ]] || { echo "::error ::bad CASES"; exit 1; }
+          python3 - "$CASES" "$PASSES" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, sys
+          cases, passes = sys.argv[1].split(","), int(sys.argv[2])
+          print("matrix=" + json.dumps({"include": [{"case": c, "pass": p} for c in cases for p in range(1, passes + 1)]}))
+          PY
+
+  search:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      CASE: ${{ matrix.case }}
+    steps:
+      - name: Start time
+        run: echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v4
+
+      - name: Settings
+        run: |
+          set -a; source configs/haiku_search/run.env; set +a
+          [[ "$LABEL" =~ ^[a-z0-9_-]+$ ]] || { echo "::error ::bad LABEL"; exit 1; }
+          for v in "$GOALS" "$EXPANSIONS" "$WALL_TIME"; do [[ "$v" =~ ^[0-9]+$ ]] || { echo "::error ::bad number $v"; exit 1; }; done
+          [[ "$MAX_USD" =~ ^[0-9]+(\.[0-9]+)?$ ]] || { echo "::error ::bad MAX_USD"; exit 1; }
+          [[ "$ARMS" =~ ^[a-z0-9_.,]+$ ]] || { echo "::error ::bad ARMS"; exit 1; }
+          per="GOALS_$CASE"; [ -n "${!per:-}" ] && GOALS=${!per}
+          [[ "$GOALS" =~ ^[0-9]+$ ]] || { echo "::error ::bad goal count for $CASE"; exit 1; }
+          ANY=0; [[ ",${ANY_PROOF_CASES:-}," == *",$CASE,"* ]] && ANY=1
+          {
+            echo "ANY_PROOF=$ANY"
+            echo "LABEL=$LABEL"; echo "GOALS=$GOALS"; echo "ARMS=$ARMS"; echo "MAX_USD=$MAX_USD"
+            echo "EXPANSIONS=$EXPANSIONS"; echo "WALL_TIME=$WALL_TIME"
+            echo "ROOT_OUT=results/haiku_search/$LABEL"
+            echo "OUT=results/haiku_search/$LABEL/$CASE"
+            echo "DATA=results/cases/$CASE"
+            echo "CASE_DIR=$HOME/cases/$CASE"
+            echo "CONFIG=$GITHUB_WORKSPACE/configs/cases/$CASE.yaml"
+          } | tee -a "$GITHUB_ENV"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[search]"
+
+      - name: Earlier progress (results branch)
+        run: |
+          mkdir -p "$OUT"
+          if git fetch --quiet --depth 1 origin "$RESULTS_BRANCH" 2>/dev/null; then
+            git archive FETCH_HEAD -- "$ROOT_OUT" 2>/dev/null | tar -x || echo "no earlier progress for $ROOT_OUT"
+          fi
+          ls -la "$OUT"
+
+      - name: Spending so far, and done already?
+        id: done
+        run: |
+          spent_other=$(python3 - "$ROOT_OUT" "$CASE" <<'PY'
+          import json, pathlib, sys
+          root, case = pathlib.Path(sys.argv[1]), sys.argv[2]
+          print(sum(json.loads(p.read_text())["usd"] for p in root.glob("*/cost.json") if p.parent.name != case))
+          PY
+          )
+          cap=$(python3 -c "import sys; print(max(0.0, float(sys.argv[1]) - float(sys.argv[2])))" "$MAX_USD" "$spent_other")
+          echo "CASE_CAP=$cap" >> "$GITHUB_ENV"
+          python -m markov_lean.search.haiku_search status "$OUT" --arms "$ARMS" --max-usd "$cap" | tee status.txt
+          echo "spent on other cases of $LABEL: \$$spent_other; cap left for $CASE: \$$cap" | tee -a status.txt
+          if grep -qx "left: 0" status.txt || grep -qx "cap_reached: 1" status.txt; then
+            echo "done=1" >> "$GITHUB_OUTPUT"; echo "Nothing to do for $CASE." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "done=0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Free runner disk
+        if: steps.done.outputs.done != '1'
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
+            /opt/hostedtoolcache/CodeQL "${AGENT_TOOLSDIRECTORY:-/opt/hostedtoolcache}/CodeQL"
+          sudo docker image prune --all --force > /dev/null 2>&1 || true
+          df -h /
+
+      - name: Case tables and priors (mac-results)
+        if: steps.done.outputs.done != '1'
+        run: |
+          git fetch --quiet --depth 1 origin mac-results
+          # cases differ in what they carry: steps.parquet and raw/ (source lines), or csv/steps_compact.csv;
+          # switches/ is missing for a case the judges did not label
+          paths=()
+          for f in steps.parquet switches/proofs.csv raw csv/steps_compact.csv; do
+            git cat-file -e "FETCH_HEAD:$DATA/$f" 2>/dev/null && paths+=("$DATA/$f")
+          done
+          git archive FETCH_HEAD -- "${paths[@]}" results/pilot3/classifier_prior results/pilot3/msm | tar -x
+          ls "$DATA" || true
+
+      - name: Read the case config
+        if: steps.done.outputs.done != '1'
+        run: |
+          f() { python -m markov_lean.case_study field "$CONFIG" "$1"; }
+          { echo "REPO=$(f repo)"; echo "REV=$(f rev)"; echo "TOOLCHAIN=$(f toolchain)"; } | tee -a "$GITHUB_ENV"
+
+      - name: Install elan
+        if: steps.done.outputs.done != '1'
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Clone the project at the pinned commit
+        if: steps.done.outputs.done != '1'
+        run: |
+          mkdir -p "$(dirname "$CASE_DIR")"
+          git init -q "$CASE_DIR"
+          cd "$CASE_DIR"
+          git remote add origin "$REPO"
+          git fetch -q --depth 1 origin "$REV" || git fetch -q origin
+          git checkout -q "$REV"
+          TC=$(tr -d '[:space:]' < lean-toolchain)
+          echo "lean-toolchain: $TC (config: $TOOLCHAIN)"
+          echo "PROJECT_TC=$TC" >> "$GITHUB_ENV"
+
+      - name: Pick the goals (kept from the first pass)
+        if: steps.done.outputs.done != '1'
+        run: |
+          if [ ! -s "$OUT/goals.jsonl" ]; then
+            any=(); [ "$ANY_PROOF" = 1 ] && any=(--any-proof)
+            python -m markov_lean.search.haiku_search goals --case "$CASE" --data "$DATA" --checkout "$CASE_DIR" \
+              --n "$GOALS" --out "$OUT/goals.jsonl" "${any[@]}"
+          fi
+          wc -l "$OUT/goals.jsonl"
+          python -m markov_lean.search.haiku_search modules "$OUT/goals.jsonl" > modules.txt
+          echo "modules imported by the goals' files: $(wc -l < modules.txt)"
+
+      - name: Restore the project's build
+        if: steps.done.outputs.done != '1'
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.CASE_DIR }}/.lake
+          key: haiku-lake-${{ matrix.case }}-${{ env.REV }}-${{ github.run_id }}-${{ matrix.pass }}
+          restore-keys: |
+            haiku-lake-${{ matrix.case }}-${{ env.REV }}-
+
+      - name: Mathlib cache and build the imported modules
+        if: steps.done.outputs.done != '1'
+        working-directory: ${{ env.CASE_DIR }}
+        run: |
+          lean --version
+          # a toolchain with no prebuilt Mathlib cache builds Mathlib here: slow the first time, then kept in
+          # the Actions cache (the whole .lake), and a build cut off by the time limit goes on in the next pass
+          lake exe cache get 2>&1 | tail -n 5 || echo "::warning ::no Mathlib cache for this toolchain; building it"
+          mapfile -t mods < "$GITHUB_WORKSPACE/modules.txt"
+          budget=$(( JOB_MINUTES - ($(date +%s) - JOB_START) / 60 - 40 ))
+          [ "$budget" -gt 10 ] || budget=10
+          timeout "${budget}m" lake build "${mods[@]}" 2>&1 | tail -n 40 \
+            || echo "::warning ::lake build did not finish cleanly; goals whose imports failed will be skipped"
+          du -sh .lake 2>/dev/null; df -h /
+
+      - name: Save the project's build
+        if: always() && steps.done.outputs.done != '1'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.CASE_DIR }}/.lake
+          key: haiku-lake-${{ matrix.case }}-${{ env.REV }}-${{ github.run_id }}-${{ matrix.pass }}
+
+      - name: Build the Lean REPL for this toolchain
+        if: steps.done.outputs.done != '1'
+        run: |
+          tag=${PROJECT_TC#*:}
+          git clone -q --depth 1 --branch "$tag" https://github.com/leanprover-community/repl "$HOME/repl"
+          cd "$HOME/repl"
+          echo "repl lean-toolchain: $(cat lean-toolchain); project: $PROJECT_TC"
+          lake build 2>&1 | tail -n 3
+          echo "REPL_DIR=$HOME/repl" >> "$GITHUB_ENV"
+
+      - name: Search (stops before the time limit and at the spending cap)
+        if: steps.done.outputs.done != '1'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          [ -n "$ANTHROPIC_API_KEY" ] || { echo "::error ::the repository secret ANTHROPIC_API_KEY is not set; nothing sent"; exit 1; }
+          left=$(( JOB_MINUTES * 60 - ($(date +%s) - JOB_START) - 20 * 60 ))
+          [ "$left" -gt 600 ] || { echo "::warning ::too little time left in this pass"; exit 0; }
+          minutes=$(( (left - WALL_TIME - 300) / 60 ))
+          echo "searching for up to $minutes min (cap \$$CASE_CAP)"
+          timeout --signal=INT --kill-after=120 "$left" python -m markov_lean.search.haiku_search run "$OUT/goals.jsonl" \
+            --out "$OUT" --checkout "$CASE_DIR" --repl "$REPL_DIR" --arms "$ARMS" --max-usd "$CASE_CAP" \
+            --minutes "$minutes" --max-expansions "$EXPANSIONS" --wall-time "$WALL_TIME" \
+            || echo "::warning ::search stopped early (pass ${{ matrix.pass }})"
+
+      - name: Report
+        if: always() && steps.done.outputs.done != '1'
+        run: |
+          [ -f "$OUT/summary.jsonl" ] || exit 0
+          python -m markov_lean.search.haiku_search report "$OUT" > report.txt || true
+          { echo "### $CASE, pass ${{ matrix.pass }}"; echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          python -c 'import sys, pandas as pd; pd.read_json(sys.argv[1], lines=True).to_csv(sys.argv[2], index=False)' \
+            "$OUT/summary.jsonl" "$OUT/summary.csv" || true
+          # each pass keeps its own compressed trace (a resumed pass starts a new trace.jsonl)
+          [ -f "$OUT/trace.jsonl" ] && gzip -c "$OUT/trace.jsonl" > "$OUT/trace_${{ github.run_id }}_${{ matrix.pass }}.jsonl.gz" \
+            && rm -f "$OUT/trace.jsonl" || true
+
+      - name: Save to the results branch
+        if: always() && steps.done.outputs.done != '1'
+        run: |
+          [ -n "$(ls -A "$OUT" 2>/dev/null)" ] || { echo "nothing to save"; exit 0; }
+          wt=$(mktemp -d)/results
+          if git fetch --quiet origin "$RESULTS_BRANCH" 2>/dev/null; then
+            git worktree add --quiet -B save "$wt" FETCH_HEAD
+          else
+            git worktree add --quiet --detach "$wt" HEAD
+            (cd "$wt" && git checkout --quiet --orphan save && git rm -rfq . && git clean -fdxq)
+          fi
+          rm -rf "${wt:?}/$OUT" && mkdir -p "$wt/$(dirname "$OUT")" && cp -r "$OUT" "$wt/$OUT"
+          cd "$wt"
+          git add -f "$OUT"
+          git commit -q -m "Haiku search $LABEL/$CASE: pass ${{ matrix.pass }} of run ${{ github.run_id }}" || { echo "no change"; exit 0; }
+          for i in 1 2 3 4 5; do git push -q origin "save:$RESULTS_BRANCH" && exit 0; sleep $((i * 15)); done
+          echo "::error ::could not push to $RESULTS_BRANCH; the artifact below still holds this pass"; exit 1
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.done.outputs.done != '1'
+        with:
+          name: haiku-search-${{ matrix.case }}-pass-${{ matrix.pass }}
+          path: ${{ env.OUT }}
+          if-no-files-found: ignore
+          retention-days: 14
