@@ -8,8 +8,8 @@ import pandas as pd
 import pytest
 
 from markov_lean.search.best_first import SearchConfig
-from markov_lean.search.haiku_prover import (BudgetExceeded, CostMeter, HaikuProposer, clean_tactic, parse_tactics,
-                                             rank_logprobs)
+from markov_lean.search.haiku_prover import (BudgetExceeded, CostMeter, HaikuProposer, as_one_tactic, clean_tactic,
+                                             parse_tactics, rank_logprobs)
 from markov_lean.search.haiku_search import report, run
 from markov_lean.search.lean_env import TacticResult, TheoremState
 from markov_lean.search.project_goals import (context_lines, demodule, extract_decl, import_modules,
@@ -231,3 +231,13 @@ def test_goals_without_source_lines(tmp_path):
     goals = pick_goals("x", data, src, n=5, log=lambda *_: None)
     assert [g.theorem for g in goals] == ["Foo.hard"]
     assert pick_goals("x", data, src, n=5, require_switch=False, log=lambda *_: None)[0].ref_length == 2
+
+
+def test_sequences_become_one_tactic():
+    assert as_one_tactic("simp") == "simp"
+    assert as_one_tactic("cases h <;> simp") == "cases h <;> simp"
+    assert as_one_tactic("simp [a; b]") == "simp [a; b]"
+    assert as_one_tactic("have h : p := by\n  simp\nexact h") == "(\n  have h : p := by\n    simp\n  exact h)"
+    assert as_one_tactic("have h : p := by\n  simp") == "have h : p := by\n  simp"
+    assert as_one_tactic("unfold f; exact h") == "(\n  unfold f; exact h)"
+    assert parse_tactics(answer(["rw [h]; simp"]), 3) == ["(\n  rw [h]; simp)"]

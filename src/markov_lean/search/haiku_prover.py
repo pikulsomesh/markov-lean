@@ -84,6 +84,35 @@ def clean_tactic(t: str) -> str:
     return "\n".join(ln[ind:] if ln[:ind].strip() == "" else ln.lstrip() for ln in lines).rstrip()
 
 
+def _top_level_semicolon(t: str) -> bool:
+    """A ``;`` outside brackets and strings that is not part of ``<;>``."""
+    depth, in_str = 0, False
+    for i, ch in enumerate(t):
+        if in_str:
+            in_str = ch != '"' or t[i - 1] == "\\"
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch in "([{⟨":
+            depth += 1
+        elif ch in ")]}⟩":
+            depth = max(0, depth - 1)
+        elif ch == ";" and depth == 0 and t[i - 1:i] != "<" and t[i + 1:i + 2] != ">":
+            return True
+    return False
+
+
+def as_one_tactic(t: str) -> str:
+    """The REPL runs one tactic per step. A proposal that is a sequence (tactics joined by ``;``, or several
+    lines at the first line's indentation) is wrapped as ``(`` + the sequence indented + ``)``, which Lean
+    reads as one tactic that runs them in order; anything else is returned unchanged."""
+    lines = t.split("\n")
+    top = [l for l in lines[1:] if l.strip() and not l[0].isspace()]
+    if not top and not _top_level_semicolon(t):
+        return t
+    return "(\n" + "\n".join("  " + l if l.strip() else l for l in lines) + ")"
+
+
 def render_user(statement: str, tactics: list[str], state_text: str, n: int, context: str = "") -> str:
     parts = []
     if context.strip():
@@ -292,7 +321,7 @@ def parse_tactics(resp: dict, n: int) -> list[str]:
     raw = data.get("tactics", []) if isinstance(data, dict) else data if isinstance(data, list) else []
     out: list[str] = []
     for t in raw:
-        c = clean_tactic(t) if isinstance(t, str) else ""
+        c = as_one_tactic(clean_tactic(t)) if isinstance(t, str) else ""
         if c and c not in out:
             out.append(c)
         if len(out) >= n:
