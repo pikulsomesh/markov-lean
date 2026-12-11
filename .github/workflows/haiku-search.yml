@@ -77,7 +77,11 @@ jobs:
           for v in "$GOALS" "$EXPANSIONS" "$WALL_TIME"; do [[ "$v" =~ ^[0-9]+$ ]] || { echo "::error ::bad number $v"; exit 1; }; done
           [[ "$MAX_USD" =~ ^[0-9]+(\.[0-9]+)?$ ]] || { echo "::error ::bad MAX_USD"; exit 1; }
           [[ "$ARMS" =~ ^[a-z0-9_.,]+$ ]] || { echo "::error ::bad ARMS"; exit 1; }
+          per="GOALS_$CASE"; [ -n "${!per:-}" ] && GOALS=${!per}
+          [[ "$GOALS" =~ ^[0-9]+$ ]] || { echo "::error ::bad goal count for $CASE"; exit 1; }
+          ANY=0; [[ ",${ANY_PROOF_CASES:-}," == *",$CASE,"* ]] && ANY=1
           {
+            echo "ANY_PROOF=$ANY"
             echo "LABEL=$LABEL"; echo "GOALS=$GOALS"; echo "ARMS=$ARMS"; echo "MAX_USD=$MAX_USD"
             echo "EXPANSIONS=$EXPANSIONS"; echo "WALL_TIME=$WALL_TIME"
             echo "ROOT_OUT=results/haiku_search/$LABEL"
@@ -134,8 +138,13 @@ jobs:
         if: steps.done.outputs.done != '1'
         run: |
           git fetch --quiet --depth 1 origin mac-results
-          git archive FETCH_HEAD -- "$DATA/steps.parquet" "$DATA/switches/proofs.csv" "$DATA/raw" \
-            results/pilot3/classifier_prior results/pilot3/msm | tar -x
+          # cases differ in what they carry: steps.parquet and raw/ (source lines), or csv/steps_compact.csv;
+          # switches/ is missing for a case the judges did not label
+          paths=()
+          for f in steps.parquet switches/proofs.csv raw csv/steps_compact.csv; do
+            git cat-file -e "FETCH_HEAD:$DATA/$f" 2>/dev/null && paths+=("$DATA/$f")
+          done
+          git archive FETCH_HEAD -- "${paths[@]}" results/pilot3/classifier_prior results/pilot3/msm | tar -x
           ls "$DATA" "$DATA/raw" | head
 
       - name: Read the case config
@@ -168,8 +177,9 @@ jobs:
         if: steps.done.outputs.done != '1'
         run: |
           if [ ! -s "$OUT/goals.jsonl" ]; then
+            any=(); [ "$ANY_PROOF" = 1 ] && any=(--any-proof)
             python -m markov_lean.search.haiku_search goals --case "$CASE" --data "$DATA" --checkout "$CASE_DIR" \
-              --n "$GOALS" --out "$OUT/goals.jsonl"
+              --n "$GOALS" --out "$OUT/goals.jsonl" "${any[@]}"
           fi
           wc -l "$OUT/goals.jsonl"
           python -m markov_lean.search.haiku_search modules "$OUT/goals.jsonl" > modules.txt
@@ -179,7 +189,7 @@ jobs:
         if: steps.done.outputs.done != '1'
         uses: actions/cache/restore@v4
         with:
-          path: ${{ env.CASE_DIR }}/.lake/build
+          path: ${{ env.CASE_DIR }}/.lake
           key: haiku-lake-${{ matrix.case }}-${{ env.REV }}-${{ github.run_id }}-${{ matrix.pass }}
           restore-keys: |
             haiku-lake-${{ matrix.case }}-${{ env.REV }}-
@@ -189,17 +199,21 @@ jobs:
         working-directory: ${{ env.CASE_DIR }}
         run: |
           lean --version
-          lake exe cache get 2>&1 | tail -n 5
+          # a toolchain with no prebuilt Mathlib cache builds Mathlib here: slow the first time, then kept in
+          # the Actions cache (the whole .lake), and a build cut off by the time limit goes on in the next pass
+          lake exe cache get 2>&1 | tail -n 5 || echo "::warning ::no Mathlib cache for this toolchain; building it"
           mapfile -t mods < "$GITHUB_WORKSPACE/modules.txt"
-          # Mathlib's own modules come from the cache; a module that fails to build only loses its goals
-          timeout 150m lake build "${mods[@]}" 2>&1 | tail -n 40 || echo "::warning ::lake build did not finish cleanly; goals whose imports failed will be skipped"
-          df -h /
+          budget=$(( JOB_MINUTES - ($(date +%s) - JOB_START) / 60 - 40 ))
+          [ "$budget" -gt 10 ] || budget=10
+          timeout "${budget}m" lake build "${mods[@]}" 2>&1 | tail -n 40 \
+            || echo "::warning ::lake build did not finish cleanly; goals whose imports failed will be skipped"
+          du -sh .lake 2>/dev/null; df -h /
 
       - name: Save the project's build
         if: always() && steps.done.outputs.done != '1'
         uses: actions/cache/save@v4
         with:
-          path: ${{ env.CASE_DIR }}/.lake/build
+          path: ${{ env.CASE_DIR }}/.lake
           key: haiku-lake-${{ matrix.case }}-${{ env.REV }}-${{ github.run_id }}-${{ matrix.pass }}
 
       - name: Build the Lean REPL for this toolchain
