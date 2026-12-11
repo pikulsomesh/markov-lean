@@ -160,18 +160,55 @@ def _order(proof_ids: list[str], seed: int) -> list[str]:
     return sorted(proof_ids, key=lambda p: hashlib.sha256(f"{seed}:{p}".encode()).hexdigest())
 
 
+def locate_first_tactic(text: str, theorem: str) -> int | None:
+    """1-based line of the first tactic of ``theorem``, found by its name (for cases whose tables carry no
+    source lines): the first ``theorem``/``lemma`` line with that name, then the text after its ``:= by``."""
+    lines = text.splitlines()
+    for i, l in enumerate(lines):
+        m = _DECL.match(l)
+        if not m or not _name_matches(theorem, m.group(1)):
+            continue
+        for j in range(i, min(len(lines), i + 60)):
+            k = lines[j].find(":= by")
+            if k < 0:
+                continue
+            if lines[j][k + 5:].strip():
+                return j + 1
+            for t in range(j + 1, len(lines)):
+                if lines[t].strip():
+                    return t + 1
+            return None
+        return None
+    return None
+
+
+def _steps_table(data_dir: Path) -> pd.DataFrame:
+    cols = ["proof_id", "step", "theorem", "file_path", "tactic"]
+    if (data_dir / "steps.parquet").exists():
+        return pd.read_parquet(data_dir / "steps.parquet", columns=cols)
+    return pd.read_csv(data_dir / "csv" / "steps_compact.csv", usecols=cols)
+
+
 def pick_goals(case: str, data_dir: str | Path, checkout: str | Path, n: int, seed: int = 0,
-               min_len: int = 2, max_len: int = 8, skip: int = 0, log=print) -> list[Goal]:
-    """The first ``n`` usable goals in a fixed seeded order (``skip`` usable ones first, for later batches)."""
+               min_len: int = 2, max_len: int = 8, skip: int = 0, require_switch: bool = True,
+               log=print) -> list[Goal]:
+    """The first ``n`` usable goals in a fixed seeded order (``skip`` usable ones first, for later batches).
+    With ``require_switch`` (the default) only proofs whose judge labels switch area; without it, any proof of
+    the right length (for a case the judges did not label)."""
     data_dir, checkout = Path(data_dir), Path(checkout)
-    P = pd.read_csv(data_dir / "switches" / "proofs.csv")
-    if "source" in P:
-        P = P[P["source"] == "judge"]
-    P = P[(P["has_switch"] > 0) & P["length"].between(min_len, max_len)]
-    S = pd.read_parquet(data_dir / "steps.parquet")
+    S = _steps_table(data_dir)
+    if require_switch:
+        P = pd.read_csv(data_dir / "switches" / "proofs.csv")
+        if "source" in P:
+            P = P[P["source"] == "judge"]
+        P = P[(P["has_switch"] > 0) & P["length"].between(min_len, max_len)]
+    else:
+        L = S.groupby("proof_id").size()
+        P = pd.DataFrame({"proof_id": L.index, "length": L.values})
+        P = P[P["length"].between(min_len, max_len)]
     S = S[S["proof_id"].isin(set(P["proof_id"]))].sort_values(["proof_id", "step"])
     lines: dict[tuple[str, str], int] = {}
-    for f in sorted((data_dir / "raw").glob("*.jsonl")):
+    for f in sorted((data_dir / "raw").glob("*.jsonl")) if (data_dir / "raw").is_dir() else []:
         for l in f.read_text().splitlines():
             try:
                 r = json.loads(l)
@@ -192,13 +229,12 @@ def pick_goals(case: str, data_dir: str | Path, checkout: str | Path, n: int, se
         ln = lines.get((fp, thm))
         src = checkout / fp
         why = None
-        if ln is None:
-            why = "no source line"
-        elif not src.exists():
+        if not src.exists():
             why = "file missing"
         else:
             text = src.read_text(encoding="utf-8")
-            cut = extract_decl(text, thm, ln)
+            ln = ln or locate_first_tactic(text, thm)
+            cut = extract_decl(text, thm, ln) if ln else None
             if cut is None:
                 why = "declaration not found"
             else:

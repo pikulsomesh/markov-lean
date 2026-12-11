@@ -174,6 +174,7 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--seed", type=int, default=0)
     g.add_argument("--min-len", type=int, default=2)
     g.add_argument("--max-len", type=int, default=8)
+    g.add_argument("--any-proof", action="store_true", help="no judge labels for this case: any proof of that length")
     g.add_argument("--out", required=True)
     m = sub.add_parser("modules")
     m.add_argument("goals")
@@ -203,7 +204,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "goals":
         goals = pick_goals(args.case, args.data, args.checkout, args.n, seed=args.seed, min_len=args.min_len,
-                           max_len=args.max_len, skip=args.skip)
+                           max_len=args.max_len, skip=args.skip, require_switch=not args.any_proof)
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.out).write_text("".join(x.to_json() + "\n" for x in goals))
         return 0 if goals else 1

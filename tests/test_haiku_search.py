@@ -12,8 +12,8 @@ from markov_lean.search.haiku_prover import (BudgetExceeded, CostMeter, HaikuPro
                                              rank_logprobs)
 from markov_lean.search.haiku_search import report, run
 from markov_lean.search.lean_env import TacticResult, TheoremState
-from markov_lean.search.project_goals import (context_lines, demodule, extract_decl, import_modules, pick_goals,
-                                              read_goals, split_imports)
+from markov_lean.search.project_goals import (context_lines, demodule, extract_decl, import_modules,
+                                              locate_first_tactic, pick_goals, read_goals, split_imports)
 
 FILE = """module
 
@@ -216,3 +216,18 @@ def test_run_stops_at_cap(tmp_path):
                 env=FakeEnv(), prover=prover)
     assert stats["stopped"] == "budget" and prover.meter.requests == 1
     assert not (out / "summary.jsonl").exists()
+
+
+def test_goals_without_source_lines(tmp_path):
+    """Cases whose tables carry no source lines (csv/steps_compact.csv) are located by name."""
+    data, src = _case(tmp_path)
+    assert locate_first_tactic(FILE, "Foo.hard") == FILE.splitlines().index("  rw [Nat.mul_one]") + 1
+    assert locate_first_tactic(FILE, "Foo.missing") is None
+    pd.read_parquet(data / "steps.parquet").to_csv(tmp_path / "s.csv", index=False)
+    (data / "steps.parquet").unlink()
+    (data / "raw" / "Foo.A.jsonl").unlink()
+    (data / "csv").mkdir()
+    (tmp_path / "s.csv").rename(data / "csv" / "steps_compact.csv")
+    goals = pick_goals("x", data, src, n=5, log=lambda *_: None)
+    assert [g.theorem for g in goals] == ["Foo.hard"]
+    assert pick_goals("x", data, src, n=5, require_switch=False, log=lambda *_: None)[0].ref_length == 2
