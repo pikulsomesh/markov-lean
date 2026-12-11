@@ -22,8 +22,10 @@ on:
 permissions:
   contents: write
 
+# one run per branch at a time; cases on different haiku-search/* branches run side by side (CASE_MAX_USD then
+# splits the cap so their total stays within MAX_USD)
 concurrency:
-  group: haiku-search
+  group: haiku-search-${{ github.ref }}
   cancel-in-progress: false
 
 defaults:
@@ -76,12 +78,13 @@ jobs:
           [[ "$LABEL" =~ ^[a-z0-9_-]+$ ]] || { echo "::error ::bad LABEL"; exit 1; }
           for v in "$GOALS" "$EXPANSIONS" "$WALL_TIME"; do [[ "$v" =~ ^[0-9]+$ ]] || { echo "::error ::bad number $v"; exit 1; }; done
           [[ "$MAX_USD" =~ ^[0-9]+(\.[0-9]+)?$ ]] || { echo "::error ::bad MAX_USD"; exit 1; }
+          [[ "${CASE_MAX_USD:-0}" =~ ^[0-9]+(\.[0-9]+)?$ ]] || { echo "::error ::bad CASE_MAX_USD"; exit 1; }
           [[ "$ARMS" =~ ^[a-z0-9_.,]+$ ]] || { echo "::error ::bad ARMS"; exit 1; }
           per="GOALS_$CASE"; [ -n "${!per:-}" ] && GOALS=${!per}
           [[ "$GOALS" =~ ^[0-9]+$ ]] || { echo "::error ::bad goal count for $CASE"; exit 1; }
           ANY=0; [[ ",${ANY_PROOF_CASES:-}," == *",$CASE,"* ]] && ANY=1
           {
-            echo "ANY_PROOF=$ANY"
+            echo "ANY_PROOF=$ANY"; echo "CASE_MAX_USD=${CASE_MAX_USD:-}"
             echo "LABEL=$LABEL"; echo "GOALS=$GOALS"; echo "ARMS=$ARMS"; echo "MAX_USD=$MAX_USD"
             echo "EXPANSIONS=$EXPANSIONS"; echo "WALL_TIME=$WALL_TIME"
             echo "ROOT_OUT=results/haiku_search/$LABEL"
@@ -116,7 +119,9 @@ jobs:
           print(sum(json.loads(p.read_text())["usd"] for p in root.glob("*/cost.json") if p.parent.name != case))
           PY
           )
-          cap=$(python3 -c "import sys; print(max(0.0, float(sys.argv[1]) - float(sys.argv[2])))" "$MAX_USD" "$spent_other")
+          # CASE_MAX_USD (optional) caps this case alone, for cases run side by side on separate branches
+          cap=$(python3 -c "import sys; print(max(0.0, min(float(sys.argv[1]) - float(sys.argv[2]), float(sys.argv[3] or 'inf'))))" \
+            "$MAX_USD" "$spent_other" "${CASE_MAX_USD:-}")
           echo "CASE_CAP=$cap" >> "$GITHUB_ENV"
           python -m markov_lean.search.haiku_search status "$OUT" --arms "$ARMS" --max-usd "$cap" | tee status.txt
           echo "spent on other cases of $LABEL: \$$spent_other; cap left for $CASE: \$$cap" | tee -a status.txt
@@ -268,7 +273,12 @@ jobs:
           cd "$wt"
           git add -f "$OUT"
           git commit -q -m "Haiku search $LABEL/$CASE: pass ${{ matrix.pass }} of run ${{ github.run_id }}" || { echo "no change"; exit 0; }
-          for i in 1 2 3 4 5; do git push -q origin "save:$RESULTS_BRANCH" && exit 0; sleep $((i * 15)); done
+          # runs of other cases save to the same branch: on a rejected push, put this commit on top of theirs
+          for i in 1 2 3 4 5 6; do
+            git push -q origin "save:$RESULTS_BRANCH" && exit 0
+            sleep $((i * 10))
+            git fetch --quiet origin "$RESULTS_BRANCH" && git rebase -q FETCH_HEAD || git rebase --abort || true
+          done
           echo "::error ::could not push to $RESULTS_BRANCH; the artifact below still holds this pass"; exit 1
 
       - uses: actions/upload-artifact@v4
