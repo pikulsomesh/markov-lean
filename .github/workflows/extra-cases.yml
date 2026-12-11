@@ -1,0 +1,408 @@
+# Extra AI-written case studies (the Math Inc projects; docs/extra_cases.md): collect the sharded
+# step extractions of `case-extract-smoke.yml`, label a stratified sample with the free NVIDIA judges,
+# and rerun the AI-vs-human analysis (`ai_cases run`) with the new projects in the AI group.
+#
+# Lean text never leaves the runners: four of these repositories carry no license file, so only
+# text-free outputs (judge labels, per-proof switch statistics, reports, counts) are committed, to the
+# branch named by `results_branch`. Steps tables travel between jobs as artifacts (kept 14 days).
+#
+# The label job needs the repository secret NVIDIA_API_KEY (the owner adds it); without it the job
+# stops at once and says so. The NVIDIA API is free (about 40 requests a minute per key; the client
+# backs off on HTTP 429). A label job that hits the 6-hour limit uploads its progress; dispatch again
+# with resume_run set to that run's id and it continues where it stopped.
+name: Extra cases (collect, judge, analyse)
+
+on:
+  # A push to a branch named extra-cases-run/<anything> runs it with the settings in
+  # configs/extra_cases_run.yaml (workflow_dispatch only works once this file is on main).
+  push:
+    branches: ["extra-cases-run/**"]
+  workflow_dispatch:
+    inputs:
+      extract_runs:
+        description: "case-extract-smoke run ids holding the extractions, space-separated"
+        type: string
+        default: ""
+      cases:
+        description: "AI cases to add (configs/cases/<name>.yaml), space-separated"
+        type: string
+        default: "strongpnt_gauss sphere_packing_gauss rh_curves_gauss fri_gauss kakeya_gauss erdos1196_mathinc hypergraphs_mathinc"
+      models:
+        description: "NIM judge models, comma-separated"
+        type: string
+        default: "nvidia/nemotron-3.5-super-vl-120b-a12b,z-ai/glm-5.3-flash,stepfun-ai/step-5-preview"
+      sample_steps:
+        description: "steps in the judge sample (stratified by case); 0 = every proof"
+        type: string
+        default: "0"
+      rpm:
+        description: "requests a minute per model"
+        type: string
+        default: "35"
+      workers:
+        description: "requests in flight per model"
+        type: string
+        default: "16"
+      resume_run:
+        description: "id of an earlier run of this workflow whose label progress to continue (optional)"
+        type: string
+        default: ""
+      stage:
+        description: "collect = steps tables only; label = collect + judges; analyse = collect + analysis on resume_run's labels; all = everything"
+        type: choice
+        options: [all, label, analyse, collect]
+        default: all
+      results_branch:
+        description: "branch for the text-free outputs"
+        type: string
+        default: claude/math-inc-results
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: extra-cases-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PYTHONUNBUFFERED: "1"
+  STEPS_DIR: data/cases/nim_extra
+  OUT_ROOT: results/ai_vs_human_nim
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      models: ${{ steps.m.outputs.models }}
+      cases: ${{ steps.s.outputs.cases }}
+      sample_steps: ${{ steps.s.outputs.sample_steps }}
+      rpm: ${{ steps.s.outputs.rpm }}
+      workers: ${{ steps.s.outputs.workers }}
+      resume_run: ${{ steps.s.outputs.resume_run }}
+      stage: ${{ steps.s.outputs.stage }}
+      results_branch: ${{ steps.s.outputs.results_branch }}
+      extract_runs: ${{ steps.s.outputs.extract_runs }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - id: s
+        name: Settings (dispatch inputs, or configs/extra_cases_run.yaml on a push)
+        env:
+          EVENT: ${{ github.event_name }}
+          IN_JSON: ${{ toJSON(inputs) }}
+        run: |
+          python3 - <<'EOF2'
+          import json, os, re, yaml
+          d = {"extract_runs": "", "cases": "strongpnt_gauss sphere_packing_gauss rh_curves_gauss fri_gauss kakeya_gauss erdos1196_mathinc hypergraphs_mathinc",
+               "models": "nvidia/nemotron-3.5-super-vl-120b-a12b,z-ai/glm-5.3-flash,stepfun-ai/step-5-preview",
+               "sample_steps": "0", "rpm": "35", "workers": "16", "resume_run": "", "stage": "all",
+               "results_branch": "claude/math-inc-results"}
+          src = json.loads(os.environ["IN_JSON"] or "{}") if os.environ["EVENT"] == "workflow_dispatch" else \
+              (yaml.safe_load(open("configs/extra_cases_run.yaml")) or {})
+          for k, v in (src or {}).items():
+              if k in d and v not in (None, ""):
+                  d[k] = " ".join(map(str, v)) if isinstance(v, list) else str(v)
+          for k in ("extract_runs", "resume_run"):
+              assert re.fullmatch(r"[0-9 ]*", d[k]), f"{k} must be run ids"
+          for k in ("sample_steps", "rpm", "workers"):
+              assert re.fullmatch(r"[0-9]+", d[k]), f"{k} must be a whole number"
+          assert d["stage"] in ("all", "label", "analyse", "collect")
+          assert re.fullmatch(r"[a-z0-9_ ]+", d["cases"]) and re.fullmatch(r"[A-Za-z0-9._/,-]+", d["models"])
+          assert re.fullmatch(r"[A-Za-z0-9._/-]+", d["results_branch"]) and d["results_branch"] != "main"
+          assert d["extract_runs"].strip(), "extract_runs is empty"
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              for k, v in d.items():
+                  f.write(f"{k}={v}\n")
+          print(json.dumps(d, indent=1))
+          EOF2
+      - name: Download the shard artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNS: ${{ steps.s.outputs.extract_runs }}
+        run: |
+          for r in $RUNS; do
+            [[ "$r" =~ ^[0-9]+$ ]] || { echo "::error ::not a run id: $r"; exit 1; }
+            gh run download "$r" -R "$GITHUB_REPOSITORY" -p 'case-extract-*' -D "art/$r" || echo "::warning ::run $r: nothing downloaded"
+          done
+          ls art/*
+      - name: Merge shards, steps tables, CSV export
+        env:
+          CASES: ${{ steps.s.outputs.cases }}
+        run: |
+          mkdir -p counts
+          for c in $CASES; do
+            [[ "$c" =~ ^[a-z0-9_]+$ ]] || { echo "::error ::bad case name $c"; exit 1; }
+            out=results/cases/$c; mkdir -p "$out/raw"
+            shopt -s nullglob
+            for d in art/*/case-extract-$c-*of*; do
+              for f in "$d"/raw/*.jsonl; do
+                # a later run's file for the same module replaces an earlier one (retries)
+                cp "$f" "$out/raw/"
+              done
+              [ -f "$d/raw/failed.txt" ] && cat "$d/raw/failed.txt" >> "$out/failed_files.txt"
+              [ -f "$d/state/build_failed.txt" ] && cat "$d/state/build_failed.txt" >> "$out/build_failed.txt"
+            done
+            n=$(ls "$out/raw" | grep -c '\.jsonl$' || true)
+            echo "$c: $n module files"
+            if [ "$n" = 0 ]; then echo "::warning title=$c::no extracted module"; rm -rf "$out"; continue; fi
+            ex="configs/provenance/$c.exclude.txt"
+            if [ -f "$ex" ]; then
+              python - "$ex" "$out/raw" "counts/$c.provenance.json" <<'EOF'
+          import glob, json, sys
+          ex, raw, rep = sys.argv[1:]
+          drop = {l.strip() for l in open(ex) if l.strip() and not l.startswith("#")}
+          kept, dropped = set(), set()
+          for f in glob.glob(f"{raw}/*.jsonl"):
+              rows = [json.loads(l) for l in open(f) if l.strip()]
+              keep = [r for r in rows if r["theorem"] not in drop]
+              kept |= {r["theorem"] for r in keep}; dropped |= {r["theorem"] for r in rows} - kept
+              with open(f, "w") as h:
+                  h.writelines(json.dumps(r) + "\n" for r in keep)
+          json.dump({"exclude_list": ex, "theorems_kept": len(kept), "theorems_dropped": len(dropped)},
+                    open(rep, "w"), indent=1)
+          print(f"provenance filter: kept {len(kept)} theorems, dropped {len(dropped)} human-origin")
+          EOF
+            fi
+            python -m markov_lean.case_study convert --config "configs/cases/$c.yaml" --raw "$out/raw" --out "$out"
+            python scripts/export_case_csv.py --case "$c" --out "$out"
+            python - "$c" "$out" <<'EOF'
+          import json, sys
+          import pandas as pd
+          c, out = sys.argv[1], sys.argv[2]
+          s = pd.read_parquet(f"{out}/steps.parquet")
+          n_mod = s["file_path"].nunique()
+          per = s.groupby("proof_id").size()
+          json.dump({"case": c, "modules_with_steps": int(n_mod), "proofs": int(per.size),
+                     "proofs_2plus": int((per >= 2).sum()), "steps": int(len(s))},
+                    open(f"counts/{c}.json", "w"), indent=1)
+          print(open(f"counts/{c}.json").read())
+          EOF
+          done
+          ls counts
+      - name: Pooled steps table for the judges
+        env:
+          CASES: ${{ steps.s.outputs.cases }}
+        run: |
+          args=()
+          for c in $CASES; do [ -f "results/cases/$c/csv/steps_compact.csv" ] && args+=(--case "results/cases/$c/csv"); done
+          [ ${#args[@]} -gt 0 ] || { echo "::error ::no case extracted"; exit 1; }
+          mkdir -p "$STEPS_DIR"
+          python -m markov_lean.ai_cases steps "${args[@]}" --out "$STEPS_DIR/extra_steps.parquet"
+          python -c "import pandas as pd; s=pd.read_parquet('$STEPS_DIR/extra_steps.parquet'); print(s.groupby('source').agg(steps=('step','size'), proofs=('proof_id','nunique'), nested=('nested_parent','sum')))"
+      - id: m
+        env:
+          MODELS: ${{ steps.s.outputs.models }}
+        run: echo "models=$(python3 -c 'import json,os; print(json.dumps([m.strip() for m in os.environ["MODELS"].split(",") if m.strip()]))')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extra-cases
+          path: |
+            results/cases/
+            data/cases/nim_extra/
+            counts/
+          retention-days: 14
+
+  label:
+    needs: collect
+    if: needs.collect.outputs.stage == 'all' || needs.collect.outputs.stage == 'label'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ${{ fromJSON(needs.collect.outputs.models) }}
+    env:
+      MODEL: ${{ matrix.model }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Key present?
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          [ -n "$NVIDIA_API_KEY" ] || { echo "::error ::the repository secret NVIDIA_API_KEY is not set; nothing sent"; exit 1; }
+      - uses: actions/download-artifact@v4
+        with:
+          name: extra-cases
+          path: .
+      - name: Slug
+        run: echo "SLUG=$(python -c 'import sys; from markov_lean.nim_judge import slug; print(slug(sys.argv[1]))' "$MODEL")" >> "$GITHUB_ENV"
+      - name: Earlier progress
+        if: needs.collect.outputs.resume_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESUME: ${{ needs.collect.outputs.resume_run }}
+        run: |
+          [[ "$RESUME" =~ ^[0-9]+$ ]] || { echo "::error ::resume_run must be a run id"; exit 1; }
+          gh run download "$RESUME" -R "$GITHUB_REPOSITORY" -n "extra-labels-$SLUG" -D "$OUT_ROOT/$SLUG/extra" \
+            || echo "::warning ::no earlier progress for $MODEL in run $RESUME; starting fresh"
+          ls -la "$OUT_ROOT/$SLUG/extra" || true
+      - name: Label (resumable)
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          SAMPLE: ${{ needs.collect.outputs.sample_steps }}
+          RPM: ${{ needs.collect.outputs.rpm }}
+          WORKERS: ${{ needs.collect.outputs.workers }}
+        timeout-minutes: 335
+        run: |
+          size=(--sample-steps "$SAMPLE"); [ "$SAMPLE" = 0 ] && size=(--all)
+          python -m markov_lean.nim_judge label --steps "$STEPS_DIR/extra_steps.parquet" --stratify-by source \
+            "${size[@]}" --prompt v1 --seed 0 --model "$MODEL" --rpm "$RPM" --workers "$WORKERS" --timeout 300 \
+            --out "$OUT_ROOT/$SLUG/extra" || echo "::warning ::label stopped; resume with resume_run=${{ github.run_id }}"
+      - name: Second pass over server errors
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          SAMPLE: ${{ needs.collect.outputs.sample_steps }}
+          RPM: ${{ needs.collect.outputs.rpm }}
+          WORKERS: ${{ needs.collect.outputs.workers }}
+        timeout-minutes: 60
+        run: |
+          size=(--sample-steps "$SAMPLE"); [ "$SAMPLE" = 0 ] && size=(--all)
+          python -m markov_lean.nim_judge label --steps "$STEPS_DIR/extra_steps.parquet" --stratify-by source \
+            "${size[@]}" --prompt v1 --seed 0 --model "$MODEL" --rpm "$RPM" --workers "$WORKERS" --timeout 300 \
+            --retry-failed --out "$OUT_ROOT/$SLUG/extra" || true
+      - name: Export and status
+        if: always()
+        run: |
+          [ -f "$OUT_ROOT/$SLUG/extra/progress.jsonl" ] || exit 0
+          python -m markov_lean.nim_judge export --out "$OUT_ROOT/$SLUG/extra" || true
+          python -m markov_lean.nim_judge status --out "$OUT_ROOT/$SLUG/extra" | tee -a "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extra-labels-${{ env.SLUG }}
+          path: ${{ env.OUT_ROOT }}/${{ env.SLUG }}/extra
+          if-no-files-found: ignore
+          retention-days: 14
+
+  analyse:
+    needs: [collect, label]
+    if: always() && (needs.collect.outputs.stage == 'all' || needs.collect.outputs.stage == 'analyse') && needs.collect.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 1   # each pushes to the results branch in turn
+      matrix:
+        model: ${{ fromJSON(needs.collect.outputs.models) }}
+    env:
+      MODEL: ${{ matrix.model }}
+      CASES: ${{ needs.collect.outputs.cases }}
+      RESULTS_BRANCH: ${{ needs.collect.outputs.results_branch }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          name: extra-cases
+          path: .
+      - name: Slug
+        run: echo "SLUG=$(python -c 'import sys; from markov_lean.nim_judge import slug; print(slug(sys.argv[1]))' "$MODEL")" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: extra-labels-${{ env.SLUG }}
+          path: ${{ env.OUT_ROOT }}/${{ env.SLUG }}/extra
+      - name: Labels from resume_run (when this run labelled nothing)
+        if: needs.collect.outputs.resume_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESUME: ${{ needs.collect.outputs.resume_run }}
+        run: |
+          [ -f "$OUT_ROOT/$SLUG/extra/labels.parquet" ] && exit 0
+          [[ "$RESUME" =~ ^[0-9]+$ ]] || { echo "::error ::resume_run must be a run id"; exit 1; }
+          gh run download "$RESUME" -R "$GITHUB_REPOSITORY" -n "extra-labels-$SLUG" -D "$OUT_ROOT/$SLUG/extra" || true
+          python -m markov_lean.nim_judge export --out "$OUT_ROOT/$SLUG/extra" || true
+      - name: Human cases and earlier labels (branch mac-results)
+        run: |
+          git fetch --depth 1 origin mac-results
+          # the human exact cases (parquet layout) and this judge's earlier AI and human labels
+          paths=()
+          for c in carleson pnt sphere_packing; do paths+=("results/cases/$c"); done
+          paths+=("$OUT_ROOT/$SLUG/ai" "$OUT_ROOT/$SLUG/human")
+          for p in "${paths[@]}"; do
+            git archive FETCH_HEAD "$p" 2>/dev/null | tar -x || echo "::warning ::mac-results has no $p"
+          done
+          ls results/cases "$OUT_ROOT/$SLUG"
+      - name: ai_cases run (main groups, sensitivity groups)
+        run: |
+          [ -f "$OUT_ROOT/$SLUG/extra/labels.parquet" ] || { echo "::error ::no extra labels for $MODEL"; exit 1; }
+          judge=$(python -c 'import sys; from markov_lean.nim_judge import judge_name; print(judge_name(sys.argv[1], "v1"))' "$MODEL")
+          base=()
+          for c in navier_stokes euler; do base+=(--case "results/cases/$c/csv"); done
+          for c in carleson pnt sphere_packing; do
+            [ -f "results/cases/$c/steps.parquet" ] && base+=(--case "results/cases/$c")
+          done
+          labs=()
+          for s in ai human extra; do [ -f "$OUT_ROOT/$SLUG/$s/labels.parquet" ] && labs+=(--judge "$OUT_ROOT/$SLUG/$s/labels.parquet"); done
+          stated=(); unclear=()
+          for c in $CASES; do
+            [ -f "results/cases/$c/csv/steps_compact.csv" ] || continue
+            case "$c" in erdos1196_mathinc|hypergraphs_mathinc) unclear+=(--case "results/cases/$c/csv");;
+                         *) stated+=(--case "results/cases/$c/csv");; esac
+          done
+          common=(--judge-name "$judge" --denest --rho --n-perm 1000 --n-boot 2000 --rho-boot 1000)
+          # main: AI = Navier-Stokes, Euler + projects whose README says the agent wrote the Lean
+          python -m markov_lean.ai_cases run "${base[@]}" "${stated[@]}" "${labs[@]}" "${common[@]}" \
+            --groups configs/ai_human_extra.yaml --work "$OUT_ROOT/$SLUG/work_extra" --out "$OUT_ROOT/$SLUG/analysis_extra"
+          # sensitivity: also the two projects whose Lean authorship is not stated, counted as AI
+          if [ ${#unclear[@]} -gt 0 ]; then
+            python -m markov_lean.ai_cases run "${base[@]}" "${stated[@]}" "${unclear[@]}" "${labs[@]}" "${common[@]}" \
+              --groups configs/ai_human_extra_all.yaml --work "$OUT_ROOT/$SLUG/work_extra_all" --out "$OUT_ROOT/$SLUG/analysis_extra_all"
+          fi
+      - name: Commit the text-free outputs
+        if: always()
+        run: |
+          set -x
+          keep=$(mktemp -d)
+          mkdir -p "$keep/$OUT_ROOT/$SLUG/extra" "$keep/results/cases_extra"
+          for f in labels.parquet summary.json nim_stats.json sample.json; do
+            cp "$OUT_ROOT/$SLUG/extra/$f" "$keep/$OUT_ROOT/$SLUG/extra/" 2>/dev/null || true
+          done
+          for a in analysis_extra analysis_extra_all; do
+            [ -d "$OUT_ROOT/$SLUG/$a" ] && cp -r "$OUT_ROOT/$SLUG/$a" "$keep/$OUT_ROOT/$SLUG/"
+          done
+          for w in work_extra work_extra_all; do
+            [ -d "$OUT_ROOT/$SLUG/$w" ] || continue
+            # per-proof statistics and per-case reports only (no steps tables: they hold Lean text)
+            (cd "$OUT_ROOT/$SLUG" && find "$w" -type f \( -name 'proofs_*.csv' -o -name 'report.json' \) -print0 \
+              | xargs -0 -I{} cp --parents {} "$keep/$OUT_ROOT/$SLUG/")
+          done
+          cp counts/*.json "$keep/results/cases_extra/" 2>/dev/null || true
+          for c in $CASES; do
+            for f in failed_files.txt build_failed.txt summary.json; do
+              [ -f "results/cases/$c/$f" ] && { mkdir -p "$keep/results/cases_extra/$c"; cp "results/cases/$c/$f" "$keep/results/cases_extra/$c/"; }
+            done
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            rm -rf "$OUT_ROOT" results/cases_extra   # copies are in $keep; avoids clashes with the branch's files
+            if git fetch --depth 1 origin "$RESULTS_BRANCH" 2>/dev/null; then git checkout -f -B res FETCH_HEAD
+            else git checkout -f -B res "$GITHUB_SHA"; fi
+            cp -r "$keep/." .
+            git add -f "$OUT_ROOT/$SLUG" results/cases_extra
+            git diff --cached --quiet && { echo "nothing new"; exit 0; }
+            git commit -q -m "Extra cases: $MODEL labels and analysis (run ${{ github.run_id }})"
+            git push origin "res:$RESULTS_BRANCH" && exit 0
+            sleep $((attempt * 10))
+          done
+          exit 1
