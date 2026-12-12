@@ -246,3 +246,30 @@ def test_sequences_become_one_tactic():
     assert as_one_tactic("calc a ≤ b := by simp\n  _ ≤ c := by simp") == "calc a ≤ b := by simp\n  _ ≤ c := by simp"
     assert as_one_tactic("rcases h with h | h\n  | inl => x") == "rcases h with h | h\n  | inl => x"
     assert parse_tactics(answer(["rw [h]; simp"]), 3) == ["(\n  rw [h]; simp)"]
+
+
+def _row(pid, arm, solved, stop, exp):
+    return {"proof_id": pid, "arm": arm, "solved": solved, "stop_reason": stop, "expansions": exp}
+
+
+def test_pool_counts_forced_agreement_and_mcnemar(tmp_path):
+    a, b = tmp_path / "a", tmp_path / "b"
+    rows_a = [_row("x:1", "lm", True, "solved", 1), _row("x:1", "classifier_l0.3", True, "solved", 1),
+              _row("x:2", "lm", False, "exhausted", 1), _row("x:2", "classifier_l0.3", False, "exhausted", 1),
+              _row("x:3", "lm", True, "solved", 9), _row("x:3", "classifier_l0.3", False, "budget", 64)]
+    rows_b = [_row("y:1", "lm", False, "statement error: bad", 0), _row("y:1", "classifier_l0.3", False,
+                                                                         "statement error: bad", 0),
+              _row("y:2", "lm", False, "budget", 64), _row("y:2", "classifier_l0.3", True, "solved", 30)]
+    for d, rows, usd in ((a, rows_a, 1.5), (b, rows_b, 0.5)):
+        d.mkdir()
+        (d / "summary.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        (d / "cost.json").write_text(json.dumps({"model": "m", "usd": usd, "requests": 3, "max_usd": 7}))
+    from markov_lean.search.haiku_search import pool
+    r = pool(tmp_path / "pooled", [a, b])
+    assert r["paired_goals"] == 4 and r["statement_errors"] == 1
+    assert r["arms"]["lm"]["solved"] == 2 and r["arms"]["classifier_l0.3"]["solved"] == 2
+    c = r["arms"]["classifier_l0.3"]
+    assert (c["only_this_arm"], c["only_lm"], c["mcnemar_p"]) == (1, 1, 1.0)
+    assert r["exhausted"]["lm"] == 1 and r["solved_first_expansion"]["lm"] == 1
+    assert r["order_matters"] == {"goals": 2, "lm": 1, "classifier_l0.3": 1}
+    assert r["cost"]["usd"] == 2.0 and r["cost"]["requests"] == 6 and "max_usd" not in r["cost"]

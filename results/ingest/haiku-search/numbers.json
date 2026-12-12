@@ -1,0 +1,286 @@
+{
+ "name": "haiku-search",
+ "source": "results/ingest/haiku-search/reports",
+ "simulated": false,
+ "macros": {
+  "resHSGoals": {
+   "value": "1{,}032",
+   "raw": 1032,
+   "note": "lemmas both arms searched, statement errors left out"
+  },
+  "resHSStatementErrors": {
+   "value": "25",
+   "raw": 25,
+   "note": "lemmas whose statement does not elaborate"
+  },
+  "resHSLm": {
+   "value": "156",
+   "raw": 156,
+   "note": "lemmas solved with Haiku's own ranking"
+  },
+  "resHSCls": {
+   "value": "155",
+   "raw": 155,
+   "note": "lemmas solved with the classifier area prior"
+  },
+  "resHSLmRate": {
+   "value": "15.1",
+   "raw": 0.1512,
+   "note": "share solved with Haiku's ranking (%)"
+  },
+  "resHSClsRate": {
+   "value": "15.0",
+   "raw": 0.1502,
+   "note": "share solved with the classifier prior (%)"
+  },
+  "resHSGain": {
+   "value": "\\ensuremath{-0.1}",
+   "raw": -0.1,
+   "note": "classifier prior minus Haiku's ranking, in points (paired, normal approximation)"
+  },
+  "resHSGainLo": {
+   "value": "\\ensuremath{-0.3}",
+   "raw": -0.29,
+   "note": "classifier prior minus Haiku's ranking, in points (paired, normal approximation) (95% CI low)"
+  },
+  "resHSGainHi": {
+   "value": "\\ensuremath{+0.1}",
+   "raw": 0.09,
+   "note": "classifier prior minus Haiku's ranking, in points (paired, normal approximation) (95% CI high)"
+  },
+  "resHSOnlyCls": {
+   "value": "0",
+   "raw": 0,
+   "note": "lemmas solved only with the classifier prior"
+  },
+  "resHSOnlyLm": {
+   "value": "1",
+   "raw": 1,
+   "note": "lemmas solved only with Haiku's ranking"
+  },
+  "resHSP": {
+   "value": "1.00",
+   "raw": 1.0,
+   "note": "exact McNemar p"
+  },
+  "resHSExhausted": {
+   "value": "564",
+   "raw": 564,
+   "note": "lemmas whose search expanded every state it reached (lm arm)"
+  },
+  "resHSFirstExpansion": {
+   "value": "66",
+   "raw": 66,
+   "note": "lemmas closed at the first expansion (lm)"
+  },
+  "resHSRoomGoals": {
+   "value": "402",
+   "raw": 402,
+   "note": "lemmas where the order of expansion could matter"
+  },
+  "resHSRoomLm": {
+   "value": "90",
+   "raw": 90,
+   "note": "of those, solved with Haiku's ranking"
+  },
+  "resHSRoomCls": {
+   "value": "89",
+   "raw": 89,
+   "note": "of those, solved with the classifier prior"
+  },
+  "resHSUsd": {
+   "value": "8.21",
+   "raw": 8.211364,
+   "note": "API spend over all cases, US dollars"
+  },
+  "resHSRequests": {
+   "value": "25{,}261",
+   "raw": 25261,
+   "note": "API requests over all cases"
+  },
+  "resHSExpansions": {
+   "value": "64",
+   "raw": "64",
+   "note": "expansions per lemma and arm"
+  },
+  "resHSWallTime": {
+   "value": "400",
+   "raw": "400",
+   "note": "wall time per lemma and arm, seconds"
+  },
+  "resHSGoalsPnt": {
+   "value": "195",
+   "raw": 195,
+   "note": "pnt: lemmas both arms searched"
+  },
+  "resHSLmPnt": {
+   "value": "50",
+   "raw": 50,
+   "note": "pnt: solved with Haiku's ranking"
+  },
+  "resHSClsPnt": {
+   "value": "50",
+   "raw": 50,
+   "note": "pnt: solved with the classifier prior"
+  },
+  "resHSStatementErrorsPnt": {
+   "value": "5",
+   "raw": 5,
+   "note": "pnt: statement errors"
+  },
+  "resHSGoalsCarleson": {
+   "value": "193",
+   "raw": 193,
+   "note": "carleson: lemmas both arms searched"
+  },
+  "resHSLmCarleson": {
+   "value": "27",
+   "raw": 27,
+   "note": "carleson: solved with Haiku's ranking"
+  },
+  "resHSClsCarleson": {
+   "value": "27",
+   "raw": 27,
+   "note": "carleson: solved with the classifier prior"
+  },
+  "resHSStatementErrorsCarleson": {
+   "value": "7",
+   "raw": 7,
+   "note": "carleson: statement errors"
+  },
+  "resHSGoalsSpherePacking": {
+   "value": "106",
+   "raw": 106,
+   "note": "sphere_packing: lemmas both arms searched"
+  },
+  "resHSLmSpherePacking": {
+   "value": "19",
+   "raw": 19,
+   "note": "sphere_packing: solved with Haiku's ranking"
+  },
+  "resHSClsSpherePacking": {
+   "value": "18",
+   "raw": 18,
+   "note": "sphere_packing: solved with the classifier prior"
+  },
+  "resHSStatementErrorsSpherePacking": {
+   "value": "3",
+   "raw": 3,
+   "note": "sphere_packing: statement errors"
+  },
+  "resHSGoalsRh": {
+   "value": "190",
+   "raw": 190,
+   "note": "rh: lemmas both arms searched"
+  },
+  "resHSLmRh": {
+   "value": "26",
+   "raw": 26,
+   "note": "rh: solved with Haiku's ranking"
+  },
+  "resHSClsRh": {
+   "value": "26",
+   "raw": 26,
+   "note": "rh: solved with the classifier prior"
+  },
+  "resHSStatementErrorsRh": {
+   "value": "10",
+   "raw": 10,
+   "note": "rh: statement errors"
+  },
+  "resHSGoalsEuler": {
+   "value": "148",
+   "raw": 148,
+   "note": "euler: lemmas both arms searched"
+  },
+  "resHSLmEuler": {
+   "value": "11",
+   "raw": 11,
+   "note": "euler: solved with Haiku's ranking"
+  },
+  "resHSClsEuler": {
+   "value": "11",
+   "raw": 11,
+   "note": "euler: solved with the classifier prior"
+  },
+  "resHSStatementErrorsEuler": {
+   "value": "0",
+   "raw": 0,
+   "note": "euler: statement errors"
+  },
+  "resHSGoalsNavierStokes": {
+   "value": "200",
+   "raw": 200,
+   "note": "navier_stokes: lemmas both arms searched"
+  },
+  "resHSLmNavierStokes": {
+   "value": "23",
+   "raw": 23,
+   "note": "navier_stokes: solved with Haiku's ranking"
+  },
+  "resHSClsNavierStokes": {
+   "value": "23",
+   "raw": 23,
+   "note": "navier_stokes: solved with the classifier prior"
+  },
+  "resHSStatementErrorsNavierStokes": {
+   "value": "0",
+   "raw": 0,
+   "note": "navier_stokes: statement errors"
+  }
+ },
+ "stats": {
+  "macros": 45,
+  "moved": [],
+  "filled": [],
+  "emptied": [],
+  "added": [
+   "resHSGoals",
+   "resHSStatementErrors",
+   "resHSLm",
+   "resHSCls",
+   "resHSLmRate",
+   "resHSClsRate",
+   "resHSGain",
+   "resHSGainLo",
+   "resHSGainHi",
+   "resHSOnlyCls",
+   "resHSOnlyLm",
+   "resHSP",
+   "resHSExhausted",
+   "resHSFirstExpansion",
+   "resHSRoomGoals",
+   "resHSRoomLm",
+   "resHSRoomCls",
+   "resHSUsd",
+   "resHSRequests",
+   "resHSExpansions",
+   "resHSWallTime",
+   "resHSGoalsPnt",
+   "resHSLmPnt",
+   "resHSClsPnt",
+   "resHSStatementErrorsPnt",
+   "resHSGoalsCarleson",
+   "resHSLmCarleson",
+   "resHSClsCarleson",
+   "resHSStatementErrorsCarleson",
+   "resHSGoalsSpherePacking",
+   "resHSLmSpherePacking",
+   "resHSClsSpherePacking",
+   "resHSStatementErrorsSpherePacking",
+   "resHSGoalsRh",
+   "resHSLmRh",
+   "resHSClsRh",
+   "resHSStatementErrorsRh",
+   "resHSGoalsEuler",
+   "resHSLmEuler",
+   "resHSClsEuler",
+   "resHSStatementErrorsEuler",
+   "resHSGoalsNavierStokes",
+   "resHSLmNavierStokes",
+   "resHSClsNavierStokes",
+   "resHSStatementErrorsNavierStokes"
+  ],
+  "dropped": []
+ }
+}

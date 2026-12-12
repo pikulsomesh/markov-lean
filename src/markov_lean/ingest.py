@@ -21,6 +21,10 @@ Results (``NAMES``):
   that exists (``results/ai_vs_human_nim/<judge>/analysis*/ai_cases.json`` and ``comparison.csv``): the
   existing groups, the mixed-authorship group, and the Math Inc projects (``analysis_extra``,
   ``analysis_extra_all``). A judge whose run is incomplete (GLM) enters once its folder exists.
+* ``haiku-search``: best-first search on research-project lemmas with Claude Haiku proposing tactics, once with
+  Haiku's own ranking and once with the judge-area classifier prior (``results/haiku_search/<label>/<case>/``
+  on the haiku-search-results branch): ``report.json`` per case and ``pooled/report.json`` over all cases,
+  from ``markov_lean.search.haiku_search report`` and ``pool``; macros ``resHS``.
 
 For each result ``numbers`` writes
 
@@ -50,7 +54,7 @@ from typing import Any, Callable, Iterable
 import numpy as np
 import pandas as pd
 
-NAMES = ("expert", "one-goal", "one-goal-bare", "goal-pass", "ai-cases")
+NAMES = ("expert", "one-goal", "one-goal-bare", "goal-pass", "ai-cases", "haiku-search")
 OUT = Path("results") / "ingest"
 PAPER = Path("paper")
 TBD = r"\tbd"
@@ -68,6 +72,7 @@ LANDS = {
     "goal-pass": "app:expert (second pass), Sec. data first expert check, intro 'upper bound' sentence",
     "ai-cases": "Sec. projects (AI vs human paragraph, experiments.tex), app:third-judge (judges_ai_human.tex), "
                 "fig:project-gaps, case_studies_appendix.tex table, discussion.tex (one system, one field)",
+    "haiku-search": "app:search (search_appendix.tex: Haiku search on research-project lemmas, tab:haiku-search)",
 }
 
 
@@ -403,11 +408,68 @@ def ai_cases_macros(src: Path) -> Macros:
     return m
 
 
+HS_CASES = ("pnt", "carleson", "sphere_packing", "rh", "euler", "navier_stokes")
+HS_LM, HS_PRIOR = "lm", "classifier_l0.3"
+
+
+def _env(path: Path) -> dict[str, str]:
+    out = {}
+    if path.exists():
+        for line in path.read_text().splitlines():
+            if "=" in line and not line.lstrip().startswith("#"):
+                k, v = line.split("=", 1)
+                out[k.strip()] = v.strip()
+    return out
+
+
+def haiku_search_macros(src: Path) -> Macros:
+    """``<case>/report.json`` and ``pooled/report.json`` under ``src`` (``haiku_search report`` and ``pool``), and
+    the budget from ``run.env``. Counts are lemmas; the gain is the classifier prior minus Haiku's ranking."""
+    m = Macros("resHS")
+    pooled = src / "pooled" / "report.json"
+    d = json.loads(pooled.read_text()) if pooled.exists() else {}
+    arm = g(d, "arms", HS_PRIOR, default={})
+    m.int_("Goals", d.get("paired_goals"), "lemmas both arms searched, statement errors left out")
+    m.int_("StatementErrors", d.get("statement_errors"), "lemmas whose statement does not elaborate")
+    m.int_("Lm", g(d, "arms", HS_LM, "solved"), "lemmas solved with Haiku's own ranking")
+    m.int_("Cls", arm.get("solved"), "lemmas solved with the classifier area prior")
+    m.pct("LmRate", g(d, "arms", HS_LM, "rate"), 1, "share solved with Haiku's ranking (%)")
+    m.pct("ClsRate", arm.get("rate"), 1, "share solved with the classifier prior (%)")
+    ci = arm.get("ci95") or [None, None]
+    pts = lambda x: x * 100 if _ok(x) else None  # noqa: E731
+    m.ci("Gain", pts(arm.get("minus_lm")), [pts(ci[0]), pts(ci[1])], 1,
+         "classifier prior minus Haiku's ranking, in points (paired, normal approximation)", signed=True)
+    m.int_("OnlyCls", arm.get("only_this_arm"), "lemmas solved only with the classifier prior")
+    m.int_("OnlyLm", arm.get("only_lm"), "lemmas solved only with Haiku's ranking")
+    m.num("P", arm.get("mcnemar_p"), 2, "exact McNemar p")
+    m.int_("Exhausted", g(d, "exhausted", HS_LM), "lemmas whose search expanded every state it reached (lm arm)")
+    m.int_("FirstExpansion", g(d, "solved_first_expansion", HS_LM), "lemmas closed at the first expansion (lm)")
+    m.int_("RoomGoals", g(d, "order_matters", "goals"), "lemmas where the order of expansion could matter")
+    m.int_("RoomLm", g(d, "order_matters", HS_LM), "of those, solved with Haiku's ranking")
+    m.int_("RoomCls", g(d, "order_matters", HS_PRIOR), "of those, solved with the classifier prior")
+    m.num("Usd", g(d, "cost", "usd"), 2, "API spend over all cases, US dollars")
+    m.int_("Requests", g(d, "cost", "requests"), "API requests over all cases")
+    env = _env(src / "run.env")
+    m.int_("Expansions", env.get("EXPANSIONS"), "expansions per lemma and arm")
+    m.int_("WallTime", env.get("WALL_TIME"), "wall time per lemma and arm, seconds")
+    for c in HS_CASES:
+        f = src / c / "report.json"
+        r = json.loads(f.read_text()) if f.exists() else {}
+        cn = camel(c)
+        m.int_(f"Goals{cn}", r.get("paired_goals"), f"{c}: lemmas both arms searched")
+        m.int_(f"Lm{cn}", g(r, "arms", HS_LM, "solved"), f"{c}: solved with Haiku's ranking")
+        m.int_(f"Cls{cn}", g(r, "arms", HS_PRIOR, "solved"), f"{c}: solved with the classifier prior")
+        m.int_(f"StatementErrors{cn}", r.get("statement_errors"), f"{c}: statement errors")
+    return m
+
+
 EXTRACT: dict[str, Callable[[Path], Macros]] = {"expert": expert_macros, "one-goal": one_goal_macros,
                                                  "one-goal-bare": one_goal_bare_macros,
-                                                 "goal-pass": goal_pass_macros, "ai-cases": ai_cases_macros}
+                                                 "goal-pass": goal_pass_macros, "ai-cases": ai_cases_macros,
+                                                 "haiku-search": haiku_search_macros}
 DEFAULT_SRC = {"expert": Path("results/calibration/expert"), "goal-pass": Path("results/calibration/goal_only"),
-               "ai-cases": Path("."), "one-goal": None, "one-goal-bare": None}
+               "ai-cases": Path("."), "one-goal": None, "one-goal-bare": None,
+               "haiku-search": Path("results/ingest/haiku-search/reports")}
 
 
 def default_src(name: str) -> Path:

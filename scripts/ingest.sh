@@ -12,6 +12,8 @@
 #                                      #   -> goal_pass
 #   scripts/ingest.sh ai-cases [REF..] # AI vs human per judge: analysis folders on case-labels, mac-results and
 #                                      #   claude/math-inc-results (Math Inc: analysis_extra*), later refs win
+#   scripts/ingest.sh haiku-search [LABEL]  # Haiku proof search on research-project lemmas: branch
+#                                      #   haiku-search-results, results/haiku_search/LABEL (default full)
 #   scripts/ingest.sh expert           # first expert pass as committed (results/calibration/expert)
 #   scripts/ingest.sh all              # every result whose branch exists, then results/ingest/SUMMARY.md
 #   scripts/ingest.sh test             # the whole chain on simulated inputs in a scratch copy; paper untouched
@@ -137,6 +139,26 @@ do_ai_cases() {
   numbers ai-cases --src "$TMP/ac"
 }
 
+do_haiku_search() {
+  local label="${1:-full}" sha dest=results/ingest/haiku-search/reports c dirs=()
+  has_ref haiku-search-results || { echo "no haiku-search-results branch yet (Actions: haiku-search.yml)"; return 3; }
+  sha="$(fetch haiku-search-results "$TMP/hs" "^results/haiku_search/$label/[^/]+/(summary\.jsonl|cost\.json)\$")"
+  rm -rf "$dest"; mkdir -p "$dest"
+  for c in "$TMP"/hs/results/haiku_search/"$label"/*/; do
+    c="$(basename "$c")"
+    say "haiku-search: report on $c"
+    "$PY" -m markov_lean.search.haiku_search report "$TMP/hs/results/haiku_search/$label/$c" >/dev/null
+    mkdir -p "$dest/$c"; cp "$TMP/hs/results/haiku_search/$label/$c/report.json" "$dest/$c/"
+    dirs+=("$TMP/hs/results/haiku_search/$label/$c")
+  done
+  say "haiku-search: pooled over ${#dirs[@]} cases"
+  "$PY" -m markov_lean.search.haiku_search pool "$TMP/hs/pooled" "${dirs[@]}" >/dev/null
+  mkdir -p "$dest/pooled"; cp "$TMP/hs/pooled/report.json" "$dest/pooled/"
+  cp configs/haiku_search/run.env "$dest/run.env"
+  source_note haiku-search "branch haiku-search-results $sha" "label $label" "budget configs/haiku_search/run.env"
+  numbers haiku-search --src "$dest"
+}
+
 run_test() {
   # simulated end to end in a scratch worktree, so this tree's results and paper are untouched
   local wt="$TMP/wt" sim="$TMP/sim"
@@ -174,11 +196,13 @@ case "${1:-}" in
   one-goal-bare) do_one_goal_bare "${2:-}" ;;
   goal-pass) do_goal_pass "${2:-}" ;;
   ai-cases) shift; do_ai_cases "$@" ;;
+  haiku-search) do_haiku_search "${2:-}" ;;
   all)
     do_one_goal || [ $? = 3 ]
     do_one_goal_bare || [ $? = 3 ]
     do_goal_pass || [ $? = 3 ]
     do_ai_cases
+    do_haiku_search || [ $? = 3 ]
     do_expert
     "$PY" -m markov_lean.ingest summary ;;
   summary) "$PY" -m markov_lean.ingest summary ;;
