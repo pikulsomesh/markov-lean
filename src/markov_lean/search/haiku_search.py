@@ -9,7 +9,8 @@
   prior). The arms share one proposal cache, so a state that both arms reach costs one API call and both
   get the same candidates. Spending stops for good at ``--max-usd`` (counted in ``cost.json`` across
   restarts); ``--resume`` skips goal and arm pairs already in ``summary.jsonl``;
-* ``report``: goals solved per arm on the goals every arm finished, with the paired difference.
+* ``report``: goals solved per arm on the goals every arm finished, with the paired difference;
+* ``pool``: one report over several case folders (their ``summary.jsonl`` together, their costs summed).
 """
 from __future__ import annotations
 
@@ -148,6 +149,18 @@ def report(out_dir: str | Path, arms: list[str] | None = None) -> dict:
             res["arms"][a]["ci95"] = [round(m - half, 4), round(m + half, 4)]
             res["arms"][a]["only_this_arm"] = sum(1 for x in d if x > 0)
             res["arms"][a]["only_lm"] = sum(1 for x in d if x < 0)
+            res["arms"][a]["mcnemar_p"] = _mcnemar(res["arms"][a]["only_this_arm"], res["arms"][a]["only_lm"])
+    # A prior only reorders which state is expanded next, so it cannot change the outcome of a goal whose search
+    # emptied its queue (every state it reached was expanded) or that closed at the first expansion (the root is
+    # always expanded first). ``order_matters`` counts the goals where at least one arm did neither.
+    def fixed(r: dict) -> bool:
+        return r["stop_reason"] == "exhausted" or (bool(r["solved"]) and int(r.get("expansions", 0)) <= 1)
+
+    room = [p for p in paired if not all(fixed(by[p][a]) for a in arms)]
+    res["exhausted"] = {a: sum(1 for p in paired if by[p][a]["stop_reason"] == "exhausted") for a in arms}
+    res["solved_first_expansion"] = {a: sum(1 for p in paired if by[p][a]["solved"]
+                                            and int(by[p][a].get("expansions", 0)) <= 1) for a in arms}
+    res["order_matters"] = {"goals": len(room), **{a: sum(int(by[p][a]["solved"]) for p in room) for a in arms}}
     if (out / "cost.json").exists():
         res["cost"] = json.loads((out / "cost.json").read_text())
     by_case: dict[str, dict[str, int]] = {}
@@ -160,6 +173,37 @@ def report(out_dir: str | Path, arms: list[str] | None = None) -> dict:
     res["by_case"] = by_case
     (out / "report.json").write_text(json.dumps(res, indent=2) + "\n")
     return res
+
+
+def _mcnemar(only_a: int, only_b: int) -> float:
+    """Exact two-sided McNemar p from the discordant counts (binomial, p = 1/2)."""
+    n = only_a + only_b
+    if n == 0:
+        return 1.0
+    k = min(only_a, only_b)
+    return round(min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n), 4)
+
+
+def pool(out_dir: str | Path, case_dirs: list[str | Path], arms: list[str] | None = None) -> dict:
+    """One report over several case folders: their ``summary.jsonl`` rows together and ``cost.json`` summed."""
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    lines, cost = [], {}
+    for d in map(Path, case_dirs):
+        if (d / "summary.jsonl").exists():
+            lines += [l for l in (d / "summary.jsonl").read_text().splitlines() if l.strip()]
+        if (d / "cost.json").exists():
+            c = json.loads((d / "cost.json").read_text())
+            for k, v in c.items():
+                if isinstance(v, (int, float)) and k != "max_usd":
+                    cost[k] = cost.get(k, 0) + v
+                elif k == "model":
+                    cost.setdefault("model", v)
+    (out / "summary.jsonl").write_text("".join(l + "\n" for l in lines))
+    if cost:
+        cost["usd"] = round(cost.get("usd", 0.0), 6)
+        (out / "cost.json").write_text(json.dumps(cost, indent=1) + "\n")
+    return report(out, arms)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -195,6 +239,9 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--fresh", action="store_true", help="start over instead of resuming")
     rp = sub.add_parser("report")
     rp.add_argument("out")
+    po = sub.add_parser("pool", help="one report over several case folders")
+    po.add_argument("out")
+    po.add_argument("cases", nargs="+")
     st = sub.add_parser("status", help="print 'left: N' (goal and arm searches still to run) and the spend")
     st.add_argument("out")
     st.add_argument("--arms", default="lm,classifier_l0.3")
@@ -224,6 +271,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.cmd == "report":
         print(json.dumps(report(args.out), indent=2))
+        return 0
+    if args.cmd == "pool":
+        print(json.dumps(pool(args.out, args.cases), indent=2))
         return 0
     if args.cmd == "status":
         out = Path(args.out)

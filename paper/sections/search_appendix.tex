@@ -69,6 +69,38 @@ With one seed and 244 problems, the paired design detects changes of about
 6 points or more at 80\% power (Appendix~\ref{app:formal-prior}), so smaller
 gains from areas remain possible for this prover.
 
+\paragraph{A stronger proposer on research lemmas.}
+% DRAFT: Haiku search on research-project lemmas, for the author to rewrite. Numbers from
+% `scripts/ingest.sh haiku-search` (paper/numbers/haiku-search.tex); runs in .github/workflows/haiku-search.yml.
+The prover above is small and miniF2F holds competition exercises, so we
+repeated the paired comparison with Claude Haiku 5.5 proposing tactics on
+lemmas of the research formalizations of Section~\ref{sec:projects}. From each
+of six projects (PNT+, Carleson, sphere packing, RH, Navier--Stokes and
+Euler) we took up to 200 lemmas, in a fixed random order, whose recorded proof
+has 2 to 8 tactic steps; in the five projects the judges labelled, the
+recorded proof must also change area at least once (any proof qualifies in
+RH). Each expansion gives Haiku the lemma statement, the tactics so far, the
+current goals and the file's open namespaces, and asks for 8 ranked
+candidates; a candidate may be a short sequence of tactics. The language
+model prior is $p_{\mathrm{LM}} \propto 1/\mathrm{rank}$, and the classifier
+prior mixes in the area scores above at $\lambda = 0.3$. Each lemma gets
+\resHSExpansions{} expansions and \resHSWallTime{} seconds in each condition,
+and both conditions read one cache of Haiku's answers, so a state that both
+reach gets the same candidates. Of the \resHSGoals{} lemmas whose statements
+elaborate (\resHSStatementErrors{} do not and are left out), Haiku's ranking
+solves \resHSLm{} (\resHSLmRate\%) and the classifier prior \resHSCls{}
+(\resHSClsRate\%), a paired change of \resHSGain{} points [\resHSGainLo,
+\resHSGainHi] over lemmas (Table~\ref{tab:haiku-search}). One lemma is solved
+only with Haiku's ranking and none only with the prior (exact McNemar
+$p = \resHSP$). Much of this agreement is forced. A prior only changes which
+state is expanded next, so it cannot change a search that expands every state
+it reaches (\resHSExhausted{} lemmas) or one that closes the goal at the first
+expansion (\resHSFirstExpansion{}). On the \resHSRoomGoals{} lemmas where the
+order could matter, the two conditions solve \resHSRoomLm{} and
+\resHSRoomCls{}. As on miniF2F, knowing a goal's area as the judges see it
+does not change which lemmas search proves at this budget. The runs cost
+\$\resHSUsd{} in API fees.
+
 \subsection{Search details}
 \label{app:search}
 
@@ -82,6 +114,30 @@ gains from areas remain possible for this prover.
   \resultstable{table_search}
 \end{table}
 
+
+% DRAFT: table for the Haiku search paragraph; cells are macros from paper/numbers/haiku-search.tex.
+\begin{table}[t]
+  \caption{Research-project lemmas solved by best-first search with Claude
+  Haiku 5.5 proposing tactics, ranked by Haiku (language model) or with the
+  classifier area prior mixed in at $\lambda = 0.3$, \resHSExpansions{}
+  expansions per lemma. The Lemmas column counts lemmas whose statement elaborates.}
+  \label{tab:haiku-search}
+  \centering\small
+  \begin{tabular}{lrrr}
+    \toprule
+    Project & Lemmas & Language model & Classifier prior \\
+    \midrule
+    PNT+ & \resHSGoalsPnt & \resHSLmPnt & \resHSClsPnt \\
+    Carleson & \resHSGoalsCarleson & \resHSLmCarleson & \resHSClsCarleson \\
+    Sphere packing & \resHSGoalsSpherePacking & \resHSLmSpherePacking & \resHSClsSpherePacking \\
+    RH & \resHSGoalsRh & \resHSLmRh & \resHSClsRh \\
+    Navier--Stokes & \resHSGoalsNavierStokes & \resHSLmNavierStokes & \resHSClsNavierStokes \\
+    Euler & \resHSGoalsEuler & \resHSLmEuler & \resHSClsEuler \\
+    \midrule
+    All & \resHSGoals & \resHSLm{} (\resHSLmRate\%) & \resHSCls{} (\resHSClsRate\%) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 Algorithm~\ref{alg:search} gives the search loop. The code also has two
 further factors for the target, a count of visits to each area and a term

@@ -117,3 +117,25 @@ def test_not_estimable_ratios_never_print_raw_values():
     assert m.items["resTRho"]["raw"] == 223.89
     m.rho("Ok", {"calibrated": 0.63, "calibrated_ci": [0.06, 2.65], "estimable": True})
     assert m.items["resTOk"]["value"] == r"\ensuremath{+0.63}"
+
+
+def test_haiku_search_macros(tmp_path):
+    src = tmp_path / "reports"
+    (src / "pooled").mkdir(parents=True)
+    (src / "pooled" / "report.json").write_text(json.dumps({
+        "paired_goals": 1032, "statement_errors": 25,
+        "arms": {"lm": {"solved": 156, "rate": 0.1512},
+                 "classifier_l0.3": {"solved": 155, "rate": 0.1502, "minus_lm": -0.001, "ci95": [-0.0029, 0.0009],
+                                     "only_this_arm": 0, "only_lm": 1, "mcnemar_p": 1.0}},
+        "order_matters": {"goals": 402, "lm": 90, "classifier_l0.3": 89}, "cost": {"usd": 8.211}}))
+    (src / "pnt").mkdir()
+    (src / "pnt" / "report.json").write_text(json.dumps({"paired_goals": 195, "statement_errors": 5,
+                                                         "arms": {"lm": {"solved": 50},
+                                                                  "classifier_l0.3": {"solved": 50}}}))
+    (src / "run.env").write_text("# c\nEXPANSIONS=64\nWALL_TIME=400\n")
+    m = I.haiku_search_macros(src).items
+    assert m["resHSGoals"]["value"] == "1{,}032" and m["resHSGain"]["value"] == r"\ensuremath{-0.1}"
+    assert m["resHSGainLo"]["value"] == r"\ensuremath{-0.3}" and m["resHSGainHi"]["value"] == r"\ensuremath{+0.1}"
+    assert m["resHSLmPnt"]["value"] == "50" and m["resHSExpansions"]["value"] == "64"
+    assert m["resHSRoomGoals"]["value"] == "402" and m["resHSUsd"]["value"] == "8.21"
+    assert m["resHSGoalsEuler"]["value"] == I.TBD  # a case with no report stays a dash
