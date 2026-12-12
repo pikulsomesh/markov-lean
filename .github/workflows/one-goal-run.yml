@@ -30,6 +30,9 @@ on:
       round:
         description: "restart count (the workflow stops restarting itself after round 8)"
         default: "1"
+      workers:
+        description: "requests in flight at once (each answer takes minutes, so this sets the pace; --rpm still caps it)"
+        default: "20"
 
 permissions:
   contents: write
@@ -52,7 +55,7 @@ env:
   RESULTS_BRANCH: one-goal-bare-labels
   MINUTES: "320"
   RPM: "35"
-  WORKERS: "10"
+  WORKERS: ${{ inputs.workers || '20' }}
   STEPS: results/pilot3/judge/sample_steps.parquet
   LABELS: results/pilot3/judge/labels.parquet
 
@@ -177,7 +180,7 @@ jobs:
             fi
             echo "Work left: starting round $((ROUND + 1)) on main." | tee -a "$GITHUB_STEP_SUMMARY"
             gh workflow run one-goal-run.yml --ref main -f proofs="$PROOFS" -f view="$VIEW" -f model="$MODEL" \
-              -f round="$((ROUND + 1))" \
+              -f round="$((ROUND + 1))" -f workers="$WORKERS" \
               || echo "::warning ::could not restart (the workflow must be on main); push the run branch again"
           else
             echo "Complete: asking the ingest workflow to fold the labels in." | tee -a "$GITHUB_STEP_SUMMARY"
