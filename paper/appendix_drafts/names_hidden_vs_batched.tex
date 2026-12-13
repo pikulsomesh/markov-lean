@@ -1,0 +1,88 @@
+% DRAFT for the authors' wording. Not yet \input by main.tex; the paper loop decides where it goes.
+% Numbers are macros (\nhc...) from results/names_hidden_compare/numbers.tex, made by
+%   scripts/names_hidden_compare.sh            (FINAL=1 once the names-hidden run is complete)
+% from existing labels only (no API call). While the run is incomplete the macros file defines
+% \nhcPartial as a visible PARTIAL mark; the final rerun defines it as empty.
+% The headline ratio is the one scripts/ingest.sh one-goal-bare reports (macros resOGB...); the script
+% stops if the two disagree. Sentences marked "(speculative)" are readings, not tested claims.
+\input{../results/names_hidden_compare/numbers.tex}
+
+\section{Where reading the whole proof changes the labels}
+\label{app:names-hidden-vs-batched}
+
+\nhcPartial
+The production judges read a whole proof in one request. A judge that reads neighbouring steps can give
+them the same area because they are neighbours, which would make proofs look more coherent than their goals
+are. This appendix compares two labellings of the same steps by one model, Step~5 (preview) on NVIDIA's
+API, with the same prompt and decoding.
+A \emph{batched} label comes from a request that holds the whole proof. A \emph{names-hidden} label comes
+from a request that holds one step only: the goal before the step and the tactic, without the theorem's
+name, its statement or any other step. Each label is a two-digit code of the Mathematics Subject
+Classification (MSC~2020). The \emph{within-proof matched ratio} $\rho_{\mathrm{wp}}$
+divides the rate at which adjacent steps change area by the rate for far steps
+of the same proof whose goals are equally similar; a value below 1 means that adjacent steps share an area
+more often than their content explains. A \emph{switch} is a change of area between two adjacent labelled
+steps. Intervals are 95\% bootstrap intervals over proofs; agreement is the share of steps with the same
+code, and $\kappa$ is Cohen's kappa, agreement corrected for the agreement expected from each labelling's
+code frequencies.
+
+\paragraph{Overall.}
+On \nhcSteps{} steps of \nhcProofs{} proofs (from \nhcSampled{} sampled), $\rho_{\mathrm{wp}}$ is
+\nhcRhoBatched{} \nhcRhoBatchedCI{} for batched labels and \nhcRhoHidden{} \nhcRhoHiddenCI{} for
+names-hidden labels, a ratio of \nhcRatioAll{} \nhcRatioAllCI{}. The two labellings give the same code at
+\nhcAgree{} \nhcAgreeCI{} of steps ($\kappa = \nhcKappa$). The order coherence of the batched labels is
+therefore of the size that reading the neighbouring steps can produce; labels made one goal at a time show
+none on these proofs.
+
+\paragraph{By Mathlib folder, home area and place in the proof.}
+Figure~\ref{fig:names-hidden-compare} splits the ratio and the agreement. A proof's \emph{home area} is the
+code the Claude consensus gives most of its steps, a third labelling, so the split does not select on
+either compared labelling. The ratio is below 1 in most groups and its intervals overlap the overall value
+in all of them. It is lowest for proofs at home in measure and integration (MSC~28):
+\nhcHomeAreaTwoEightRatio{} \nhcHomeAreaTwoEightRatioCI{}, where agreement is also highest
+(\nhcHomeAreaTwoEightAgree{}). By the place of the earlier step in the proof, the ratio is
+\nhcPositionFirstThirdRatio{} \nhcPositionFirstThirdRatioCI{} in the first third,
+\nhcPositionMiddleThirdRatio{} \nhcPositionMiddleThirdRatioCI{} in the middle third and
+\nhcPositionLastThirdRatio{} \nhcPositionLastThirdRatioCI{} in the last third, and agreement falls from
+\nhcPositionFirstThirdAgree{} to \nhcPositionLastThirdAgree{}. Within a group, $\kappa$ is lower than the
+agreement suggests (results/names\_hidden\_compare/splits.csv), because inside one home area most steps
+carry the same code and chance agreement is high.
+
+\paragraph{Switches.}
+Names-hidden labels switch at \nhcSwSwitchRateNamesHidden\% \nhcSwSwitchRateNamesHiddenCI{} of adjacent
+pairs, batched labels at \nhcSwSwitchRateBatched\% \nhcSwSwitchRateBatchedCI. Of the batched switches,
+\nhcSwHiddenGivenBatched\% \nhcSwHiddenGivenBatchedCI{} are also names-hidden switches and
+\nhcSwSameCodesGivenBatched\% \nhcSwSameCodesGivenBatchedCI{} have the same two codes; of the names-hidden
+switches, \nhcSwBatchedGivenHidden\% \nhcSwBatchedGivenHiddenCI{} are batched switches. At the level of the
+proof, \nhcPfHiddenGivenBatched\% \nhcPfHiddenGivenBatchedCI{} of the proofs whose batched labels change
+area also change area with names hidden. A batched switch is thus usually seen without the context; most
+extra names-hidden switches are single steps that a whole-proof reader keeps in the surrounding area
+(speculative).
+The extra switches come from labelling one goal at a time, not from hiding the names: on the
+\nhcShownSteps{} steps of \nhcShownProofs{} proofs that an earlier one-goal run with names shown also
+labelled, the switch rate is \nhcShownSwitchShown\% \nhcShownSwitchShownCI{} with names shown,
+\nhcShownSwitchHidden\% \nhcShownSwitchHiddenCI{} with names hidden and \nhcShownSwitchBatched\%
+\nhcShownSwitchBatchedCI{} batched.
+
+\paragraph{Against the expert labels.}
+The names-hidden run labelled the steps of the sampled proofs, not the expert's items, so only
+\nhcExItemsAll{} expert items carry both labels. On them, batched labels agree with the expert at
+\nhcExBatchedAll{} \nhcExBatchedAllCI{} and names-hidden labels at \nhcExHiddenAll{} \nhcExHiddenAllCI;
+the intervals are too wide to rank the two. For scale, on the expert's own items Step~5 agrees with the
+expert at \nhcCtxBatchedWholeProofAll{} \nhcCtxBatchedWholeProofAllCI{} with whole-proof requests
+(\nhcCtxBatchedWholeProofAllN{} items) and \nhcCtxOneGoalNamesShownAll{} \nhcCtxOneGoalNamesShownAllCI{}
+with one goal per request and names shown (\nhcCtxOneGoalNamesShownAllN{} items); these two sets of items
+differ.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/names_hidden_compare.pdf}
+\caption{Batched against names-hidden labels of the same steps (Step~5 preview, one model and prompt).
+(A--C) Ratio of the within-proof matched ratio $\rho_{\mathrm{wp}}$, batched over names hidden, by Mathlib
+folder, by home area (the most frequent Claude consensus code of the proof) and by the place of the earlier
+step of each pair in the proof; below 1, the batched labels hold more order coherence than their content
+explains. (D--F) Share of steps with the same code in both labellings. Points: estimates; bars: 95\%
+bootstrap intervals over proofs; dashed line: all steps. Groups with fewer than 25 proofs are pooled as
+``other''.}
+\label{fig:names-hidden-compare}
+\end{figure}
