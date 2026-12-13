@@ -171,9 +171,9 @@ def read_progress(path: str | Path) -> dict[str, dict]:
     return done
 
 
-# HTTP 400 answers that say the hosted model itself was down, not that the request was wrong: NVIDIA marks a
+# HTTP 400 and 404 answers that say the hosted model itself was down, not that the request was wrong: NVIDIA marks a
 # model "DEGRADED" for a while and then serves it again, so these are sent again on resume like server errors.
-UNAVAILABLE = re.compile(r"DEGRADED|cannot be invoked", re.I)
+UNAVAILABLE = re.compile(r"DEGRADED|cannot be invoked|not served for chat", re.I)
 
 
 def _model_unavailable(r: dict) -> bool:

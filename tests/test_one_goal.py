@@ -93,6 +93,8 @@ def test_todo_resends_answers_from_a_degraded_model():
         "a": ans("ok"),
         "b": ans("bad_request", "Function id 'x': DEGRADED function cannot be invoked"),
         "c": ans("bad_request", "prompt too long"),
+        "d": ans("bad_request", "HTTP 404: stepfun-ai/step-5-preview is listed but not served for chat on this endpoint"),
     }
-    assert [u["key"] for u in G.todo(units, done)] == ["b", "d"]
-    assert [u["key"] for u in G.todo(units, done, retry_failed=True)] == ["b", "c", "d"]
+    units.append({"key": "e"})
+    assert [u["key"] for u in G.todo(units, done)] == ["b", "d", "e"]
+    assert [u["key"] for u in G.todo(units, done, retry_failed=True)] == ["b", "c", "d", "e"]
