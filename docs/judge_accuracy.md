@@ -58,7 +58,7 @@ The chapter is the first number in the exercise id (for Munkres, the section).
 | Stein and Shakarchi, *Complex Analysis* | all | strict 30 |
 | Munkres, *Topology* | sections 12 to 50 (Part I) / 51 on (Part II) | strict 54 / strict 55 |
 | Dummit and Foote, *Abstract Algebra* | 1 to 6 groups / 7 to 10 rings, modules / 11 vector spaces / 12 / 13 to 14 fields | strict 20 / family 13, 16 / strict 15 / family 13, 15, 16 / strict 12 |
-| Herstein, *Topics in Algebra* | 2 groups / 3 rings / 4 vector spaces / 5 fields / 6 linear transformations | strict 20 / family 13, 16 / strict 15 / strict 12 / strict 15 |
+| Herstein, *Topics in Algebra* | 2 groups / 3 rings / 4 rings (see below) / 5 fields / 6 linear transformations | strict 20 / family 13, 16 / family 13, 16 / strict 12 / strict 15 |
 | Artin, *Algebra* | 2 groups / 3 vector spaces | strict 20 / strict 15 |
 | Rudin, *Principles of Mathematical Analysis* | 1 / 2 topology / 3 series / 4 continuity / 5 differentiation / 6 / 7 | family 11, 12, 26 / strict 54 / strict 40 / family 26, 54 / strict 26 / family 26, 28 / family 26, 40, 46 |
 | Pugh, *Real Mathematical Analysis* | 1 / 2 topology / 3 real functions / 4 | family 26, 54 / strict 54 / strict 26 / family 26, 40, 46 |
@@ -71,28 +71,33 @@ excluded (none is).
 
 ## Size and balance (sources as pinned on 2026-11-25)
 
-1,532 problems: **546 strict** in 11 classes, **346 family**, 640 excluded.
+1,532 problems: **533 strict** in 11 classes, **359 family**, 640 excluded.
+
+ProofNet's Herstein chapter 4 exercises are ring theory (a ring with $x^3 = x$ is commutative, ideals of
+$2 \times 2$ real matrices, quotients of polynomial rings), not vector spaces as the chapter rule first
+assumed. Their 13 problems were strict 15 and are family 13, 16 since 2026-12-13; before that the set had 546
+strict and 346 family problems.
 
 | class | n | share of strict | sources |
 |---|---|---|---|
-| 11 Number theory | 223 | 40.8% | miniF2F 136, Putnam 66, ProofNet 21 |
-| 20 Group theory | 93 | 17.0% | ProofNet 93 |
-| 15 Linear algebra | 78 | 14.3% | ProofNet 45, Putnam 33 |
-| 54 General topology | 76 | 13.9% | ProofNet 76 |
-| 05 Combinatorics | 20 | 3.7% | Putnam 20 |
-| 30 Complex variable | 16 | 2.9% | ProofNet 16 |
+| 11 Number theory | 223 | 41.8% | miniF2F 136, Putnam 66, ProofNet 21 |
+| 20 Group theory | 93 | 17.4% | ProofNet 93 |
+| 54 General topology | 76 | 14.3% | ProofNet 76 |
+| 15 Linear algebra | 65 | 12.2% | Putnam 33, ProofNet 32 |
+| 05 Combinatorics | 20 | 3.8% | Putnam 20 |
+| 30 Complex variable | 16 | 3.0% | ProofNet 16 |
 | 26 Real functions | 13 | 2.4% | ProofNet 13 |
-| 40 Sequences, series | 11 | 2.0% | ProofNet 11 |
+| 40 Sequences, series | 11 | 2.1% | ProofNet 11 |
 | 12 Field theory | 7 | 1.3% | ProofNet 7 |
 | 60 Probability | 5 | 0.9% | Putnam 5 |
-| 03 Logic and foundations | 4 | 0.7% | Putnam 4 |
+| 03 Logic and foundations | 4 | 0.8% | Putnam 4 |
 
 Family rows: Putnam analysis 176 (plus 24 multi-tag rows with analysis), Putnam geometry 40, Putnam abstract
-algebra 21, Dummit and Foote rings 24, Rudin 31, and small multi-tag groups. `markov-lean gold-set summary`
+algebra 21, Dummit and Foote rings 24, Herstein chapter 4 rings 13, Rudin 31, and small multi-tag groups. `markov-lean gold-set summary`
 prints the full table.
 
 The classes are unbalanced (11 is 41% of strict rows), so read **macro-F1** and **balanced accuracy** next
-to plain accuracy, and compare accuracy with the **majority baseline** (always answering 11 scores 0.408).
+to plain accuracy, and compare accuracy with the **majority baseline** (always answering 11 scores 0.418).
 Classes with fewer than 20 problems have wide per-class intervals.
 
 ## What is scored
@@ -118,8 +123,9 @@ reason. So the gold set has a fixed dev/test split, `data/gold/msc_gold_eval_spl
 `sha256("20261125:" + id)`; the first half (rounded down) is dev and the rest is test. Then the 28 gold
 statements read while the v2 prompt was written, before the split existed (`gold.SEEN_BEFORE_SPLIT`), are moved
 to dev, so no test problem was seen during prompt design. It depends only on the ids, statuses and the seed,
-not on row order. Strict rows: 285 dev, 261 test, in 10 of the 11 classes (all four 03 Logic problems were
-read, so 03 has no test problem).
+not on row order. Strict rows: 280 dev, 253 test, in 10 of the 11 classes (all four 03 Logic problems were
+read, so 03 has no test problem). The 13 Herstein chapter 4 rows, strict 15 when the split was fixed (285 dev,
+261 test), keep the half they had then (`gold.SPLIT_STRATUM_AS_FIXED`), so the correction moved no problem.
 
 Prompt work uses dev only, and any prompt designed that way is scored on test:
 `gold-set steps --eval-split test` writes only test problems, and `judge-accuracy --eval-split test` scores
@@ -167,7 +173,7 @@ Each problem is one short goal, so a request is mostly the shared system prompt;
 48 seconds a pilot proof takes. `label` prints the measured time per problem every 5 problems. Ctrl-C and
 the same command resume as usual.
 
-For the whole set (546 strict and 346 family problems), write `results/gold/steps_all.parquet` with
+For the whole set (533 strict and 359 family problems), write `results/gold/steps_all.parquet` with
 `markov-lean gold-set steps --out results/gold/steps_all.parquet` and label it into its own `--out` folder.
 
 To score the API judges on the same problems later (this spends API credit, so check the estimate first
