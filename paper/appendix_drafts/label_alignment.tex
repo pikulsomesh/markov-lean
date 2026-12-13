@@ -1,0 +1,79 @@
+% DRAFT: wording is the author's to rewrite
+% Every number is copied from results/robustness/label_alignment/REPORT.md (src/markov_lean/label_alignment.py),
+% computed from the saved judge labels in data/repro and the goal-constant labels of Appendix~\ref{app:goal-constants},
+% with no API call. Figure: paper/figures/label_alignment.pdf.
+
+\subsection{Do step labels sit on the step they describe?}
+\label{app:label-alignment}
+
+\paragraph{Question.} Each judge labels all steps of a proof in one request and returns a list of labels keyed by
+step number. If a judge, or our reading of its answer, sometimes attached a label to the step before or after the
+one it describes, area switches would land one step early or late. That would move every result about the tactics
+at switches, and could add agreement between neighbouring steps. We ask how far the labels sit from the goals they
+claim to describe, using only scores of each goal computed from the goal itself.
+
+\paragraph{Index check.} The judges saw every step of proofs with at most 48 tactic steps, and an evenly spaced
+sample of 48 steps of longer proofs. All 125{,}469 Haiku and 125{,}470 Sonnet step labels on the 8{,}423 pilot proofs
+sit on a step the judge was shown, none twice; one shown step has no Haiku label. In the 170 proofs shown as a
+sample of 48 steps, the 8{,}160 labels of each judge all map back to a shown step.
+
+\paragraph{Scores from the goal alone.} A \emph{goal state} is what Lean displays before a tactic: the hypotheses and
+the target. We score how well an area $a$ fits a goal $g$ in two ways. The \emph{constants score} is the share of the
+distinct area-bearing Mathlib definitions in $g$ whose home folder maps to $a$ under the Mathematics Subject
+Classification (MSC) table of Appendix~\ref{app:goal-constants}; it involves no judge, and 93.0\% of shown goals
+have at least one such definition. The \emph{classifier score} is the decision value for $a$ of a linear support
+vector classifier on term frequency--inverse document frequency (TF-IDF) features of the whole goal state, trained
+on the consensus labels (steps where the two judges agree) and cross-fitted over Mathlib files in five folds, so no
+goal is scored by a model that saw its file. The classifier learns the judges' labelling, so it is a second opinion
+rather than an independent one; we report the constants score in the text and both in the code release.
+
+\paragraph{Neighbour preference.} For each labelled step we compare the fit of its label to its own goal with the
+fit of the same label to the previous and to the next goal in the sequence the judge was shown, and report the share
+of steps where the own goal fits better, among steps where the two fits differ (0.5: the score cannot tell the goals
+apart). Neighbouring goals share most of their definitions, so the constants score ties on about 78\% of steps. On the
+remaining steps, consensus labels fit their own goal better than the previous goal on 0.528 [0.522, 0.534] and
+better than the next goal on 0.537 [0.531, 0.543] (Haiku 0.520 [0.514, 0.525] and 0.535 [0.530, 0.541]; Sonnet
+0.526 [0.521, 0.532] and 0.538 [0.533, 0.544]). For reference, the goal-only classifier's own labels, which belong
+to their goal by construction, give 0.511 [0.506, 0.517] and 0.529 [0.524, 0.534]. Consensus labels moved on purpose
+by one shown step reverse the comparison: moved one step early, they fit the next goal better than their own
+(0.472 [0.466, 0.478] for the own goal); moved one step late, the previous goal (0.463 [0.457, 0.469])
+(Figure~\ref{fig:label-alignment}B). At steps where the consensus label switches area, the label fits the new goal
+better than the previous goal on 0.630 [0.607, 0.654] of steps.
+
+\paragraph{Timing of switches.} At a switch from area $A$ at step $i-1$ to area $B$ at step $i$, we measure how much
+goal content moves toward the new area between goals $i+k-1$ and $i+k$,
+$D(k) = [s(i{+}k, B) - s(i{+}k{-}1, B)] - [s(i{+}k, A) - s(i{+}k{-}1, A)]$, for $k = -2, \dots, 2$, where $s$ is the
+constants score. Labels on the right step put the largest movement at $k = 0$; labels one step late put it at
+$k=-1$, and one step early at $k = +1$. At 4{,}338 consensus switches the movement is 0.032 [0.026, 0.038] at $k=0$,
+against $-0.008$ [$-0.012$, $-0.004$] at $k=-1$ and $-0.007$ [$-0.011$, $-0.002$] at $k=+1$. Consensus labels moved
+one step early peak at $k=+1$ (0.034 [0.028, 0.041]), and moved one step late at $k=-1$ (0.028 [0.022, 0.035])
+(Figure~\ref{fig:label-alignment}A). Each judge alone gives the same shape (Haiku 0.017 [0.014, 0.020] at $k=0$ over
+16{,}123 switches; Sonnet 0.021 [0.018, 0.024] over 15{,}079).
+
+\paragraph{How large a shifted minority the data leave open.} A label moved by one step changes anything only where
+its neighbour carries a different area, so a small share of moved labels moves these measures little. To translate
+interval widths into shares of labels, we moved a known random share of each judge's labels (5\% to 40\%, ten draws
+each) and measured how the measures change. The switch-timing asymmetry, $D(+1) - D(-1)$, is 0.0014 [$-0.0033$,
+0.0062] for the consensus, $-0.0016$ [$-0.0043$, 0.0009] for Haiku and $-0.0000$ [$-0.0027$, 0.0028] for Sonnet, and
+it changes by about 0.0002 to 0.0003 per percentage point of labels moved. If correctly placed labels gave a
+symmetric profile, these intervals would leave open up to 20\% of consensus labels one step early or 10\% one step
+late (Haiku 4\% and 18\%, Sonnet 12\% and 12\%). That assumption holds only roughly: the classifier's own labels,
+aligned by construction, give an asymmetry of 0.0092 [0.0038, 0.0152]. The per-step preference is less sensitive,
+with interval half-widths equal to 8 to 19 points of moved labels.
+
+\paragraph{Reading.} The labels sit on the steps the judges were shown, and by both measures they describe their own
+goal better than either neighbour; labels moved by a single step on purpose look clearly different. A one-step shift
+of all labels, or of most of them, does not fit the data. A minority of labels one step off, on the order of 10\% to
+20\%, cannot be excluded with these scores, because consecutive goals share most of their content.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/label_alignment.pdf}
+  \caption{Step labels and the goals they describe (constants score, 95\% intervals from 2{,}000 bootstrap resamples
+  over proofs). \textbf{A}: movement of goal content toward the new area around each switch in the consensus labels,
+  scaled to each series' peak; $k=0$ is the step whose label changed. Labels on the right step peak at $k=0$, like the
+  goal-only classifier's own labels; the consensus moved one step early or late peaks at $+1$ or $-1$. \textbf{B}:
+  share of labelled steps whose label fits its own goal better than the previous (open) or next (filled) shown goal,
+  among steps where the two fits differ.}
+  \label{fig:label-alignment}
+\end{figure}
