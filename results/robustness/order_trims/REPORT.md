@@ -349,11 +349,19 @@ Judges' gap 0.103. Proofs sorted by contribution (F_p - A_p) / sum F; each slice
 
 ## 3. Interval coverage at a known tau
 
-| labeller | gamma | tau | rho_wp mean (sd) | percentile | BCa | log Wald | mean widths (pct, BCa, Wald) |
-|---|---|---|---|---|---|---|---|
-| soft full-state | 0.1281 | 0.900 | 0.890 (0.009) | 0.84 [0.79, 0.89] | 0.82 [0.77, 0.87] | 0.85 [0.79, 0.90] | 0.037, 0.037, 0.037 |
-| full-state | 0.1750 | 0.900 | 0.856 (0.010) | 0.06 [0.03, 0.10] | 0.04 [0.02, 0.08] | 0.06 [0.03, 0.10] | 0.051, 0.051, 0.051 |
-| target only | 0.1223 | 0.900 | 0.893 (0.005) | 0.90 [0.85, 0.94] | 0.90 [0.84, 0.93] | 0.90 [0.85, 0.94] | 0.025, 0.025, 0.025 |
+Order effect by copying (gamma) set so that the true effect tau is 0.90, independent errors 0.02. Coverage of tau itself; of the estimator's own mean over replicates (how well the interval measures its estimand); and of tau after dividing the interval by the labeller's rho_wp with no order (50 replicates). Clopper-Pearson intervals.
+
+| labeller | gamma | rho_wp with no order | rho_wp mean (sd) | interval | covers tau | covers the mean | covers tau, calibrated | mean width |
+|---|---|---|---|---|---|---|---|---|
+| soft full-state | 0.1281 | 0.993 | 0.890 (0.009) | percentile | 0.84 [0.79, 0.89] | 0.98 [0.95, 0.99] | 0.95 [0.92, 0.98] | 0.037 |
+| soft full-state | 0.1281 | 0.993 | 0.890 (0.009) | BCa | 0.82 [0.77, 0.87] | 0.97 [0.94, 0.99] | 0.94 [0.90, 0.97] | 0.037 |
+| soft full-state | 0.1281 | 0.993 | 0.890 (0.009) | log Wald | 0.85 [0.79, 0.90] | 0.98 [0.95, 0.99] | 0.95 [0.92, 0.98] | 0.037 |
+| full-state | 0.1750 | 0.970 | 0.856 (0.010) | percentile | 0.06 [0.03, 0.10] | 0.99 [0.96, 1.00] | 0.82 [0.76, 0.87] | 0.051 |
+| full-state | 0.1750 | 0.970 | 0.856 (0.010) | BCa | 0.04 [0.02, 0.08] | 0.99 [0.96, 1.00] | 0.81 [0.75, 0.87] | 0.051 |
+| full-state | 0.1750 | 0.970 | 0.856 (0.010) | log Wald | 0.06 [0.03, 0.10] | 0.99 [0.96, 1.00] | 0.81 [0.75, 0.87] | 0.051 |
+| target only | 0.1223 | 1.003 | 0.893 (0.005) | percentile | 0.90 [0.85, 0.94] | 0.99 [0.97, 1.00] | 0.76 [0.69, 0.82] | 0.025 |
+| target only | 0.1223 | 1.003 | 0.893 (0.005) | BCa | 0.90 [0.84, 0.93] | 0.99 [0.97, 1.00] | 0.76 [0.69, 0.81] | 0.025 |
+| target only | 0.1223 | 1.003 | 0.893 (0.005) | log Wald | 0.90 [0.85, 0.94] | 1.00 [0.98, 1.00] | 0.78 [0.71, 0.83] | 0.025 |
 
 ## 4. Breakdown point
 
@@ -379,4 +387,4 @@ Structured counterpart: share of steps in error runs of 1 to 4, shaped like the 
 | expert | full-state | 0.957 | 0.54% |
 | expert | target only | 1.003 | 4.29% |
 
-Total time 230 s.
+Total time 220 s.
