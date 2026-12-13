@@ -862,78 +862,84 @@ def markdown(S: dict) -> str:
 
 
 def draw(S, G, curves, ocurves, jc, paths, inv, out: Path, figures=None):
+    """A: the trims (judges, a no-order labeller with independent per-area errors, an even order effect).
+    B: running sum of proof contributions to 1 - rho_wp.  C: rho_wp against the share of steps changed."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
 
     from . import style
-    content = "sampled"
-    null = "independent, gold per-area"
+    content, null = "sampled", "independent, gold per-area"
+    gray, blue = style.COLORS["gray_dark"], style.COLORS["blue"]
     with style.context():
-        fig, axes = plt.subplots(1, 3, figsize=(style.TEXT_WIDTH, 2.5), layout="constrained")
+        fig, axes = plt.subplots(1, 3, figsize=(style.TEXT_WIDTH, 2.55), layout="constrained",
+                                 gridspec_kw={"width_ratios": [1.25, 1, 1]})
         # A: trims
         ax = axes[0]
         names = ["none", *[t[0] for t in TRIMS]]
-        short = ["all", "1% most", "1% least", "1% both", "5% most", "5% least", "5% both"]
+        short = ["none", "1% most", "1% least", "1% both", "5% most", "5% least", "5% both"]
         x = np.arange(len(names))
         d = G[(G.content == content) & (G.null == null)]
         cols = ["rho_wp" if n == "none" else f"trim:{n}" for n in names]
-        lo = [d[c].quantile(0.025) for c in cols]
-        hi = [d[c].quantile(0.975) for c in cols]
-        ax.fill_between(x, lo, hi, color=style.COLORS["gray_light"], alpha=0.8, lw=0, step="mid",
-                        label="no order (range)")
-        ax.plot(x, [d[c].mean() for c in cols], color=style.COLORS["gray_dark"], marker="D", ms=3.5, ls="",
-                label="no order (mean)")
+        for k, c in enumerate(cols):
+            ax.add_patch(plt.Rectangle((k - 0.32, d[c].quantile(0.025)), 0.64,
+                                       d[c].quantile(0.975) - d[c].quantile(0.025),
+                                       color=style.COLORS["gray_light"], lw=0, zorder=1))
+        ax.plot(x, [d[c].mean() for c in cols], color=gray, marker="D", ms=3.2, ls="", zorder=2)
         oe = {o["trim"]: o for o in S["order_effect_trims"] if o.get("content") == content and "trim" in o}
-        ax.plot(x + 0.18, [oe[n]["mean"] for n in names], color=style.COLORS["blue"], marker="s", ms=3.5, ls="",
-                label=r"even effect, $\tau$=0.90")
-        jv = [S["judges"]["rho_wp"], *[S["judges"]["trims"][n]["ratio"] for n in names[1:]]]
-        jl = [S["judges"]["ci"][0], *[S["judges"]["trims"][n]["ci"][0] for n in names[1:]]]
-        jh = [S["judges"]["ci"][1], *[S["judges"]["trims"][n]["ci"][1] for n in names[1:]]]
-        ax.errorbar(x - 0.18, jv, yerr=[np.subtract(jv, jl), np.subtract(jh, jv)], color=style.HERO, marker="o",
-                    ms=3.5, ls="", lw=1, label="judges")
+        ax.plot(x + 0.22, [oe[n]["mean"] for n in names], color=blue, marker="s", ms=3.2, ls="", zorder=2)
+        J = S["judges"]
+        jv = [J["rho_wp"], *[J["trims"][n]["ratio"] for n in names[1:]]]
+        jl = [J["ci"][0], *[J["trims"][n]["ci"][0] for n in names[1:]]]
+        jh = [J["ci"][1], *[J["trims"][n]["ci"][1] for n in names[1:]]]
+        ax.errorbar(x - 0.22, jv, yerr=[np.subtract(jv, jl), np.subtract(jh, jv)], color=style.HERO, marker="o",
+                    ms=3.2, ls="", lw=1, zorder=3)
         ax.axhline(1, **style.REFERENCE_LINE)
-        ax.set_xticks(x, short, rotation=55, ha="right", fontsize=8)
-        ax.set_ylabel(r"$\rho_{\mathrm{wp}}$ after the trim")
-        ax.set_ylim(0.68, 1.2)
-        ax.legend(frameon=False, fontsize=7, loc="upper left", ncol=2, handlelength=1.0, borderaxespad=0.1,
-                  labelspacing=0.2, columnspacing=0.8)
-        # B: cumulative contribution to the gap
+        ax.set_xticks(x, short, rotation=60, ha="right", rotation_mode="anchor", fontsize=7.5)
+        ax.set_xlabel("proofs dropped (most or least coherent)", fontsize=8)
+        ax.set_ylabel(r"$\rho_{\mathrm{wp}}$ after dropping")
+        # B: running sum of contributions
         ax = axes[1]
         grid = np.linspace(0, 100, 101)
         cn = curves[(content, null)]
         ax.fill_between(grid, np.quantile(cn, 0.025, 0), np.quantile(cn, 0.975, 0),
-                        color=style.COLORS["gray_light"], lw=0, alpha=0.8)
-        ax.plot(grid, cn.mean(0), color=style.COLORS["gray_dark"], ls="--", lw=1.1, label="no order")
-        co = ocurves[content]
-        ax.plot(grid, co.mean(0), color=style.COLORS["blue"], ls=":", lw=1.4, label=r"even effect")
-        ax.plot(grid, jc["curve"], color=style.HERO, lw=1.5, label="judges")
+                        color=style.COLORS["gray_light"], lw=0)
+        ax.plot(grid, cn.mean(0), color=gray, ls="--", lw=1.1)
+        ax.plot(grid, ocurves[content].mean(0), color=blue, ls=":", lw=1.4)
+        ax.plot(grid, jc["curve"], color=style.HERO, lw=1.5)
         ax.axhline(0, **style.REFERENCE_LINE)
-        ax.set_xlabel("proofs, largest contribution first (%)")
-        ax.annotate(rf"$1-\rho_{{\mathrm{{wp}}}}$ = {jc['gap']:.3f}", (100, jc["curve"][-1]), (62, 0.05),
-                    fontsize=7, color=style.HERO, arrowprops={"arrowstyle": "-", "color": style.HERO, "lw": 0.6})
-        ax.set_ylabel("running sum of proof\ncontributions to the gap")
-        ax.legend(frameon=False, fontsize=7, loc="upper center", ncol=3, handlelength=1.6, borderaxespad=0.1,
-                  columnspacing=0.8, bbox_to_anchor=(0.5, 1.12))
+        ax.annotate(rf"total {jc['gap']:.3f}", (100, jc["curve"][-1]), (55, 0.04), fontsize=7, color=style.HERO,
+                    arrowprops={"arrowstyle": "-", "color": style.HERO, "lw": 0.6})
+        ax.set_xlabel("proofs, largest first (%)", fontsize=8)
+        ax.set_ylabel(r"running sum toward $1-\rho_{\mathrm{wp}}$", fontsize=8)
         # C: breakdown
         ax = axes[2]
         p = paths[paths.target == "rho_wp = 1"]
-        ax.plot(np.r_[1e-5, p.share], np.r_[S["judges"]["rho_wp"], p.rho_wp], color=style.HERO, lw=1.5,
-                label="judges, worst-case relabelling")
+        ax.plot(np.r_[1e-5, p.share], np.r_[J["rho_wp"], p.rho_wp], color=style.HERO, lw=1.5,
+                label="judges, worst place")
         sty = {"sampled": ":", "argmax": "--", "target": "-."}
         for c in CONTENTS:
             q = inv[(inv.profile == "expert") & (inv.content == c)].sort_values("error_share")
-            ax.plot(q.error_share, q.rho_wp, color=style.COLORS["blue"], ls=sty[c], lw=1.1,
-                    label=f"no order + error runs: {NAME[c]}")
+            ax.plot(q.error_share, q.rho_wp, color=blue, ls=sty[c], lw=1.1, label=f"runs, {NAME[c]}")
         ax.axhline(1, **style.REFERENCE_LINE)
-        ax.axhline(S["judges"]["rho_wp"], color=style.HERO, lw=0.7, ls=(0, (1, 2)))
+        ax.axhline(J["rho_wp"], color=style.HERO, lw=0.7, ls=(0, (1, 2)))
         ax.set_xscale("log")
         ax.set_xlim(5e-4, 0.1)
-        ax.set_xlabel("share of steps changed")
+        ax.set_xticks([1e-3, 1e-2, 1e-1], ["0.1%", "1%", "10%"])
+        ax.set_xlabel("steps relabelled or in error", fontsize=8)
         ax.set_ylabel(r"$\rho_{\mathrm{wp}}$")
-        ax.legend(frameon=False, fontsize=6.5, loc="lower left", handlelength=1.6, borderaxespad=0.1,
-                  labelspacing=0.2)
-        style.panel_labels(axes, xs=[-0.27, -0.36, -0.27])
+        ax.legend(frameon=False, fontsize=6.5, loc="lower left", handlelength=1.8, borderaxespad=0.1,
+                  labelspacing=0.15)
+        handles = [Line2D([], [], color=style.HERO, marker="o", ms=3.2, lw=1.5, label="judges"),
+                   Line2D([], [], color=gray, marker="D", ms=3.2, ls="--", lw=1.1, label="no order"),
+                   Patch(color=style.COLORS["gray_light"], label="no order, 95% of replicates"),
+                   Line2D([], [], color=blue, marker="s", ms=3.2, ls=":", lw=1.4,
+                          label=r"even order effect ($\tau$ = 0.90)")]
+        fig.legend(handles=handles, loc="outside upper center", ncol=4, frameon=False, fontsize=7.5,
+                   handlelength=2.0, columnspacing=1.2)
+        style.panel_labels(axes, xs=[-0.3, -0.3, -0.3])
     style.save(fig, out / "order_trims")
     style.check(fig, out / "order_trims")
     if figures:
