@@ -52,6 +52,10 @@ on:
         type: choice
         options: [all, label, analyse, collect]
         default: all
+      wait_for_workflow:
+        description: "workflow file to wait for before labelling (shares the NVIDIA key), e.g. one-goal-run.yml (optional)"
+        type: string
+        default: ""
       results_branch:
         description: "branch for the text-free outputs"
         type: string
@@ -75,7 +79,39 @@ env:
   OUT_ROOT: results/ai_vs_human_nim
 
 jobs:
+  # Optional: wait until another workflow that uses the same free NVIDIA key (wait_for_workflow in the
+  # settings, e.g. one-goal-run.yml) has had no queued or running run for 10 minutes, so the two do not
+  # share the rate limit (scripts/wait_for_idle.sh). Two chained jobs of up to about 5.7 hours each; if it
+  # is still busy after both, the run stops and nothing is sent.
+  wait1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    outputs:
+      idle: ${{ steps.w.outputs.idle }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: w
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WAIT_FOR: ${{ inputs.wait_for_workflow }}
+        run: bash scripts/wait_for_idle.sh 340
+  wait2:
+    needs: wait1
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - id: w
+        if: needs.wait1.outputs.idle != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WAIT_FOR: ${{ inputs.wait_for_workflow }}
+        run: |
+          bash scripts/wait_for_idle.sh 340
+          grep -q '^idle=true' "$GITHUB_OUTPUT" || { echo "::error ::still busy; nothing sent"; exit 1; }
+
   collect:
+    needs: [wait1, wait2]
     runs-on: ubuntu-latest
     timeout-minutes: 90
     outputs:
@@ -106,7 +142,7 @@ jobs:
           d = {"extract_runs": "", "cases": "strongpnt_gauss sphere_packing_gauss rh_curves_gauss fri_gauss kakeya_gauss erdos1196_mathinc hypergraphs_mathinc",
                "models": "nvidia/nemotron-3.5-super-vl-120b-a12b,z-ai/glm-5.3-flash,stepfun-ai/step-5-preview",
                "sample_steps": "0", "rpm": "35", "workers": "16", "resume_run": "", "stage": "all",
-               "results_branch": "claude/math-inc-results"}
+               "results_branch": "claude/math-inc-results", "wait_for_workflow": ""}
           src = json.loads(os.environ["IN_JSON"] or "{}") if os.environ["EVENT"] == "workflow_dispatch" else \
               (yaml.safe_load(open("configs/extra_cases_run.yaml")) or {})
           for k, v in (src or {}).items():
@@ -120,6 +156,7 @@ jobs:
           assert re.fullmatch(r"[a-z0-9_ ]+", d["cases"]) and re.fullmatch(r"[A-Za-z0-9._/,-]+", d["models"])
           assert re.fullmatch(r"[A-Za-z0-9._/-]+", d["results_branch"]) and d["results_branch"] != "main"
           assert d["extract_runs"].strip(), "extract_runs is empty"
+          assert re.fullmatch(r"[A-Za-z0-9._-]*", d["wait_for_workflow"]), "wait_for_workflow must be a workflow file name"
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               for k, v in d.items():
                   f.write(f"{k}={v}\n")
@@ -368,6 +405,11 @@ jobs:
             python -m markov_lean.ai_cases run "${base[@]}" "${stated[@]}" "${unclear[@]}" "${labs[@]}" "${common[@]}" \
               --groups configs/ai_human_extra_all.yaml --work "$OUT_ROOT/$SLUG/work_extra_all" --out "$OUT_ROOT/$SLUG/analysis_extra_all"
           fi
+      - name: Topic-matched pairs (scripts/topic_pairs.py)
+        run: |
+          judge=$(python -c 'import sys; from markov_lean.nim_judge import judge_name; print(judge_name(sys.argv[1], "v1"))' "$MODEL")
+          python scripts/topic_pairs.py --work "$OUT_ROOT/$SLUG/work_extra" --groups configs/ai_human_extra.yaml \
+            --out "$OUT_ROOT/$SLUG/analysis_extra" --judge-name "$judge" || echo "::warning ::topic pairs failed"
       - name: Commit the text-free outputs
         if: always()
         run: |
