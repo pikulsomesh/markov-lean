@@ -445,7 +445,7 @@ def null_specs(E, gold, expert, log=print) -> list[dict]:
         sc = calibrate_scale(E, c, rate, (1, 2, 3, 4), target_far=E.real_far_switch)
         specs.append({"content": c, "null": "runs 1-4, expert profile, far matched", "rate": rate,
                       "lengths": (1, 2, 3, 4), "scale": sc})
-        log(f"  {c}: run scales gold {specs[-3]['scale']:.3f}, expert {specs[-2]['scale']:.3f}, far matched {sc:.3f}")
+        log(f"  {c}: run scales gold {specs[-5]['scale']:.3f}, expert {specs[-2]['scale']:.3f}, far matched {sc:.3f}")
     return specs
 
 
@@ -574,8 +574,14 @@ def run(labels=DEFAULT_LABELS, steps=DEFAULT_STEPS, out=DEFAULT_OUT, figures=Non
             lo, hi = (mid, hi) if tau_of(mid) > TAU else (lo, mid)
         gamma = (lo + hi) / 2
         tau = tau_of(gamma)
-        S["order_effect"][content] = {"gamma": gamma, "tau": tau}
-        log(f"  order effect {content}: gamma {gamma:.4f}, tau {tau:.4f}")
+        r0 = []
+        for r in range(50):
+            sd = int(np.random.SeedSequence([seed, 98, CONTENTS.index(content), r]).generate_state(1)[0])
+            A0, F0 = ST.parts(cs.simulate(E, content, 0.02, (0.0,), sd)[0])
+            r0.append(A0.sum() / F0.sum())
+        rho0 = float(np.mean(r0))
+        S["order_effect"][content] = {"gamma": gamma, "tau": tau, "rho_wp_no_order": rho0}
+        log(f"  order effect {content}: gamma {gamma:.4f}, tau {tau:.4f}, rho_wp with no order {rho0:.4f}")
         cc = []
         for r in range(cov_reps):
             sd = int(np.random.SeedSequence([seed, 99, CONTENTS.index(content), r]).generate_state(1)[0])
@@ -597,9 +603,16 @@ def run(labels=DEFAULT_LABELS, steps=DEFAULT_STEPS, out=DEFAULT_OUT, figures=Non
         ocurves[content] = np.array(cc)
         d = pd.DataFrame(orows[-cov_reps:])
         R = len(d)
-        crow = {"content": content, "gamma": gamma, "tau": tau, "reps": R, "rho_wp_mean": float(d.rho_wp.mean()),
-                "rho_wp_sd": float(d.rho_wp.std(ddof=1)), "bias": float(d.rho_wp.mean() - tau)}
+        mu = float(d.rho_wp.mean())
+        crow = {"content": content, "gamma": gamma, "tau": tau, "rho_wp_no_order": rho0, "reps": R,
+                "rho_wp_mean": mu, "rho_wp_sd": float(d.rho_wp.std(ddof=1)), "bias": float(mu - tau)}
         for m in ("pct", "bca", "wald"):
+            k = int(((d[f"{m}_lo"] <= mu) & (d[f"{m}_hi"] >= mu)).sum())
+            crow[f"{m}_coverage_mean"] = k / R
+            crow[f"{m}_coverage_mean_ci"] = cp(k, R)
+            k = int(((d[f"{m}_lo"] / rho0 <= tau) & (d[f"{m}_hi"] / rho0 >= tau)).sum())
+            crow[f"{m}_coverage_calibrated"] = k / R
+            crow[f"{m}_coverage_calibrated_ci"] = cp(k, R)
             k = int(((d[f"{m}_lo"] <= tau) & (d[f"{m}_hi"] >= tau)).sum())
             crow[f"{m}_coverage"] = k / R
             crow[f"{m}_coverage_ci"] = cp(k, R)
@@ -608,7 +621,10 @@ def run(labels=DEFAULT_LABELS, steps=DEFAULT_STEPS, out=DEFAULT_OUT, figures=Non
             crow[f"{m}_miss_high"] = float((d[f"{m}_lo"] > tau).mean())
         cov.append(crow)
         log(f"  coverage {content}: rho_wp {crow['rho_wp_mean']:.3f} vs tau {tau:.3f}; percentile "
-            f"{crow['pct_coverage']:.2f}, BCa {crow['bca_coverage']:.2f}, log Wald {crow['wald_coverage']:.2f}")
+            f"{crow['pct_coverage']:.2f}, BCa {crow['bca_coverage']:.2f}, log Wald {crow['wald_coverage']:.2f}; "
+            f"of the mean {crow['pct_coverage_mean']:.2f}/{crow['bca_coverage_mean']:.2f}/{crow['wald_coverage_mean']:.2f}; "
+            f"calibrated {crow['pct_coverage_calibrated']:.2f}/{crow['bca_coverage_calibrated']:.2f}/"
+            f"{crow['wald_coverage_calibrated']:.2f}")
     O = pd.DataFrame(orows)
     O.to_csv(out / "order_effect_grid.csv", index=False)
     pd.DataFrame(cov).to_csv(out / "coverage.csv", index=False)
@@ -806,14 +822,19 @@ def markdown(S: dict) -> str:
         if "slice" in o:
             L.append(f"| {NAME[o['content']]} | {o['slice']} | {_f(o['mean'])} [{_f(o['lo'])}, {_f(o['hi'])}] |")
     L += ["", "## 3. Interval coverage at a known tau", "",
-          "| labeller | gamma | tau | rho_wp mean (sd) | percentile | BCa | log Wald | mean widths (pct, BCa, Wald) |",
-          "|---|---|---|---|---|---|---|---|"]
+          "Order effect by copying (gamma) set so that the true effect tau is 0.90, independent errors 0.02. Coverage "
+          "of tau itself; of the estimator's own mean over replicates (how well the interval measures its estimand); "
+          "and of tau after dividing the interval by the labeller's rho_wp with no order (50 replicates). "
+          "Clopper-Pearson intervals.", "",
+          "| labeller | gamma | rho_wp with no order | rho_wp mean (sd) | interval | covers tau | covers the mean | "
+          "covers tau, calibrated | mean width |", "|---|---|---|---|---|---|---|---|---|"]
     for c in S["coverage"]:
-        L.append(f"| {NAME[c['content']]} | {_f(c['gamma'], 4)} | {_f(c['tau'])} | {_f(c['rho_wp_mean'])} "
-                 f"({_f(c['rho_wp_sd'])}) | {_f(c['pct_coverage'], 2)} {_ci(c['pct_coverage_ci'], 2)} | "
-                 f"{_f(c['bca_coverage'], 2)} {_ci(c['bca_coverage_ci'], 2)} | {_f(c['wald_coverage'], 2)} "
-                 f"{_ci(c['wald_coverage_ci'], 2)} | {_f(c['pct_width'])}, {_f(c['bca_width'])}, "
-                 f"{_f(c['wald_width'])} |")
+        for m, mn in (("pct", "percentile"), ("bca", "BCa"), ("wald", "log Wald")):
+            L.append(f"| {NAME[c['content']]} | {_f(c['gamma'], 4)} | {_f(c['rho_wp_no_order'])} | "
+                     f"{_f(c['rho_wp_mean'])} ({_f(c['rho_wp_sd'])}) | {mn} | {_f(c[m + '_coverage'], 2)} "
+                     f"{_ci(c[m + '_coverage_ci'], 2)} | {_f(c[m + '_coverage_mean'], 2)} "
+                     f"{_ci(c[m + '_coverage_mean_ci'], 2)} | {_f(c[m + '_coverage_calibrated'], 2)} "
+                     f"{_ci(c[m + '_coverage_calibrated_ci'], 2)} | {_f(c[m + '_width'])} |")
     L += ["", "## 4. Breakdown point", "",
           "Smallest share of consensus-labelled steps whose relabelling brings rho_wp to the target. Lower: sum of "
           "per-step bounds; upper: greedy relabelling (checked by recomputing rho_wp). Upper interval: 500 proof "
@@ -846,10 +867,10 @@ def draw(S, G, curves, ocurves, jc, paths, inv, out: Path, figures=None):
     import matplotlib.pyplot as plt
 
     from . import style
-    content = "argmax"
+    content = "sampled"
     null = "independent, gold per-area"
     with style.context():
-        fig, axes = plt.subplots(1, 3, figsize=(style.TEXT_WIDTH, 2.3), layout="constrained")
+        fig, axes = plt.subplots(1, 3, figsize=(style.TEXT_WIDTH, 2.5), layout="constrained")
         # A: trims
         ax = axes[0]
         names = ["none", *[t[0] for t in TRIMS]]
@@ -874,8 +895,9 @@ def draw(S, G, curves, ocurves, jc, paths, inv, out: Path, figures=None):
         ax.axhline(1, **style.REFERENCE_LINE)
         ax.set_xticks(x, short, rotation=55, ha="right", fontsize=8)
         ax.set_ylabel(r"$\rho_{\mathrm{wp}}$ after the trim")
-        ax.legend(frameon=False, fontsize=7, loc="upper left", handlelength=1.2, borderaxespad=0.1,
-                  labelspacing=0.2)
+        ax.set_ylim(0.68, 1.2)
+        ax.legend(frameon=False, fontsize=7, loc="upper left", ncol=2, handlelength=1.0, borderaxespad=0.1,
+                  labelspacing=0.2, columnspacing=0.8)
         # B: cumulative contribution to the gap
         ax = axes[1]
         grid = np.linspace(0, 100, 101)
@@ -888,18 +910,21 @@ def draw(S, G, curves, ocurves, jc, paths, inv, out: Path, figures=None):
         ax.plot(grid, jc["curve"], color=style.HERO, lw=1.5, label="judges")
         ax.axhline(0, **style.REFERENCE_LINE)
         ax.set_xlabel("proofs, largest contribution first (%)")
-        ax.set_ylabel(r"cumulative share of $1-\rho_{\mathrm{wp}}$")
-        ax.legend(frameon=False, fontsize=7, loc="lower center", handlelength=1.6, borderaxespad=0.1)
+        ax.annotate(rf"$1-\rho_{{\mathrm{{wp}}}}$ = {jc['gap']:.3f}", (100, jc["curve"][-1]), (62, 0.05),
+                    fontsize=7, color=style.HERO, arrowprops={"arrowstyle": "-", "color": style.HERO, "lw": 0.6})
+        ax.set_ylabel("running sum of proof\ncontributions to the gap")
+        ax.legend(frameon=False, fontsize=7, loc="upper center", ncol=3, handlelength=1.6, borderaxespad=0.1,
+                  columnspacing=0.8, bbox_to_anchor=(0.5, 1.12))
         # C: breakdown
         ax = axes[2]
         p = paths[paths.target == "rho_wp = 1"]
         ax.plot(np.r_[1e-5, p.share], np.r_[S["judges"]["rho_wp"], p.rho_wp], color=style.HERO, lw=1.5,
-                label="judges, worst-case relabel")
+                label="judges, worst-case relabelling")
         sty = {"sampled": ":", "argmax": "--", "target": "-."}
         for c in CONTENTS:
             q = inv[(inv.profile == "expert") & (inv.content == c)].sort_values("error_share")
             ax.plot(q.error_share, q.rho_wp, color=style.COLORS["blue"], ls=sty[c], lw=1.1,
-                    label=f"no order, runs: {NAME[c]}")
+                    label=f"no order + error runs: {NAME[c]}")
         ax.axhline(1, **style.REFERENCE_LINE)
         ax.axhline(S["judges"]["rho_wp"], color=style.HERO, lw=0.7, ls=(0, (1, 2)))
         ax.set_xscale("log")
@@ -908,7 +933,7 @@ def draw(S, G, curves, ocurves, jc, paths, inv, out: Path, figures=None):
         ax.set_ylabel(r"$\rho_{\mathrm{wp}}$")
         ax.legend(frameon=False, fontsize=6.5, loc="lower left", handlelength=1.6, borderaxespad=0.1,
                   labelspacing=0.2)
-        style.panel_labels(axes, xs=[-0.27, -0.27, -0.27])
+        style.panel_labels(axes, xs=[-0.27, -0.36, -0.27])
     style.save(fig, out / "order_trims")
     style.check(fig, out / "order_trims")
     if figures:
