@@ -19,8 +19,14 @@ long informal reasoning before the proof \citep{wang2025kiminaprover}, or learn
 from their own attempts \citep{chen2025seedprover15}. LeanAgent orders
 theorems by difficulty for lifelong learning across repositories
 \citep{kumarappan2025leanagent}. \citet{li2024survey}
-survey the field. These works report solve rates; none labels the area of a
-step.
+survey the field.
+% DRAFT (related-work refresh): 2025--2026 benchmarks.
+Recent benchmarks probe single areas, such as combinatorics
+\citep{liu2025combibench} and compositional inequalities
+\citep{zhao2025ineqcomp}, or take open goals from real Lean projects
+\citep{letson2026sorrydb}, and an audit of five Lean benchmarks finds defects
+that move reported solve rates \citep{ammanamanchi2026faults}. These works
+report solve rates; none labels the area of a step.
 
 \paragraph{Premise retrieval and proof-step data.}
 HolStep released proof steps from HOL Light labelled by whether they were used
@@ -29,7 +35,13 @@ improved premise selection on HOList \citep{paliwal2020graph}. For Lean 4,
 recent retrievers rank premises by the similarity of expression trees without
 training \citep{wang2025treepremise} or by contrastively trained embeddings of
 proof states \citep{tao2025premiseretrieval}. CoqGym collects tactic-level data
-from 123 Coq projects \citep{yang2019learning}. Our step labels add an area to
+from 123 Coq projects \citep{yang2019learning}.
+% DRAFT (related-work refresh): Lean search tools and step-level signals.
+Lean Finder tunes semantic search to what Mathlib users ask for
+\citep{lu2026leanfinder}. LeanProgress predicts how many steps remain in a
+proof and reports better search when the prediction guides it
+\citep{george2025leanprogress}, a step-level signal of a different kind from
+our area prior. Our step labels add an area to
 each goal of this kind of data.
 
 \paragraph{Autoformalization and labelled formal corpora.}
@@ -40,6 +52,13 @@ corpora record a source or subject per problem
 and Herald pairs Mathlib statements with LLM-written natural-language
 descriptions \citep{gao2025herald}. Our gold set uses the subjects recorded by the
 miniF2F, PutnamBench and ProofNet authors.
+% DRAFT (related-work refresh): subject labels in 2026 benchmarks.
+AnnalsChallenge gives hand-written Lean statements of the central results of
+50 recent Annals of Mathematics papers \citep{browning2026annals}. Recent
+research-level benchmarks use an LLM to assign MSC codes to their problems
+\citep{ma2026eternalmath,son2026soohak}, and voting ensembles of LLMs
+classify mathematical concepts \citep{bercic2026mathswitch}; these label
+problems or concepts, not proof steps.
 
 \paragraph{Formal libraries as organized knowledge.}
 ML4PG clusters Coq proofs by statistical proof patterns
@@ -54,6 +73,32 @@ and the DLMF \citep{gonzaga2014network} and follow how concept networks grow
 as a textbook proceeds \citep{christianson2020semantic}. The last is the
 closest informal analogue to our question, since it studies order inside one
 document.
+% DRAFT (related-work refresh): Mathlib as a maintained library.
+Mathlib's maintainers describe how the library is kept consistent as it grows
+\citep{baanen2026growing}, and a study of about half a million Mathlib
+declarations models mathematics as compression \citep{aksenov2026compression}.
+Dependency graphs now link Lean projects with the papers they formalize
+\citep{kurgan2026theoremgraph} and are generated automatically for project
+blueprints \citep{zhu2026leanarchitect}.
+
+\paragraph{Research formalizations and AI-written libraries.}
+% DRAFT (related-work refresh): written sources for the case-study projects.
+Several of the projects we study have their own write-ups: Carleson's theorem
+\citep{becker2026carleson}, sphere packing in dimension 8, whose last stages
+were finished by an autoformalization system \citep{hariharan2026spherepacking},
+Fermat's Last Theorem for regular primes \citep{best2024fltregular} and sphere
+eversion \citep{vandoorn2023sphereeversion}. AI systems now write such
+libraries at scale. An agent wrote most of a 25{,}000-line formalization of
+the strong prime number theorem \citep{mathinc2025strongpnt}, many cooperating
+agents produced a formal proof of Fermat's Last Theorem of about 13 million
+lines \citep{anthropic2026flt}, and agentic pipelines formalize whole research
+papers \citep{bai2026paper2lean} or work under one mathematician's supervision
+\citep{ilin2026semiautonomous}. The Equational Theories Project settled every
+implication between 4{,}694 laws of magmas with human and automated
+contributions, all checked in Lean \citep{bolan2025etp}; it stays inside one
+area. LeanTrail uses an LLM judge to check whether Lean declarations match a
+paper's statements \citep{venturim2026leantrail}. None of these works asks
+how a proof moves between areas.
 
 \paragraph{Movement between fields.}
 Scientometrics measures how far work reaches across fields. Diversity indices
@@ -85,7 +130,15 @@ measure it.
 Early studies found LLM ratings close to expert ratings
 \citep{chiang2023can}; later ones show that percent agreement can hide
 disagreement that $\kappa$ reveals \citep{thakur2025judging}, and
-\citet{gu2024survey} survey the area. Verbal bands for $\kappa$ are conventional
+\citet{gu2024survey} survey the area.
+% DRAFT (related-work refresh): 2025--2026 judge reliability.
+A judge's accuracy tracks whether it can answer the item itself
+\citep{krumdick2025nofree}, models favour outputs from their own family
+\citep{spiliopoulou2025play,awuni2026whojudges}, and the reliability of each
+member of a panel of judges can be estimated without human labels
+\citep{qian2026jury}. For Lean, requiring two judges from different families
+to accept a formal statement matches the human majority on 91.5\% of an
+audit \citep{zhang2026beyond}. Verbal bands for $\kappa$ are conventional
 \citep{landis1977measurement}; we report the values themselves. When several imperfect raters label the
 same items, their confusion matrices and the true labels can be estimated
 jointly without gold labels \citep{dawid1979maximum}, an alternative to the
@@ -96,7 +149,9 @@ allows a predictor trained on the gold data \citep{zrnic2024cross}, stratified
 PPI helps when label quality varies across strata such as areas
 \citep{fisch2024stratified}, and confidence-driven sampling sends the items a
 model is unsure of to human annotators \citep{gligoric2025unconfident}.
-\citet{boyeau2025autoeval} apply PPI to model evaluation, and
+\citet{boyeau2025autoeval} apply PPI to model evaluation,
+\citet{chen2026efficient} compare it with measurement-error corrections for
+noisy judges, and
 \citet{ludwig2024econometric} show that variables measured by LLMs need
 validation data to avoid biased downstream estimates. A step-level gold sample
 from Mathlib would let these methods correct our prevalence and switch-rate
