@@ -680,6 +680,9 @@ def ratio_setup(st, lab, R, mode_labels, P, W, log) -> dict:
 # --------------------------------------------------------------------------- report
 
 
+VARIANT_NAMES = {"ds_conf": "confidence bands", "ds_proof": "prior per proof",
+                 "ds3": "other-family judges as extra raters"}
+
 ROWS = [  # (key, what it is)
     ("consensus", "Consensus (the paper's rule): steps where the judges disagree are dropped"),
     ("haiku", "Haiku alone, every step it labelled"),
@@ -748,7 +751,8 @@ def markdown(S: dict) -> str:
               f"disagreement steps (10th to 90th percentile {_f(m['posterior_max_disagree_q'][0])} to "
               f"{_f(m['posterior_max_disagree_q'][3])}), {_f(m['posterior_max_agree_median'])} on agreement steps.",
               "- Same pick as the primary model on disagreement steps: " + ", ".join(
-                  f"{k} {_pct(v)}%" for k, v in m.items() if k.endswith("_same_pick_on_disagreements")) + ".",
+                  f"{VARIANT_NAMES.get(k[:-len('_same_pick_on_disagreements')], k)} {_pct(v)}%" for k, v in m.items()
+                  if k.endswith("_same_pick_on_disagreements")) + ".",
               f"- Fallback codes (most common): Haiku {', '.join(c for c, _ in m['fallback_top']['haiku'])}; Sonnet "
               f"{', '.join(c for c, _ in m['fallback_top']['sonnet'])}.", ""]
     if S.get("optima"):
@@ -796,15 +800,19 @@ def markdown(S: dict) -> str:
                   f"{', '.join(f'{k} {v}' for k, v in t['by_judge'].items())}). On {t['agreement_steps']['n']} "
                   f"agreement steps the third judge gives the consensus code "
                   f"{_pct(t['agreement_steps']['third_gives_consensus'])}% of the time.", ""]
+        if tk != "ds" and S["third"].get("ds", {}).get("rows") == t["rows"]:
+            L += ["The model with the other-family judges as extra raters, cross-fitted (each half of the proofs "
+                  "resolved by a fit that did not see that half's third-judge labels), picks the same codes on these "
+                  "steps as the two-judge model, so its shares are the ones in the table above.", ""]
+            continue
         L += [f"Picks of the {title} (Haiku's code {_pct(t['pick_is_haiku'])}%, Sonnet's {_pct(t['pick_is_sonnet'])}%)."
               " The third judge gives:", "", "| third judge gives | share, % | 95% CI |", "|---|---|---|"]
         for r in t["rows"]:
             L.append(f"| {r['third gives']} | {_pct(r['share'])} | [{_pct(r['ci'][0])}, {_pct(r['ci'][1])}] |")
         L.append("")
     L += ["## Limits", "",
-          "- The model assumes judge errors are independent across steps given the true areas. The judges' errors "
-          "persist along proofs (Appendix on persistent errors), so the posterior resolves each step on its own; it "
-          "does not remove errors shared by neighbouring steps.",
+          "- The model assumes judge errors are independent across steps given the true areas. It resolves each step "
+          "on its own, so an error that both judges repeat over neighbouring steps stays in its labels.",
           "- With two judges, the model is identified only through its restriction (right, or a draw from one "
           "fallback distribution); the optima above show how much the resolution of disagreements depends on where "
           "EM starts. Adding the other-family judges as raters on the steps they labelled tilts the fit toward the "

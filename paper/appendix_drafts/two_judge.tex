@@ -1,0 +1,139 @@
+% DRAFT: wording is the author's to rewrite. Numbers come from
+% results/robustness/two_judge/ (REPORT.md, summary.json, areas.csv), made by
+%   python -m markov_lean.two_judge
+% from existing labels only (no API call). Sentences marked "(speculative)"
+% are readings of the numbers, not tested claims.
+\section{Keeping the steps the judges disagree on}
+\label{app:two-judge-model}
+
+The consensus rule keeps a step only when both Claude judges give it the same
+area, so it drops the 27.3\% of steps on which they disagree. This appendix
+keeps every step: it fits one model of both judges, resolves each
+disagreement, and recomputes the share of proofs that change area and the
+within-proof matched ratio.
+
+\paragraph{Terms.}
+An \emph{area} is a two-digit code of the Mathematics Subject Classification
+(MSC 2020); the labels use 44 of them. A \emph{consensus} step is one where
+Claude Haiku~5.5 and Claude Sonnet~5.5 give the same code, and a
+\emph{disagreement} step one where both give a code and the codes differ. The
+\emph{prevalence} is the share of proofs, each counted once, whose labels
+change area at least once between consecutive labelled steps. The
+\emph{within-proof matched ratio} $\rho_{\mathrm{wp}}$
+(Equation~\ref{eq:within-proof}) is the switch rate of adjacent steps over
+the switch rate of steps 3 to 10 positions apart in the same proof whose goals
+are equally similar on all three similarity measures; a value below 1 means
+adjacent steps change area less often than comparable distant steps.
+Intervals are 95\% percentile bootstrap intervals over proofs (1{,}000
+resamples), and the model is refitted in every resample.
+
+\paragraph{The model.}
+We use the latent-class model of \citet{dawid1979maximum}, in the restricted
+form of \citet{hovy2013mace}. Each step has one unobserved true area. A judge
+gives the true area with a probability that depends on the judge and the area
+(its \emph{competence}); otherwise it gives a code drawn from a fallback
+distribution of its own. The prior over true areas and both judges'
+parameters are fitted by expectation maximisation (EM), an iterative
+maximum-likelihood method, on all 125{,}470 steps of the 8{,}423 proofs of
+8 or more tactics. Each step then gets a posterior distribution over its true
+area, and we label it with that distribution's most probable area. On
+consensus steps the model keeps the agreed code (100\%); on disagreement steps
+it picks Sonnet's code 56.8\% of the time, Haiku's 42.6\%, and another code
+0.6\%. Its implied accuracy, the share of steps on which a judge gives the true
+area, is 0.840 for Haiku and 0.878 for Sonnet.
+
+\paragraph{Results.}
+Table~\ref{tab:two-judge} and Figure~\ref{fig:two-judge} compare the model with
+the consensus and with simpler rules. Keeping every step, 55.5\% [53.9, 60.6]
+of proofs change area, against 35.9\% [34.8, 37.0] under the consensus. The
+consensus loses 642 proofs that keep fewer than two consensus steps (43.3\% of
+them change area under the model), and on the proofs both rules count it
+misses a switch in 1{,}603 proofs; no proof loses a switch, because a rule
+that keeps the agreed codes can only add switches. Every rule that keeps all
+steps lands between 50.0\% and 60.3\%, so the consensus figure is closer to a
+lower count than to a middle estimate (speculative).
+
+The order statistic changes less. The model gives $\rho_{\mathrm{wp}} =
+0.855$ [0.842, 0.870], against 0.895 [0.873, 0.917] under the consensus, and
+every labelling stays between 0.845 and 0.869. Part of the consensus value
+comes from how it counts positions: with consensus labels but positions over
+all labelled steps, the ratio is 0.810 [0.783, 0.837], while model-labelled
+pairs that include a disagreement step give 0.910 [0.895, 0.924]. Disagreement
+steps therefore add switches at adjacent and distant pairs alike, which moves
+the ratio toward 1 without removing the effect (speculative).
+
+\begin{table}[t]
+  \caption{Prevalence and within-proof matched ratio $\rho_{\mathrm{wp}}$
+  under each way of labelling the steps, with 95\% bootstrap intervals over
+  proofs. The model rows refit the model in every resample. Soft labels draw
+  each step independently from its posterior.}
+  \label{tab:two-judge}
+  \centering\small
+  \begin{tabular}{@{}lrll@{}}
+    \toprule
+    Labels & Proofs & Change area, \% & $\rho_{\mathrm{wp}}$ \\
+    \midrule
+    Consensus (drops disagreements) & 7{,}781 & 35.9 [34.8, 37.0] & 0.895 [0.873, 0.917] \\
+    Haiku alone & 8{,}423 & 60.3 [59.2, 61.3] & 0.845 [0.830, 0.858] \\
+    Sonnet alone & 8{,}423 & 54.3 [53.2, 55.4] & 0.864 [0.849, 0.879] \\
+    More confident judge & 8{,}423 & 50.0 [48.9, 51.1] & 0.845 [0.830, 0.860] \\
+    \midrule
+    Two-judge model & 8{,}423 & 55.5 [53.9, 60.6] & 0.855 [0.842, 0.870] \\
+    \quad other-family raters added & 8{,}423 & 54.6 [53.4, 60.6] & 0.859 [0.841, 0.872] \\
+    \quad competence by confidence band & 8{,}423 & 52.1 [50.7, 53.3] & 0.854 [0.839, 0.869] \\
+    \quad prior per proof$^{a}$ & 8{,}423 & 52.4 [50.7, 53.1] & 0.860 [0.842, 0.873] \\
+    \quad soft labels & 8{,}423 & 57.6 [56.5, 58.6] & 0.869 [0.855, 0.882] \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip\footnotesize $^{a}$ 100 resamples.
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_two_judge.pdf}
+  \caption{Keeping the steps the judges disagree on. (A) Share of proofs that
+  change area and (B) within-proof matched ratio $\rho_{\mathrm{wp}}$, with 95\%
+  bootstrap intervals over proofs. Blue: the consensus rule; grey: single-judge
+  and confidence rules; red: the two-judge model and its variants. The dashed
+  line marks a ratio of 1.}
+  \label{fig:two-judge}
+\end{figure}
+
+\paragraph{Variants.}
+Letting competence depend on the judge's stated confidence (bands at 0.7 and
+0.85) changes the pick on 13.4\% of disagreement steps. Giving each proof its
+own prior over areas, shrunk toward the global prior with a weight of five
+steps, changes 41.5\% of them, yet both variants give prevalences of 52\% and
+ratios of 0.85 to 0.86. Adding the third judges of other model families
+(Nemotron~3.5 Super, Step~5 preview, GLM~5.3 Flash) as extra raters on the
+steps they labelled changes 5.1\% of picks.
+
+\paragraph{How well the model is determined.}
+With only two judges the model is weakly identified: EM started from
+different points reaches several optima of nearly equal likelihood that
+resolve the disagreements differently. The two best optima (log-likelihoods
+within 13.1) send 56.8\% and 59.8\% of disagreements to Sonnet, and the next
+two (within 42.1) send 42.4\% and 39.9\%, with prevalences of 54.9\% to
+60.5\%. The bootstrap refits each resample from the six best optima, so the
+upper end of the model's prevalence interval reflects this ambiguity. The
+ratio barely moves across optima (0.852 to 0.858). Adding the other-family
+judges as raters favours the optima that side with Sonnet more often.
+
+\paragraph{Check against other judges.}
+On 1{,}248 judgements of disagreement steps by a third judge (90 proofs), the
+third judge gives the model's pick 36.1\% [28.0, 44.0] of the time, the other
+Claude code 34.1\% [25.6, 42.0], and neither Claude code 29.9\% [22.3, 37.9].
+It gives Sonnet's code 47.3\% [37.7, 56.4] of the time and Haiku's 22.8\%
+[16.6, 30.2]. A model fitted with the other-family judges, but cross-fitted so
+that each half of the proofs is resolved without its own third-judge labels,
+picks the same codes on these steps. On consensus steps the third judges give
+the agreed code 78.4\% of the time, so a disagreement step is one whose area is
+unclear to every judge, not only to the Claude pair (speculative).
+
+\paragraph{Limits.}
+The model treats a judge's errors as independent across steps given the true
+areas, so an error that both judges repeat over neighbouring steps stays in
+its labels. The resolution of single disagreement steps is uncertain: the
+third judges agree with the model's pick on about a third of them. The
+prevalence and ratio, which pool many steps, vary much less across rules and
+optima than the single picks do.
