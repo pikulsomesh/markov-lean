@@ -1,0 +1,85 @@
+% DRAFT: wording is the author's to rewrite
+% Every number is copied from results/error_persistence/REPORT.md (src/markov_lean/error_persistence.py), computed
+% from saved labels (data/repro, data/repro/error_persistence, results/calibration/expert/pairs.csv) with no API
+% call. Test-retest kappas: results/context_control/claude/REPORT.md on the mac-results branch.
+% It measures what Appendix C.2 (order_sim.tex) assumed and reruns C.1/C.2's simulation at the measured value.
+% Figure: paper/figures/fig_error_persistence.pdf (a copy of results/error_persistence/error_persistence.pdf).
+% The names-hidden one-goal labels are a partial copy of a run still going on Dec 13; rerun when it finishes.
+
+\subsection{How long judge errors last}
+\label{app:error_persistence}
+
+\paragraph{Question.} Appendix~\ref{app:order_sim} showed that judge errors which repeat the same wrong area on a
+few neighbouring steps would lower the within-proof matched ratio $\rho_{\mathrm{wp}}$ with no order in the proofs:
+errors in runs of 1 to 4 steps on 0.6 to 4.1\% of steps already give the judges' 0.897. Here we measure how long
+the judges' errors last, from labels already in hand, and rerun that simulation at the measured value.
+
+\paragraph{What we measure.} For two label sources on the same steps, a \emph{departure} at a step is a label of
+the first that differs from the second. The \emph{carry-over} at lag $k$ is the probability that a departure at
+one step is followed, $k$ labelled steps later in the same proof, by a departure to the same area. A wrong home
+area for a whole proof carries over at every lag, and $\rho_{\mathrm{wp}}$, which compares adjacent steps with far
+steps (3 to 10 apart) of the same proof, does not see it. What lowers $\rho_{\mathrm{wp}}$ is the
+\emph{adjacent excess}: carry-over at lag 1 minus carry-over at lags 3 to 10 in the same proof and the same
+goal-similarity cell (all three similarity measures), weighted as in $\rho_{\mathrm{wp}}$. Intervals are 95\%
+proof-bootstrap intervals (2{,}000 resamples). We use eight comparisons:
+the consensus against the expert's labels (the 150 usable pairs of Appendix~\ref{app:expert}, design-weighted);
+the Step judge reading whole proofs against the same judge shown one goal per call, with the theorem statement
+(4{,}237 steps) and with the theorem name and statement hidden (10{,}740 steps);
+Haiku against Sonnet on the pilot (125{,}469 steps);
+each Claude judge's production labels against a fresh run in proof order on 300 proofs (test-retest; Cohen's
+$\kappa$ 0.81 for Haiku and 0.87 for Sonnet);
+and each Claude judge's production labels against the same judge shown the proof's steps shuffled.
+The one-goal labels and the expert see one goal at a time, so departures from them are what reading the whole
+proof changes; the other references carry errors of their own.
+
+\paragraph{Results.} Departures are 10 to 27\% of steps and cluster: a departure makes one at the next step 3.1 to
+6.8 times as likely, and carry-over at lag 1 is 0.30 to 0.53. Most of it, however, does not fade with distance
+(Figure~\ref{fig:error-persistence}A): at lags 3 to 10 of the same proof and cell it is 0.23 to 0.49. The adjacent
+excess is small in every comparison (Figure~\ref{fig:error-persistence}B): 0.047 [0.038, 0.055] for Haiku against
+Sonnet, 0.018 [$-$0.068, 0.108] and 0.003 [$-$0.044, 0.047] for whole-proof against one-goal labels, 0.063
+[$-$0.014, 0.130] and 0.022 [$-$0.046, 0.096] for the Haiku and Sonnet reruns, and 0.067 [0.020, 0.114] and 0.023
+[$-$0.032, 0.077] against shuffled order. The precision-weighted average is 0.045; it treats the comparisons as
+independent, though they share labels, so we carry the range of their 95\% bounds, 0 to 0.16, forward instead.
+The expert sample is too small to add to this (excess $-$0.20 [$-$0.69, 0.16], 14 adjacent pairs with a
+consensus error). For comparison, the runs of 1 to 4 steps of Appendix~\ref{app:order_sim}, measured the same way
+on simulated labels, have an excess of 0.43, above every measured upper bound.
+
+\paragraph{The order simulation at the measured persistence.} We combine the two simulations: goal-only content
+and an order effect $\gamma$ as in Appendix~\ref{app:confound-calibration}, and on top error runs as in
+Appendix~\ref{app:order_sim}, now of geometric length, each run going on to the next labelled step with
+probability $\pi$ and holding one wrong area. Through the same estimator, the measured excess of 0 to 0.16
+corresponds to $\pi$ from 0 to 0.145 (average 0.039; runs of 1 to 4 steps behave like $\pi = 0.6$). The share of
+steps in error runs is set so that far pairs switch as often as the judges' (0.180): 0.041 for the full-state
+labeller, and none for the soft full-state and target-only labellers, which already switch that often without
+errors. For each labeller and $\pi$ we read off the true effect $\tau$, the adjacent switch rate with the order
+effect over its rate without it under the same errors, at which the simulated $\rho_{\mathrm{wp}}$ equals the
+judges' 0.897 (9 values of $\gamma$ from 0 to 0.5, 40 replicates per cell; Figure~\ref{fig:error-persistence}C).
+At the measured persistence $\tau$ is 0.907 (soft full-state), 0.902 (target only) and 0.928 to 0.988 for the
+full-state labeller (0.945 at the average). Taking the judges' $\rho_{\mathrm{wp}}$ at the ends of its interval
+[0.874, 0.919] as well, $\tau$ lies between 0.880 and 0.999. With error shares fixed at 0.02 to 0.119 instead of
+matched (more errors than the judges' far switching leaves room for), $\pi \le 0.15$ gives $\tau$ from 0.90 to
+0.98 for the soft full-state and target-only labellers and 0.92 to 1.00 for the full-state labeller. Persistence
+alone accounts for the judges' value only for the full-state labeller and only with $\pi$ near 0.2 (excess about
+0.22), beyond every measured upper bound.
+
+\paragraph{Reading.} The judges' errors cluster mostly at the level of whole proofs, which $\rho_{\mathrm{wp}}$
+does not count, and only a little from one step to the next. At that measured persistence, the order effect beyond
+goal content is between 5 and 10\% fewer adjacent switches ($\tau$ from 0.90 to 0.95 across the three labellers
+at the average persistence), and between 0 and 12\% with the persistence and the judges' ratio at the ends of their
+95\% intervals; the low end comes only from the full-state labeller at the largest persistence the data allow.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_error_persistence.pdf}
+  \caption{Judge errors repeat mostly across whole proofs, and only a little from one step to the next.
+  (A) Carry-over (the probability that a departure from the reference label is followed, $k$ labelled steps later,
+  by a departure to the same area) against lag $k$, for the comparisons of panel B in the same colours.
+  (B) Adjacent excess: carry-over at lag 1 minus carry-over at lags 3 to 10 of the same proof and goal-similarity
+  cell, with 95\% proof-bootstrap intervals (expert: pairs resampled within strata); grey band, the range of the
+  95\% bounds; dashed line at 0; dotted line, the excess of the error runs of 1 to 4 steps of
+  Appendix~\ref{app:order_sim}. (C) True order effect $\tau$ at which simulated labels reach the judges'
+  $\rho_{\mathrm{wp}}$ of 0.897, against the probability $\pi$ that an error run continues to the next step, for
+  three goal-only labellers with errors matched to the judges' far switch rate; grey band, the measured range of
+  $\pi$; dashed line, no order effect.}
+  \label{fig:error-persistence}
+\end{figure*}
