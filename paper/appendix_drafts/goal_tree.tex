@@ -1,0 +1,125 @@
+% DRAFT: wording is the author's to rewrite
+% Every number is copied from results/robustness/goal_tree/REPORT.md (src/markov_lean/goal_tree.py), computed from
+% the saved judge labels and LeanDojo states in data/repro with no API call.
+% Figure: paper/figures/fig_goal_tree.pdf (a copy of results/robustness/goal_tree/goal_tree.pdf).
+
+\subsection{Area switches along the goal tree, and the order of sibling goals}
+\label{app:goal_tree}
+
+\paragraph{Question.} The moves in the main text are pairs of consecutive steps in the order LeanDojo records
+them (the \emph{trace order}). A Lean proof is, however, a tree of goals: a step works on one goal and leaves
+zero, one or several new goals, each of which is later worked on by its own step. Two consecutive steps of the
+trace may therefore be a goal and the goal it produced, or two unrelated goals. This section rebuilds that tree,
+measures switches along its parent-to-child edges, and asks how much of the order effect depends on the order in
+which the author wrote independent goals. Area, consensus label, move, switch and the within-proof matched ratio
+$\rho_{\mathrm{wp}}$ are as in Appendix~\ref{app:goal_focus}.
+
+\paragraph{Rebuilding the tree.} LeanDojo stores, for each tactic step, the printed goals before and after it,
+but not which step produced which goal. We link each step to its \emph{parent}, the step that produced the goal it
+works on, by matching goal text. A goal printed after step $s$ and not already waiting before $s$ is
+\emph{created} by $s$. A step's goal is linked to the most recent unused created copy of the same goal (exact
+match); failing that, to a step that added a hypothesis whose type is the step's target (the body of a
+\texttt{have}); failing that, to the most recent step that created a goal with the same target. Of the 120{,}136
+steps after the first step of a proof, 84.9\% link exactly, 4.5\% through a hypothesis and 1.8\% by target only.
+The remaining 8.7\% stay unlinked: their goals are made inside terms (\texttt{(by positivity)} in an argument, a
+\texttt{<;>} combinator, an \texttt{obtain ... := by} block) and never appear in a printed state. We do not
+invent links for them; in the tree they hang under the previous step of the trace. Keeping only
+consensus-labelled steps, each step's parent becomes its nearest labelled ancestor. This gives 74{,}470
+\emph{tree edges} between labelled steps in 7{,}781 proofs: 47{,}109 \emph{continuation} edges (the parent left
+one goal) and 27{,}361 \emph{split} edges (the parent left several). Two labelled steps whose parents are the same
+step are \emph{siblings}. Of the 83{,}269 trace moves, 70.5\% are tree edges, and they carry 53.7\% of the
+switches.
+
+\paragraph{Measures.} The switch rate of a relation is the share of its pairs whose areas differ. The tree ratio
+$\rho_{\mathrm{tree}}$ is the within-proof matched ratio with distances measured in the tree: the switch rate of
+tree edges over that of pairs of the same proof 3 to 10 edges apart, in the same goal-similarity cell (all three
+similarity measures of Appendix~\ref{app:confound}). The calibrated ratio divides it by the ratio of the goal-only
+classifier (a linear classifier that labels one goal at a time, cross-fitted by file; accuracy 0.743 against the
+consensus) on the same pairs. Intervals are 95\% percentile bootstraps over proofs (2{,}000 resamples).
+
+\paragraph{Switches along the tree.} Table~\ref{tab:goal-tree} and Figure~\ref{fig:goal-tree} give the results.
+Tree edges switch at 0.087 [0.083, 0.090], against 0.171 [0.164, 0.179] for trace moves that are not tree edges.
+The tree ratio is 0.680 [0.652, 0.709], calibrated 0.745 [0.698, 0.795]: a step and the goal it produced change
+area about a quarter less often than goal content predicts, against 6\% less (calibrated 0.937) for the trace
+moves of the main text. Continuation edges (0.688 [0.647, 0.733]) and split edges (0.673 [0.636, 0.711]) do not
+differ. Siblings, by contrast, show no effect beyond goal content (0.909 [0.874, 0.945], calibrated 1.003 [0.933,
+1.079]): two goals produced by one step are as alike in area as their content predicts and no more. In the trace
+order, the order effect sits in the moves that are tree edges (0.760 [0.724, 0.798], calibrated 0.822 [0.763,
+0.886]); the other trace moves, which jump between branches, show none (0.996 [0.970, 1.022]). The share of
+proofs with at least one area change is 32.8\% [31.8, 33.8] along tree edges and 35.9\% [34.9, 37.0] along the
+trace; the difference, $-3.1$ points [$-3.5$, $-2.7$], is proofs whose only switches are jumps between branches.
+Restricted to the proofs in which every goal is linked (36{,}058 tree edges), the tree ratio is 0.696 [0.648,
+0.743], calibrated 0.794 [0.718, 0.880].
+
+\paragraph{Order of sibling goals.} The tree fixes which goal comes from which, but not the order in which
+independent goals are worked on: Lean accepts the subtrees of sibling goals in any order (using \texttt{swap},
+\texttt{case} tags, or reordered bullets), except where one goal is a metavariable (shown as \texttt{?x}) that
+another fills in. The \emph{sibling-order null} keeps each tree and its labels and draws the order of sibling
+subtrees at random, then reads the steps depth first (each subtree finished before the next). Of 16{,}337 steps
+with two or more children, 127 keep their order because a goal shows a metavariable; 82.1\% of proofs have at
+least one reorderable group with labelled steps in two or more subtrees. We compare $\rho_{\mathrm{wp}}$ of the
+written order with its mean over 200 random orders.
+
+The trace order is not the written order. LeanDojo lists the tactics of an enclosing \texttt{by} block before
+those of a \texttt{have ... := by} block nested in it, so the body of a \texttt{have} appears after the steps
+that use it. Without source positions in the traces, we take as the \emph{author order} the depth-first order in
+which a \texttt{have} body (a child linked through its hypothesis) comes right after the \texttt{have}, as in the
+source, and other children keep their trace order; it equals the trace in 53.4\% of proofs. In the author order
+$\rho_{\mathrm{wp}}$ is 0.817 [0.795, 0.839], against 0.863 [0.845, 0.883] for random sibling orders: a
+difference of $-0.047$ [$-0.058$, $-0.034$], ratio 0.946 [0.933, 0.960]. None of the 200 random orders reaches
+the author value (their spread is [0.852, 0.876]). The goal-only classifier barely moves with the order (0.940
+author against 0.944 random), so the calibrated contrast is about the same: 0.869 [0.834, 0.905] against 0.914
+[0.884, 0.946], difference $-0.045$ [$-0.064$, $-0.025$]. In switch rate between consecutive steps the order
+matters little ($0.1058$ against $0.1086$, difference $-0.0029$ [$-0.0036$, $-0.0021$]), since most moves are
+fixed by the tree. The trace order gives 0.897, above the random orders by $+0.033$ [0.016, 0.050] and above the
+author order by $+0.080$ [0.062, 0.098]: the way LeanDojo places nested blocks dilutes the headline ratio.
+
+\paragraph{Reading.} The order effect lives on the edges from a goal to the goals it produces, and there it is
+larger than the headline: a quarter fewer switches than goal content predicts, against 6\% along the trace.
+Goals that share a parent carry no effect beyond their content, and jumps between branches of the tree carry none
+at all. The written order of sibling goals adds a small effect of its own: placing each \texttt{have} body next to
+the \texttt{have} lowers $\rho_{\mathrm{wp}}$ by about 0.05 relative to random sibling orders. The headline in
+the main text uses LeanDojo's trace order and is therefore conservative. Two limits remain: 8.7\% of goals are
+made inside terms and cannot be linked from the printed states, and the author order is inferred from the
+links, not read from source positions.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{The order effect lives on edges from a goal to the goals it produces; siblings and jumps between
+  branches show none beyond goal content. Pairs of consensus-labelled steps by relation in the goal tree:
+  number of pairs, switch rate, the matched ratio (adjacent pairs against pairs 3 to 10 tree edges apart, or 3 to
+  10 trace steps apart for trace moves, of the same proof at matched goal similarity; below 1 means fewer
+  switches) and the calibrated ratio (over that of a classifier that labels each goal on its own, on the same
+  pairs). 95\% bootstrap intervals over 7{,}781 proofs.}
+  \label{tab:goal-tree}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Relation & Pairs & Switch rate & Ratio & Calibrated \\
+    \midrule
+    Tree edges & 74{,}470 & 0.087 & 0.680 [0.652, 0.709] & 0.745 [0.698, 0.795] \\
+    \quad continuation & 47{,}109 & 0.077 & 0.688 [0.647, 0.733] & 0.753 [0.687, 0.826] \\
+    \quad split & 27{,}361 & 0.104 & 0.673 [0.636, 0.711] & 0.739 [0.678, 0.802] \\
+    Siblings & 18{,}766 & 0.134 & 0.909 [0.874, 0.945] & 1.003 [0.933, 1.079] \\
+    Two edges along one branch & 71{,}189 & 0.138 & 0.890 [0.873, 0.910] & 0.901 [0.876, 0.930] \\
+    \midrule
+    Trace moves (main text) & 83{,}269 & 0.109 & 0.897 [0.874, 0.919] & 0.937 [0.899, 0.976] \\
+    \quad that are tree edges & 58{,}728 & 0.083 & 0.760 [0.724, 0.798] & 0.822 [0.763, 0.886] \\
+    \quad that are not & 24{,}541 & 0.171 & 0.996 [0.970, 1.022] & 1.017 [0.972, 1.059] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_goal_tree.pdf}
+  \caption{Area switches follow the goal tree. (A) Switch rate of tree edges whose parent left one goal or
+  several, of siblings (first steps of two subtrees with the same parent), and of trace moves that are or are not
+  tree edges (squares). (B) Matched ratio for the judges (filled) and for a classifier that labels each goal on
+  its own (open); dashed line at 1. Tree relations are matched against pairs 3 to 10 tree edges apart, trace
+  moves against pairs 3 to 10 trace steps apart. Bars are 95\% bootstrap intervals over proofs. (C)
+  $\rho_{\mathrm{wp}}$ of 200 random orders of sibling subtrees (histogram), of the author order (each
+  \texttt{have} body next to its \texttt{have}) and of LeanDojo's trace order.}
+  \label{fig:goal-tree}
+\end{figure*}
