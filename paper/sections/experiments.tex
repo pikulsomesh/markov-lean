@@ -3,7 +3,8 @@
 
 \subsection{Data and judges}
 \label{sec:data}
-After filtering to proofs of at least 8 tactics, the data hold \resNumProofs{}
+% DRAFT (Dec 13, data-flow check): the filter keeps training-split proofs only.
+After filtering to training proofs of at least 8 tactics, the data hold \resNumProofs{}
 proofs with \resNumSteps{} steps (Table~\ref{tab:data} in Appendix~\ref{app:repro}).
 % DRAFT: miniF2F and PutnamBench also supply the gold set; Lean Workbook and synthetic sentences cut for space.
 miniF2F and PutnamBench contain statements without
@@ -135,7 +136,7 @@ proofs it gives $\rho_{\mathrm{wp}} = \resOGRhoAllOneGoal$ [\resOGRhoAllOneGoalL
   Consensus labels are the areas both judges give a step; every row uses
   them except the one-judge rows. Intervals are 95\% bootstrap intervals over the
   % DRAFT: cited-lemma row denominator corrected to the LeanDojo proofs it is computed on.
-  \resSwitchJudgeProofs{} proofs (for the cited-lemma row, the 16{,}298 LeanDojo proofs with two or more cited-lemma labels); dotted lines at 0.9, dashed at 1.}
+  \resSwitchJudgeProofs{} proofs (for the cited-lemma row, all 16{,}298 LeanDojo proofs with two or more cited-lemma labels); dotted lines at 0.9, dashed at 1.}
   \label{fig:coherence}
 \end{figure*}
 
@@ -190,11 +191,12 @@ bottleneck (Appendix~\ref{sec:suggest}).
 Premise areas, the areas of the lemmas a step cites, switch
 \resSwitchPremiseRate{} times per move against \resSwitchPremiseRateShuffle{}
 for a shuffle, over the \resSwitchPremiseProofs{} proofs with two or more
-labelled steps (\resSwitchPremiseCoverage\% of steps cite a lemma whose folder
+% DRAFT (Dec 13, data-flow check): coverage now over this sample's steps (29.9%); 32.6% was over all benchmark steps.
+labelled steps (29.9\% of these steps cite a lemma whose folder
 maps to an area).
 % DRAFT: premise ratio given with its sample (all LeanDojo proofs, all three measures) and the Mathlib value.
 At matched goal similarity their within-proof ratio is 1.02
-[1.00, 1.04] on the 16{,}298 LeanDojo proofs with two or more such labels, and 1.00 [0.97, 1.02] on the labelled Mathlib proofs with cosine cells.
+[1.00, 1.04] on all 16{,}298 LeanDojo proofs with two or more such labels, and 1.00 [0.97, 1.02] on the labelled Mathlib proofs with cosine cells.
 Premise labels agree with the judges on only 60\% of steps, and
 noise of that size alone could put them near 1 (Appendix~\ref{app:context-free}).
 What the lemmas show is that a step's goal tends to stay in one area while
