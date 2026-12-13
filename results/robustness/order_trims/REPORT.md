@@ -19,7 +19,7 @@ rho_wp 0.897 [0.874, 0.919]; goal-only classifier on the same pairs 0.957.
 
 ## Per-area error rates
 
-Gold problems (pooled 0.118, 11 areas with gold items) and expert step labels (pooled 0.229, 25 areas), shrunk toward the pooled rate with a prior worth 10 items. Weighted by the areas' shares of labelled steps: gold 0.123, expert 0.196. Table: `rates.csv`.
+Gold problems (pooled 0.097, 11 areas with gold items) and expert step labels (pooled 0.229, 25 areas), shrunk toward the pooled rate with a prior worth 10 items. Weighted by the areas' shares of labelled steps: gold 0.105, expert 0.196. Table: `rates.csv`.
 
 ## 1. Trims under no-order labellers
 
@@ -34,20 +34,20 @@ Judges' trimmed ratio, the null's mean [2.5%, 97.5% of replicates], and the cali
 | soft full-state | no errors | 5% most coherent | 1.096 | 1.144 [1.122, 1.164] | 0.958 [0.931, 0.986] |
 | soft full-state | no errors | 5% least coherent | 0.756 | 0.870 [0.855, 0.888] | 0.869 [0.840, 0.897] |
 | soft full-state | no errors | 5% both ends | 0.936 | 1.006 [0.987, 1.023] | 0.931 [0.909, 0.956] |
-| soft full-state | independent, gold per-area | none | 0.897 | 0.996 [0.983, 1.012] | 0.900 [0.873, 0.925] |
-| soft full-state | independent, gold per-area | 1% most coherent | 0.958 | 1.022 [1.008, 1.036] | 0.938 [0.913, 0.963] |
-| soft full-state | independent, gold per-area | 1% least coherent | 0.854 | 0.975 [0.961, 0.991] | 0.876 [0.853, 0.901] |
-| soft full-state | independent, gold per-area | 1% both ends | 0.915 | 1.000 [0.986, 1.015] | 0.915 [0.892, 0.938] |
-| soft full-state | independent, gold per-area | 5% most coherent | 1.096 | 1.084 [1.067, 1.099] | 1.011 [0.986, 1.036] |
-| soft full-state | independent, gold per-area | 5% least coherent | 0.756 | 0.925 [0.911, 0.940] | 0.818 [0.795, 0.841] |
-| soft full-state | independent, gold per-area | 5% both ends | 0.936 | 1.006 [0.990, 1.021] | 0.931 [0.911, 0.952] |
-| soft full-state | runs 1-4, gold per-area | none | 0.897 | 0.665 [0.651, 0.676] | 1.348 [1.308, 1.391] |
-| soft full-state | runs 1-4, gold per-area | 1% most coherent | 0.958 | 0.692 [0.678, 0.704] | 1.384 [1.347, 1.427] |
-| soft full-state | runs 1-4, gold per-area | 1% least coherent | 0.854 | 0.640 [0.626, 0.649] | 1.336 [1.297, 1.378] |
-| soft full-state | runs 1-4, gold per-area | 1% both ends | 0.915 | 0.667 [0.653, 0.678] | 1.372 [1.337, 1.414] |
-| soft full-state | runs 1-4, gold per-area | 5% most coherent | 1.096 | 0.762 [0.746, 0.774] | 1.438 [1.401, 1.481] |
-| soft full-state | runs 1-4, gold per-area | 5% least coherent | 0.756 | 0.581 [0.570, 0.590] | 1.302 [1.261, 1.345] |
-| soft full-state | runs 1-4, gold per-area | 5% both ends | 0.936 | 0.673 [0.660, 0.685] | 1.392 [1.358, 1.431] |
+| soft full-state | independent, gold per-area | none | 0.897 | 0.996 [0.983, 1.011] | 0.900 [0.874, 0.926] |
+| soft full-state | independent, gold per-area | 1% most coherent | 0.958 | 1.023 [1.010, 1.038] | 0.937 [0.913, 0.961] |
+| soft full-state | independent, gold per-area | 1% least coherent | 0.854 | 0.974 [0.960, 0.989] | 0.877 [0.855, 0.902] |
+| soft full-state | independent, gold per-area | 1% both ends | 0.915 | 1.000 [0.986, 1.015] | 0.915 [0.893, 0.938] |
+| soft full-state | independent, gold per-area | 5% most coherent | 1.096 | 1.090 [1.075, 1.106] | 1.005 [0.981, 1.031] |
+| soft full-state | independent, gold per-area | 5% least coherent | 0.756 | 0.920 [0.907, 0.935] | 0.821 [0.799, 0.845] |
+| soft full-state | independent, gold per-area | 5% both ends | 0.936 | 1.007 [0.992, 1.021] | 0.930 [0.911, 0.951] |
+| soft full-state | runs 1-4, gold per-area | none | 0.897 | 0.688 [0.674, 0.699] | 1.304 [1.264, 1.346] |
+| soft full-state | runs 1-4, gold per-area | 1% most coherent | 0.958 | 0.717 [0.702, 0.729] | 1.336 [1.300, 1.378] |
+| soft full-state | runs 1-4, gold per-area | 1% least coherent | 0.854 | 0.661 [0.647, 0.671] | 1.293 [1.253, 1.336] |
+| soft full-state | runs 1-4, gold per-area | 1% both ends | 0.915 | 0.690 [0.676, 0.701] | 1.326 [1.290, 1.366] |
+| soft full-state | runs 1-4, gold per-area | 5% most coherent | 1.096 | 0.792 [0.776, 0.805] | 1.383 [1.347, 1.425] |
+| soft full-state | runs 1-4, gold per-area | 5% least coherent | 0.756 | 0.598 [0.586, 0.610] | 1.263 [1.223, 1.307] |
+| soft full-state | runs 1-4, gold per-area | 5% both ends | 0.936 | 0.698 [0.683, 0.710] | 1.341 [1.307, 1.379] |
 | soft full-state | independent, expert per-area | none | 0.897 | 0.998 [0.989, 1.009] | 0.898 [0.874, 0.923] |
 | soft full-state | independent, expert per-area | 1% most coherent | 0.958 | 1.019 [1.009, 1.029] | 0.941 [0.918, 0.964] |
 | soft full-state | independent, expert per-area | 1% least coherent | 0.854 | 0.980 [0.970, 0.990] | 0.872 [0.848, 0.896] |
@@ -76,20 +76,20 @@ Judges' trimmed ratio, the null's mean [2.5%, 97.5% of replicates], and the cali
 | full-state | no errors | 5% most coherent | 1.096 | 1.222 [1.222, 1.222] | 0.897 [0.879, 0.915] |
 | full-state | no errors | 5% least coherent | 0.756 | 0.762 [0.762, 0.762] | 0.992 [0.967, 1.017] |
 | full-state | no errors | 5% both ends | 0.936 | 0.988 [0.988, 0.988] | 0.948 [0.932, 0.964] |
-| full-state | independent, gold per-area | none | 0.897 | 0.990 [0.974, 1.004] | 0.905 [0.879, 0.935] |
-| full-state | independent, gold per-area | 1% most coherent | 0.958 | 1.021 [1.005, 1.035] | 0.938 [0.914, 0.965] |
-| full-state | independent, gold per-area | 1% least coherent | 0.854 | 0.965 [0.949, 0.980] | 0.885 [0.859, 0.913] |
-| full-state | independent, gold per-area | 1% both ends | 0.915 | 0.996 [0.979, 1.010] | 0.919 [0.896, 0.945] |
-| full-state | independent, gold per-area | 5% most coherent | 1.096 | 1.098 [1.081, 1.114] | 0.997 [0.974, 1.024] |
-| full-state | independent, gold per-area | 5% least coherent | 0.756 | 0.905 [0.889, 0.920] | 0.835 [0.811, 0.861] |
-| full-state | independent, gold per-area | 5% both ends | 0.936 | 1.004 [0.986, 1.018] | 0.933 [0.912, 0.956] |
-| full-state | runs 1-4, gold per-area | none | 0.897 | 0.564 [0.551, 0.576] | 1.590 [1.537, 1.642] |
-| full-state | runs 1-4, gold per-area | 1% most coherent | 0.958 | 0.591 [0.578, 0.603] | 1.621 [1.572, 1.673] |
-| full-state | runs 1-4, gold per-area | 1% least coherent | 0.854 | 0.539 [0.526, 0.551] | 1.584 [1.530, 1.638] |
-| full-state | runs 1-4, gold per-area | 1% both ends | 0.915 | 0.566 [0.552, 0.577] | 1.617 [1.569, 1.669] |
-| full-state | runs 1-4, gold per-area | 5% most coherent | 1.096 | 0.665 [0.649, 0.678] | 1.648 [1.602, 1.701] |
-| full-state | runs 1-4, gold per-area | 5% least coherent | 0.756 | 0.484 [0.472, 0.496] | 1.562 [1.508, 1.614] |
-| full-state | runs 1-4, gold per-area | 5% both ends | 0.936 | 0.573 [0.558, 0.586] | 1.633 [1.589, 1.684] |
+| full-state | independent, gold per-area | none | 0.897 | 0.989 [0.972, 1.004] | 0.907 [0.879, 0.936] |
+| full-state | independent, gold per-area | 1% most coherent | 0.958 | 1.023 [1.006, 1.038] | 0.937 [0.912, 0.964] |
+| full-state | independent, gold per-area | 1% least coherent | 0.854 | 0.962 [0.945, 0.976] | 0.888 [0.861, 0.916] |
+| full-state | independent, gold per-area | 1% both ends | 0.915 | 0.995 [0.979, 1.010] | 0.919 [0.896, 0.944] |
+| full-state | independent, gold per-area | 5% most coherent | 1.096 | 1.107 [1.090, 1.124] | 0.990 [0.965, 1.016] |
+| full-state | independent, gold per-area | 5% least coherent | 0.756 | 0.898 [0.880, 0.912] | 0.842 [0.817, 0.868] |
+| full-state | independent, gold per-area | 5% both ends | 0.936 | 1.005 [0.988, 1.021] | 0.932 [0.910, 0.956] |
+| full-state | runs 1-4, gold per-area | none | 0.897 | 0.580 [0.567, 0.592] | 1.546 [1.492, 1.598] |
+| full-state | runs 1-4, gold per-area | 1% most coherent | 0.958 | 0.611 [0.598, 0.623] | 1.570 [1.521, 1.622] |
+| full-state | runs 1-4, gold per-area | 1% least coherent | 0.854 | 0.553 [0.539, 0.564] | 1.546 [1.492, 1.600] |
+| full-state | runs 1-4, gold per-area | 1% both ends | 0.915 | 0.582 [0.569, 0.595] | 1.571 [1.523, 1.623] |
+| full-state | runs 1-4, gold per-area | 5% most coherent | 1.096 | 0.694 [0.679, 0.709] | 1.579 [1.533, 1.634] |
+| full-state | runs 1-4, gold per-area | 5% least coherent | 0.756 | 0.493 [0.479, 0.504] | 1.535 [1.483, 1.591] |
+| full-state | runs 1-4, gold per-area | 5% both ends | 0.936 | 0.593 [0.578, 0.607] | 1.580 [1.533, 1.633] |
 | full-state | independent, expert per-area | none | 0.897 | 0.996 [0.983, 1.009] | 0.901 [0.875, 0.926] |
 | full-state | independent, expert per-area | 1% most coherent | 0.958 | 1.019 [1.006, 1.032] | 0.940 [0.917, 0.966] |
 | full-state | independent, expert per-area | 1% least coherent | 0.854 | 0.975 [0.963, 0.988] | 0.876 [0.852, 0.901] |
@@ -118,20 +118,20 @@ Judges' trimmed ratio, the null's mean [2.5%, 97.5% of replicates], and the cali
 | target only | no errors | 5% most coherent | 1.096 | 1.076 [1.076, 1.076] | 1.018 [0.998, 1.039] |
 | target only | no errors | 5% least coherent | 0.756 | 0.938 [0.938, 0.938] | 0.806 [0.786, 0.826] |
 | target only | no errors | 5% both ends | 0.936 | 1.007 [1.007, 1.007] | 0.930 [0.915, 0.947] |
-| target only | independent, gold per-area | none | 0.897 | 1.001 [0.994, 1.008] | 0.896 [0.872, 0.920] |
-| target only | independent, gold per-area | 1% most coherent | 0.958 | 1.020 [1.013, 1.028] | 0.940 [0.918, 0.962] |
-| target only | independent, gold per-area | 1% least coherent | 0.854 | 0.984 [0.977, 0.992] | 0.869 [0.847, 0.891] |
-| target only | independent, gold per-area | 1% both ends | 0.915 | 1.003 [0.996, 1.011] | 0.912 [0.892, 0.932] |
-| target only | independent, gold per-area | 5% most coherent | 1.096 | 1.066 [1.058, 1.074] | 1.028 [1.006, 1.050] |
-| target only | independent, gold per-area | 5% least coherent | 0.756 | 0.944 [0.937, 0.953] | 0.801 [0.780, 0.822] |
-| target only | independent, gold per-area | 5% both ends | 0.936 | 1.006 [0.998, 1.015] | 0.931 [0.914, 0.949] |
-| target only | runs 1-4, gold per-area | none | 0.897 | 0.769 [0.760, 0.776] | 1.166 [1.134, 1.201] |
-| target only | runs 1-4, gold per-area | 1% most coherent | 0.958 | 0.792 [0.783, 0.800] | 1.210 [1.181, 1.243] |
-| target only | runs 1-4, gold per-area | 1% least coherent | 0.854 | 0.751 [0.743, 0.759] | 1.137 [1.106, 1.170] |
-| target only | runs 1-4, gold per-area | 1% both ends | 0.915 | 0.774 [0.766, 0.782] | 1.181 [1.153, 1.209] |
-| target only | runs 1-4, gold per-area | 5% most coherent | 1.096 | 0.849 [0.840, 0.858] | 1.291 [1.261, 1.320] |
-| target only | runs 1-4, gold per-area | 5% least coherent | 0.756 | 0.710 [0.701, 0.719] | 1.064 [1.035, 1.094] |
-| target only | runs 1-4, gold per-area | 5% both ends | 0.936 | 0.789 [0.781, 0.799] | 1.187 [1.163, 1.212] |
+| target only | independent, gold per-area | none | 0.897 | 1.001 [0.993, 1.009] | 0.896 [0.872, 0.920] |
+| target only | independent, gold per-area | 1% most coherent | 0.958 | 1.021 [1.013, 1.029] | 0.939 [0.918, 0.961] |
+| target only | independent, gold per-area | 1% least coherent | 0.854 | 0.984 [0.976, 0.991] | 0.869 [0.846, 0.892] |
+| target only | independent, gold per-area | 1% both ends | 0.915 | 1.003 [0.995, 1.011] | 0.912 [0.891, 0.932] |
+| target only | independent, gold per-area | 5% most coherent | 1.096 | 1.068 [1.060, 1.077] | 1.026 [1.004, 1.048] |
+| target only | independent, gold per-area | 5% least coherent | 0.756 | 0.943 [0.935, 0.951] | 0.801 [0.780, 0.822] |
+| target only | independent, gold per-area | 5% both ends | 0.936 | 1.007 [0.999, 1.015] | 0.930 [0.913, 0.948] |
+| target only | runs 1-4, gold per-area | none | 0.897 | 0.790 [0.781, 0.800] | 1.134 [1.102, 1.167] |
+| target only | runs 1-4, gold per-area | 1% most coherent | 0.958 | 0.815 [0.805, 0.824] | 1.177 [1.147, 1.208] |
+| target only | runs 1-4, gold per-area | 1% least coherent | 0.854 | 0.773 [0.764, 0.781] | 1.106 [1.076, 1.138] |
+| target only | runs 1-4, gold per-area | 1% both ends | 0.915 | 0.797 [0.788, 0.806] | 1.148 [1.121, 1.176] |
+| target only | runs 1-4, gold per-area | 5% most coherent | 1.096 | 0.873 [0.864, 0.882] | 1.254 [1.226, 1.283] |
+| target only | runs 1-4, gold per-area | 5% least coherent | 0.756 | 0.731 [0.722, 0.739] | 1.035 [1.006, 1.063] |
+| target only | runs 1-4, gold per-area | 5% both ends | 0.936 | 0.813 [0.803, 0.821] | 1.152 [1.129, 1.177] |
 | target only | independent, expert per-area | none | 0.897 | 1.002 [0.993, 1.011] | 0.894 [0.870, 0.919] |
 | target only | independent, expert per-area | 1% most coherent | 0.958 | 1.021 [1.012, 1.029] | 0.939 [0.916, 0.961] |
 | target only | independent, expert per-area | 1% least coherent | 0.854 | 0.987 [0.978, 0.995] | 0.866 [0.844, 0.889] |
@@ -203,20 +203,20 @@ Judges' gap 0.103. Proofs sorted by contribution (F_p - A_p) / sum F; each slice
 | soft full-state | no errors | bottom 10% | -0.144 | -0.149 [-0.157, -0.141] | 0.006 |
 | soft full-state | no errors | bottom 5% | -0.101 | -0.101 [-0.108, -0.095] | 0.001 |
 | soft full-state | no errors | bottom 1% | -0.035 | -0.035 [-0.038, -0.031] | -0.001 |
-| soft full-state | independent, gold per-area | top 1% | 0.066 | 0.024 [0.022, 0.026] | 0.042 |
-| soft full-state | independent, gold per-area | top 5% | 0.170 | 0.074 [0.069, 0.077] | 0.097 |
-| soft full-state | independent, gold per-area | top 10% | 0.230 | 0.112 [0.107, 0.116] | 0.118 |
-| soft full-state | independent, gold per-area | middle 80% | 0.017 | -0.006 [-0.015, 0.003] | 0.023 |
-| soft full-state | independent, gold per-area | bottom 10% | -0.144 | -0.102 [-0.107, -0.097] | -0.041 |
-| soft full-state | independent, gold per-area | bottom 5% | -0.101 | -0.066 [-0.069, -0.063] | -0.035 |
-| soft full-state | independent, gold per-area | bottom 1% | -0.035 | -0.021 [-0.022, -0.019] | -0.015 |
-| soft full-state | runs 1-4, gold per-area | top 1% | 0.066 | 0.047 [0.044, 0.050] | 0.019 |
-| soft full-state | runs 1-4, gold per-area | top 5% | 0.170 | 0.149 [0.145, 0.155] | 0.021 |
-| soft full-state | runs 1-4, gold per-area | top 10% | 0.230 | 0.230 [0.224, 0.236] | -0.000 |
-| soft full-state | runs 1-4, gold per-area | middle 80% | 0.017 | 0.168 [0.161, 0.177] | -0.151 |
-| soft full-state | runs 1-4, gold per-area | bottom 10% | -0.144 | -0.064 [-0.068, -0.060] | -0.080 |
-| soft full-state | runs 1-4, gold per-area | bottom 5% | -0.101 | -0.042 [-0.045, -0.039] | -0.059 |
-| soft full-state | runs 1-4, gold per-area | bottom 1% | -0.035 | -0.014 [-0.016, -0.013] | -0.021 |
+| soft full-state | independent, gold per-area | top 1% | 0.066 | 0.025 [0.023, 0.028] | 0.040 |
+| soft full-state | independent, gold per-area | top 5% | 0.170 | 0.078 [0.074, 0.082] | 0.092 |
+| soft full-state | independent, gold per-area | top 10% | 0.230 | 0.117 [0.112, 0.123] | 0.112 |
+| soft full-state | independent, gold per-area | middle 80% | 0.017 | -0.006 [-0.015, 0.002] | 0.024 |
+| soft full-state | independent, gold per-area | bottom 10% | -0.144 | -0.107 [-0.113, -0.102] | -0.036 |
+| soft full-state | independent, gold per-area | bottom 5% | -0.101 | -0.069 [-0.073, -0.066] | -0.031 |
+| soft full-state | independent, gold per-area | bottom 1% | -0.035 | -0.022 [-0.023, -0.020] | -0.014 |
+| soft full-state | runs 1-4, gold per-area | top 1% | 0.066 | 0.048 [0.045, 0.051] | 0.018 |
+| soft full-state | runs 1-4, gold per-area | top 5% | 0.170 | 0.151 [0.146, 0.157] | 0.019 |
+| soft full-state | runs 1-4, gold per-area | top 10% | 0.230 | 0.232 [0.225, 0.238] | -0.002 |
+| soft full-state | runs 1-4, gold per-area | middle 80% | 0.017 | 0.150 [0.143, 0.159] | -0.133 |
+| soft full-state | runs 1-4, gold per-area | bottom 10% | -0.144 | -0.070 [-0.074, -0.065] | -0.074 |
+| soft full-state | runs 1-4, gold per-area | bottom 5% | -0.101 | -0.046 [-0.049, -0.043] | -0.055 |
+| soft full-state | runs 1-4, gold per-area | bottom 1% | -0.035 | -0.015 [-0.017, -0.014] | -0.020 |
 | soft full-state | independent, expert per-area | top 1% | 0.066 | 0.019 [0.018, 0.021] | 0.046 |
 | soft full-state | independent, expert per-area | top 5% | 0.170 | 0.060 [0.057, 0.063] | 0.110 |
 | soft full-state | independent, expert per-area | top 10% | 0.230 | 0.093 [0.089, 0.097] | 0.137 |
@@ -245,20 +245,20 @@ Judges' gap 0.103. Proofs sorted by contribution (F_p - A_p) / sum F; each slice
 | full-state | no errors | bottom 10% | -0.144 | -0.186 [-0.186, -0.186] | 0.042 |
 | full-state | no errors | bottom 5% | -0.101 | -0.153 [-0.153, -0.153] | 0.052 |
 | full-state | no errors | bottom 1% | -0.035 | -0.055 [-0.055, -0.055] | 0.020 |
-| full-state | independent, gold per-area | top 1% | 0.066 | 0.030 [0.027, 0.032] | 0.036 |
-| full-state | independent, gold per-area | top 5% | 0.170 | 0.090 [0.086, 0.093] | 0.080 |
-| full-state | independent, gold per-area | top 10% | 0.230 | 0.135 [0.130, 0.139] | 0.095 |
-| full-state | independent, gold per-area | middle 80% | 0.017 | -0.005 [-0.013, 0.005] | 0.022 |
-| full-state | independent, gold per-area | bottom 10% | -0.144 | -0.120 [-0.126, -0.115] | -0.024 |
-| full-state | independent, gold per-area | bottom 5% | -0.101 | -0.078 [-0.082, -0.074] | -0.023 |
-| full-state | independent, gold per-area | bottom 1% | -0.035 | -0.024 [-0.026, -0.022] | -0.011 |
-| full-state | runs 1-4, gold per-area | top 1% | 0.066 | 0.060 [0.056, 0.065] | 0.006 |
-| full-state | runs 1-4, gold per-area | top 5% | 0.170 | 0.188 [0.182, 0.196] | -0.018 |
-| full-state | runs 1-4, gold per-area | top 10% | 0.230 | 0.290 [0.283, 0.298] | -0.060 |
-| full-state | runs 1-4, gold per-area | middle 80% | 0.017 | 0.207 [0.200, 0.217] | -0.190 |
-| full-state | runs 1-4, gold per-area | bottom 10% | -0.144 | -0.061 [-0.065, -0.058] | -0.082 |
-| full-state | runs 1-4, gold per-area | bottom 5% | -0.101 | -0.043 [-0.046, -0.041] | -0.058 |
-| full-state | runs 1-4, gold per-area | bottom 1% | -0.035 | -0.014 [-0.015, -0.014] | -0.021 |
+| full-state | independent, gold per-area | top 1% | 0.066 | 0.032 [0.030, 0.035] | 0.033 |
+| full-state | independent, gold per-area | top 5% | 0.170 | 0.097 [0.092, 0.102] | 0.073 |
+| full-state | independent, gold per-area | top 10% | 0.230 | 0.145 [0.139, 0.150] | 0.085 |
+| full-state | independent, gold per-area | middle 80% | 0.017 | -0.006 [-0.016, 0.003] | 0.023 |
+| full-state | independent, gold per-area | bottom 10% | -0.144 | -0.128 [-0.133, -0.122] | -0.016 |
+| full-state | independent, gold per-area | bottom 5% | -0.101 | -0.083 [-0.087, -0.079] | -0.018 |
+| full-state | independent, gold per-area | bottom 1% | -0.035 | -0.026 [-0.027, -0.024] | -0.010 |
+| full-state | runs 1-4, gold per-area | top 1% | 0.066 | 0.063 [0.058, 0.067] | 0.003 |
+| full-state | runs 1-4, gold per-area | top 5% | 0.170 | 0.197 [0.190, 0.205] | -0.027 |
+| full-state | runs 1-4, gold per-area | top 10% | 0.230 | 0.301 [0.294, 0.310] | -0.072 |
+| full-state | runs 1-4, gold per-area | middle 80% | 0.017 | 0.187 [0.179, 0.197] | -0.170 |
+| full-state | runs 1-4, gold per-area | bottom 10% | -0.144 | -0.068 [-0.073, -0.064] | -0.075 |
+| full-state | runs 1-4, gold per-area | bottom 5% | -0.101 | -0.048 [-0.051, -0.046] | -0.052 |
+| full-state | runs 1-4, gold per-area | bottom 1% | -0.035 | -0.016 [-0.017, -0.015] | -0.019 |
 | full-state | independent, expert per-area | top 1% | 0.066 | 0.022 [0.020, 0.024] | 0.043 |
 | full-state | independent, expert per-area | top 5% | 0.170 | 0.069 [0.066, 0.072] | 0.101 |
 | full-state | independent, expert per-area | top 10% | 0.230 | 0.106 [0.102, 0.109] | 0.124 |
@@ -287,20 +287,20 @@ Judges' gap 0.103. Proofs sorted by contribution (F_p - A_p) / sum F; each slice
 | target only | no errors | bottom 10% | -0.144 | -0.088 [-0.088, -0.088] | -0.056 |
 | target only | no errors | bottom 5% | -0.101 | -0.059 [-0.059, -0.059] | -0.042 |
 | target only | no errors | bottom 1% | -0.035 | -0.020 [-0.020, -0.020] | -0.016 |
-| target only | independent, gold per-area | top 1% | 0.066 | 0.018 [0.017, 0.020] | 0.047 |
-| target only | independent, gold per-area | top 5% | 0.170 | 0.056 [0.053, 0.059] | 0.114 |
-| target only | independent, gold per-area | top 10% | 0.230 | 0.085 [0.081, 0.087] | 0.145 |
-| target only | independent, gold per-area | middle 80% | 0.017 | -0.005 [-0.010, -0.000] | 0.023 |
-| target only | independent, gold per-area | bottom 10% | -0.144 | -0.080 [-0.082, -0.077] | -0.064 |
-| target only | independent, gold per-area | bottom 5% | -0.101 | -0.052 [-0.054, -0.050] | -0.049 |
-| target only | independent, gold per-area | bottom 1% | -0.035 | -0.016 [-0.017, -0.015] | -0.019 |
-| target only | runs 1-4, gold per-area | top 1% | 0.066 | 0.034 [0.032, 0.037] | 0.031 |
-| target only | runs 1-4, gold per-area | top 5% | 0.170 | 0.108 [0.104, 0.112] | 0.062 |
-| target only | runs 1-4, gold per-area | top 10% | 0.230 | 0.166 [0.162, 0.172] | 0.063 |
-| target only | runs 1-4, gold per-area | middle 80% | 0.017 | 0.116 [0.110, 0.122] | -0.099 |
-| target only | runs 1-4, gold per-area | bottom 10% | -0.144 | -0.052 [-0.054, -0.050] | -0.092 |
-| target only | runs 1-4, gold per-area | bottom 5% | -0.101 | -0.033 [-0.035, -0.032] | -0.067 |
-| target only | runs 1-4, gold per-area | bottom 1% | -0.035 | -0.011 [-0.012, -0.010] | -0.024 |
+| target only | independent, gold per-area | top 1% | 0.066 | 0.019 [0.017, 0.020] | 0.047 |
+| target only | independent, gold per-area | top 5% | 0.170 | 0.057 [0.055, 0.060] | 0.113 |
+| target only | independent, gold per-area | top 10% | 0.230 | 0.086 [0.082, 0.089] | 0.144 |
+| target only | independent, gold per-area | middle 80% | 0.017 | -0.006 [-0.011, -0.001] | 0.023 |
+| target only | independent, gold per-area | bottom 10% | -0.144 | -0.081 [-0.084, -0.078] | -0.063 |
+| target only | independent, gold per-area | bottom 5% | -0.101 | -0.053 [-0.055, -0.051] | -0.048 |
+| target only | independent, gold per-area | bottom 1% | -0.035 | -0.017 [-0.018, -0.016] | -0.019 |
+| target only | runs 1-4, gold per-area | top 1% | 0.066 | 0.034 [0.032, 0.037] | 0.032 |
+| target only | runs 1-4, gold per-area | top 5% | 0.170 | 0.107 [0.102, 0.112] | 0.063 |
+| target only | runs 1-4, gold per-area | top 10% | 0.230 | 0.163 [0.157, 0.169] | 0.067 |
+| target only | runs 1-4, gold per-area | middle 80% | 0.017 | 0.102 [0.096, 0.108] | -0.085 |
+| target only | runs 1-4, gold per-area | bottom 10% | -0.144 | -0.055 [-0.057, -0.053] | -0.089 |
+| target only | runs 1-4, gold per-area | bottom 5% | -0.101 | -0.036 [-0.037, -0.034] | -0.065 |
+| target only | runs 1-4, gold per-area | bottom 1% | -0.035 | -0.012 [-0.013, -0.011] | -0.023 |
 | target only | independent, expert per-area | top 1% | 0.066 | 0.017 [0.016, 0.018] | 0.049 |
 | target only | independent, expert per-area | top 5% | 0.170 | 0.052 [0.049, 0.054] | 0.118 |
 | target only | independent, expert per-area | top 10% | 0.230 | 0.079 [0.077, 0.082] | 0.151 |
@@ -387,4 +387,4 @@ Structured counterpart: share of steps in error runs of 1 to 4, shaped like the 
 | expert | full-state | 0.957 | 0.54% |
 | expert | target only | 1.003 | 4.29% |
 
-Total time 181 s.
+Total time 1032 s.
