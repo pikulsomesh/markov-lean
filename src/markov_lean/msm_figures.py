@@ -5,9 +5,14 @@ matrix and the two Chapman--Kolmogorov figures). The other two join the run's ma
 judges' consensus labels: a composition heatmap (which consensus areas make up each macrostate) and
 the network of moves between consensus areas. Files are written as ``msm_*.pdf``.
 
-    python -m markov_lean.msm_figures --msm results/real-labelfree/full/msm \\
+    python -m markov_lean.msm_figures --msm <results/pilot3/msm of the mac-results branch> \\
         --labels data/repro/pilot_judge_labels.parquet \\
-        --assignments <label-free macrostate per judged step>.parquet --out paper/figures
+        --assignments <results/pilot3/msm>/assignments.parquet --out paper/figures
+
+The table of the appendix (NMI against the judges) scores the same run, so draw every figure from it.
+The transition matrix is the Chapman--Kolmogorov estimate at the model lag (each microstate weighted by its
+macrostate membership), not PCCA+'s coarse-grained matrix, which removes the overlap of the fuzzy memberships and
+so shows far more staying than the test's own first points.
 
 No API calls; reads only local files. Prints the caption numbers as JSON.
 """
@@ -29,6 +34,15 @@ OTHER = "Other"
 # `markov-lean paper` writes the old names into paper/figures on the Mac (untracked); these names keep the two apart
 NAMES = {"implied_timescales": "msm_timescales", "transition_matrix": "msm_transitions",
          "chapman_kolmogorov_diagonal": "msm_ck_stay", "chapman_kolmogorov": "msm_ck"}
+
+
+def one_step_matrix(ck: pd.DataFrame) -> np.ndarray:
+    """Macrostate transition probabilities at the shortest lag of a Chapman--Kolmogorov table (its estimates)."""
+    sub = ck[ck["lag"] == ck["lag"].min()]
+    k = int(max(sub["from_set"].max(), sub["to_set"].max())) + 1
+    T = np.zeros((k, k))
+    T[sub["from_set"].to_numpy(int), sub["to_set"].to_numpy(int)] = sub["estimated"].to_numpy()
+    return T
 
 
 def composition(macro: pd.Series, area: pd.Series, top: int = 11) -> tuple[pd.DataFrame, pd.Series]:
@@ -89,8 +103,12 @@ def main(argv: list[str] | None = None) -> dict:
     src = Sources(results=a.msm.parent, msm=a.msm)
     b = Build()
     _build_msm(src, b)
+    one = one_step_matrix(pd.read_csv(a.msm / "ck_test.csv"))
+    b.figures["transition_matrix"] = (fg.transition_heatmap(one, [f"M{k + 1}" for k in range(len(one))],
+                                                            check_stochastic=False), "", "")
     for name, out in NAMES.items():
         fg.save_pdf(b.figures[name][0], a.out / f"{out}.pdf")
+    nums.update(stay_one_step=[round(float(x), 3) for x in np.diag(one)])
 
     cons = pf.consensus_steps(pd.read_parquet(a.labels))
     asg = pd.read_parquet(a.assignments)
