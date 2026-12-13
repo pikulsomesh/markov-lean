@@ -1,0 +1,86 @@
+% DRAFT for the author's wording. Not \input yet; written as a subsection to sit next to
+% appendix_drafts/gold_by_area (PR 146), which splits the same gold accuracy by area. The paper loop decides where it goes.
+% Every number is copied from results/gold_by_source/REPORT.md (python -m markov_lean.gold_by_source run),
+% computed from saved labels with no API call. Figure: paper/figures/gold_by_source.pdf.
+
+% DRAFT: wording to be revised by the author.
+\subsection{Gold accuracy by where the gold label comes from}
+\label{app:gold-by-source}
+
+\paragraph{Question.}
+A judge is a language model that names the area of a goal: its two-digit top-level class in the Mathematics Subject
+Classification (MSC~2020). We check judges on a gold set of benchmark statements whose area follows from the
+benchmark's own metadata (Section~\ref{sec:method}). The judge prompt shows the theorem's name
+(Appendix~\ref{app:judge-prompt}), and for two of the three benchmarks the name carries the metadata the gold label is
+built from. A judge could then score well by reading the answer off the name. This appendix asks how much of the
+reported gold accuracy depends on such name cues.
+
+\paragraph{Three label sources.}
+We split the 533 strict gold statements, those whose metadata names exactly one MSC class, by where their label comes from.
+\emph{Name} (136 miniF2F statements, miniF2F being a benchmark of competition problems): every strict one is named
+\texttt{mathd\_numbertheory\_}$n$ or \texttt{numbertheory\_}$n$, the name says ``number theory'', and every label
+is number theory (MSC~11).
+\emph{Book} (269 ProofNet statements, ProofNet being a benchmark of undergraduate textbook exercises): the name is the
+book and exercise number, for example \texttt{Rudin|exercise\_3\_1a}, and book and chapter fix the label. For four
+books (Axler, Ireland and Rosen, Munkres Part~I, Stein and Shakarchi; 125 statements) the book alone fixes it; for the
+others (Artin, Dummit and Foote, Herstein, Pugh, Rudin; 144 statements) the chapter is needed.
+\emph{Tags} (128 PutnamBench statements, PutnamBench being a benchmark of Putnam competition problems): the name is
+year and problem number, for example \texttt{putnam\_1962\_a1}, and says nothing about the area. The label comes from
+the benchmark's subject tags, which the judge never sees. Accuracy on this stratum is free of name cues.
+The strata differ in their mix of areas, so for each we also give the \emph{majority-class accuracy}, the accuracy of a
+judge that always names the stratum's most common area: 1.00 for miniF2F, 0.35 for ProofNet and 0.52 for PutnamBench.
+
+\paragraph{Judges and measures.}
+We use the ten judges of Appendix~\ref{app:gold-by-area}: two Claude models, Haiku and Sonnet, and eight models from
+other developers (Nemotron at 30B, 120B and 550B parameters, GLM, Step, Mistral, MiniMax and Kimi). Accuracy is the
+share of statements whose label equals the gold class. For one judge on one stratum the interval is a 95\% Wilson
+score interval, an interval for a proportion that stays inside $[0,1]$. For differences between strata and for the
+mean over judges (each judge weighted equally) the interval is a 95\% percentile bootstrap that resamples statements
+within each stratum (2{,}000 draws), so each statement keeps all its judges' answers together.
+
+\paragraph{Accuracy without name cues.}
+On PutnamBench alone the mean accuracy over judges is 0.87 [0.82, 0.91], close to the 0.89 [0.87, 0.91] on all 533
+statements; the overall minus the PutnamBench accuracy is $+0.02$ [$-0.02$, $+0.07$]
+(Figure~\ref{fig:gold-by-source}A, circles). Haiku has 0.90 [0.83, 0.94] on PutnamBench and Sonnet 0.87
+[0.80, 0.92], against 0.91 and 0.90 overall; across judges PutnamBench accuracy runs from 0.76 (Nemotron 30B) to 0.92
+(Step). The two Claude judges also labelled the 289 PutnamBench statements whose tags name a group of neighbouring
+classes (for example ``analysis'', MSC~26 to 49); counting a label as right when it falls in the group, both have 0.89
+[0.86, 0.92] on all 417 PutnamBench statements.
+
+\paragraph{Where the name helps.}
+On miniF2F every judge has 0.99 or 1.00, but there the majority class is the only class, so this stratum shows that
+judges read ``number theory'' in a name, not that they can tell areas apart. The same area without a name cue gives
+the size of that help: on number theory, mean accuracy is 0.99 on miniF2F and 0.91 on PutnamBench, a difference of
+$+0.08$ [$+0.03$, $+0.14$] (from $+0.03$ to $+0.16$ across judges; Figure~\ref{fig:gold-by-source}B). The two sets also
+differ in difficulty (short school problems against Putnam problems), so $+0.08$ bounds the name's effect from above.
+Book names help less, if at all: number theory from Ireland and Rosen scores $+0.04$ [$-0.06$, $+0.13$] above
+PutnamBench, and ProofNet as a whole scores 0.85 [0.82, 0.88], below PutnamBench by 0.02 [$-0.04$, $0.07$].
+Where the book alone fixes the area, accuracy is the same as where the chapter is needed, $+0.00$ [$-0.06$, $+0.07$].
+Linear algebra (MSC~15) is the one area where ProofNet scores clearly lower than PutnamBench, by 0.15 [0.01, 0.29].
+
+% DRAFT: one line on the corrected labels, for the author's wording.
+\paragraph{Corrected labels.}
+Thirteen ProofNet exercises from chapter 4 of Herstein's book were first labelled linear algebra (MSC~15), but their
+statements are ring theory (for example, a ring in which $x^3 = x$ for all $x$ is commutative), so they now carry
+the ring-theory group (MSC~13 or 16) like the other ring chapters, and every gold number in the paper uses the
+corrected labels.
+
+\paragraph{What this means for the paper.}
+The reported gold accuracy does not rest on name cues: on the statements whose names say nothing about the area, every
+judge is within 0.05 of its overall accuracy. The cue in miniF2F names raises accuracy on those statements, and the
+harder textbook statements pull it back down by about as much.
+Two limits remain. The strata differ in difficulty as well as in name cues, so only a rerun with names hidden would
+separate the two; Appendix~\ref{app:gold-by-area} reports such a rerun for single proof steps, not for statements.
+And only the two Claude judges labelled the group-labelled statements.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/gold_by_source.pdf}
+  \caption{Judge accuracy on the 533 strict gold statements, split by where the gold label comes from.
+  \textbf{A}~Accuracy per judge on miniF2F (the name states the area), ProofNet (the name gives book and chapter)
+  and PutnamBench (the name says nothing about the area); bars are 95\% Wilson intervals, and for the mean over
+  judges 95\% bootstrap intervals over statements. The dashed line is PutnamBench's majority-class accuracy.
+  \textbf{B}~Accuracy in the same area with a name cue minus without: number theory (miniF2F or ProofNet against
+  PutnamBench) and linear algebra (ProofNet against PutnamBench). Triangles are single judges; circles the mean over judges with its 95\% bootstrap interval.}
+  \label{fig:gold-by-source}
+\end{figure}

@@ -6,14 +6,17 @@
 Both main judges are Claude models, so their agreement could reflect a shared
 reading rather than the steps. We ran five judges from other model families
 on the labelled Mathlib proofs and on 176 balanced strict gold problems, and compared
-every judge, the two Claude judges included, on those same 176 problems. Exact
-accuracy there is 83.5\% [77.3, 88.3] for GLM, 83.0\% [76.7, 87.8] for Haiku
-and for Step, 81.8\% [75.5, 86.8] for Sonnet, 78.4\% [71.8, 83.8] for Nemotron
-and 73.3\% [66.3, 79.3] for MiniMax (95\% Wilson score intervals for a proportion). A Mistral judge
-labelled 160 of the 176 problems, 89.4\% of them correctly, before its run
-stopped; it has no agreement measure and its labels are not used. On the 160 problems
-that every judge labelled, GLM and Mistral reach 89.4\%, Step 88.1\%, Sonnet
-87.5\%, Haiku 86.9\%, Nemotron 82.5\% and MiniMax 78.1\%, so the ordering of
+every judge, the two Claude judges included, on those same 176 problems.
+% DRAFT (Dec 13): values rerun after 5 of the 176 problems became ring-theory family labels
+% (appendix gold-by-source); results/gold_by_source/same_set.csv. Wording for the author.
+On the 171 of them that keep one known class, exact
+accuracy is 86.0\% [80.0, 90.4] for GLM, 85.4\% [79.3, 89.9] for Haiku
+and for Step, 84.2\% [78.0, 88.9] for Sonnet, 80.7\% [74.1, 85.9] for Nemotron
+and 75.4\% [68.5, 81.3] for MiniMax (95\% Wilson score intervals for a proportion). A Mistral judge
+labelled 158 of the 171 problems, 90.5\% of them correctly, before its run
+stopped; it has no agreement measure and its labels are not used. On the 158 problems
+that every judge labelled, GLM and Mistral reach 90.5\%, Step 89.2\%, Sonnet
+88.6\%, Haiku 88.0\%, Nemotron 83.5\% and MiniMax 79.1\%, so the ordering of
 the first five changes with the problem set.
 % DRAFT: Claude gold accuracy is on the strict gold problems, as in the main text.
 On the
@@ -22,7 +25,7 @@ and \resGoldAccSonnet\%; that is a different problem set, and those figures
 are not comparable with the ones above. We use an other-family judge's labels
 when its accuracy on the 176 problems is within 5 points of the better Claude
 judge and its step-level $\kappa$ with the Claude consensus is at least 0.60.
-Nemotron, GLM and Step meet both; MiniMax is 9.7 points below Haiku. The
+Nemotron, GLM and Step meet both; MiniMax is 9.9 points below Haiku. The
 intervals are about 12 points wide, so the accuracies of the first four
 judges cannot be told apart. GLM's run on the
 research projects is incomplete, because most of its requests on the
