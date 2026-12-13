@@ -194,6 +194,43 @@ def run_labeller(name: str, steps: pd.DataFrame, label: np.ndarray, M: dict, fla
     return rows
 
 
+def paired_vs_consensus(name: str, steps: pd.DataFrame, cons: np.ndarray, other: np.ndarray, M: dict, flags: dict,
+                        n_boot: int, seed: int, log=print) -> list[dict]:
+    """The consensus and another labeller on the steps both label, with the same exclusions applied to both (a step
+    leaves when either label is a non-area), so both use the same pairs and cells; ratio of their ``rho_wp`` with a
+    paired proof bootstrap.  With a one-goal labeller (one goal per request) as the second, the ratio is the
+    calibrated order effect of ``calibration.run_one_goal``."""
+    c = pd.Series(np.asarray(cons, dtype=object))
+    o = pd.Series(np.asarray(other, dtype=object))
+    common = (c.notna() & o.notna()).to_numpy()
+    nonarea = (c.astype(str).isin(NON_AREAS) | o.astype(str).isin(NON_AREAS)).to_numpy()
+    rows = []
+    for key, rule, na, form in VARIANTS:
+        if form != "steps":
+            continue
+        drop = np.zeros(len(steps), bool)
+        if rule:
+            drop |= flags[rule]
+        if na:
+            drop |= nonarea
+        keep = common & ~drop
+        pc = C.Pairs(steps, np.where(keep, c.to_numpy(object), None), M)
+        po = C.Pairs(steps, np.where(keep, o.to_numpy(object), None), M)
+        assert pc.P == po.P and len(pc.lag) == len(po.lag)
+        W = proof_bootstrap(pc.P, n_boot, seed)
+        cell = pc.cells("all3")
+        rc_ = C.matched_ratio(pc.switch, pc.lag, cell, pc.proof, pc.P, W=W)
+        ro = C.matched_ratio(po.switch, po.lag, cell, po.proof, po.P, W=W)
+        pr = C.paired_ratio(rc_, ro, W)
+        rows.append({"labeller": name, "variant": key, "steps": int(keep.sum()), "proofs_2plus": int(pc.P),
+                     "rho_wp_consensus": rc_["ratio_wp"], "rho_wp_consensus_ci": rc_.get("ratio_wp_ci"),
+                     "rho_wp_other": ro["ratio_wp"], "rho_wp_other_ci": ro.get("ratio_wp_ci"),
+                     "consensus_over_other": pr["ratio"], "consensus_over_other_ci": pr["ci"]})
+        log(f"  paired {name:40s} {key:26s} consensus {rc_['ratio_wp']:.3f} other {ro['ratio_wp']:.3f} "
+            f"ratio {pr['ratio']:.3f} {np.round(pr['ci'], 3).tolist()}")
+    return rows
+
+
 # --------------------------------------------------------------------------- descriptive tables
 
 
@@ -232,7 +269,7 @@ def _ci(v, d=3):
     return f"[{v[0]:.{d}f}, {v[1]:.{d}f}]"
 
 
-def report(S: dict, rows: pd.DataFrame, tac: pd.DataFrame, mix: pd.DataFrame) -> str:
+def report(S: dict, rows: pd.DataFrame, tac: pd.DataFrame, mix: pd.DataFrame, Pd: pd.DataFrame | None = None) -> str:
     L = ["# Headline ratio and proof-level prevalence without routine tactics or the 03 / 06 / 68 areas", "",
          S["inputs"], "", "## Rules", "",
          f"- Routine tactics (main list, head tactic): {', '.join(sorted(ROUTINE))}.",
@@ -268,6 +305,18 @@ def report(S: dict, rows: pd.DataFrame, tac: pd.DataFrame, mix: pd.DataFrame) ->
                      f"**{_f(r.rho_wp)}** {_ci(r.rho_wp_ci)} | {_f(r.get('rho_wp_over_all'))} "
                      f"{_ci(r.get('rho_wp_over_all_ci'))} | {_f(r.has_switch)} {_ci(r.has_switch_ci)} | "
                      f"{_f(r.switch_rate)} {_ci(r.switch_rate_ci)} |")
+        L.append("")
+    if Pd is not None and len(Pd):
+        L += ["## Consensus against a one-goal labeller on the same steps", "",
+              "Steps labelled by both; a step leaves when either label is 03/06/68; same pairs and cells for both; "
+              "paired proof bootstrap. The ratio is the order effect beyond what a labeller reading one goal at a time "
+              "shows on the same pairs.", "",
+              "| labeller | variant | steps | proofs | consensus rho_wp | other rho_wp | consensus / other [95% CI] |",
+              "|---|---|---|---|---|---|---|"]
+        for _, r in Pd.iterrows():
+            L.append(f"| {r.labeller} | {r.variant} | {int(r.steps):,} | {int(r.proofs_2plus):,} | "
+                     f"{_f(r.rho_wp_consensus)} {_ci(r.rho_wp_consensus_ci)} | {_f(r.rho_wp_other)} "
+                     f"{_ci(r.rho_wp_other_ci)} | **{_f(r.consensus_over_other)}** {_ci(r.consensus_over_other_ci)} |")
         L.append("")
     L += ["## Most common head tactics (all pilot steps)", "",
           "| tactic | list | steps | share of steps | closing share | consensus-labelled | of which 03/06/68 |",
@@ -312,7 +361,8 @@ def figure(rows: pd.DataFrame, out: Path, fig_stem: str | None) -> None:
             ax.set_xlabel(xl)
         axes[0].set_yticks(range(len(variants)), variants)
         axes[0].invert_yaxis()
-        axes[1].legend(loc="lower right", frameon=False, fontsize=7)
+        h, l = axes[0].get_legend_handles_labels()
+        fig.legend(h, l, loc="outside lower center", ncol=3, frameon=False, fontsize=8)
         style.panel_labels(axes, xs=[-0.62, -0.08])
         style.save(fig, out / "routine_tactics")
         if fig_stem:
@@ -324,11 +374,15 @@ def figure(rows: pd.DataFrame, out: Path, fig_stem: str | None) -> None:
 # --------------------------------------------------------------------------- main
 
 
-def parse_extra(spec: str) -> tuple[str, str, str]:
-    """``name=path#suffix``: label rows of ``path`` whose judge ends with ``#suffix``."""
+def parse_extra(spec: str) -> tuple[str, str, str, str | None]:
+    """``name=path#suffix[@sample.json]``: label rows of ``path`` whose judge ends with ``#suffix``, kept to the
+    ``proof_ids`` of the run's ``sample.json`` when given."""
     name, rest = spec.split("=", 1)
     path, suf = rest.rsplit("#", 1)
-    return name.strip(), path, "#" + suf
+    sample = None
+    if "@" in suf:
+        suf, sample = suf.split("@", 1)
+    return name.strip(), path, "#" + suf, sample
 
 
 def git_sha() -> str:
@@ -355,14 +409,13 @@ def run(steps_path: str, labels_path: str, extra: list[str], out: str = OUT, fig
                  "Sonnet": st.sonnet.to_numpy(object)}
     extra_info = {}
     for spec in extra or []:
-        name, path, suf = parse_extra(spec)
+        name, path, suf, sample_path = parse_extra(spec)
         lab = read_table(path)
         lab = lab[(pd.to_numeric(lab.step) >= 0) & lab.judge.astype(str).str.endswith(suf)].copy()
         lab["proof_id"] = lab.proof_id.astype(str)
         lab["step"] = pd.to_numeric(lab.step).astype("int64")
         lab = lab.drop_duplicates(KEY)
-        allj = read_table(path)
-        sample = set(allj.loc[allj.judge.astype(str).str.endswith("#batched"), "proof_id"].astype(str))
+        sample = set(map(str, json.loads(Path(sample_path).read_text())["proof_ids"])) if sample_path else set()
         if sample:   # keep the run's proof sample (one-goal files also hold single expert-check steps of other proofs)
             lab = lab[lab.proof_id.isin(sample)]
         lab["area"] = lab.msc.map(norm_code)
@@ -379,6 +432,11 @@ def run(steps_path: str, labels_path: str, extra: list[str], out: str = OUT, fig
     for name, lab in labellers.items():
         rows += run_labeller(name, st, lab, M, flags, n_boot, seed, log=log)
     R = pd.DataFrame(rows)
+    paired = []
+    for name in [n for n in labellers if "one goal" in n]:
+        paired += paired_vs_consensus(name, st, labellers["Claude consensus"], labellers[name], M, flags, n_boot,
+                                      seed, log=log)
+    Pd = pd.DataFrame(paired)
     tac = tactic_table(st, flags, labellers["Claude consensus"])
     mix = routine_steps_table(flags, labellers["Claude consensus"])
     S = {"seed": seed, "n_boot": n_boot, "git": git_sha(), "extra": extra_info, "notes": notes or [],
@@ -392,7 +450,8 @@ def run(steps_path: str, labels_path: str, extra: list[str], out: str = OUT, fig
                     + f". {len(st):,} steps of {st.proof_id.nunique():,} pilot proofs. Pairs up to 10 labelled "
                       f"positions apart; adjacent = lag 1, far = lag 3-10. {n_boot} proof bootstrap resamples, "
                       f"seed {seed}." + (" " + " ".join(notes) if notes else "")),
-         "rows": json.loads(R.to_json(orient="records"))}
+         "rows": json.loads(R.to_json(orient="records")),
+         "paired_vs_consensus": json.loads(Pd.to_json(orient="records")) if len(Pd) else []}
     S["seconds"] = round(time.time() - t0)
     (out_p / "summary.json").write_text(json.dumps(S, indent=1, default=float))
     flat = R.copy()
@@ -403,7 +462,11 @@ def run(steps_path: str, labels_path: str, extra: list[str], out: str = OUT, fig
     flat.to_csv(out_p / "variants.csv", index=False)
     tac.to_csv(out_p / "tactics.csv", index=False)
     mix.to_csv(out_p / "routine_steps.csv", index=False)
-    text = report(S, R, tac, mix)
+    if len(Pd):
+        Pd.assign(**{k + "_lo": Pd[k].map(lambda v: v[0]) for k in Pd.columns if k.endswith("_ci")},
+                  **{k + "_hi": Pd[k].map(lambda v: v[1]) for k in Pd.columns if k.endswith("_ci")}
+                  ).drop(columns=[k for k in Pd.columns if k.endswith("_ci")]).to_csv(out_p / "paired.csv", index=False)
+    text = report(S, R, tac, mix, Pd)
     (out_p / "REPORT.md").write_text(text)
     try:
         figure(R, out_p, fig)

@@ -39,16 +39,18 @@ jobs:
           git fetch --depth 1 origin one-goal-labels:refs/remotes/origin/one-goal-labels one-goal-bare-labels:refs/remotes/origin/one-goal-bare-labels
           git show origin/one-goal-labels:results/one_goal/stepfun-ai_step-5-preview/labels.parquet > /tmp/step/og.parquet
           git show origin/one-goal-bare-labels:results/one_goal/stepfun-ai_step-5-preview_goal/labels.parquet > /tmp/step/bare.parquet
+          git show origin/one-goal-labels:results/one_goal/stepfun-ai_step-5-preview/sample.json > /tmp/step/og_sample.json
+          git show origin/one-goal-bare-labels:results/one_goal/stepfun-ai_step-5-preview_goal/sample.json > /tmp/step/bare_sample.json
           echo "OG_SHA=$(git rev-parse origin/one-goal-labels)" >> "$GITHUB_ENV"
           echo "BARE_SHA=$(git rev-parse origin/one-goal-bare-labels)" >> "$GITHUB_ENV"
           ls -la /tmp/step
       - name: Run
         run: |
           python -m markov_lean.routine_tactics \
-            --extra "Step batched, sample A=/tmp/step/og.parquet#batched" \
-            --extra "Step one goal, sample A=/tmp/step/og.parquet#one_goal" \
-            --extra "Step batched, sample B=/tmp/step/bare.parquet#batched" \
-            --extra "Step one goal names hidden, sample B (partial)=/tmp/step/bare.parquet#one_goal_bare" \
+            --extra "Step batched, sample A=/tmp/step/og.parquet#batched@/tmp/step/og_sample.json" \
+            --extra "Step one goal, sample A=/tmp/step/og.parquet#one_goal@/tmp/step/og_sample.json" \
+            --extra "Step batched, sample B=/tmp/step/bare.parquet#batched@/tmp/step/bare_sample.json" \
+            --extra "Step one goal names hidden, sample B (partial)=/tmp/step/bare.parquet#one_goal_bare@/tmp/step/bare_sample.json" \
             --note "Step label branches: one-goal-labels ${OG_SHA}, one-goal-bare-labels ${BARE_SHA} (names-hidden run still in progress)." \
             2>&1 | tee routine_tactics.log
           cp routine_tactics.log results/robustness/routine_tactics/run.log
