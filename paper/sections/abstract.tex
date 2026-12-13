@@ -1,8 +1,9 @@
 % Every number is a macro or from results/robustness (Dec 8). ICML asks for one paragraph of 4 to 6 sentences.
 % DRAFT: abstract cut to the question, the design and the two primary estimands, each with its caveat.
+% DRAFT (clarity pass): first sentence split in two; it ran to 50 words.
 Lean is a proof assistant in which a proof is a sequence of tactics, commands
 that each turn the current goal, the proposition still to be proved, into
-new goals; we ask whether a proof moves between areas of mathematics, taking
+new goals. We ask whether a proof moves between areas of mathematics, taking
 a goal's area to be its top-level class in the Mathematics Subject
 Classification (MSC 2020).
 % DRAFT: judges and their checks in one sentence; the expert comparison with 0.109 removed.
@@ -19,10 +20,12 @@ Our primary order statistic, the within-proof matched ratio, compares adjacent s
 steps further apart in the same proof: adjacent steps switch at \resCoherenceWP{}
 [\resCoherenceWPLo, \resCoherenceWPHi] times the far rate, mostly where the next step keeps working on the same goal.
 % DRAFT: the answer to "is the movement ordered?" is maybe: not yet separable from persistent judge errors (App. order_sim).
-Whether the movement is ordered is a maybe: labellers without proof context barely show this effect, but judge
+% DRAFT (clarity pass): 'labellers without proof context' named as what they are.
+Whether the movement is ordered is a maybe: classifiers that see one goal at a time barely show this effect, but judge
 errors repeated over a few neighbouring steps, on a few percent of steps, would produce it with no order in the
 proofs, and our labels, made with the whole proof in view, cannot yet tell the two apart.
 % DRAFT: like-for-like prover numbers (tool on judged against self-labelled past steps).
-For provers, a next-area tool ranks the destination of a switch among its top three for 87\% of
+% DRAFT (clarity pass): 'next-area tool' was not defined in the abstract.
+For provers, a tool that predicts the next area ranks the destination of a switch among its top three for 87\% of
 switches when past steps carry judge labels but 50\% when it labels them itself, and filtering the retrieval
 of lemmas to the step's area loses 4.6 points of recall@10, the share of cited lemmas ranked in the top ten.

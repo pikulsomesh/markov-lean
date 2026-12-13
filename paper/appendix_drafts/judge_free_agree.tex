@@ -1,0 +1,117 @@
+% DRAFT for the authors' wording. Numbers come from results/robustness/judge_free_agree/
+% (REPORT.md, summary.json, headline.csv, area_pairs.csv, random_drop.csv), made by
+%   python -m markov_lean.judge_free_agree --figures paper/figures
+% from existing labels only (no API call). Sentences marked "(speculative)" are readings of the
+% numbers, not tested claims.
+\subsection{The headline on the switches the constant labeller also sees}
+\label{app:judge-free-agree}
+
+The constant labeller above reads one goal at a time and uses no language model. Here we keep only the
+judge switches that it also sees and recompute the two primary estimands: the prevalence, the share of
+proofs whose labels change area at least once, and the within-proof matched ratio, the rate at which
+adjacent labelled steps switch area divided by the rate for pairs 3 to 10 labelled steps apart in the
+same proof and the same goal-similarity cell.
+
+\paragraph{Terms.}
+A \emph{consensus} step is one where Claude Haiku~5.5 and Claude Sonnet~5.5 give the same two-digit
+Mathematics Subject Classification (MSC 2020) code. A \emph{move} joins two consecutive consensus steps
+of one proof; a \emph{switch} is a move between two codes and a \emph{stay} a move within one. A switch
+is \emph{checkable} when the constant labeller labels both of its steps. It is \emph{confirmed} when it
+is checkable and the two constant labels differ, \emph{confirmed with the same codes} when the constant
+labels also equal the consensus codes at both steps, and \emph{unconfirmed} when it is checkable and the
+two constant labels are equal. The \emph{triangulated label} keeps a step's area only where the consensus
+and the constant label agree. Intervals are 95\% bootstrap intervals over proofs (2{,}000 resamples, the
+same resamples as the headline) unless marked Wilson.
+
+\paragraph{How often the constant labeller sees a judge switch.}
+Of 9{,}069 switches, 8{,}742 (96\%) are checkable. The constant labeller also switches at 10.6\% [9.8,
+11.6] of them, and with the same pair of codes at 2.4\% [2.0, 2.8]. At judge stays it switches at 3.9\%
+[3.7, 4.2], so it is 2.7 [2.5, 3.0] times as likely to switch where the judges do. Placing each proof's
+judge switches on its checkable moves at random would give 7.8\% [7.2, 8.4], so the confirmed share is
+1.37 [1.31, 1.43] times what each proof's own constant switching gives by chance. The constant labeller
+switches rarely in general (0.054 switches per move against 0.115 for the consensus) because the
+hypotheses of consecutive goals, and the definitions they mention, mostly carry over. Reading the target
+only (the proposition after $\vdash$) removes that inertia: this variant labels both steps of 52\% of
+switches and confirms 28.1\% [26.5, 29.7] of those, 3.1 [2.9, 3.3] times its rate at stays.
+Confirmation varies by area pair: 19.5\% of the 215 checkable switches between real functions (26) and
+functions of a complex variable (30), 13.8\% of 887 between real functions and measure and integration
+(28), 4.0\% of 323 between real functions and functional analysis (46), and none of 117 between
+combinatorics (05) and real functions (Wilson intervals in the code release).
+
+\paragraph{The two estimands on confirmed switches.}
+Table~\ref{tab:judge-free-agree} gives the estimands when a switch counts only where it is confirmed.
+The prevalence falls from 35.9\% to 7.0\% [6.5, 7.6] of the 7{,}781 proofs (10.4\% [9.8, 11.1] with the
+target-only variant), and to 2.0\% [1.6, 2.3] when the codes must match. The order effect per switch
+does not fall. Because the matched ratio sums adjacent switches and their matched far expectation, it
+splits exactly over the kinds of switch. Confirmed switches are 12.4\% [11.2, 13.7] of adjacent
+switches and carry 14.8\% [6.2, 24.0] of the order deficit, the matched expectation minus the observed
+adjacent switches. Their own ratio is 0.88 [0.81, 0.95], 0.98 [0.91, 1.06] times the ratio of all
+switches on the same resamples; unconfirmed switches give 0.90 [0.87, 0.92]. With the target-only
+variant the confirmed ratio is 0.88 [0.83, 0.94], 1.02 [0.97, 1.08] times all switches. Within the
+precision of these data, the matched ratio does not depend on whether the constant labeller sees the
+switch.
+
+\paragraph{Triangulated label.}
+The triangulated label keeps 60.4\% of consensus steps, and 5{,}567 proofs keep two or more. Its
+prevalence is 5.3\% [4.8, 5.9] of those proofs and its matched ratio 1.02 [0.94, 1.11]. Two references
+frame this. Keeping the same number of consensus steps per proof at random gives a prevalence of 32.4\%
+and a ratio of 0.94 (0.92 to 0.96 over 20 random draws), so thinning alone moves the ratio part of the
+way to 1. The constant labels alone give 0.975 [0.940, 1.013]. The triangulated filter keeps the steps
+on which the judges' code is the code of the definitions the goal mentions, so its sequence inherits the
+constant labeller's persistence; its interval covers both references and the ratio of all switches does
+not lie inside it (speculative: the filter removes the steps whose labels depend on more than the
+definitions in view).
+
+\paragraph{Sensitivity.}
+Keeping the constant label only where at least three quarters of a goal's definitions vote for one area
+leaves 18\% of switches checkable, and the labeller then switches at 1.2\% [0.5, 2.1] of them; this
+variant labels too few switching steps to say anything about order.
+
+\paragraph{Reading.}
+A floor on the prevalence that no language model sets is 7\% to 10\% of proofs, depending on how the
+constant labeller reads the goal; most judge switches are not a change in which definitions the goal
+mentions, and Appendix~\ref{app:goal-constants} describes the largest case, real analysis written through the definitions of topology,
+measure theory and normed spaces (speculative). The matched ratio is about the same on switches the constant labeller confirms as on
+those it does not, so the order effect is not carried by switches only the judges see. It is also not
+established by the confirmed switches alone: they are an eighth of all switches, and their interval
+reaches 0.95.
+
+\begin{table}[t]
+  \centering
+  \caption{The primary estimands when a switch counts only where the constant labeller, which uses no
+  language model, also sees it. Consensus labels are the areas both judges give a step. Prevalence: proofs
+  with at least one switch. Shuffle ratio: switch rate over its within-proof shuffle expectation (not
+  defined for confirmed switches, which are not a label sequence). The within-proof matched ratio
+  compares adjacent steps with steps 3 to 10 apart in the same proof at the same goal similarity (all
+  three similarity measures). The random-drop row keeps as many consensus
+  steps per proof as the triangulated label and shows the mean and the range over 20 draws. 95\%
+  bootstrap intervals over proofs.}
+  \label{tab:judge-free-agree}
+  \small
+  \begin{tabular}{lrlll}
+    \toprule
+    switches counted & proofs & prevalence (\%) & shuffle ratio & matched ratio \\
+    \midrule
+    consensus, every switch & 7{,}781 & 35.9 [34.9, 37.0] & 0.71 [0.70, 0.72] & 0.90 [0.87, 0.92] \\
+    confirmed, any codes & 7{,}781 & 7.0 [6.5, 7.6] & -- & 0.88 [0.81, 0.95] \\
+    confirmed, same codes & 7{,}781 & 2.0 [1.6, 2.3] & -- & 0.81 [0.68, 0.97] \\
+    confirmed, target only, any codes & 7{,}781 & 10.4 [9.8, 11.1] & -- & 0.88 [0.83, 0.94] \\
+    triangulated label & 5{,}567 & 5.3 [4.8, 5.9] & 0.72 [0.68, 0.75] & 1.02 [0.94, 1.11] \\
+    random-drop reference & 5{,}567 & 32.4 (32.2--32.8) & 0.84 (0.83--0.85) & 0.94 (0.92--0.96) \\
+    constant labels alone & 7{,}312 & 22.1 [21.2, 23.1] & 0.61 [0.59, 0.62] & 0.98 [0.94, 1.01] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/judge_free_agree.pdf}
+  \caption{Switches the constant labeller also sees. \textbf{A}: share of moves at which the constant
+  labeller switches, at judge switches, by chance within the same proof, and at judge stays, reading the
+  whole goal or only the target, the statement after $\vdash$. \textbf{B}: the within-proof matched ratio,
+  which compares adjacent steps with steps 3 to 10 apart in the same proof at the same goal similarity, by
+  kind of judge switch and for
+  the triangulated label and its references; dashed line at 1. 95\% bootstrap intervals over proofs; the
+  random-drop row shows the range over 20 draws.}
+  \label{fig:judge-free-agree}
+\end{figure}

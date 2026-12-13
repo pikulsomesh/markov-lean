@@ -28,8 +28,9 @@ when two consecutive labelled steps have different areas
 (Figure~\ref{fig:area-moves}A), and we ask whether
 steps in one area come in runs. Shuffling each proof's areas is the wrong
 comparison, because consecutive goals share most of their text and any
+% DRAFT (clarity pass): symbol attached to its name at first mention in the text (it was defined only in Figure 1).
 labeller that reads one goal at a time also produces runs. Our main statistic,
-the within-proof matched ratio, therefore compares adjacent steps with steps
+the within-proof matched ratio $\rho_{\mathrm{wp}}$, therefore compares adjacent steps with steps
 further apart in the same proof whose goals are equally similar
 % DRAFT (Dec 9): pointer to the new overview figure, for the author's wording.
 (Figure~\ref{fig:overview}).
@@ -83,26 +84,28 @@ further apart in the same proof whose goals are equally similar
 \end{figure*}
 
 % DRAFT: primary estimands declared; everything else is a sensitivity analysis; the "no" outcome stated.
-We fix one primary estimand for each half of the question and treat the rest as sensitivity analyses: the share
+% DRAFT (clarity pass): 'We fix ... would have answered no' read as a pre-set test; reworded as a summary choice, the 'answered no' sentence cut (analysis paper, no pass/fail framing).
+We summarize each half of the question with one quantity and report the others as sensitivity analyses: the share
 of Mathlib proofs of 8 or more tactics, each weighted equally, whose labels, kept where both judges agree, change
 area at least once
 (the prevalence), and $\rho_{\mathrm{wp}}$ with all three similarity measures of
-Section~\ref{sec:coherence-def}, which weights pairs of steps. A prevalence near zero under every label rule, or
-$\rho_{\mathrm{wp}}$ near 1, would have answered no.
+Section~\ref{sec:coherence-def}, which weights pairs of steps.
 % DRAFT: prevalence given as a range; the order effect stated with its size and the open context question.
 The prevalence is \resSwitchJudgeHas\% [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] but runs from 1.8\% to 62\%
 with the label rule and proof length, so we report it as a range. $\rho_{\mathrm{wp}}$ is \resCoherenceWP{}
-[\resCoherenceWPLo, \resCoherenceWPHi], an order effect of 5 to 10\% by simulation if judge errors are independent,
+% DRAFT (clarity pass): 'an order effect of 5 to 10%' said what the 5 to 10% is a share of.
+[\resCoherenceWPLo, \resCoherenceWPHi], 5 to 10\% fewer adjacent switches by simulation if judge errors are independent,
 % DRAFT: where the effect sits (App. goal_focus) and the persistent-error answer (App. order_sim).
-found mostly where the next step keeps working on the same goal. Judge errors that repeat one wrong area over a
-few neighbouring steps, on a few percent of steps, would produce it with no order in the proofs, so our answer to
-whether the movement is ordered is maybe: we cannot yet separate it from the judges reading the whole proof and
-the persistence of their errors.
+% DRAFT (clarity pass): answer first; the last clause repeated the next paragraph ('What could make this wrong'). Saves a line.
+found mostly where the next step keeps working on the same goal. Our answer to whether the movement is ordered
+is maybe: judge errors that repeat one wrong area over a few neighbouring steps, on a few percent of steps, would
+produce it with no order in the proofs.
 % DRAFT: "home area" claim reframed; a hidden home fits no better than heterogeneity-aware chains.
 Each proof keeps a dominant area, which a first-order area chain cannot reproduce
 but a shuffle of the proof's own steps nearly can (Figure~\ref{fig:area-moves}D).
 % DRAFT: next-area claim tied to judge labels of past steps.
-The next area is predictable from judge labels of past steps, much less so from a classifier's, and the lemmas a
+% DRAFT (clarity pass): 'a classifier's' named: it is the goal-only classifier of Section 3.3.
+The next area is predictable from judge labels of past steps, much less so from a goal-only classifier's labels, and the lemmas a
 step cites (its premises) come from several areas, so limiting premise retrieval to the step's area loses recall.
 % DRAFT: "as much as or more than" changed to "comparable to".
 Research formalizations keep their areas in runs to a degree comparable to Mathlib.
@@ -121,14 +124,14 @@ too small to rule this out (Section~\ref{sec:switches}). The gold set checks sta
   \item Step-level MSC 2020 labels for \resNumProofs{} traced Mathlib
   proofs from two LLM judges, checked on a gold set built only from benchmark metadata
   \citep{zheng2022minif2f,tsoukalas2024putnambench}, against judges of other
-  model families (three of the five we ran pass our inclusion check) and by a first expert check, which show
+% DRAFT (clarity pass): pass/fail wording removed; 'expert check' says whose labels.
+  model families (three of the five we ran agree closely enough to use) and by one expert's labels, which show
   that single switches replicate poorly.
   % DRAFT: M2 removed from the contributions; the order effect stated as small.
-  \item A within-proof, goal-matched switch ratio $\rho_{\mathrm{wp}}$, checked against classifiers that label
-  each goal on its own and by simulation, which shows that the order beyond goal content is small, sits in moves
-  % DRAFT: contribution states what the order effect is not yet separated from.
-  that keep one goal and is not yet separable from persistent judge errors, and a description of detours,
-  lasting moves and a dominant area per proof.
+% DRAFT (clarity pass): one 60-word sentence split in two; 'classifiers that label each goal on its own' given their one name.
+  \item A within-proof, goal-matched switch ratio $\rho_{\mathrm{wp}}$, checked against goal-only classifiers and
+  by simulation: the order beyond goal content is small, sits in moves that keep one goal and is not yet separable
+  from persistent judge errors. A description of detours, lasting moves and a dominant area per proof.
   % DRAFT: provers bullet gives like-for-like numbers.
   \item For provers, like-for-like next-area prediction (87\% top-3 with judge labels of past
   steps, 50\% without) and premise-retrieval tests of area filters and move bonuses.
