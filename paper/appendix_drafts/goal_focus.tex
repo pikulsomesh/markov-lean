@@ -48,21 +48,25 @@ switch rate of adjacent steps with that of far steps (3 to 10 labelled steps apa
 goal-similarity cell, here with all three similarity measures matched; below 1, neighbours switch less than goal
 similarity predicts. It is 0.761 [0.720, 0.804] for same-goal moves and 0.968 [0.944, 0.994] for focus changes
 (0.897 over all moves). Dividing by the ratio of a goal-only classifier on the same pairs (a linear classifier
-that sees one goal state at a time) gives a calibrated ratio of 0.840 [0.773, 0.912] for same-goal moves and
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+that sees one goal state at a time) gives a classifier-adjusted ratio of 0.840 [0.773, 0.912] for same-goal moves and
 0.986 [0.945, 1.026] for focus changes, whose interval includes 1. Within focus changes, closed goals show no
-order effect (calibrated 1.022 [0.975, 1.067]), while splits keep one (0.823 [0.733, 0.923]), as expected of a
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+order effect (classifier-adjusted 1.022 [0.975, 1.067]), while splits keep one (0.823 [0.733, 0.923]), as expected of a
 move to a goal that the previous step has just produced. Switches at focus changes are also less often detours,
 switches after which the proof later returns to the area it left: 52.9\% [51.6, 54.2] against 67.3\% [65.9,
 68.6] within one goal (59.6\% over all switches).
 
 \paragraph{Sensitivity.} Restricted to moves between consecutive tactic steps (72{,}128 moves), focus changes
-are 34.6\% of moves and carry 47.7\% [46.3, 49.1] of switches (switch rate 0.110 against 0.063); the calibrated
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+are 34.6\% of moves and carry 47.7\% [46.3, 49.1] of switches (switch rate 0.110 against 0.063); the classifier-adjusted
 ratio is 0.736 [0.665, 0.812] within one goal and 0.953 [0.903, 1.005] at focus changes.
 
 \paragraph{Reading.} About half of the area switches in the headline happen where the proof turns to a different
 goal, most often after closing one, and there the switch rate of neighbours is what goal content predicts. The
 coherence beyond goal content measured in Appendix~\ref{app:confound} comes from moves that keep transforming one
-goal, where it is larger than the headline suggests (16\% fewer switches than the goal-only calibration predicts,
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+goal, where it is larger than the headline suggests (16\% fewer switches than the goal-only classifier predicts,
 against 6\% over all moves). The classification depends on what LeanDojo traces: a \texttt{have} whose proof is
 written inline is one step, so its side proof is invisible and the move counts as same-goal.
 
@@ -74,14 +78,16 @@ written inline is one step, so its side proof is invisible and the move counts a
   by kind: share of moves, switch rate, share of all switches, detour share (switches after which the proof returns
   to the area it left), the within-proof matched ratio $\rho_{\mathrm{wp}}$ (adjacent steps against far steps of
   the same proof at matched goal similarity, all three measures; below 1 means neighbours switch less) and the
-  calibrated ratio ($\rho_{\mathrm{wp}}$ over that of a classifier that labels each goal on its own, on the same
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+  classifier-adjusted ratio ($\rho_{\mathrm{wp}}$ over that of a classifier that labels each goal on its own, on the same
   pairs). 95\% bootstrap intervals over
   7{,}781 proofs.}
   \label{tab:goal-focus}
   \setlength{\tabcolsep}{3pt}
   \begin{tabular}{lrrrrrr}
     \toprule
-    Kind & Moves & Switch rate & Switches & Detours & $\rho_{\mathrm{wp}}$ & Calibrated \\
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+    Kind & Moves & Switch rate & Switches & Detours & $\rho_{\mathrm{wp}}$ & Adjusted \\
     \midrule
     All moves & 100\% & 0.109 & 100\% & 59.6\% & 0.897 [0.874, 0.919] & 0.937 [0.899, 0.976] \\
     Same goal & 61.2\% & 0.083 & 46.7\% & 67.3\% & 0.761 [0.720, 0.804] & 0.840 [0.773, 0.912] \\

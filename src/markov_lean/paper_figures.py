@@ -515,10 +515,10 @@ def fig_area_matrix(labels: pd.DataFrame, min_steps: int = 300):
 
 
 # ------------------------------------------------------------------------------------------------ coherence
-COHERENCE_CHAIN = [  # panel B: from the raw ratio to the calibrated one, then labellers without proof context
-    ("Raw to calibrated", "Raw: against the shuffle", "raw", "baseline"),
-    ("Raw to calibrated", "Matched, all 3 measures", "matched:consensus@all3", "result"),
-    ("Raw to calibrated", "Calibrated by classifier", "calibrated:judge/classifier@all3", "result"),
+COHERENCE_CHAIN = [  # panel B: from the raw ratio to the classifier-adjusted one, then labellers without proof context
+    ("Raw to adjusted", "Raw: against the shuffle", "raw", "baseline"),
+    ("Raw to adjusted", "Matched, all 3 measures", "matched:consensus@all3", "result"),
+    ("Raw to adjusted", "Classifier-adjusted", "calibrated:judge/classifier@all3", "result"),
     ("No proof context", "Goal-only classifier", "matched:control:classifier@all3", "control"),
     ("No proof context", "Own tactic", "matched:control:tactic@all3", "control"),
     ("No proof context", "Premise folders", "matched:premise_leandojo@all3", "control"),

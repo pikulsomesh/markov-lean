@@ -33,7 +33,8 @@ has mean 1.000 [0.977, 1.024] and no permutation reaches the observed value
 (Figure~\ref{fig:coherence}B). Matching covers 45--47\% of adjacent pairs, the
 ones with an equally similar far pair in their own proof.
 
-\paragraph{Calibration against goal-only labellers.}
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+\paragraph{Comparison with goal-only labellers.}
 % DRAFT: classifier accuracy corrected to 75% (0.746); effect size stated per reference labeller; tactic value with all three measures (0.990 [0.984, 0.997], results/review3/confound/REPORT.md) tied to Figure 3B.
 Two labellers that see one goal at a time show how far matching itself leaves
 a residue. A linear classifier trained on single goals to predict the judges'
@@ -41,7 +42,8 @@ area (cross-fitted by file, accuracy 75\%) gives a within-proof ratio of 0.96
 [0.93, 0.99] with all three measures matched (0.98 [0.95, 1.01] in cosine
 cells), and the true head tactic, a goal-local label, gives 0.98
 [0.98, 0.99] in cosine cells (0.99 [0.98, 1.00] with all three measures, the
-value in Figure~\ref{fig:coherence}B). Pooled matching is not calibrated: the classifier gives 1.09
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+value in Figure~\ref{fig:coherence}B). Pooled matching does not return 1 for a goal-only labeller: the classifier gives 1.09
 under it. Dividing the judges' ratio by the classifier's on the same pairs
 gives 0.94 [0.90, 0.98] with all three measures matched (0.84 in cosine
 cells); dividing by the tactic's gives 0.91 [0.88, 0.93]. We read this as the
@@ -132,7 +134,8 @@ ratio by $-0.08$ to $-0.31$. Read back through these curves, the judges'
 full-state labeller). Dividing by the classifier's ratio (0.96) is right
 for the full-state labeller ($-0.003$) and overcorrects by about 0.03 for
 the other two. The order effect beyond goal content is therefore between 5
-and 10\% fewer switches, bracketed by the raw and the calibrated ratio.
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+and 10\% fewer switches, bracketed by the raw and the classifier-adjusted ratio.
 
 \begin{figure*}[t]\centering
 \IfFileExists{figures/confound_calibration.pdf}%

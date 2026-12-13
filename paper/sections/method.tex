@@ -108,7 +108,8 @@ The cells use TF-IDF features, which can miss content a labeller reads. We
 therefore also compute $\rho_{\mathrm{wp}}$ for labellers that see one goal
 and nothing else: a linear classifier on TF-IDF over Lean identifiers,
 trained on the judges' labels and cross-fitted over Mathlib files, and the
-same classifier trained to predict the next tactic. The calibrated ratio
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+same classifier trained to predict the next tactic. The classifier-adjusted ratio
 divides the judges' $\rho_{\mathrm{wp}}$ by the goal-only classifier's on the
 same pairs, with a paired bootstrap over proofs. It is 1 if the judges order
 their labels no more than a labeller without context does. Table~\ref{tab:estimands} in Appendix~\ref{app:repro} lists these quantities with their units and nulls.

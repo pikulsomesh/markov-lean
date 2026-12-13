@@ -75,7 +75,8 @@ weights pairs, not proofs. The goal-only classifier gives 0.96
 % DRAFT: the 0.99 row is each step's own tactic name (control:tactic@all3, results/review3/confound), not a classifier.
 [0.93, 0.99] on the same pairs and each step's own tactic name 0.99
 (Figure~\ref{fig:coherence}B), so
-calibrating against the classifier leaves \resCoherenceCal{}
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+dividing by the classifier's ratio leaves \resCoherenceCal{}
 % DRAFT: cosine-cell calibrated ratio reported beside the headline.
 [\resCoherenceCalLo, \resCoherenceCalHi], and 0.84 with cosine cells.
 % DRAFT: per-judge values name their cells; folder claim kept to point estimates, no permutation p-values.
@@ -88,9 +89,11 @@ the goal changes most: for the fifth of adjacent moves whose targets share
 least ($\mathrm{Jaccard}<0.25$) the ratio is 0.94 [0.92, 0.97]
 (Figure~\ref{fig:coherence}A).
 % DRAFT: where the coherence comes from (results/robustness/goal_focus, App. goal_focus).
-It sits in moves where the next step keeps working on the goal the last one produced (calibrated 0.84 [0.77,
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+It sits in moves where the next step keeps working on the goal the last one produced (classifier-adjusted 0.84 [0.77,
 0.91]); the 39\% of moves where the proof turns to another goal, mostly after closing one, carry 53\% of switches
-and show no order effect beyond goal content (calibrated 0.99 [0.95, 1.03]; Appendix~\ref{app:goal_focus}).
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+and show no order effect beyond goal content (classifier-adjusted 0.99 [0.95, 1.03]; Appendix~\ref{app:goal_focus}).
 % DRAFT: simulation sentence states the order effect as 5 to 10% fewer adjacent switches.
 % DRAFT: simulation result conditioned on independent judge errors; file-resampling and specification-curve sentence cut for space (App. spec-curve).
 With judge errors independent across steps, a simulation with a known order effect maps the judges' 0.90 to a
@@ -127,7 +130,8 @@ proofs it gives $\rho_{\mathrm{wp}} = \resOGRhoAllOneGoal$ [\resOGRhoAllOneGoalL
   proof in the same similarity cell. This within-proof matched ratio
   $\rho_{\mathrm{wp}}$ compares adjacent steps with equally similar far steps. (B) From the raw ratio, to $\rho_{\mathrm{wp}}$ with
   cells on all three similarity measures, to $\rho_{\mathrm{wp}}$ divided by
-  that of a classifier that labels each goal on its own (calibrated); then
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+  that of a classifier that labels each goal on its own (classifier-adjusted); then
   $\rho_{\mathrm{wp}}$ for three labellers with no proof context: that
   % DRAFT: second no-context labeller is the step's true tactic name (control:tactic@all3), not a classifier.
   classifier, the name of each step's own tactic, and the

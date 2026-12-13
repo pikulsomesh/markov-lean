@@ -40,7 +40,8 @@
     Prevalence & proof: changes area at least once & none & label granularity, judge confidence, proof length \\
     Raw ratio $\rho$ & proof (Eq.~\ref{eq:shuffle-main}) & 1 & goal similarity of neighbours; label noise pulls it to 1 \\
     Matched ratio $\rho_{\mathrm{wp}}$ & step pair in a cell (Eq.~\ref{eq:within-proof}) & 1 & how finely content is matched \\
-    Calibrated ratio & judges' over goal-only $\rho_{\mathrm{wp}}$ & 1 & content that the cells miss \\
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+    Classifier-adjusted ratio & judges' over goal-only $\rho_{\mathrm{wp}}$ & 1 & content that the cells miss \\
     Premise ratio & $\rho$ or $\rho_{\mathrm{wp}}$ on premise areas & 1 & premise-label noise pulls it to 1 \\
     \bottomrule
   \end{tabular}
@@ -57,7 +58,8 @@ prover, and \texttt{configs/search\_eval\_cpu\_b64.yaml} and
 conditions. The proof sample, the clustering, the permutations and the
 bootstraps use fixed seeds. The model fit, the gold check and the search ran
 on a computer with 16 GB of memory and no GPU; the stability sweep, the
-non-reversible fits, the content-matched analysis and its calibration ran on
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+non-reversible fits, the content-matched analysis and its goal-only classifier ran on
 4-core cloud machines without a GPU. The Claude judges ran through the
 Anthropic Message Batches API, and the judges from other families through
 hosted inference endpoints. Every table, figure and number in the paper is
