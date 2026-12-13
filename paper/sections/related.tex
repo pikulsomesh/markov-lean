@@ -13,23 +13,12 @@ proof first, with a critic or with plain likelihood
 \citep{wu2024internlm25stepprover,xin2025bfsprover}. Whole-proof provers
 train with reinforcement learning and tree search \citep{xin2025deepseekproverv15},
 subgoal decomposition \citep{ren2025deepseekproverv2} or self-correction
-\citep{lin2026goedelproverv2}, and Seed-Prover and AlphaProof write proofs of olympiad problems
-\citep{chen2025seedprover,hubert2025alphaproof}.
-% DRAFT (related-work refresh): 2025--2026 provers and domain-level benchmarks.
-Aristotle reaches the same level \citep{achim2025aristotle}, and agents that
-split goals recursively or drive a general coding agent with Lean tools now
-help formalize research results \citep{varambally2026hilbert,liu2026numinaleanagent}.
+\citep{lin2026goedelproverv2}, and Seed-Prover, AlphaProof and Aristotle write proofs of olympiad problems
+\citep{chen2025seedprover,hubert2025alphaproof,achim2025aristotle}.
 miniCTX evaluates provers on theorems drawn from real projects, with their
-surrounding definitions \citep{hu2025minictx}. Recent benchmarks report
-results by domain: solve rates differ sharply across 13 domains in MathAdv
-\citep{yuan2026mathadv}, research-level algebra in FATE is almost unsolved
-\citep{jiang2026fate}, and provers lose about a quarter of their successes
-when Mathlib's definitions are rebuilt from scratch \citep{taylor2026taobench}.
-These benchmarks group whole problems by domain, and the provers themselves
-read the goal as text with no notion of area. Adding a knowledge graph of
-Mathlib to the prompt changes average solve rates by at most three points
-\citep{nabi2026structured}. We measure how the goals of one proof move
-through areas, and test whether that signal helps search.
+surrounding definitions \citep{hu2025minictx}. All of these systems read the
+goal as text and have no notion of area. We measure how the goals of one proof
+move through areas, and test whether that signal helps search.
 
 \paragraph{Premise selection.}
 Premise selection exploits the structure of a library directly, from DeepMath
@@ -37,12 +26,12 @@ and the HOL Light inference graphs \citep{irving2016deepmath,kaliszyk2015learnin
 to contrastive retrieval \citep{mikula2024magnushammer} and graph models of new
 definitions \citep{blaauwbroek2024graph2tac}. For Lean, retrievers rank
 Mathlib premises by statement features or by learned embeddings of the goal
-\citep{piotrowski2023premise,yang2023leandojo}, and recent ones select
-premises for a hammer, a tool that passes the goal and the chosen premises to
-automated provers, or retrieve from the whole library
-\citep{zhu2026leanhammer,gao2026leansearchv2}.
+\citep{piotrowski2023premise,yang2023leandojo,zhu2026leanhammer}.
 % DRAFT: area-filter result cut here; it is in Section 4.4.
-These retrievers do not condition on a goal's area.
+% DRAFT (related-work refresh): closest test of structured context.
+These retrievers do not condition on a goal's area, and adding a knowledge
+graph of Mathlib to a prover's prompt changes average solve rates by at most
+three points \citep{nabi2026structured}.
 
 \paragraph{Mining and mapping mathematics.}
 Other work measures libraries without proving anything: dependencies and proof
@@ -56,13 +45,11 @@ LLMs, assign MSC codes to papers \citep{schubotz2020automsc,ion2024llmmsc}.
 We found area labels on formal mathematics only for whole problems or
 libraries: MSC-180 picks
 benchmark problems by MSC branch \citep{li2025msc180}, FormalMATH sorts its
-problems into domains with an LLM \citep{yu2025formalmath}, and Lean Census
+problems into domains with an LLM \citep{yu2025formalmath}, MathAdv and FATE
+report solve rates by domain \citep{yuan2026mathadv,jiang2026fate}, and Lean Census
 compares AI-written Lean libraries with Mathlib's top-level areas
-\citep{asher2026census}.
-% DRAFT (related-work refresh): proof-theoretic AI vs human comparison.
-A proof-theoretic study finds that AI-written Lean proofs compress far less
-than Mathlib's \citep{aryal2026proofdata}. These works label, connect or
-measure whole statements, problems, libraries and proofs. We label every step of a proof and study the order of
+\citep{asher2026census}. These works label or connect whole statements,
+problems and libraries. We label every step of a proof and study the order of
 the labels.
 
 \paragraph{Runs, segmentation and local coherence.}
@@ -86,19 +73,11 @@ LLMs now annotate text at scale \citep{gilardi2023chatgpt,ziems2024can}, and
 their known failures as judges include position bias, preference for their
 own outputs, and agreement with humans that varies by task
 \citep{zheng2023judging,wang2024large,panickssery2024llm,bavaresco2025llms}.
-% DRAFT (related-work refresh): judges on mathematics.
-On university-level proofs, LLM graders are lenient and their agreement with
-experts drops in some areas, such as graph theory \citep{gonzalez2026qedbench}.
 % DRAFT: other-family judges no longer counted here (five run, three kept, Section 3).
 Panels of judges from several model families reduce one family's bias
 \citep{verga2024replacing}, which motivates our checks with judges from other
 families (Section~\ref{sec:method}), and we report chance-corrected agreement
-\citep{cohen1960coefficient,fleiss1971measuring}.
-% DRAFT (related-work refresh): states the one-expert limit.
-The alternative annotator test decides whether an LLM can replace human
-annotators by comparing it with each of several of them
-\citep{calderon2025alternative}; our expert sample has one annotator, so this
-test does not apply. Prediction-powered
+\citep{cohen1960coefficient,fleiss1971measuring}. Prediction-powered
 inference and design-based supervised learning turn model labels plus a small
 gold sample into valid intervals for population quantities
 \citep{angelopoulos2023prediction,egami2023using}. They need gold labels drawn

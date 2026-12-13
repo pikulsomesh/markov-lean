@@ -18,13 +18,17 @@ competition problems \citep{xin2024deepseekprover,lin2025goedelprover}, write
 long informal reasoning before the proof \citep{wang2025kiminaprover}, or learn
 from their own attempts \citep{chen2025seedprover15}. LeanAgent orders
 theorems by difficulty for lifelong learning across repositories
-\citep{kumarappan2025leanagent}. \citet{li2024survey}
+\citep{kumarappan2025leanagent}, and agents that split goals recursively or
+drive a general coding agent with Lean tools now help formalize research
+results \citep{varambally2026hilbert,liu2026numinaleanagent}. \citet{li2024survey}
 survey the field.
 % DRAFT (related-work refresh): 2025--2026 benchmarks.
 Recent benchmarks probe single areas, such as combinatorics
 \citep{liu2025combibench} and compositional inequalities
 \citep{zhao2025ineqcomp}, or take open goals from real Lean projects
-\citep{letson2026sorrydb}, and an audit of five Lean benchmarks finds defects
+\citep{letson2026sorrydb}; provers lose about a quarter of their successes
+when Mathlib's definitions are rebuilt from scratch \citep{taylor2026taobench},
+and an audit of five Lean benchmarks finds defects
 that move reported solve rates \citep{ammanamanchi2026faults}. These works
 report solve rates; none labels the area of a step.
 
@@ -37,7 +41,8 @@ training \citep{wang2025treepremise} or by contrastively trained embeddings of
 proof states \citep{tao2025premiseretrieval}. CoqGym collects tactic-level data
 from 123 Coq projects \citep{yang2019learning}.
 % DRAFT (related-work refresh): Lean search tools and step-level signals.
-Lean Finder tunes semantic search to what Mathlib users ask for
+LeanSearch v2 retrieves premises from the whole library
+\citep{gao2026leansearchv2}, and Lean Finder tunes semantic search to what Mathlib users ask for
 \citep{lu2026leanfinder}. LeanProgress predicts how many steps remain in a
 proof and reports better search when the prediction guides it
 \citep{george2025leanprogress}, a step-level signal of a different kind from
@@ -93,7 +98,8 @@ the strong prime number theorem \citep{mathinc2025strongpnt}, many cooperating
 agents produced a formal proof of Fermat's Last Theorem of about 13 million
 lines \citep{anthropic2026flt}, and agentic pipelines formalize whole research
 papers \citep{bai2026paper2lean} or work under one mathematician's supervision
-\citep{ilin2026semiautonomous}. The Equational Theories Project settled every
+\citep{ilin2026semiautonomous}. Under a proof-theoretic measure, AI-written
+Lean proofs compress far less than Mathlib's \citep{aryal2026proofdata}. The Equational Theories Project settled every
 implication between 4{,}694 laws of magmas with human and automated
 contributions, all checked in Lean \citep{bolan2025etp}; it stays inside one
 area. LeanTrail uses an LLM judge to check whether Lean declarations match a
@@ -138,7 +144,12 @@ A judge's accuracy tracks whether it can answer the item itself
 member of a panel of judges can be estimated without human labels
 \citep{qian2026jury}. For Lean, requiring two judges from different families
 to accept a formal statement matches the human majority on 91.5\% of an
-audit \citep{zhang2026beyond}. Verbal bands for $\kappa$ are conventional
+audit \citep{zhang2026beyond}. On university-level proofs, LLM graders are
+lenient and their agreement with experts drops in some areas, such as graph
+theory \citep{gonzalez2026qedbench}. The alternative annotator test decides
+whether an LLM can replace human annotators by comparing it with each of
+several of them \citep{calderon2025alternative}; our expert sample has one
+annotator, so this test does not apply. Verbal bands for $\kappa$ are conventional
 \citep{landis1977measurement}; we report the values themselves. When several imperfect raters label the
 same items, their confusion matrices and the true labels can be estimated
 jointly without gold labels \citep{dawid1979maximum}, an alternative to the
