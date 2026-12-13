@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
@@ -170,12 +171,22 @@ def read_progress(path: str | Path) -> dict[str, dict]:
     return done
 
 
+# HTTP 400 answers that say the hosted model itself was down, not that the request was wrong: NVIDIA marks a
+# model "DEGRADED" for a while and then serves it again, so these are sent again on resume like server errors.
+UNAVAILABLE = re.compile(r"DEGRADED|cannot be invoked", re.I)
+
+
+def _model_unavailable(r: dict) -> bool:
+    a = r.get("answer") or {}
+    return a.get("status") == "bad_request" and bool(UNAVAILABLE.search(str((a.get("issue") or {}).get("detail", ""))))
+
+
 def todo(units: list[dict], done: dict[str, dict], retry_failed: bool = False) -> list[dict]:
     out = []
     for u in units:
         r = done.get(u["key"])
         st = None if r is None else r["answer"]["status"]
-        if st is None or st in oj.RETRY_ON_RESUME or (retry_failed and st != "ok"):
+        if st is None or st in oj.RETRY_ON_RESUME or (retry_failed and st != "ok") or _model_unavailable(r):
             out.append(u)
     return out
 

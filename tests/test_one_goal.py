@@ -81,3 +81,18 @@ def test_estimate_counts_requests(steps, cfg, tmp_path):
     e = G.estimate(units, {p.proof_id: p for p in proofs}, settings(), "statement")
     assert e["requests"] == 18 and e["cost_usd"] == 0.0
     assert "18 requests" in G.estimate_text(e)
+
+
+def test_todo_resends_answers_from_a_degraded_model():
+    units = [{"key": k} for k in "abcd"]
+
+    def ans(status, detail=""):
+        return {"answer": {"status": status, "issue": {"detail": detail}}}
+
+    done = {
+        "a": ans("ok"),
+        "b": ans("bad_request", "Function id 'x': DEGRADED function cannot be invoked"),
+        "c": ans("bad_request", "prompt too long"),
+    }
+    assert [u["key"] for u in G.todo(units, done)] == ["b", "d"]
+    assert [u["key"] for u in G.todo(units, done, retry_failed=True)] == ["b", "c", "d"]
