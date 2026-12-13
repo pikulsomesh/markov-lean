@@ -1,0 +1,133 @@
+% DRAFT for the author's wording. Not included by main.tex.
+% Every number is copied from results/subject-notation/REPORT.md (src/markov_lean/subject_notation.py), computed
+% from the pilot steps and the saved two-judge consensus labels with no model call.
+% To include: \input{appendix_drafts/subject_notation} right after appendix_drafts/goal_constants, as a
+% subsection of the appendix on the labeller that uses no language model (Appendix~\ref{app:goal-constants}).
+% Figure: paper/figures/subject_notation.pdf (a copy of results/subject-notation/subject_notation.pdf).
+
+\subsection{Subject or notation at switches between analysis areas}
+\label{app:subject-notation}
+
+\paragraph{Question.}
+A step's \emph{area} is the two-digit class of the Mathematics Subject Classification (MSC 2020) that the judges
+give the goal before the step's tactic runs. Several MSC classes describe the same part of mathematics written in
+different ways. Mathlib can state a fact about a real function as a limit along a filter
+(\texttt{Tendsto f atTop (nhds 0)}), with a measure or an integral, with a norm or a distance, or with open sets and
+continuity, and a judge may give each way of writing a different class: 26 (real functions), 28 (measure and
+integration), 46 (functional analysis) or 54 (general topology). If many switches between these classes only
+follow such a change of wording, the switch counts overstate how often proofs change subject. This subsection
+measures, for each switch between analysis areas, whether the goal's subject changed or only its notation, using the
+goals' text and Mathlib's own organisation, with no new judge calls.
+
+\paragraph{Terms.}
+We use the \emph{consensus} labels of the main text: the area on which both Claude judges agree, with the other
+steps left unlabelled. A \emph{move} is a pair of consecutive steps that both carry a consensus label, and a
+\emph{switch} is a move whose two labels differ; a move that keeps its label is a \emph{stay}. An \emph{analysis
+move} has both labels among the seven analysis classes 26, 28, 30 (functions of a complex variable), 40 (sequences,
+series and summability), 46, 54 and 60 (probability theory and stochastic processes). For the goal a step acts on
+(the target of the first open goal) we read three things from the Mathlib constants it mentions, using the
+declaration index and name resolution of Appendix~\ref{app:goal-constants}:
+\begin{itemize}
+\item its \emph{vocabulary families}, which of four families of analysis vocabulary appear: \emph{filter}
+  (\texttt{Filter.*}, $\mathcal{N}$ neighbourhoods, ``eventually'', \texttt{atTop}, the asymptotic notations
+  $O$ and $o$), \emph{measure} (\texttt{MeasureTheory.*}, integrals, ``almost everywhere'', \texttt{volume}),
+  \emph{norm} (norms, distances, balls) and \emph{topology} (continuity, open, closed and compact sets, closure).
+  A constant belongs to a family by its namespace or by the Mathlib folder that defines it
+  (\texttt{Order/Filter}, \texttt{MeasureTheory}, \texttt{Analysis/Normed} and the metric-space folders, and the
+  rest of \texttt{Topology});
+\item its \emph{number systems}: which of $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{R}_{\ge 0}$,
+  $[0,\infty]$, the extended reals and $\mathbb{C}$ the target is written over, either directly or through the
+  declared type of a variable it mentions;
+\item its \emph{object area}: the label of Appendix~\ref{app:goal-constants} (the MSC class held by most of the
+  goal's distinct Mathlib definitions) computed after the vocabulary families and the number systems are removed,
+  so that it reflects what the goal is about rather than how it is written. It is missing when no such definition
+  remains.
+\end{itemize}
+Two goals are \emph{about the same objects} when the Jaccard similarity of their identifier sets (the local
+variables and Mathlib names in the target, vocabulary and number systems removed; the size of the intersection over
+the size of the union) is at least 0.5. Each analysis move then falls in exactly one class:
+\emph{subject changed} (the number systems differ, or both object areas exist and differ);
+\emph{notation only} (not the former; the vocabulary families differ and the goals are about the same objects);
+\emph{new goal, same tags} (not the former; the goals are about different objects, with no difference in number
+system or object area, often a side condition that mentions no area-bearing definition); and \emph{no visible
+change} (same vocabulary, same objects). All intervals are 95\% bootstrap intervals over proofs (2{,}000 resamples).
+
+\paragraph{How many switches are between analysis areas.}
+The pilot sample has 24{,}441 analysis moves in 2{,}852 proofs, with 2{,}507 switches. These are 43.8\% of all
+5{,}729 consensus switches, so the question concerns a large part of the switches the main text counts.
+
+\paragraph{What changes in the goal.}
+The vocabulary of the target changes at 39.5\% [37.1, 41.8] of analysis switches and at 16.1\% [15.4, 16.8] of
+analysis stays, 2.46 [2.28, 2.63] times as often. Measure vocabulary changes the most: at 20.1\% [18.0, 22.4] of
+switches against 5.4\% [4.9, 5.8] of stays. Norms (11.7\% against 3.7\%), filters (10.8\% against 5.7\%) and
+topology (8.1\% against 3.7\%) follow. Most of these vocabulary changes come with other changes, however.
+Figure~\ref{fig:subject-notation}A gives the four classes. Among analysis switches:
+\begin{itemize}
+\item \emph{subject changed}: 24.4\% [22.3, 26.6], against 11.8\% [11.2, 12.5] of stays. A change of number system
+  accounts for most of these (20.6\% [18.6, 22.6] of switches); the object area changes at 3.8\% [2.9, 4.8];
+\item \emph{notation only}: 10.3\% [8.9, 11.7], against 7.0\% [6.6, 7.4] of stays, a difference of 3.3 percentage
+  points [1.8, 4.7];
+\item \emph{new goal, same tags}: 22.1\% [20.1, 24.1], against 15.1\% [14.4, 15.8] of stays;
+\item \emph{no visible change}: 43.2\% [41.0, 45.5], against 66.1\% [65.3, 66.9] of stays. In 26.9\% [25.0, 28.8]
+  of switches the target text is identical before and after the step; in 98.8\% of these the tactic added or changed
+  a hypothesis (\texttt{have}, \texttt{obtain}, \texttt{rcases}, \texttt{let}). Identical targets are about as common
+  at stays (29.9\% [29.0, 30.8]).
+\end{itemize}
+Read the other way, a move whose only change is notation is followed by a switch 14.4\% [12.4, 16.3] of the time,
+against 19.1\% [17.3, 20.8] for a change of subject, 7.0\% [6.4, 7.6] when nothing visible changes and 10.3\% over
+all analysis moves.
+
+\paragraph{By pair of areas.}
+The mix differs by pair (Figure~\ref{fig:subject-notation}B). The largest pair, 26 and 28 (591 switches), has
+29\% [24, 33] subject changes and 12\% [9, 15] notation-only switches. Switches between 26 and 30 (49\% [40, 59]
+subject changed, mostly from real to complex numbers) and between 26 and 40 (35\% [24, 46]) are mostly changes of
+subject; switches between 26 and 46 are rarely notation only (3\% [1, 5]). The notation-only share is highest in
+small pairs: 28 and 30 (31\% [15, 50] of 32 switches), 26 and 60 (28\% [8, 46] of 40) and 28 and 46 (18\% [10, 27]
+of 67).
+
+\begin{figure*}[t]
+  \centering
+  \maybefigure{subject_notation}{\textwidth}
+  \caption{What changes in the goal at switches between analysis areas (MSC 26, 28, 30, 40, 46, 54, 60) on the
+  pilot proofs, read from the Mathlib constants in the target with no model. \textbf{A}, share of analysis switches
+  (circles) and analysis stays (squares) in each class. \textbf{B}, share of each pair's switches that change subject
+  (circles) or only notation (squares), for the eight pairs with most switches (counts in brackets). Bars are 95\%
+  bootstrap intervals over proofs.}
+  \label{fig:subject-notation}
+\end{figure*}
+
+\paragraph{Sensitivity.}
+The notation-only share depends most on how similar two goals must be to count as about the same objects: 15.8\%
+[14.0, 17.5] of analysis switches at a Jaccard threshold of 0.3 and 3.0\% [2.3, 3.7] at 0.7. Reading the whole goal
+(hypotheses and target) instead of the target gives 9.7\% [8.4, 11.0]; adding the other analysis classes 31 to 49
+gives 9.9\% [8.6, 11.6]. Number systems can themselves follow the vocabulary, since Mathlib gives measures values in
+$[0,\infty]$. Counting $\mathbb{R}_{\ge 0}$, $[0,\infty]$ and the extended reals as $\mathbb{R}$ lowers the
+subject-changed share to 20.8\% [18.8, 22.8] and leaves the notation-only share at 10.4\%; leaving number systems out
+of the subject test altogether gives 3.8\% subject changed and 11.2\% [9.5, 12.6] notation only, with the rest
+moving to ``new goal''.
+
+\paragraph{Effect on the order effect.}
+To see whether notation-only switches carry the within-proof matched ratio of the main text, we turn each of them
+into a stay: the second step takes the label of the first, and the label is carried forward while the following
+moves are also notation only. This changes 258 moves and lowers the consensus switch rate per move from 7.94\% to
+7.71\%. The matched ratio goes from 0.897 [0.873, 0.923] to 0.880 [0.858, 0.904]. Carrying any switches forward
+lowers the ratio, because it removes adjacent switches; carrying 258 analysis switches drawn at random gives 0.874
+on average (0.869 to 0.881 over 20 draws), so the notation-only switches are not special in this respect.
+Carrying forward every analysis switch that is not a change of subject (1{,}896 moves) gives 0.801
+[0.778, 0.826].
+
+\paragraph{Reading.}
+Changes of Mathlib vocabulary are common at switches between analysis areas, and measure vocabulary most of all,
+but in most of them the objects or the number system change as well. Switches where only the vocabulary changes over
+the same objects are about one in ten (3\% to 16\% across the thresholds above), and the matched ratio stays below 1
+when they are removed. The largest class is different: in 43\% of analysis switches the target's vocabulary and
+objects do not change, and in 27\% the target text does not change at all while a hypothesis is added. There the
+label follows the hypotheses or the judge's reading, not the target.
+
+\paragraph{Limits.}
+The tags are read from written constants, so they describe what a goal says, not what a mathematician would call
+its subject; a change of number system can be a change of subject (integers to reals in an estimate) or a convention
+(measure values in $[0,\infty]$). The same-objects test compares identifier sets and cannot tell a reformulation of
+the same claim from a side condition on the same variables. The object area is missing for many short goals, which
+then fall in ``new goal'' or ``no visible change''. The file \texttt{examples.csv} in the results folder lists ten
+sampled switches of each class with both targets.
