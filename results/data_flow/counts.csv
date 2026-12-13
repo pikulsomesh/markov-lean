@@ -1,0 +1,76 @@
+id,kind,stage,filter,value,expected,match,paper_location,note,source
+ld_proofs,rebuilt,LeanDojo Benchmark 4,"every traced proof, all splits",61544,61544,True,not printed,,data/repro
+ld_steps,rebuilt,LeanDojo Benchmark 4,"every traced tactic step, all splits",259580,259580,True,not printed,,data/repro
+ld_train_proofs,rebuilt,LeanDojo train split,"random split, train",59557,59557,True,not printed,,data/repro
+ld_train_ge8_proofs,rebuilt,pilot pool,train proofs with 8+ tactic steps,8423,8423,True,"abstract.tex:10, experiments.tex:6 (\resNumProofs)",see note h,data/repro
+ld_val_ge8_proofs,rebuilt,"val, 8+ steps",not used,145,145,True,not printed,,data/repro
+ld_test_ge8_proofs,rebuilt,"test, 8+ steps",not used,135,135,True,not printed,,data/repro
+ld_lake_proofs,rebuilt,Batteries and Aesop,LeanDojo proofs filed under .lake/packages,1019,1019,True,not printed,see note i,data/repro
+ld_theorems,rebuilt,traced lemmas,"distinct theorem names, all splits",61542,61542,True,"lemma_reuse_history.tex:33, retrieval_appendix.tex:9","includes 1,019 Batteries/Aesop lemmas",data/repro
+ld_theorems_one_file,rebuilt,retrieval corpus,theorem names filed in exactly one file,61540,61540,True,"lemma_reuse_history.tex:34, retrieval_appendix.tex:9",,data/repro
+pilot_proofs,rebuilt,pilot,"= train proofs with 8+ tactic steps (all of them, no sampling)",8423,8423,True,\resNumProofs; appendix.tex:17 (Table 1),see note h,data/repro
+pilot_steps,rebuilt,pilot,their tactic steps,128559,128559,True,"\resNumSteps; goal_constants.tex:16, goal_focus.tex:32",,data/repro
+pilot_transitions,rebuilt,pilot,consecutive tactic pairs,120136,120136,True,goal_focus.tex:28,,data/repro
+pilot_gt48,rebuilt,pilot,proofs longer than 48 tactics (judges see an even sample of 48),170,170,True,not printed,,data/repro
+pilot_lake,rebuilt,pilot,"pilot proofs from Batteries/Aesop, not Mathlib",150,150,True,not printed,see note i,data/repro
+haiku_proofs,rebuilt,Haiku labels,proofs with a Haiku step label,8423,8423,True,appendix.tex:147,,data/repro
+haiku_steps,rebuilt,Haiku labels,Haiku step labels,125469,125469,True,variants.csv,,data/repro
+sonnet_proofs,rebuilt,Sonnet labels,proofs with a Sonnet step label,8423,8423,True,appendix.tex:148,,data/repro
+both_steps,rebuilt,both judges,steps both judges labelled,125469,125469,True,not printed,,data/repro
+cons_steps_all,rebuilt,consensus,steps where both judges give the same 2-digit MSC,91195,91195,True,docs/calibration.md,,data/repro
+cons_proofs_all,rebuilt,consensus,proofs with 1+ consensus step,7926,7926,True,not printed,,data/repro
+head_proofs,rebuilt,headline,proofs with 2+ consensus steps,7781,7781,True,\resSwitchJudgeProofs; many places,"see notes a, b, j",data/repro
+head_steps,rebuilt,headline,their consensus steps,91050,91050,True,order_sim.tex:18; projects_compare,,data/repro
+moves,rebuilt,headline,moves between consecutive consensus steps,83269,83269,True,"dynamics_appendix.tex:9, ppi_exact.tex:16",,data/repro
+switches,rebuilt,headline,moves between different areas,9069,9069,True,"experiments.tex:148, expert_appendix.tex:10",,data/repro
+stays,rebuilt,headline,moves within one area,74200,74200,True,"expert_appendix.tex:10, ppi_exact.tex:16",,data/repro
+switch_proofs,rebuilt,headline,proofs with 1+ switch,2791,2791,True,dynamics_appendix.tex:17 (35.9%),,data/repro
+moves_consecutive_tactics,rebuilt,headline,moves between consecutive tactic steps,72128,72128,True,goal_focus.tex:58,,data/repro
+head_gt48,rebuilt,headline,headline proofs longer than 48 tactics,167,167,True,method.tex:74,,data/repro
+head_lake,rebuilt,headline,"headline proofs from Batteries, not Mathlib",130,130,True,not printed,see note i,data/repro
+head_len12,rebuilt,length bands,headline proofs with 12+ tactics,4112,4112,True,appendix.tex:158,,data/repro
+head_len16,rebuilt,length bands,16+ tactics,2451,2451,True,appendix.tex:159,,data/repro
+head_len24,rebuilt,length bands,24+ tactics,1021,1021,True,appendix.tex:160,,data/repro
+head_len32,rebuilt,length bands,32+ tactics,510,510,True,appendix.tex:161,,data/repro
+head_bothconf0.5,rebuilt,confidence,2+ steps with both confidences >= 0.5,7404,7404,True,variants.csv,,data/repro
+head_bothconf0.7,rebuilt,confidence,2+ steps with both confidences >= 0.7,3437,3437,True,experiments.tex:53,,data/repro
+head_bothconf0.8,rebuilt,confidence,2+ steps with both confidences >= 0.8,1873,1873,True,experiments.tex:53,,data/repro
+head_meanconf0.7,rebuilt,confidence,2+ steps with mean confidence >= 0.7,4995,4995,True,dynamics_appendix.tex:45,,data/repro
+head_files,rebuilt,clusters,distinct files of the headline proofs,2116,2116,True,review_checks.tex:104,,data/repro
+head_namespaces,rebuilt,clusters,distinct theorem namespaces (name minus last part),2387,2387,True,review_checks.tex:105,,data/repro
+head_folders,rebuilt,clusters,distinct top-level folders (.lake counts as one),30,30,True,clustered.csv,,data/repro
+head_in_meta,rebuilt,file metadata,"headline proofs whose file is in mathlib_files (4,447 files)",7651,7651,True,lemma_reuse_history.tex:229,,data/repro
+suggest_proofs,rebuilt,held-out folds,headline proofs in hashed-file folds 1-4,6227,6227,True,suggest_appendix.tex:22,,data/repro
+suggest_moves,rebuilt,held-out folds,their moves,66366,66366,True,suggest_appendix.tex:22,,data/repro
+suggest_switches,rebuilt,held-out folds,their switches,7278,7278,True,suggest_appendix.tex:23,,data/repro
+premise_ld_ge2,rebuilt,"cited-lemma, variant premise",LeanDojo proofs (all splits) with 2+ labelled steps,16298,16298,True,"experiments.tex:138,197; confound.tex:95",see note e,data/repro
+premise_pilot_ge2,rebuilt,"cited-lemma, variant premise",pilot proofs with 2+ labelled steps,6662,6662,True,\resSwitchPremiseProofs; experiments.tex:192,"see notes e, f",data/repro
+premise_cov_ld,rebuilt,"cited-lemma, variant premise",% of all LeanDojo steps with a label,32.6,32.6,True,\resSwitchPremiseCoverage; experiments.tex:193,see note f,data/repro
+premise_cov_pilot,rebuilt,"cited-lemma, variant premise",% of pilot steps with a label,29.9,29.9,True,not printed,see note f,data/repro
+premise_strict_ld_ge2,rebuilt,"cited-lemma, variant strict",LeanDojo proofs with 2+ labelled steps,10199,10199,True,"lemma_reuse_history.tex:76,112",see note d,data/repro
+premise_strict_ld_ge2_in_meta,rebuilt,"cited-lemma, variant strict",... whose file is in mathlib_files,10198,10198,True,lemma_reuse_history.tex:191,see note d,data/repro
+premise_strict_pilot_ge2,rebuilt,"cited-lemma, variant strict",pilot proofs with 2+ labelled steps,4777,4777,True,not printed,,data/repro
+premise_glue_ld_ge2,rebuilt,"cited-lemma, variant glue",LeanDojo proofs with 2+ labelled steps,18717,18717,True,not printed,,data/repro
+premise_folder_ld_ge2,rebuilt,"cited-lemma, variant folder",LeanDojo proofs with 2+ labelled steps,15746,15746,True,not printed,,data/repro
+premise_carry_ld_ge2,rebuilt,"cited-lemma, variant carry",LeanDojo proofs with 2+ labelled steps,24240,24240,True,not printed,,data/repro
+head_with_premise,rebuilt,consensus x cited-lemma,headline proofs with 2+ steps that carry both a consensus and a cited-lemma label,5664,5664,True,review_checks.tex:210,see note e,data/repro
+nested_kept,traced,projects comparison,headline proofs still 8+ tactics once nested blocks count once,7578,7578,True,"experiments.tex:236,270; projects_like_appendix.tex:18",,results/robustness/projects_compare/summary.json
+coarse6,traced,label variants,proofs with 2+ consensus steps after merging into 6 coarse groups,8185,8185,True,appendix.tex:151,,results/review2/coherence_checks/variants.csv
+merge10,traced,label variants,same after merging the 10 most confused pairs,8143,8143,True,appendix.tex:152,,results/review2/coherence_checks/variants.csv
+retrieval_proofs,traced,retrieval eval,proofs of folds 1-4 with a step citing a corpus lemma,4889,4889,True,retrieval_appendix.tex:13,,results/robustness/retrieval_check/summary.json
+retrieval_steps,traced,retrieval eval,their evaluation steps,15322,15322,True,"retrieval_appendix.tex:13,22",,results/robustness/retrieval_check/summary.json
+embed_proofs,traced,step embedding,"random train proofs, 8+ tactics, file with an area (seed 0)",4000,4000,True,step_embedding.tex:7,see note k,results/step-embed/metrics.json
+embed_steps,traced,step embedding,their steps,60601,60601,True,step_embedding.tex:7,,results/step-embed/metrics.json
+far_pairs,traced,expert sample,far pairs (lag 3-10) sharing a proof and content cell with an adjacent pair,160164,160164,True,"expert_appendix.tex:10-11 (29,426 + 130,738)",,data/expert/population.json
+third_proofs,traced,third judge,subsample a third judge labelled,125,125,True,judge_switch_replication.tex:20,,results/robustness/judge_switch/summary.json
+third_switches,traced,third judge,Claude switches on those proofs,312,312,True,experiments.tex:23,,results/robustness/judge_switch/summary.json
+glm_proofs,traced,"third judge, GLM",proofs all three judges labelled,96,96,True,judges_ai_human.tex:30,,results/robustness/judge_switch/summary.json
+glm_steps,traced,"third judge, GLM",their steps,1365,1365,True,judges_ai_human.tex:30,,results/robustness/judge_switch/summary.json
+ctl_every_run_proofs,traced,shuffled-order control,sampled proofs with consensus steps in every run,257,257,True,"experiments.tex:99, review_checks.tex:130,202",see note g,results/robustness/judge/summary.json
+ctl_every_run_steps,traced,shuffled-order control,their steps,2763,2763,True,not printed,"same number as the regression's 2,763 proofs, unrelated",results/robustness/judge/summary.json
+ctl_haiku_proofs,traced,shuffled-order control,proofs Haiku labelled in every run,280,280,True,not printed,see note g,results/robustness/judge/summary.json
+ctl_sample,traced,shuffled-order control,sampled pilot proofs (Sonnet labelled all),300,300,True,not printed,see note g,results/robustness/judge/summary.json
+regression_proofs,traced,lag-band regression,proofs with both switches and stays among lag-band pairs,2763,2763,True,confound.tex:72,,results/review3/confound/summary.json
+hazard_d1,traced,return hazard,steps at risk one step away from home (not proofs),4220,4220,True,dynamics_appendix.tex:21,see note c,results/robustness/area_dynamics/summary.json
+hazard_d4,traced,return hazard,steps at risk four steps away,997,997,True,dynamics_appendix.tex:21,see note c,results/robustness/area_dynamics/summary.json
+hazard_d5plus,traced,return hazard,steps at risk five or more steps away,3096,3096,True,not printed,see note c,results/robustness/area_dynamics/summary.json

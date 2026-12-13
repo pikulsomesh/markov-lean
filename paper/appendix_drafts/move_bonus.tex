@@ -1,0 +1,110 @@
+% DRAFT: wording is the author's to rewrite
+% Every number is copied from results/robustness/move_bonus/REPORT.md (src/markov_lean/move_bonus.py), computed
+% from the saved judge labels in data/pilot3 and the retrieval_check cache with no API call.
+% Figure: paper/figures/fig_move_bonus.pdf (a copy of results/robustness/move_bonus/move_bonus.pdf).
+% Note for the author: the 1,801 "post-switch" steps here are the steps right after a switch (as in
+% Appendix~\ref{sec:suggest}); Appendix~\ref{app:retrieval} counts the 1,172 steps right before one.
+
+\subsection{The move bonus when a prover predicts the switch}
+\label{app:move-bonus}
+
+\paragraph{Question.} The one retrieval gain we find from areas is the \emph{move bonus} of
+Appendix~\ref{sec:suggest}: at the first step after a proof switches from area A to area B, favouring the
+lemmas that past proofs cited right after an A-to-B switch raises the recall@100 of plain BM25 from 32.6\% to
+38.0\%. That number takes three things from the judges that a prover would not have: \emph{when} the switch
+happens (it is measured only on steps right after a switch), the origin area A, and the destination area B. It
+is also measured on plain BM25 rather than on the stronger retriever with a popularity prior. Here we ask how
+much of the gain is left when all three are predicted from what a prover can see, on the stronger retriever.
+
+\paragraph{Retriever and bonus.} BM25 (Okapi best matching 25) ranks the 61{,}540 theorems of the corpus by the
+words they share with the step's goal; the retriever adds 0.3 times a popularity prior, the log number of
+times each theorem is cited in the training folds (Appendix~\ref{app:retrieval}). Recall@$k$ is the share of a
+step's cited lemmas among the $k$ it ranks highest. Areas are the two-digit classes of the Mathematics Subject
+Classification (MSC 2020), and a step's area is the one both Claude judges agree on (the consensus). For each
+origin and destination pair we count, in the four folds a step is not in, the lemmas cited right after an
+A-to-B switch; pairs with few switches back off to any switch into B, then to all steps in B, then to
+popularity. At step $t$ the bonus adds $\beta\, w_t$ times the scaled log of the mixture of these tables over
+the predicted destinations, where $w_t \in [0,1]$ is the predicted chance that step $t$ is in a new area and
+the mixture weights are the top three predicted destinations. Folds are Mathlib files hashed into five groups;
+the weight $\beta$ is chosen on fold 0 to maximise recall@10 over all its steps, as a prover would have to,
+and all numbers come from folds 1 to 4 (15{,}322 steps from 4{,}889 proofs, 1{,}801 of them right after a
+switch). Intervals are 95\% percentile intervals from 2{,}000 bootstrap resamples of proofs; changes are paired
+against the same retriever with no bonus, in percentage points.
+
+\paragraph{What is predicted.} We compare four ways of filling in timing, origin and destination.
+(i)~\emph{Judged}: $w_t = 1$ exactly on steps right after a switch, with the judged A and B; this is the
+current number moved onto the stronger retriever. (ii)~\emph{Judged timing and origin, tool destination}: as
+(i), with B drawn from the next-area tool of Appendix~\ref{sec:suggest}. (iii)~\emph{All predicted by the
+next-area tool}: A is the area tagger's guess for the previous step, $w_t$ is the tool's probability that the
+area changes, and B its destination forecast; the tool reads only steps before $t$, with every area guessed by
+the tagger from goal text, as in its deployable version. (iv)~\emph{All predicted by the tagger on the step's
+goal}: A as in (iii), and the area tagger (a logistic regression on TF-IDF features of a goal's identifiers)
+reads step $t$'s own goal, which a prover has when it looks for lemmas; $w_t$ is one minus its probability for
+A and B its remaining forecast. As a control for (iii) and (iv) we keep the same predictions and the same
+$\beta$ but read the tables of a relabelled pair $(\sigma(A), \sigma(B))$, with $\sigma$ a fixed permutation of
+the areas that moves every area. The control keeps the shape and size of the bonus and removes its area
+information.
+
+\paragraph{How good the predictions are.} Among steps with a previous labelled step, the tagger's origin
+matches the judged one 73.0\% of the time. The tool separates steps right after a switch from the rest with an
+area under the receiver operating characteristic curve (AUROC) of 0.655, the tagger on the step's own goal
+0.662. Of the steps they flag (switch chance at least 0.5), 21.2\% and 20.3\% are right after a switch. The true
+destination is in their top three on 49.9\% and 52.7\% of real switches, and on 83.0\% when the tool is given
+the judged origin.
+
+% DRAFT: table values from the "beta tuned for all steps" tables of the report.
+\begin{table}[h]
+  \caption{Change in premise recall from the move bonus on BM25 with a popularity prior, in percentage points
+  (folds 1 to 4; 95\% intervals over proofs; $\beta$ chosen on fold 0 over all steps). Without the bonus, recall
+  is 28.6\% at 10 and 53.9\% at 100 on all steps, and 19.0\% and 39.7\% on the steps right after a switch.}
+  \label{tab:move-bonus}
+  \centering\small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{All steps} & \multicolumn{2}{c}{Right after a switch} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    Timing, origin, destination & Recall@10 & Recall@100 & Recall@10 & Recall@100 \\
+    \midrule
+    Judged ($\beta=0.5$) & $+0.3$ [0.1, 0.5] & $+1.2$ [0.9, 1.5] & $+2.3$ [0.5, 4.1] & $+9.9$ [7.4, 12.3] \\
+    Judged, tool destination ($\beta=0.2$) & $+0.1$ [0.0, 0.2] & $+0.8$ [0.6, 1.0] & $+0.9$ [0.0, 1.9] & $+6.6$ [5.0, 8.2] \\
+    Next-area tool ($\beta=0.1$) & $+0.1$ [$-0.0$, 0.2] & $+0.4$ [0.2, 0.6] & $+0.0$ [$-0.3$, 0.4] & $+0.9$ [0.3, 1.6] \\
+    Tagger on own goal ($\beta=0.1$) & $+0.1$ [$-0.0$, 0.2] & $+0.4$ [0.2, 0.6] & $+0.2$ [$-0.3$, 0.6] & $+1.0$ [0.3, 1.8] \\
+    \quad control: tool, permuted & $+0.1$ [$-0.1$, 0.2] & $+0.3$ [0.1, 0.5] & $-0.0$ [$-0.5$, 0.4] & $+0.9$ [0.2, 1.7] \\
+    \quad control: tagger, permuted & $+0.0$ [$-0.1$, 0.2] & $+0.3$ [0.2, 0.5] & $-0.1$ [$-0.5$, 0.3] & $+0.9$ [0.2, 1.6] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Results.} With judged timing, origin and destination, the bonus helps more on the stronger
+retriever than on plain BM25: recall@100 on steps right after a switch rises from 39.7\% to 49.5\%, a change of
+$+9.9$ [7.4, 12.3] points, and $+2.3$ [0.5, 4.1] at 10 (Table~\ref{tab:move-bonus}; on plain BM25 the same code
+reproduces the $+5.4$ [4.2, 6.6] of Appendix~\ref{sec:suggest}). Predicting the destination alone keeps most of
+it ($+6.6$ [5.0, 8.2] at 100). Predicting all three removes most of it: on all steps, which is what a prover
+sees, the change is $+0.1$ [$-0.0$, 0.2] points at 10 and $+0.4$ [0.2, 0.6] at 100 for both predictors, and on
+the steps right after a switch it is $+0.9$ to $+1.0$ at 100. The control with permuted tables gives about the
+same: the paired difference between real and permuted tables is $+0.0$ [$-0.1$, 0.1] at 10 and $+0.1$ [0.0,
+0.2] at 100 for the tool on all steps, and $+0.0$ [$-0.0$, 0.1] and $+0.1$ [$-0.1$, 0.2] for the tagger
+(Figure~\ref{fig:move-bonus}). The small gain left is therefore mostly not about the predicted move; a bonus
+toward commonly cited lemmas after any switch does about as well.
+
+As an upper bound, choosing $\beta$ on fold 0's steps right after a switch, which a prover cannot do, gives the
+tool $+4.1$ [2.7, 5.6] points at 100 on those steps, against $+2.6$ [1.3, 4.0] for its permuted control (paired
+difference $+1.5$ [0.6, 2.5]), at the cost of $-0.2$ [$-0.5$, 0.1] at 10 on all steps.
+
+\paragraph{Reading.} The move bonus is useful when the switch is known: given the timing and origin of a switch,
+a prover could add about 7 to 10 points of recall@100 on the first step in the new area. A prover that has to
+guess the switch from the areas it has seen so far, or from its current goal, recovers well under a point on
+average, and that little is not specific to the area it guesses. The limit is the timing and origin, not the
+destination: the tool picks the destination well when it knows the origin (83.0\% top three), but it tells the
+steps right after a switch from the rest only modestly (AUROC 0.655), and one origin in four is wrong. This
+agrees with Appendix~\ref{sec:suggest}, where the per-goal area tagger is the bottleneck of the next-area tool.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_move_bonus.pdf}
+  \caption{Change in premise recall from the move bonus, in percentage points, for each way of setting the
+  switch's timing, origin and destination (filled markers recall@10, open markers recall@100; 95\% intervals over
+  proofs; $\beta$ chosen on fold 0 over all steps). (A)~All 15{,}322 evaluation steps. (B)~The 1{,}801 steps right
+  after a switch. The controls read the tables of a permuted area pair.}
+  \label{fig:move-bonus}
+\end{figure}

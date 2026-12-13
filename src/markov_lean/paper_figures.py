@@ -569,6 +569,8 @@ def _forest(ax, rows: list[tuple[str, str, tuple, str]], ref: float | None = Non
             y -= 1.0
             prev = g
         c, mk = style.ROLE[role]
+        if role == "secondary":  # open red triangles: the light red alone is too faint at print size
+            c = style.HERO
         if v is not None:
             m, lo, hi = v
             filled = role in ("result", "control")
@@ -624,12 +626,13 @@ def fig_coherence(S: dict, raw: tuple[float, float, float] | None = None):
     names = {"[0.00, 0.25)": "<.25", "[0.25, 0.50)": ".25–\n.5", "[0.50, 0.75)": ".5–\n.75",
              "[0.75, 1.00)": "≥.75", "identical target": "same"}
     axA.set_xticks(x, [names.get(b["bin"], b["bin"]) for b in bins])
-    axA.set_xlabel("Goal-target Jaccard", labelpad=2)
+    axA.set_xlabel("Similarity of the two targets", labelpad=2)
     axA.set_ylabel("Switch ratio")
-    axA.set_ylim(0.2, 1.24)  # headroom above the reference line holds the legend
+    axA.set_ylim(0.2, 1.16)
     axA.set_yticks([0.2, 0.6, 1.0])
-    axA.legend(handles, ["Raw", "Matched"], loc="upper right", ncol=2, frameon=False, handlelength=1.0,
-               borderaxespad=0.0, handletextpad=0.3, columnspacing=0.8)
+    # the lower left is empty: the first bins' ratios are all above 0.6
+    axA.legend(handles, ["vs. shuffle", "vs. far steps"], loc="lower left", ncol=1, frameon=False, handlelength=1.0,
+               borderaxespad=0.1, handletextpad=0.3, labelspacing=0.3)
     # B and C: grouped forests
     rowsB = [(g, lab, _coh_value(S, k), role) for g, lab, k, role in COHERENCE_CHAIN]
     _forest(axB, rowsB, ref=head[0] if head else None, head_x=-(3.55 - 2.2) / 0.9)
@@ -640,7 +643,7 @@ def fig_coherence(S: dict, raw: tuple[float, float, float] | None = None):
     _forest(axC, rowsC, ref=head[0] if head else None, head_x=-(5.78 - 4.62) / 0.82)
     axC.set_xlim(0.72, 1.04)
     axC.set_xticks([0.8, 0.9, 1.0], ["0.8", "0.9", "1.0"])
-    axC.set_xlabel("Matched ratio")
+    axC.set_xlabel(r"Matched ratio $\rho_{\mathrm{wp}}$")
     for xx, yy, letter in ((0.0, top + 0.01, "A"), (2.2, top + 0.01, "B"), (4.62, top + 0.01, "C")):
         fig.text(xx / W, yy / H, letter, fontweight="bold", fontsize=style.LETTER_PT, va="bottom", ha="left")
     fig.meta = {"panel_B": [(g, lab, _coh_value(S, k)) for g, lab, k, _ in COHERENCE_CHAIN],

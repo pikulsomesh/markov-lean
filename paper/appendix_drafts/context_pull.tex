@@ -1,0 +1,81 @@
+% DRAFT for the authors' wording. Not yet \input by main.tex; the paper loop decides where it goes.
+% Every number is copied from results/robustness/context_pull/REPORT.md (summary.json, per_target.csv), made by
+%   python -m markov_lean.context_pull
+% from the saved judge labels and LeanDojo states in data/repro and the goal-constants labels in
+% results/goal-constants, with no API call.
+% Figure: paper/figures/fig_context_pull.pdf (a copy of results/robustness/context_pull/context_pull.pdf).
+\subsection{Does a judge give the same goal the area of the proof around it?}
+\label{app:context-pull}
+
+\paragraph{Question.} The two Claude judges label all sampled steps of a proof in one request, so each
+goal is read with the rest of the proof in view. If that view pulls a label toward the area of the
+surrounding proof, labels form runs that the goals alone would not produce. We measure this pull where the
+goal text is held fixed. The \emph{target} of a step is its focused goal after the turnstile $\vdash$,
+without the hypotheses printed above it (white space normalised; targets under 16 characters, such as
+\texttt{False}, are left out). The same target often occurs in several Mathlib proofs: 1{,}595 targets on
+judged steps occur in two or more proofs (5{,}803 steps, 1{,}622 proofs).
+
+\paragraph{Context.} We measure the area around a target in two ways. The \emph{file area} is the
+Mathematics Subject Classification (MSC) class of the proof's Mathlib folder under the map of
+Appendix~\ref{app:repro}; it involves no judge. The \emph{other-steps area} is the most common consensus
+label among the proof's other labelled steps, leaving out every step that holds the target in question
+(ties give no context); it is the proof's area as the judges read it. A third measure, the proof-level
+label on which both judges agree, gives pulls of the same order (70 targets: Haiku 34.7, Sonnet 34.8, goal-only
+classifier 21.1 points) and is in the report.
+
+\paragraph{Pull.} Call a (target, proof) pair a cell, and let $s(p,a)$ be the share of a labeller's labels
+in cell $p$ that equal area $a$. For a target whose cells hold two or more different contexts, and for each
+context area $a$ present, the pull is the mean of $s(p,a)$ over cells whose context is $a$ minus its mean
+over cells whose context is another area; we average over the areas present and then over targets, each
+target weighing the same. A labeller whose answer depends only on the target has pull 0 whatever the areas;
+one that copies the context has pull 100 percentage points. Intervals are 95\% percentile intervals from
+2{,}000 bootstrap resamples of targets; resampling connected components of the target-proof graph instead
+(targets that share a proof move together; 630 components, the largest with 23 targets) widens them by a
+few points and changes no sign. As references we use two labellers that read one goal state and nothing
+else: the goal-only classifier of Section~\ref{sec:method}, which sees the hypotheses as well as the target,
+and the goal-constants labeller (Appendix~\ref{app:goal-constants}), which reads the areas of the
+declarations a goal mentions. The goal-constants labeller restricted to the target has pull 0.0 on every
+target, a check that the estimator is centred.
+
+\paragraph{Result.} Figure~\ref{fig:context-pull} shows the pulls. With the judge-free file area as context
+(107 targets, 417 steps), Haiku's pull is 20.9 points [14.5, 28.0] and Sonnet's 18.4 [11.9, 24.9], close to
+the goal-only classifier's 18.0 [10.9, 25.2]; the differences are 2.9 [$-$5.9, 12.3] and 0.4 [$-$7.7, 8.7].
+The hypotheses printed above a target carry its file's area, and the judges lean toward it no more than a
+labeller that reads only that goal state. With the other-steps area as context (238 targets, 1{,}042
+steps), Haiku's pull is 30.5 [24.2, 36.5] and Sonnet's 19.1 [13.9, 24.6], against 3.7 [$-$2.1, 9.6] for the
+classifier and 11.1 [7.1, 14.9] for goal constants: 26.8 [18.1, 35.5] and 15.5 [8.2, 22.7] points more than
+the classifier. Panel B locates that excess. On the 43 targets whose proofs also differ in file area, the
+judges and the classifier pull alike (41.1, 44.2 and 40.9 points; differences 0.2 [$-$21.0, 20.3] and 3.3
+[$-$16.3, 21.3]). On the 195 targets whose proofs share a file area, or have one for only one proof, the
+judges pull 28.1 [21.6, 34.6] (Haiku) and 13.6 [8.0, 19.2] (Sonnet) while the classifier gives $-$4.5
+[$-$10.4, 1.4] and goal constants 6.6 [3.2, 10.2]. Where the goal content differs, the judges follow it as a
+goal-only reader does; where it does not, they still label the shared target toward their own reading of the
+rest of the proof, Haiku more than Sonnet (difference 11.3 [4.1, 17.9] over all 238 targets).
+
+\paragraph{Reading.} The pull measures how much a judge carries the proof's area onto a goal whose text is
+fixed: about 14 to 28 points beyond a goal-only reader, depending on the judge, in proofs from one library area.
+A pull toward the area of the whole proof makes a proof's labels more alike at every distance, so by itself it
+lowers switch rates and the share of proofs with a switch, and moves adjacent and far pairs of one proof
+together; it changes the within-proof matched ratio $\rho_{\mathrm{wp}}$ only if it is stronger toward nearby
+steps than toward distant ones, which this design does not separate. The shuffled-order relabel
+(Appendix~\ref{app:context-free}) keeps the whole proof in view and changes only the order of reading; there
+Haiku's ratio rises by $+0.090$ [0.011, 0.175] and Sonnet's does not move, the same ranking of the two judges as
+here. Three further limits apply. The other-steps context is built from the judges' own labels, so a judge's
+reading of a whole request enters both the context and the label; that is the effect of interest, but it cannot
+be told apart from content in the other goals that a judge reads and the classifier does not. The goal-only
+classifier is a weaker reader than a language model, so its pull is a reference, not a null; that it matches the
+judges where file areas differ suggests it reads the hypotheses well enough for this comparison. And the sample is
+small: longer targets (40 or more characters) give 94 targets with the same ordering (Haiku 21.7 [12.1, 31.6],
+Sonnet 19.9 [10.9, 29.2], classifier $-$4.5 [$-$13.2, 4.1]), and only 3 targets repeat their whole goal state,
+hypotheses included, across proofs of different areas, too few to estimate.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_context_pull.pdf}
+  \caption{Pull toward the proof's area at goal targets shared by proofs of different areas, in percentage
+  points, with 95\% intervals over targets. (A) Context measured by the Mathlib file area (filled) or by the
+  consensus area of the proof's other steps (open). (B) The other-steps context split by whether the proofs'
+  file areas also differ (filled, 43 targets) or not (open, 195 targets). Red: the Claude judges; pink: their
+  consensus; dark grey: the goal-only classifier; light grey: goal constants. The dashed line marks no pull.}
+  \label{fig:context-pull}
+\end{figure}

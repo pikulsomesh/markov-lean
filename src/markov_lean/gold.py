@@ -162,7 +162,9 @@ PROOFNET_BOOKS: dict[str, tuple[tuple[int, int, Rule], ...]] = {
     "Herstein": (                                                             # Topics in Algebra, 2nd ed.
         (2, 2, Rule("proofnet:herstein_groups", "20")),
         (3, 3, Rule("proofnet:herstein_rings", family=("13", "16"))),
-        (4, 4, Rule("proofnet:herstein_vector_spaces", "15")),
+        # ProofNet's chapter 4 exercises are ring theory (commutative rings, ideals of
+        # matrix rings, quotients of polynomial rings), not vector spaces
+        (4, 4, Rule("proofnet:herstein_ch4_rings", family=("13", "16"))),
         (5, 5, Rule("proofnet:herstein_fields", "12")),
         (6, 6, Rule("proofnet:herstein_linear_transformations", "15")),
     ),
@@ -448,6 +450,11 @@ def _split_key(seed: int, pid: str) -> str:
     return hashlib.sha256(f"{seed}:{pid}".encode()).hexdigest()
 
 
+# Gold rules changed after the dev/test split was fixed, mapped to the stratum their rows had then. ProofNet's
+# Herstein chapter 4 exercises (ring theory) were strict 15 until 2026-12-13.
+SPLIT_STRATUM_AS_FIXED = {"proofnet:herstein_ch4_rings": "strict:15"}
+
+
 def eval_split(gold: pd.DataFrame, seed: int = EVAL_SPLIT_SEED) -> pd.Series:
     """A fixed dev/test split of the gold set, for designing judge prompts without
     scoring on the problems they were tuned on.
@@ -463,6 +470,8 @@ def eval_split(gold: pd.DataFrame, seed: int = EVAL_SPLIT_SEED) -> pd.Series:
     """
     stratum = np.where(gold.status == "strict", "strict:" + gold.msc,
                        np.where(gold.status == "family", "family:" + gold.rule, "excluded"))
+    # rows relabelled after the split was fixed keep their old stratum, so no problem changes half
+    stratum = np.where(gold.rule.isin(SPLIT_STRATUM_AS_FIXED), gold.rule.map(SPLIT_STRATUM_AS_FIXED), stratum)
     out = pd.Series("test", index=gold.index, dtype=object)
     for _, idx in pd.Series(gold.index, index=stratum).groupby(level=0):
         ids = gold.loc[idx.to_numpy(), "id"].astype(str)

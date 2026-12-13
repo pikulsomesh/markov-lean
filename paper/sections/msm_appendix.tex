@@ -92,42 +92,56 @@ judges' consensus areas.
 
 \begin{figure*}[t]
   \centering
-  \lettered{A}{implied_timescales}\hfill
-  \lettered{B}{transition_matrix}
-  \caption{The slow timescales do not settle with the lag, and one macrostate (a set of goal states that a Markov state model, a model of jumps between clusters of goal states, treats as one state) takes almost every step. (A) Implied timescales against the lag $\lag$,
-  both in proof steps; bands are bootstrap intervals over proofs, and the gray
-  region marks processes faster than the lag. (B) Transition matrix
-  between the \resNumMacrostates{} macrostates at lag \resLag.}
+  \lettered{A}{msm_timescales}\hfill
+  \lettered{B}{msm_transitions}
+  % DRAFT (figure pass, Dec 13): caption rewritten for the real figure (no bootstrap bands are drawn).
+  % DRAFT (Dec 13, consistency): all four model figures now come from the run the NMI table scores (results/pilot3/msm); (B) shows the test's one-step estimates, which agree with Figures ck and ck-full, in place of PCCA+'s coarse-grained matrix (diagonal 0.98 to 1.00 because it removes the overlap of the fuzzy memberships).
+  \caption{The slow timescales do not settle with the lag. (A) Implied timescales of the six slowest processes
+  ($t_2$ is the slowest; $t_1$, the stationary one, is infinite) against the lag $\lag$, both in proof steps;
+  the gray region below the dashed line marks processes faster than the lag. The curves should be flat for a
+  Markov model and keep changing with the lag. (B) Probability that a step in one of the \resNumMacrostates{}
+  macrostates (sets of goal states that a Markov state model, a model of jumps between clusters of goal
+  states, treats as one state) is in each macrostate \resLag{} step later, each microstate weighted by its
+  membership in the macrostate; these are the first points of the Chapman--Kolmogorov test
+  (Figures~\ref{fig:ck} and~\ref{fig:ck-full}). Only M10, which holds 96\% of steps, is mostly kept.}
   \label{fig:its}
 \end{figure*}
 
 \begin{figure*}[t]
   \centering
-  \lettered{A}{judge_confusion}\hfill
-  \lettered{B}{area_network}
-  \caption{The label-free macrostates (sets of goal states that a Markov state model, a model of jumps between clusters of goal states, treats as one state) do not track areas, and the moves
-  between areas concentrate in a few pairs. (A) Macrostates (rows) against the judges' consensus code (the code of the Mathematics Subject Classification, MSC, that both judges give a step; columns), row-normalized; normalized mutual information (NMI) $=$ \resMacroNMI. (B) The \resNetFlows{} largest flows between the
-  \resNetAreas{} areas with the most area changes within proofs, covering
-  \resNetCoverage\% of area changes; the number on each arrow, and its width
-  and opacity, give the probability that a proof leaving the source area moves next to the destination area, and node area is proportional to the number of steps.}
+  \lettered{A}{msm_areas}\hfill
+  \lettered{B}{msm_area_network}
+  % DRAFT (figure pass, Dec 13): panel A now shows each macrostate's mix of areas; numbers in (B) match the redrawn figure.
+  \caption{The label-free macrostates (sets of goal states that a Markov state model, a model of jumps between
+  clusters of goal states, treats as one state) do not track areas, and the moves between areas concentrate in
+  a few pairs. (A) Share of each macrostate's steps (columns sum to 1) in each consensus area, the code of the
+  Mathematics Subject Classification (MSC) that both judges give a step; the 11 areas with the most steps are
+  named and the rest are pooled as Other. One macrostate, M10, holds 97\% of the 91{,}195 consensus steps and
+  mixes every area, while each small one sits mostly in one or two. Normalized mutual information (NMI) with the
+  areas is \resMacroNMI. (B) The 12 largest flows between the 8 areas with the most area changes within
+  proofs, covering 33\% of area changes. An arrow's width and opacity give the probability that a proof
+  leaving the source area moves next to the destination area, printed where it is at least 0.3; node area is
+  proportional to the number of steps.}
   \label{fig:areas}
 \end{figure*}
 
 \begin{figure}[t]
   \centering
-  \maybefigure{chapman_kolmogorov_diagonal}{3.25in}
+  \maybefigure{msm_ck_stay}{3.25in}
+  % DRAFT (figure pass, Dec 13): "with bootstrap error bars" removed; the run saved none.
   \caption{The Chapman--Kolmogorov test checks that the model's $k$-step prediction matches the data: probability of staying in each macrostate (a set of goal states the model treats as one state). Lines show the model's prediction $\T(\lag)^k$; points show
-  $\T(k\lag)$ estimated directly from the data, with bootstrap error bars.}
+  $\T(k\lag)$ estimated directly from the data.}
   \label{fig:ck}
 \end{figure}
 
 \begin{figure*}[t]
   \centering
-  \maybefigure{chapman_kolmogorov}{\textwidth}
+  \maybefigure{msm_ck}{\textwidth}
   \caption{The Chapman--Kolmogorov test checks that the model's $k$-step prediction matches the data, for every pair of macrostates (sets of goal states the model treats as one state): panel
   (row $i$, column $j$) is the probability of moving from $i$ to $j$. Lines
   show the model's prediction $\T(\lag)^k$; points show $\T(k\lag)$
-  estimated directly from the data, with bootstrap error bars.}
+  estimated directly from the data.}
+  % DRAFT (figure pass, Dec 13): "with bootstrap error bars" removed; the run saved none.
   \label{fig:ck-full}
 \end{figure*}
 
