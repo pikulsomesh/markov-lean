@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: routine-tactics-${{ github.ref }}
@@ -53,6 +53,14 @@ jobs:
             2>&1 | tee routine_tactics.log
           cp routine_tactics.log results/robustness/routine_tactics/run.log
           cat results/robustness/routine_tactics/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the outputs to this branch
+        if: github.ref == 'refs/heads/claude/routine-tactics'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/robustness/routine_tactics paper/figures/fig_routine_tactics.pdf
+          git commit -m "routine_tactics: outputs of run ${GITHUB_RUN_ID}" || exit 0
+          git push origin HEAD:claude/routine-tactics
       - uses: actions/upload-artifact@v4
         if: always()
         with:

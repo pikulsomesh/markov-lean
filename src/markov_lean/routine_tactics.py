@@ -30,7 +30,8 @@ Routine lists (head tactic, ``bridges.tactic_name``), stated in full in the repo
 * ``closing`` (defined from the data, not from names): every step whose tactic leaves fewer goals than it found.
 
 For every labeller (Claude consensus, Haiku, Sonnet on the 8,423 pilot proofs; any extra NVIDIA-hosted judge
-label sets passed with ``--extra``) and every variant: steps and proofs removed, ``rho_wp`` with a 95% proof
+label sets passed with ``--extra``, kept to the proofs that the same file labels in its batched condition,
+i.e. the run's sample) and every variant: steps and proofs removed, ``rho_wp`` with a 95% proof
 bootstrap interval, its ratio to the same labeller's unexcluded ``rho_wp`` (paired bootstrap over the same
 resampled proofs), and the proof-level statistics (share of proofs with at least one switch, adjacent switch
 rate, share of steps off the proof's most common area) with 95% proof bootstrap intervals.
@@ -360,12 +361,16 @@ def run(steps_path: str, labels_path: str, extra: list[str], out: str = OUT, fig
         lab["proof_id"] = lab.proof_id.astype(str)
         lab["step"] = pd.to_numeric(lab.step).astype("int64")
         lab = lab.drop_duplicates(KEY)
+        allj = read_table(path)
+        sample = set(allj.loc[allj.judge.astype(str).str.endswith("#batched"), "proof_id"].astype(str))
+        if sample:   # keep the run's proof sample (one-goal files also hold single expert-check steps of other proofs)
+            lab = lab[lab.proof_id.isin(sample)]
         lab["area"] = lab.msc.map(norm_code)
         m = st[KEY].merge(lab[KEY + ["area"]], on=KEY, how="left")
         labellers[name] = m.area.to_numpy(object)
-        extra_info[name] = {"path": path, "judge_suffix": suf, "label_rows": int(len(lab)),
+        extra_info[name] = {"path": Path(path).name, "judge_suffix": suf, "label_rows": int(len(lab)),
                             "rows_matched_to_pilot_steps": int(m.area.notna().sum()),
-                            "proofs": int(lab.proof_id.nunique())}
+                            "proofs": int(lab.proof_id.nunique()), "sample_proofs": len(sample)}
         log(f"{name}: {extra_info[name]}")
     log("building similarity matrices")
     M = C.build_matrices(st, log=log)
@@ -383,7 +388,7 @@ def run(steps_path: str, labels_path: str, extra: list[str], out: str = OUT, fig
                          "closing": float(flags["closing"].mean()), "n_steps": int(len(st)),
                          "n_proofs": int(st.proof_id.nunique())},
          "inputs": (f"Inputs: `{steps_path}`, `{labels_path}`"
-                    + "".join(f", `{v['path']}` ({k})" for k, v in extra_info.items())
+                    + (f"; NVIDIA-hosted Step label sets: {', '.join(extra_info)}" if extra_info else "")
                     + f". {len(st):,} steps of {st.proof_id.nunique():,} pilot proofs. Pairs up to 10 labelled "
                       f"positions apart; adjacent = lag 1, far = lag 3-10. {n_boot} proof bootstrap resamples, "
                       f"seed {seed}." + (" " + " ".join(notes) if notes else "")),
