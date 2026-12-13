@@ -1,0 +1,142 @@
+% DRAFT: wording is the author's to rewrite
+% Every number is copied from results/robustness/routine_tactics/REPORT.md (src/markov_lean/routine_tactics.py),
+% computed on a GitHub-hosted runner from the saved labels in data/repro and the saved Step labels on the branches
+% one-goal-labels (165b6b5) and one-goal-bare-labels (4eab663, names-hidden run still in progress), with no API call.
+% Rerun: .github/workflows/routine-tactics.yml, or
+%   python -m markov_lean.routine_tactics --extra "name=labels.parquet#suffix@sample.json" ...
+% Figure: paper/figures/fig_routine_tactics.pdf (a copy of results/robustness/routine_tactics/routine_tactics.pdf).
+
+\subsection{The headline without routine tactics or the logic, order and computer science classes}
+\label{app:routine-tactics}
+
+\paragraph{Question.} A step's \emph{area} is the two-digit class of the Mathematics Subject Classification
+(MSC 2020) that a judge gives it; the \emph{consensus} label is the area on which both Claude judges (Claude
+Haiku 5.5 and Claude Sonnet 5.5) agree. A \emph{switch} is a pair of adjacent labelled steps of one proof whose
+areas differ. The headline measure is the within-proof matched ratio $\rho_{\mathrm{wp}}$: the switch rate of
+adjacent steps divided by the switch rate of far steps (3 to 10 labelled steps apart) of the same proof that are
+as similar in goal content (the same cell on all three similarity measures of Appendix~\ref{app:confound}); below 1,
+neighbours switch less often than their goal content predicts. The proof-level measure is the share of proofs
+(with at least two labelled steps) that have at least one switch. Two parts of the data could drive either
+measure without saying much about mathematical areas. Many steps are routine: a tactic such as \texttt{simp},
+\texttt{linarith} or \texttt{norm\_num} settles a side condition, and its label may follow the step before it, or
+the judge's habit for that tactic, more than the mathematics. And three MSC classes are close to non-areas for
+Lean proofs: 03 (mathematical logic and foundations) for steps that only manipulate propositions, 06 (order,
+lattices, ordered algebraic structures) for inequalities and lattice bookkeeping, and 68 (computer science) for
+steps about lists, decidability or the proof system itself. We remove each in turn and recompute.
+
+\paragraph{Rules.} The \emph{head tactic} of a step is the first word of its tactic text. A step is \emph{routine}
+when its head tactic is on a fixed list of 63 tactics in three groups: arithmetic and algebra closers
+(\texttt{linarith}, \texttt{nlinarith}, \texttt{positivity}, \texttt{norm\_num}, \texttt{omega}, \texttt{decide},
+\texttt{ring}, \texttt{ring\_nf}, \texttt{field\_simp}, \texttt{polyrith}, \texttt{linear\_combination},
+\texttt{bound}, \texttt{abel}, \texttt{group}, \texttt{interval\_cases}, \texttt{push\_neg} and their variants);
+simplification and cast handling (\texttt{simp}, \texttt{simp\_all}, \texttt{simpa}, \texttt{dsimp},
+\texttt{simp\_rw}, \texttt{norm\_cast}, \texttt{push\_cast}, \texttt{exact\_mod\_cast} and their variants); and
+automation (\texttt{aesop}, \texttt{tauto}, \texttt{trivial}, \texttt{rfl}, \texttt{assumption},
+\texttt{contradiction}, \texttt{infer\_instance}, \texttt{continuity}, \texttt{measurability},
+\texttt{fun\_prop} and similar). The full list is in the script. Routine steps are 18.4\% of the 128{,}559 steps
+and 17.6\% of consensus-labelled steps. We also use two other rules: the arithmetic closers alone (2.7\% of
+steps), and, as a rule read from the data instead of a list, \emph{closing steps}, whose tactic leaves fewer goals
+than it found (counting goals in the printed tactic state; 30.0\% of steps). The most common head tactics overall
+are \texttt{rw} (15.9\%), \texttt{exact} (11.0\%), \texttt{have} (9.6\%) and \texttt{simp} (9.1\%); only
+\texttt{simp} is on the list. Removing a step takes it out of the labelled sequence, so its two neighbours become
+adjacent, and every pair, cell and ratio is recomputed. As a second form, the \emph{pairs} form keeps routine
+steps in place and drops every adjacent or far pair with a routine step at either end. For the 03/06/68 rule, a
+step whose label is one of the three classes counts as unlabelled; for a single judge that is its own label, for
+the consensus the shared label. Intervals are 95\% percentile bootstraps over proofs (2{,}000 resamples); the
+ratio of a variant to all steps uses a paired bootstrap over the same resampled proofs.
+
+\paragraph{Labellers.} Besides the consensus and the two Claude judges, we use the Step 5 (preview) judge of
+Appendix~\ref{app:one-goal} on its two samples of Mathlib proofs: on sample A (269 proofs labelled whole) it read
+each proof whole and, separately, one goal per call; on sample B (686 proofs labelled whole) it read each proof
+whole and, separately, one goal per call with names of lemmas and hypotheses hidden. The names-hidden run on
+sample B was still going (717 of its 1{,}000 proofs labelled), so those numbers are partial.
+
+\paragraph{The headline ratio.} Table~\ref{tab:routine-tactics} and Figure~\ref{fig:routine-tactics}(A) give
+$\rho_{\mathrm{wp}}$ under each rule. For the consensus, removing routine steps (16{,}009 labelled steps, 17.6\%;
+109 proofs drop below two labelled steps) gives 0.900 [0.872, 0.929] against 0.897 [0.874, 0.919] with all steps,
+a ratio of 1.003 [0.981, 1.026]. Treating 03, 06 and 68 as non-areas (11{,}063 steps, 12.2\%; 842 proofs) gives
+0.904 [0.879, 0.932] (ratio 1.008 [0.994, 1.021]), and both together (24{,}939 steps, 27.4\%; 945 proofs) give
+0.903 [0.872, 0.935] (1.007 [0.980, 1.034]). The narrower and wider tactic rules agree: 0.890 [0.864, 0.915]
+without arithmetic closers and 0.891 [0.857, 0.926] without closing steps, and the pairs form gives 0.882 [0.851,
+0.914]. Haiku and Sonnet move by at most 0.016 under any rule (Haiku 0.846 with all steps, 0.836 to 0.851 under the
+rules; Sonnet 0.865, 0.849 to 0.875). The Step whole-proof labels have wider intervals and move toward more order
+when routine steps leave: on sample B, 0.876 [0.808, 0.942] with all steps, 0.817 [0.748, 0.891] without routine
+steps (ratio 0.933 [0.865, 1.002]) and 0.805 [0.728, 0.892] with both rules (0.919 [0.843, 0.998]); on sample A,
+0.911 [0.810, 1.021] and 0.881 [0.745, 1.057].
+
+\paragraph{Against a labeller that reads one goal at a time.} The one-goal labels move the other way from where
+they start. On sample B the names-hidden one-goal labels give 0.988 [0.935, 1.044] with all steps and 0.936
+[0.880, 0.996] without routine steps (ratio 0.948 [0.902, 0.993]); on sample A the one-goal labels give 0.977
+[0.900, 1.064] and 0.926 [0.845, 1.020]. A labeller that sees one goal at a time thus shows some order once routine
+steps are gone, as expected if goal content alone makes the non-routine steps of a proof look alike. To compare
+the consensus with a one-goal labeller on identical pairs, we keep the steps labelled by both, remove a step
+under a rule when either label calls for it, and divide the consensus ratio by the one-goal ratio, with a paired
+bootstrap. On sample B this ratio is 0.860 [0.788, 0.937] with all steps, 0.925 [0.844, 1.018] without routine
+steps, 0.872 [0.787, 0.966] without 03/06/68, 0.963 [0.864, 1.080] with both rules and 0.999 [0.900, 1.116]
+without closing steps. On sample A it is 0.884 [0.775, 1.006] with all steps, 0.932 [0.807, 1.079] without
+routine steps and 0.998 [0.845, 1.195] with both rules. So the consensus ratio itself does not depend on routine
+steps, but about half of its gap to a one-goal labeller sits at routine and closing steps: there a judge that reads
+the whole proof labels the step with its neighbours' area, and a judge that reads only the goal does not.
+
+\paragraph{Proof-level prevalence.} Figure~\ref{fig:routine-tactics}(B) gives the share of proofs with a switch.
+For the consensus it is 0.359 [0.349, 0.370] with all steps (7{,}781 proofs), 0.331 [0.321, 0.342] without routine
+steps, 0.330 [0.319, 0.341] without 03/06/68 and 0.307 [0.297, 0.318] with both rules; the pairs form gives 0.307
+[0.297, 0.317] and the rule on closing steps 0.292 [0.282, 0.303]. With both rules the share is about one seventh
+lower. The adjacent switch rate barely moves (0.109 with all steps, 0.106 with both rules), so the drop comes
+mostly from proofs whose only switching pair involves a removed step, and from shorter labelled sequences, which
+have fewer chances to switch.
+Haiku labels 03, 06 and 68 more often (16.9\% of its labels against 12.2\% for the consensus), and its share falls
+further, from 0.603 to 0.455 without these classes and to 0.429 with both rules; Sonnet falls from 0.543 to 0.486
+and 0.448. Routine steps lean toward some areas: consensus-labelled routine steps are more often in 26 (real
+functions; 14.2\% against 8.2\% of other steps), 11, 18 and 68, and less often in 28 (measure and integration),
+13 and 54.
+
+\paragraph{Reading.} Leaving out routine tactics, the 03/06/68 classes, or both, changes the headline
+$\rho_{\mathrm{wp}}$ of every Claude labeller by about 1\% or less, with intervals that sit within $\pm 3.5\%$ of
+no change; the share of proofs with a switch falls by about 3 points for each rule and 5 points for both for the consensus,
+and more for Haiku,
+whose 03/06/68 labels make up a larger part of its switches. The order effect relative to a one-goal labeller is
+smaller without routine steps (about 7\% fewer switches instead of 14\%), and its interval then includes 1 on both
+Step samples, so part of what the whole-proof judges add is carrying an area through side-condition steps. The
+list of routine tactics is a choice; the narrow list of arithmetic closers and the list-free rule on closing steps
+bracket it and give the same picture.
+
+\begin{table*}[t]
+  \centering
+  \footnotesize
+  \caption{The within-proof matched ratio $\rho_{\mathrm{wp}}$ (adjacent steps against far steps of the same proof
+  at matched goal similarity; below 1 means neighbours switch less than their content predicts) changes by about
+  1\% or less for the Claude labellers when routine tactics or the MSC classes 03, 06 and 68 are left out. Removed:
+  labelled steps and proofs (with fewer than two labelled steps left) removed from the consensus (the area both
+  Claude judges give a step). Step B: the Step judge on sample B reading whole proofs (686 proofs) and one goal per
+  call with names hidden (partial, 717 proofs). Last column: share of consensus proofs with at least one switch.
+  95\% bootstrap intervals over proofs.}
+  \label{tab:routine-tactics}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lrrlllllr}
+    \toprule
+    Rule & \multicolumn{2}{c}{Removed} & Consensus & Haiku & Sonnet & Step B, whole & Step B, one goal & Proofs w/ switch \\
+         & steps & proofs & & & & & & \\
+    \midrule
+    All steps & -- & -- & 0.897 [0.874, 0.919] & 0.846 [0.832, 0.860] & 0.865 [0.850, 0.881] & 0.876 [0.808, 0.942] & 0.988 [0.935, 1.044] & 0.359 \\
+    No routine & 16{,}009 & 109 & 0.900 [0.872, 0.929] & 0.851 [0.835, 0.867] & 0.875 [0.856, 0.894] & 0.817 [0.748, 0.891] & 0.936 [0.880, 0.996] & 0.331 \\
+    No arithmetic closers & 2{,}102 & 12 & 0.890 [0.864, 0.915] & 0.841 [0.826, 0.855] & 0.863 [0.848, 0.880] & 0.885 [0.812, 0.956] & 0.989 [0.932, 1.049] & 0.352 \\
+    No closing steps & 27{,}375 & 258 & 0.891 [0.857, 0.926] & 0.836 [0.817, 0.855] & 0.849 [0.827, 0.871] & 0.802 [0.718, 0.892] & 0.944 [0.869, 1.020] & 0.292 \\
+    No 03/06/68 & 11{,}063 & 842 & 0.904 [0.879, 0.932] & 0.848 [0.831, 0.866] & 0.867 [0.850, 0.884] & 0.857 [0.775, 0.952] & 0.951 [0.885, 1.014] & 0.330 \\
+    No routine, no 03/06/68 & 24{,}939 & 945 & 0.903 [0.872, 0.935] & 0.846 [0.826, 0.867] & 0.871 [0.851, 0.891] & 0.805 [0.728, 0.892] & 0.890 [0.827, 0.956] & 0.307 \\
+    Pairs form, no routine end & -- & -- & 0.882 [0.851, 0.914] & 0.836 [0.818, 0.854] & 0.854 [0.832, 0.876] & 0.872 [0.781, 0.966] & 0.938 [0.867, 1.009] & 0.307 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_routine_tactics.pdf}
+  \caption{Leaving out routine tactics or the MSC classes 03, 06 and 68 moves the headline ratio little and the
+  share of proofs with a switch by a few points. (A) Within-proof matched ratio $\rho_{\mathrm{wp}}$ under each
+  rule for the Claude consensus, each Claude judge and the Step judge on its two samples (whole proof, one goal per
+  call, and one goal per call with names hidden, the last partial); dashed line at 1 (no order effect).
+  (B) Share of proofs with at least two labelled steps that have at least one switch. Bars are 95\% bootstrap
+  intervals over proofs.}
+  \label{fig:routine-tactics}
+\end{figure*}
