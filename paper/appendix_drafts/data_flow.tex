@@ -1,0 +1,73 @@
+% DRAFT: wording is the author's to rewrite.
+% Every count is rebuilt or traced by scripts/data_flow.py; results/data_flow/counts.csv holds each count with its
+% filter, its source and where the paper prints it, and results/data_flow/REPORT.md lists the wording fixes.
+% Not yet \input from appendix.tex: the paper loop decides where it goes.
+
+\subsection{Where each Mathlib count comes from}
+\label{app:data-flow}
+
+The paper reports results on several populations of LeanDojo Benchmark 4 proofs, and each is cut from the one
+above it by a single filter. Table~\ref{tab:data-flow} lists them in that order. A few terms recur. A
+\emph{consensus step} is a step to which both Claude judges give the same two-digit Mathematics Subject
+Classification (MSC 2020) code. A \emph{cited-lemma label} is the majority area of the Mathlib lemmas a tactic
+cites, read from the folder of the file that defines each lemma, with no judge involved. The plain variant places
+a cited name in a file by four rules in turn (the theorem's own namespaces, the exact name, the majority file of
+its namespace, a unique name suffix); the \emph{strict} variant keeps only the first two, so it labels fewer steps.
+A \emph{move} joins two consecutive consensus steps of one proof, and a \emph{switch} is a move between two areas.
+
+The benchmark contains every proof the LeanDojo tracer extracted from Mathlib at commit \texttt{29dcec07}, together
+with the libraries Mathlib depends on: 1{,}019 of its proofs come from Batteries (the general-purpose Lean
+library) and Aesop (a proof-search tactic). They stay in every population below because the benchmark files them
+with Mathlib; they are 150 of the 8{,}423 pilot proofs and 130 of the 7{,}781 headline proofs.
+
+\begin{table*}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Each population is the one above it (or the one named) after one filter. Proofs and steps are counts of
+  LeanDojo Benchmark 4 proofs and of their tactic steps; for derived samples the steps column holds what the
+  sample is counted in. Every count is rebuilt from the saved inputs in \texttt{data/repro/}, or read from the
+  committed result file named in \texttt{results/data\_flow/counts.csv} where it needs inputs outside them
+  (marked $^\dagger$).}
+  \label{tab:data-flow}
+  \begin{tabular}{@{}llrrl@{}}
+    \toprule
+    Population & Filter & Proofs & Steps & Used in \\
+    \midrule
+    Benchmark, all splits & every traced proof & 61{,}544 & 259{,}580 & cited-lemma checks \\
+    \quad training split & random split, train & 59{,}557 & 250{,}814 & \\
+    \quad\quad Pilot & 8+ tactic steps (all such proofs) & 8{,}423 & 128{,}559 & judges' input, Table~\ref{tab:data} \\
+    \quad\quad\quad labelled steps & both judges, $\leq$48 steps a proof & 8{,}423 & 125{,}469 & label variants \\
+    \quad\quad\quad consensus & 1+ consensus steps & 7{,}926 & 91{,}195 & \\
+    \quad\quad\quad\quad Headline & 2+ consensus steps & 7{,}781 & 91{,}050 & all main results \\
+    & \quad moves; switches & & 83{,}269; 9{,}069 & \\
+    \quad\quad\quad\quad\quad length bands & 12+, 16+, 24+, 32+ tactic steps & 4{,}112 to 510 & & Table~\ref{tab:prevalence} \\
+    \quad\quad\quad\quad\quad confident steps & 2+ steps, both confidences $\geq 0.7$ & 3{,}437 & & Section~\ref{sec:switches} \\
+    \quad\quad\quad\quad\quad file metadata & file in commit metadata (4{,}447 files) & 7{,}651 & & lemma history \\
+    \quad\quad\quad\quad\quad held-out folds & file hashed into folds 1--4 of 5 & 6{,}227 & 66{,}366 moves & next-area models \\
+    \quad\quad\quad\quad\quad\quad retrieval$^\dagger$ & a step cites a lemma in the corpus & 4{,}889 & 15{,}322 & retrieval \\
+    \quad\quad\quad\quad\quad nested blocks once$^\dagger$ & still 8+ tactics & 7{,}578 & 80{,}708 moves & project comparison \\
+    \quad\quad\quad\quad\quad with cited lemmas & 2+ steps with both labels & 5{,}664 & & judge-free check \\
+    \quad\quad\quad\quad\quad third judge$^\dagger$ & random subsample & 125 & 312 switches & judge replication \\
+    \quad\quad\quad coarse areas$^\dagger$ & 2+ consensus steps, 6 groups & 8{,}185 & & Table~\ref{tab:prevalence} \\
+    \quad\quad\quad cited lemmas & 2+ cited-lemma steps (plain) & 6{,}662 & 29.9\% labelled & Section~\ref{sec:premises} \\
+    \quad\quad\quad shuffled order$^\dagger$ & random sample, steps shuffled & 300 & & judge-order control \\
+    & \quad consensus in both orders & 265 & 2{,}978 & \\
+    & \quad consensus in every run & 257 & 2{,}763 & \\
+    \quad\quad\quad embedding$^\dagger$ & random sample, file with an area & 4{,}000 & 60{,}601 & step embedding \\
+    \quad cited lemmas, all splits & 2+ cited-lemma steps (plain) & 16{,}298 & 32.6\% labelled & judge-free ratio \\
+    \quad cited lemmas, strict & 2+ cited-lemma steps (strict) & 10{,}199 & & lemma history \\
+    \quad\quad file metadata & file in the commit metadata & 10{,}198 & & lemma history \\
+    Lemma names & distinct theorem names & 61{,}542 & & traced lemmas \\
+    \quad retrieval corpus & name filed in exactly one file & 61{,}540 & & retrieval \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+Two pairs of counts differ by design. The 16{,}298 and 6{,}662 proofs carry two or more cited-lemma labels over
+the whole benchmark and over the pilot; the 32.6\% coverage beside the pilot result is over the whole benchmark,
+and the pilot's own coverage is 29.9\%. The 10{,}199 and 10{,}198 proofs use the strict variant; one of the
+10{,}199 is filed in Batteries, outside the commit metadata the import-depth analysis reads. In the shuffled-order
+control, 300 pilot proofs were relabelled; 265 have consensus steps in both reading orders, which is the
+population for the raw ratio, and 257 have consensus steps in every run, which is the population for the
+comparisons across runs.
