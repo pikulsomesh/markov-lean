@@ -177,7 +177,8 @@ def test_split_is_stratified_and_order_free():
         n_dev_hash = int(((g.sp == "dev") & ~g.seen).sum()) + int(g.seen.sum())
         assert n_dev_hash >= len(g) // 2, c
     assert set(strict[strict.sp == "test"].msc) == set(strict.msc) - {"03"}
-    assert int((strict.sp == "test").sum()) == 261
+    # 261 when the split was fixed; 8 of them were the Herstein chapter 4 rows, family since 2026-12-13
+    assert int((strict.sp == "test").sum()) == 253
     shuffled = gold.sample(frac=1, random_state=3)
     assert (G.eval_split(shuffled).loc[gold.index] == sp).all()
     assert not (G.eval_split(gold, seed=1) == sp).all()

@@ -444,12 +444,17 @@ def check_previews(paper: Path, rep: Report, lines: list["TexLine"] | None = Non
     \\maybefigure, \\maybetable, \\resultstable or \\lettered count, plus the results macros; a preview no section uses never prints."""
     prev = paper / "figures" / "preview"
     figs = paper / "figures"
+    snap = paper / "snapshot"   # the committed copy a fresh clone builds from (scripts/paper_snapshot.sh)
     named = None if lines is None else {n for l in lines for m in MAYBE_RE.findall(l.code) for n in m if n} | {"results_macros"}
+
+    def real(name: str) -> bool:
+        return (figs / name).is_file() or (snap / name).is_file()
+
     if prev.is_dir() and any(prev.iterdir()):
         used = sorted(p.stem for p in prev.glob("*.pdf")
-                      if not (figs / p.name).is_file() and (named is None or p.stem in named))
+                      if not real(p.name) and (named is None or p.stem in named))
         tables = sorted(p.stem for p in prev.glob("*.tex")
-                        if not (figs / p.name).is_file() and (named is None or p.stem in named))
+                        if not real(p.name) and (named is None or p.stem in named))
         details = [f"figure preview in use: {n}" for n in used] + [f"table/macros preview in use: {n}" for n in tables]
         if details:
             rep.add("FAIL", "placeholders", f"{len(details)} synthetic preview(s) would print in place of results "

@@ -18,7 +18,8 @@ area, so we keep proofs with at least 8 tactics
 % Table `labels`.
 Two LLM judges, Claude Haiku 5.5 and Claude Sonnet 5.5, independently assign
 a two-digit MSC 2020 code \citep{msc2020} to each proof and to each of its
-steps (an even sample of 48 steps for the few longer proofs). A judge sees the
+% DRAFT (clarity pass): 'an even sample' could read as an even number of steps.
+steps (48 evenly spaced steps for the few longer proofs). A judge sees the
 theorem and all its steps in one call, labels the goal before each step, and
 gives bookkeeping goals, such as introducing variables or splitting a
 conjunction, the area of the surrounding argument. A step's consensus label,
@@ -36,9 +37,11 @@ gold accuracy is within 5 points of the better Claude judge and its step-level
 $\kappa$ with the Claude consensus is at least 0.60
 (Appendix~\ref{app:third-judge}). We ran five such judges, Nemotron 3.5
 Super, GLM 5.3 Flash, Step 5 (preview), MiniMax M3.1 Flash and Mistral Large
-4, and the first three meet this check.
+% DRAFT (clarity pass): 'meet this check' is pass/fail language.
+4, and we use the labels of the first three.
 
-A second, free label is the premise area: the premises of a step are the
+% DRAFT (clarity pass): 'free' is jargon (it meant: costs no model call).
+A second label, which needs no judge, is the premise area: the premises of a step are the
 lemmas it cites, and its premise area is the majority Mathlib folder (a directory of Mathlib's source tree, such
 as \texttt{Analysis} or \texttt{NumberTheory}) of the
 % DRAFT: code path moved out of the main text; Mathlib folder defined.
@@ -48,7 +51,9 @@ It measures what a step uses, not what its goal is about.
 \subsection{Area coherence}
 \label{sec:coherence-def}
 Let $y_{p,1},\dots,y_{p,L_p}$ be the areas of the labelled steps of proof
-$p$, in order, and $n_{p,a}$ the number of them in area $a$. The switch rate
+% DRAFT (clarity pass): 'move' was used from Figure 2 on ('switches per move') but defined only in the appendix.
+$p$, in order, and $n_{p,a}$ the number of them in area $a$. A move is a pair of consecutive labelled steps; a
+switch is a move between two areas. The switch rate
 of $p$ and its expectation when the proof's own labels are put in random order
 are
 \begin{align}
@@ -70,10 +75,9 @@ this is a guide, not a guarantee.
 The raw ratio mixes order with content. Consecutive goals are near copies, so
 a labeller that reads one goal at a time also forms runs. The within-proof
 matched ratio compares adjacent steps only with steps of the same proof whose
-goals are equally similar. Positions count labelled steps. A proof longer than 48 tactics
-shows the judges an even sample of 48 steps (167 of the
-\resSwitchJudgeProofs{} proofs), and steps where the judges disagree are
-dropped, so two steps are adjacent when no labelled step lies between them.
+% DRAFT (clarity pass): the 48-step sample was already stated in Section 3.2; with 'move' defined above, the adjacency rule is one sentence.
+goals are equally similar. Positions count labelled steps, so two steps are adjacent when no labelled step lies
+between them (167 of the \resSwitchJudgeProofs{} proofs are sampled to 48 steps).
 Take the pairs $(t,u)$ of labelled steps of proof
 $p$ at most 10 labelled positions apart, and place each pair in a cell $c$
 defined by three similarity measures of its two goals. A goal's target is

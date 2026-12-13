@@ -636,6 +636,9 @@ def gap_rows(res: dict) -> pd.DataFrame:
 
 
 def draw(tab: pd.DataFrame, out: Path, name: str = "projects") -> list[Path]:
+    """Figure: (A) rho_wp and (B) the share of proofs that switch, one row per project.  Rows are grouped by
+    who wrote them (Mathlib, human projects, AI projects) with a gap between groups; each group is labelled in the
+    empty left of B, whose axis runs over the whole 0-100% range so the labels cover no point."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -645,28 +648,50 @@ def draw(tab: pd.DataFrame, out: Path, name: str = "projects") -> list[Path]:
     t = tab[tab["view"] == "8+ tactics"].reset_index(drop=True)
     colour = {"human (library)": style.ROLE["control"], "human": style.ROLE["baseline"],
               "AI": style.ROLE["result"], "mixed": style.ROLE["context"]}
+    key = {"human (library)": "Library", "human": "Human-written",
+           "AI": "AI-written", "mixed": "Mixed authorship"}
+    order = [k for k in ("human (library)", "human", "mixed", "AI") if k in set(t["authorship"])]
+    t = t.assign(_g=t["authorship"].map({k: i for i, k in enumerate(order)})).sort_values("_g", kind="stable")
+    # y positions top to bottom, with a half-row gap between authorship groups
+    ys, y, prev = [], 0.0, None
+    for g in t["_g"]:
+        if prev is not None and g != prev:
+            y -= 0.5
+        ys.append(y)
+        y -= 1.0
+        prev = g
+    ys = np.array(ys)
+    gaps = [(ys[i - 1] + ys[i]) / 2 for i in range(1, len(ys)) if t["_g"].iloc[i] != t["_g"].iloc[i - 1]]
     with style.context():
         fig, axes = plt.subplots(1, 2, figsize=(style.TEXT_WIDTH, 1.95), layout="constrained", sharey=True)
-        y = np.arange(len(t))[::-1]
-        for ax, (col, lo, hi, xlabel, ref) in zip(axes, [
-                ("rho_wp_all3", "rho_wp_all3_lo", "rho_wp_all3_hi", r"within-proof matched ratio $\rho_{\mathrm{wp}}$", 1.0),
-                ("prevalence", "prevalence_lo", "prevalence_hi", "share of proofs that switch", None)]):
-            for yi, r in zip(y, t.itertuples()):
+        for ax, (col, lo, hi, scale) in zip(axes, [("rho_wp_all3", "rho_wp_all3_lo", "rho_wp_all3_hi", 1.0),
+                                                   ("prevalence", "prevalence_lo", "prevalence_hi", 100.0)]):
+            for yi, r in zip(ys, t.itertuples()):
                 c, mk = colour[r.authorship]
                 v, a, b = getattr(r, col), getattr(r, lo), getattr(r, hi)
                 if v is None or not np.isfinite(v):
                     continue
+                v, a, b = v * scale, a * scale, b * scale
                 ax.errorbar(v, yi, xerr=[[v - a], [b - v]], fmt=mk, color=c, ms=5, capsize=2, lw=1.2)
-            if ref is not None:
-                ax.axvline(ref, **style.REFERENCE_LINE)
-            ax.set_xlabel(xlabel)
-        axes[0].set_yticks(y, [f"{n} ({p:,})" for n, p in zip(t["name"], t["proofs"])])
-        handles = [plt.Line2D([], [], color=colour[k][0], marker=colour[k][1], ls="", label=k)
-                   for k in ("human (library)", "human", "AI") if k in set(t["authorship"])]
-        # in the empty left of B, under the Mathlib row (the projects' shares all sit further right)
-        axes[1].legend(handles=handles, loc="upper left", bbox_to_anchor=(0.0, 0.9), frameon=False,
-                       borderaxespad=0.0, handletextpad=0.2, labelspacing=0.3)
-        style.panel_labels(axes)
+            for g in gaps:
+                ax.axhline(g, color=style.COLORS["gray_light"], lw=0.6)
+            ax.tick_params(axis="y", length=0)
+        axA, axB = axes
+        axA.axvline(1.0, **style.REFERENCE_LINE)
+        axA.text(1.0, ys[0] + 0.55, " 1 = no runs", ha="left", va="center", fontsize=style.TICK_PT,
+                 color=style.COLORS["gray_dark"])
+        axA.set_xlabel(r"Within-proof matched ratio $\rho_{\mathrm{wp}}$")
+        axB.set_xlim(0, 100)
+        axB.set_xticks([0, 25, 50, 75, 100])
+        axB.set_xlabel("Proofs that switch area at least once (%)")
+        axA.set_ylim(ys[-1] - 0.6, ys[0] + 0.9)
+        axA.set_yticks(ys, [f"{n} ({p:,})" for n, p in zip(t["name"], t["proofs"])])
+        # direct group labels instead of a legend: every share is above 30%, so the left of B is empty
+        for k in order:
+            yy = ys[(t["authorship"] == k).to_numpy()]
+            axB.text(2, yy.mean(), key[k], ha="left", va="center", fontsize=style.TICK_PT, color=colour[k][0],
+                     fontweight="bold")
+        style.panel_labels(axes, xs=[-0.36, -0.06])
         paths = style.save(fig, out / name)
         plt.close(fig)
     return paths

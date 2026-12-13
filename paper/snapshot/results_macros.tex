@@ -1,0 +1,679 @@
+% Do not edit by hand; rerun the command. Missing numbers print as a red dash (\tbd).
+\newcommand{\resNumProofs}{8{,}423}  % LeanDojo proofs the Markov model was fit on (after the length filter); from <full LeanDojo fit, not in the repo>/full_report.json
+\newcommand{\resNumSteps}{128{,}559}  % tactic steps in those proofs; from <full LeanDojo fit, not in the repo>/full_report.json
+\newcommand{\resNumMicrostates}{200}  % k-means microstates of the model; from results/pilot3/msm
+\newcommand{\resLag}{1}  % lag tau of the model, in proof steps; from results/pilot3/msm
+\newcommand{\resNumMacrostates}{10}  % PCCA+ macrostates m; from results/pilot3/msm
+\newcommand{\resSlowestTimescale}{735.8}  % slowest implied timescale t2, in proof steps; from results/pilot3/msm
+\newcommand{\resChecksFailed}{3}  % number of model checks that failed; from results/pilot3/msm
+\newcommand{\resNumLabelledSteps}{113{,}952}  % judge-labelled steps the macrostates were scored on; from results/pilot3/pilot_report.json
+\newcommand{\resMacroNMI}{0.05}  % NMI of the macrostates against the judges' consensus MSC codes; from results/pilot3/pilot_report.json
+\newcommand{\resMacroARI}{0.00}  % ARI of the macrostates against the same labels; from results/pilot3/pilot_report.json
+\newcommand{\resFolderNMI}{0.56}  % NMI of the Mathlib-folder baseline; from results/pilot3/pilot_report.json
+\newcommand{\resFolderARI}{0.41}  % ARI of the Mathlib-folder baseline; from results/pilot3/pilot_report.json
+\newcommand{\resRandomNMI}{\tbd}  % NMI of a random partition with the macrostates' sizes (robustness)
+\newcommand{\resRandomARI}{\tbd}  % ARI of that random partition (robustness)
+\newcommand{\resMacroAMI}{\tbd}  % AMI of the macrostates against the judges' consensus MSC codes (robustness)
+\newcommand{\resMacroNMILo}{0.04}  % lower end of the 95% bootstrap interval of the macrostates' NMI; from results/pilot3/significance/significance.json
+\newcommand{\resMacroNMIHi}{0.06}  % upper end of that interval; from results/pilot3/significance/significance.json
+\newcommand{\resFolderAMI}{\tbd}  % AMI of the Mathlib-folder baseline (robustness)
+\newcommand{\resNamespaceNMI}{\tbd}  % NMI of the theorem-namespace baseline (robustness)
+\newcommand{\resNamespaceAMI}{\tbd}  % AMI of the theorem-namespace baseline (robustness)
+\newcommand{\resKmeansNMI}{\tbd}  % NMI of k-means on the same goal-state features, no dynamics (robustness)
+\newcommand{\resKmeansAMI}{\tbd}  % AMI of that k-means baseline (robustness)
+\newcommand{\resNullRowNMI}{0.00}  % mean NMI of the macrostates with their labels shuffled over all steps; from results/pilot3/significance/significance.json
+\newcommand{\resNullRowP}{0.001}  % p-value of the macrostates' NMI against that shuffle; from results/pilot3/significance/significance.json
+\newcommand{\resNullProofNMI}{\tbd}  % mean NMI of the macrostates with whole proofs' sequences swapped (same length)
+\newcommand{\resNullProofP}{\tbd}  % p-value of the macrostates' NMI against that swap
+\newcommand{\resNullWithinNMI}{0.05}  % mean NMI of the macrostates with their labels shuffled within each proof (significance); from results/pilot3/significance/significance.json
+\newcommand{\resNullWithinP}{0.918}  % p-value of the macrostates' NMI against that within-proof shuffle; from results/pilot3/significance/significance.json
+\newcommand{\resGateOne}{failed}  % gate 1 outcome: passed or failed; from results/pilot3/pilot_report.json
+\newcommand{\resJudgeKappa}{0.71}  % Cohen's kappa between the two judges on steps; from results/pilot3/pilot_report.json
+\newcommand{\resJudgeAgreement}{73}  % raw step-level agreement between the judges, in percent; from results/pilot3/pilot_report.json
+\newcommand{\resJudgeCeilingNMI}{\tbd}  % NMI between the two judges (robustness ceiling)
+\newcommand{\resSyntheticNMI}{\tbd}  % NMI of the macrostates against the planted areas on synthetic data
+\newcommand{\resFlowsShown}{10}  % number of flows drawn in the area-flow figure; from results/pilot3/judge/labels.parquet
+\newcommand{\resFlowCoverage}{29}  % share of area changes those flows cover, in percent; from results/pilot3/judge/labels.parquet
+\newcommand{\resChordAreas}{8}  % areas with their own arc in the area chord figure (the rest are Other); from results/pilot3/judge/labels.parquet
+\newcommand{\resChordCoverage}{90}  % share of area changes the chord figure draws (all but moves within Other), in percent; from results/pilot3/judge/labels.parquet
+\newcommand{\resNetAreas}{8}  % areas drawn as nodes in the area network figure; from results/pilot3/judge/labels.parquet
+\newcommand{\resNetFlows}{16}  % number of arrows (largest directed flows) in the area network figure; from results/pilot3/judge/labels.parquet
+\newcommand{\resNetCoverage}{33}  % share of area changes those arrows cover, in percent; from results/pilot3/judge/labels.parquet
+\newcommand{\resSearchSeeds}{1}  % seeds per problem in the search runs; from results/mac_overnight_b64
+\newcommand{\resSearchCondition}{\texttt{area\_l0.3}}  % search condition reported as the area prior (full, or area_l<lambda> on its own); from results/mac_overnight_b64
+\newcommand{\resSearchExpansions}{64}  % search budget: prover calls (expansions) per problem; from results/mac_overnight_b64
+\newcommand{\resSearchWallTime}{1{,}200}  % search budget: wall time per problem, in seconds; from results/mac_overnight_b64
+\newcommand{\resSearchSharedMiniF}{244}  % minif2f: problems both the LM prior and the area prior ran (base, area and gain are over these); from results/mac_overnight_b64
+\newcommand{\resSearchBaseMiniF}{40.6}  % minif2f: problems solved (%) with the LM prior alone; from results/mac_overnight_b64
+\newcommand{\resSearchAreaMiniF}{41.4}  % minif2f: problems solved (%) with the area prior; from results/mac_overnight_b64
+\newcommand{\resSearchGainMiniF}{$+0.8$~points}  % minif2f: change in problems solved, area prior minus LM prior, in points; from results/mac_overnight_b64
+\newcommand{\resSearchGainLoMiniF}{$+0.0$}  % minif2f: lower end of the paired 95% bootstrap interval of that change; from results/mac_overnight_b64
+\newcommand{\resSearchGainHiMiniF}{$+2.0$}  % minif2f: upper end of that interval; from results/mac_overnight_b64
+\newcommand{\resSearchRandomGainMiniF}{$+0.4$~points}  % minif2f: random scores at the same weight minus LM prior, in points; from results/mac_overnight_b64
+\newcommand{\resSearchProblemsMiniF}{244}  % minif2f: problems in the search runs; from results/mac_overnight_b64
+\newcommand{\resSearchStatementErrorsMiniF}{32}  % minif2f: problems with a statement error in every condition they ran (the statement itself fails); from results/mac_overnight_b64
+\newcommand{\resSearchStatementErrorsSomeMiniF}{0}  % minif2f: problems with a statement error in some conditions but not all (a Lean timeout or REPL restart at the statement); from results/mac_overnight_b64
+\newcommand{\resSearchGainElabMiniF}{$+0.9$~points}  % minif2f: area prior minus LM prior, in points, on the problems with no statement error under either; from results/mac_overnight_b64
+\newcommand{\resSearchGainElabLoMiniF}{$+0.0$}  % minif2f: lower end of the paired 95% bootstrap interval of that change; from results/mac_overnight_b64
+\newcommand{\resSearchGainElabHiMiniF}{$+2.4$}  % minif2f: upper end of that interval; from results/mac_overnight_b64
+\newcommand{\resSearchClassifierSharedMiniF}{244}  % minif2f: problems both the LM prior and the classifier-area prior (classifier_l0.3) ran; from results/mac_overnight_b64
+\newcommand{\resSearchClassifierMiniF}{41.0}  % minif2f: problems solved (%) with the classifier-area prior, on those; from results/mac_overnight_b64
+\newcommand{\resSearchClassifierGainMiniF}{$+0.4$~points}  % minif2f: classifier-area prior minus LM prior, in points; from results/mac_overnight_b64
+\newcommand{\resSearchClassifierGainLoMiniF}{$+0.0$}  % minif2f: lower end of the paired 95% bootstrap interval of that change; from results/mac_overnight_b64
+\newcommand{\resSearchClassifierGainHiMiniF}{$+1.2$}  % minif2f: upper end of that interval; from results/mac_overnight_b64
+\newcommand{\resSearchClassifierGainPMiniF}{1.000}  % minif2f: exact McNemar p of classifier-area prior against LM prior (unadjusted); from results/mac_overnight_b64
+\newcommand{\resSearchClassifierVsRandomMiniF}{$+0.0$~points}  % minif2f: classifier-area prior minus random scores at the same weight, in points, on the problems both ran; from results/mac_overnight_b64
+\newcommand{\resSearchClassifierVsRandomLoMiniF}{$-1.2$}  % minif2f: lower end of the paired 95% bootstrap interval of that change; from results/mac_overnight_b64
+\newcommand{\resSearchClassifierVsRandomHiMiniF}{$+0.8$}  % minif2f: upper end of that interval; from results/mac_overnight_b64
+\newcommand{\resSearchClassifierVsRandomPMiniF}{1.000}  % minif2f: exact McNemar p of classifier-area prior against random scores (unadjusted); from results/mac_overnight_b64
+\newcommand{\resSearchSharedPutnam}{\tbd}  % putnam: problems both the LM prior and the area prior ran (base, area and gain are over these)
+\newcommand{\resSearchBasePutnam}{\tbd}  % putnam: problems solved (%) with the LM prior alone
+\newcommand{\resSearchAreaPutnam}{\tbd}  % putnam: problems solved (%) with the area prior
+\newcommand{\resSearchGainPutnam}{\tbd}  % putnam: change in problems solved, area prior minus LM prior, in points
+\newcommand{\resSearchGainLoPutnam}{\tbd}  % putnam: lower end of the paired 95% bootstrap interval of that change
+\newcommand{\resSearchGainHiPutnam}{\tbd}  % putnam: upper end of that interval
+\newcommand{\resSearchRandomGainPutnam}{\tbd}  % putnam: random scores at the same weight minus LM prior, in points
+\newcommand{\resSearchProblemsPutnam}{\tbd}  % putnam: problems in the search runs
+\newcommand{\resSearchStatementErrorsPutnam}{\tbd}  % putnam: problems with a statement error in every condition they ran (the statement itself fails)
+\newcommand{\resSearchStatementErrorsSomePutnam}{\tbd}  % putnam: problems with a statement error in some conditions but not all (a Lean timeout or REPL restart at the statement)
+\newcommand{\resSearchGainElabPutnam}{\tbd}  % putnam: area prior minus LM prior, in points, on the problems with no statement error under either
+\newcommand{\resSearchGainElabLoPutnam}{\tbd}  % putnam: lower end of the paired 95% bootstrap interval of that change
+\newcommand{\resSearchGainElabHiPutnam}{\tbd}  % putnam: upper end of that interval
+\newcommand{\resSearchClassifierSharedPutnam}{\tbd}  % putnam: problems both the LM prior and the classifier-area prior (classifier_l0.3) ran
+\newcommand{\resSearchClassifierPutnam}{\tbd}  % putnam: problems solved (%) with the classifier-area prior, on those
+\newcommand{\resSearchClassifierGainPutnam}{\tbd}  % putnam: classifier-area prior minus LM prior, in points
+\newcommand{\resSearchClassifierGainLoPutnam}{\tbd}  % putnam: lower end of the paired 95% bootstrap interval of that change
+\newcommand{\resSearchClassifierGainHiPutnam}{\tbd}  % putnam: upper end of that interval
+\newcommand{\resSearchClassifierGainPPutnam}{\tbd}  % putnam: exact McNemar p of classifier-area prior against LM prior (unadjusted)
+\newcommand{\resSearchClassifierVsRandomPutnam}{\tbd}  % putnam: classifier-area prior minus random scores at the same weight, in points, on the problems both ran
+\newcommand{\resSearchClassifierVsRandomLoPutnam}{\tbd}  % putnam: lower end of the paired 95% bootstrap interval of that change
+\newcommand{\resSearchClassifierVsRandomHiPutnam}{\tbd}  % putnam: upper end of that interval
+\newcommand{\resSearchClassifierVsRandomPPutnam}{\tbd}  % putnam: exact McNemar p of classifier-area prior against random scores (unadjusted)
+\newcommand{\resSwitchJudgeProofs}{7{,}781}  % switches, judge: proofs with at least two area-labelled steps; from switches
+\newcommand{\resSwitchJudgeHas}{35.9}  % switches, judge: proofs with at least one switch, in percent; from switches
+\newcommand{\resSwitchJudgeHasLo}{34.8}  % switches, judge: lower end of its 95% bootstrap interval over proofs, in percent; from switches
+\newcommand{\resSwitchJudgeHasHi}{37.0}  % switches, judge: upper end of that interval, in percent; from switches
+\newcommand{\resSwitchJudgeRate}{0.115}  % switches, judge: switches per move (switches / (length - 1)), mean over proofs; from switches
+\newcommand{\resSwitchJudgeDwell}{8.3}  % switches, judge: mean dwell: steps in one area before a switch, mean over proofs; from switches
+\newcommand{\resSwitchJudgeOffMode}{10.7}  % switches, judge: share of a proof's steps outside its main area, mean over proofs, in percent; from switches
+\newcommand{\resSwitchJudgeRateShuffle}{0.162}  % switches, judge: switches per move under the within-proof shuffle null; from switches
+\newcommand{\resSwitchJudgeRateShuffleP}{0.002}  % switches, judge: two-sided permutation p of the switch rate against that null; from switches
+\newcommand{\resSwitchJudgeHasMarkov}{49.3}  % switches, judge: proofs with a switch under the per-folder Markov null, in percent; from switches
+\newcommand{\resSwitchJudgeHasMarkovP}{0.002}  % switches, judge: two-sided permutation p of the share with a switch against it; from switches
+\newcommand{\resSwitchJudgeHasPooled}{88.1}  % switches, judge: proofs with a switch under the folder-pool null, in percent; from switches
+\newcommand{\resSwitchJudgeHasPooledP}{0.002}  % switches, judge: two-sided permutation p of the share with a switch against it; from switches
+\newcommand{\resSwitchJudgeOffModeNoise}{14.7}  % switches, judge: share off the main area under the noise-floor null, in percent; from switches
+\newcommand{\resSwitchJudgeOffModeNoiseP}{0.002}  % switches, judge: two-sided permutation p of the share off the main area against it; from switches
+\newcommand{\resSwitchMacroProofs}{8{,}423}  % switches, macrostate: proofs with at least two area-labelled steps; from switches
+\newcommand{\resSwitchMacroHas}{0.5}  % switches, macrostate: proofs with at least one switch, in percent; from switches
+\newcommand{\resSwitchMacroHasLo}{0.4}  % switches, macrostate: lower end of its 95% bootstrap interval over proofs, in percent; from switches
+\newcommand{\resSwitchMacroHasHi}{0.7}  % switches, macrostate: upper end of that interval, in percent; from switches
+\newcommand{\resSwitchMacroRate}{0.001}  % switches, macrostate: switches per move (switches / (length - 1)), mean over proofs; from switches
+\newcommand{\resSwitchMacroDwell}{15.2}  % switches, macrostate: mean dwell: steps in one area before a switch, mean over proofs; from switches
+\newcommand{\resSwitchMacroOffMode}{0.1}  % switches, macrostate: share of a proof's steps outside its main area, mean over proofs, in percent; from switches
+\newcommand{\resSwitchMacroRateShuffle}{0.002}  % switches, macrostate: switches per move under the within-proof shuffle null; from switches
+\newcommand{\resSwitchMacroRateShuffleP}{0.002}  % switches, macrostate: two-sided permutation p of the switch rate against that null; from switches
+\newcommand{\resSwitchMacroHasMarkov}{0.9}  % switches, macrostate: proofs with a switch under the per-folder Markov null, in percent; from switches
+\newcommand{\resSwitchMacroHasMarkovP}{0.002}  % switches, macrostate: two-sided permutation p of the share with a switch against it; from switches
+\newcommand{\resSwitchMacroHasPooled}{27.5}  % switches, macrostate: proofs with a switch under the folder-pool null, in percent; from switches
+\newcommand{\resSwitchMacroHasPooledP}{0.002}  % switches, macrostate: two-sided permutation p of the share with a switch against it; from switches
+\newcommand{\resSwitchMacroOffModeNoise}{\tbd}  % switches, macrostate: share off the main area under the noise-floor null, in percent
+\newcommand{\resSwitchMacroOffModeNoiseP}{\tbd}  % switches, macrostate: two-sided permutation p of the share off the main area against it
+\newcommand{\resSwitchPremiseProofs}{6{,}662}  % switches, premise: proofs with at least two area-labelled steps; from <premise switch run, not in the repo>
+\newcommand{\resSwitchPremiseHas}{65.4}  % switches, premise: proofs with at least one switch, in percent; from <premise switch run, not in the repo>
+\newcommand{\resSwitchPremiseHasLo}{64.3}  % switches, premise: lower end of its 95% bootstrap interval over proofs, in percent; from <premise switch run, not in the repo>
+\newcommand{\resSwitchPremiseHasHi}{66.5}  % switches, premise: upper end of that interval, in percent; from <premise switch run, not in the repo>
+\newcommand{\resSwitchPremiseRate}{0.421}  % switches, premise: switches per move (switches / (length - 1)), mean over proofs; from <premise switch run, not in the repo>
+\newcommand{\resSwitchPremiseDwell}{2.4}  % switches, premise: mean dwell: steps in one area before a switch, mean over proofs; from <premise switch run, not in the repo>
+\newcommand{\resSwitchPremiseOffMode}{26.7}  % switches, premise: share of a proof's steps outside its main area, mean over proofs, in percent; from <premise switch run, not in the repo>
+\newcommand{\resSwitchPremiseRateShuffle}{0.431}  % switches, premise: switches per move under the within-proof shuffle null; from <premise switch run, not in the repo>
+\newcommand{\resSwitchPremiseRateShuffleP}{0.002}  % switches, premise: two-sided permutation p of the switch rate against that null; from <premise switch run, not in the repo>
+\newcommand{\resSwitchPremiseHasMarkov}{73.8}  % switches, premise: proofs with a switch under the per-folder Markov null, in percent; from <premise switch run, not in the repo>
+\newcommand{\resSwitchPremiseHasMarkovP}{0.002}  % switches, premise: two-sided permutation p of the share with a switch against it; from <premise switch run, not in the repo>
+\newcommand{\resSwitchPremiseHasPooled}{88.6}  % switches, premise: proofs with a switch under the folder-pool null, in percent; from <premise switch run, not in the repo>
+\newcommand{\resSwitchPremiseHasPooledP}{0.002}  % switches, premise: two-sided permutation p of the share with a switch against it; from <premise switch run, not in the repo>
+\newcommand{\resSwitchPremiseOffModeNoise}{24.1}  % switches, premise: share off the main area under the noise-floor null, in percent; from <premise switch run, not in the repo>
+\newcommand{\resSwitchPremiseOffModeNoiseP}{0.002}  % switches, premise: two-sided permutation p of the share off the main area against it; from <premise switch run, not in the repo>
+\newcommand{\resSwitchPremiseCoverage}{32.6}  % share of all LeanDojo steps that get a premise-folder area label, in percent; from <premise switch run, not in the repo>
+\newcommand{\resSwitchPremiseMinSteps}{8}  % premise rows: only proofs with at least this many tactic steps are tested; from <premise switch run, not in the repo>
+\newcommand{\resGoldProblems}{892}  % gold-set problems that are scored (strict plus family); from results/gold_by_source/judge_accuracy/judge_accuracy.json
+\newcommand{\resGoldStrict}{533}  % gold-set problems with one known MSC top-level class (scored by exact match); from results/gold_by_source/judge_accuracy/judge_accuracy.json
+\newcommand{\resGoldFamily}{359}  % gold-set problems with a known group of neighbouring classes (family accuracy only); from results/gold_by_source/judge_accuracy/judge_accuracy.json
+\newcommand{\resGoldMajority}{41.8}  % accuracy of always answering the gold set's largest strict class, in percent; from results/gold_by_source/judge_accuracy/judge_accuracy.json
+\newcommand{\resGoldAccHaiku}{91.0}  % haiku judge: strict accuracy on the gold set, in percent; from results/gold_by_source/judge_accuracy/judge_accuracy.json
+\newcommand{\resGoldAccHaikuLo}{88.6}  % lower end of its 95% bootstrap interval over problems; from results/gold_by_source/judge_accuracy/judge_accuracy.json
+\newcommand{\resGoldAccHaikuHi}{93.4}  % upper end of that interval; from results/gold_by_source/judge_accuracy/judge_accuracy.json
+\newcommand{\resGoldFamAccHaiku}{87.1}  % haiku judge: family accuracy on the gold set, in percent; from results/gold_by_source/judge_accuracy/judge_accuracy.json
+\newcommand{\resGoldAccSonnet}{89.7}  % sonnet judge: strict accuracy on the gold set, in percent; from results/gold_by_source/judge_accuracy/judge_accuracy.json
+\newcommand{\resGoldAccSonnetLo}{87.1}  % lower end of its 95% bootstrap interval over problems; from results/gold_by_source/judge_accuracy/judge_accuracy.json
+\newcommand{\resGoldAccSonnetHi}{92.1}  % upper end of that interval; from results/gold_by_source/judge_accuracy/judge_accuracy.json
+\newcommand{\resGoldFamAccSonnet}{87.6}  % sonnet judge: family accuracy on the gold set, in percent; from results/gold_by_source/judge_accuracy/judge_accuracy.json
+\newcommand{\resCaseSphereProofs}{784}  % Sphere packing (dim.\ 8): proofs extracted; from results/cases/sphere_packing/summary.json
+\newcommand{\resCaseSphereSteps}{6{,}159}  % Sphere packing (dim.\ 8): tactic steps extracted; from results/cases/sphere_packing/summary.json
+\newcommand{\resCaseSphereModules}{64}  % Sphere packing (dim.\ 8): project modules extracted; from results/cases/sphere_packing/summary.json
+\newcommand{\resCaseSpherePremRate}{0.560}  % Sphere packing (dim.\ 8): premise-folder areas: switches per move, all moves pooled; from results/cases/sphere_packing/summary.json
+\newcommand{\resCaseSpherePremHas}{51.0}  % Sphere packing (dim.\ 8): premise-folder areas: proofs with a switch, in percent; from results/cases/sphere_packing/summary.json
+\newcommand{\resCaseSpherePremDwell}{1.5}  % Sphere packing (dim.\ 8): premise-folder areas: mean dwell in steps; from results/cases/sphere_packing/summary.json
+\newcommand{\resCaseSphereOwnRate}{0.593}  % Sphere packing (dim.\ 8): premise areas counting the project's own lemmas: switches per move; from results/cases/sphere_packing/summary.json
+\newcommand{\resCaseSphereJudgeProofs}{495}  % Sphere packing (dim.\ 8): judge areas: proofs with at least two labelled steps; from results/cases/sphere_packing/switches
+\newcommand{\resCaseSphereJudgeRate}{0.177}  % Sphere packing (dim.\ 8): judge areas: switches per move, mean over proofs; from results/cases/sphere_packing/switches
+\newcommand{\resCaseSphereJudgeShuffle}{0.240}  % Sphere packing (dim.\ 8): judge areas: the same under the within-proof shuffle; from results/cases/sphere_packing/switches
+\newcommand{\resCaseSphereJudgeRatio}{0.74}  % Sphere packing (dim.\ 8): judge areas: switch rate over its shuffle mean; from results/cases/sphere_packing/switches
+\newcommand{\resCaseSphereJudgeHas}{45.7}  % Sphere packing (dim.\ 8): judge areas: proofs with a switch, in percent; from results/cases/sphere_packing/switches
+\newcommand{\resCaseSphereVsCtlRate}{0.011}  % Sphere packing (dim.\ 8): judge switches per move minus the control's; from results/cases/compare.json
+\newcommand{\resCaseSphereVsCtlRateLo}{$-$0.014}  % lower end of its 95% bootstrap interval over proofs; from results/cases/compare.json
+\newcommand{\resCaseSphereVsCtlRateHi}{0.036}  % upper end of that interval; from results/cases/compare.json
+\newcommand{\resCaseSphereVsCtlRateP}{0.367}  % two-sided permutation p (proofs swapped between the projects); from results/cases/compare.json
+\newcommand{\resCaseSphereVsCtlExcess}{0.020}  % Sphere packing (dim.\ 8): judge switch rate over its shuffle mean minus the control's (ordering); from results/cases/compare.json
+\newcommand{\resCaseSphereVsCtlExcessLo}{0.006}  % lower end of its 95% bootstrap interval over proofs; from results/cases/compare.json
+\newcommand{\resCaseSphereVsCtlExcessHi}{0.032}  % upper end of that interval; from results/cases/compare.json
+\newcommand{\resCaseSphereVsCtlExcessP}{0.003}  % two-sided permutation p (proofs swapped between the projects); from results/cases/compare.json
+\newcommand{\resCaseSphereVsCtlHas}{$-$4.1}  % Sphere packing (dim.\ 8): share of proofs with a judge switch minus the control's, in points; from results/cases/compare.json
+\newcommand{\resCaseSphereVsCtlHasLo}{$-$9.3}  % lower end of its 95% bootstrap interval over proofs; from results/cases/compare.json
+\newcommand{\resCaseSphereVsCtlHasHi}{1.1}  % upper end of that interval; from results/cases/compare.json
+\newcommand{\resCaseSphereVsCtlHasP}{0.121}  % two-sided permutation p (proofs swapped between the projects); from results/cases/compare.json
+\newcommand{\resCasePNTProofs}{1{,}644}  % PNT+: proofs extracted; from results/cases/pnt/summary.json
+\newcommand{\resCasePNTSteps}{26{,}791}  % PNT+: tactic steps extracted; from results/cases/pnt/summary.json
+\newcommand{\resCasePNTModules}{92}  % PNT+: project modules extracted; from results/cases/pnt/summary.json
+\newcommand{\resCasePNTPremRate}{0.497}  % PNT+: premise-folder areas: switches per move, all moves pooled; from results/cases/pnt/summary.json
+\newcommand{\resCasePNTPremHas}{60.0}  % PNT+: premise-folder areas: proofs with a switch, in percent; from results/cases/pnt/summary.json
+\newcommand{\resCasePNTPremDwell}{1.8}  % PNT+: premise-folder areas: mean dwell in steps; from results/cases/pnt/summary.json
+\newcommand{\resCasePNTOwnRate}{0.517}  % PNT+: premise areas counting the project's own lemmas: switches per move; from results/cases/pnt/summary.json
+\newcommand{\resCasePNTJudgeProofs}{1{,}311}  % PNT+: judge areas: proofs with at least two labelled steps; from results/cases/pnt/switches
+\newcommand{\resCasePNTJudgeRate}{0.173}  % PNT+: judge areas: switches per move, mean over proofs; from results/cases/pnt/switches
+\newcommand{\resCasePNTJudgeShuffle}{0.252}  % PNT+: judge areas: the same under the within-proof shuffle; from results/cases/pnt/switches
+\newcommand{\resCasePNTJudgeRatio}{0.69}  % PNT+: judge areas: switch rate over its shuffle mean; from results/cases/pnt/switches
+\newcommand{\resCasePNTJudgeHas}{50.8}  % PNT+: judge areas: proofs with a switch, in percent; from results/cases/pnt/switches
+\newcommand{\resCasePNTVsCtlRate}{0.007}  % PNT+: judge switches per move minus the control's; from results/cases/compare.json
+\newcommand{\resCasePNTVsCtlRateLo}{$-$0.011}  % lower end of its 95% bootstrap interval over proofs; from results/cases/compare.json
+\newcommand{\resCasePNTVsCtlRateHi}{0.024}  % upper end of that interval; from results/cases/compare.json
+\newcommand{\resCasePNTVsCtlRateP}{0.448}  % two-sided permutation p (proofs swapped between the projects); from results/cases/compare.json
+\newcommand{\resCasePNTVsCtlExcess}{0.004}  % PNT+: judge switch rate over its shuffle mean minus the control's (ordering); from results/cases/compare.json
+\newcommand{\resCasePNTVsCtlExcessLo}{$-$0.006}  % lower end of its 95% bootstrap interval over proofs; from results/cases/compare.json
+\newcommand{\resCasePNTVsCtlExcessHi}{0.015}  % upper end of that interval; from results/cases/compare.json
+\newcommand{\resCasePNTVsCtlExcessP}{0.474}  % two-sided permutation p (proofs swapped between the projects); from results/cases/compare.json
+\newcommand{\resCasePNTVsCtlHas}{1.1}  % PNT+: share of proofs with a judge switch minus the control's, in points; from results/cases/compare.json
+\newcommand{\resCasePNTVsCtlHasLo}{$-$2.7}  % lower end of its 95% bootstrap interval over proofs; from results/cases/compare.json
+\newcommand{\resCasePNTVsCtlHasHi}{4.8}  % upper end of that interval; from results/cases/compare.json
+\newcommand{\resCasePNTVsCtlHasP}{0.572}  % two-sided permutation p (proofs swapped between the projects); from results/cases/compare.json
+\newcommand{\resCasePFRProofs}{861}  % PFR: proofs extracted; from results/pfr/summary.json
+\newcommand{\resCasePFRSteps}{14{,}125}  % PFR: tactic steps extracted; from results/pfr/summary.json
+\newcommand{\resCasePFRModules}{63}  % PFR: project modules extracted; from results/pfr/summary.json
+\newcommand{\resCasePFRPremRate}{0.446}  % PFR: premise-folder areas: switches per move, all moves pooled; from results/pfr/summary.json
+\newcommand{\resCasePFRPremHas}{54.3}  % PFR: premise-folder areas: proofs with a switch, in percent; from results/pfr/summary.json
+\newcommand{\resCasePFRPremDwell}{1.9}  % PFR: premise-folder areas: mean dwell in steps; from results/pfr/summary.json
+\newcommand{\resCasePFROwnRate}{0.495}  % PFR: premise areas counting the project's own lemmas: switches per move; from results/pfr/summary.json
+\newcommand{\resCasePFRJudgeProofs}{636}  % PFR: judge areas: proofs with at least two labelled steps; from results/pfr/switches
+\newcommand{\resCasePFRJudgeRate}{0.242}  % PFR: judge areas: switches per move, mean over proofs; from results/pfr/switches
+\newcommand{\resCasePFRJudgeShuffle}{0.352}  % PFR: judge areas: the same under the within-proof shuffle; from results/pfr/switches
+\newcommand{\resCasePFRJudgeRatio}{0.69}  % PFR: judge areas: switch rate over its shuffle mean; from results/pfr/switches
+\newcommand{\resCasePFRJudgeHas}{61.9}  % PFR: judge areas: proofs with a switch, in percent; from results/pfr/switches
+\newcommand{\resCasePFRVsCtlRate}{0.076}  % PFR: judge switches per move minus the control's; from results/cases/compare.json
+\newcommand{\resCasePFRVsCtlRateLo}{0.053}  % lower end of its 95% bootstrap interval over proofs; from results/cases/compare.json
+\newcommand{\resCasePFRVsCtlRateHi}{0.098}  % upper end of that interval; from results/cases/compare.json
+\newcommand{\resCasePFRVsCtlRateP}{0.000}  % two-sided permutation p (proofs swapped between the projects); from results/cases/compare.json
+\newcommand{\resCasePFRVsCtlExcess}{$-$0.027}  % PFR: judge switch rate over its shuffle mean minus the control's (ordering); from results/cases/compare.json
+\newcommand{\resCasePFRVsCtlExcessLo}{$-$0.041}  % lower end of its 95% bootstrap interval over proofs; from results/cases/compare.json
+\newcommand{\resCasePFRVsCtlExcessHi}{$-$0.013}  % upper end of that interval; from results/cases/compare.json
+\newcommand{\resCasePFRVsCtlExcessP}{0.000}  % two-sided permutation p (proofs swapped between the projects); from results/cases/compare.json
+\newcommand{\resCasePFRVsCtlHas}{12.2}  % PFR: share of proofs with a judge switch minus the control's, in points; from results/cases/compare.json
+\newcommand{\resCasePFRVsCtlHasLo}{7.7}  % lower end of its 95% bootstrap interval over proofs; from results/cases/compare.json
+\newcommand{\resCasePFRVsCtlHasHi}{16.9}  % upper end of that interval; from results/cases/compare.json
+\newcommand{\resCasePFRVsCtlHasP}{0.000}  % two-sided permutation p (proofs swapped between the projects); from results/cases/compare.json
+\newcommand{\resCaseCarlesonProofs}{2{,}153}  % Carleson (control): proofs extracted; from results/cases/carleson/summary.json
+\newcommand{\resCaseCarlesonSteps}{32{,}510}  % Carleson (control): tactic steps extracted; from results/cases/carleson/summary.json
+\newcommand{\resCaseCarlesonModules}{117}  % Carleson (control): project modules extracted; from results/cases/carleson/summary.json
+\newcommand{\resCaseCarlesonPremRate}{0.500}  % Carleson (control): premise-folder areas: switches per move, all moves pooled; from results/cases/carleson/summary.json
+\newcommand{\resCaseCarlesonPremHas}{56.0}  % Carleson (control): premise-folder areas: proofs with a switch, in percent; from results/cases/carleson/summary.json
+\newcommand{\resCaseCarlesonPremDwell}{1.7}  % Carleson (control): premise-folder areas: mean dwell in steps; from results/cases/carleson/summary.json
+\newcommand{\resCaseCarlesonOwnRate}{0.525}  % Carleson (control): premise areas counting the project's own lemmas: switches per move; from results/cases/carleson/summary.json
+\newcommand{\resCaseCarlesonJudgeProofs}{1{,}562}  % Carleson (control): judge areas: proofs with at least two labelled steps; from results/cases/carleson/switches
+\newcommand{\resCaseCarlesonJudgeRate}{0.166}  % Carleson (control): judge areas: switches per move, mean over proofs; from results/cases/carleson/switches
+\newcommand{\resCaseCarlesonJudgeShuffle}{0.249}  % Carleson (control): judge areas: the same under the within-proof shuffle; from results/cases/carleson/switches
+\newcommand{\resCaseCarlesonJudgeRatio}{0.67}  % Carleson (control): judge areas: switch rate over its shuffle mean; from results/cases/carleson/switches
+\newcommand{\resCaseCarlesonJudgeHas}{49.7}  % Carleson (control): judge areas: proofs with a switch, in percent; from results/cases/carleson/switches
+\newcommand{\resCoherenceWP}{0.90}  % coherence at fixed goal similarity: headline: within-proof matched switch ratio of the judges' consensus, all three similarity measures matched; from results/review3/confound/summary.json
+\newcommand{\resCoherenceWPLo}{0.87}  % coherence at fixed goal similarity: lower end of its 95% bootstrap interval over proofs; from results/review3/confound/summary.json
+\newcommand{\resCoherenceWPHi}{0.92}  % coherence at fixed goal similarity: upper end of that interval; from results/review3/confound/summary.json
+\newcommand{\resCoherenceCal}{0.94}  % coherence at fixed goal similarity: within-proof ratio of the judges over that of a goal-only classifier on the same pairs (all three measures); from results/review3/confound/summary.json
+\newcommand{\resCoherenceCalLo}{0.90}  % coherence at fixed goal similarity: lower end of its paired 95% bootstrap interval; from results/review3/confound/summary.json
+\newcommand{\resCoherenceCalHi}{0.98}  % coherence at fixed goal similarity: upper end of that interval; from results/review3/confound/summary.json
+\newcommand{\resCoherenceWPCos}{0.83}  % coherence at fixed goal similarity: within-proof matched switch ratio in the headline cosine cells only (20 x 10); from results/review3/confound/summary.json
+\newcommand{\resCoherenceWPCosLo}{0.80}  % coherence at fixed goal similarity: lower end of its 95% bootstrap interval; from results/review3/confound/summary.json
+\newcommand{\resCoherenceWPCosHi}{0.85}  % coherence at fixed goal similarity: upper end of that interval; from results/review3/confound/summary.json
+\newcommand{\resCoherenceCM}{0.78}  % coherence at fixed goal similarity: cross-proof content-matched ratio (cells pooled over proofs, Eq. content-matched; the earlier headline); from results/review3/confound/summary.json
+\newcommand{\resCoherenceCMLo}{0.75}  % coherence at fixed goal similarity: lower end of its 95% bootstrap interval; from results/review3/confound/summary.json
+\newcommand{\resCoherenceCMHi}{0.81}  % coherence at fixed goal similarity: upper end of that interval; from results/review3/confound/summary.json
+\newcommand{\resCtlProofs}{265}  % judge-context control: proofs labelled in both orders; from results/context_control/claude/comparison.json
+\newcommand{\resCtlSteps}{2{,}978}  % judge-context control: steps labelled in both orders; from results/context_control/claude/comparison.json
+\newcommand{\resCtlOrdered}{0.74}  % judge-context control: consensus switch ratio rho with the steps shown in order; from results/context_control/claude/comparison.json
+\newcommand{\resCtlOrderedLo}{0.68}  % lower end of its 95% interval; from results/context_control/claude/comparison.json
+\newcommand{\resCtlOrderedHi}{0.80}  % upper end of its 95% interval; from results/context_control/claude/comparison.json
+\newcommand{\resCtlShuffled}{0.73}  % judge-context control: the same with the steps shown in shuffled order, positions hidden; from results/context_control/claude/comparison.json
+\newcommand{\resCtlShuffledLo}{0.67}  % lower end of its 95% interval; from results/context_control/claude/comparison.json
+\newcommand{\resCtlShuffledHi}{0.79}  % upper end of its 95% interval; from results/context_control/claude/comparison.json
+\newcommand{\resCtlMatchedOrdered}{0.81}  % judge-context control: content-matched ratio, steps shown in order; from results/context_control/claude/comparison.json
+\newcommand{\resCtlMatchedOrderedLo}{0.69}  % lower end of its 95% interval; from results/context_control/claude/comparison.json
+\newcommand{\resCtlMatchedOrderedHi}{1.04}  % upper end of its 95% interval; from results/context_control/claude/comparison.json
+\newcommand{\resCtlMatchedShuffled}{0.84}  % judge-context control: content-matched ratio, steps shown shuffled; from results/context_control/claude/comparison.json
+\newcommand{\resCtlMatchedShuffledLo}{0.72}  % lower end of its 95% interval; from results/context_control/claude/comparison.json
+\newcommand{\resCtlMatchedShuffledHi}{1.05}  % upper end of its 95% interval; from results/context_control/claude/comparison.json
+\newcommand{\resThreeFleiss}{0.72}  % Fleiss' kappa over every judge in the agreement report, step level; from results/three_judges/three_judges.json
+\newcommand{\resThreeFleissLo}{0.65}  % lower end of its 95% interval; from results/three_judges/three_judges.json
+\newcommand{\resThreeFleissHi}{0.78}  % upper end of its 95% interval; from results/three_judges/three_judges.json
+\newcommand{\resThreeJudges}{3}  % number of judges in the agreement report; from results/three_judges/three_judges.json
+\newcommand{\resAIHJudgeAI}{0.75}  % AI-written projects, judge areas: switch rate over its shuffle expectation, length adjusted; from results/ai_human/ai_human.json
+\newcommand{\resAIHJudgeHuman}{0.72}  % the same for human-written projects; from results/ai_human/ai_human.json
+\newcommand{\resAIHJudgeDiff}{$+0.031$}  % AI minus human ratio, length adjusted; from results/ai_human/ai_human.json
+\newcommand{\resAIHJudgeDiffLo}{$-0.001$}  % lower end of its 95% two-level bootstrap interval; from results/ai_human/ai_human.json
+\newcommand{\resAIHJudgeDiffHi}{$+0.065$}  % upper end of that interval; from results/ai_human/ai_human.json
+\newcommand{\resAIHJudgeP}{0.07}  % exact project-label permutation p (two-sided), length adjusted; from results/ai_human/ai_human.json
+\newcommand{\resAIHPremiseAI}{\tbd}  % AI-written projects, premise_proxy areas: switch rate over its shuffle expectation, length adjusted
+\newcommand{\resAIHPremiseHuman}{\tbd}  % the same for human-written projects
+\newcommand{\resAIHPremiseDiff}{\tbd}  % AI minus human ratio, length adjusted
+\newcommand{\resAIHPremiseDiffLo}{\tbd}  % lower end of its 95% two-level bootstrap interval
+\newcommand{\resAIHPremiseDiffHi}{\tbd}  % upper end of that interval
+\newcommand{\resAIHPremiseP}{\tbd}  % exact project-label permutation p (two-sided), length adjusted
+\newcommand{\resPJClaudeCarleson}{0.67}  % Claude (consensus): Carleson (human), judge switch rate over its shuffle expectation; from results
+\newcommand{\resPJClaudeCarlesonLo}{0.65}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJClaudeCarlesonHi}{0.69}  % upper end of that interval; from results
+\newcommand{\resPJClaudeCarlesonRho}{\tbd}  % Claude (consensus): Carleson, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJClaudeCarlesonRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJClaudeCarlesonRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJClaudeCarlesonProofs}{1{,}562}  % Claude (consensus): Carleson, proofs with at least two labelled steps; from results
+\newcommand{\resPJClaudePNT}{0.69}  % Claude (consensus): PNT+ (human), judge switch rate over its shuffle expectation; from results
+\newcommand{\resPJClaudePNTLo}{0.66}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJClaudePNTHi}{0.71}  % upper end of that interval; from results
+\newcommand{\resPJClaudePNTRho}{\tbd}  % Claude (consensus): PNT+, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJClaudePNTRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJClaudePNTRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJClaudePNTProofs}{1{,}311}  % Claude (consensus): PNT+, proofs with at least two labelled steps; from results
+\newcommand{\resPJClaudeSphere}{0.74}  % Claude (consensus): Sphere packing (human), judge switch rate over its shuffle expectation; from results
+\newcommand{\resPJClaudeSphereLo}{0.70}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJClaudeSphereHi}{0.78}  % upper end of that interval; from results
+\newcommand{\resPJClaudeSphereRho}{\tbd}  % Claude (consensus): Sphere packing, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJClaudeSphereRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJClaudeSphereRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJClaudeSphereProofs}{495}  % Claude (consensus): Sphere packing, proofs with at least two labelled steps; from results
+\newcommand{\resPJClaudePFR}{0.69}  % Claude (consensus): PFR (human), judge switch rate over its shuffle expectation; from results
+\newcommand{\resPJClaudePFRLo}{0.66}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJClaudePFRHi}{0.72}  % upper end of that interval; from results
+\newcommand{\resPJClaudePFRRho}{\tbd}  % Claude (consensus): PFR, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJClaudePFRRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJClaudePFRRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJClaudePFRProofs}{636}  % Claude (consensus): PFR, proofs with at least two labelled steps; from results
+\newcommand{\resPJClaudeNS}{0.80}  % Claude (consensus): Navier–Stokes (ai), judge switch rate over its shuffle expectation; from results
+\newcommand{\resPJClaudeNSLo}{0.77}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJClaudeNSHi}{0.83}  % upper end of that interval; from results
+\newcommand{\resPJClaudeNSRho}{\tbd}  % Claude (consensus): Navier–Stokes, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJClaudeNSRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJClaudeNSRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJClaudeNSProofs}{1{,}505}  % Claude (consensus): Navier–Stokes, proofs with at least two labelled steps; from results
+\newcommand{\resPJClaudeEuler}{0.83}  % Claude (consensus): Euler (ai), judge switch rate over its shuffle expectation; from results
+\newcommand{\resPJClaudeEulerLo}{0.78}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJClaudeEulerHi}{0.87}  % upper end of that interval; from results
+\newcommand{\resPJClaudeEulerRho}{\tbd}  % Claude (consensus): Euler, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJClaudeEulerRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJClaudeEulerRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJClaudeEulerProofs}{585}  % Claude (consensus): Euler, proofs with at least two labelled steps; from results
+\newcommand{\resPJClaudeRH}{\tbd}  % Claude (consensus): RH (mixed), judge switch rate over its shuffle expectation
+\newcommand{\resPJClaudeRHLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJClaudeRHHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJClaudeRHRho}{\tbd}  % Claude (consensus): RH, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJClaudeRHRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJClaudeRHRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJClaudeRHProofs}{\tbd}  % Claude (consensus): RH, proofs with at least two labelled steps
+\newcommand{\resPJClaudeAIH}{+0.031}  % Claude (consensus): AI − human switch-ratio difference, length adjusted; from results
+\newcommand{\resPJClaudeAIHLo}{$-$0.001}  % lower end of its 95% interval; from results
+\newcommand{\resPJClaudeAIHHi}{+0.065}  % upper end of its 95% interval; from results
+\newcommand{\resPJClaudeAIHLoNinety}{+0.004}  % lower end of its 90% interval; from results
+\newcommand{\resPJClaudeAIHHiNinety}{+0.060}  % upper end of its 90% interval; from results
+\newcommand{\resPJClaudeAIHP}{0.067}  % project-label permutation p (two-sided); from results
+\newcommand{\resPJClaudeRHH}{\tbd}  % Claude (consensus): RH − human switch-ratio difference, length adjusted
+\newcommand{\resPJClaudeRHHLo}{\tbd}  % lower end of its 95% interval
+\newcommand{\resPJClaudeRHHHi}{\tbd}  % upper end of its 95% interval
+\newcommand{\resPJClaudeRHHLoNinety}{\tbd}  % lower end of its 90% interval
+\newcommand{\resPJClaudeRHHHiNinety}{\tbd}  % upper end of its 90% interval
+\newcommand{\resPJClaudeRHHP}{\tbd}  % project-label permutation p (two-sided)
+\newcommand{\resPJClaudeRHA}{\tbd}  % Claude (consensus): RH − AI switch-ratio difference, length adjusted
+\newcommand{\resPJClaudeRHALo}{\tbd}  % lower end of its 95% interval
+\newcommand{\resPJClaudeRHAHi}{\tbd}  % upper end of its 95% interval
+\newcommand{\resPJClaudeRHALoNinety}{\tbd}  % lower end of its 90% interval
+\newcommand{\resPJClaudeRHAHiNinety}{\tbd}  % upper end of its 90% interval
+\newcommand{\resPJClaudeRHAP}{\tbd}  % project-label permutation p (two-sided)
+\newcommand{\resPJNemotronCarleson}{0.74}  % Nemotron: Carleson (human), judge switch rate over its shuffle expectation; from results
+\newcommand{\resPJNemotronCarlesonLo}{0.72}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJNemotronCarlesonHi}{0.77}  % upper end of that interval; from results
+\newcommand{\resPJNemotronCarlesonRho}{0.85}  % Nemotron: Carleson, within-proof matched ratio (all three similarity measures); from results
+\newcommand{\resPJNemotronCarlesonRhoLo}{0.82}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJNemotronCarlesonRhoHi}{0.89}  % upper end of that interval; from results
+\newcommand{\resPJNemotronCarlesonProofs}{820}  % Nemotron: Carleson, proofs with at least two labelled steps; from results
+\newcommand{\resPJNemotronPNT}{0.76}  % Nemotron: PNT+ (human), judge switch rate over its shuffle expectation; from results
+\newcommand{\resPJNemotronPNTLo}{0.73}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJNemotronPNTHi}{0.79}  % upper end of that interval; from results
+\newcommand{\resPJNemotronPNTRho}{0.89}  % Nemotron: PNT+, within-proof matched ratio (all three similarity measures); from results
+\newcommand{\resPJNemotronPNTRhoLo}{0.84}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJNemotronPNTRhoHi}{0.94}  % upper end of that interval; from results
+\newcommand{\resPJNemotronPNTProofs}{610}  % Nemotron: PNT+, proofs with at least two labelled steps; from results
+\newcommand{\resPJNemotronSphere}{0.80}  % Nemotron: Sphere packing (human), judge switch rate over its shuffle expectation; from results
+\newcommand{\resPJNemotronSphereLo}{0.75}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJNemotronSphereHi}{0.85}  % upper end of that interval; from results
+\newcommand{\resPJNemotronSphereRho}{0.85}  % Nemotron: Sphere packing, within-proof matched ratio (all three similarity measures); from results
+\newcommand{\resPJNemotronSphereRhoLo}{0.76}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJNemotronSphereRhoHi}{0.97}  % upper end of that interval; from results
+\newcommand{\resPJNemotronSphereProofs}{246}  % Nemotron: Sphere packing, proofs with at least two labelled steps; from results
+\newcommand{\resPJNemotronPFR}{\tbd}  % Nemotron: PFR (human), judge switch rate over its shuffle expectation
+\newcommand{\resPJNemotronPFRLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJNemotronPFRHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJNemotronPFRRho}{\tbd}  % Nemotron: PFR, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJNemotronPFRRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJNemotronPFRRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJNemotronPFRProofs}{\tbd}  % Nemotron: PFR, proofs with at least two labelled steps
+\newcommand{\resPJNemotronNS}{0.83}  % Nemotron: Navier–Stokes (ai), judge switch rate over its shuffle expectation; from results
+\newcommand{\resPJNemotronNSLo}{0.81}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJNemotronNSHi}{0.85}  % upper end of that interval; from results
+\newcommand{\resPJNemotronNSRho}{0.86}  % Nemotron: Navier–Stokes, within-proof matched ratio (all three similarity measures); from results
+\newcommand{\resPJNemotronNSRhoLo}{0.82}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJNemotronNSRhoHi}{0.90}  % upper end of that interval; from results
+\newcommand{\resPJNemotronNSProofs}{2{,}099}  % Nemotron: Navier–Stokes, proofs with at least two labelled steps; from results
+\newcommand{\resPJNemotronEuler}{0.85}  % Nemotron: Euler (ai), judge switch rate over its shuffle expectation; from results
+\newcommand{\resPJNemotronEulerLo}{0.82}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJNemotronEulerHi}{0.88}  % upper end of that interval; from results
+\newcommand{\resPJNemotronEulerRho}{0.89}  % Nemotron: Euler, within-proof matched ratio (all three similarity measures); from results
+\newcommand{\resPJNemotronEulerRhoLo}{0.82}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJNemotronEulerRhoHi}{0.96}  % upper end of that interval; from results
+\newcommand{\resPJNemotronEulerProofs}{868}  % Nemotron: Euler, proofs with at least two labelled steps; from results
+\newcommand{\resPJNemotronRH}{\tbd}  % Nemotron: RH (mixed), judge switch rate over its shuffle expectation
+\newcommand{\resPJNemotronRHLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJNemotronRHHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJNemotronRHRho}{\tbd}  % Nemotron: RH, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJNemotronRHRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJNemotronRHRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJNemotronRHProofs}{\tbd}  % Nemotron: RH, proofs with at least two labelled steps
+\newcommand{\resPJNemotronAIH}{+0.028}  % Nemotron: AI − human switch-ratio difference, length adjusted; from results
+\newcommand{\resPJNemotronAIHLo}{$-$0.005}  % lower end of its 95% interval; from results
+\newcommand{\resPJNemotronAIHHi}{+0.064}  % upper end of its 95% interval; from results
+\newcommand{\resPJNemotronAIHLoNinety}{+0.001}  % lower end of its 90% interval; from results
+\newcommand{\resPJNemotronAIHHiNinety}{+0.058}  % upper end of its 90% interval; from results
+\newcommand{\resPJNemotronAIHP}{0.2}  % project-label permutation p (two-sided); from results
+\newcommand{\resPJNemotronRHH}{\tbd}  % Nemotron: RH − human switch-ratio difference, length adjusted
+\newcommand{\resPJNemotronRHHLo}{\tbd}  % lower end of its 95% interval
+\newcommand{\resPJNemotronRHHHi}{\tbd}  % upper end of its 95% interval
+\newcommand{\resPJNemotronRHHLoNinety}{\tbd}  % lower end of its 90% interval
+\newcommand{\resPJNemotronRHHHiNinety}{\tbd}  % upper end of its 90% interval
+\newcommand{\resPJNemotronRHHP}{\tbd}  % project-label permutation p (two-sided)
+\newcommand{\resPJNemotronRHA}{\tbd}  % Nemotron: RH − AI switch-ratio difference, length adjusted
+\newcommand{\resPJNemotronRHALo}{\tbd}  % lower end of its 95% interval
+\newcommand{\resPJNemotronRHAHi}{\tbd}  % upper end of its 95% interval
+\newcommand{\resPJNemotronRHALoNinety}{\tbd}  % lower end of its 90% interval
+\newcommand{\resPJNemotronRHAHiNinety}{\tbd}  % upper end of its 90% interval
+\newcommand{\resPJNemotronRHAP}{\tbd}  % project-label permutation p (two-sided)
+\newcommand{\resPJStepCarleson}{0.67}  % Step: Carleson (human), judge switch rate over its shuffle expectation; from results
+\newcommand{\resPJStepCarlesonLo}{0.62}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJStepCarlesonHi}{0.71}  % upper end of that interval; from results
+\newcommand{\resPJStepCarlesonRho}{0.88}  % Step: Carleson, within-proof matched ratio (all three similarity measures); from results
+\newcommand{\resPJStepCarlesonRhoLo}{0.80}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJStepCarlesonRhoHi}{0.96}  % upper end of that interval; from results
+\newcommand{\resPJStepCarlesonProofs}{666}  % Step: Carleson, proofs with at least two labelled steps; from results
+\newcommand{\resPJStepPNT}{0.71}  % Step: PNT+ (human), judge switch rate over its shuffle expectation; from results
+\newcommand{\resPJStepPNTLo}{0.65}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJStepPNTHi}{0.75}  % upper end of that interval; from results
+\newcommand{\resPJStepPNTRho}{0.88}  % Step: PNT+, within-proof matched ratio (all three similarity measures); from results
+\newcommand{\resPJStepPNTRhoLo}{0.78}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJStepPNTRhoHi}{0.99}  % upper end of that interval; from results
+\newcommand{\resPJStepPNTProofs}{527}  % Step: PNT+, proofs with at least two labelled steps; from results
+\newcommand{\resPJStepSphere}{0.74}  % Step: Sphere packing (human), judge switch rate over its shuffle expectation; from results
+\newcommand{\resPJStepSphereLo}{0.67}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJStepSphereHi}{0.80}  % upper end of that interval; from results
+\newcommand{\resPJStepSphereRho}{0.87}  % Step: Sphere packing, within-proof matched ratio (all three similarity measures); from results
+\newcommand{\resPJStepSphereRhoLo}{0.71}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJStepSphereRhoHi}{1.05}  % upper end of that interval; from results
+\newcommand{\resPJStepSphereProofs}{209}  % Step: Sphere packing, proofs with at least two labelled steps; from results
+\newcommand{\resPJStepPFR}{\tbd}  % Step: PFR (human), judge switch rate over its shuffle expectation
+\newcommand{\resPJStepPFRLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJStepPFRHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJStepPFRRho}{\tbd}  % Step: PFR, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJStepPFRRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJStepPFRRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJStepPFRProofs}{\tbd}  % Step: PFR, proofs with at least two labelled steps
+\newcommand{\resPJStepNS}{0.75}  % Step: Navier–Stokes (ai), judge switch rate over its shuffle expectation; from results
+\newcommand{\resPJStepNSLo}{0.73}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJStepNSHi}{0.77}  % upper end of that interval; from results
+\newcommand{\resPJStepNSRho}{0.86}  % Step: Navier–Stokes, within-proof matched ratio (all three similarity measures); from results
+\newcommand{\resPJStepNSRhoLo}{0.80}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJStepNSRhoHi}{0.93}  % upper end of that interval; from results
+\newcommand{\resPJStepNSProofs}{1{,}978}  % Step: Navier–Stokes, proofs with at least two labelled steps; from results
+\newcommand{\resPJStepEuler}{0.77}  % Step: Euler (ai), judge switch rate over its shuffle expectation; from results
+\newcommand{\resPJStepEulerLo}{0.73}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJStepEulerHi}{0.81}  % upper end of that interval; from results
+\newcommand{\resPJStepEulerRho}{0.77}  % Step: Euler, within-proof matched ratio (all three similarity measures); from results
+\newcommand{\resPJStepEulerRhoLo}{0.66}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJStepEulerRhoHi}{0.90}  % upper end of that interval; from results
+\newcommand{\resPJStepEulerProofs}{804}  % Step: Euler, proofs with at least two labelled steps; from results
+\newcommand{\resPJStepRH}{0.85}  % Step: RH (mixed), judge switch rate over its shuffle expectation; from results
+\newcommand{\resPJStepRHLo}{0.81}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJStepRHHi}{0.88}  % upper end of that interval; from results
+\newcommand{\resPJStepRHRho}{0.91}  % Step: RH, within-proof matched ratio (all three similarity measures); from results
+\newcommand{\resPJStepRHRhoLo}{0.82}  % lower end of its 95% bootstrap interval over proofs; from results
+\newcommand{\resPJStepRHRhoHi}{0.98}  % upper end of that interval; from results
+\newcommand{\resPJStepRHProofs}{1{,}636}  % Step: RH, proofs with at least two labelled steps; from results
+\newcommand{\resPJStepAIH}{+0.016}  % Step: AI − human switch-ratio difference, length adjusted; from results
+\newcommand{\resPJStepAIHLo}{$-$0.032}  % lower end of its 95% interval; from results
+\newcommand{\resPJStepAIHHi}{+0.068}  % upper end of its 95% interval; from results
+\newcommand{\resPJStepAIHLoNinety}{$-$0.025}  % lower end of its 90% interval; from results
+\newcommand{\resPJStepAIHHiNinety}{+0.058}  % upper end of its 90% interval; from results
+\newcommand{\resPJStepAIHP}{0.7}  % project-label permutation p (two-sided); from results
+\newcommand{\resPJStepRHH}{+0.105}  % Step: RH − human switch-ratio difference, length adjusted; from results
+\newcommand{\resPJStepRHHLo}{+0.057}  % lower end of its 95% interval; from results
+\newcommand{\resPJStepRHHHi}{+0.155}  % upper end of its 95% interval; from results
+\newcommand{\resPJStepRHHLoNinety}{+0.064}  % lower end of its 90% interval; from results
+\newcommand{\resPJStepRHHHiNinety}{+0.146}  % upper end of its 90% interval; from results
+\newcommand{\resPJStepRHHP}{0.25}  % project-label permutation p (two-sided); from results
+\newcommand{\resPJStepRHA}{+0.093}  % Step: RH − AI switch-ratio difference, length adjusted; from results
+\newcommand{\resPJStepRHALo}{+0.053}  % lower end of its 95% interval; from results
+\newcommand{\resPJStepRHAHi}{+0.130}  % upper end of its 95% interval; from results
+\newcommand{\resPJStepRHALoNinety}{+0.060}  % lower end of its 90% interval; from results
+\newcommand{\resPJStepRHAHiNinety}{+0.125}  % upper end of its 90% interval; from results
+\newcommand{\resPJStepRHAP}{0.33}  % project-label permutation p (two-sided); from results
+\newcommand{\resPJGLMCarleson}{\tbd}  % GLM: Carleson (human), judge switch rate over its shuffle expectation
+\newcommand{\resPJGLMCarlesonLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJGLMCarlesonHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJGLMCarlesonRho}{\tbd}  % GLM: Carleson, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJGLMCarlesonRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJGLMCarlesonRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJGLMCarlesonProofs}{\tbd}  % GLM: Carleson, proofs with at least two labelled steps
+\newcommand{\resPJGLMPNT}{\tbd}  % GLM: PNT+ (human), judge switch rate over its shuffle expectation
+\newcommand{\resPJGLMPNTLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJGLMPNTHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJGLMPNTRho}{\tbd}  % GLM: PNT+, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJGLMPNTRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJGLMPNTRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJGLMPNTProofs}{\tbd}  % GLM: PNT+, proofs with at least two labelled steps
+\newcommand{\resPJGLMSphere}{\tbd}  % GLM: Sphere packing (human), judge switch rate over its shuffle expectation
+\newcommand{\resPJGLMSphereLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJGLMSphereHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJGLMSphereRho}{\tbd}  % GLM: Sphere packing, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJGLMSphereRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJGLMSphereRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJGLMSphereProofs}{\tbd}  % GLM: Sphere packing, proofs with at least two labelled steps
+\newcommand{\resPJGLMPFR}{\tbd}  % GLM: PFR (human), judge switch rate over its shuffle expectation
+\newcommand{\resPJGLMPFRLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJGLMPFRHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJGLMPFRRho}{\tbd}  % GLM: PFR, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJGLMPFRRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJGLMPFRRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJGLMPFRProofs}{\tbd}  % GLM: PFR, proofs with at least two labelled steps
+\newcommand{\resPJGLMNS}{\tbd}  % GLM: Navier–Stokes (ai), judge switch rate over its shuffle expectation
+\newcommand{\resPJGLMNSLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJGLMNSHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJGLMNSRho}{\tbd}  % GLM: Navier–Stokes, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJGLMNSRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJGLMNSRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJGLMNSProofs}{\tbd}  % GLM: Navier–Stokes, proofs with at least two labelled steps
+\newcommand{\resPJGLMEuler}{\tbd}  % GLM: Euler (ai), judge switch rate over its shuffle expectation
+\newcommand{\resPJGLMEulerLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJGLMEulerHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJGLMEulerRho}{\tbd}  % GLM: Euler, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJGLMEulerRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJGLMEulerRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJGLMEulerProofs}{\tbd}  % GLM: Euler, proofs with at least two labelled steps
+\newcommand{\resPJGLMRH}{\tbd}  % GLM: RH (mixed), judge switch rate over its shuffle expectation
+\newcommand{\resPJGLMRHLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJGLMRHHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJGLMRHRho}{\tbd}  % GLM: RH, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJGLMRHRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJGLMRHRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJGLMRHProofs}{\tbd}  % GLM: RH, proofs with at least two labelled steps
+\newcommand{\resPJGLMAIH}{\tbd}  % GLM: AI − human switch-ratio difference, length adjusted
+\newcommand{\resPJGLMAIHLo}{\tbd}  % lower end of its 95% interval
+\newcommand{\resPJGLMAIHHi}{\tbd}  % upper end of its 95% interval
+\newcommand{\resPJGLMAIHLoNinety}{\tbd}  % lower end of its 90% interval
+\newcommand{\resPJGLMAIHHiNinety}{\tbd}  % upper end of its 90% interval
+\newcommand{\resPJGLMAIHP}{\tbd}  % project-label permutation p (two-sided)
+\newcommand{\resPJGLMRHH}{\tbd}  % GLM: RH − human switch-ratio difference, length adjusted
+\newcommand{\resPJGLMRHHLo}{\tbd}  % lower end of its 95% interval
+\newcommand{\resPJGLMRHHHi}{\tbd}  % upper end of its 95% interval
+\newcommand{\resPJGLMRHHLoNinety}{\tbd}  % lower end of its 90% interval
+\newcommand{\resPJGLMRHHHiNinety}{\tbd}  % upper end of its 90% interval
+\newcommand{\resPJGLMRHHP}{\tbd}  % project-label permutation p (two-sided)
+\newcommand{\resPJGLMRHA}{\tbd}  % GLM: RH − AI switch-ratio difference, length adjusted
+\newcommand{\resPJGLMRHALo}{\tbd}  % lower end of its 95% interval
+\newcommand{\resPJGLMRHAHi}{\tbd}  % upper end of its 95% interval
+\newcommand{\resPJGLMRHALoNinety}{\tbd}  % lower end of its 90% interval
+\newcommand{\resPJGLMRHAHiNinety}{\tbd}  % upper end of its 90% interval
+\newcommand{\resPJGLMRHAP}{\tbd}  % project-label permutation p (two-sided)
+\newcommand{\resPJMiniMaxCarleson}{\tbd}  % MiniMax: Carleson (human), judge switch rate over its shuffle expectation
+\newcommand{\resPJMiniMaxCarlesonLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMiniMaxCarlesonHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMiniMaxCarlesonRho}{\tbd}  % MiniMax: Carleson, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJMiniMaxCarlesonRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMiniMaxCarlesonRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMiniMaxCarlesonProofs}{\tbd}  % MiniMax: Carleson, proofs with at least two labelled steps
+\newcommand{\resPJMiniMaxPNT}{\tbd}  % MiniMax: PNT+ (human), judge switch rate over its shuffle expectation
+\newcommand{\resPJMiniMaxPNTLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMiniMaxPNTHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMiniMaxPNTRho}{\tbd}  % MiniMax: PNT+, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJMiniMaxPNTRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMiniMaxPNTRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMiniMaxPNTProofs}{\tbd}  % MiniMax: PNT+, proofs with at least two labelled steps
+\newcommand{\resPJMiniMaxSphere}{\tbd}  % MiniMax: Sphere packing (human), judge switch rate over its shuffle expectation
+\newcommand{\resPJMiniMaxSphereLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMiniMaxSphereHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMiniMaxSphereRho}{\tbd}  % MiniMax: Sphere packing, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJMiniMaxSphereRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMiniMaxSphereRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMiniMaxSphereProofs}{\tbd}  % MiniMax: Sphere packing, proofs with at least two labelled steps
+\newcommand{\resPJMiniMaxPFR}{\tbd}  % MiniMax: PFR (human), judge switch rate over its shuffle expectation
+\newcommand{\resPJMiniMaxPFRLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMiniMaxPFRHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMiniMaxPFRRho}{\tbd}  % MiniMax: PFR, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJMiniMaxPFRRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMiniMaxPFRRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMiniMaxPFRProofs}{\tbd}  % MiniMax: PFR, proofs with at least two labelled steps
+\newcommand{\resPJMiniMaxNS}{\tbd}  % MiniMax: Navier–Stokes (ai), judge switch rate over its shuffle expectation
+\newcommand{\resPJMiniMaxNSLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMiniMaxNSHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMiniMaxNSRho}{\tbd}  % MiniMax: Navier–Stokes, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJMiniMaxNSRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMiniMaxNSRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMiniMaxNSProofs}{\tbd}  % MiniMax: Navier–Stokes, proofs with at least two labelled steps
+\newcommand{\resPJMiniMaxEuler}{\tbd}  % MiniMax: Euler (ai), judge switch rate over its shuffle expectation
+\newcommand{\resPJMiniMaxEulerLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMiniMaxEulerHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMiniMaxEulerRho}{\tbd}  % MiniMax: Euler, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJMiniMaxEulerRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMiniMaxEulerRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMiniMaxEulerProofs}{\tbd}  % MiniMax: Euler, proofs with at least two labelled steps
+\newcommand{\resPJMiniMaxRH}{\tbd}  % MiniMax: RH (mixed), judge switch rate over its shuffle expectation
+\newcommand{\resPJMiniMaxRHLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMiniMaxRHHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMiniMaxRHRho}{\tbd}  % MiniMax: RH, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJMiniMaxRHRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMiniMaxRHRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMiniMaxRHProofs}{\tbd}  % MiniMax: RH, proofs with at least two labelled steps
+\newcommand{\resPJMiniMaxAIH}{\tbd}  % MiniMax: AI − human switch-ratio difference, length adjusted
+\newcommand{\resPJMiniMaxAIHLo}{\tbd}  % lower end of its 95% interval
+\newcommand{\resPJMiniMaxAIHHi}{\tbd}  % upper end of its 95% interval
+\newcommand{\resPJMiniMaxAIHLoNinety}{\tbd}  % lower end of its 90% interval
+\newcommand{\resPJMiniMaxAIHHiNinety}{\tbd}  % upper end of its 90% interval
+\newcommand{\resPJMiniMaxAIHP}{\tbd}  % project-label permutation p (two-sided)
+\newcommand{\resPJMiniMaxRHH}{\tbd}  % MiniMax: RH − human switch-ratio difference, length adjusted
+\newcommand{\resPJMiniMaxRHHLo}{\tbd}  % lower end of its 95% interval
+\newcommand{\resPJMiniMaxRHHHi}{\tbd}  % upper end of its 95% interval
+\newcommand{\resPJMiniMaxRHHLoNinety}{\tbd}  % lower end of its 90% interval
+\newcommand{\resPJMiniMaxRHHHiNinety}{\tbd}  % upper end of its 90% interval
+\newcommand{\resPJMiniMaxRHHP}{\tbd}  % project-label permutation p (two-sided)
+\newcommand{\resPJMiniMaxRHA}{\tbd}  % MiniMax: RH − AI switch-ratio difference, length adjusted
+\newcommand{\resPJMiniMaxRHALo}{\tbd}  % lower end of its 95% interval
+\newcommand{\resPJMiniMaxRHAHi}{\tbd}  % upper end of its 95% interval
+\newcommand{\resPJMiniMaxRHALoNinety}{\tbd}  % lower end of its 90% interval
+\newcommand{\resPJMiniMaxRHAHiNinety}{\tbd}  % upper end of its 90% interval
+\newcommand{\resPJMiniMaxRHAP}{\tbd}  % project-label permutation p (two-sided)
+\newcommand{\resPJMistralCarleson}{\tbd}  % Mistral: Carleson (human), judge switch rate over its shuffle expectation
+\newcommand{\resPJMistralCarlesonLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMistralCarlesonHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMistralCarlesonRho}{\tbd}  % Mistral: Carleson, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJMistralCarlesonRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMistralCarlesonRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMistralCarlesonProofs}{\tbd}  % Mistral: Carleson, proofs with at least two labelled steps
+\newcommand{\resPJMistralPNT}{\tbd}  % Mistral: PNT+ (human), judge switch rate over its shuffle expectation
+\newcommand{\resPJMistralPNTLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMistralPNTHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMistralPNTRho}{\tbd}  % Mistral: PNT+, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJMistralPNTRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMistralPNTRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMistralPNTProofs}{\tbd}  % Mistral: PNT+, proofs with at least two labelled steps
+\newcommand{\resPJMistralSphere}{\tbd}  % Mistral: Sphere packing (human), judge switch rate over its shuffle expectation
+\newcommand{\resPJMistralSphereLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMistralSphereHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMistralSphereRho}{\tbd}  % Mistral: Sphere packing, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJMistralSphereRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMistralSphereRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMistralSphereProofs}{\tbd}  % Mistral: Sphere packing, proofs with at least two labelled steps
+\newcommand{\resPJMistralPFR}{\tbd}  % Mistral: PFR (human), judge switch rate over its shuffle expectation
+\newcommand{\resPJMistralPFRLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMistralPFRHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMistralPFRRho}{\tbd}  % Mistral: PFR, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJMistralPFRRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMistralPFRRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMistralPFRProofs}{\tbd}  % Mistral: PFR, proofs with at least two labelled steps
+\newcommand{\resPJMistralNS}{\tbd}  % Mistral: Navier–Stokes (ai), judge switch rate over its shuffle expectation
+\newcommand{\resPJMistralNSLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMistralNSHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMistralNSRho}{\tbd}  % Mistral: Navier–Stokes, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJMistralNSRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMistralNSRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMistralNSProofs}{\tbd}  % Mistral: Navier–Stokes, proofs with at least two labelled steps
+\newcommand{\resPJMistralEuler}{\tbd}  % Mistral: Euler (ai), judge switch rate over its shuffle expectation
+\newcommand{\resPJMistralEulerLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMistralEulerHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMistralEulerRho}{\tbd}  % Mistral: Euler, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJMistralEulerRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMistralEulerRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMistralEulerProofs}{\tbd}  % Mistral: Euler, proofs with at least two labelled steps
+\newcommand{\resPJMistralRH}{\tbd}  % Mistral: RH (mixed), judge switch rate over its shuffle expectation
+\newcommand{\resPJMistralRHLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMistralRHHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMistralRHRho}{\tbd}  % Mistral: RH, within-proof matched ratio (all three similarity measures)
+\newcommand{\resPJMistralRHRhoLo}{\tbd}  % lower end of its 95% bootstrap interval over proofs
+\newcommand{\resPJMistralRHRhoHi}{\tbd}  % upper end of that interval
+\newcommand{\resPJMistralRHProofs}{\tbd}  % Mistral: RH, proofs with at least two labelled steps
+\newcommand{\resPJMistralAIH}{\tbd}  % Mistral: AI − human switch-ratio difference, length adjusted
+\newcommand{\resPJMistralAIHLo}{\tbd}  % lower end of its 95% interval
+\newcommand{\resPJMistralAIHHi}{\tbd}  % upper end of its 95% interval
+\newcommand{\resPJMistralAIHLoNinety}{\tbd}  % lower end of its 90% interval
+\newcommand{\resPJMistralAIHHiNinety}{\tbd}  % upper end of its 90% interval
+\newcommand{\resPJMistralAIHP}{\tbd}  % project-label permutation p (two-sided)
+\newcommand{\resPJMistralRHH}{\tbd}  % Mistral: RH − human switch-ratio difference, length adjusted
+\newcommand{\resPJMistralRHHLo}{\tbd}  % lower end of its 95% interval
+\newcommand{\resPJMistralRHHHi}{\tbd}  % upper end of its 95% interval
+\newcommand{\resPJMistralRHHLoNinety}{\tbd}  % lower end of its 90% interval
+\newcommand{\resPJMistralRHHHiNinety}{\tbd}  % upper end of its 90% interval
+\newcommand{\resPJMistralRHHP}{\tbd}  % project-label permutation p (two-sided)
+\newcommand{\resPJMistralRHA}{\tbd}  % Mistral: RH − AI switch-ratio difference, length adjusted
+\newcommand{\resPJMistralRHALo}{\tbd}  % lower end of its 95% interval
+\newcommand{\resPJMistralRHAHi}{\tbd}  % upper end of its 95% interval
+\newcommand{\resPJMistralRHALoNinety}{\tbd}  % lower end of its 90% interval
+\newcommand{\resPJMistralRHAHiNinety}{\tbd}  % upper end of its 90% interval
+\newcommand{\resPJMistralRHAP}{\tbd}  % project-label permutation p (two-sided)
+\newcommand{\resPJJudges}{3}  % number of judges with project ratios (Claude consensus counted once); from results

@@ -1,0 +1,98 @@
+% DRAFT: wording is the author's to rewrite
+% Every number is copied from results/robustness/order_trims/REPORT.md (src/markov_lean/order_trims.py), computed from
+% the saved judge labels in data/repro with no API call. It extends Appendix~\ref{app:order_sim} (order_sim.py).
+% Figure: paper/figures/fig_order_trims.pdf (a copy of results/robustness/order_trims/order_trims.pdf).
+
+\subsection{Where the order effect lives, and how much judge error would explain it}
+\label{app:order_trims}
+
+\paragraph{Question.} The within-proof matched ratio $\rho_{\mathrm{wp}}$ is $A/F$, where $A$ counts adjacent
+consensus-labelled steps that switch area and $F$ is the number of switches that far pairs (3 to 10 labelled steps
+apart) of the same proof and similarity cell predict for those adjacent pairs; for the judges it is 0.897 [0.874,
+0.919]. Both sums split over proofs, $A=\sum_p A_p$ and $F=\sum_p F_p$, so each proof adds $(F_p-A_p)/F$ to the gap
+$1-\rho_{\mathrm{wp}}$. Dropping the 5\% of matched proofs with the most negative $A_p-\rho_{\mathrm{wp}}F_p$ (the
+most coherent) raises the ratio to 1.096 [1.074, 1.118], and dropping the 5\% least coherent lowers it to 0.756
+[0.737, 0.775]. These trims select proofs on the outcome, so they move the ratio even when labels carry no order. We
+ask three things: how far the trims move under labels with no order, whether the proof bootstrap interval covers a
+known effect, and how few mislabelled steps could by themselves produce 0.897.
+
+\paragraph{Labels with no order.} As in Appendix~\ref{app:order_sim}, we keep the 91{,}050 consensus-labelled steps
+of the 7{,}781 pilot proofs, their pairs and their similarity cells, and give each step the area a goal-only labeller
+gives its goal alone (soft full-state, full-state or target only). Judge errors are then laid over these labels at
+the judges' measured error rate for each area: one minus the area's recall on the gold problems (Claude Haiku 5.5 and
+Claude Sonnet 5.5 averaged), or one minus the consensus's agreement with the expert's step labels for that area. Each
+rate is shrunk toward its pooled value (0.119 for gold, 0.229 for the expert) with a prior worth 10 items, an
+empirical Bayes estimate that keeps areas with few items near the pool. Weighted by how often each area occurs, the
+rates are 0.123 (gold) and 0.196 (expert). Errors fall either independently or in runs of 1 to 4 labelled steps that
+share one wrong area. Each setting has 100 replicates.
+
+\paragraph{The trims are mostly selection.} With independent errors at the per-area rates, labels with no order give
+$\rho_{\mathrm{wp}}$ between 0.990 and 1.002 before trimming, between 1.063 and 1.098 after dropping the 5\% most
+coherent proofs, and between 0.905 and 0.950 after dropping the 5\% least coherent (the three labellers and the two
+rate profiles; Figure~\ref{fig:order-trims}A). The judges' 1.096 is therefore what dropping the most coherent proofs
+gives without any order effect: the judges' trimmed ratio over the null's trimmed mean is 0.997 to 1.030 (95\%
+intervals from the judges' proof bootstrap and the null's spread, for example 1.011 [0.986, 1.036] for the soft
+full-state labeller with gold rates). Dropping the least coherent proofs instead leaves the judges well below the
+null, 0.796 to 0.835 (soft full-state with gold rates: 0.818 [0.795, 0.841]), and dropping 5\% at each end gives
+0.930 to 0.935, close to the untrimmed 0.894 to 0.905. The excess coherence of the judges' labels thus sits in the
+most coherent 5\% of proofs. The contributions say the same: these proofs carry 0.170 [0.159, 0.181] of the gap of
+0.103, against 0.074 [0.069, 0.077] for the soft full-state labeller with gold-rate errors, while the least coherent
+5\% carry $-0.101$ against $-0.066$ and the middle 80\% carry 0.017 [0.010, 0.024] against $-0.006$
+(Figure~\ref{fig:order-trims}B). An order effect spread evenly over all proofs, made by letting each step copy its
+predecessor's area with a fixed probability set so that the true ratio $\tau$ is 0.90, places more of the gap in the
+middle: 0.040 of it for the middle 80\% (soft full-state). The full-state labeller is the exception: with no errors,
+its deterministic labels already concentrate switches, and its top 5\% carry more of the gap (0.190) than the
+judges' do. Errors in runs reverse every comparison: at the per-area rates they alone give $\rho_{\mathrm{wp}}$ of
+0.525 to 0.769, below the judges with or without trims.
+
+\paragraph{Interval coverage.} In 200 replicates per labeller with the known $\tau = 0.90$ and independent errors at
+0.02, the 95\% percentile proof bootstrap interval (2{,}000 draws), the bias-corrected and accelerated (BCa) interval
+and a Wald interval on the log ratio behave alike, with the same mean widths (0.025 to 0.051). Each covers the
+estimator's own mean over replicates in 97\% to 100\% of replicates, so the intervals measure the estimator's
+sampling spread well. Coverage of $\tau$ itself depends on the labeller: 0.90 [0.85, 0.94] for target only, 0.84
+[0.79, 0.89] for soft full-state and 0.06 [0.03, 0.10] for full-state (percentile interval; Clopper-Pearson intervals
+on the rates). The shortfall comes from the estimator, not the interval: $\rho_{\mathrm{wp}}$ averages 0.893, 0.890
+and 0.856, because goal content that the similarity cells do not match already pulls the ratio below 1 for the
+full-state labeller. Dividing by each labeller's own ratio with no order effect raises coverage to 0.95 [0.92, 0.98]
+for soft full-state and 0.82 [0.76, 0.87] for full-state, and lowers it to 0.76 [0.69, 0.82] for target only, whose
+ratio with no order is above 1. The interval in the main text thus describes uncertainty from resampling proofs; it
+does not include the uncertainty from which goal-only labeller best stands for ``no order''.
+
+\paragraph{Breakdown point.} How few changed labels turn the judges' 0.897 into 1? Because the similarity cells, and
+hence the strata, do not depend on the labels, $A-tF$ is a weighted sum of pair switch indicators, and we look for the
+smallest set of steps whose relabelling makes it non-negative. A greedy search, which changes each step once, to a new
+area or to the area of one of its neighbours, whichever gains most, needs 125 steps (0.14\% of labelled steps; 95\%
+interval 0.10\% to 0.18\% over the proof bootstrap), and the steps fall in 122 proofs (1.6\%). Recomputing
+$\rho_{\mathrm{wp}}$ on the relabelled steps gives 1.000. No set of fewer than 95 steps (0.10\%) can reach 1, since
+the largest possible gains of 94 steps sum to less than the 550.8 switches needed. Reaching the goal-only classifier's
+0.957, a calibrated ratio of 1 (Appendix~\ref{app:confound}), needs 63 steps (0.07\%, interval 0.04\% to 0.11\%; at
+least 50). Restricting the changes to steps that either judge labelled with confidence below 0.7 (62{,}899 steps)
+changes little (131 steps); restricting them to steps the two judges disagree on, or next to one (19{,}207 steps),
+needs 174 (0.19\%). Placed worst, about one hundredth of the judges' measured error rate of 12\% to 20\% would be
+enough. Placed as runs of 1 to 4 steps with the measured per-area profile, the share of steps in error that brings a
+no-order labeller to 0.897 is 0.5\% (full-state), 1.9\% (soft full-state) and 4.2\% to 4.3\% (target only), the
+same for the gold and expert profiles (Figure~\ref{fig:order-trims}C); independent errors at any of these rates leave
+the ratio near 1.
+
+\paragraph{Reading.} The trims mostly show how outcome-selected trims behave: dropping the most coherent 5\% of
+proofs gives about 1.1 with or without an order effect. Against matched no-order labels, the judges' excess coherence
+sits in that most coherent 5\% of proofs rather than spread over all proofs. The proof bootstrap interval reflects
+sampling spread well; its coverage of the true effect depends on how far goal content biases the ratio, which
+Appendix~\ref{app:confound} addresses with the calibrated ratio. Finally, the ratio of 0.897 is fragile to errors
+placed worst (0.14\% of steps) and to errors that persist over a few neighbouring steps (0.5\% to 4.3\%), and robust
+to independent errors at the measured rates. Error rates alone therefore cannot settle whether the ratio reflects
+order in the proofs; that rests on how judge errors are arranged, which Appendix~\ref{app:order_sim} examines.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_order_trims.pdf}
+\caption{Where the order effect lives. \textbf{A}: $\rho_{\mathrm{wp}}$ after dropping 1\% or 5\% of matched proofs
+(most coherent, least coherent or both ends) for the judges (95\% proof bootstrap intervals), for the soft full-state
+labeller with independent errors at the gold per-area rates and no order (mean and the range of 95\% of 100
+replicates), and for an even order effect with $\tau = 0.90$ (mean of 200 replicates). \textbf{B}: running sum of
+proof contributions $(F_p-A_p)/F$, proofs sorted from the largest contribution; the curve ends at
+$1-\rho_{\mathrm{wp}}$. \textbf{C}: $\rho_{\mathrm{wp}}$ as steps are relabelled in the worst place, starting from the
+judges' labels (red), and as the share of steps in error runs of 1 to 4 grows for three no-order labellers with the
+expert per-area profile (blue). Dashed line: 1; dotted line: the judges' 0.897.}
+\label{fig:order-trims}
+\end{figure*}
