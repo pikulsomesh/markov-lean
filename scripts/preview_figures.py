@@ -62,6 +62,9 @@ def make_all(rng) -> list[tuple[str, object]]:
     err = np.full_like(est, 0.03)
     out.append(("chapman_kolmogorov_diagonal", F.chapman_kolmogorov_diagonal(ks * 2, pred, est, err, labels=names)))
     out.append(("chapman_kolmogorov", F.chapman_kolmogorov(ks * 2, pred, est, err, labels=names)))
+    # the appendix includes these under the msm_* names (src/markov_lean/msm_figures.py)
+    out.append(("msm_ck_stay", F.chapman_kolmogorov_diagonal(ks * 2, pred, est, err, labels=names)))
+    out.append(("msm_ck", F.chapman_kolmogorov(ks * 2, pred, est, err, labels=names)))
 
     # macrostates against judge MSC codes: mostly diagonal, with confusion
     n = 3000
