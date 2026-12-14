@@ -1,84 +1,73 @@
 # Ingest one-goal-bare
 
-Source: `branch one-goal-bare-labels f5c21a578582d270e2c7e2d6e4135c5cd4c1f351; labels /tmp/tmp.atjNeX7BRm/ogb/results/one_goal/stepfun-ai_step-5-preview_goal/labels.parquet`. Lands in: app:one-goal (review_checks.tex: the larger relabel with theorem names hidden), experiments.tex and discussion.tex (the order-effect sentences that point to it).
+Source: `branch one-goal-bare-labels dd68b38866ed4e6ef9820f4394ca0609620ad9e2; labels /tmp/tmp.3xrLoVmmsT/ogb/results/one_goal/stepfun-ai_step-5-preview_goal/labels.parquet`. Lands in: app:one-goal (review_checks.tex: the larger relabel with theorem names hidden), experiments.tex and discussion.tex (the order-effect sentences that point to it).
 
-62 macros: 0 moved, 0 newly filled, 0 now missing, 62 new names, 0 dropped names, 0 unchanged.
+62 macros: 50 moved, 0 newly filled, 0 now missing, 0 new names, 0 dropped names, 12 unchanged.
 
-## New macro names
+## Changed
 
-| macro | value | note |
-|---|---|---|
-| `\resOGBModel` | stepfun-ai/step-5-preview | one-goal judge model |
-| `\resOGBProofs` | 1,000 | proofs in the context-control sample |
-| `\resOGBSteps` | 15,205 | all_common: steps labelled in every condition |
-| `\resOGBProofsUsed` | 980 | all_common: proofs |
-| `\resOGBRhoAllBatched` | 0.865 | all_common: rho_wp all3 of batched |
-| `\resOGBRhoAllBatchedLo` | 0.805 | all_common: rho_wp all3 of batched (95% CI low) |
-| `\resOGBRhoAllBatchedHi` | 0.928 | all_common: rho_wp all3 of batched (95% CI high) |
-| `\resOGBRhoAllOneGoalBare` | 1.019 | all_common: rho_wp all3 of one_goal_bare |
-| `\resOGBRhoAllOneGoalBareLo` | 0.964 | all_common: rho_wp all3 of one_goal_bare (95% CI low) |
-| `\resOGBRhoAllOneGoalBareHi` | 1.076 | all_common: rho_wp all3 of one_goal_bare (95% CI high) |
-| `\resOGBRatioAllBatchedOverOneGoalBare` | 0.849 | all_common: batched/one_goal_bare all3 (below 1: coherence that reading neighbours adds) |
-| `\resOGBRatioAllBatchedOverOneGoalBareLo` | 0.790 | all_common: batched/one_goal_bare all3 (below 1: coherence that reading neighbours adds) (95% CI low) |
-| `\resOGBRatioAllBatchedOverOneGoalBareHi` | 0.912 | all_common: batched/one_goal_bare all3 (below 1: coherence that reading neighbours adds) (95% CI high) |
-| `\resOGBRhoCosBatched` | 0.745 | all_common: rho_wp head of batched |
-| `\resOGBRhoCosBatchedLo` | 0.688 | all_common: rho_wp head of batched (95% CI low) |
-| `\resOGBRhoCosBatchedHi` | 0.804 | all_common: rho_wp head of batched (95% CI high) |
-| `\resOGBRhoCosOneGoalBare` | 0.914 | all_common: rho_wp head of one_goal_bare |
-| `\resOGBRhoCosOneGoalBareLo` | 0.866 | all_common: rho_wp head of one_goal_bare (95% CI low) |
-| `\resOGBRhoCosOneGoalBareHi` | 0.965 | all_common: rho_wp head of one_goal_bare (95% CI high) |
-| `\resOGBRatioCosBatchedOverOneGoalBare` | 0.814 | all_common: batched/one_goal_bare head (below 1: coherence that reading neighbours adds) |
-| `\resOGBRatioCosBatchedOverOneGoalBareLo` | 0.749 | all_common: batched/one_goal_bare head (below 1: coherence that reading neighbours adds) (95% CI low) |
-| `\resOGBRatioCosBatchedOverOneGoalBareHi` | 0.883 | all_common: batched/one_goal_bare head (below 1: coherence that reading neighbours adds) (95% CI high) |
-| `\resOGBAgreeBatchedVsOneGoalBare` | 86.6 | all_common: step agreement batched vs one_goal_bare (%) |
-| `\resOGBKappaBatchedVsOneGoalBare` | 0.831 | all_common: Cohen's kappa batched vs one_goal_bare |
-| `\resOGBStepsCons` | 11,667 | claude_consensus_common: steps labelled in every condition |
-| `\resOGBProofsUsedCons` | 939 | claude_consensus_common: proofs |
-| `\resOGBRhoAllBatchedCons` | 0.846 | claude_consensus_common: rho_wp all3 of batched |
-| `\resOGBRhoAllBatchedConsLo` | 0.767 | claude_consensus_common: rho_wp all3 of batched (95% CI low) |
-| `\resOGBRhoAllBatchedConsHi` | 0.932 | claude_consensus_common: rho_wp all3 of batched (95% CI high) |
-| `\resOGBRhoAllOneGoalBareCons` | 1.006 | claude_consensus_common: rho_wp all3 of one_goal_bare |
-| `\resOGBRhoAllOneGoalBareConsLo` | 0.938 | claude_consensus_common: rho_wp all3 of one_goal_bare (95% CI low) |
-| `\resOGBRhoAllOneGoalBareConsHi` | 1.077 | claude_consensus_common: rho_wp all3 of one_goal_bare (95% CI high) |
-| `\resOGBRhoAllConsensusCons` | 0.882 | claude_consensus_common: rho_wp all3 of consensus |
-| `\resOGBRhoAllConsensusConsLo` | 0.820 | claude_consensus_common: rho_wp all3 of consensus (95% CI low) |
-| `\resOGBRhoAllConsensusConsHi` | 0.943 | claude_consensus_common: rho_wp all3 of consensus (95% CI high) |
-| `\resOGBRatioAllBatchedOverOneGoalBareCons` | 0.841 | claude_consensus_common: batched/one_goal_bare all3 (below 1: coherence that reading neighbours adds) |
-| `\resOGBRatioAllBatchedOverOneGoalBareConsLo` | 0.767 | claude_consensus_common: batched/one_goal_bare all3 (below 1: coherence that reading neighbours adds) (95% CI low) |
-| `\resOGBRatioAllBatchedOverOneGoalBareConsHi` | 0.920 | claude_consensus_common: batched/one_goal_bare all3 (below 1: coherence that reading neighbours adds) (95% CI high) |
-| `\resOGBRatioAllConsensusOverOneGoalBareCons` | 0.876 | claude_consensus_common: consensus/one_goal_bare all3 (below 1: coherence that reading neighbours adds) |
-| `\resOGBRatioAllConsensusOverOneGoalBareConsLo` | 0.812 | claude_consensus_common: consensus/one_goal_bare all3 (below 1: coherence that reading neighbours adds) (95% CI low) |
-| `\resOGBRatioAllConsensusOverOneGoalBareConsHi` | 0.949 | claude_consensus_common: consensus/one_goal_bare all3 (below 1: coherence that reading neighbours adds) (95% CI high) |
-| `\resOGBRhoCosBatchedCons` | 0.717 | claude_consensus_common: rho_wp head of batched |
-| `\resOGBRhoCosBatchedConsLo` | 0.641 | claude_consensus_common: rho_wp head of batched (95% CI low) |
-| `\resOGBRhoCosBatchedConsHi` | 0.798 | claude_consensus_common: rho_wp head of batched (95% CI high) |
-| `\resOGBRhoCosOneGoalBareCons` | 0.891 | claude_consensus_common: rho_wp head of one_goal_bare |
-| `\resOGBRhoCosOneGoalBareConsLo` | 0.827 | claude_consensus_common: rho_wp head of one_goal_bare (95% CI low) |
-| `\resOGBRhoCosOneGoalBareConsHi` | 0.957 | claude_consensus_common: rho_wp head of one_goal_bare (95% CI high) |
-| `\resOGBRhoCosConsensusCons` | 0.808 | claude_consensus_common: rho_wp head of consensus |
-| `\resOGBRhoCosConsensusConsLo` | 0.750 | claude_consensus_common: rho_wp head of consensus (95% CI low) |
-| `\resOGBRhoCosConsensusConsHi` | 0.872 | claude_consensus_common: rho_wp head of consensus (95% CI high) |
-| `\resOGBRatioCosBatchedOverOneGoalBareCons` | 0.805 | claude_consensus_common: batched/one_goal_bare head (below 1: coherence that reading neighbours adds) |
-| `\resOGBRatioCosBatchedOverOneGoalBareConsLo` | 0.724 | claude_consensus_common: batched/one_goal_bare head (below 1: coherence that reading neighbours adds) (95% CI low) |
-| `\resOGBRatioCosBatchedOverOneGoalBareConsHi` | 0.889 | claude_consensus_common: batched/one_goal_bare head (below 1: coherence that reading neighbours adds) (95% CI high) |
-| `\resOGBRatioCosConsensusOverOneGoalBareCons` | 0.908 | claude_consensus_common: consensus/one_goal_bare head (below 1: coherence that reading neighbours adds) |
-| `\resOGBRatioCosConsensusOverOneGoalBareConsLo` | 0.834 | claude_consensus_common: consensus/one_goal_bare head (below 1: coherence that reading neighbours adds) (95% CI low) |
-| `\resOGBRatioCosConsensusOverOneGoalBareConsHi` | 0.991 | claude_consensus_common: consensus/one_goal_bare head (below 1: coherence that reading neighbours adds) (95% CI high) |
-| `\resOGBAgreeBatchedVsOneGoalBareCons` | 90.2 | claude_consensus_common: step agreement batched vs one_goal_bare (%) |
-| `\resOGBKappaBatchedVsOneGoalBareCons` | 0.873 | claude_consensus_common: Cohen's kappa batched vs one_goal_bare |
-| `\resOGBAgreeConsensusVsOneGoalBareCons` | \tbd | claude_consensus_common: step agreement consensus vs one_goal_bare (%) |
-| `\resOGBKappaConsensusVsOneGoalBareCons` | \tbd | claude_consensus_common: Cohen's kappa consensus vs one_goal_bare |
-| `\resOGBAgreeBatchedVsConsensusCons` | 88.7 | claude_consensus_common: step agreement batched vs consensus (%) |
-| `\resOGBKappaBatchedVsConsensusCons` | 0.855 | claude_consensus_common: Cohen's kappa batched vs consensus |
+| macro | old | new | old value still typed in |
+|---|---|---|---|
+| `\resOGBSteps` | 15,205 | 15,258 |  |
+| `\resOGBProofsUsed` | 980 | 982 |  |
+| `\resOGBRhoAllBatched` | 0.865 | 0.867 |  |
+| `\resOGBRhoAllBatchedLo` | 0.805 | 0.809 |  |
+| `\resOGBRhoAllOneGoalBare` | 1.019 | 1.017 |  |
+| `\resOGBRhoAllOneGoalBareHi` | 1.076 | 1.069 |  |
+| `\resOGBRatioAllBatchedOverOneGoalBare` | 0.849 | 0.853 | sections/review_checks.tex:65, sections/review_checks.tex:91 |
+| `\resOGBRatioAllBatchedOverOneGoalBareLo` | 0.790 | 0.793 |  |
+| `\resOGBRatioAllBatchedOverOneGoalBareHi` | 0.912 | 0.915 |  |
+| `\resOGBRhoCosBatchedHi` | 0.804 | 0.806 |  |
+| `\resOGBRhoCosOneGoalBare` | 0.914 | 0.910 | sections/review_checks.tex:92 |
+| `\resOGBRhoCosOneGoalBareLo` | 0.866 | 0.865 |  |
+| `\resOGBRhoCosOneGoalBareHi` | 0.965 | 0.958 |  |
+| `\resOGBRatioCosBatchedOverOneGoalBare` | 0.814 | 0.819 | sections/suggest_appendix.tex:38 |
+| `\resOGBRatioCosBatchedOverOneGoalBareLo` | 0.749 | 0.753 |  |
+| `\resOGBRatioCosBatchedOverOneGoalBareHi` | 0.883 | 0.887 |  |
+| `\resOGBStepsCons` | 11,667 | 11,701 |  |
+| `\resOGBProofsUsedCons` | 939 | 941 |  |
+| `\resOGBRhoAllBatchedCons` | 0.846 | 0.855 |  |
+| `\resOGBRhoAllBatchedConsLo` | 0.767 | 0.778 |  |
+| `\resOGBRhoAllBatchedConsHi` | 0.932 | 0.936 |  |
+| `\resOGBRhoAllOneGoalBareCons` | 1.006 | 1.009 |  |
+| `\resOGBRhoAllOneGoalBareConsLo` | 0.938 | 0.945 |  |
+| `\resOGBRhoAllOneGoalBareConsHi` | 1.077 | 1.079 |  |
+| `\resOGBRhoAllConsensusCons` | 0.882 | 0.878 | sections/review_checks.tex:214 |
+| `\resOGBRhoAllConsensusConsLo` | 0.820 | 0.819 |  |
+| `\resOGBRhoAllConsensusConsHi` | 0.943 | 0.938 |  |
+| `\resOGBRatioAllBatchedOverOneGoalBareCons` | 0.841 | 0.847 |  |
+| `\resOGBRatioAllBatchedOverOneGoalBareConsLo` | 0.767 | 0.770 |  |
+| `\resOGBRatioAllBatchedOverOneGoalBareConsHi` | 0.920 | 0.928 |  |
+| `\resOGBRatioAllConsensusOverOneGoalBareCons` | 0.876 | 0.870 |  |
+| `\resOGBRatioAllConsensusOverOneGoalBareConsLo` | 0.812 | 0.801 |  |
+| `\resOGBRatioAllConsensusOverOneGoalBareConsHi` | 0.949 | 0.944 |  |
+| `\resOGBRhoCosBatchedCons` | 0.717 | 0.727 |  |
+| `\resOGBRhoCosBatchedConsLo` | 0.641 | 0.656 |  |
+| `\resOGBRhoCosBatchedConsHi` | 0.798 | 0.804 |  |
+| `\resOGBRhoCosOneGoalBareCons` | 0.891 | 0.895 |  |
+| `\resOGBRhoCosOneGoalBareConsLo` | 0.827 | 0.836 |  |
+| `\resOGBRhoCosOneGoalBareConsHi` | 0.957 | 0.960 |  |
+| `\resOGBRhoCosConsensusCons` | 0.808 | 0.811 |  |
+| `\resOGBRhoCosConsensusConsLo` | 0.750 | 0.751 |  |
+| `\resOGBRatioCosBatchedOverOneGoalBareCons` | 0.805 | 0.812 |  |
+| `\resOGBRatioCosBatchedOverOneGoalBareConsLo` | 0.724 | 0.730 |  |
+| `\resOGBRatioCosBatchedOverOneGoalBareConsHi` | 0.889 | 0.895 |  |
+| `\resOGBRatioCosConsensusOverOneGoalBareCons` | 0.908 | 0.906 |  |
+| `\resOGBRatioCosConsensusOverOneGoalBareConsLo` | 0.834 | 0.831 |  |
+| `\resOGBRatioCosConsensusOverOneGoalBareConsHi` | 0.991 | 0.985 |  |
+| `\resOGBKappaBatchedVsOneGoalBareCons` | 0.873 | 0.872 | sections/review_checks.tex:104 |
+| `\resOGBAgreeBatchedVsConsensusCons` | 88.7 | 88.6 |  |
+| `\resOGBKappaBatchedVsConsensusCons` | 0.855 | 0.854 | sections/dynamics_appendix.tex:64 |
 
 ## Current values typed as literals (swap in the macro)
 
 | macro | value | typed at |
 |---|---|---|
-| `\resOGBRatioAllBatchedOverOneGoalBare` | 0.849 [0.790, 0.912] | sections/review_checks.tex:65, sections/review_checks.tex:91 |
-| `\resOGBRhoCosBatched` | 0.745 [0.688, 0.804] | sections/review_checks.tex:71, sections/review_checks.tex:95 |
-| `\resOGBRhoCosOneGoalBare` | 0.914 [0.866, 0.965] | sections/review_checks.tex:92 |
-| `\resOGBRatioCosBatchedOverOneGoalBare` | 0.814 [0.749, 0.883] | sections/suggest_appendix.tex:38 |
-| `\resOGBRhoAllConsensusCons` | 0.882 [0.820, 0.943] | sections/review_checks.tex:214 |
-| `\resOGBKappaBatchedVsOneGoalBareCons` | 0.873 | sections/review_checks.tex:104 |
-| `\resOGBKappaBatchedVsConsensusCons` | 0.855 | sections/dynamics_appendix.tex:64 |
+| `\resOGBRhoCosBatched` | 0.745 [0.688, 0.806] | sections/review_checks.tex:71, sections/review_checks.tex:95 |
+| `\resOGBRatioCosBatchedOverOneGoalBare` | 0.819 [0.753, 0.887] | sections/dynamics_appendix.tex:64, sections/dynamics_appendix.tex:127 |
+| `\resOGBRhoAllBatchedCons` | 0.855 [0.778, 0.936] | sections/dynamics_appendix.tex:64 |
+| `\resOGBRhoAllConsensusCons` | 0.878 [0.819, 0.938] | sections/review_checks.tex:87 |
+| `\resOGBRhoCosConsensusCons` | 0.811 [0.751, 0.872] | sections/judges_ai_human.tex:36 |
+| `\resOGBRatioCosConsensusOverOneGoalBareCons` | 0.906 [0.831, 0.985] | sections/review_checks.tex:94 |
+| `\resOGBKappaBatchedVsOneGoalBareCons` | 0.872 | sections/review_checks.tex:126 |
+| `\resOGBAgreeBatchedVsConsensusCons` | 88.6 | sections/judges_ai_human.tex:19 |
