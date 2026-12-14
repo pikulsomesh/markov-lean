@@ -155,9 +155,11 @@ time.
 \emph{(i) Context-free labellers.} A linear classifier on TF-IDF over Lean
 identifiers predicts each step's area from that step's goal alone,
 cross-fitted over Mathlib files so that no proof is labelled by a model that
-saw its file. Trained on judge labels it reaches 0.75 accuracy against them
-(0.52 from the target alone); trained on the theorem's file area, with no
-judge involved, 0.63. On the judges' steps its sequences are as coherent as
+% DRAFT r18: accuracies as percentages to one decimal (the context-free run report: 0.746, 0.519, 0.631),
+% the format used for the classifier of Appendix confound (74.3%, the confound run summary), a separate fit.
+saw its file. Trained on judge labels it reaches 74.6\% accuracy against them
+(51.9\% from the target alone; the classifier of Appendix~\ref{app:confound}, a separate fit, reaches 74.3\%);
+trained on the theorem's file area, with no judge involved, 63.1\%. On the judges' steps its sequences are as coherent as
 the judges' (ratio 0.69 [0.68, 0.70]; file-area classifier 0.67 [0.66, 0.68];
 judges 0.71 [0.70, 0.72]). This does not show that areas cohere: the same
 classifier trained on the next tactic, whose true sequence has ratio 0.98,
