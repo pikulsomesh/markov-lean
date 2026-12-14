@@ -105,23 +105,25 @@ order beyond goal content (0.99 [0.95, 1.03]; Appendix~\ref{app:goal_focus}). Pu
 % conclusion restated.
 \paragraph{Label errors and whole-proof context.} With no order effect, goal-only content and label errors at their
 measured rates (wrong labels, error runs, and off-by-one shifts to the neighbouring step) give mean
-$\rho_{\mathrm{wp}}$ values of 0.88 to 0.95, by error setting in Table~\ref{tab:three-ratios}, mostly through the
-shifts, so errors at these rates neither require nor exclude an order effect (Appendix~\ref{app:error_persistence}).
+$\rho_{\mathrm{wp}}$ values of 0.88 to 0.95, by error setting in Table~\ref{tab:three-ratios}, so errors at these rates neither require nor exclude an order effect (Appendix~\ref{app:error_persistence}).
 The StepFun judge
 labelled \resOGBProofs{} sampled proofs both whole and one goal per request,
 with the theorem's name and statement hidden; \resOGBProofsUsed{} have labels in both conditions and
 \resOGBProofsUsedCons{} of these also carry consensus labels. Whole over names
 hidden, the ratio is \resOGBRatioAllBatchedOverOneGoalBare{} [\resOGBRatioAllBatchedOverOneGoalBareLo,
 \resOGBRatioAllBatchedOverOneGoalBareHi] (Appendix~\ref{app:names-hidden-vs-batched}). Names-hidden labels switch at 15\% [13, 16] of adjacent pairs against 6\% [6, 7] whole,
-and such errors pull $\rho_{\mathrm{wp}}$ toward 1. Two controls bear on this. On identical pairs, the consensus
+and such errors pull $\rho_{\mathrm{wp}}$ toward 1. On identical pairs, the consensus
 ratio over the names-hidden ratio is 0.847 [0.787, 0.912] with all steps, 0.890 [0.819, 0.972] without routine steps
-(simplification, casts, arithmetic, automation) and 0.963 [0.872, 1.065] without steps that close a goal,
+and 0.963 [0.872, 1.065] without steps that close a goal,
 so much of the gap sits at such steps (Appendix~\ref{app:routine-tactics}). Labels made with each proof's steps in
 shuffled order change the consensus $\rho_{\mathrm{wp}}$ by $-0.028$ [$-0.068$, 0.013] on 257 proofs
-(Appendix~\ref{app:context-free}), so the reading order adds little. Whole-proof labels thus show order coherence
+(Appendix~\ref{app:context-free}), so the reading order adds little.
+% DRAFT (Dec 14 r13): noise-matched comparison and ratio by lag (results/robustness/noise_lag/REPORT.md).
+Noise matched to the far-pair switch rate of one-goal labels explains 45\% [30, 67] of the StepFun gap
+and none of the consensus gap; the effect fades within four steps
+(Appendix~\ref{app:noise_lag}). Whole-proof labels thus show order coherence
 that one-goal labels do not, but the comparison cannot yet separate whole-proof context from label noise and routine
 steps.
-% TODO r13 noise-matched: one sentence + pointer
 
 % DRAFT (Dec 14): the comparison table asked for: three ratios with intervals, samples and what each control removes.
 % Values: resCoherence* (the confound summary named in results.tex), 0.71 and 0.96 as printed in Section 4.2 and
@@ -289,7 +291,7 @@ with LeanDojo's rules: sphere packing in dimension 8
 \citep{pntplus}, the polynomial Freiman--Ruzsa conjecture (PFR)
 \citep{pfrlean} and Carleson's theorem \citep{carlesonlean}. Two further
 case studies, on the Navier--Stokes and Euler equations, were written largely by
-one AI system, an internal OpenAI model by its release notes. % DRAFT: RH pointer moved here from the cut authorship paragraph.
+one AI system. % DRAFT: RH pointer moved here from the cut authorship paragraph. DRAFT (Dec 14 r13): model descriptor cut for space (repository named in App. case studies).
 % DRAFT (Dec 14 r13): RH sentence cut for space (App. third-judge keeps it).
 
 % Like-for-like numbers: results/robustness/projects_compare (PR 113).
