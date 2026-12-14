@@ -37,7 +37,7 @@ from markov_lean import msc
 
 OUT = Path("results/gold_by_area")
 FIG = Path("paper/figures/gold_by_area")
-FOCUS = ["13", "18", "28", "46"]          # areas reviewers asked about: most Mathlib steps and switches
+FOCUS = ["13", "18", "28", "46"]          # the areas with the most Mathlib steps and switches
 MIN_N = 10                                 # below this many gold items an area's recall is shown, not ranked
 N_BOOT = 2000
 SEED = 0
@@ -465,7 +465,7 @@ def figure(res: dict, stem: Path, out: Path) -> list[Path]:
                 t.set_fontweight("bold")
         axA.set_ylim(-0.03, 1.05)
         axA.set_ylabel("Recall vs expert")
-        axA.set_xlabel("Expert area (MSC code; sure steps in brackets; bold, areas reviewers asked about)")
+        axA.set_xlabel("Expert area (MSC code; sure steps in brackets; bold, the areas with the most Mathlib steps)")
         axA.legend(ncol=3, loc="lower left", frameon=False)
 
         # B: confusion matrix, expert area x Claude label, row-normalised, for areas with >= 5 steps
