@@ -25,21 +25,21 @@
 | Sphere packing | human | exact, no nesting | premise | 322 | 1,574 | 0.588 | 0.614 | 0.957 [0.933, 0.980] | 0.002 | 0.990 [0.900, 1.079] |
 | Sphere packing | human | exact, no nesting | judge | 246 | 2,183 | 0.181 | 0.225 | 0.803 [0.749, 0.853] | 0.002 | 0.853 [0.760, 0.973] |
 | strongpnt_gauss | ai | exact | premise | 524 | 4,497 | 0.370 | 0.436 | 0.849 [0.820, 0.877] | 0.002 | 0.845 [0.793, 0.901] |
-| strongpnt_gauss | ai | exact | judge | 800 | 7,797 | 0.228 | 0.298 | 0.766 [0.737, 0.794] | 0.002 | 0.858 [0.796, 0.919] |
+| strongpnt_gauss | ai | exact | judge | 596 | 5,955 | 0.244 | 0.317 | 0.768 [0.739, 0.799] | 0.002 | 0.884 [0.830, 0.943] |
 | strongpnt_gauss | ai | exact, no nesting | premise | 432 | 2,400 | 0.492 | 0.538 | 0.915 [0.889, 0.939] | 0.002 | 0.916 [0.818, 1.031] |
-| strongpnt_gauss | ai | exact, no nesting | judge | 800 | 7,797 | 0.228 | 0.298 | 0.766 [0.738, 0.793] | 0.002 | 0.860 [0.797, 0.924] |
+| strongpnt_gauss | ai | exact, no nesting | judge | 596 | 5,955 | 0.244 | 0.317 | 0.768 [0.737, 0.799] | 0.002 | 0.885 [0.830, 0.943] |
 | Sphere packing (Math Inc) | ai | exact | premise | 700 | 9,660 | 0.421 | 0.510 | 0.825 [0.803, 0.846] | 0.002 | 0.843 [0.809, 0.882] |
-| Sphere packing (Math Inc) | ai | exact | judge | 836 | 10,116 | 0.240 | 0.306 | 0.785 [0.760, 0.811] | 0.002 | 0.861 [0.824, 0.900] |
+| Sphere packing (Math Inc) | ai | exact | judge | 682 | 8,290 | 0.237 | 0.304 | 0.781 [0.752, 0.809] | 0.002 | 0.846 [0.804, 0.889] |
 | Sphere packing (Math Inc) | ai | exact, no nesting | premise | 564 | 4,564 | 0.529 | 0.583 | 0.907 [0.886, 0.927] | 0.002 | 0.945 [0.877, 1.011] |
-| Sphere packing (Math Inc) | ai | exact, no nesting | judge | 836 | 10,116 | 0.240 | 0.306 | 0.785 [0.759, 0.809] | 0.002 | 0.858 [0.821, 0.898] |
+| Sphere packing (Math Inc) | ai | exact, no nesting | judge | 682 | 8,290 | 0.237 | 0.304 | 0.781 [0.752, 0.808] | 0.002 | 0.850 [0.808, 0.894] |
 | rh_curves_gauss | ai | exact | premise | 41 | 764 | 0.237 | 0.363 | 0.652 [0.548, 0.773] | 0.002 | 0.781 [0.639, 1.040] |
-| rh_curves_gauss | ai | exact | judge | 33 | 792 | 0.156 | 0.237 | 0.660 [0.490, 0.830] | 0.002 | 0.771 [0.616, 0.917] |
+| rh_curves_gauss | ai | exact | judge | 1 | 8 | 0.000 | 0.000 | – [–, –] | 1.000 | – [–, –] |
 | rh_curves_gauss | ai | exact, no nesting | premise | 38 | 360 | 0.340 | 0.437 | 0.779 [0.666, 0.895] | 0.002 | 0.814 [0.648, 1.035] |
-| rh_curves_gauss | ai | exact, no nesting | judge | 33 | 792 | 0.156 | 0.237 | 0.660 [0.483, 0.817] | 0.002 | 0.736 [0.585, 0.882] |
+| rh_curves_gauss | ai | exact, no nesting | judge | 1 | 8 | 0.000 | 0.000 | – [–, –] | 1.000 | – [–, –] |
 | fri_gauss | ai | exact | premise | 39 | 504 | 0.437 | 0.520 | 0.841 [0.753, 0.926] | 0.002 | 0.787 [0.692, 0.970] |
-| fri_gauss | ai | exact | judge | 25 | 402 | 0.334 | 0.485 | 0.689 [0.597, 0.795] | 0.002 | 0.878 [0.703, 1.050] |
+| fri_gauss | ai | exact | judge | 1 | 16 | 0.133 | 0.504 | 0.265 [–, –] | 0.006 | 1.000 [1.000, 1.000] |
 | fri_gauss | ai | exact, no nesting | premise | 29 | 215 | 0.590 | 0.644 | 0.916 [0.828, 0.993] | 0.022 | 0.858 [0.543, 1.029] |
-| fri_gauss | ai | exact, no nesting | judge | 25 | 402 | 0.334 | 0.485 | 0.689 [0.590, 0.796] | 0.002 | 0.814 [0.670, 0.941] |
+| fri_gauss | ai | exact, no nesting | judge | 1 | 16 | 0.133 | 0.504 | 0.265 [–, –] | 0.006 | 1.500 [1.500, 1.500] |
 | kakeya_gauss | ai | exact | premise | 9 | 105 | 0.378 | 0.458 | 0.826 [0.685, 1.019] | 0.026 | 0.835 [0.651, 1.247] |
 | kakeya_gauss | ai | exact | judge | 1 | 21 | 0.600 | 0.783 | 0.766 [–, –] | 0.100 | 0.800 [0.800, 0.800] |
 | kakeya_gauss | ai | exact, no nesting | premise | 9 | 67 | 0.438 | 0.470 | 0.930 [0.766, 1.115] | 0.488 | 1.059 [0.000, 1.636] |
@@ -47,8 +47,8 @@
 
 ## AI - human on judge labels
 
-- exact:judge (exact): AI navier_stokes, euler, strongpnt_gauss, sphere_packing_gauss, rh_curves_gauss against human carleson, pnt, sphere_packing; plain AI - human ratio difference +0.010 [-0.070, +0.076]; length-adjusted AI - human ratio difference +0.015 [-0.030, +0.050], equivalent within the margin; project-permutation p = 0.304
-- exact_denested:judge (exact): AI navier_stokes, euler, strongpnt_gauss, sphere_packing_gauss, rh_curves_gauss against human carleson, pnt, sphere_packing; plain AI - human ratio difference +0.010 [-0.070, +0.076]; length-adjusted AI - human ratio difference +0.015 [-0.030, +0.050], equivalent within the margin; project-permutation p = 0.304
+- exact:judge (exact): AI navier_stokes, euler, strongpnt_gauss, sphere_packing_gauss against human carleson, pnt, sphere_packing; plain AI - human ratio difference +0.035 [-0.017, +0.086]; length-adjusted AI - human ratio difference +0.016 [-0.019, +0.049], equivalent within the margin; project-permutation p = 0.229
+- exact_denested:judge (exact): AI navier_stokes, euler, strongpnt_gauss, sphere_packing_gauss against human carleson, pnt, sphere_packing; plain AI - human ratio difference +0.035 [-0.017, +0.086]; length-adjusted AI - human ratio difference +0.016 [-0.019, +0.049], equivalent within the margin; project-permutation p = 0.229
 
 ## Nesting
 
