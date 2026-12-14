@@ -61,7 +61,8 @@ steps), through 22.6\% with classes merged into six coarse groups, to 54.3\% and
 which label every step of the 8{,}423 proofs (Table~\ref{tab:prevalence}). A labeller that uses no language model,
 reading the areas of the definitions a goal mentions, agrees with at least one judge switch in 7.0\% [6.5, 7.6] to
 10.4\% [9.8, 11.1] of the 7{,}781 proofs (Appendix~\ref{app:judge-free-agree}),
-% TODO r14 chance baseline
+% DRAFT (Dec 14 r14): chance baseline for the judge-free agreement (results/robustness/rechecks/REPORT.md, part 2).
+against 6.0\% and 8.1\% if its switches fell at random within each proof (Appendix~\ref{app:rechecks}),
 and correcting the adjacent switch rate, pooled over moves, with the expert's labels gives 0.046 against the judges'
 0.109 (exact interval [0.011, 0.122]; Appendix~\ref{app:ppi_exact}).
 % DRAFT (Dec 14): the 30.6% two-step rule and the Markov-rate clause cut for space (Table 3 and App. area-chord keep them).
@@ -100,6 +101,9 @@ of both judges that keeps the steps they disagree on gives 0.855 [0.842, 0.870] 
 leaves new ones. Edges from a goal to the goals it produces make up 70.5\% of consecutive moves, and there the
 labels' classifier-adjusted ratio is 0.822 [0.763, 0.886]; moves to another goal, mostly after closing one, show no
 order beyond goal content (0.99 [0.95, 1.03]; Appendices~\ref{app:goal_focus} and~\ref{app:goal_tree}).
+% DRAFT (Dec 14 r14): goal-tree split on StepFun labels (results/robustness/rechecks/REPORT.md, part 1).
+The StepFun judge shows the same split reading whole proofs (0.74 against 0.97) but not labelling one goal at a
+time (0.96 against 1.06; Appendix~\ref{app:rechecks}).
 % DRAFT (Dec 14 r14): sibling-subtree sentence cut for space (App. goal_tree keeps it).
 
 % DRAFT (Dec 14): calibrated no-order null replaces the error-run simulation sentences (results/error_persistence/REPORT.md,
@@ -112,11 +116,10 @@ order beyond goal content (0.99 [0.95, 1.03]; Appendices~\ref{app:goal_focus} an
 % DRAFT (Dec 14 r14): every error setting (0.76 to 1.00), the breakdown point, accuracy at switch steps and the
 % context pull brought in from Apps. error_persistence, order_trims, gold-by-area and context-pull.
 \paragraph{Label errors and whole-proof context.} With no order effect, goal-only content and label errors at their
-measured rates (wrong labels, error runs, and off-by-one shifts to the neighbouring step) give mean
+measured rates (wrong labels, error runs, off-by-one shifts) give mean
 $\rho_{\mathrm{wp}}$ values from 0.76 at the strongest error setting to 1.00 at the weakest
 (Table~\ref{tab:three-ratios}), so errors at these rates neither require nor exclude an order effect
-(Appendix~\ref{app:error_persistence}). Relabelling as few as 125 steps (0.14\% of labelled steps, 95\% interval 0.10\% to
-0.18\%) brings 0.897 to 1.000 (Appendix~\ref{app:order_trims}). The labels are also least reliable where the effect sits: on the
+(Appendix~\ref{app:error_persistence}). Relabelling as few as 125 steps (0.14\% [0.10, 0.18] of labelled steps) brings 0.897 to 1.000 (Appendix~\ref{app:order_trims}). The labels are also least reliable where the effect sits: on the
 expert's sure steps the consensus is right at 0.90 [0.85, 0.93] of stays but 0.56 [0.43, 0.67] of switch endpoints
 (Appendix~\ref{app:gold-by-area}), and where one goal target recurs across proofs the judges move its label toward
 the area of the proof's other steps 26.8 [18.1, 35.5] (Haiku) and 15.5 [8.2, 22.7] (Sonnet) points more than the
@@ -325,12 +328,13 @@ long they stay: 67\% to 80\% of human-written research proofs and 48\% to
 % DRAFT: Carleson lasting-move example cut for space (App. projects-like).
 In every case study, as in Mathlib, detours are rarer than in
 shuffled order (Appendix~\ref{app:projects-like}).
-
+% DRAFT (Dec 14 r14): paragraph break removed for space.
 % DRAFT: AI-versus-human comparison cut to one sentence; details in App. Q.
 % DRAFT (clarity pass): says why 0.067 is a floor (1 in 15 ways to pick the two AI projects).
 % DRAFT (Dec 14): p-value wording replaced by the count it came from (1/15 = resPJClaudeAIHP).
 % DRAFT (Dec 14 r13): shortened for space.
-Whether AI-written proofs move more than human-written ones this design cannot settle (Appendix~\ref{app:third-judge}).
+% DRAFT (Dec 14 r14): shortened for space.
+Whether AI-written proofs move more is open (Appendix~\ref{app:third-judge}).
 
 
 % DRAFT (Dec 14 r13): walkthroughs paragraph (sections/case_studies_main.tex) left out for space; the appendix map

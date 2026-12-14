@@ -5,9 +5,9 @@
 % DRAFT (Dec 14): shortened for space.
 % DRAFT (Dec 14 r13): range on one sample, with the judge-free floor.
 % DRAFT (Dec 14 r14): full range over label rules; 'at least' dropped for the judge-free share.
-Do Lean proofs move between areas of mathematics? Under the judges' labels they do: about a third of
-Mathlib proofs of 8 or more tactics, 1.8\% to 60\% across label rules, and a labeller that uses no language model
-agrees with a judge switch in 7\% to 10\% of them.
+Do Lean proofs move between areas of mathematics? % DRAFT (Dec 14 r14): opening shortened for space; the label-rule range and judge-free figures stay in Section 4.2.
+Under the judges' labels about a third of
+Mathlib proofs of 8 or more tactics do, a share that depends on the label rule (1.8\% to 60\%).
 % DRAFT: dominant area instead of home area; lasting share given with both definitions.
 A proof keeps a dominant area and leaves it mostly on short detours, often
 to settle a side condition, while 40\% of switches
@@ -26,11 +26,10 @@ as structure.
 % DRAFT: like-for-like next-area numbers.
 % DRAFT (Dec 14 r13): ML results called null or negative; 87% named an upper bound.
 % DRAFT (Dec 14 r14): 'null or negative' replaced by the detectable size and the setup limits.
-For machine learning we find no detectable gain at our budget. The next area is predictable
-beyond an area chain only from judge labels of past steps, which look ahead (87\% top-3, an upper bound, against
-50\% when the tool labels past steps itself). A hard filter to
-the step's area costs retrieval recall, because the lemmas a step cites come from
-several areas, and soft area bonuses help little.
+For machine learning we find no detectable gain at our budget. % DRAFT (Dec 14 r14): next-area figures left to Section 4.4 for space.
+The next area beats
+an area chain only with judge labels of past steps, which look ahead. % DRAFT (Dec 14 r14): shortened for space.
+A hard area filter costs retrieval recall, because cited lemmas span several areas, and soft bonuses help little.
 % DRAFT: move-bonus sentence cut for space (Section 4.4).
 % DRAFT: miniF2F count given with the problems that elaborate.
 % DRAFT: Haiku research-lemma search added to this sentence.
@@ -49,15 +48,15 @@ that \texttt{simp} uses without naming them.
 
 \paragraph{Limitations.}
 % DRAFT: clock sentence shortened for space.
-Proof depth is a crude clock: one \texttt{simp} can do the work of several steps, so switch rates per move
-reflect Mathlib's proof style as much as the mathematics.
+% DRAFT (Dec 14 r14): shortened for space.
+Switch rates per move reflect Mathlib's proof style as much as the mathematics.
 % DRAFT: context and persistent-error limitations merged; points to the one-goal relabel.
 % DRAFT (Dec 14): rewritten for the names-hidden run: one judge, one family, and its own errors; the interval and
 % subset caveats are stated in the Introduction and Section 3.3.
 % DRAFT (Dec 14 r13): 'of another model family' cut for space (stated in Section 4.2).
 % DRAFT (Dec 14 r14): shortened for space.
 The names-hidden run uses one judge, and independent errors in its labels pull
-$\rho_{\mathrm{wp}}$ toward 1, hiding an order effect smaller than its noise.
+$\rho_{\mathrm{wp}}$ toward 1, hiding a small order effect.
 % DRAFT (Dec 14): calibrated no-order null (results/error_persistence/REPORT.md, Part 3): errors at measured rates
 % neither require nor exclude an order effect; off-by-one shifts give most of the range.
 % DRAFT (Dec 14 r13): null given per setting, as in Table 1.
@@ -67,20 +66,19 @@ $\rho_{\mathrm{wp}}$ toward 1, hiding an order effect smaller than its noise.
 % DRAFT (Dec 14 r13): the judges' bookkeeping instruction can itself make runs; sentence merged for space.
 % DRAFT (Dec 14 r14): the tactic text also shows cited lemma names.
 The main judges see the theorem's name, which can encode its area, and the tactic text, which names the lemmas a
-step cites; their prompt also gives bookkeeping goals the area of
-the surrounding argument (Appendix~\ref{app:judge-prompt}), which can itself create runs; the judges may also have
-seen Mathlib and the benchmarks in training, which could raise gold accuracy.
+step cites; their prompt gives bookkeeping goals the area of
+the surrounding argument (Appendix~\ref{app:judge-prompt}), which can create runs; the judges may have
+seen Mathlib and the benchmarks in training.
 % DRAFT: MSC classes mix subject with Mathlib idiom.
 % DRAFT (Dec 14 r13): shortened for space.
 % DRAFT (Dec 14 r14): shortened for space.
-MSC classes mix the subject with Mathlib's idiom, so analysis written through filters or measures can read as
-topology or measure theory, where many switches fall.
+% DRAFT (Dec 14 r14): shortened for space.
+MSC classes mix the subject with Mathlib's idiom: analysis written through filters can read as topology.
 % DRAFT (Dec 14 r13): gold-set clause cut for space (the Introduction states it).
-The first expert pass is one labeller on
 % DRAFT (clarity pass): 'labelled the statement' said what the expert did.
-301 steps, and both main judges come from
 % DRAFT (Dec 14): permutation-test sentence cut (Section 3.3 states it).
-one model family.
+% DRAFT (Dec 14 r14): shortened for space.
+One expert labelled 301 steps; both main judges are Claude models.
 % DRAFT: premise-area sentence cut for space (it is in Section 4.4).
 % DRAFT: research projects traced with another extractor on their own Lean and Mathlib versions.
 % DRAFT (Dec 14): 'case studies' for 'research projects'.
