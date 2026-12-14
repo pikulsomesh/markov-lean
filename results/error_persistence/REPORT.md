@@ -7,7 +7,7 @@ Inputs: `data/repro/pilot_judge_labels.parquet`, `data/repro/pilot_steps.parquet
 - consensus vs expert (design-weighted pairs): carry-over at lag 1 0.497, at lags 3-10 of the same proof and cell 0.697, adjacent excess -0.200 [-0.685, 0.161].
 - Haiku vs Sonnet (pilot): carry-over at lag 1 0.527, at lags 3-10 of the same proof and cell 0.494, adjacent excess 0.047 [0.038, 0.055].
 - Step whole proof vs Step one goal per call: carry-over at lag 1 0.363, at lags 3-10 of the same proof and cell 0.286, adjacent excess 0.018 [-0.068, 0.108].
-- Step whole proof vs Step one goal, names hidden: carry-over at lag 1 0.492, at lags 3-10 of the same proof and cell 0.439, adjacent excess 0.022 [-0.015, 0.062].
+- Step whole proof vs Step one goal, names hidden: carry-over at lag 1 0.491, at lags 3-10 of the same proof and cell 0.443, adjacent excess 0.018 [-0.021, 0.057].
 - Haiku production vs fresh in-order run: carry-over at lag 1 0.379, at lags 3-10 of the same proof and cell 0.337, adjacent excess 0.063 [-0.014, 0.130].
 - Sonnet production vs fresh in-order run: carry-over at lag 1 0.335, at lags 3-10 of the same proof and cell 0.316, adjacent excess 0.022 [-0.046, 0.096].
 - Haiku in order vs Haiku with steps shuffled: carry-over at lag 1 0.370, at lags 3-10 of the same proof and cell 0.328, adjacent excess 0.067 [0.020, 0.114].
@@ -26,7 +26,7 @@ Departure: the label differs from the reference label of the same step. Carry-ov
 | consensus vs expert (design-weighted pairs) |  | 75 | 0.117 [0.065, 0.185] | 0.497 [0.000, 0.725] | 0.697 [0.416, 0.854] | **-0.200** [-0.685, 0.161] | 0.470 [0.095, 0.749] | 0.027 [-0.467, 0.473] | 11.82 [5.43, 28.18] | n/a |
 | Haiku vs Sonnet (pilot) | 8423 | 125469 | 0.273 [0.266, 0.280] | 0.527 [0.516, 0.538] | 0.494 [0.477, 0.512] | **0.047** [0.038, 0.055] | 0.368 [0.353, 0.384] | 0.159 [0.151, 0.167] | 4.81 [4.66, 4.96] | 1.97 |
 | Step whole proof vs Step one goal per call | 269 | 4237 | 0.101 [0.082, 0.121] | 0.363 [0.285, 0.444] | 0.286 [0.186, 0.389] | **0.018** [-0.068, 0.108] | 0.283 [0.184, 0.396] | 0.080 [0.021, 0.135] | 5.49 [4.25, 7.14] | 1.48 |
-| Step whole proof vs Step one goal, names hidden | 980 | 15205 | 0.134 [0.121, 0.147] | 0.492 [0.459, 0.525] | 0.439 [0.389, 0.488] | **0.022** [-0.015, 0.062] | 0.333 [0.294, 0.374] | 0.159 [0.132, 0.184] | 6.65 [5.96, 7.43] | 1.82 |
+| Step whole proof vs Step one goal, names hidden | 982 | 15258 | 0.134 [0.122, 0.147] | 0.491 [0.457, 0.524] | 0.443 [0.394, 0.492] | **0.018** [-0.021, 0.057] | 0.331 [0.293, 0.370] | 0.159 [0.134, 0.186] | 6.59 [5.88, 7.40] | 1.81 |
 | Haiku production vs fresh in-order run | 300 | 5166 | 0.149 [0.129, 0.170] | 0.379 [0.321, 0.434] | 0.337 [0.249, 0.422] | **0.063** [-0.014, 0.130] | 0.190 [0.132, 0.246] | 0.189 [0.152, 0.227] | 4.20 [3.46, 5.08] | 1.55 |
 | Sonnet production vs fresh in-order run | 300 | 5166 | 0.097 [0.080, 0.115] | 0.335 [0.249, 0.428] | 0.316 [0.153, 0.473] | **0.022** [-0.046, 0.096] | 0.183 [0.096, 0.300] | 0.153 [0.096, 0.213] | 6.12 [4.57, 7.97] | 1.47 |
 | Haiku in order vs Haiku with steps shuffled | 280 | 4573 | 0.223 [0.197, 0.250] | 0.370 [0.316, 0.426] | 0.328 [0.235, 0.423] | **0.067** [0.020, 0.114] | 0.228 [0.173, 0.285] | 0.142 [0.108, 0.175] | 3.14 [2.67, 3.67] | 1.53 |
@@ -40,7 +40,7 @@ Carry-over by lag:
 |---|---|---|---|---|---|---|---|---|---|---|
 | Haiku vs Sonnet (pilot) | 0.527 | 0.441 | 0.406 | 0.389 | 0.370 | 0.360 | 0.355 | 0.350 | 0.334 | 0.330 |
 | Step whole proof vs Step one goal per call | 0.363 | 0.328 | 0.317 | 0.271 | 0.279 | 0.276 | 0.293 | 0.278 | 0.232 | 0.293 |
-| Step whole proof vs Step one goal, names hidden | 0.492 | 0.409 | 0.390 | 0.360 | 0.336 | 0.316 | 0.312 | 0.299 | 0.284 | 0.296 |
+| Step whole proof vs Step one goal, names hidden | 0.491 | 0.407 | 0.389 | 0.359 | 0.335 | 0.313 | 0.310 | 0.297 | 0.283 | 0.293 |
 | Haiku production vs fresh in-order run | 0.379 | 0.276 | 0.237 | 0.204 | 0.200 | 0.180 | 0.152 | 0.169 | 0.187 | 0.154 |
 | Sonnet production vs fresh in-order run | 0.335 | 0.236 | 0.208 | 0.195 | 0.198 | 0.182 | 0.188 | 0.154 | 0.151 | 0.152 |
 | Haiku in order vs Haiku with steps shuffled | 0.370 | 0.292 | 0.259 | 0.235 | 0.237 | 0.227 | 0.222 | 0.216 | 0.204 | 0.193 |
@@ -82,26 +82,26 @@ Fixed error shares (tau at the judges' 0.897; 'above' = tau 1):
 | soft full-state | 0.000 | 0.907 | 0.907 | 0.907 | 0.907 | 0.907 | 0.907 | 0.907 | 0.907 |
 | soft full-state | 0.020 | 0.904 | 0.915 | 0.922 | 0.932 | 0.940 | 0.955 | 0.977 | 0.995 |
 | soft full-state | 0.040 | 0.905 | 0.917 | 0.932 | 0.946 | 0.962 | 0.990 | 1 (above) | 1 (above) |
-| soft full-state | 0.080 | 0.902 | 0.922 | 0.946 | 0.968 | 0.990 | 1 (above) | 1 (above) | 1 (above) |
+| soft full-state | 0.080 | 0.903 | 0.922 | 0.946 | 0.968 | 0.990 | 1 (above) | 1 (above) | 1 (above) |
 | soft full-state | 0.097 | 0.903 | 0.927 | 0.949 | 0.974 | 0.998 | 1 (above) | 1 (above) | 1 (above) |
 | target only | 0.000 | 0.902 | 0.902 | 0.902 | 0.902 | 0.902 | 0.902 | 0.902 | 0.902 |
 | target only | 0.020 | 0.904 | 0.907 | 0.911 | 0.914 | 0.920 | 0.927 | 0.937 | 0.943 |
-| target only | 0.040 | 0.903 | 0.910 | 0.918 | 0.924 | 0.933 | 0.947 | 0.966 | 0.981 |
-| target only | 0.080 | 0.903 | 0.916 | 0.929 | 0.941 | 0.952 | 0.978 | 1 (above) | 1 (above) |
+| target only | 0.040 | 0.903 | 0.911 | 0.918 | 0.925 | 0.933 | 0.947 | 0.966 | 0.982 |
+| target only | 0.080 | 0.903 | 0.916 | 0.929 | 0.941 | 0.952 | 0.979 | 1 (above) | 1 (above) |
 | target only | 0.097 | 0.904 | 0.918 | 0.931 | 0.947 | 0.961 | 0.992 | 1 (above) | 1 (above) |
 
 ## Notes
 
 - A departure is measured against another labeller, not the truth, except in the expert row; it holds errors of either labeller. The one-goal and expert references see one goal at a time, so departures from them are what reading the whole proof changes.
 - The excess subtracts carry-over at lags 3-10 of the same proof and similarity cell, as rho_wp does; errors that hold across a whole proof (a wrong home area) carry over at every lag and leave rho_wp unchanged.
-- The one-goal names-hidden labels are the final one-goal labels of that run (15,966 of 15,969 one-goal requests answered; see the README of data/repro/error_persistence).
+- The one-goal names-hidden labels are the final labels of that run, which is complete: 15,967 one-goal requests answered and 2 ended at the token limit (see the README of data/repro/error_persistence).
 - In the simulation the error runs are laid over the order chain, and tau is the ratio of matched adjacent switches with and without the order effect under the same errors (common random numbers), so it measures the order effect alone.
 - Error shares above the far-matched one make far pairs switch more than the judges' do; they are sensitivities, not fits. 'beyond grid': the largest gamma simulated (0.5) still leaves rho_wp above the target.
 - The precision-weighted average of the excess treats the comparisons as independent; they share labels (Haiku's production run is in four of them), so its interval is too narrow, and the simulation reads tau over the range of the comparisons' own 95% bounds instead.
 
 ## Part 3: a no-order null with measured label errors (sensitivity analysis)
 
-Proofs simulated with no order effect (tau = 1): goal-only content on the consensus-labelled steps of the real pilot proofs, then error runs (share eps, continuation pi) and off-by-one shifts (a label taking the next or previous labelled step's label), all at measured rates. This is not a test: it asks how far calibrated errors alone can move rho_wp below 1. 1000 replicates per labeller and setting (one for the deterministic labellers without errors), seed 0. Step sample: 939 pilot proofs of the names-hidden comparison.
+Proofs simulated with no order effect (tau = 1): goal-only content on the consensus-labelled steps of the real pilot proofs, then error runs (share eps, continuation pi) and off-by-one shifts (a label taking the next or previous labelled step's label), all at measured rates. This is not a test: it asks how far calibrated errors alone can move rho_wp below 1. 1000 replicates per labeller and setting (one for the deterministic labellers without errors), seed 0. Step sample: 941 pilot proofs of the names-hidden comparison.
 
 Calibration (measured ranges):
 
@@ -117,17 +117,17 @@ Settings: weakest = lowest error share, pi 0, no shift; central = point estimate
 | no errors, all pilot proofs | soft full-state | no errors | 0.000 | 0.000 | 0.000 / 0.000 | 0.992 | 0.973 | 1.010 | 0.180 |
 | no errors, all pilot proofs | full-state | no errors | 0.000 | 0.000 | 0.000 / 0.000 | 0.957 | 0.957 | 0.957 | 0.108 |
 | no errors, all pilot proofs | target only | no errors | 0.000 | 0.000 | 0.000 / 0.000 | 1.003 | 1.003 | 1.003 | 0.429 |
-| no errors, Step sample | soft full-state | no errors | 0.000 | 0.000 | 0.000 / 0.000 | 0.982 | 0.932 | 1.036 | 0.163 |
-| no errors, Step sample | full-state | no errors | 0.000 | 0.000 | 0.000 / 0.000 | 0.914 | 0.914 | 0.914 | 0.105 |
-| no errors, Step sample | target only | no errors | 0.000 | 0.000 | 0.000 / 0.000 | 1.009 | 1.009 | 1.009 | 0.405 |
+| no errors, Step sample | soft full-state | no errors | 0.000 | 0.000 | 0.000 / 0.000 | 0.982 | 0.933 | 1.037 | 0.164 |
+| no errors, Step sample | full-state | no errors | 0.000 | 0.000 | 0.000 / 0.000 | 0.911 | 0.911 | 0.911 | 0.105 |
+| no errors, Step sample | target only | no errors | 0.000 | 0.000 | 0.000 / 0.000 | 1.009 | 1.009 | 1.009 | 0.406 |
 | Claude consensus, whole proofs | soft full-state | weakest | 0.065 | 0.000 | 0.000 / 0.000 | 0.996 | 0.980 | 1.011 | 0.283 |
-| Claude consensus, whole proofs | soft full-state | central | 0.097 | 0.039 | 0.046 / 0.000 | 0.935 | 0.921 | 0.950 | 0.329 |
+| Claude consensus, whole proofs | soft full-state | central | 0.097 | 0.039 | 0.046 / 0.000 | 0.935 | 0.920 | 0.950 | 0.329 |
 | Claude consensus, whole proofs | soft full-state | strongest | 0.185 | 0.144 | 0.202 / 0.000 | 0.772 | 0.760 | 0.784 | 0.450 |
-| Claude consensus, whole proofs | soft full-state | drawn | 0.124 | 0.072 | 0.050 / 0.028 | 0.894 | 0.803 | 0.976 | 0.367 |
-| Claude consensus, whole proofs | soft full-state | central, no shift | 0.097 | 0.039 | 0.000 / 0.000 | 0.977 | 0.963 | 0.992 | 0.329 |
+| Claude consensus, whole proofs | soft full-state | drawn | 0.124 | 0.072 | 0.050 / 0.028 | 0.894 | 0.803 | 0.975 | 0.367 |
+| Claude consensus, whole proofs | soft full-state | central, no shift | 0.097 | 0.039 | 0.000 / 0.000 | 0.977 | 0.963 | 0.990 | 0.329 |
 | Claude consensus, whole proofs | soft full-state | central shift only | 0.000 | 0.000 | 0.046 / 0.000 | 0.949 | 0.931 | 0.968 | 0.180 |
 | Claude consensus, whole proofs | full-state | weakest | 0.065 | 0.000 | 0.000 / 0.000 | 0.985 | 0.967 | 1.002 | 0.220 |
-| Claude consensus, whole proofs | full-state | central | 0.097 | 0.039 | 0.046 / 0.000 | 0.923 | 0.907 | 0.938 | 0.271 |
+| Claude consensus, whole proofs | full-state | central | 0.097 | 0.039 | 0.046 / 0.000 | 0.923 | 0.906 | 0.938 | 0.271 |
 | Claude consensus, whole proofs | full-state | strongest | 0.185 | 0.144 | 0.202 / 0.000 | 0.757 | 0.745 | 0.770 | 0.403 |
 | Claude consensus, whole proofs | full-state | drawn | 0.124 | 0.068 | 0.053 / 0.025 | 0.882 | 0.786 | 0.968 | 0.312 |
 | Claude consensus, whole proofs | full-state | central, no shift | 0.097 | 0.039 | 0.000 / 0.000 | 0.963 | 0.947 | 0.979 | 0.271 |
@@ -136,38 +136,38 @@ Settings: weakest = lowest error share, pi 0, no shift; central = point estimate
 | Claude consensus, whole proofs | target only | central | 0.097 | 0.039 | 0.046 / 0.000 | 0.946 | 0.937 | 0.955 | 0.527 |
 | Claude consensus, whole proofs | target only | strongest | 0.185 | 0.144 | 0.202 / 0.000 | 0.786 | 0.777 | 0.796 | 0.607 |
 | Claude consensus, whole proofs | target only | drawn | 0.125 | 0.071 | 0.051 / 0.024 | 0.910 | 0.816 | 0.981 | 0.553 |
-| Claude consensus, whole proofs | target only | central, no shift | 0.097 | 0.039 | 0.000 / 0.000 | 0.989 | 0.981 | 0.998 | 0.527 |
-| Claude consensus, whole proofs | target only | central shift only | 0.000 | 0.000 | 0.046 / 0.000 | 0.959 | 0.954 | 0.965 | 0.428 |
-| Step judge, whole proofs | soft full-state | weakest | 0.052 | 0.000 | 0.000 / 0.000 | 0.989 | 0.941 | 1.040 | 0.247 |
-| Step judge, whole proofs | soft full-state | central | 0.071 | 0.039 | 0.046 / 0.000 | 0.931 | 0.887 | 0.978 | 0.277 |
-| Step judge, whole proofs | soft full-state | strongest | 0.097 | 0.144 | 0.202 / 0.000 | 0.777 | 0.739 | 0.819 | 0.315 |
-| Step judge, whole proofs | soft full-state | drawn | 0.075 | 0.073 | 0.053 / 0.025 | 0.894 | 0.795 | 0.982 | 0.282 |
-| Step judge, whole proofs | soft full-state | central, no shift | 0.071 | 0.039 | 0.000 / 0.000 | 0.974 | 0.930 | 1.019 | 0.277 |
-| Step judge, whole proofs | soft full-state | central shift only | 0.000 | 0.000 | 0.046 / 0.000 | 0.938 | 0.884 | 0.989 | 0.163 |
-| Step judge, whole proofs | full-state | weakest | 0.052 | 0.000 | 0.000 / 0.000 | 0.965 | 0.912 | 1.018 | 0.195 |
-| Step judge, whole proofs | full-state | central | 0.071 | 0.039 | 0.046 / 0.000 | 0.910 | 0.861 | 0.962 | 0.227 |
-| Step judge, whole proofs | full-state | strongest | 0.097 | 0.144 | 0.202 / 0.000 | 0.753 | 0.709 | 0.801 | 0.268 |
-| Step judge, whole proofs | full-state | drawn | 0.075 | 0.070 | 0.050 / 0.025 | 0.872 | 0.775 | 0.968 | 0.232 |
-| Step judge, whole proofs | full-state | central, no shift | 0.071 | 0.039 | 0.000 / 0.000 | 0.948 | 0.894 | 1.000 | 0.228 |
-| Step judge, whole proofs | full-state | central shift only | 0.000 | 0.000 | 0.046 / 0.000 | 0.879 | 0.848 | 0.904 | 0.104 |
-| Step judge, whole proofs | target only | weakest | 0.052 | 0.000 | 0.000 / 0.000 | 1.006 | 0.982 | 1.031 | 0.462 |
-| Step judge, whole proofs | target only | central | 0.071 | 0.039 | 0.046 / 0.000 | 0.951 | 0.924 | 0.979 | 0.482 |
-| Step judge, whole proofs | target only | strongest | 0.097 | 0.144 | 0.202 / 0.000 | 0.798 | 0.770 | 0.828 | 0.508 |
-| Step judge, whole proofs | target only | drawn | 0.074 | 0.071 | 0.049 / 0.027 | 0.918 | 0.818 | 0.995 | 0.485 |
-| Step judge, whole proofs | target only | central, no shift | 0.071 | 0.039 | 0.000 / 0.000 | 0.996 | 0.969 | 1.020 | 0.482 |
-| Step judge, whole proofs | target only | central shift only | 0.000 | 0.000 | 0.046 / 0.000 | 0.963 | 0.947 | 0.980 | 0.405 |
-| Step judge, one goal per request, names hidden | soft full-state | weakest | 0.052 | 0.000 | 0.000 / 0.000 | 0.989 | 0.941 | 1.036 | 0.247 |
-| Step judge, one goal per request, names hidden | soft full-state | central | 0.071 | 0.039 | 0.000 / 0.000 | 0.972 | 0.922 | 1.019 | 0.277 |
+| Claude consensus, whole proofs | target only | central, no shift | 0.097 | 0.039 | 0.000 / 0.000 | 0.989 | 0.980 | 0.998 | 0.528 |
+| Claude consensus, whole proofs | target only | central shift only | 0.000 | 0.000 | 0.046 / 0.000 | 0.959 | 0.954 | 0.965 | 0.429 |
+| Step judge, whole proofs | soft full-state | weakest | 0.052 | 0.000 | 0.000 / 0.000 | 0.989 | 0.941 | 1.041 | 0.248 |
+| Step judge, whole proofs | soft full-state | central | 0.071 | 0.039 | 0.046 / 0.000 | 0.931 | 0.887 | 0.976 | 0.277 |
+| Step judge, whole proofs | soft full-state | strongest | 0.097 | 0.144 | 0.202 / 0.000 | 0.778 | 0.739 | 0.819 | 0.316 |
+| Step judge, whole proofs | soft full-state | drawn | 0.075 | 0.073 | 0.053 / 0.025 | 0.894 | 0.796 | 0.982 | 0.282 |
+| Step judge, whole proofs | soft full-state | central, no shift | 0.071 | 0.039 | 0.000 / 0.000 | 0.973 | 0.927 | 1.018 | 0.278 |
+| Step judge, whole proofs | soft full-state | central shift only | 0.000 | 0.000 | 0.046 / 0.000 | 0.938 | 0.885 | 0.990 | 0.163 |
+| Step judge, whole proofs | full-state | weakest | 0.052 | 0.000 | 0.000 / 0.000 | 0.964 | 0.911 | 1.017 | 0.196 |
+| Step judge, whole proofs | full-state | central | 0.071 | 0.039 | 0.046 / 0.000 | 0.909 | 0.861 | 0.960 | 0.228 |
+| Step judge, whole proofs | full-state | strongest | 0.097 | 0.144 | 0.202 / 0.000 | 0.753 | 0.708 | 0.801 | 0.268 |
+| Step judge, whole proofs | full-state | drawn | 0.075 | 0.070 | 0.050 / 0.025 | 0.871 | 0.774 | 0.966 | 0.233 |
+| Step judge, whole proofs | full-state | central, no shift | 0.071 | 0.039 | 0.000 / 0.000 | 0.947 | 0.895 | 0.997 | 0.228 |
+| Step judge, whole proofs | full-state | central shift only | 0.000 | 0.000 | 0.046 / 0.000 | 0.876 | 0.846 | 0.901 | 0.105 |
+| Step judge, whole proofs | target only | weakest | 0.052 | 0.000 | 0.000 / 0.000 | 1.006 | 0.982 | 1.031 | 0.463 |
+| Step judge, whole proofs | target only | central | 0.071 | 0.039 | 0.046 / 0.000 | 0.951 | 0.923 | 0.980 | 0.483 |
+| Step judge, whole proofs | target only | strongest | 0.097 | 0.144 | 0.202 / 0.000 | 0.798 | 0.771 | 0.827 | 0.509 |
+| Step judge, whole proofs | target only | drawn | 0.074 | 0.071 | 0.049 / 0.027 | 0.918 | 0.819 | 0.995 | 0.486 |
+| Step judge, whole proofs | target only | central, no shift | 0.071 | 0.039 | 0.000 / 0.000 | 0.996 | 0.970 | 1.021 | 0.483 |
+| Step judge, whole proofs | target only | central shift only | 0.000 | 0.000 | 0.046 / 0.000 | 0.963 | 0.947 | 0.980 | 0.406 |
+| Step judge, one goal per request, names hidden | soft full-state | weakest | 0.052 | 0.000 | 0.000 / 0.000 | 0.989 | 0.942 | 1.036 | 0.248 |
+| Step judge, one goal per request, names hidden | soft full-state | central | 0.071 | 0.039 | 0.000 / 0.000 | 0.972 | 0.923 | 1.018 | 0.278 |
 | Step judge, one goal per request, names hidden | soft full-state | strongest | 0.097 | 0.144 | 0.000 / 0.000 | 0.918 | 0.877 | 0.961 | 0.316 |
-| Step judge, one goal per request, names hidden | soft full-state | drawn | 0.074 | 0.071 | 0.000 / 0.000 | 0.958 | 0.900 | 1.016 | 0.281 |
-| Step judge, one goal per request, names hidden | full-state | weakest | 0.052 | 0.000 | 0.000 / 0.000 | 0.966 | 0.915 | 1.016 | 0.195 |
-| Step judge, one goal per request, names hidden | full-state | central | 0.071 | 0.039 | 0.000 / 0.000 | 0.949 | 0.900 | 0.999 | 0.227 |
-| Step judge, one goal per request, names hidden | full-state | strongest | 0.097 | 0.144 | 0.000 / 0.000 | 0.882 | 0.836 | 0.931 | 0.269 |
-| Step judge, one goal per request, names hidden | full-state | drawn | 0.075 | 0.073 | 0.000 / 0.000 | 0.926 | 0.859 | 0.995 | 0.233 |
-| Step judge, one goal per request, names hidden | target only | weakest | 0.052 | 0.000 | 0.000 / 0.000 | 1.007 | 0.982 | 1.032 | 0.462 |
-| Step judge, one goal per request, names hidden | target only | central | 0.071 | 0.039 | 0.000 / 0.000 | 0.994 | 0.969 | 1.020 | 0.482 |
-| Step judge, one goal per request, names hidden | target only | strongest | 0.097 | 0.144 | 0.000 / 0.000 | 0.956 | 0.927 | 0.985 | 0.508 |
-| Step judge, one goal per request, names hidden | target only | drawn | 0.074 | 0.073 | 0.000 / 0.000 | 0.985 | 0.950 | 1.021 | 0.485 |
+| Step judge, one goal per request, names hidden | soft full-state | drawn | 0.074 | 0.071 | 0.000 / 0.000 | 0.959 | 0.900 | 1.016 | 0.282 |
+| Step judge, one goal per request, names hidden | full-state | weakest | 0.052 | 0.000 | 0.000 / 0.000 | 0.965 | 0.915 | 1.015 | 0.196 |
+| Step judge, one goal per request, names hidden | full-state | central | 0.071 | 0.039 | 0.000 / 0.000 | 0.947 | 0.898 | 0.997 | 0.228 |
+| Step judge, one goal per request, names hidden | full-state | strongest | 0.097 | 0.144 | 0.000 / 0.000 | 0.881 | 0.836 | 0.929 | 0.269 |
+| Step judge, one goal per request, names hidden | full-state | drawn | 0.075 | 0.073 | 0.000 / 0.000 | 0.925 | 0.858 | 0.994 | 0.233 |
+| Step judge, one goal per request, names hidden | target only | weakest | 0.052 | 0.000 | 0.000 / 0.000 | 1.007 | 0.982 | 1.032 | 0.463 |
+| Step judge, one goal per request, names hidden | target only | central | 0.071 | 0.039 | 0.000 / 0.000 | 0.995 | 0.970 | 1.020 | 0.483 |
+| Step judge, one goal per request, names hidden | target only | strongest | 0.097 | 0.144 | 0.000 / 0.000 | 0.956 | 0.928 | 0.985 | 0.509 |
+| Step judge, one goal per request, names hidden | target only | drawn | 0.074 | 0.073 | 0.000 / 0.000 | 0.985 | 0.949 | 1.021 | 0.486 |
 
 Means are means of replicates (drawn: of the drawn parameters too). The no-errors row's 'far switch' can be compared with the judges' 0.180: errors on top of the goal-only content raise far switching above the judges' rate, so measured error shares partly count again what the goal-only labellers already get wrong.
 
@@ -176,68 +176,68 @@ Where the observed values fall (position = share of null replicates at or below 
 | observed | labeller | setting | null mean | null 2.5% to 97.5% | position | gap share | errors' part |
 |---|---|---|---|---|---|---|---|
 | Claude consensus, whole proofs 0.897 | soft full-state | weakest | 0.996 | 0.980 to 1.011 | 0.000 | 0.04 [0.04, 0.06] | -0.03 [-0.03, -0.04] |
-| Claude consensus, whole proofs 0.897 | soft full-state | central | 0.935 | 0.921 to 0.950 | 0.000 | 0.62 [0.51, 0.80] | 0.55 [0.45, 0.70] |
+| Claude consensus, whole proofs 0.897 | soft full-state | central | 0.935 | 0.920 to 0.950 | 0.000 | 0.63 [0.52, 0.80] | 0.55 [0.45, 0.71] |
 | Claude consensus, whole proofs 0.897 | soft full-state | strongest | 0.772 | 0.760 to 0.784 | 1.000 | 2.21 [1.81, 2.83] | 2.13 [1.75, 2.73] |
-| Claude consensus, whole proofs 0.897 | soft full-state | drawn | 0.894 | 0.803 to 0.976 | 0.486 | 1.02 [0.84, 1.31] | 0.94 [0.77, 1.21] |
-| Claude consensus, whole proofs 0.897 | soft full-state | errors_only | 0.977 | 0.963 to 0.992 | 0.000 | 0.22 [0.18, 0.28] | 0.14 [0.12, 0.18] |
+| Claude consensus, whole proofs 0.897 | soft full-state | drawn | 0.894 | 0.803 to 0.975 | 0.486 | 1.02 [0.84, 1.31] | 0.94 [0.77, 1.21] |
+| Claude consensus, whole proofs 0.897 | soft full-state | errors_only | 0.977 | 0.963 to 0.990 | 0.000 | 0.22 [0.18, 0.28] | 0.14 [0.12, 0.19] |
 | Claude consensus, whole proofs 0.897 | soft full-state | shift_only | 0.949 | 0.931 to 0.968 | 0.000 | 0.49 [0.40, 0.63] | 0.41 [0.34, 0.53] |
-| Claude consensus, whole proofs 0.897 | soft full-state | bounds | n/a | 0.760 to 1.011 | n/a | 0.62 [0.04, 2.83] | 0.55 [-0.03, 2.73] |
+| Claude consensus, whole proofs 0.897 | soft full-state | bounds | n/a | 0.760 to 1.011 | n/a | 0.63 [0.04, 2.83] | 0.55 [-0.03, 2.73] |
 | Claude consensus, whole proofs 0.897 | full-state | weakest | 0.985 | 0.967 to 1.002 | 0.000 | 0.15 [0.12, 0.19] | -0.27 [-0.22, -0.35] |
-| Claude consensus, whole proofs 0.897 | full-state | central | 0.923 | 0.907 to 0.938 | 0.000 | 0.74 [0.61, 0.95] | 0.32 [0.27, 0.41] |
+| Claude consensus, whole proofs 0.897 | full-state | central | 0.923 | 0.906 to 0.938 | 0.000 | 0.75 [0.61, 0.96] | 0.33 [0.27, 0.42] |
 | Claude consensus, whole proofs 0.897 | full-state | strongest | 0.757 | 0.745 to 0.770 | 1.000 | 2.35 [1.93, 3.01] | 1.93 [1.58, 2.47] |
 | Claude consensus, whole proofs 0.897 | full-state | drawn | 0.882 | 0.786 to 0.968 | 0.609 | 1.15 [0.94, 1.47] | 0.73 [0.60, 0.93] |
-| Claude consensus, whole proofs 0.897 | full-state | errors_only | 0.963 | 0.947 to 0.979 | 0.000 | 0.35 [0.29, 0.45] | -0.06 [-0.05, -0.08] |
+| Claude consensus, whole proofs 0.897 | full-state | errors_only | 0.963 | 0.947 to 0.979 | 0.000 | 0.36 [0.29, 0.46] | -0.06 [-0.05, -0.08] |
 | Claude consensus, whole proofs 0.897 | full-state | shift_only | 0.919 | 0.909 to 0.929 | 0.000 | 0.78 [0.64, 1.00] | 0.36 [0.29, 0.46] |
-| Claude consensus, whole proofs 0.897 | full-state | bounds | n/a | 0.745 to 1.002 | n/a | 0.74 [0.12, 3.01] | 0.32 [-0.22, 2.47] |
+| Claude consensus, whole proofs 0.897 | full-state | bounds | n/a | 0.745 to 1.002 | n/a | 0.75 [0.12, 3.01] | 0.33 [-0.22, 2.47] |
 | Claude consensus, whole proofs 0.897 | target only | weakest | 1.002 | 0.994 to 1.010 | 0.000 | -0.02 [-0.02, -0.03] | 0.01 [0.01, 0.01] |
 | Claude consensus, whole proofs 0.897 | target only | central | 0.946 | 0.937 to 0.955 | 0.000 | 0.52 [0.43, 0.67] | 0.55 [0.45, 0.71] |
 | Claude consensus, whole proofs 0.897 | target only | strongest | 0.786 | 0.777 to 0.796 | 1.000 | 2.07 [1.70, 2.65] | 2.10 [1.72, 2.69] |
-| Claude consensus, whole proofs 0.897 | target only | drawn | 0.910 | 0.816 to 0.981 | 0.364 | 0.87 [0.72, 1.12] | 0.91 [0.74, 1.16] |
-| Claude consensus, whole proofs 0.897 | target only | errors_only | 0.989 | 0.981 to 0.998 | 0.000 | 0.10 [0.08, 0.13] | 0.13 [0.11, 0.17] |
-| Claude consensus, whole proofs 0.897 | target only | shift_only | 0.959 | 0.954 to 0.965 | 0.000 | 0.39 [0.32, 0.50] | 0.43 [0.35, 0.54] |
+| Claude consensus, whole proofs 0.897 | target only | drawn | 0.910 | 0.816 to 0.981 | 0.363 | 0.87 [0.72, 1.12] | 0.90 [0.74, 1.16] |
+| Claude consensus, whole proofs 0.897 | target only | errors_only | 0.989 | 0.980 to 0.998 | 0.000 | 0.11 [0.09, 0.14] | 0.14 [0.11, 0.18] |
+| Claude consensus, whole proofs 0.897 | target only | shift_only | 0.959 | 0.954 to 0.965 | 0.000 | 0.39 [0.32, 0.51] | 0.43 [0.35, 0.54] |
 | Claude consensus, whole proofs 0.897 | target only | bounds | n/a | 0.777 to 1.010 | n/a | 0.52 [-0.02, 2.65] | 0.55 [0.01, 2.69] |
-| Step judge, whole proofs 0.865 | soft full-state | weakest | 0.989 | 0.941 to 1.040 | 0.000 | 0.08 [0.06, 0.16] | -0.05 [-0.04, -0.10] |
-| Step judge, whole proofs 0.865 | soft full-state | central | 0.931 | 0.887 to 0.978 | 0.000 | 0.51 [0.35, 0.95] | 0.37 [0.26, 0.70] |
-| Step judge, whole proofs 0.865 | soft full-state | strongest | 0.777 | 0.739 to 0.819 | 1.000 | 1.65 [1.14, 3.09] | 1.51 [1.05, 2.84] |
-| Step judge, whole proofs 0.865 | soft full-state | drawn | 0.894 | 0.795 to 0.982 | 0.277 | 0.79 [0.54, 1.47] | 0.65 [0.45, 1.22] |
-| Step judge, whole proofs 0.865 | soft full-state | errors_only | 0.974 | 0.930 to 1.019 | 0.000 | 0.19 [0.13, 0.36] | 0.06 [0.04, 0.11] |
-| Step judge, whole proofs 0.865 | soft full-state | shift_only | 0.938 | 0.884 to 0.989 | 0.001 | 0.46 [0.32, 0.87] | 0.33 [0.23, 0.61] |
-| Step judge, whole proofs 0.865 | soft full-state | bounds | n/a | 0.739 to 1.040 | n/a | 0.51 [0.06, 3.09] | 0.37 [-0.04, 2.84] |
-| Step judge, whole proofs 0.865 | full-state | weakest | 0.965 | 0.912 to 1.018 | 0.000 | 0.26 [0.18, 0.49] | -0.38 [-0.26, -0.71] |
-| Step judge, whole proofs 0.865 | full-state | central | 0.910 | 0.861 to 0.962 | 0.042 | 0.67 [0.46, 1.25] | 0.03 [0.02, 0.06] |
-| Step judge, whole proofs 0.865 | full-state | strongest | 0.753 | 0.709 to 0.801 | 1.000 | 1.83 [1.27, 3.43] | 1.19 [0.83, 2.23] |
-| Step judge, whole proofs 0.865 | full-state | drawn | 0.872 | 0.775 to 0.968 | 0.444 | 0.95 [0.66, 1.78] | 0.32 [0.22, 0.59] |
-| Step judge, whole proofs 0.865 | full-state | errors_only | 0.948 | 0.894 to 1.000 | 0.001 | 0.38 [0.27, 0.72] | -0.25 [-0.17, -0.47] |
-| Step judge, whole proofs 0.865 | full-state | shift_only | 0.879 | 0.848 to 0.904 | 0.176 | 0.90 [0.62, 1.68] | 0.26 [0.18, 0.49] |
-| Step judge, whole proofs 0.865 | full-state | bounds | n/a | 0.709 to 1.018 | n/a | 0.67 [0.18, 3.43] | 0.03 [-0.26, 2.23] |
-| Step judge, whole proofs 0.865 | target only | weakest | 1.006 | 0.982 to 1.031 | 0.000 | -0.05 [-0.03, -0.09] | 0.02 [0.02, 0.04] |
-| Step judge, whole proofs 0.865 | target only | central | 0.951 | 0.924 to 0.979 | 0.000 | 0.36 [0.25, 0.68] | 0.43 [0.30, 0.81] |
-| Step judge, whole proofs 0.865 | target only | strongest | 0.798 | 0.770 to 0.828 | 1.000 | 1.49 [1.03, 2.80] | 1.56 [1.08, 2.93] |
-| Step judge, whole proofs 0.865 | target only | drawn | 0.918 | 0.818 to 0.995 | 0.161 | 0.61 [0.42, 1.14] | 0.68 [0.47, 1.27] |
-| Step judge, whole proofs 0.865 | target only | errors_only | 0.996 | 0.969 to 1.020 | 0.000 | 0.03 [0.02, 0.06] | 0.10 [0.07, 0.19] |
-| Step judge, whole proofs 0.865 | target only | shift_only | 0.963 | 0.947 to 0.980 | 0.000 | 0.27 [0.19, 0.51] | 0.34 [0.24, 0.64] |
-| Step judge, whole proofs 0.865 | target only | bounds | n/a | 0.770 to 1.031 | n/a | 0.36 [-0.03, 2.80] | 0.43 [0.02, 2.93] |
-| Step judge, one goal per request, names hidden 1.019 | soft full-state | weakest | 0.989 | 0.941 to 1.036 | 0.904 | n/a [0.32, n/a] | n/a [-0.19, n/a] |
-| Step judge, one goal per request, names hidden 1.019 | soft full-state | central | 0.972 | 0.922 to 1.019 | 0.975 | n/a [0.78, n/a] | n/a [0.28, n/a] |
-| Step judge, one goal per request, names hidden 1.019 | soft full-state | strongest | 0.918 | 0.877 to 0.961 | 1.000 | n/a [2.28, n/a] | n/a [1.78, n/a] |
-| Step judge, one goal per request, names hidden 1.019 | soft full-state | drawn | 0.958 | 0.900 to 1.016 | 0.979 | n/a [1.16, n/a] | n/a [0.65, n/a] |
-| Step judge, one goal per request, names hidden 1.019 | soft full-state | bounds | n/a | 0.877 to 1.036 | n/a | n/a [0.32, n/a] | n/a [-0.19, n/a] |
-| Step judge, one goal per request, names hidden 1.019 | full-state | weakest | 0.966 | 0.915 to 1.016 | 0.982 | n/a [0.94, n/a] | n/a [-1.44, n/a] |
-| Step judge, one goal per request, names hidden 1.019 | full-state | central | 0.949 | 0.900 to 0.999 | 0.998 | n/a [1.41, n/a] | n/a [-0.97, n/a] |
-| Step judge, one goal per request, names hidden 1.019 | full-state | strongest | 0.882 | 0.836 to 0.931 | 1.000 | n/a [3.28, n/a] | n/a [0.90, n/a] |
-| Step judge, one goal per request, names hidden 1.019 | full-state | drawn | 0.926 | 0.859 to 0.995 | 0.999 | n/a [2.05, n/a] | n/a [-0.34, n/a] |
-| Step judge, one goal per request, names hidden 1.019 | full-state | bounds | n/a | 0.836 to 1.016 | n/a | n/a [0.94, n/a] | n/a [-1.44, n/a] |
-| Step judge, one goal per request, names hidden 1.019 | target only | weakest | 1.007 | 0.982 to 1.032 | 0.831 | n/a [-0.19, n/a] | n/a [0.07, n/a] |
-| Step judge, one goal per request, names hidden 1.019 | target only | central | 0.994 | 0.969 to 1.020 | 0.972 | n/a [0.15, n/a] | n/a [0.42, n/a] |
-| Step judge, one goal per request, names hidden 1.019 | target only | strongest | 0.956 | 0.927 to 0.985 | 1.000 | n/a [1.22, n/a] | n/a [1.48, n/a] |
-| Step judge, one goal per request, names hidden 1.019 | target only | drawn | 0.985 | 0.950 to 1.021 | 0.971 | n/a [0.42, n/a] | n/a [0.68, n/a] |
-| Step judge, one goal per request, names hidden 1.019 | target only | bounds | n/a | 0.927 to 1.032 | n/a | n/a [-0.19, n/a] | n/a [0.07, n/a] |
+| Step judge, whole proofs 0.867 | soft full-state | weakest | 0.989 | 0.941 to 1.041 | 0.000 | 0.08 [0.06, 0.16] | -0.05 [-0.04, -0.09] |
+| Step judge, whole proofs 0.867 | soft full-state | central | 0.931 | 0.887 to 0.976 | 0.000 | 0.52 [0.36, 0.96] | 0.38 [0.27, 0.71] |
+| Step judge, whole proofs 0.867 | soft full-state | strongest | 0.778 | 0.739 to 0.819 | 1.000 | 1.67 [1.16, 3.09] | 1.54 [1.07, 2.84] |
+| Step judge, whole proofs 0.867 | soft full-state | drawn | 0.894 | 0.796 to 0.982 | 0.292 | 0.80 [0.55, 1.47] | 0.66 [0.46, 1.22] |
+| Step judge, whole proofs 0.867 | soft full-state | errors_only | 0.973 | 0.927 to 1.018 | 0.000 | 0.20 [0.14, 0.37] | 0.06 [0.04, 0.12] |
+| Step judge, whole proofs 0.867 | soft full-state | shift_only | 0.938 | 0.885 to 0.990 | 0.001 | 0.47 [0.33, 0.86] | 0.33 [0.23, 0.61] |
+| Step judge, whole proofs 0.867 | soft full-state | bounds | n/a | 0.739 to 1.041 | n/a | 0.52 [0.06, 3.09] | 0.38 [-0.04, 2.84] |
+| Step judge, whole proofs 0.867 | full-state | weakest | 0.964 | 0.911 to 1.017 | 0.000 | 0.27 [0.19, 0.51] | -0.40 [-0.28, -0.73] |
+| Step judge, whole proofs 0.867 | full-state | central | 0.909 | 0.861 to 0.960 | 0.046 | 0.68 [0.48, 1.27] | 0.02 [0.01, 0.03] |
+| Step judge, whole proofs 0.867 | full-state | strongest | 0.753 | 0.708 to 0.801 | 1.000 | 1.86 [1.29, 3.43] | 1.19 [0.83, 2.20] |
+| Step judge, whole proofs 0.867 | full-state | drawn | 0.871 | 0.774 to 0.966 | 0.467 | 0.97 [0.68, 1.80] | 0.30 [0.21, 0.56] |
+| Step judge, whole proofs 0.867 | full-state | errors_only | 0.947 | 0.895 to 0.997 | 0.000 | 0.40 [0.28, 0.74] | -0.27 [-0.19, -0.50] |
+| Step judge, whole proofs 0.867 | full-state | shift_only | 0.876 | 0.846 to 0.901 | 0.255 | 0.93 [0.65, 1.72] | 0.26 [0.18, 0.49] |
+| Step judge, whole proofs 0.867 | full-state | bounds | n/a | 0.708 to 1.017 | n/a | 0.68 [0.19, 3.43] | 0.02 [-0.28, 2.20] |
+| Step judge, whole proofs 0.867 | target only | weakest | 1.006 | 0.982 to 1.031 | 0.000 | -0.05 [-0.03, -0.09] | 0.02 [0.02, 0.04] |
+| Step judge, whole proofs 0.867 | target only | central | 0.951 | 0.923 to 0.980 | 0.000 | 0.37 [0.26, 0.68] | 0.44 [0.30, 0.81] |
+| Step judge, whole proofs 0.867 | target only | strongest | 0.798 | 0.771 to 0.827 | 1.000 | 1.52 [1.06, 2.80] | 1.59 [1.10, 2.93] |
+| Step judge, whole proofs 0.867 | target only | drawn | 0.918 | 0.819 to 0.995 | 0.166 | 0.61 [0.43, 1.14] | 0.68 [0.48, 1.26] |
+| Step judge, whole proofs 0.867 | target only | errors_only | 0.996 | 0.970 to 1.021 | 0.000 | 0.03 [0.02, 0.06] | 0.10 [0.07, 0.19] |
+| Step judge, whole proofs 0.867 | target only | shift_only | 0.963 | 0.947 to 0.980 | 0.000 | 0.28 [0.19, 0.51] | 0.35 [0.24, 0.64] |
+| Step judge, whole proofs 0.867 | target only | bounds | n/a | 0.771 to 1.031 | n/a | 0.37 [-0.03, 2.80] | 0.44 [0.02, 2.93] |
+| Step judge, one goal per request, names hidden 1.017 | soft full-state | weakest | 0.989 | 0.942 to 1.036 | 0.887 | n/a [0.32, n/a] | n/a [-0.19, n/a] |
+| Step judge, one goal per request, names hidden 1.017 | soft full-state | central | 0.972 | 0.923 to 1.018 | 0.971 | n/a [0.79, n/a] | n/a [0.28, n/a] |
+| Step judge, one goal per request, names hidden 1.017 | soft full-state | strongest | 0.918 | 0.877 to 0.961 | 1.000 | n/a [2.28, n/a] | n/a [1.78, n/a] |
+| Step judge, one goal per request, names hidden 1.017 | soft full-state | drawn | 0.959 | 0.900 to 1.016 | 0.979 | n/a [1.15, n/a] | n/a [0.65, n/a] |
+| Step judge, one goal per request, names hidden 1.017 | soft full-state | bounds | n/a | 0.877 to 1.036 | n/a | n/a [0.32, n/a] | n/a [-0.19, n/a] |
+| Step judge, one goal per request, names hidden 1.017 | full-state | weakest | 0.965 | 0.915 to 1.015 | 0.985 | n/a [0.99, n/a] | n/a [-1.49, n/a] |
+| Step judge, one goal per request, names hidden 1.017 | full-state | central | 0.947 | 0.898 to 0.997 | 0.999 | n/a [1.46, n/a] | n/a [-1.01, n/a] |
+| Step judge, one goal per request, names hidden 1.017 | full-state | strongest | 0.881 | 0.836 to 0.929 | 1.000 | n/a [3.30, n/a] | n/a [0.83, n/a] |
+| Step judge, one goal per request, names hidden 1.017 | full-state | drawn | 0.925 | 0.858 to 0.994 | 0.999 | n/a [2.07, n/a] | n/a [-0.40, n/a] |
+| Step judge, one goal per request, names hidden 1.017 | full-state | bounds | n/a | 0.836 to 1.015 | n/a | n/a [0.99, n/a] | n/a [-1.49, n/a] |
+| Step judge, one goal per request, names hidden 1.017 | target only | weakest | 1.007 | 0.982 to 1.032 | 0.793 | n/a [-0.19, n/a] | n/a [0.07, n/a] |
+| Step judge, one goal per request, names hidden 1.017 | target only | central | 0.995 | 0.970 to 1.020 | 0.951 | n/a [0.15, n/a] | n/a [0.41, n/a] |
+| Step judge, one goal per request, names hidden 1.017 | target only | strongest | 0.956 | 0.928 to 0.985 | 1.000 | n/a [1.22, n/a] | n/a [1.47, n/a] |
+| Step judge, one goal per request, names hidden 1.017 | target only | drawn | 0.985 | 0.949 to 1.021 | 0.963 | n/a [0.42, n/a] | n/a [0.68, n/a] |
+| Step judge, one goal per request, names hidden 1.017 | target only | bounds | n/a | 0.928 to 1.032 | n/a | n/a [-0.19, n/a] | n/a [0.07, n/a] |
 
 Summary:
 
-- Claude consensus, whole proofs, observed 0.897 [0.874, 0.919]: with no order effect, goal-only content and calibrated errors give rho_wp between 0.745 and 1.011 (lowest 2.5% to highest 97.5% quantile over labellers and settings; means 0.757 to 1.002); at the drawn setting 0.364 to 0.609 of replicates lie at or below the observed value; content and errors with no order effect account for 0.52 to 0.74 of the gap below 1 at the central setting, and -0.02 to 3.01 over the calibration bounds and the observed 95% interval; the errors' own part (beyond the error-free content) is 0.32 to 0.55 at the central setting and -0.22 to 2.73 over the bounds.
-- Step judge, whole proofs, observed 0.865 [0.805, 0.928]: with no order effect, goal-only content and calibrated errors give rho_wp between 0.709 and 1.040 (lowest 2.5% to highest 97.5% quantile over labellers and settings; means 0.753 to 1.006); at the drawn setting 0.161 to 0.444 of replicates lie at or below the observed value; content and errors with no order effect account for 0.36 to 0.67 of the gap below 1 at the central setting, and -0.03 to 3.43 over the calibration bounds and the observed 95% interval; the errors' own part (beyond the error-free content) is 0.03 to 0.43 at the central setting and -0.26 to 2.93 over the bounds.
-- Step judge, one goal per request, names hidden, observed 1.019 [0.964, 1.076]: with no order effect, goal-only content and calibrated errors give rho_wp between 0.836 and 1.036 (lowest 2.5% to highest 97.5% quantile over labellers and settings; means 0.882 to 1.007); at the drawn setting 0.971 to 0.999 of replicates lie at or below the observed value; the observed value is not below 1, so there is no gap to account for.
+- Claude consensus, whole proofs, observed 0.897 [0.874, 0.919]: with no order effect, goal-only content and calibrated errors give rho_wp between 0.745 and 1.011 (lowest 2.5% to highest 97.5% quantile over labellers and settings; means 0.757 to 1.002); at the drawn setting 0.363 to 0.609 of replicates lie at or below the observed value; content and errors with no order effect account for 0.52 to 0.75 of the gap below 1 at the central setting, and -0.02 to 3.01 over the calibration bounds and the observed 95% interval; the errors' own part (beyond the error-free content) is 0.33 to 0.55 at the central setting and -0.22 to 2.73 over the bounds.
+- Step judge, whole proofs, observed 0.867 [0.809, 0.928]: with no order effect, goal-only content and calibrated errors give rho_wp between 0.708 and 1.041 (lowest 2.5% to highest 97.5% quantile over labellers and settings; means 0.753 to 1.006); at the drawn setting 0.166 to 0.467 of replicates lie at or below the observed value; content and errors with no order effect account for 0.37 to 0.68 of the gap below 1 at the central setting, and -0.03 to 3.43 over the calibration bounds and the observed 95% interval; the errors' own part (beyond the error-free content) is 0.02 to 0.44 at the central setting and -0.28 to 2.93 over the bounds.
+- Step judge, one goal per request, names hidden, observed 1.017 [0.964, 1.069]: with no order effect, goal-only content and calibrated errors give rho_wp between 0.836 and 1.036 (lowest 2.5% to highest 97.5% quantile over labellers and settings; means 0.881 to 1.007); at the drawn setting 0.963 to 0.999 of replicates lie at or below the observed value; the observed value is not below 1, so there is no gap to account for.
 
 Notes:
 

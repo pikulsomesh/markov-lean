@@ -15,8 +15,8 @@ proof:
 * ``expert``: the consensus against the expert (the truth for this purpose; the expert sees one goal at a time),
   on the 76 adjacent and 74 far pairs of the expert sample, design-weighted;
 * ``one_goal``: the Step judge reading whole proofs (batched) against the same judge shown one goal per call, with
-  the theorem statement; ``one_goal_bare``: the same with the theorem name and statement hidden (final one-goal
-  labels of branch ``one-goal-bare-labels`` at ``f5c21a5``);
+  the theorem statement; ``one_goal_bare``: the same with the theorem name and statement hidden (final labels of
+  branch ``one-goal-bare-labels`` at ``dd68b38``);
 * ``haiku_sonnet``: Haiku against Sonnet on the pilot (the paper's disagreement runs);
 * ``retest_haiku``, ``retest_sonnet``: the production run against a fresh in-order run of the same judge on 300
   proofs (test-retest);
@@ -738,8 +738,8 @@ def run(labels=DEFAULT_LABELS, steps=DEFAULT_STEPS, extra=DEFAULT_EXTRA, expert=
         "them are what reading the whole proof changes.",
         "The excess subtracts carry-over at lags 3-10 of the same proof and similarity cell, as rho_wp does; errors "
         "that hold across a whole proof (a wrong home area) carry over at every lag and leave rho_wp unchanged.",
-        "The one-goal names-hidden labels are the final one-goal labels of that run (15,966 of 15,969 one-goal "
-        "requests answered; see the README of data/repro/error_persistence).",
+        "The one-goal names-hidden labels are the final labels of that run, which is complete: 15,967 one-goal "
+        "requests answered and 2 ended at the token limit (see the README of data/repro/error_persistence).",
         "In the simulation the error runs are laid over the order chain, and tau is the ratio of matched adjacent "
         "switches with and without the order effect under the same errors (common random numbers), so it measures "
         "the order effect alone.",

@@ -64,9 +64,10 @@ DEFAULT_STEP_LABELS = "data/repro/error_persistence/step_one_goal_bare_labels.pa
 CONTENTS = cs.CONTENTS
 
 # Observed rho_wp (all three measures).  The Claude consensus value is read from error_persistence's summary; the
-# Step judge's are the ingest macros of paper/numbers/one-goal-bare.tex (branch claude/ingest-one-goal-bare,
-# labels of one-goal-bare-labels at f5c21a5): resOGBRhoAllBatched and resOGBRhoAllOneGoalBare, with their 95% ends.
-STEP_OBSERVED = {"step_whole": (0.865, 0.805, 0.928), "step_one_goal": (1.019, 0.964, 1.076)}
+# Step judge's are the ingest macros of paper/numbers/one-goal-bare.tex (branch claude/ingest-one-goal-bare at
+# 3b004c4, final labels of one-goal-bare-labels at dd68b38): resOGBRhoAllBatched and resOGBRhoAllOneGoalBare, with
+# their 95% ends.  This is the only place these values are set.
+STEP_OBSERVED = {"step_whole": (0.867, 0.809, 0.928), "step_one_goal": (1.017, 0.964, 1.069)}
 OBS_NAME = {"claude": "Claude consensus, whole proofs", "step_whole": "Step judge, whole proofs",
             "step_one_goal": "Step judge, one goal per request, names hidden"}
 SETTINGS = ("weakest", "central", "strongest", "drawn")

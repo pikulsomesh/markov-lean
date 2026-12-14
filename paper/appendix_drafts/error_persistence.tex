@@ -4,8 +4,8 @@
 % call. Test-retest kappas: results/context_control/claude/REPORT.md on the mac-results branch.
 % It measures what Appendix C.2 (order_sim.tex) assumed and reruns C.1/C.2's simulation at the measured value.
 % Figure: paper/figures/fig_error_persistence.pdf (a copy of results/error_persistence/error_persistence.pdf).
-% DRAFT (Dec 14): rerun on the final names-hidden one-goal labels (branch one-goal-bare-labels at f5c21a5; 15,966 of
-% 15,969 one-goal requests answered), and a calibrated no-order null added (src/markov_lean/no_order_null.py, Part 3
+% DRAFT (Dec 14): rerun on the final names-hidden one-goal labels (branch one-goal-bare-labels at dd68b38; the run is
+% complete, with 15,967 one-goal requests answered and 2 ended at the token limit), and a calibrated no-order null added (src/markov_lean/no_order_null.py, Part 3
 % of REPORT.md; figure paper/figures/fig_no_order_null.pdf).
 
 \subsection{How long judge errors last}
@@ -26,8 +26,9 @@ goal-similarity cell (all three similarity measures), weighted as in $\rho_{\mat
 proof-bootstrap intervals (2{,}000 resamples). We use eight comparisons:
 the consensus against the expert's labels (the 150 usable pairs of Appendix~\ref{app:expert}, design-weighted);
 the Step judge reading whole proofs against the same judge shown one goal per call, with the theorem statement
-(4{,}237 steps) and with the theorem name and statement hidden (15{,}205 steps);
-% DRAFT (Dec 14): names-hidden step count from the final one-goal labels (was 10,740 on the partial copy).
+(4{,}237 steps) and with the theorem name and statement hidden (15{,}258 steps);
+% DRAFT (Dec 14): names-hidden step count from the complete run (dd68b38; was 15,205 at f5c21a5, 10,740 on the
+% partial copy).
 Haiku against Sonnet on the pilot (125{,}469 steps);
 each Claude judge's production labels against a fresh run in proof order on 300 proofs (test-retest; Cohen's
 $\kappa$ 0.81 for Haiku and 0.87 for Sonnet);
@@ -35,12 +36,12 @@ and each Claude judge's production labels against the same judge shown the proof
 The one-goal labels and the expert see one goal at a time, so departures from them are what reading the whole
 proof changes; the other references carry errors of their own.
 
-% DRAFT (Dec 14): relative-risk range and the names-hidden excess refreshed from the rerun.
+% DRAFT (Dec 14): relative-risk range and the names-hidden excess refreshed from the rerun on the complete run.
 \paragraph{Results.} Departures are 10 to 27\% of steps and cluster: a departure makes one at the next step 3.14 to
-6.65 times as likely, and carry-over at lag 1 is 0.30 to 0.53. Most of it, however, does not fade with distance
+6.59 times as likely, and carry-over at lag 1 is 0.30 to 0.53. Most of it, however, does not fade with distance
 (Figure~\ref{fig:error-persistence}A): at lags 3 to 10 of the same proof and cell it is 0.23 to 0.49. The adjacent
 excess is small in every comparison (Figure~\ref{fig:error-persistence}B): 0.047 [0.038, 0.055] for Haiku against
-Sonnet, 0.018 [$-$0.068, 0.108] and 0.022 [$-$0.015, 0.062] for whole-proof against one-goal labels, 0.063
+Sonnet, 0.018 [$-$0.068, 0.108] and 0.018 [$-$0.021, 0.057] for whole-proof against one-goal labels, 0.063
 [$-$0.014, 0.130] and 0.022 [$-$0.046, 0.096] for the Haiku and Sonnet reruns, and 0.067 [0.020, 0.114] and 0.023
 [$-$0.032, 0.077] against shuffled order. The precision-weighted average is 0.045; it treats the comparisons as
 independent, though they share labels, so we carry the range of their 95\% bounds, 0 to 0.16, forward instead.
@@ -73,7 +74,8 @@ goal content is between 5 and 10\% fewer adjacent switches ($\tau$ from 0.90 to 
 at the average persistence), and between 0 and 12\% with the persistence and the judges' ratio at the ends of their
 95\% intervals; the low end comes only from the full-state labeller at the largest persistence the data allow.
 
-% DRAFT (Dec 14): new paragraphs, the no-order null with errors at measured rates (REPORT.md, Part 3).
+% DRAFT (Dec 14): new paragraphs, the no-order null with errors at measured rates (REPORT.md, Part 3); Step judge
+% values, sample size and shares refreshed from the complete names-hidden run (dd68b38).
 \paragraph{A no-order null with measured errors.} The simulation above asks which true effect reproduces the
 judges' value. We also ask the converse question, as a sensitivity analysis rather than a test: with no order
 effect ($\tau = 1$), how far below 1 can label errors at their measured rates bring $\rho_{\mathrm{wp}}$? The three
@@ -88,21 +90,21 @@ settings span these ranges: \emph{weakest} (lowest error share, $\pi = 0$, no sh
 estimates), \emph{strongest} (highest error share and $\pi$, the largest open early shift) and \emph{drawn} (each
 replicate draws the error share and $\pi$ uniformly over their ranges and a shift uniformly up to its open bound),
 with 1{,}000 seeded replicates per labeller and setting. For the Step judge, $\rho_{\mathrm{wp}}$ is computed on the
-939 pilot proofs of its names-hidden sample. We report where the observed values fall and the share of the gap
+941 pilot proofs of its names-hidden sample. We report where the observed values fall and the share of the gap
 below 1, $(1 - \text{null mean}) / (1 - \text{observed})$, that no-order labels reach
 (Figure~\ref{fig:no-order-null}).
 
 For the Claude consensus, no-order labels with calibrated errors give $\rho_{\mathrm{wp}}$ between 0.745 and 1.011
 (the lowest 2.5\% and highest 97.5\% quantiles over labellers and settings), a range that contains the judges'
-0.897 [0.874, 0.919]. At the central setting the means are 0.923 to 0.946, which reach 0.52 to 0.74 of the gap
-(full-state labeller 0.74 [0.61, 0.95] over the judges' interval). Most of this comes from the shifts: with the
+0.897 [0.874, 0.919]. At the central setting the means are 0.923 to 0.946, which reach 0.52 to 0.75 of the gap
+(full-state labeller 0.75 [0.61, 0.96] over the judges' interval). Most of this comes from the shifts: with the
 central shift and no other errors the means are 0.919 to 0.959, with the central errors and no shift 0.963 to 0.989.
 Over the calibration bounds and the judges' interval the share runs from $-0.02$ to 3.01, that is, from none of the
-gap to well beyond it; under the drawn setting the judges' value sits at the 0.364 to 0.609 quantile. For the Step
-judge on whole proofs, 0.865 [0.805, 0.928], the range is 0.709 to 1.040 and the central share 0.36 [0.25, 0.68] to
-0.67 [0.46, 1.25]; on these proofs the full-state labeller's content alone, without errors, already gives 0.914. For
-the Step judge one goal at a time with names hidden, 1.019 [0.964, 1.076], the range is 0.836 to 1.036, and in every
-setting 0.831 or more of the replicates lie at or below the observed value. Errors on top of the goal-only content
+gap to well beyond it; under the drawn setting the judges' value sits at the 0.363 to 0.609 quantile. For the Step
+judge on whole proofs, 0.867 [0.809, 0.928], the range is 0.708 to 1.041 and the central share 0.37 [0.26, 0.68] to
+0.68 [0.48, 1.27]; on these proofs the full-state labeller's content alone, without errors, already gives 0.911. For
+the Step judge one goal at a time with names hidden, 1.017 [0.964, 1.069], the range is 0.836 to 1.036, and in every
+setting 0.793 or more of the replicates lie at or below the observed value. Errors on top of the goal-only content
 make far pairs switch more often than the judges' do (0.271 to 0.527 at the central setting, against 0.180), because
 the content already differs from the judges' labels, so these error shares are, if anything, generous.
 
@@ -128,7 +130,7 @@ which have no shifts and no shared context, lie at or above what goal-only conte
   \label{fig:error-persistence}
 \end{figure*}
 
-% DRAFT (Dec 14): new figure, a copy of results/error_persistence/no_order_null.pdf.
+% DRAFT (Dec 14): new figure, a copy of results/error_persistence/no_order_null.pdf; caption values from the complete run.
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_no_order_null.pdf}
@@ -136,8 +138,8 @@ which have no shifts and no shared context, lie at or above what goal-only conte
   below the observed values. Each row is a calibration setting of the error share, the run persistence $\pi$ and the
   share of off-by-one labels; markers are means and lines 2.5\% to 97.5\% quantiles over 1{,}000 replicates, for the
   three goal-only labellers. (A) Claude consensus on the pilot proofs; dashed line and grey band, the judges'
-  0.897 and its 95\% interval. (B) The Step judge's sample of proofs; dashed lines and bands, its whole-proof 0.865
-  and one-goal names-hidden 1.019 values; the top row (open markers) is the one-goal null, drawn without shifts.
+  0.897 and its 95\% interval. (B) The Step judge's sample of proofs; dashed lines and bands, its whole-proof 0.867
+  and one-goal names-hidden 1.017 values; the top row (open markers) is the one-goal null, drawn without shifts.
   (C) Share of the gap below 1 reached by no-order labels: markers at the central setting and the judges' value,
   lines from the weakest setting at the lower end of the observed 95\% interval to the strongest at its upper end
   (arrows: beyond the axis).}
