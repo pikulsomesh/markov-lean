@@ -1,0 +1,98 @@
+% DRAFT (Dec 14): wording is the author's to rewrite
+% Every number is copied from results/robustness/noise_lag/REPORT.md (src/markov_lean/noise_lag.py), computed from
+% saved labels (data/repro, data/repro/error_persistence) with no API call:
+%   PYTHONPATH=src python -m markov_lean.noise_lag
+% Figure: paper/figures/fig_noise_lag.pdf (a copy of results/robustness/noise_lag/noise_lag.pdf).
+
+\subsection{Label noise, the lag profile and the matched subset}
+\label{app:noise_lag}
+
+\paragraph{Question.} The Step judge labelling one goal per call with the theorem name and statement hidden gives
+a within-proof matched ratio $\rho_{\mathrm{wp}}$ of 1.017 [0.964, 1.069] on 15{,}258 steps of 982 proofs; the
+same judge reading whole proofs gives 0.867 [0.809, 0.928] on the same steps, a gap of 0.150 [0.084, 0.215]
+(95\% proof-bootstrap intervals, 2{,}000 resamples, throughout). The one-goal labels switch area at 14.7\% of
+adjacent pairs and the whole-proof labels at 6.4\%, and independent label noise pulls $\rho_{\mathrm{wp}}$ towards
+1. We ask how much of the gap such noise can explain, how $\rho_{\mathrm{wp}}$ changes when the adjacent pairs are
+replaced by pairs further apart, and which adjacent pairs the ratio describes.
+
+\paragraph{Noise matched to the one-goal labels.} We replace each whole-proof label, with probability $q$, by the
+label of a random step: any step of the set (\emph{all steps}), a step of the same proof (\emph{same proof}), or the
+one-goal label of a step of the same proof (\emph{same proof, one-goal labels}). We set $q$ in closed form so that
+one statistic of the noised labels equals the one-goal value in expectation, and recompute $\rho_{\mathrm{wp}}$ on
+1{,}000 seeded replicates. The main matching target is the switch rate of far pairs (lags 3 to 10): noise raises
+switch rates at every lag, while reading neighbouring goals should act mostly on near pairs, so the far rate is the
+statistic least shaped by the effect being measured. We also match the adjacent switch rate, and the share of steps
+whose label changes (13.4\%, the whole-proof vs one-goal disagreement, which treats all of that disagreement as
+noise). The \emph{share of the gap} is $(\rho_{\mathrm{noised}} - 0.867)/(1.017 - 0.867)$.
+
+Matched to the far-pair rate of 19.8\% with draws from all steps ($q = 0.055$), $\rho_{\mathrm{wp}}$ becomes 0.934
+[0.903, 0.966] (replicates: mean 0.935, 2.5 to 97.5\% range [0.893, 0.976]); noise explains 45\% [30, 67] of the
+gap and leaves 0.083 [0.032, 0.137]. Matching the adjacent rate instead ($q = 0.059$) gives 0.936 [0.906, 0.966]
+and 46\% [31, 69]. Noise drawn from the same proof's one-goal labels needs $q = 0.432$ to reach the adjacent rate
+and gives 0.975 [0.956, 0.994], 72\% [49, 107] of the gap; it cannot reach the far rate (at $q = 1$ the far rate
+is 18.1\%). Noise drawn from the proof's own whole-proof labels reaches none of the targets (at $q = 1$: 11.3\%
+adjacent, 11.7\% far), because the one-goal labels use areas outside each proof's whole-proof mix. The disagreement
+target overshoots: with draws from all steps it takes $q = 0.170$, the noised labels switch at 29.0\% of adjacent
+and 33.3\% of far pairs, and noise explains 71\% [47, 105]; from the proof's one-goal labels, 85\% [57, 126]. Fully
+random labels ($q = 1$, $\rho_{\mathrm{wp}} = 1$ in expectation) would explain 89\% [58, 133], since independent
+noise cannot move the ratio past 1 (Figure~\ref{fig:noise-lag}A).
+
+On the 11{,}701 steps of 941 proofs that the Claude consensus also labels, the consensus gives 0.878 [0.819, 0.938]
+and the one-goal labels 1.009 [0.945, 1.079], a gap of 0.132 [0.053, 0.209]. Here the consensus already switches as
+often as the one-goal labels at adjacent pairs (11.6\% against 11.7\%) and more often at far pairs (18.5\% against
+15.0\%), so matching either switch rate adds almost no noise ($q \le 0.008$) and explains 0 to 1\% of the gap. Only
+the disagreement target (13.5\%) adds noise: 66\% [38, 128] with draws from all steps, 97\% [57, 188] from the same
+proof and 98\% [61, 188] from the proof's one-goal labels, with the noised consensus switching at 32.6\% of
+adjacent pairs in the first case (Figure~\ref{fig:noise-lag}B).
+
+\paragraph{The reverse direction.} No step has two names-hidden one-goal judgments, so a one-goal label cannot be
+denoised by repeating the same request. The same judge also labelled 300 of the proofs one goal per call with the
+theorem name and statement shown, which gives a second, independent one-goal call for 4{,}840 of the steps (306
+proofs). The two calls disagree on 11.5\% [9.7, 13.6] of steps. If noise adds the two-call disagreement $d$ to
+every switch rate, the noise-free ratio is $(a - d)/(f - d)$, with $a$ and $f$ the matched adjacent and far rates;
+this moves the one-goal ratio from 1.017 to 1.060 [0.875, 1.316], away from 1, as removing independent noise
+always does, and the gap to the whole-proof labels from 0.150 to 0.193 [0.020, 0.432]. The two calls differ in
+what they show, so $d$ overstates call-to-call noise and this is the largest correction independent noise allows.
+On the 1{,}770 matched adjacent pairs (259 proofs) whose two steps got the same area from both one-goal calls, the
+one-goal labels give 1.006 [0.880, 1.143], the whole-proof labels 0.842 [0.727, 0.978], and their ratio is 0.837
+[0.717, 0.976].
+
+\paragraph{The ratio by lag.} We replace the adjacent pairs by pairs $k$ labelled steps apart, $k = 1, \dots, 10$,
+against far pairs of the same proof and cell at lags 3 to 10 other than $k$ ($k = 1$ is the headline statistic). For
+the Claude consensus on the whole pilot the ratio is 0.90 [0.87, 0.92] at $k = 1$, 0.97 [0.95, 0.98] at $k = 2$,
+0.97 [0.96, 0.99] at $k = 3$, 0.98 [0.97, 1.00] at $k = 4$ and 1.00 [0.99, 1.01] at $k = 5$. The Step whole-proof
+labels follow the same shape from a lower start, 0.87 [0.81, 0.93], 0.92 [0.87, 0.96], 0.91 [0.87, 0.95] and 0.96
+[0.93, 1.00] at $k = 1$ to 4. The Step one-goal labels stay between 0.98 and 1.02 at every lag
+(Figure~\ref{fig:noise-lag}C). Beyond $k = 6$ the whole-proof ratio rises above 1 (1.07 [1.02, 1.12] at $k = 10$)
+because the reference band then holds lags 3 and 4, which still switch less often. Against a fixed band of lags 11 to
+20 that excludes every $k$, the consensus gives 0.87 [0.83, 0.91] at $k = 1$ and 0.99 [0.97, 1.01] at $k = 10$, the
+whole-proof labels 0.86 [0.75, 0.97] and 1.03 [0.99, 1.08], and the one-goal labels 1.10 [1.00, 1.21] and 1.01
+[0.97, 1.05], with 12 to 17\% of adjacent pairs matched.
+
+\paragraph{The matched subset.} $\rho_{\mathrm{wp}}$ uses an adjacent pair only when its proof and goal-similarity
+cell also hold a far pair. For the consensus on the whole pilot that is 37{,}075 of 83{,}269 adjacent pairs
+(44.5\%), from 6{,}578 of 7{,}781 proofs. Matched pairs come from longer proofs (19.319 against 14.678 labelled
+steps, difference 4.642 [4.327, 4.979]), sit slightly later in the proof (relative position 0.474 against 0.437), and
+have less similar goals: full-goal cosine distance 0.156 against 0.083 (difference 0.074 [0.070, 0.077]), an
+identical goal target in a share 0.191 against 0.322 of pairs, and a structural tactic between them in 0.455 against
+0.527. They switch area more often, 0.129 against 0.093 (difference 0.036 [0.030, 0.041]). The area mix differs little
+(total variation distance 0.059 [0.051, 0.071]). The share matched rises from 29\% of the most similar tenth of
+adjacent pairs to 72\% of the least similar tenth, and from 21\% in proofs of 2 to 7 labelled steps to 61\% in
+proofs of 24 or more (Figure~\ref{fig:noise-lag}D). The ratio therefore describes neighbouring steps whose goals
+change, in longer proofs, rather than the near-identical consecutive goals that make up most unmatched pairs.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_noise_lag.pdf}
+  \caption{\textbf{A}: $\rho_{\mathrm{wp}}$ of the Step judge's whole-proof labels, of those labels with
+  independent noise matched to the one-goal labels (target and source of the draws on each row; thin line: 95\%
+  proof-bootstrap interval, thick bar: 2.5 to 97.5\% of 1{,}000 noise replicates; rows whose target is out of
+  reach are left out), of the one-goal labels, and of the one-goal labels with the two-call correction
+  (15{,}258 steps). \textbf{B}: the same for the Claude consensus on the 11{,}701 steps all three label; rows that
+  need no noise are left out. \textbf{C}: $\rho_{\mathrm{wp}}$ with pairs at lag $k$ in place of adjacent pairs,
+  against far pairs at lags 3 to 10 other than $k$ of the same proof and cell; consensus on the whole pilot, Step
+  labels on 15{,}258 steps; bands are 95\% intervals. \textbf{D}: adjacent pairs of the consensus by decile of
+  full-goal cosine distance (1 most similar): share that enters $\rho_{\mathrm{wp}}$ (bars, right axis) and switch
+  rate of matched and unmatched pairs (lines).}
+  \label{fig:noise-lag}
+\end{figure*}
