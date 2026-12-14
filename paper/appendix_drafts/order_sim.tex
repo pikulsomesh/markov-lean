@@ -17,6 +17,7 @@ with no order in the proof, so we ask how small a $\rho_{\mathrm{wp}}$ they alon
 the stratified permutation test of $\rho_{\mathrm{wp}}$ rejects when there is no order effect, and give a test
 against null replicates of goal-only labellers.
 
+% DRAFT (Dec 13): rerun at the corrected gold error rate (0.0965).
 \paragraph{Model.} We keep the 91{,}050 consensus-labelled steps of the 7{,}781 pilot proofs, their pairs and their
 similarity cells, and replace the labels. Each step first takes the area a goal-only labeller gives its goal alone,
 so the content has no order: draws from the softened scores of the full-state classifier (soft full-state), that
@@ -25,21 +26,21 @@ only), as in Appendix~\ref{app:confound-calibration}. Errors then come in runs: 
 in one with probability $s$, lasts $L$ labelled steps (cut at the proof's end), and gives each of its steps the same
 wrong area, drawn once from the judges' area mix. $L$ is 1 (independent errors), 2, 3, 4, or uniform on 1 to 4, and
 $s$ is set so that a share $\varepsilon$ of steps lies in a run. The main error rate is the one implied by the
-judges' accuracy on the gold problems, $\varepsilon = 1-(0.888+0.875)/2 = 0.119$, with 0.086 and 0.154 (the ends of
-the gold intervals), 0.229 (one minus the consensus's step agreement with the expert) and smaller rates (0.01 to
-% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
-0.04) besides. Each cell has 100 replicates. The classifier-adjusted ratio divides $\rho_{\mathrm{wp}}$ by the goal-only
-classifier's ratio on the real pairs (0.957), as in Appendix~\ref{app:confound}.
+judges' accuracy on the gold problems, $\varepsilon = 1-(0.910+0.897)/2 = 0.097$, with 0.066 and 0.129 (one minus the
+upper end of Haiku's gold interval and one minus the lower end of Sonnet's), 0.229 (one minus the consensus's step
+agreement with the expert) and smaller rates (0.01 to 0.04) besides. Each cell has 100 replicates. The classifier-adjusted
+ratio divides $\rho_{\mathrm{wp}}$ by the goal-only classifier's ratio on the real pairs (0.957), as in
+Appendix~\ref{app:confound}.
 
-\paragraph{Persistent errors alone.} Independent errors leave $\rho_{\mathrm{wp}}$ near 1 (0.990 to 1.002 across
-the three labellers at $\varepsilon=0.119$). Runs do not: with runs of 1 to 4 steps at $\varepsilon=0.119$,
+\paragraph{Persistent errors alone.} Independent errors leave $\rho_{\mathrm{wp}}$ near 1 (0.989 to 1.002 across
+the three labellers at $\varepsilon=0.097$). Runs do not: with runs of 1 to 4 steps at $\varepsilon=0.097$,
 % DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
-$\rho_{\mathrm{wp}}$ (all three similarity measures) is 0.562 to 0.772 (classifier-adjusted 0.588 to 0.807), and with runs of
-4 it is 0.455 to 0.719, all below the judges' 0.897 (classifier-adjusted 0.937); replicate standard deviations are below
+$\rho_{\mathrm{wp}}$ (all three similarity measures) is 0.584 to 0.801 (classifier-adjusted 0.610 to 0.837), and with runs of
+4 it is 0.483 to 0.753, all below the judges' 0.897 (classifier-adjusted 0.937); replicate standard deviations are below
 0.012. Far smaller shares of steps in error runs of 1 to 4 already give the judges' value: 0.6\% for the full-state
 labeller, 1.8\% for the soft full-state labeller and 4.1\% for the target-only labeller
 (Figure~\ref{fig:order-sim}A, B). The gold-implied rate is also more error than these labellers leave room for: on
-top of the full-state labeller it makes far pairs switch at 0.308 against the judges' 0.180. Matching the judges'
+top of the full-state labeller it makes far pairs switch at 0.273 against the judges' 0.180. Matching the judges'
 far switch rate needs $\varepsilon=0.040$ in runs of 1 to 4, and that null still gives $\rho_{\mathrm{wp}} = 0.692$
 (standard deviation 0.010), with adjacent pairs switching at 0.095 against the judges' 0.109.
 
@@ -83,10 +84,10 @@ labels whose errors are known to be independent across steps, such as one goal p
   the main analysis: each step takes the area of one of three labellers that see one goal at a time (soft
   full-state, full-state, and target only, trained on goal targets, the statements after the hypotheses), and
   errors replace it in runs that hold one wrong area. (A)
-  $\rho_{\mathrm{wp}}$ against run length at the error rate implied by gold accuracy (0.119). (B) $\rho_{\mathrm{wp}}$
-  against the share of steps in error runs of 1 to 4 steps (grey line at 0.119). Dash-dotted line: the judges' 0.897;
+  $\rho_{\mathrm{wp}}$ against run length at the error rate implied by gold accuracy (0.097). (B) $\rho_{\mathrm{wp}}$
+  against the share of steps in error runs of 1 to 4 steps (grey line at 0.097). Dash-dotted line: the judges' 0.897;
   dashed line at 1; means of 100 replicates. (C) Share of no-order replicates in which the permutation test rejects
   at 5\% (dashed line), with 95\% Clopper-Pearson intervals, for independent errors at 0.02, error runs at the rate
-  that matches the judges' far switch rate, and error runs at 0.119.}
+  that matches the judges' far switch rate, and error runs at 0.097.}
   \label{fig:order-sim}
 \end{figure*}

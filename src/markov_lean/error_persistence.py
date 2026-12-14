@@ -76,7 +76,7 @@ HAIKU, SONNET = "claude-haiku-5-5", "claude-sonnet-5-5"
 STEP = "nim/stepfun-ai/step-5-preview"
 
 GAMMAS = (0.0, 0.025, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5)
-EPS_GRID = (0.0, 0.02, 0.04, 0.08, 0.1185)
+EPS_GRID = (0.0, 0.02, 0.04, 0.08, osim.EPS_GOLD)  # last: the gold error rate
 PI_GRID = (0.0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.45, 0.6)
 CONTENTS = cs.CONTENTS
 NAME = {"sampled": "soft full-state", "argmax": "full-state", "target": "target only"}

@@ -16,8 +16,8 @@ with probability ``s``; it lasts ``L`` labelled steps (truncated at the proof's 
 gets the same wrong area, drawn once from the judges' area mix without the step's own content area.  ``L`` is 1
 (independent errors, the earlier simulation's noise), 2, 3, 4, or uniform on 1 to 4.  ``s`` is set so that the
 share of labelled steps inside an error run equals the error rate ``eps``.  The main ``eps`` is the one implied by
-the judges' gold accuracy: ``1 - (0.888 + 0.875) / 2 = 0.119`` (Haiku and Sonnet on the 546 strict gold problems),
-with 0.086 and 0.154 (the ends of the gold intervals), 0.229 (one minus the consensus's step agreement with the
+the judges' gold accuracy: ``1 - (0.910 + 0.897) / 2 = 0.0965`` (Haiku and Sonnet on the 533 strict gold problems),
+with 0.066 and 0.129 (the ends of the gold intervals), 0.229 (one minus the consensus's step agreement with the
 expert, 0.771) and 0.35 (a stress value) as sensitivities.  Runs of a wrong area make neighbours agree, so they lower the within-proof
 matched ratio ``rho_wp`` (``confound.matched_ratio``) with no order in the content.  Reported per cell: mean and
 standard deviation over replicates of ``rho_wp`` (all three similarity measures, and cosine cells), and the
@@ -58,11 +58,12 @@ DEFAULT_LABELS = "data/repro/pilot_judge_labels.parquet"
 DEFAULT_STEPS = "data/repro/pilot_steps.parquet"
 DEFAULT_OUT = "results/robustness/order_sim"
 DEFAULT_FIGURES = "paper/figures"
-GOLD_ACC = {"haiku": 0.888, "sonnet": 0.875, "haiku_lo": 0.861, "haiku_hi": 0.914, "sonnet_lo": 0.846,
-            "sonnet_hi": 0.905}
-EPS_GOLD = round(1 - (GOLD_ACC["haiku"] + GOLD_ACC["sonnet"]) / 2, 4)        # 0.1185
-EPS_LOW = round(1 - GOLD_ACC["haiku_hi"], 4)                                  # 0.086
-EPS_HIGH = round(1 - GOLD_ACC["sonnet_lo"], 4)                                # 0.154
+# Corrected gold set (13 Herstein chapter 4 problems moved to ring theory): results/gold_by_source/judge_accuracy.
+GOLD_ACC = {"haiku": 0.910, "sonnet": 0.897, "haiku_lo": 0.886, "haiku_hi": 0.934, "sonnet_lo": 0.871,
+            "sonnet_hi": 0.921}
+EPS_GOLD = round(1 - (GOLD_ACC["haiku"] + GOLD_ACC["sonnet"]) / 2, 4)        # 0.0965
+EPS_LOW = round(1 - GOLD_ACC["haiku_hi"], 4)                                  # 0.066
+EPS_HIGH = round(1 - GOLD_ACC["sonnet_lo"], 4)                                # 0.129
 EPS_EXPERT = 0.229                                                            # 1 - 0.771 step agreement
 EPS_STRESS = 0.35                                                             # well above any estimate
 EPS_SMALL = (0.0, 0.01, 0.02, 0.04)                                           # for the inversion below the gold rate

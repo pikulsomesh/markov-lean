@@ -1,6 +1,6 @@
 # How long do judge errors last?
 
-Inputs: `data/repro/pilot_judge_labels.parquet`, `data/repro/pilot_steps.parquet`, `data/repro/error_persistence`, `results/calibration/expert/pairs.csv`. Part 1: 2000 proof bootstrap resamples. Part 2: 91050 consensus-labelled steps of 7781 pilot proofs; 40 replicates per cell (one for the deterministic labellers without errors), gammas [0.0, 0.025, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5], error shares [0.0, 0.02, 0.04, 0.08, 0.1185], pi [0.0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.45, 0.6]. Seed 0.
+Inputs: `data/repro/pilot_judge_labels.parquet`, `data/repro/pilot_steps.parquet`, `data/repro/error_persistence`, `results/calibration/expert/pairs.csv`. Part 1: 2000 proof bootstrap resamples. Part 2: 91050 consensus-labelled steps of 7781 pilot proofs; 40 replicates per cell (one for the deterministic labellers without errors), gammas [0.0, 0.025, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5], error shares [0.0, 0.02, 0.04, 0.08, 0.0965], pi [0.0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.45, 0.6]. Seed 0.
 
 ## Headline
 
@@ -12,7 +12,7 @@ Inputs: `data/repro/pilot_judge_labels.parquet`, `data/repro/pilot_steps.parquet
 - Sonnet production vs fresh in-order run: carry-over at lag 1 0.335, at lags 3-10 of the same proof and cell 0.316, adjacent excess 0.022 [-0.046, 0.096].
 - Haiku in order vs Haiku with steps shuffled: carry-over at lag 1 0.370, at lags 3-10 of the same proof and cell 0.328, adjacent excess 0.067 [0.020, 0.114].
 - Sonnet in order vs Sonnet with steps shuffled: carry-over at lag 1 0.300, at lags 3-10 of the same proof and cell 0.230, adjacent excess 0.023 [-0.032, 0.077].
-- Precision-weighted average excess 0.045 [0.036, 0.053]; range of 95% bounds 0.000 to 0.161. On the run-continuation scale: pi 0.039, range 0.000 to 0.145 (C.2's runs of 1 to 4 steps carry over like pi = 0.6, excess 0.433).
+- Precision-weighted average excess 0.045 [0.036, 0.053]; range of 95% bounds 0.000 to 0.161. On the run-continuation scale: pi 0.039, range 0.000 to 0.144 (C.2's runs of 1 to 4 steps carry over like pi = 0.6, excess 0.433).
 - soft full-state: far-matched error share 0.000; tau at the judges' 0.897 is 0.907 at the pooled excess, 0.907 to 0.907 over its range; with the judges' interval, 0.884 to 0.929.
 - full-state: far-matched error share 0.041; tau at the judges' 0.897 is 0.945 at the pooled excess, 0.928 to 0.988 over its range; with the judges' interval, 0.908 to 0.999.
 - target only: far-matched error share 0.000; tau at the judges' 0.897 is 0.902 at the pooled excess, 0.902 to 0.902 over its range; with the judges' interval, 0.880 to 0.924.
@@ -46,7 +46,7 @@ Carry-over by lag:
 | Haiku in order vs Haiku with steps shuffled | 0.370 | 0.292 | 0.259 | 0.235 | 0.237 | 0.227 | 0.222 | 0.216 | 0.204 | 0.193 |
 | Sonnet in order vs Sonnet with steps shuffled | 0.300 | 0.210 | 0.185 | 0.162 | 0.164 | 0.116 | 0.124 | 0.125 | 0.090 | 0.091 |
 
-Pooled persistence used for the simulation: precision-weighted average excess 0.045 [0.036, 0.053] over 8 comparisons; the simulation reads tau over excess from 0.000 to 0.161 (lowest lower and highest upper 95% bound). On the run-continuation scale (through the simulated excess): pi 0.039, range 0.000 to 0.145. Simulated excess by pi: 0.00: 0.000, 0.05: 0.058, 0.10: 0.112, 0.15: 0.167, 0.20: 0.219, 0.30: 0.308, 0.45: 0.405, 0.60: 0.433.
+Pooled persistence used for the simulation: precision-weighted average excess 0.045 [0.036, 0.053] over 8 comparisons; the simulation reads tau over excess from 0.000 to 0.161 (lowest lower and highest upper 95% bound). On the run-continuation scale (through the simulated excess): pi 0.039, range 0.000 to 0.144. Simulated excess by pi: 0.00: 0.000, 0.05: 0.058, 0.10: 0.113, 0.15: 0.167, 0.20: 0.220, 0.30: 0.309, 0.45: 0.405, 0.60: 0.433.
 
 ## Part 2: the order simulation at the measured persistence
 
@@ -55,20 +55,20 @@ rho_wp (all three) with no order effect and the tau at which the simulated rho_w
 | labeller | pi | error share (far matched) | simulated excess | rho_wp, no order | tau at judges' 0.897 | tau at 0.874 | tau at 0.919 |
 |---|---|---|---|---|---|---|---|
 | soft full-state | 0.00 | 0.000 | -0.001 | 0.992 | 0.907 | 0.884 | 0.929 |
-| soft full-state | 0.10 | 0.000 | 0.113 | 0.992 | 0.907 | 0.884 | 0.929 |
+| soft full-state | 0.10 | 0.000 | 0.114 | 0.992 | 0.907 | 0.884 | 0.929 |
 | soft full-state | 0.20 | 0.000 | 0.219 | 0.992 | 0.907 | 0.884 | 0.929 |
-| soft full-state | 0.30 | 0.000 | 0.309 | 0.992 | 0.907 | 0.884 | 0.929 |
-| soft full-state | 0.60 | 0.000 | 0.435 | 0.992 | 0.907 | 0.884 | 0.929 |
+| soft full-state | 0.30 | 0.000 | 0.310 | 0.992 | 0.907 | 0.884 | 0.929 |
+| soft full-state | 0.60 | 0.000 | 0.434 | 0.992 | 0.907 | 0.884 | 0.929 |
 | full-state | 0.00 | 0.041 | -0.001 | 0.979 | 0.928 | 0.908 | 0.948 |
-| full-state | 0.10 | 0.040 | 0.113 | 0.930 | 0.970 | 0.949 | 0.990 |
-| full-state | 0.20 | 0.041 | 0.222 | 0.886 | 1.000 | 0.988 | 1.000 |
-| full-state | 0.30 | 0.041 | 0.310 | 0.840 | 1.000 | 1.000 | 1.000 |
+| full-state | 0.10 | 0.040 | 0.114 | 0.930 | 0.970 | 0.949 | 0.990 |
+| full-state | 0.20 | 0.041 | 0.223 | 0.886 | 1.000 | 0.988 | 1.000 |
+| full-state | 0.30 | 0.041 | 0.311 | 0.840 | 1.000 | 1.000 | 1.000 |
 | full-state | 0.60 | 0.043 | 0.436 | 0.719 | 1.000 | 1.000 | 1.000 |
 | target only | 0.00 | 0.000 | -0.001 | 1.003 | 0.902 | 0.880 | 0.924 |
-| target only | 0.10 | 0.000 | 0.111 | 1.003 | 0.902 | 0.880 | 0.924 |
+| target only | 0.10 | 0.000 | 0.112 | 1.003 | 0.902 | 0.880 | 0.924 |
 | target only | 0.20 | 0.000 | 0.217 | 1.003 | 0.902 | 0.880 | 0.924 |
-| target only | 0.30 | 0.000 | 0.306 | 1.003 | 0.902 | 0.880 | 0.924 |
-| target only | 0.60 | 0.000 | 0.428 | 1.003 | 0.902 | 0.880 | 0.924 |
+| target only | 0.30 | 0.000 | 0.307 | 1.003 | 0.902 | 0.880 | 0.924 |
+| target only | 0.60 | 0.000 | 0.427 | 1.003 | 0.902 | 0.880 | 0.924 |
 
 Fixed error shares (tau at the judges' 0.897; 'above' = tau 1):
 
@@ -78,17 +78,17 @@ Fixed error shares (tau at the judges' 0.897; 'above' = tau 1):
 | full-state | 0.020 | 0.934 | 0.947 | 0.962 | 0.976 | 0.991 | 1 (above) | 1 (above) | 1 (above) |
 | full-state | 0.040 | 0.928 | 0.950 | 0.970 | 0.990 | 1 (above) | 1 (above) | 1 (above) | 1 (above) |
 | full-state | 0.080 | 0.924 | 0.949 | 0.976 | 1 (above) | 1 (above) | 1 (above) | 1 (above) | 1 (above) |
-| full-state | 0.118 | 0.918 | 0.947 | 0.979 | 1 (above) | 1 (above) | 1 (above) | 1 (above) | 1 (above) |
+| full-state | 0.097 | 0.921 | 0.948 | 0.973 | 1 (above) | 1 (above) | 1 (above) | 1 (above) | 1 (above) |
 | soft full-state | 0.000 | 0.907 | 0.907 | 0.907 | 0.907 | 0.907 | 0.907 | 0.907 | 0.907 |
 | soft full-state | 0.020 | 0.904 | 0.915 | 0.922 | 0.932 | 0.940 | 0.955 | 0.977 | 0.995 |
 | soft full-state | 0.040 | 0.905 | 0.917 | 0.932 | 0.946 | 0.962 | 0.990 | 1 (above) | 1 (above) |
 | soft full-state | 0.080 | 0.903 | 0.922 | 0.946 | 0.968 | 0.990 | 1 (above) | 1 (above) | 1 (above) |
-| soft full-state | 0.118 | 0.901 | 0.927 | 0.951 | 0.979 | 1 (above) | 1 (above) | 1 (above) | 1 (above) |
+| soft full-state | 0.097 | 0.903 | 0.927 | 0.949 | 0.974 | 0.998 | 1 (above) | 1 (above) | 1 (above) |
 | target only | 0.000 | 0.902 | 0.902 | 0.902 | 0.902 | 0.902 | 0.902 | 0.902 | 0.902 |
 | target only | 0.020 | 0.904 | 0.907 | 0.911 | 0.914 | 0.920 | 0.927 | 0.937 | 0.943 |
 | target only | 0.040 | 0.903 | 0.911 | 0.918 | 0.925 | 0.933 | 0.947 | 0.966 | 0.982 |
 | target only | 0.080 | 0.903 | 0.916 | 0.929 | 0.941 | 0.952 | 0.979 | 1 (above) | 1 (above) |
-| target only | 0.118 | 0.904 | 0.919 | 0.936 | 0.953 | 0.971 | 1 (above) | 1 (above) | 1 (above) |
+| target only | 0.097 | 0.904 | 0.918 | 0.931 | 0.947 | 0.961 | 0.992 | 1 (above) | 1 (above) |
 
 ## Notes
 
