@@ -52,9 +52,18 @@ the size of the union) is at least 0.5. Each analysis move then falls in exactly
 system or object area, often a side condition that mentions no area-bearing definition); and \emph{no visible
 change} (same vocabulary, same objects). All intervals are 95\% bootstrap intervals over proofs (2{,}000 resamples).
 
+% DRAFT (Dec 14 r13): denominator explained: here a move joins two consecutive tactics that both carry a consensus
+% label (72,128 moves, 5,729 switches), whereas the main text joins consecutive labelled steps across unlabelled ones
+% (9,069 switches, 0.109 per move); a move that skips a disagreement step is more often a switch.
 \paragraph{How many switches are between analysis areas.}
-The pilot sample has 24{,}441 analysis moves in 2{,}852 proofs, with 2{,}507 switches. These are 43.8\% of all
-5{,}729 consensus switches, so the question concerns a large part of the switches the main text counts.
+In this subsection a \emph{move} joins two consecutive tactics that both carry a consensus label, because the
+goals of both must be compared; the main text instead joins consecutive labelled steps across steps the judges
+disagree on. There are 72{,}128 such moves with 5{,}729 switches, a pooled rate of 7.94\% per move, against
+9{,}069 switches and 0.109 per move when moves skip unlabelled steps; the difference is the moves that skip a step
+without a consensus label, which are more often switches because disagreements sit at switches
+(Appendix~\ref{app:coherence-robustness}).
+The pilot sample has 24{,}441 analysis moves in 2{,}852 proofs, with 2{,}507 switches. These are 43.8\% of the
+5{,}729 switches between consecutive tactics, so the question concerns a large part of the switches.
 
 \paragraph{What changes in the goal.}
 The vocabulary of the target changes at 39.5\% [37.1, 41.8] of analysis switches and at 16.1\% [15.4, 16.8] of
@@ -110,7 +119,10 @@ moving to ``new goal''.
 To see whether notation-only switches carry the within-proof matched ratio of the main text, we turn each of them
 into a stay: the second step takes the label of the first, and the label is carried forward while the following
 moves are also notation only. This changes 258 moves and lowers the consensus switch rate per move from 7.94\% to
-7.71\%. The matched ratio goes from 0.897 [0.873, 0.923] to 0.880 [0.858, 0.904]. Carrying any switches forward
+7.71\%.
+% DRAFT (Dec 14 r13): resample count stated (this module's ratios use 1,000 resamples, hence [0.873, 0.923]).
+The matched ratio goes from 0.897 [0.873, 0.923] to 0.880 [0.858, 0.904] (1{,}000 bootstrap resamples here, so the
+interval differs slightly from the main text's). Carrying any switches forward
 lowers the ratio, because it removes adjacent switches; carrying 258 analysis switches drawn at random gives 0.874
 on average (0.869 to 0.881 over 20 draws), so the notation-only switches are not special in this respect.
 Carrying forward every analysis switch that is not a change of subject (1{,}896 moves) gives 0.801

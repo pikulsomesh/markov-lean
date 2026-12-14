@@ -11,11 +11,13 @@ every judge, the two Claude judges included, on those same 176 problems.
 % (appendix gold-by-source); results/gold_by_source/same_set.csv. Wording for the author.
 On the 171 of them that keep one known class, exact
 accuracy is 86.0\% [80.0, 90.4] for GLM, 85.4\% [79.3, 89.9] for Haiku
-and for Step, 84.2\% [78.0, 88.9] for Sonnet, 80.7\% [74.1, 85.9] for Nemotron
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+and for StepFun, 84.2\% [78.0, 88.9] for Sonnet, 80.7\% [74.1, 85.9] for Nemotron
 and 75.4\% [68.5, 81.3] for MiniMax (95\% Wilson score intervals for a proportion). A Mistral judge
 labelled 158 of the 171 problems, 90.5\% of them correctly, before its run
 stopped; it has no agreement measure and its labels are not used. On the 158 problems
-that every judge labelled, GLM and Mistral reach 90.5\%, Step 89.2\%, Sonnet
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+that every judge labelled, GLM and Mistral reach 90.5\%, StepFun 89.2\%, Sonnet
 88.6\%, Haiku 88.0\%, Nemotron 83.5\% and MiniMax 79.1\%, so the ordering of
 the first five changes with the problem set.
 % DRAFT: Claude gold accuracy is on the strict gold problems, as in the main text.
@@ -25,7 +27,8 @@ and \resGoldAccSonnet\%; that is a different problem set, and those figures
 are not comparable with the ones above. We use an other-family judge's labels
 when its accuracy on the 176 problems is within 5 points of the better Claude
 judge and its step-level $\kappa$ with the Claude consensus is at least 0.60.
-Nemotron, GLM and Step meet both; MiniMax is 9.9 points below Haiku. The
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+Nemotron, GLM and StepFun meet both; MiniMax is 9.9 points below Haiku. The
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result (171-problem intervals).
 intervals are about 11 points wide, so the accuracies of the first four
 judges cannot be told apart. GLM's run on the
@@ -67,9 +70,11 @@ and 0.94 [0.88, 0.99] (Euler), against 1.02 for premise areas on all LeanDojo
 proofs, so on this measure the AI-written proofs are, if anything, more
 ordered than Mathlib's.
 
-The Riemann hypothesis project (RH) has a raw Step~5 judge ratio of
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+The Riemann hypothesis project (RH) has a raw StepFun judge ratio of
 \resPJStepRH. A bootstrap over its proofs gives no interval at the project
-level, since it is one project. The Step~5 judge labelled only part of the
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+level, since it is one project. The StepFun judge labelled only part of the
 2{,}319 sampled proofs, and \resPJStepRHProofs{} of them enter the analysis.
 The requests it did not answer timed out or ran past the output limit, which
 may favour the longer proofs, and a length adjustment cannot recover proofs
@@ -89,7 +94,8 @@ coherent than reported, not less.
   shuffle expectation, the rate if the proof's own labels were in random
   order) after reweighting each project's proofs
   to a common mix of labelled lengths: AI $-$ human under each judge, and
-  RH $-$ human and RH $-$ AI under the Step~5 judge, the only judge that
+  % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+  RH $-$ human and RH $-$ AI under the StepFun judge, the only judge that
   labelled RH. Positive means fewer runs. Lines are 95\% bootstrap intervals
   over proofs within projects, which understate the uncertainty about
   authorship with two AI-written projects; dashed line at 0.}
