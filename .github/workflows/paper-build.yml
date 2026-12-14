@@ -55,6 +55,29 @@ jobs:
           rm -f paper/main.pdf   # force a fresh build; the committed PDF is not touched in git
           make -C paper
 
+      # A fresh clone has no paper/figures/results_macros.tex: the numbers come from the committed
+      # paper/snapshot/ (scripts/paper_snapshot.sh). Count what still prints as a placeholder.
+      - name: Red dashes and synthetic previews
+        env:
+          STRICT: ${{ github.event_name == 'workflow_dispatch' && inputs.strict }}
+        run: |
+          dashes=$(grep -c 'paper placeholder: red dash' paper/main.log || true)
+          previews=$(pdftotext paper/main.pdf - | grep -c 'synthetic preview, not a result' || true)
+          {
+            echo "### Placeholders in the fresh build"
+            echo
+            echo "- red dashes (\`\\tbd\` uses, counted in main.log): ${dashes}"
+            echo "- synthetic preview figures or tables: ${previews}"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "red dashes: ${dashes}; synthetic previews: ${previews}"
+          if [ "${dashes}" != 0 ] || [ "${previews}" != 0 ]; then
+            if [ "$STRICT" = "true" ]; then
+              echo "::error::the fresh build prints placeholders; refresh paper/snapshot/ (scripts/paper_snapshot.sh)"
+              exit 1
+            fi
+            echo "::warning::the fresh build prints ${dashes} red dashes and ${previews} synthetic previews"
+          fi
+
       - name: Submission check
         env:
           STRICT: ${{ github.event_name == 'workflow_dispatch' && inputs.strict }}

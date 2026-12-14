@@ -4,28 +4,32 @@
 \providecommand{\T}{}\renewcommand{\T}{\mathbf{T}}
 \newcommand{\msc}[1]{\textsc{msc}~#1}
 \newcommand{\state}{s}
-% Include a figure from figures/ if it has been rendered; else a synthetic
+% Include a figure from figures/ if it has been rendered; else the frozen copy in snapshot/
+% (scripts/paper_snapshot.sh, what a fresh clone builds from); else a synthetic
 % preview from figures/preview/ (scripts/preview_figures.py) with a red note;
 % else a labelled box.
 \newcommand{\maybefigure}[2]{%
   \IfFileExists{figures/#1.pdf}%
     {\includegraphics[width=#2]{figures/#1.pdf}}%
-    {\IfFileExists{figures/preview/#1.pdf}%
+    {\IfFileExists{snapshot/#1.pdf}{\includegraphics[width=#2]{snapshot/#1.pdf}}{%
+    \IfFileExists{figures/preview/#1.pdf}%
       {\begin{minipage}[b]{#2}\centering
         \includegraphics[width=\linewidth]{figures/preview/#1.pdf}\\[-1pt]
         {\tiny\textcolor{red}{synthetic preview, not a result}}\end{minipage}}%
-      {\fbox{\parbox[c][0.45\linewidth][c]{#2}{\centering\scriptsize\texttt{\detokenize{#1}}\\not rendered yet}}}}}
-% Placeholder for a number that waits on a run.
-\newcommand{\tbd}{\textcolor{red}{\textnormal{--}}}
-% Input a generated table fragment from figures/ if it exists; else its
-% synthetic preview from figures/preview/ with a red note; else a labelled box.
+      {\fbox{\parbox[c][0.45\linewidth][c]{#2}{\centering\scriptsize\texttt{\detokenize{#1}}\\not rendered yet}}}}}}
+% Placeholder for a number that waits on a run. It also writes a line to main.log, so a build can
+% count its red dashes (grep -c 'paper placeholder: red dash' main.log; the paper-build workflow does).
+\newcommand{\tbd}{\textcolor{red}{\textnormal{--}}\typeout{paper placeholder: red dash}}
+% Input a generated table fragment from figures/ if it exists; else its frozen copy in snapshot/;
+% else its synthetic preview from figures/preview/ with a red note; else a labelled box.
 \newcommand{\maybetable}[1]{%
   \IfFileExists{figures/#1.tex}%
     {\input{figures/#1.tex}}%
-    {\IfFileExists{figures/preview/#1.tex}%
+    {\IfFileExists{snapshot/#1.tex}{\input{snapshot/#1.tex}}{%
+    \IfFileExists{figures/preview/#1.tex}%
       {\input{figures/preview/#1.tex}\par\vspace{1pt}%
         {\tiny\textcolor{red}{synthetic preview, not a result}}}%
-      {\fbox{\scriptsize\texttt{\detokenize{#1}} not rendered yet}}}}
+      {\fbox{\scriptsize\texttt{\detokenize{#1}} not rendered yet}}}}}
 % A column-width (3.25 in) figure drawn on its own, with a bold sans panel letter at its top-left corner,
 % for two such figures set side by side as panels A and B of one float.
 \newcommand{\lettered}[2]{\begin{minipage}[t]{3.25in}\vspace{0pt}%

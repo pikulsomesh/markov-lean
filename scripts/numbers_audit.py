@@ -7,9 +7,10 @@
 
 Numbers that reach the PDF through ``results.tex`` macros (``\\resMacroNMI`` and
 so on) are written by ``markov-lean paper`` and are not listed. Everything else
-typed as digits in ``paper/sections/*.tex`` (comments, labels, references,
-citations, file names in ``\\texttt``, figure widths and display equations
-dropped) is listed with ``file:line`` and the words around it.
+typed as digits in ``paper/sections/*.tex`` and ``paper/appendix_drafts/*.tex``
+(both print: ``sections/appendix.tex`` inputs the drafts; comments, labels,
+references, citations, file names in ``\\texttt``, figure widths and display
+equations dropped) is listed with ``file:line`` and the words around it.
 
 Each decimal and percentage is then looked up in the result files (``.json``,
 ``.jsonl``, ``.csv``, ``.md``, ``.tex``, ``.txt``, ``.yaml``) under every
@@ -428,7 +429,7 @@ def report(numbers: list[Number], idx: Index, roots: list[Path], sections: list[
         "from that file, not that it did; NOT FOUND means no file under the results folders holds a value "
         "that rounds to it.",
         "",
-        f"- sections scanned: {len(sections)} (`paper/sections/*.tex`); numbers via `results.tex` macros are not listed",
+        f"- files scanned: {len(sections)} (`paper/sections/*.tex`, `paper/appendix_drafts/*.tex`); numbers via `results.tex` macros are not listed",
         f"- results folders: {', '.join(f'`{r}`' + ('' if r.exists() else ' (missing)') for r in roots)}; plus `configs/`",
         f"- source files indexed: {len(idx.files)}; skipped as too large (per-proof tables): {len(idx.skipped)}",
         f"- literal numbers: {len(numbers)}; looked up: {len(checked)}; "
@@ -499,7 +500,7 @@ def report(numbers: list[Number], idx: Index, roots: list[Path], sections: list[
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--paper", default=str(ROOT / "paper"), help="paper folder (reads sections/*.tex)")
+    ap.add_argument("--paper", default=str(ROOT / "paper"), help="paper folder (reads sections/*.tex and appendix_drafts/*.tex)")
     ap.add_argument("--results", action="append", help="a results folder to search (repeatable; default: "
                     "results/ and /mnt/project-files/results/)")
     ap.add_argument("--configs", default=str(ROOT / "configs"), help="settings folder, searched as 'config'")
@@ -509,7 +510,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     paper = Path(args.paper)
-    sections = sorted((paper / "sections").glob("*.tex"))
+    sections = sorted((paper / "sections").glob("*.tex")) + sorted((paper / "appendix_drafts").glob("*.tex"))
     if not sections:
         print(f"no .tex files in {paper / 'sections'}", file=sys.stderr)
         return 2

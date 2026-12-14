@@ -48,6 +48,7 @@ make
 | `sections/*.tex` | one file per section: abstract, intro, related, method, experiments, search, discussion, appendix, statements |
 | `refs.bib` | references, each checked against a primary source (see the comment above each entry) |
 | `figures/` | rendered figure PDFs (written by the analysis, not by hand) |
+| `snapshot/` | the numbers (`results_macros.tex`), table bodies and model figures that `markov-lean paper` generates, frozen by `scripts/paper_snapshot.sh` so a fresh clone builds the real numbers; used only when `figures/` has no generated file |
 | `figures/preview/` | the same figures drawn from made-up numbers by `scripts/preview_figures.py`, for judging layout only |
 
 ## Figures

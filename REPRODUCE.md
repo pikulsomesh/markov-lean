@@ -98,7 +98,13 @@ conditions need the Markov model: copy `results/pilot3/msm/` to the instance fir
 The `paper` stage runs `markov-lean paper --results results --paper paper`, which builds every
 figure, table and headline number whose inputs exist into `paper/figures/` (where `\maybefigure`,
 `\maybetable` and `results_macros.tex` pick them up in place of the synthetic previews) and lists
-the rest as previews. `scripts/paper_assets.py` (`make paper-assets`) is the older builder: it
+the rest as previews. In a fresh clone, which has none of those result folders, the same macros,
+tables and model figures come from `paper/snapshot/`, a committed copy that
+`scripts/paper_snapshot.sh` writes from branch `mac-results` plus the two inputs that are not in
+the repo (the full LeanDojo fit and the premise switch run; the script's header says how to point
+at them). `make -C paper` in a fresh clone therefore prints the paper's numbers, not red dashes;
+`FULL_RUN=... PREMISE_RUN=... bash scripts/paper_snapshot.sh --check` confirms the copy still
+matches its inputs. `scripts/paper_assets.py` (`make paper-assets`) is the older builder: it
 writes the table bodies below to `paper/tables/`, which `main.tex` does not read.
 
 | asset in the paper | file | made from | stage |
