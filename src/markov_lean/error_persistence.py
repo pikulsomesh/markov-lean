@@ -15,7 +15,8 @@ proof:
 * ``expert``: the consensus against the expert (the truth for this purpose; the expert sees one goal at a time),
   on the 76 adjacent and 74 far pairs of the expert sample, design-weighted;
 * ``one_goal``: the Step judge reading whole proofs (batched) against the same judge shown one goal per call, with
-  the theorem statement; ``one_goal_bare``: the same with the theorem name and statement hidden (partial run);
+  the theorem statement; ``one_goal_bare``: the same with the theorem name and statement hidden (final labels of
+  branch ``one-goal-bare-labels`` at ``dd68b38``);
 * ``haiku_sonnet``: Haiku against Sonnet on the pilot (the paper's disagreement runs);
 * ``retest_haiku``, ``retest_sonnet``: the production run against a fresh in-order run of the same judge on 300
   proofs (test-retest);
@@ -48,6 +49,9 @@ rates as sensitivities.
 Outputs in ``--out``: ``REPORT.md``, ``summary.json``, ``measures.csv`` (one row per comparison),
 ``lags.csv`` (carry-over by lag), ``sim_grid.csv.gz`` (one row per replicate and gamma), ``sim_cells.csv``,
 ``inversion.csv``, ``run.log``, ``error_persistence.{pdf,png}`` (and ``--figures/fig_error_persistence.pdf``).
+
+**Part 3** (``markov_lean.no_order_null``, run after this module): the distribution of ``rho_wp`` with no order
+effect and label errors at measured rates, added to ``summary.json`` and ``REPORT.md``.
 """
 from __future__ import annotations
 
@@ -507,6 +511,9 @@ def markdown(S: dict) -> str:
             ("1 (above)" if n == "above" else "beyond grid" if n == "beyond" else _f(t))
             for t, n in zip(d.tau, d.note)) + " |")
     L += ["", "## Notes", ""] + [f"- {n}" for n in S["notes"]]
+    if S.get("no_order_null"):
+        from .no_order_null import markdown_part3
+        L += markdown_part3(S["no_order_null"])
     return "\n".join(L) + "\n"
 
 
@@ -731,8 +738,8 @@ def run(labels=DEFAULT_LABELS, steps=DEFAULT_STEPS, extra=DEFAULT_EXTRA, expert=
         "them are what reading the whole proof changes.",
         "The excess subtracts carry-over at lags 3-10 of the same proof and similarity cell, as rho_wp does; errors "
         "that hold across a whole proof (a wrong home area) carry over at every lag and leave rho_wp unchanged.",
-        "The one-goal names-hidden run was still running when these numbers were made (partial labels, see the "
-        "README of data/repro/error_persistence).",
+        "The one-goal names-hidden labels are the final labels of that run, which is complete: 15,967 one-goal "
+        "requests answered and 2 ended at the token limit (see the README of data/repro/error_persistence).",
         "In the simulation the error runs are laid over the order chain, and tau is the ratio of matched adjacent "
         "switches with and without the order effect under the same errors (common random numbers), so it measures "
         "the order effect alone.",
