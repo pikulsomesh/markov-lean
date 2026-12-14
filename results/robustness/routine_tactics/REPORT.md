@@ -1,6 +1,6 @@
 # Headline ratio and proof-level prevalence without routine tactics or the 03 / 06 / 68 areas
 
-Inputs: `data/repro/pilot_steps.parquet`, `data/repro/pilot_judge_labels.parquet`; NVIDIA-hosted Step label sets: Step batched, sample A, Step one goal, sample A, Step batched, sample B, Step one goal names hidden, sample B (partial). 128,559 steps of 8,423 pilot proofs. Pairs up to 10 labelled positions apart; adjacent = lag 1, far = lag 3-10. 2000 proof bootstrap resamples, seed 0. Step label branches: one-goal-labels 165b6b50ca8c6fe45b9a3604f95e486f0e835f55, one-goal-bare-labels 4eab6635f0179b64b7269dc26085651c7e3699f9 (names-hidden run still in progress).
+Inputs: `data/repro/pilot_steps.parquet`, `data/repro/pilot_judge_labels.parquet`; NVIDIA-hosted Step label sets: Step batched, sample A, Step one goal, sample A, Step batched, sample B, Step one goal names hidden, sample B. 128,559 steps of 8,423 pilot proofs. Pairs up to 10 labelled positions apart; adjacent = lag 1, far = lag 3-10. 2000 proof bootstrap resamples, seed 0. Step label branches: one-goal-labels 165b6b50ca8c6fe45b9a3604f95e486f0e835f55, one-goal-bare-labels dd68b38866ed4e6ef9820f4394ca0609620ad9e2 (complete names-hidden run).
 
 ## Rules
 
@@ -76,25 +76,25 @@ rho_wp: within-proof matched ratio, all three similarity measures (Pairs.cells('
 
 | variant | labelled steps (removed) | proofs 2+ (removed) | adjacent matched (coverage) | rho_wp [95% CI] | / all steps [95% CI] | proofs with a switch [95% CI] | adjacent switch rate [95% CI] |
 |---|---|---|---|---|---|---|---|
-| all steps | 10,790 | 686 | 4,967 (49%) | **0.876** [0.808, 0.942] | n/a n/a | 0.299 [0.265, 0.332] | 0.063 [0.054, 0.073] |
-| no routine | 8,969 (-1,821, 16.9%) | 686 | 3,636 (44%) | **0.817** [0.748, 0.891] | 0.933 [0.865, 1.002] | 0.274 [0.241, 0.308] | 0.062 [0.052, 0.072] |
-| no arithmetic closers | 10,549 (-241, 2.2%) | 686 | 4,776 (48%) | **0.885** [0.812, 0.956] | 1.010 [0.977, 1.045] | 0.290 [0.257, 0.325] | 0.062 [0.053, 0.071] |
-| no closing steps | 7,618 (-3,172, 29.4%) | 685 (-1) | 2,634 (38%) | **0.802** [0.718, 0.892] | 0.916 [0.828, 1.007] | 0.228 [0.199, 0.257] | 0.054 [0.045, 0.064] |
-| no 03/06/68 | 10,418 (-370, 3.4%) | 666 (-20) | 4,741 (49%) | **0.857** [0.775, 0.952] | 0.979 [0.932, 1.024] | 0.260 [0.227, 0.293] | 0.052 [0.044, 0.061] |
-| no routine, no 03/06/68 | 8,677 (-2,112, 19.6%) | 666 (-20) | 3,502 (44%) | **0.805** [0.728, 0.892] | 0.919 [0.843, 0.998] | 0.243 [0.212, 0.276] | 0.052 [0.043, 0.061] |
-| pairs: no routine end | 10,790 (1,821 routine kept in place) | 686 | 3,092 (43%) | **0.872** [0.781, 0.966] | 0.996 [0.923, 1.061] | 0.242 [0.210, 0.276] | 0.056 [0.047, 0.067] |
+| all steps | 15,260 | 982 | 6,999 (49%) | **0.871** [0.818, 0.926] | n/a n/a | 0.285 [0.257, 0.314] | 0.064 [0.056, 0.072] |
+| no routine | 12,587 (-2,673, 17.5%) | 982 | 5,043 (43%) | **0.869** [0.804, 0.941] | 0.997 [0.934, 1.057] | 0.259 [0.231, 0.286] | 0.063 [0.054, 0.071] |
+| no arithmetic closers | 14,877 (-383, 2.5%) | 982 | 6,711 (48%) | **0.875** [0.817, 0.934] | 1.005 [0.980, 1.030] | 0.275 [0.246, 0.303] | 0.063 [0.054, 0.071] |
+| no closing steps | 10,787 (-4,473, 29.3%) | 981 (-1) | 3,742 (38%) | **0.831** [0.755, 0.920] | 0.954 [0.871, 1.049] | 0.216 [0.191, 0.242] | 0.055 [0.047, 0.063] |
+| no 03/06/68 | 14,666 (-592, 3.9%) | 957 (-25) | 6,684 (49%) | **0.861** [0.797, 0.933] | 0.989 [0.947, 1.033] | 0.236 [0.209, 0.263] | 0.050 [0.043, 0.058] |
+| no routine, no 03/06/68 | 12,131 (-3,128, 20.5%) | 957 (-25) | 4,830 (43%) | **0.856** [0.778, 0.939] | 0.983 [0.904, 1.062] | 0.217 [0.190, 0.243] | 0.049 [0.042, 0.057] |
+| pairs: no routine end | 15,260 (2,673 routine kept in place) | 982 | 4,239 (42%) | **0.858** [0.782, 0.933] | 0.985 [0.920, 1.044] | 0.232 [0.206, 0.259] | 0.056 [0.048, 0.065] |
 
-## Step one goal names hidden, sample B (partial)
+## Step one goal names hidden, sample B
 
 | variant | labelled steps (removed) | proofs 2+ (removed) | adjacent matched (coverage) | rho_wp [95% CI] | / all steps [95% CI] | proofs with a switch [95% CI] | adjacent switch rate [95% CI] |
 |---|---|---|---|---|---|---|---|
-| all steps | 11,695 | 717 | 5,449 (50%) | **0.988** [0.935, 1.044] | n/a n/a | 0.533 [0.498, 0.569] | 0.162 [0.147, 0.177] |
-| no routine | 9,707 (-1,988, 17.0%) | 717 | 4,023 (45%) | **0.936** [0.880, 0.996] | 0.948 [0.902, 0.993] | 0.481 [0.446, 0.517] | 0.151 [0.135, 0.167] |
-| no arithmetic closers | 11,424 (-271, 2.3%) | 717 | 5,230 (49%) | **0.989** [0.932, 1.049] | 1.001 [0.980, 1.023] | 0.515 [0.480, 0.551] | 0.156 [0.141, 0.171] |
-| no closing steps | 8,288 (-3,407, 29.1%) | 716 (-1) | 2,960 (39%) | **0.944** [0.869, 1.020] | 0.955 [0.888, 1.028] | 0.392 [0.356, 0.430] | 0.134 [0.119, 0.150] |
-| no 03/06/68 | 11,218 (-476, 4.1%) | 705 (-12) | 5,168 (49%) | **0.951** [0.885, 1.014] | 0.962 [0.928, 0.995] | 0.445 [0.409, 0.482] | 0.130 [0.116, 0.145] |
-| no routine, no 03/06/68 | 9,348 (-2,345, 20.1%) | 703 (-14) | 3,852 (45%) | **0.890** [0.827, 0.956] | 0.900 [0.844, 0.955] | 0.407 [0.371, 0.442] | 0.120 [0.106, 0.135] |
-| pairs: no routine end | 11,695 (1,988 routine kept in place) | 717 | 3,380 (43%) | **0.938** [0.867, 1.009] | 0.949 [0.901, 0.997] | 0.451 [0.417, 0.487] | 0.143 [0.128, 0.159] |
+| all steps | 15,967 | 1,000 | 7,390 (49%) | **0.997** [0.949, 1.047] | n/a n/a | 0.508 [0.478, 0.540] | 0.158 [0.145, 0.171] |
+| no routine | 13,178 (-2,789, 17.5%) | 1,000 | 5,366 (44%) | **0.961** [0.905, 1.017] | 0.963 [0.924, 1.004] | 0.457 [0.427, 0.490] | 0.146 [0.133, 0.160] |
+| no arithmetic closers | 15,567 (-400, 2.5%) | 1,000 | 7,107 (49%) | **0.994** [0.945, 1.047] | 0.997 [0.977, 1.018] | 0.487 [0.457, 0.519] | 0.150 [0.138, 0.164] |
+| no closing steps | 11,300 (-4,667, 29.2%) | 999 (-1) | 3,987 (39%) | **0.933** [0.869, 1.000] | 0.936 [0.880, 0.997] | 0.370 [0.341, 0.401] | 0.129 [0.116, 0.143] |
+| no 03/06/68 | 15,283 (-680, 4.3%) | 983 (-17) | 7,004 (49%) | **0.977** [0.922, 1.039] | 0.979 [0.946, 1.013] | 0.417 [0.386, 0.448] | 0.125 [0.113, 0.137] |
+| no routine, no 03/06/68 | 12,673 (-3,291, 20.6%) | 981 (-19) | 5,119 (44%) | **0.935** [0.874, 1.002] | 0.938 [0.886, 0.990] | 0.382 [0.353, 0.412] | 0.116 [0.104, 0.128] |
+| pairs: no routine end | 15,967 (2,789 routine kept in place) | 1,000 | 4,498 (43%) | **0.958** [0.891, 1.031] | 0.960 [0.914, 1.005] | 0.428 [0.398, 0.460] | 0.138 [0.125, 0.152] |
 
 ## Consensus against a one-goal labeller on the same steps
 
@@ -108,12 +108,12 @@ Steps labelled by both; a step leaves when either label is 03/06/68; same pairs 
 | Step one goal, sample A | no closing steps | 2,761 | 285 | 0.929 [0.828, 1.051] | 0.982 [0.825, 1.152] | **0.946** [0.794, 1.147] |
 | Step one goal, sample A | no 03/06/68 | 3,693 | 285 | 0.831 [0.732, 0.947] | 0.924 [0.796, 1.060] | **0.899** [0.757, 1.066] |
 | Step one goal, sample A | no routine, no 03/06/68 | 3,077 | 281 | 0.876 [0.754, 1.015] | 0.878 [0.730, 1.037] | **0.998** [0.845, 1.195] |
-| Step one goal names hidden, sample B (partial) | all steps | 8,818 | 687 | 0.860 [0.797, 0.922] | 1.000 [0.929, 1.075] | **0.860** [0.788, 0.937] |
-| Step one goal names hidden, sample B (partial) | no routine | 7,388 | 677 | 0.885 [0.811, 0.965] | 0.957 [0.878, 1.047] | **0.925** [0.844, 1.018] |
-| Step one goal names hidden, sample B (partial) | no arithmetic closers | 8,621 | 686 | 0.862 [0.795, 0.934] | 0.982 [0.904, 1.062] | **0.878** [0.805, 0.959] |
-| Step one goal names hidden, sample B (partial) | no closing steps | 6,222 | 668 | 0.930 [0.853, 1.019] | 0.932 [0.834, 1.038] | **0.999** [0.900, 1.116] |
-| Step one goal names hidden, sample B (partial) | no 03/06/68 | 8,405 | 669 | 0.859 [0.791, 0.936] | 0.985 [0.899, 1.082] | **0.872** [0.787, 0.966] |
-| Step one goal names hidden, sample B (partial) | no routine, no 03/06/68 | 7,082 | 662 | 0.872 [0.792, 0.959] | 0.906 [0.816, 1.004] | **0.963** [0.864, 1.080] |
+| Step one goal names hidden, sample B | all steps | 12,127 | 959 | 0.862 [0.805, 0.923] | 1.018 [0.956, 1.081] | **0.847** [0.787, 0.912] |
+| Step one goal names hidden, sample B | no routine | 10,102 | 947 | 0.877 [0.807, 0.950] | 0.986 [0.905, 1.064] | **0.890** [0.819, 0.972] |
+| Step one goal names hidden, sample B | no arithmetic closers | 11,845 | 957 | 0.860 [0.797, 0.925] | 1.009 [0.945, 1.081] | **0.852** [0.784, 0.924] |
+| Step one goal names hidden, sample B | no closing steps | 8,576 | 932 | 0.910 [0.846, 0.984] | 0.946 [0.862, 1.037] | **0.963** [0.872, 1.065] |
+| Step one goal names hidden, sample B | no 03/06/68 | 11,574 | 936 | 0.881 [0.815, 0.949] | 1.019 [0.935, 1.109] | **0.864** [0.789, 0.943] |
+| Step one goal names hidden, sample B | no routine, no 03/06/68 | 9,694 | 927 | 0.865 [0.790, 0.948] | 0.945 [0.860, 1.033] | **0.916** [0.832, 1.006] |
 
 ## Most common head tactics (all pilot steps)
 

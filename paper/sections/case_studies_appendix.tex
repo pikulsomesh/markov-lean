@@ -4,7 +4,8 @@
 
 % Written by `python -m markov_lean.walkthroughs export --tex DIR`; numbers come from the judges' labels.
 
-For each case study a fixed rule picks five proofs, listed in a table per case; we walk through one of them, the typical switching proof, step by step, with every judge's area label for each step and a short note on the mathematics at each switch. The walkthroughs of all five, with the same notes, are in the released walkthrough files. Table~\ref{tab:wt-stats} gives each case's switch rate under the judge used for its walkthroughs (Step, the only judge that labelled every project except PFR; for PFR, the steps where Claude Haiku and Claude Sonnet agree), and Table~\ref{tab:wt-judges} gives $\rho$ under every judge.
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+For each case study a fixed rule picks five proofs, listed in a table per case; we walk through one of them, the typical switching proof, step by step, with every judge's area label for each step and a short note on the mathematics at each switch. The walkthroughs of all five, with the same notes, are in the released walkthrough files. Table~\ref{tab:wt-stats} gives each case's switch rate under the judge used for its walkthroughs (StepFun, the only judge that labelled every project except PFR; for PFR, the steps where Claude Haiku and Claude Sonnet agree), and Table~\ref{tab:wt-judges} gives $\rho$ under every judge.
 
 Proofs are chosen by a fixed rule on the case's main judge's labels, never by hand. A proof's length is its number of labelled steps and its switch rate is switches per move between consecutive labelled steps. The pool is the proofs of 4 to 60 labelled steps (and at most 100 steps in all) that every judge covering the case labelled, falling back to two judges, then one, when fewer than 30 qualify. From it we take, in order: the proof of 6 to 20 labelled steps whose switch rate is nearest the case's median (typical); the same among proofs with at least one switch, against the median of switching proofs (typical switching); the least-switching, then longest, proof of at least max(12, the pool's 90th percentile) labelled steps (long, coherent); the proof of 10 to 40 labelled steps with the highest switch rate (frequent switcher); and the proof of 8 to 40 labelled steps with the most immediate returns, a switch from area A to B followed at once by B back to A (back and forth). Each proof is used once and remaining ties go to the smallest SHA-1 hash of the proof's name.
 
@@ -19,12 +20,13 @@ Proofs are chosen by a fixed rule on the case's main judge's labels, never by ha
 \toprule
 Case & Written & Judge & Proofs & Switch & Shuffle & $\rho$ [95\% CI] & Returns & Shuffled \\
 \midrule
-Riemann hypothesis & mixed & Step & 1,636 & 0.128 & 0.151 & 0.85 [0.82, 0.88] & 0.25 & 0.38 \\
-Navier--Stokes & AI-written & Step & 1,978 & 0.126 & 0.168 & 0.75 [0.73, 0.77] & 0.16 & 0.36 \\
-Euler & AI-written & Step & 804 & 0.122 & 0.159 & 0.77 [0.73, 0.81] & 0.14 & 0.37 \\
-Sphere packing & human-written & Step & 209 & 0.135 & 0.183 & 0.74 [0.67, 0.80] & 0.16 & 0.38 \\
-PNT+ & human-written & Step & 527 & 0.115 & 0.162 & 0.71 [0.66, 0.76] & 0.21 & 0.38 \\
-Carleson & human-written & Step & 666 & 0.095 & 0.142 & 0.67 [0.62, 0.71] & 0.21 & 0.41 \\
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+Riemann hypothesis & mixed & StepFun & 1,636 & 0.128 & 0.151 & 0.85 [0.82, 0.88] & 0.25 & 0.38 \\
+Navier--Stokes & AI-written & StepFun & 1,978 & 0.126 & 0.168 & 0.75 [0.73, 0.77] & 0.16 & 0.36 \\
+Euler & AI-written & StepFun & 804 & 0.122 & 0.159 & 0.77 [0.73, 0.81] & 0.14 & 0.37 \\
+Sphere packing & human-written & StepFun & 209 & 0.135 & 0.183 & 0.74 [0.67, 0.80] & 0.16 & 0.38 \\
+PNT+ & human-written & StepFun & 527 & 0.115 & 0.162 & 0.71 [0.66, 0.76] & 0.21 & 0.38 \\
+Carleson & human-written & StepFun & 666 & 0.095 & 0.142 & 0.67 [0.62, 0.71] & 0.21 & 0.41 \\
 PFR & human-written & Claude & 636 & 0.242 & 0.352 & 0.69 [0.66, 0.72] & 0.21 & 0.34 \\
 \bottomrule
 \end{tabular}
@@ -37,7 +39,8 @@ PFR & human-written & Claude & 636 & 0.242 & 0.352 & 0.69 [0.66, 0.72] & 0.21 & 
 \label{tab:wt-judges}
 \begin{tabular}{l c c c c c c }
 \toprule
-Case & Step & Nem. & GLM & Haiku & Sonnet & Claude \\
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+Case & StepFun & Nem. & GLM & Haiku & Sonnet & Claude \\
 \midrule
 Riemann hypothesis & 0.85 [0.82, 0.88] & -- & -- & -- & -- & -- \\
 Navier--Stokes & 0.75 [0.73, 0.77] & 0.83 [0.81, 0.85] & 0.80 [0.75, 0.85] & 0.79 [0.77, 0.81] & 0.83 [0.81, 0.85] & 0.80 [0.77, 0.83] \\
@@ -54,11 +57,13 @@ PFR & -- & -- & -- & 0.70 [0.68, 0.72] & 0.71 [0.68, 0.73] & 0.69 [0.66, 0.72] \
 
 \label{app:wt:rh}
 
-The Riemann hypothesis and GRH for Dirichlet L-functions (mixed; \texttt{leanprover-\allowbreak{}community/\allowbreak{}riemann-\allowbreak{}hypothesis}). With Step as the judge, the 1,636 labelled proofs switch area at 0.128 per move against 0.151 when each proof's own labels are shuffled, a raw ratio $\rho$ of 0.85 [0.82, 0.88] (95\% bootstrap interval over proofs). The median proof has 5 labelled steps and 27\% of proofs switch at least once. The most frequent pairs of areas at a switch are 11$\leftrightarrow$15 (18\%), 11$\leftrightarrow$13 (8\%), 11$\leftrightarrow$20 (6\%). Of the switches, 25\% go straight back to the area they left, against 38\% in shuffled proofs.
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+The Riemann hypothesis and GRH for Dirichlet L-functions (mixed; \texttt{leanprover-\allowbreak{}community/\allowbreak{}riemann-\allowbreak{}hypothesis}). With StepFun as the judge, the 1,636 labelled proofs switch area at 0.128 per move against 0.151 when each proof's own labels are shuffled, a raw ratio $\rho$ of 0.85 [0.82, 0.88] (95\% bootstrap interval over proofs). The median proof has 5 labelled steps and 27\% of proofs switch at least once. The most frequent pairs of areas at a switch are 11$\leftrightarrow$15 (18\%), 11$\leftrightarrow$13 (8\%), 11$\leftrightarrow$20 (6\%). Of the switches, 25\% go straight back to the area they left, against 38\% in shuffled proofs.
 
 This project formalizes the Riemann hypothesis and the generalized Riemann hypothesis for Dirichlet L-functions, with supporting libraries on CM fields, adeles, lattices and perfect rings. In the walkthroughs most labelled steps sit in number theory (11) or commutative algebra (13); the switches are short excursions into measure and integration (28), real functions (26) or linear algebra (15) when an analytic bound or dimension count is needed, plus several moves that follow the notation of \texttt{ring}, \texttt{field} or \texttt{simp} rather than a change of method.
 
-\paragraph{Typical switching: \texttt{tsum\_\allowbreak{}inv\_\allowbreak{}norm\_\allowbreak{}realCoord\_\allowbreak{}pow\_\allowbreak{}le}.} From \texttt{src/\allowbreak{}New/\allowbreak{}One\allowbreak{}Lift/\allowbreak{}Comparison\allowbreak{}Operator/\allowbreak{}Theta\allowbreak{}Kernel\allowbreak{}Estimates.\allowbreak{}lean}. The proof has 7 steps, 6 of them labelled; Step switches area 2 times (1 immediate return), a switch rate of 0.40 against a shuffled rate of 0.33.
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\paragraph{Typical switching: \texttt{tsum\_\allowbreak{}inv\_\allowbreak{}norm\_\allowbreak{}realCoord\_\allowbreak{}pow\_\allowbreak{}le}.} From \texttt{src/\allowbreak{}New/\allowbreak{}One\allowbreak{}Lift/\allowbreak{}Comparison\allowbreak{}Operator/\allowbreak{}Theta\allowbreak{}Kernel\allowbreak{}Estimates.\allowbreak{}lean}. The proof has 7 steps, 6 of them labelled; StepFun switches area 2 times (1 immediate return), a switch rate of 0.40 against a shuffled rate of 0.33.
 
 \begin{quote}\raggedright\scriptsize\ttfamily E \allowbreak{}:\allowbreak{} \allowbreak{}Type \allowbreak{}inst$^\dagger{}^4$ \allowbreak{}:\allowbreak{} \allowbreak{}Field \allowbreak{}E \allowbreak{}inst$^\dagger{}^3$ \allowbreak{}:\allowbreak{} \allowbreak{}CMType \allowbreak{}E \allowbreak{}inst$^\dagger{}^2$ \allowbreak{}:\allowbreak{} \allowbreak{}WeilData \allowbreak{}E \allowbreak{}$\iota$ \allowbreak{}:\allowbreak{} \allowbreak{}Type \allowbreak{}inst$^\dagger{}^1$ \allowbreak{}:\allowbreak{} \allowbreak{}Fintype \allowbreak{}$\iota$ \allowbreak{}inst$^\dagger$ \allowbreak{}:\allowbreak{} \allowbreak{}DecidableEq \allowbreak{}$\iota$ \allowbreak{}$\varepsilon$ \allowbreak{}:\allowbreak{} \allowbreak{}$\iota$ \allowbreak{}$\to$ \allowbreak{}$\mathbb{Z}{}^x$ \allowbreak{}V \allowbreak{}:\allowbreak{} \allowbreak{}Space \allowbreak{}E \allowbreak{}$\iota$ \allowbreak{}$\varepsilon$ \allowbreak{}c \allowbreak{}:\allowbreak{} \allowbreak{}E \allowbreak{}hc\_ne \allowbreak{}:\allowbreak{} \allowbreak{}c \allowbreak{}$\ne$ \allowbreak{}0 \allowbreak{}m \allowbreak{}:\allowbreak{} \allowbreak{}$\mathbb{R}$ \allowbreak{}hm\_pos \allowbreak{}:\allowbreak{} \allowbreak{}0 \allowbreak{}\textless{} \allowbreak{}m \allowbreak{}hm \allowbreak{}:\allowbreak{} \allowbreak{}$\forall$ \allowbreak{}(\allowbreak{}w \allowbreak{}:\allowbreak{} \allowbreak{}InfinitePlace \allowbreak{}E),\allowbreak{} \allowbreak{}m \allowbreak{}* \allowbreak{}$\|$(\allowbreak{}$\Phi$ \allowbreak{}w) \allowbreak{}c$\|$ \allowbreak{}$\le$ \allowbreak{}$\surd$(\allowbreak{}2 \allowbreak{}* \allowbreak{}Real.pi \allowbreak{}* \allowbreak{}(\allowbreak{}(\allowbreak{}$\Phi$ \allowbreak{}w) \allowbreak{}j).im) \allowbreak{}* \allowbreak{}V.firstMinimum \allowbreak{}q \allowbreak{}:\allowbreak{} \allowbreak{}$\mathbb{N}$ \allowbreak{}hq \allowbreak{}:\allowbreak{} \allowbreak{}Fintype.card \allowbreak{}(\allowbreak{}InfinitePlace \allowbreak{}E \allowbreak{}$\times$ \allowbreak{}$\iota$) \allowbreak{}\textless{} \allowbreak{}q \allowbreak{}$\vdash$ \allowbreak{}(\allowbreak{}$\forall$ \allowbreak{}(\allowbreak{}y \allowbreak{}:\allowbreak{} \allowbreak{}$\uparrow$\{y \allowbreak{}\textbar{} \allowbreak{}c \allowbreak{}$\bullet$ \allowbreak{}y \allowbreak{}$\in$ \allowbreak{}V.baseLattice \allowbreak{}$\wedge$ \allowbreak{}y \allowbreak{}$\ne$ \allowbreak{}0\}),\allowbreak{} \allowbreak{}m \allowbreak{}$\le$ \allowbreak{}$\|$WithLp.toLp \allowbreak{}2 \allowbreak{}(\allowbreak{}realCoord \allowbreak{}(\allowbreak{}V.vecAtPoint \allowbreak{}$\uparrow$y))$\|$) \allowbreak{}$\wedge$ \allowbreak{}(\allowbreak{}Summable \allowbreak{}fun \allowbreak{}y \allowbreak{}=\textgreater{} \allowbreak{}$\|$WithLp.toLp \allowbreak{}2 \allowbreak{}(\allowbreak{}realCoord \allowbreak{}(\allowbreak{}V.vecAtPoint \allowbreak{}$\uparrow$y))$\|{}^-{}^1$ \allowbreak{}\^{} \allowbreak{}(\allowbreak{}2 \allowbreak{}* \allowbreak{}q)) \allowbreak{}$\wedge$ \allowbreak{}$\sum$' \allowbreak{}(\allowbreak{}y \allowbreak{}:\allowbreak{} \allowbreak{}$\uparrow$\{y \allowbreak{}\textbar{} \allowbreak{}c \allowbreak{}$\bullet$ \allowbreak{}y \allowbreak{}$\in$ \allowbreak{}V.baseLattice \allowbreak{}$\wedge$ \allowbreak{}y \allowbreak{}$\ne$ \allowbreak{}0\}),\allowbreak{} \allowbreak{}$\|$WithLp.toLp \allowbreak{}2 \allowbreak{}(\allowbreak{}realCoord \allowbreak{}(\allowbreak{}V.vecAtPoint \allowbreak{}$\uparrow$y))$\|{}^-{}^1$ \allowbreak{}\^{} \allowbreak{}(\allowbreak{}2 \allowbreak{}* \allowbreak{}q) \allowbreak{}$\le$ \allowbreak{}(\allowbreak{}5 \allowbreak{}/ \allowbreak{}m) \allowbreak{}\^{} \allowbreak{}(\allowbreak{}2 \allowbreak{}* \allowbreak{}q)\end{quote}
 
@@ -67,11 +72,13 @@ The lemma shows that nonzero points of a scaled lattice in the real coordinates 
 {\scriptsize
 \begin{longtable}{r p{0.46\textwidth} c}
 \toprule
-\# & Tactic & Step \\
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\# & Tactic & StepFun \\
 \midrule
 \endfirsthead
 \toprule
-\# & Tactic & Step \\
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\# & Tactic & StepFun \\
 \midrule
 \endhead
 0 & \raggedright\texttt{let \allowbreak{}L \allowbreak{}: \allowbreak{}Set \allowbreak{}(\allowbreak{}$\iota$ \allowbreak{}$\to$ \allowbreak{}E) \allowbreak{}:= \allowbreak{}\{y \allowbreak{}\textbar{} \allowbreak{}c \allowbreak{}$\bullet$ \allowbreak{}y \allowbreak{}$\in$ \allowbreak{}V.baseLattice \allowbreak{}$\wedge$ \allowbreak{}y \allowbreak{}$\ne$ \allowbreak{}0\}} & 11 \\
@@ -96,7 +103,8 @@ $\triangleright$\,6 & \raggedright\texttt{exact \allowbreak{}$\langle$h\_far,\al
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\caption{The Riemann hypothesis and GRH for Dirichlet L-functions: the five proofs chosen by the fixed rule, with Step as the judge, and for each its labelled steps, switches, immediate returns, and the switch rate against the rate when the proof's own labels are shuffled.}
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\caption{The Riemann hypothesis and GRH for Dirichlet L-functions: the five proofs chosen by the fixed rule, with StepFun as the judge, and for each its labelled steps, switches, immediate returns, and the switch rate against the rate when the proof's own labels are shuffled.}
 \label{tab:wt-chosen:rh}
 \begin{tabular}{l l r r r r r}
 \toprule
@@ -115,11 +123,13 @@ Back and forth & \texttt{SchwartzBruhat (unnamed)} & 9 & 6 & 4 & 0.75 & 0.56 \\
 
 \label{app:wt:navier_stokes}
 
-Navier--Stokes (OpenAI NavierStokesAndEuler) (AI-written; \texttt{openai/\allowbreak{}NavierStokesAndEuler}). With Step as the judge, the 1,978 labelled proofs switch area at 0.126 per move against 0.168 when each proof's own labels are shuffled, a raw ratio $\rho$ of 0.75 [0.73, 0.77] (95\% bootstrap interval over proofs). The other judges give Nemotron 0.83 [0.81, 0.85], GLM 0.80 [0.75, 0.85], Claude Haiku 0.79 [0.77, 0.81], Claude Sonnet 0.83 [0.81, 0.85], Claude 0.80 [0.77, 0.83]. The median proof has 5 labelled steps and 30\% of proofs switch at least once. The most frequent pairs of areas at a switch are 26$\leftrightarrow$35 (22\%), 26$\leftrightarrow$28 (7\%), 06$\leftrightarrow$35 (6\%). Of the switches, 16\% go straight back to the area they left, against 36\% in shuffled proofs.
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+Navier--Stokes (OpenAI NavierStokesAndEuler) (AI-written; \texttt{openai/\allowbreak{}NavierStokesAndEuler}). With StepFun as the judge, the 1,978 labelled proofs switch area at 0.126 per move against 0.168 when each proof's own labels are shuffled, a raw ratio $\rho$ of 0.75 [0.73, 0.77] (95\% bootstrap interval over proofs). The other judges give Nemotron 0.83 [0.81, 0.85], GLM 0.80 [0.75, 0.85], Claude Haiku 0.79 [0.77, 0.81], Claude Sonnet 0.83 [0.81, 0.85], Claude 0.80 [0.77, 0.83]. The median proof has 5 labelled steps and 30\% of proofs switch at least once. The most frequent pairs of areas at a switch are 26$\leftrightarrow$35 (22\%), 26$\leftrightarrow$28 (7\%), 06$\leftrightarrow$35 (6\%). Of the switches, 16\% go straight back to the area they left, against 36\% in shuffled proofs.
 
 This project, written largely by an AI system, formalizes a construction for the Navier--Stokes equations, with many lemmas about axisymmetric profiles, jet bounds, wave classes and correction cycles. In the walkthroughs the proofs live mostly in partial differential equations (35), real functions (26) and fluid mechanics (76); the switches are short excursions to real-function or order (06) labels when a side inequality is closed by \texttt{linarith} or \texttt{nlinarith}, so many of them track the goal's notation more than a change of method. The five judges often disagree here, with Nemotron in particular preferring fluid mechanics (76) or other codes.
 
-\paragraph{Typical switching: \texttt{zeroMean\_\allowbreak{}gr\_\allowbreak{}smooth}.} From \texttt{Navier\allowbreak{}Stokes/\allowbreak{}Correction\allowbreak{}Initialization\allowbreak{}No\allowbreak{}Options.\allowbreak{}lean}. The proof has 9 steps, 7 of them labelled; Step switches area 2 times (1 immediate return), a switch rate of 0.33 against a shuffled rate of 0.29. Mean agreement with the plurality label is 0.49.
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\paragraph{Typical switching: \texttt{zeroMean\_\allowbreak{}gr\_\allowbreak{}smooth}.} From \texttt{Navier\allowbreak{}Stokes/\allowbreak{}Correction\allowbreak{}Initialization\allowbreak{}No\allowbreak{}Options.\allowbreak{}lean}. The proof has 9 steps, 7 of them labelled; StepFun switches area 2 times (1 immediate return), a switch rate of 0.33 against a shuffled rate of 0.29. Mean agreement with the plurality label is 0.49.
 
 \begin{quote}\raggedright\scriptsize\ttfamily coord \allowbreak{}a \allowbreak{}b \allowbreak{}:\allowbreak{} \allowbreak{}$\mathbb{R}$ \allowbreak{}U \allowbreak{}:\allowbreak{} \allowbreak{}SlowRegion \allowbreak{}coord \allowbreak{}ha \allowbreak{}:\allowbreak{} \allowbreak{}0 \allowbreak{}\textless{} \allowbreak{}a \allowbreak{}hab \allowbreak{}:\allowbreak{} \allowbreak{}a \allowbreak{}\textless{} \allowbreak{}b \allowbreak{}c \allowbreak{}:\allowbreak{} \allowbreak{}Context \allowbreak{}Point \allowbreak{}u \allowbreak{}:\allowbreak{} \allowbreak{}State \allowbreak{}Point \allowbreak{}hop \allowbreak{}:\allowbreak{} \allowbreak{}LocalRankDefect.LocalOperators \allowbreak{}U.carrier \allowbreak{}c.operators \allowbreak{}hm \allowbreak{}:\allowbreak{} \allowbreak{}u.mean \allowbreak{}= \allowbreak{}\{ \allowbreak{}radial \allowbreak{}:\allowbreak{}= \allowbreak{}0,\allowbreak{} \allowbreak{}angular \allowbreak{}:\allowbreak{}= \allowbreak{}0,\allowbreak{} \allowbreak{}axial \allowbreak{}:\allowbreak{}= \allowbreak{}0 \allowbreak{}\} \allowbreak{}hW \allowbreak{}:\allowbreak{} \allowbreak{}$\forall$ \allowbreak{}(\allowbreak{}i \allowbreak{}j \allowbreak{}:\allowbreak{} \allowbreak{}Fin \allowbreak{}3) \allowbreak{}(\allowbreak{}n \allowbreak{}:\allowbreak{} \allowbreak{}$\mathbb{N}$),\allowbreak{} \allowbreak{}ContDiffOn \allowbreak{}$\mathbb{R}$ \allowbreak{}$\infty$ \allowbreak{}(\allowbreak{}u.covariance \allowbreak{}i \allowbreak{}j \allowbreak{}n) \allowbreak{}(\allowbreak{}PhysicalMeanDomain.slowDomain \allowbreak{}U.carrier) \allowbreak{}hWs \allowbreak{}:\allowbreak{} \allowbreak{}$\forall$ \allowbreak{}(\allowbreak{}i \allowbreak{}j \allowbreak{}:\allowbreak{} \allowbreak{}Fin \allowbreak{}3) \allowbreak{}(\allowbreak{}n \allowbreak{}:\allowbreak{} \allowbreak{}$\mathbb{N}$),\allowbreak{} \allowbreak{}SupportedGauge \allowbreak{}a \allowbreak{}b \allowbreak{}(\allowbreak{}qLength \allowbreak{}coord) \allowbreak{}U.carrier \allowbreak{}(\allowbreak{}u.covariance \allowbreak{}i \allowbreak{}j \allowbreak{}n) \allowbreak{}$\vdash$ \allowbreak{}$\forall$ \allowbreak{}(\allowbreak{}n \allowbreak{}:\allowbreak{} \allowbreak{}$\mathbb{N}$),\allowbreak{} \allowbreak{}ContDiffOn \allowbreak{}$\mathbb{R}$ \allowbreak{}$\infty$ \allowbreak{}(\allowbreak{}u.gr \allowbreak{}c \allowbreak{}n) \allowbreak{}(\allowbreak{}PhysicalMeanDomain.slowDomain \allowbreak{}U.carrier)\end{quote}
 
@@ -128,11 +138,13 @@ The lemma shows that a quantity built from the covariance of a state with zero m
 {\scriptsize
 \begin{longtable}{r p{0.46\textwidth} c c c c c c}
 \toprule
-\# & Tactic & Step & Nem. & GLM & Haiku & Sonnet & Agr. \\
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\# & Tactic & StepFun & Nem. & GLM & Haiku & Sonnet & Agr. \\
 \midrule
 \endfirsthead
 \toprule
-\# & Tactic & Step & Nem. & GLM & Haiku & Sonnet & Agr. \\
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\# & Tactic & StepFun & Nem. & GLM & Haiku & Sonnet & Agr. \\
 \midrule
 \endhead
 0 & \raggedright\texttt{obtain \allowbreak{}$\langle$a$_0$,\allowbreak{} \allowbreak{}b$_0$,\allowbreak{} \allowbreak{}L,\allowbreak{} \allowbreak{}ha$_0$,\allowbreak{} \allowbreak{}\_,\allowbreak{} \allowbreak{}\_,\allowbreak{} \allowbreak{}\_,\allowbreak{} \allowbreak{}hleft,\allowbreak{} \allowbreak{}hright,\allowbreak{} \allowbreak{}\_$\rangle$ \allowbreak{}:= \allowbreak{}qLength\_reference\_bounds \allowbreak{}U \allowbreak{}ha \allowbreak{}hab} & 35 & 76 & 26 & 26 & 35 & 0.4 \\
@@ -159,7 +171,8 @@ $\triangleright$\,6 & \raggedright\texttt{rw \allowbreak{}[zeroMean\_gr \allowbr
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\caption{Navier--Stokes (OpenAI NavierStokesAndEuler): the five proofs chosen by the fixed rule, with Step as the judge, and for each its labelled steps, switches, immediate returns, and the switch rate against the rate when the proof's own labels are shuffled.}
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\caption{Navier--Stokes (OpenAI NavierStokesAndEuler): the five proofs chosen by the fixed rule, with StepFun as the judge, and for each its labelled steps, switches, immediate returns, and the switch rate against the rate when the proof's own labels are shuffled.}
 \label{tab:wt-chosen:navier_stokes}
 \begin{tabular}{l l r r r r r}
 \toprule
@@ -178,11 +191,13 @@ Back and forth & \texttt{derivativeCoefficient\_\allowbreak{}le} & 18 & 8 & 5 & 
 
 \label{app:wt:euler}
 
-Euler equations (OpenAI NavierStokesAndEuler) (AI-written; \texttt{openai/\allowbreak{}NavierStokesAndEuler}). With Step as the judge, the 804 labelled proofs switch area at 0.122 per move against 0.159 when each proof's own labels are shuffled, a raw ratio $\rho$ of 0.77 [0.73, 0.81] (95\% bootstrap interval over proofs). The other judges give Nemotron 0.85 [0.82, 0.88], GLM 0.79 [0.71, 0.86], Claude Haiku 0.79 [0.77, 0.82], Claude Sonnet 0.82 [0.79, 0.84], Claude 0.83 [0.78, 0.87]. The median proof has 4 labelled steps and 28\% of proofs switch at least once. The most frequent pairs of areas at a switch are 28$\leftrightarrow$46 (13\%), 26$\leftrightarrow$46 (10\%), 06$\leftrightarrow$46 (9\%). Of the switches, 14\% go straight back to the area they left, against 37\% in shuffled proofs.
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+Euler equations (OpenAI NavierStokesAndEuler) (AI-written; \texttt{openai/\allowbreak{}NavierStokesAndEuler}). With StepFun as the judge, the 804 labelled proofs switch area at 0.122 per move against 0.159 when each proof's own labels are shuffled, a raw ratio $\rho$ of 0.77 [0.73, 0.81] (95\% bootstrap interval over proofs). The other judges give Nemotron 0.85 [0.82, 0.88], GLM 0.79 [0.71, 0.86], Claude Haiku 0.79 [0.77, 0.82], Claude Sonnet 0.82 [0.79, 0.84], Claude 0.83 [0.78, 0.87]. The median proof has 4 labelled steps and 28\% of proofs switch at least once. The most frequent pairs of areas at a switch are 28$\leftrightarrow$46 (13\%), 26$\leftrightarrow$46 (10\%), 06$\leftrightarrow$46 (9\%). Of the switches, 14\% go straight back to the area they left, against 37\% in shuffled proofs.
 
 This project, written largely by an AI system, formalizes constructions for the incompressible Euler equations, including operators on cylinder L$^2$ spaces, wave packets and scale sequences. In the walkthroughs the proofs live in functional analysis (46), real functions (26) and sequences and series (40); the switches mostly move to order (06) or real functions (26) when a positivity or linear-arithmetic side goal is closed, and back when the main goal returns, so many of them are labelling artefacts rather than changes of method.
 
-\paragraph{Typical switching: \texttt{translate\_\allowbreak{}mem}.} From \texttt{Euler/\allowbreak{}Lp\allowbreak{}Cylinder\allowbreak{}Translation.\allowbreak{}lean}. The proof has 7 steps, 7 of them labelled; Step switches area 2 times, a switch rate of 0.33 against a shuffled rate of 0.48. Mean agreement with the plurality label is 0.69.
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\paragraph{Typical switching: \texttt{translate\_\allowbreak{}mem}.} From \texttt{Euler/\allowbreak{}Lp\allowbreak{}Cylinder\allowbreak{}Translation.\allowbreak{}lean}. The proof has 7 steps, 7 of them labelled; StepFun switches area 2 times, a switch rate of 0.33 against a shuffled rate of 0.48. Mean agreement with the plurality label is 0.69.
 
 \begin{quote}\raggedright\scriptsize\ttfamily period \allowbreak{}:\allowbreak{} \allowbreak{}$\mathbb{R}$ \allowbreak{}inst$^\dagger{}^2$ \allowbreak{}:\allowbreak{} \allowbreak{}Fact \allowbreak{}(\allowbreak{}0 \allowbreak{}\textless{} \allowbreak{}period) \allowbreak{}V \allowbreak{}:\allowbreak{} \allowbreak{}Type \allowbreak{}u\_1 \allowbreak{}inst$^\dagger{}^1$ \allowbreak{}:\allowbreak{} \allowbreak{}NormedAddCommGroup \allowbreak{}V \allowbreak{}inst$^\dagger$ \allowbreak{}:\allowbreak{} \allowbreak{}InnerProductSpace \allowbreak{}$\mathbb{R}$ \allowbreak{}V \allowbreak{}a \allowbreak{}:\allowbreak{} \allowbreak{}LiftTangent \allowbreak{}S \allowbreak{}$\Omega$ \allowbreak{}:\allowbreak{} \allowbreak{}Set \allowbreak{}Space \allowbreak{}hS \allowbreak{}:\allowbreak{} \allowbreak{}MeasurableSet \allowbreak{}S \allowbreak{}h$\Omega$ \allowbreak{}:\allowbreak{} \allowbreak{}MeasurableSet \allowbreak{}$\Omega$ \allowbreak{}hsub \allowbreak{}:\allowbreak{} \allowbreak{}EulerLpSupportedTranslation.shiftedSet \allowbreak{}a.1 \allowbreak{}S \allowbreak{}$\subseteq$ \allowbreak{}$\Omega$ \allowbreak{}u \allowbreak{}:\allowbreak{} \allowbreak{}$\uparrow$(\allowbreak{}supportedSpace \allowbreak{}(\allowbreak{}liftMeasure \allowbreak{}period) \allowbreak{}(\allowbreak{}spatialSet \allowbreak{}period \allowbreak{}S) \allowbreak{}$\cdots$) \allowbreak{}$\vdash$ \allowbreak{}(\allowbreak{}translate \allowbreak{}period \allowbreak{}a) \allowbreak{}$\uparrow$u \allowbreak{}$\in$ \allowbreak{}supportedSpace \allowbreak{}(\allowbreak{}liftMeasure \allowbreak{}period) \allowbreak{}(\allowbreak{}spatialSet \allowbreak{}period \allowbreak{}$\Omega$) \allowbreak{}$\cdots$\end{quote}
 
@@ -191,11 +206,13 @@ The lemma says that translating a function supported in a set S on the cylinder 
 {\scriptsize
 \begin{longtable}{r p{0.46\textwidth} c c c c c c}
 \toprule
-\# & Tactic & Step & Nem. & GLM & Haiku & Sonnet & Agr. \\
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\# & Tactic & StepFun & Nem. & GLM & Haiku & Sonnet & Agr. \\
 \midrule
 \endfirsthead
 \toprule
-\# & Tactic & Step & Nem. & GLM & Haiku & Sonnet & Agr. \\
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\# & Tactic & StepFun & Nem. & GLM & Haiku & Sonnet & Agr. \\
 \midrule
 \endhead
 0 & \raggedright\texttt{apply \allowbreak{}(\allowbreak{}mem\_supportedSpace\_ae \allowbreak{}\_ \allowbreak{}\_ \allowbreak{}\_ \allowbreak{}\_).2} & 46 & 46 & 28 & 46 & 46 & 0.8 \\
@@ -220,7 +237,8 @@ $\triangleright$\,3 & \raggedright\texttt{rw \allowbreak{}[hx]} & \textbf{46} & 
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\caption{Euler equations (OpenAI NavierStokesAndEuler): the five proofs chosen by the fixed rule, with Step as the judge, and for each its labelled steps, switches, immediate returns, and the switch rate against the rate when the proof's own labels are shuffled.}
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\caption{Euler equations (OpenAI NavierStokesAndEuler): the five proofs chosen by the fixed rule, with StepFun as the judge, and for each its labelled steps, switches, immediate returns, and the switch rate against the rate when the proof's own labels are shuffled.}
 \label{tab:wt-chosen:euler}
 \begin{tabular}{l l r r r r r}
 \toprule
@@ -239,11 +257,13 @@ Back and forth & \texttt{mean\_\allowbreak{}summable} & 17 & 5 & 2 & 0.31 & 0.44
 
 \label{app:wt:sphere_packing}
 
-Sphere packing in dimension 8 (human-written; \texttt{thefundamentaltheor3m/\allowbreak{}Sphere-\allowbreak{}Packing-\allowbreak{}Lean}). With Step as the judge, the 209 labelled proofs switch area at 0.135 per move against 0.183 when each proof's own labels are shuffled, a raw ratio $\rho$ of 0.74 [0.67, 0.80] (95\% bootstrap interval over proofs). The other judges give Nemotron 0.80 [0.75, 0.86], Claude Haiku 0.76 [0.73, 0.79], Claude Sonnet 0.75 [0.72, 0.79], Claude 0.74 [0.70, 0.78]. The median proof has 5 labelled steps and 33\% of proofs switch at least once. The most frequent pairs of areas at a switch are 26$\leftrightarrow$30 (11\%), 30$\leftrightarrow$33 (10\%), 26$\leftrightarrow$40 (8\%). Of the switches, 16\% go straight back to the area they left, against 38\% in shuffled proofs.
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+Sphere packing in dimension 8 (human-written; \texttt{thefundamentaltheor3m/\allowbreak{}Sphere-\allowbreak{}Packing-\allowbreak{}Lean}). With StepFun as the judge, the 209 labelled proofs switch area at 0.135 per move against 0.183 when each proof's own labels are shuffled, a raw ratio $\rho$ of 0.74 [0.67, 0.80] (95\% bootstrap interval over proofs). The other judges give Nemotron 0.80 [0.75, 0.86], Claude Haiku 0.76 [0.73, 0.79], Claude Sonnet 0.75 [0.72, 0.79], Claude 0.74 [0.70, 0.78]. The median proof has 5 labelled steps and 33\% of proofs switch at least once. The most frequent pairs of areas at a switch are 26$\leftrightarrow$30 (11\%), 30$\leftrightarrow$33 (10\%), 26$\leftrightarrow$40 (8\%). Of the switches, 16\% go straight back to the area they left, against 38\% in shuffled proofs.
 
 This project, written by human contributors, formalizes Viazovska's solution of the sphere packing problem in dimension 8, with modular forms, Jacobi theta functions and the radial integrals that build the magic function. In the walkthroughs the proofs sit in number theory (11), functions of a complex variable (30) and special functions (33); switches go to sequences and series (40) when a theta series is summed, to group theory (20) when generators of a modular group are used, and to real functions (26) for a limit of a real exponential. The judges disagree often about whether theta-function identities are number theory or complex analysis.
 
-\paragraph{Typical switching: \texttt{$\Theta{}_2$\_\allowbreak{}tendsto\_\allowbreak{}atImInfty}.} From \texttt{Sphere\allowbreak{}Packing/\allowbreak{}Modular\allowbreak{}Forms/\allowbreak{}Jacobi\allowbreak{}Theta/\allowbreak{}Basic.\allowbreak{}lean}. The proof has 8 steps, 7 of them labelled; Step switches area 2 times, a switch rate of 0.33 against a shuffled rate of 0.52. Mean agreement with the plurality label is 0.91.
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\paragraph{Typical switching: \texttt{$\Theta{}_2$\_\allowbreak{}tendsto\_\allowbreak{}atImInfty}.} From \texttt{Sphere\allowbreak{}Packing/\allowbreak{}Modular\allowbreak{}Forms/\allowbreak{}Jacobi\allowbreak{}Theta/\allowbreak{}Basic.\allowbreak{}lean}. The proof has 8 steps, 7 of them labelled; StepFun switches area 2 times, a switch rate of 0.33 against a shuffled rate of 0.52. Mean agreement with the plurality label is 0.91.
 
 \begin{quote}\raggedright\scriptsize\ttfamily $\vdash$ \allowbreak{}Tendsto \allowbreak{}$\Theta{}_2$ \allowbreak{}atImInfty \allowbreak{}(\allowbreak{}$\mathcal{N}$ \allowbreak{}0)\end{quote}
 
@@ -252,11 +272,13 @@ The lemma says that the theta function $\Theta{}_2$ tends to 0 as the imaginary 
 {\scriptsize
 \begin{longtable}{r p{0.46\textwidth} c c c c c c}
 \toprule
-\# & Tactic & Step & Nem. & GLM & Haiku & Sonnet & Agr. \\
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\# & Tactic & StepFun & Nem. & GLM & Haiku & Sonnet & Agr. \\
 \midrule
 \endfirsthead
 \toprule
-\# & Tactic & Step & Nem. & GLM & Haiku & Sonnet & Agr. \\
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\# & Tactic & StepFun & Nem. & GLM & Haiku & Sonnet & Agr. \\
 \midrule
 \endhead
 0 & \raggedright\texttt{rw \allowbreak{}[funext \allowbreak{}$\Theta{}_2$\_as\_jacobiTheta$_2$,\allowbreak{} \allowbreak{}$\leftarrow$ \allowbreak{}zero\_mul \allowbreak{}(\allowbreak{}2 \allowbreak{}: \allowbreak{}$\mathbb{C}$)]} & 33 & 11 & -- & 11 & 11 & 0.8 \\
@@ -282,7 +304,8 @@ $\triangleright$\,7 & \raggedright\texttt{exact \allowbreak{}(\allowbreak{}Real.
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\caption{Sphere packing in dimension 8: the five proofs chosen by the fixed rule, with Step as the judge, and for each its labelled steps, switches, immediate returns, and the switch rate against the rate when the proof's own labels are shuffled.}
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\caption{Sphere packing in dimension 8: the five proofs chosen by the fixed rule, with StepFun as the judge, and for each its labelled steps, switches, immediate returns, and the switch rate against the rate when the proof's own labels are shuffled.}
 \label{tab:wt-chosen:sphere_packing}
 \begin{tabular}{l l r r r r r}
 \toprule
@@ -301,11 +324,13 @@ Back and forth & \texttt{slashaction\_\allowbreak{}generators'} & 18 & 6 & 3 & 0
 
 \label{app:wt:pnt}
 
-The Prime Number Theorem and more (PNT+) (human-written; \texttt{AlexKontorovich/\allowbreak{}PrimeNumberTheoremAnd}). With Step as the judge, the 527 labelled proofs switch area at 0.115 per move against 0.162 when each proof's own labels are shuffled, a raw ratio $\rho$ of 0.71 [0.66, 0.76] (95\% bootstrap interval over proofs). The other judges give Nemotron 0.76 [0.73, 0.79], Claude Haiku 0.74 [0.72, 0.76], Claude Sonnet 0.73 [0.71, 0.76], Claude 0.69 [0.66, 0.71]. The median proof has 6 labelled steps and 31\% of proofs switch at least once. The most frequent pairs of areas at a switch are 11$\leftrightarrow$26 (15\%), 26$\leftrightarrow$30 (10\%), 06$\leftrightarrow$26 (9\%). Of the switches, 21\% go straight back to the area they left, against 38\% in shuffled proofs.
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+The Prime Number Theorem and more (PNT+) (human-written; \texttt{AlexKontorovich/\allowbreak{}PrimeNumberTheoremAnd}). With StepFun as the judge, the 527 labelled proofs switch area at 0.115 per move against 0.162 when each proof's own labels are shuffled, a raw ratio $\rho$ of 0.71 [0.66, 0.76] (95\% bootstrap interval over proofs). The other judges give Nemotron 0.76 [0.73, 0.79], Claude Haiku 0.74 [0.72, 0.76], Claude Sonnet 0.73 [0.71, 0.76], Claude 0.69 [0.66, 0.71]. The median proof has 6 labelled steps and 31\% of proofs switch at least once. The most frequent pairs of areas at a switch are 11$\leftrightarrow$26 (15\%), 26$\leftrightarrow$30 (10\%), 06$\leftrightarrow$26 (9\%). Of the switches, 21\% go straight back to the area they left, against 38\% in shuffled proofs.
 
 This project, written by human contributors, formalizes the prime number theorem and related results, including the Brun--Titchmarsh bound via the Selberg sieve, smoothed Chebyshev functions with Mellin transforms, and Hadamard factorization of entire functions. In the walkthroughs the proofs live in number theory (11) or functions of a complex variable (30); most switches go to real functions (26) or order (06) whenever a side inequality is closed by \texttt{linarith}, and the analytic proofs move through measure and integration (28) and integral transforms (44).
 
-\paragraph{Typical switching: \texttt{siftedSum\_\allowbreak{}le}.} From \texttt{Prime\allowbreak{}Number\allowbreak{}Theorem\allowbreak{}And/\allowbreak{}Brun\allowbreak{}Titchmarsh.\allowbreak{}lean}. The proof has 8 steps, 7 of them labelled; Step switches area 2 times (1 immediate return), a switch rate of 0.33 against a shuffled rate of 0.29. Mean agreement with the plurality label is 0.91.
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\paragraph{Typical switching: \texttt{siftedSum\_\allowbreak{}le}.} From \texttt{Prime\allowbreak{}Number\allowbreak{}Theorem\allowbreak{}And/\allowbreak{}Brun\allowbreak{}Titchmarsh.\allowbreak{}lean}. The proof has 8 steps, 7 of them labelled; StepFun switches area 2 times (1 immediate return), a switch rate of 0.33 against a shuffled rate of 0.29. Mean agreement with the plurality label is 0.91.
 
 \begin{quote}\raggedright\scriptsize\ttfamily x \allowbreak{}y \allowbreak{}z \allowbreak{}:\allowbreak{} \allowbreak{}$\mathbb{R}$ \allowbreak{}hx \allowbreak{}:\allowbreak{} \allowbreak{}0 \allowbreak{}\textless{} \allowbreak{}x \allowbreak{}hy \allowbreak{}:\allowbreak{} \allowbreak{}0 \allowbreak{}\textless{} \allowbreak{}y \allowbreak{}hz \allowbreak{}:\allowbreak{} \allowbreak{}1 \allowbreak{}\textless{} \allowbreak{}z \allowbreak{}$\vdash$ \allowbreak{}siftedSum \allowbreak{}$\le$ \allowbreak{}2 \allowbreak{}* \allowbreak{}y \allowbreak{}/ \allowbreak{}Real.log \allowbreak{}z \allowbreak{}+ \allowbreak{}5 \allowbreak{}* \allowbreak{}z \allowbreak{}* \allowbreak{}(\allowbreak{}1 \allowbreak{}+ \allowbreak{}Real.log \allowbreak{}z) \allowbreak{}\^{} \allowbreak{}3\end{quote}
 
@@ -314,11 +339,13 @@ The lemma bounds a sifted sum over an interval of length y by 2y divided by log 
 {\scriptsize
 \begin{longtable}{r p{0.46\textwidth} c c c c c c}
 \toprule
-\# & Tactic & Step & Nem. & GLM & Haiku & Sonnet & Agr. \\
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\# & Tactic & StepFun & Nem. & GLM & Haiku & Sonnet & Agr. \\
 \midrule
 \endfirsthead
 \toprule
-\# & Tactic & Step & Nem. & GLM & Haiku & Sonnet & Agr. \\
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\# & Tactic & StepFun & Nem. & GLM & Haiku & Sonnet & Agr. \\
 \midrule
 \endhead
 0 & \raggedright\texttt{apply \allowbreak{}le\_trans \allowbreak{}(\allowbreak{}SelbergSieve.selberg\_bound\_simple \allowbreak{}..)} & 11 & 11 & -- & 11 & 11 & 1.0 \\
@@ -344,7 +371,8 @@ $\triangleright$\,5 & \raggedright\texttt{rfl} & \textbf{11} & 11 & -- & 11 & 11
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\caption{The Prime Number Theorem and more (PNT+): the five proofs chosen by the fixed rule, with Step as the judge, and for each its labelled steps, switches, immediate returns, and the switch rate against the rate when the proof's own labels are shuffled.}
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\caption{The Prime Number Theorem and more (PNT+): the five proofs chosen by the fixed rule, with StepFun as the judge, and for each its labelled steps, switches, immediate returns, and the switch rate against the rate when the proof's own labels are shuffled.}
 \label{tab:wt-chosen:pnt}
 \begin{tabular}{l l r r r r r}
 \toprule
@@ -363,11 +391,13 @@ Back and forth & \texttt{prime\_\allowbreak{}between} & 16 & 9 & 7 & 0.60 & 0.46
 
 \label{app:wt:carleson}
 
-Carleson's theorem (human-written; \texttt{fpvandoorn/\allowbreak{}carleson}). With Step as the judge, the 666 labelled proofs switch area at 0.095 per move against 0.142 when each proof's own labels are shuffled, a raw ratio $\rho$ of 0.67 [0.62, 0.71] (95\% bootstrap interval over proofs). The other judges give Nemotron 0.74 [0.71, 0.77], GLM 0.76 [0.45, 1.07], Claude Haiku 0.70 [0.68, 0.72], Claude Sonnet 0.70 [0.68, 0.71], Claude 0.67 [0.65, 0.69]. The median proof has 6 labelled steps and 30\% of proofs switch at least once. The most frequent pairs of areas at a switch are 06$\leftrightarrow$28 (24\%), 28$\leftrightarrow$42 (17\%), 26$\leftrightarrow$28 (7\%). Of the switches, 21\% go straight back to the area they left, against 41\% in shuffled proofs.
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+Carleson's theorem (human-written; \texttt{fpvandoorn/\allowbreak{}carleson}). With StepFun as the judge, the 666 labelled proofs switch area at 0.095 per move against 0.142 when each proof's own labels are shuffled, a raw ratio $\rho$ of 0.67 [0.62, 0.71] (95\% bootstrap interval over proofs). The other judges give Nemotron 0.74 [0.71, 0.77], GLM 0.76 [0.45, 1.07], Claude Haiku 0.70 [0.68, 0.72], Claude Sonnet 0.70 [0.68, 0.71], Claude 0.67 [0.65, 0.69]. The median proof has 6 labelled steps and 30\% of proofs switch at least once. The most frequent pairs of areas at a switch are 06$\leftrightarrow$28 (24\%), 28$\leftrightarrow$42 (17\%), 26$\leftrightarrow$28 (7\%). Of the switches, 21\% go straight back to the area they left, against 41\% in shuffled proofs.
 
 This project, written by human contributors, formalizes Carleson's theorem on the almost-everywhere convergence of Fourier series, through a long argument with tiles, forests, maximal functions and doubling measures. In the walkthroughs the proofs live in harmonic analysis (42) and measure and integration (28), with excursions to general topology (54) when a ball inclusion is checked; most switches are between 42 and 28 inside single chains of integral estimates, where the boundary between the two areas is genuinely blurred.
 
-\paragraph{Typical switching: \texttt{dens'\_\allowbreak{}pos\_\allowbreak{}of\_\allowbreak{}mem\_\allowbreak{}$\mathfrak{P}$pos}.} From \texttt{Carleson/\allowbreak{}Discrete/\allowbreak{}Forest\allowbreak{}Complement.\allowbreak{}lean}. The proof has 11 steps, 9 of them labelled; Step switches area 2 times, a switch rate of 0.25 against a shuffled rate of 0.72. Mean agreement with the plurality label is 0.70.
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\paragraph{Typical switching: \texttt{dens'\_\allowbreak{}pos\_\allowbreak{}of\_\allowbreak{}mem\_\allowbreak{}$\mathfrak{P}$pos}.} From \texttt{Carleson/\allowbreak{}Discrete/\allowbreak{}Forest\allowbreak{}Complement.\allowbreak{}lean}. The proof has 11 steps, 9 of them labelled; StepFun switches area 2 times, a switch rate of 0.25 against a shuffled rate of 0.72. Mean agreement with the plurality label is 0.70.
 
 \begin{quote}\raggedright\scriptsize\ttfamily X \allowbreak{}:\allowbreak{} \allowbreak{}Type \allowbreak{}u\_1 \allowbreak{}a \allowbreak{}:\allowbreak{} \allowbreak{}$\mathbb{N}$ \allowbreak{}q \allowbreak{}:\allowbreak{} \allowbreak{}$\mathbb{R}$ \allowbreak{}K \allowbreak{}:\allowbreak{} \allowbreak{}X \allowbreak{}$\to$ \allowbreak{}X \allowbreak{}$\to$ \allowbreak{}$\mathbb{C}$ \allowbreak{}$\sigma{}_1$ \allowbreak{}$\sigma{}_2$ \allowbreak{}:\allowbreak{} \allowbreak{}X \allowbreak{}$\to$ \allowbreak{}$\mathbb{Z}$ \allowbreak{}F \allowbreak{}G \allowbreak{}:\allowbreak{} \allowbreak{}Set \allowbreak{}X \allowbreak{}inst$^\dagger{}^2$ \allowbreak{}:\allowbreak{} \allowbreak{}MetricSpace \allowbreak{}X \allowbreak{}inst$^\dagger{}^1$ \allowbreak{}:\allowbreak{} \allowbreak{}ProofData \allowbreak{}a \allowbreak{}q \allowbreak{}K \allowbreak{}$\sigma{}_1$ \allowbreak{}$\sigma{}_2$ \allowbreak{}F \allowbreak{}G \allowbreak{}inst$^\dagger$ \allowbreak{}:\allowbreak{} \allowbreak{}TileStructure \allowbreak{}Q \allowbreak{}D \allowbreak{}$\kappa$ \allowbreak{}(\allowbreak{}defaultS \allowbreak{}X) \allowbreak{}(\allowbreak{}cancelPt \allowbreak{}X) \allowbreak{}k \allowbreak{}:\allowbreak{} \allowbreak{}$\mathbb{N}$ \allowbreak{}p \allowbreak{}:\allowbreak{} \allowbreak{}$\mathfrak{P}$ \allowbreak{}X \allowbreak{}h \allowbreak{}:\allowbreak{} \allowbreak{}p \allowbreak{}$\in$ \allowbreak{}$\mathfrak{P}$pos \allowbreak{}hp \allowbreak{}:\allowbreak{} \allowbreak{}p \allowbreak{}$\in$ \allowbreak{}TilesAt \allowbreak{}k \allowbreak{}$\vdash$ \allowbreak{}0 \allowbreak{}\textless{} \allowbreak{}dens' \allowbreak{}k \allowbreak{}\{p\}\end{quote}
 
@@ -376,11 +406,13 @@ The lemma says that a tile in the positive part of the tile collection has posit
 {\scriptsize
 \begin{longtable}{r p{0.46\textwidth} c c c c c c}
 \toprule
-\# & Tactic & Step & Nem. & GLM & Haiku & Sonnet & Agr. \\
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\# & Tactic & StepFun & Nem. & GLM & Haiku & Sonnet & Agr. \\
 \midrule
 \endfirsthead
 \toprule
-\# & Tactic & Step & Nem. & GLM & Haiku & Sonnet & Agr. \\
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\# & Tactic & StepFun & Nem. & GLM & Haiku & Sonnet & Agr. \\
 \midrule
 \endhead
 0 & \raggedright\texttt{simp\_rw \allowbreak{}[dens',\allowbreak{} \allowbreak{}mem\_singleton\_iff,\allowbreak{} \allowbreak{}iSup\_iSup\_eq\_left,\allowbreak{} \allowbreak{}lt\_iSup\_iff]} & 52 & 28 & -- & 28 & 28 & 0.8 \\
@@ -409,7 +441,8 @@ $\triangleright$\,8 & \raggedright\texttt{change \allowbreak{}ball\_(\allowbreak
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\caption{Carleson's theorem: the five proofs chosen by the fixed rule, with Step as the judge, and for each its labelled steps, switches, immediate returns, and the switch rate against the rate when the proof's own labels are shuffled.}
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+\caption{Carleson's theorem: the five proofs chosen by the fixed rule, with StepFun as the judge, and for each its labelled steps, switches, immediate returns, and the switch rate against the rate when the proof's own labels are shuffled.}
 \label{tab:wt-chosen:carleson}
 \begin{tabular}{l l r r r r r}
 \toprule
