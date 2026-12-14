@@ -176,6 +176,12 @@ jobs:
         run: |
           if lake env lean "$EXTRACT" > "$OUT/logs/preflight.log" 2>&1; then
             cat "$OUT/logs/preflight.log"
+          elif COMPAT="$GITHUB_WORKSPACE/scripts/pfr/ExtractStepsCompat.lean" \
+               && lake env lean "$COMPAT" > "$OUT/logs/preflight.log" 2>&1; then
+            # older Lean (no String.trimAscii / String.Pos.Raw): the compat copy, same extraction
+            echo "::notice title=$CASE::ExtractSteps.lean does not compile on $LEAN_VERSION; using ExtractStepsCompat.lean"
+            echo "EXTRACT=$COMPAT" >> "$GITHUB_ENV"
+            cat "$OUT/logs/preflight.log"
           else
             mv "$OUT/logs/preflight.log" "$OUT/logs/preflight_failed.log"
             cat "$OUT/logs/preflight_failed.log"
