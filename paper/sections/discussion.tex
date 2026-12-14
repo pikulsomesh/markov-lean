@@ -4,31 +4,29 @@
 % DRAFT: answer qualified by the label rule and by the size of the order effect.
 % DRAFT (Dec 14): shortened for space.
 % DRAFT (Dec 14 r13): range on one sample, with the judge-free floor.
+% DRAFT (Dec 14 r14): full range over label rules; 'at least' dropped for the judge-free share.
 Do Lean proofs move between areas of mathematics? Under the judges' labels they do: about a third of
-Mathlib proofs of 8 or more tactics, 22.6\% to 60\% across label rules on the same sample, and at least 7\% to 10\%
-by a labeller that uses no language model.
+Mathlib proofs of 8 or more tactics, 1.8\% to 60\% across label rules, and a labeller that uses no language model
+agrees with a judge switch in 7\% to 10\% of them.
 % DRAFT: dominant area instead of home area; lasting share given with both definitions.
 A proof keeps a dominant area and leaves it mostly on short detours, often
 to settle a side condition, while 40\% of switches
 % DRAFT (Dec 14 r13): stricter-definition clause cut for space (App. triggers).
-are lasting changes of subject.
+% DRAFT (Dec 14 r14): softened: lasting moves are right-censored at the proof's end.
+never return, an upper count of changes of subject since switches near a proof's end have little room to return.
 % DRAFT: one effect-size headline from the primary estimand; matched and calibrated values no longer mixed.
 % DRAFT (Dec 14): order answer from the names-hidden one-goal run (resOGB macros); simulation sentence cut.
-Most of the apparent coherence of the labels is the similarity of consecutive goals and each proof's mix of areas:
-against a shuffle the switch rate falls by 29\%, at matched goal similarity by 10\% ($\rho_{\mathrm{wp}} =
-\resCoherenceWP$). Is the movement ordered? The whole-proof labels are, but labels made one goal at a time,
-without the theorem's name and statement, show no order beyond goal content (Table~\ref{tab:three-ratios}).
-% DRAFT (Dec 14 r13): conclusion restated: context not yet separated from one-goal label noise and routine steps.
-The comparison cannot yet tell whether whole-proof context makes this order or one-goal labels lose it to their own
-noise and routine steps. % DRAFT (Dec 14): lesson sentence tightened for space; content unchanged.
-% DRAFT (Dec 14 r13): accuracy tied to statements.
-For sequence-level conclusions from LLM labels, judges about 90\% accurate on statements can still create order that
-% DRAFT (Dec 14 r13): last clause cut; one-goal labels carry their own noise (Section 4.2).
-a statistic over neighbouring labels reads as structure.
+% DRAFT (Dec 14 r14): order paragraph shortened for space; order stated as not established beyond whole-proof labels.
+Is the movement ordered? Whole-proof labels are ($\rho_{\mathrm{wp}} = \resCoherenceWP$), but labels made one goal at a
+time, with the theorem's name and statement hidden, show no order beyond goal content, and we cannot yet tell whether
+whole-proof context makes this order or one-goal labels lose it to their own noise (Table~\ref{tab:three-ratios}).
+Judges about 90\% accurate on statements can thus still create order that a statistic over neighbouring labels reads
+as structure.
 
 % DRAFT: like-for-like next-area numbers.
 % DRAFT (Dec 14 r13): ML results called null or negative; 87% named an upper bound.
-For machine learning the results are null or negative. The next area is predictable
+% DRAFT (Dec 14 r14): 'null or negative' replaced by the detectable size and the setup limits.
+For machine learning we find no detectable gain at our budget. The next area is predictable
 beyond an area chain only from judge labels of past steps, which look ahead (87\% top-3, an upper bound, against
 50\% when the tool labels past steps itself). A hard filter to
 the step's area costs retrieval recall, because the lemmas a step cites come from
@@ -39,10 +37,13 @@ several areas, and soft area bonuses help little.
 Area priors on tactics in best-first search changed at most 2 of 244
 % DRAFT (clarity pass): 'elaborate' is Lean jargon.
 % DRAFT (Dec 14): the count of compiling statements cut for space (Appendix search keeps it).
-miniF2F problems and
+miniF2F problems, where this design detects changes of about 6 points or more with a 4-bit prover and one seed, and
 % DRAFT (Dec 14): 'case-study lemmas' for 'research-project lemmas'.
 % DRAFT (Dec 14 r13): proposer named in the appendix only, for space.
-\resHSOnlyLm{} of \resHSGoals{} case-study lemmas (Appendix~\ref{sec:search}).
+% DRAFT (Dec 14 r14): the searched projects named (RH in, PFR out).
+\resHSOnlyLm{} of \resHSGoals{} lemmas from five case studies and the Riemann hypothesis project (Appendix~\ref{sec:search}). The retriever is
+BM25 alone, its corpus holds only traced Mathlib theorems (22.1\% of cited names), and cited lemmas miss those
+that \texttt{simp} uses without naming them.
 
 % DRAFT: research-formalization summary cut for space (Section 4.5 states it).
 
@@ -54,23 +55,26 @@ reflect Mathlib's proof style as much as the mathematics.
 % DRAFT (Dec 14): rewritten for the names-hidden run: one judge, one family, and its own errors; the interval and
 % subset caveats are stated in the Introduction and Section 3.3.
 % DRAFT (Dec 14 r13): 'of another model family' cut for space (stated in Section 4.2).
+% DRAFT (Dec 14 r14): shortened for space.
 The names-hidden run uses one judge, and independent errors in its labels pull
-$\rho_{\mathrm{wp}}$ toward 1, so it cannot show an order effect smaller than its own noise.
+$\rho_{\mathrm{wp}}$ toward 1, hiding an order effect smaller than its noise.
 % DRAFT (Dec 14): calibrated no-order null (results/error_persistence/REPORT.md, Part 3): errors at measured rates
 % neither require nor exclude an order effect; off-by-one shifts give most of the range.
 % DRAFT (Dec 14 r13): null given per setting, as in Table 1.
-Label errors at measured rates, mostly off-by-one shifts, give 0.88 to 0.95 with no order effect
-(Table~\ref{tab:three-ratios}).
+% DRAFT (Dec 14 r14): no-order error sentence cut for space (Section 4.2 and Table 1 give every setting).
 % DRAFT: name cues and contamination.
 % DRAFT (Dec 14): the main judges' prompt still shows the theorem's name; the names-hidden run removes it for one judge.
 % DRAFT (Dec 14 r13): the judges' bookkeeping instruction can itself make runs; sentence merged for space.
-The main judges' prompt shows the theorem's name, which can encode its area, and gives bookkeeping goals the area of
+% DRAFT (Dec 14 r14): the tactic text also shows cited lemma names.
+The main judges see the theorem's name, which can encode its area, and the tactic text, which names the lemmas a
+step cites; their prompt also gives bookkeeping goals the area of
 the surrounding argument (Appendix~\ref{app:judge-prompt}), which can itself create runs; the judges may also have
 seen Mathlib and the benchmarks in training, which could raise gold accuracy.
 % DRAFT: MSC classes mix subject with Mathlib idiom.
 % DRAFT (Dec 14 r13): shortened for space.
-MSC classes mix the subject with Mathlib's idiom: analysis written through filters or measures can read as topology
-or measure theory, and many switches fall among these classes.
+% DRAFT (Dec 14 r14): shortened for space.
+MSC classes mix the subject with Mathlib's idiom, so analysis written through filters or measures can read as
+topology or measure theory, where many switches fall.
 % DRAFT (Dec 14 r13): gold-set clause cut for space (the Introduction states it).
 The first expert pass is one labeller on
 % DRAFT (clarity pass): 'labelled the statement' said what the expert did.

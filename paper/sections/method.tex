@@ -26,7 +26,8 @@ conjunction, the area of the surrounding argument. A step's consensus label,
 the code both judges give it, is its area; steps where they disagree are left
 % DRAFT (Dec 14 r13): dropping disagreement steps is not neutral (App. coherence-robustness, two-judge-model).
 unlabelled. Dropping them is not neutral: a disagreement lies between two agreed steps at 34.3\% of switches and
-8.7\% of stays, and counting positions over all labelled steps moves $\rho_{\mathrm{wp}}$ (below) from 0.895 to
+% DRAFT (Dec 14 r14): stated as a change, since that comparison's consensus value (0.895) uses other matching features.
+8.7\% of stays, and counting positions over all labelled steps lowers $\rho_{\mathrm{wp}}$ (below) by 0.085, to
 0.810 (Appendix~\ref{app:two-judge-model}). We report Cohen's $\kappa$, the agreement between the judges
 corrected for chance (0 is chance, 1 is perfect), and each judge's accuracy
 on a gold set of \resGoldProblems{} problems from the miniF2F benchmark of competition problems and the PutnamBench
@@ -37,13 +38,15 @@ sees it as a one-step proof. No gold label exists for a single step inside a lib
 proof, so the gold set checks statements, not steps. Judges from other model
 families label the same proofs; we use a judge's labels only if its
 % DRAFT (Dec 14 r13): the gold set the selection rule uses is named.
-gold accuracy on 176 balanced problems is within 5 points of the better Claude judge and its step-level
-$\kappa$ with the Claude consensus is at least 0.60
-(Appendix~\ref{app:third-judge}).
+% DRAFT (Dec 14 r14): 171 scored problems; admission by agreement with Claude said to be circular; all judges reported.
+gold accuracy on 171 balanced problems with one known class is within 5 points of the better Claude judge and its
+step-level $\kappa$ with the Claude consensus is at least 0.60. The second condition admits judges partly for
+agreeing with Claude, so the admitted judges are not an independent check of the Claude labels.
 % DRAFT (Dec 14): judge list shortened for space.
 % DRAFT (Dec 14 r13): the StepFun judge named as in the Introduction; appendix figure panels still say Step.
 We ran five: Nemotron 3.5 Super, GLM 5.3 Flash, the StepFun judge (``Step'' in appendix figure panels), MiniMax
-M3.1 Flash and Mistral Large 4, and use the first three.
+M3.1 Flash and Mistral Large 4 (stopped early), use the first three, and report all five in
+Appendix~\ref{app:third-judge}.
 
 % DRAFT (clarity pass): 'free' is jargon (it meant: costs no model call).
 A second label, which needs no judge, is the premise area: the premises of a step are the
