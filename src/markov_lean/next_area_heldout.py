@@ -129,16 +129,22 @@ def read_label_run(labels: str | None, ref: str, repo: str = ".") -> dict:
         p = Path(labels)
         lab = pd.read_parquet(p)
         sample = json.loads((p.parent / "sample.json").read_text())
+        st = p.parent / "summary.json"
+        status = json.loads(st.read_text()).get("status", {}) if st.exists() else {}
         src = {"labels": str(p), "ref": None, "commit": None}
     else:
         lab = pd.read_parquet(io.BytesIO(git_show(ref, f"{LABEL_DIR}/labels.parquet", repo)))
         sample = json.loads(git_show(ref, f"{LABEL_DIR}/sample.json", repo))
+        try:
+            status = json.loads(git_show(ref, f"{LABEL_DIR}/summary.json", repo)).get("status", {})
+        except Exception:  # an older run without a summary
+            status = {}
         sha = subprocess.run(["git", "-C", repo, "rev-parse", ref], capture_output=True, check=True,
                              text=True).stdout.strip()
         date = subprocess.run(["git", "-C", repo, "show", "-s", "--format=%cI", ref], capture_output=True,
                               check=True, text=True).stdout.strip()
         src = {"labels": f"{ref}:{LABEL_DIR}/labels.parquet", "ref": ref, "commit": sha, "commit_date": date}
-    return {"labels": lab, "sample": sample, "source": src}
+    return {"labels": lab, "sample": sample, "source": src, "status": status}
 
 
 def one_goal_areas(lab: pd.DataFrame) -> pd.DataFrame:
@@ -740,10 +746,13 @@ def run(labels: str | None = None, ref: str = LABEL_REF, steps: str = DEFAULT_ST
     from . import goal_tree as gt
 
     tree = gt.build_tree(st, log=say)
+    # Requests that ended for good (e.g. the answer ran past the token limit) count as answered: the
+    # run is complete when every request has a final status, not when every request has a label.
+    answered = max(labelled, sum(int(v) for v in L.get("status", {}).get("proofs:one_goal", {}).values()))
     S = {"source": L["source"], "steps": str(steps), "n_boot": n_boot, "seed": seed,
-         "run": {"requested": requested, "labelled": labelled, "proofs": len(proofs)},
-         "partial": (f"{labelled} of {requested} one-goal requests labelled; rerun when the rest land"
-                     if requested and labelled < requested else None),
+         "run": {"requested": requested, "labelled": labelled, "answered": answered, "proofs": len(proofs)},
+         "partial": (f"{answered} of {requested} one-goal requests answered; rerun when the rest land"
+                     if requested and answered < requested else None),
          "command": command or "python -m markov_lean.next_area_heldout --fetch"}
     S["one_goal"] = analyse(st, areas, n_boot, seed, home_excursion=home_excursion, tree=tree, say=say)
     if claude:

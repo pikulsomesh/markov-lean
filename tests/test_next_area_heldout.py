@@ -181,3 +181,20 @@ def test_run_writes_every_output(tmp_path):
     m = pd.read_csv(out / "metrics.csv")
     assert set(m["split"]) == {"file", "folder"} and set(m["labels"]) == {"one_goal", "claude"}
     assert N.main(["--out", str(out), "--figures", "", "--redraw"]) == 0
+
+
+def test_read_label_run_reads_final_status(tmp_path):
+    import json
+
+    import pandas as pd
+
+    from markov_lean.next_area_heldout import read_label_run
+
+    pd.DataFrame({"proof_id": ["p"], "step": [0], "judge": ["x#one_goal_bare"], "msc": ["11"]}).to_parquet(
+        tmp_path / "labels.parquet")
+    (tmp_path / "sample.json").write_text(json.dumps({"proof_ids": ["p"]}))
+    (tmp_path / "summary.json").write_text(json.dumps({"status": {"proofs:one_goal": {"ok": 1, "max_tokens": 2}}}))
+    L = read_label_run(str(tmp_path / "labels.parquet"), "unused")
+    assert L["status"]["proofs:one_goal"] == {"ok": 1, "max_tokens": 2}
+    (tmp_path / "summary.json").unlink()
+    assert read_label_run(str(tmp_path / "labels.parquet"), "unused")["status"] == {}

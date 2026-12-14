@@ -1,7 +1,8 @@
 % DRAFT: wording is the author's to rewrite
+% DRAFT (Dec 14): numbers refreshed from the final labels (dd68b38).
 % Every number is copied from results/robustness/next_area_heldout/REPORT.md
 % (python -m markov_lean.next_area_heldout --fetch; no API call), labels from branch one-goal-bare-labels
-% at commit daa4f54f331a309f14ec0064252cc2109f985162 (15,959 of 15,969 one-goal requests labelled).
+% at commit dd68b38866ed4e6ef9820f4394ca0609620ad9e2 (run complete: 15,967 of 15,969 one-goal requests labelled, 2 ended at the token limit).
 % Figure: paper/figures/fig_next_area_heldout.pdf (a copy of results/robustness/next_area_heldout/next_area_heldout.pdf).
 
 \subsection{Next area with labels made one goal at a time: sequence against goal tree}
@@ -37,28 +38,28 @@ that parent is not the previous labelled step, and only there do models (2) and 
 tunes the mixture weights and the home shrinkage, and each of folds 1 to 4 is scored by models fitted on the
 other four. \emph{By folder}: each top-level Mathlib folder is predicted by models fitted on proofs from all
 other folders (folders with fewer than 20 sampled proofs are held out together), with weights tuned on the
-proofs of file fold~0, which are never scored. Both splits score the same 12{,}035 targets in 808 proofs, of
+proofs of file fold~0, which are never scored. Both splits score the same 12{,}040 targets in 808 proofs, of
 which 1{,}828 are \emph{switch steps} (the one-goal area differs from that of the previous labelled step) and
-2{,}269 are branch steps. We report top-1 and top-3 accuracy, the accuracy on switch steps, macro-F1 (the
+2{,}270 are branch steps. We report top-1 and top-3 accuracy, the accuracy on switch steps, macro-F1 (the
 mean over the 24 areas with at least 20 scored steps of the F1 score, the harmonic mean of precision and
 recall) and the expected calibration error (ECE) of the top-1 probability over ten equal-width bins.
 Intervals are 95\% percentile intervals over 1{,}000 bootstrap resamples of proofs, and differences between
 models are paired on the same resamples.
 
 \paragraph{Results.} Table~\ref{tab:next-area-heldout} and Figure~\ref{fig:next-area-heldout} give the
-results. Held out by file, goal text alone reaches top-1 accuracy 0.746 [0.721, 0.772], the first-order chain
-0.835 [0.817, 0.853], proof home 0.854 [0.838, 0.871] and the goal tree 0.854 [0.838, 0.871]. The goal tree
+results. Held out by file, goal text alone reaches top-1 accuracy 0.744 [0.720, 0.770], the first-order chain
+0.835 [0.817, 0.853], proof home 0.854 [0.837, 0.871] and the goal tree 0.854 [0.837, 0.871]. The goal tree
 is above the chain by 0.019 [0.014, 0.025] in top-1 over all targets, by 0.089 [0.073, 0.107] on branch steps
 and by 0.151 [0.134, 0.169] on switch steps, where the chain almost always predicts no change (top-1 0.020
-[0.011, 0.030]). With goal text added to both, the tree is above the chain by 0.016 [0.012, 0.021] (branch
-steps 0.065 [0.050, 0.082]). Held out by folder, goal text drops to 0.645 [0.616, 0.675] while the sequence
-models barely move, and the tree is above the chain by 0.017 [0.013, 0.020] alone and by 0.021 [0.016, 0.027]
+[0.011, 0.030]). With goal text added to both, the tree is above the chain by 0.015 [0.011, 0.020] (branch
+steps 0.065 [0.050, 0.082]). Held out by folder, goal text drops to 0.644 [0.616, 0.675] while the sequence
+models barely move, and the tree is above the chain by 0.017 [0.013, 0.020] alone and by 0.021 [0.016, 0.026]
 with goal text. The tree does not beat proof home: their difference is 0.000 [$-0.012$, 0.010] by file, and
 proof home is the more accurate of the two on switch steps (0.335 [0.316, 0.352] against 0.171 [0.157,
 0.187]). Adding goal text to the tree raises accuracy on switch steps (0.222 [0.204, 0.241]) but not over all
-targets (0.851 [0.834, 0.867]), because the weights were tuned for log loss on fold~0. Macro-F1 ranks the
+targets (0.851 [0.834, 0.868]), because the weights were tuned for log loss on fold~0. Macro-F1 ranks the
 models in the same order as top-1 but with wide, skewed intervals, since most areas occur in few proofs (goal
-tree 0.543 [0.497, 0.560], chain 0.510 [0.464, 0.527], goal text 0.223 [0.188, 0.242], proof home 0.668
+tree 0.544 [0.497, 0.561], chain 0.510 [0.465, 0.527], goal text 0.225 [0.188, 0.244], proof home 0.668
 [0.520, 0.674]). Calibration is close for every model held out by file (ECE from 0.007 for home and excursion to 0.055
 for goal tree with goal text); held out by folder, the chain and the tree become overconfident (ECE 0.104 and
 0.097).
@@ -82,7 +83,7 @@ $t$, which used the tactic of step $t$; a tool that reads only goals cannot see 
 \begin{table*}[t]
   \centering
   \footnotesize
-  \caption{Next area from one-goal labels, on the same 12{,}035 held-out targets in 808 proofs for both splits.
+  \caption{Next area from one-goal labels, on the same 12{,}040 held-out targets in 808 proofs for both splits.
   Top-1 and top-3 accuracy over all targets, and top-1 accuracy on the 1{,}828 switch steps. Chain: first-order
   chain on the previous step's area; goal tree: the same on the area of the step's parent in the goal tree; text
   mixtures are weighted geometric means tuned on file fold~0. Home and excursion is the hidden semi-Markov model
@@ -97,16 +98,16 @@ $t$, which used the tactic of step $t$; a tool that reads only goals cannot see 
     Model & Top-1 & Top-3 & Switch top-1 & Top-1 & Top-3 & Switch top-1 \\
     \midrule
     Most frequent area & 0.342 [0.306, 0.380] & 0.730 [0.702, 0.758] & 0.165 [0.141, 0.189] & 0.034 [0.022, 0.047] & 0.421 [0.385, 0.458] & 0.043 [0.025, 0.063] \\
-    Goal text & 0.746 [0.721, 0.772] & 0.884 [0.865, 0.901] & 0.329 [0.309, 0.349] & 0.645 [0.616, 0.675] & 0.834 [0.813, 0.855] & 0.291 [0.266, 0.314] \\
-    First-order chain & 0.835 [0.817, 0.853] & 0.913 [0.899, 0.925] & 0.020 [0.011, 0.030] & 0.835 [0.817, 0.853] & 0.894 [0.881, 0.908] & 0.009 [0.005, 0.013] \\
-    Proof home & 0.854 [0.838, 0.871] & 0.945 [0.939, 0.952] & 0.335 [0.316, 0.352] & 0.854 [0.838, 0.871] & 0.943 [0.936, 0.950] & 0.333 [0.314, 0.350] \\
-    Home and excursion & 0.860 [0.846, 0.874] & 0.941 [0.934, 0.948] & 0.216 [0.196, 0.236] & 0.858 [0.843, 0.873] & 0.934 [0.925, 0.941] & 0.201 [0.181, 0.218] \\
-    Goal tree & 0.854 [0.838, 0.871] & 0.917 [0.905, 0.929] & 0.171 [0.157, 0.187] & 0.852 [0.834, 0.869] & 0.907 [0.894, 0.920] & 0.170 [0.155, 0.185] \\
-    Goal tree + goal text & 0.851 [0.834, 0.867] & 0.929 [0.917, 0.941] & 0.222 [0.204, 0.241] & 0.826 [0.806, 0.845] & 0.918 [0.904, 0.931] & 0.220 [0.201, 0.239] \\
-    Chain + goal text & 0.835 [0.816, 0.853] & 0.925 [0.913, 0.936] & 0.127 [0.107, 0.147] & 0.805 [0.783, 0.824] & 0.911 [0.896, 0.925] & 0.113 [0.093, 0.132] \\
+    Goal text & 0.744 [0.720, 0.770] & 0.884 [0.866, 0.902] & 0.329 [0.309, 0.349] & 0.644 [0.616, 0.675] & 0.835 [0.813, 0.855] & 0.289 [0.263, 0.312] \\
+    First-order chain & 0.835 [0.817, 0.853] & 0.913 [0.900, 0.925] & 0.020 [0.011, 0.030] & 0.835 [0.817, 0.853] & 0.894 [0.881, 0.908] & 0.009 [0.005, 0.013] \\
+    Proof home & 0.854 [0.837, 0.871] & 0.945 [0.939, 0.952] & 0.335 [0.316, 0.352] & 0.854 [0.837, 0.871] & 0.943 [0.936, 0.950] & 0.333 [0.314, 0.350] \\
+    Home and excursion & 0.860 [0.845, 0.874] & 0.941 [0.934, 0.948] & 0.217 [0.197, 0.236] & 0.858 [0.843, 0.872] & 0.934 [0.925, 0.941] & 0.201 [0.181, 0.219] \\
+    Goal tree & 0.854 [0.837, 0.871] & 0.917 [0.905, 0.930] & 0.171 [0.156, 0.188] & 0.852 [0.834, 0.869] & 0.907 [0.894, 0.920] & 0.170 [0.155, 0.186] \\
+    Goal tree + goal text & 0.851 [0.834, 0.868] & 0.929 [0.918, 0.941] & 0.222 [0.204, 0.241] & 0.826 [0.805, 0.845] & 0.918 [0.904, 0.931] & 0.220 [0.201, 0.239] \\
+    Chain + goal text & 0.835 [0.817, 0.853] & 0.925 [0.913, 0.937] & 0.128 [0.109, 0.148] & 0.805 [0.783, 0.824] & 0.911 [0.896, 0.925] & 0.113 [0.093, 0.133] \\
     \midrule
-    Goal tree $-$ chain & 0.019 [0.014, 0.025] & 0.005 [0.002, 0.008] & 0.151 [0.134, 0.169] & 0.017 [0.013, 0.020] & 0.013 [0.008, 0.018] & 0.161 [0.147, 0.177] \\
-    Tree + text $-$ chain + text & 0.016 [0.012, 0.021] & 0.005 [0.002, 0.007] & 0.095 [0.079, 0.113] & 0.021 [0.016, 0.027] & 0.007 [0.004, 0.010] & 0.107 [0.091, 0.124] \\
+    Goal tree $-$ chain & 0.019 [0.014, 0.025] & 0.005 [0.002, 0.008] & 0.151 [0.134, 0.169] & 0.017 [0.013, 0.020] & 0.013 [0.008, 0.018] & 0.161 [0.146, 0.177] \\
+    Tree + text $-$ chain + text & 0.015 [0.011, 0.020] & 0.005 [0.002, 0.007] & 0.094 [0.077, 0.112] & 0.021 [0.016, 0.026] & 0.007 [0.004, 0.010] & 0.107 [0.090, 0.123] \\
     \bottomrule
   \end{tabular}
 \end{table*}
