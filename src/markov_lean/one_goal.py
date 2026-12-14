@@ -170,7 +170,8 @@ def plan_proof_view(proofs: list[J.Proof], expert: list[tuple[J.Proof, int]]) ->
 def label_proof_view(client: nj.NimClient, unit: dict, proof: J.Proof, s: oj.LocalSettings,
                      sleep: Callable[[float], None] = time.sleep) -> dict:
     name = judge_for(s.model, s.prompt, PV.CONDITION, "proof", unit["repeat"])
-    res = PV.label_target(client, PV.target_view(proof, unit["step"]), s, name, sleep=sleep)
+    rs = PV.repeat_settings(s, unit["repeat"])
+    res = PV.label_target(client, PV.target_view(proof, unit["step"]), rs, name, sleep=sleep)
     ans = res.to_json()
     if ans.get("issue"):
         ans["issue"] = dict(ans["issue"], judge=name, proof_id=proof.proof_id)

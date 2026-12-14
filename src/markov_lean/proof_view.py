@@ -5,12 +5,15 @@ theorem name replaced by "(not shown)" (the statement is kept), and asks for the
 step number, under prompt ``pv1`` (``prompts.SYSTEM_PROMPT_PROOF_VIEW``: the production prompt without its
 bookkeeping line). The answer echoes the step number it labelled, and both numbers are stored, so the rate at which
 the judge labels a step other than the one asked (and whether its label then matches that other step's label) can
-be measured. Every step is asked twice (repeats 0 and 1) with the same decoding.
+be measured. Every step is asked twice: repeat 0 with the one-goal runs' decoding (temperature 0), repeat 1 as an
+independent draw (temperature ``REPEAT_TEMPERATURE``, another seed), so the two labels of a step can disagree for
+reasons other than server nondeterminism and can be combined.
 
 This module holds the request, the answer parsing and the echo table; ``one_goal`` plans, runs and exports.
 """
 from __future__ import annotations
 
+import dataclasses
 import time
 from typing import Callable
 
@@ -53,6 +56,18 @@ def parse_answer(data: dict | None, proof: P.TargetProof, name: str) -> tuple[li
     if echoed is None:
         return [row], {**base, "issue": "partial", "detail": "no step number echoed"}
     return [row], None
+
+
+REPEAT_TEMPERATURE = 0.7
+REPEAT_SEED_OFFSET = 1000
+
+
+def repeat_settings(s: oj.LocalSettings, repeat: int | None) -> oj.LocalSettings:
+    """Decoding for one repeat: repeat 0 keeps ``s``; repeat 1 samples at ``REPEAT_TEMPERATURE`` with another seed."""
+    if not repeat:
+        return s
+    return dataclasses.replace(s, temperature=max(s.temperature, REPEAT_TEMPERATURE),
+                               seed=s.seed + REPEAT_SEED_OFFSET * int(repeat))
 
 
 def label_target(client: nj.NimClient, proof: P.TargetProof, s: oj.LocalSettings, name: str,

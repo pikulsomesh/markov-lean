@@ -126,7 +126,7 @@ def test_run_labels_each_step_twice_and_resumes(steps, cfg, tmp_path):
     assert users and all("Theorem: (not shown)" in u and len(TARGET_RE.findall(u)) == 1 for u in users)
     systems = {b["messages"][0]["content"] for b in client.bodies}
     assert systems == {P.SYSTEM_PROMPT_PROOF_VIEW}
-    assert {b["temperature"] for b in client.bodies} == {0.0}
+    assert {b["temperature"] for b in client.bodies} == {0.0, PV.REPEAT_TEMPERATURE}
     lab = pd.read_parquet(out / "labels.parquet")
     assert set(lab["judge"]) == {f"nim/{MODEL}@pv1#proof_view_r0", f"nim/{MODEL}@pv1#proof_view_r1"}
     assert (lab["step"] >= 0).all()
@@ -157,3 +157,12 @@ def test_off_by_one_is_measured(steps, cfg, tmp_path):
     summ = json.loads((out / "summary.json").read_text())["echo"]
     assert summ["echo_differs"] == len(diff) and summ["echo_off_by_one_shown"] == len(diff)
     assert summ["differs_and_matches_echoed_step_label"] == int(known["matches_echoed_step_label"].sum())
+
+
+def test_repeat_settings_second_draw_is_independent():
+    from markov_lean import ollama_judge as oj, proof_view as PV
+    s = oj.LocalSettings(model="m")
+    assert PV.repeat_settings(s, 0) is s
+    r1 = PV.repeat_settings(s, 1)
+    assert r1.temperature == PV.REPEAT_TEMPERATURE and r1.seed == s.seed + PV.REPEAT_SEED_OFFSET
+    assert r1.model == s.model
