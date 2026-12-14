@@ -188,6 +188,65 @@ def render_user_v2(proof: J.Proof) -> str:
     return "\n".join(parts)
 
 
+# --------------------------------------------------------------------------- proof view (one target step)
+
+PROOF_VIEW_VERSION = "pv1"
+# The production prompt's line that tells the judge what to do with bookkeeping goals; the proof view leaves it out,
+# so the judge gets no instruction that pulls a step's label towards the theorem's or the surrounding argument's area.
+BOOKKEEPING_LINE = ("Goals that are pure logic or bookkeeping (introducing variables, splitting conjunctions) take "
+                    "the area of the surrounding argument, not 03, unless the goal itself is about logic or set theory.")
+WHOLE_PROOF_LINE = "Then give one area for the whole proof: the area of the theorem's statement."
+TARGET_LINE = ("You are shown the whole proof, but label only ONE step: the target step named at the end of the "
+               "request. In `step` write the number of the step you labelled, in `msc` the area of its goal and in "
+               "`confidence` how sure you are.")
+
+
+def _proof_view_system() -> str:
+    """``judge.SYSTEM_PROMPT`` with the bookkeeping line removed and the whole-proof line replaced by the
+    one-target-step and echo instruction; every other word is the production prompt's."""
+    base = J.SYSTEM_PROMPT
+    for part in (" " + BOOKKEEPING_LINE, WHOLE_PROOF_LINE):
+        if part not in base:  # the production prompt changed; this copy must be redone by hand
+            raise RuntimeError(f"production prompt no longer holds: {part[:60]!r}")
+    return base.replace(" " + BOOKKEEPING_LINE, "").replace(WHOLE_PROOF_LINE, TARGET_LINE)
+
+
+SYSTEM_PROMPT_PROOF_VIEW = _proof_view_system()
+
+
+@dataclass
+class TargetProof(J.Proof):
+    """A proof as the judges see it, with the one step to label (its true step number)."""
+    target: int | None = None
+
+
+def output_schema_proof_view() -> dict:
+    """One step's label: the echoed step number first, then its code and confidence."""
+    return {
+        "type": "object",
+        "properties": {"step": {"type": "integer"}, "msc": {"type": "string", "enum": list(msc.CODES)},
+                       "confidence": {"type": "number"}},
+        "required": ["step", "msc", "confidence"],
+        "additionalProperties": False,
+    }
+
+
+def render_user_proof_view(proof: J.Proof) -> str:
+    """``judge.render_user`` for the whole proof, without "label each one", ending with the target step."""
+    target = getattr(proof, "target", None)
+    if target is None or not proof.steps:
+        raise ValueError("the proof view needs a TargetProof with steps and a target step")
+    parts = [f"Theorem: {proof.theorem}", "", "Statement (initial goal):", proof.statement, ""]
+    if proof.n_steps_total > len(proof.steps):
+        parts.append(f"The proof has {proof.n_steps_total} steps; {len(proof.steps)} of them are shown.")
+    parts.append("Proof steps, with the step numbers given:")
+    for s in proof.steps:
+        parts += [f"[step {s.step}] tactic: {s.tactic}", "goal before:", s.state_before, ""]
+    parts += ["State after the last shown step:", proof.steps[-1].state_after, "",
+              f"Target step: label step {target} only, and write {target} in `step`."]
+    return "\n".join(parts)
+
+
 @dataclass(frozen=True)
 class PromptVersion:
     name: str
@@ -200,6 +259,9 @@ class PromptVersion:
 PROMPTS: dict[str, PromptVersion] = {
     "v1": PromptVersion("v1", J.SYSTEM_PROMPT, J.render_user, J.output_schema),
     "v2": PromptVersion("v2", SYSTEM_PROMPT_V2, render_user_v2, output_schema_v2, extra_output_tokens=48),
+    # one target step of a whole proof (markov_lean.one_goal --view proof); not for whole-proof labelling
+    PROOF_VIEW_VERSION: PromptVersion(PROOF_VIEW_VERSION, SYSTEM_PROMPT_PROOF_VIEW, render_user_proof_view,
+                                      output_schema_proof_view),
 }
 
 

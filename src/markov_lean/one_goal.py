@@ -18,8 +18,14 @@ are the context controls' sample (``context_control.plan``, seed 0, 300 proofs),
 the shuffled-order controls.  The one-goal judge also labels every step of the expert sample
 (``data/expert/items.json``), so its labels can be scored against the expert's.
 
+``--view proof`` (``proof_view``) instead shows each sampled proof whole, theorem name hidden, and asks for ONE
+target step per request, twice (repeats 0 and 1), under prompt ``pv1``, the production prompt without its bookkeeping
+line; the answer echoes the step number it labelled, and ``echo.parquet`` holds asked and echoed steps.  No batched
+request is sent in this view.
+
 Labels: judges ``nim/<model>#batched`` and ``nim/<model>#one_goal`` (``#one_goal_bare`` for ``--view
-goal``), true step numbers, in ``results/one_goal/<model>/``.  The analysis is ``calibration.py
+goal``, ``nim/<model>@pv1#proof_view_r0`` and ``#proof_view_r1`` for ``--view proof``), true step numbers, in
+``results/one_goal/<model>/``.  The analysis is ``calibration.py
 one-goal``: ``rho_wp`` per condition on the same pairs and the calibrated ratio batched / one-goal.
 
 The key is read from ``NVIDIA_API_KEY`` and never printed or written; ``estimate``, ``export`` and
@@ -45,10 +51,11 @@ from . import nim_context_control as ncc
 from . import nim_judge as nj
 from . import ollama_judge as oj
 from . import prompts as P
+from . import proof_view as PV
 
 DEFAULT_ROOT = Path("results") / "one_goal"
 DEFAULT_ITEMS = Path("data") / "expert" / "items.json"
-VIEWS = ("statement", "goal")
+VIEWS = ("statement", "goal", "proof")
 HIDDEN = "(not shown)"
 PROGRESS = "progress.jsonl"
 SAMPLE = "sample.json"
@@ -58,12 +65,25 @@ def default_out(model: str, view: str = "statement") -> Path:
     return DEFAULT_ROOT / (nj.slug(model) + ("" if view == "statement" else "_" + view))
 
 
-def cond_name(condition: str, view: str) -> str:
+def cond_name(condition: str, view: str, repeat: int | None = None) -> str:
+    if condition == PV.CONDITION:
+        return f"{PV.CONDITION}_r{int(repeat or 0)}"
     return condition if condition == "batched" or view == "statement" else "one_goal_bare"
 
 
-def judge_for(model: str, prompt: str, condition: str, view: str = "statement") -> str:
-    return f"{nj.judge_name(model, prompt)}#{cond_name(condition, view)}"
+def judge_for(model: str, prompt: str, condition: str, view: str = "statement", repeat: int | None = None) -> str:
+    return f"{nj.judge_name(model, prompt)}#{cond_name(condition, view, repeat)}"
+
+
+def prompt_for(view: str, prompt: str) -> str:
+    """The proof view has its own prompt (``pv1``), which no other view may use."""
+    if view == "proof":
+        if prompt not in (P.DEFAULT_VERSION, P.PROOF_VIEW_VERSION):
+            raise ValueError(f"--view proof uses prompt {P.PROOF_VIEW_VERSION}, not {prompt}")
+        return P.PROOF_VIEW_VERSION
+    if prompt == P.PROOF_VIEW_VERSION:
+        raise ValueError(f"prompt {P.PROOF_VIEW_VERSION} labels one target step; use it with --view proof")
+    return prompt
 
 
 def data_paths(run: str, steps: str | None, labels: str | None) -> tuple[str, str]:
@@ -106,9 +126,12 @@ def expert_steps(steps: pd.DataFrame, items_path: str | Path, cfg: J.JudgeConfig
     return out
 
 
-def plan_units(proofs: list[J.Proof], expert: list[tuple[J.Proof, int]]) -> list[dict]:
+def plan_units(proofs: list[J.Proof], expert: list[tuple[J.Proof, int]], view: str = "statement") -> list[dict]:
     """Expert steps first (a few hundred requests), then each sampled proof: its batched request followed
-    by one request per shown step, so a stopped run leaves whole proofs."""
+    by one request per shown step, so a stopped run leaves whole proofs.  In the proof view: no batched
+    request, and each step twice (every shown step at repeat 0, then every shown step at repeat 1)."""
+    if view == "proof":
+        return plan_proof_view(proofs, expert)
     units = []
     for proof, step in expert:
         units.append({"key": f"{proof.proof_id}|one_goal|{step}", "proof_id": proof.proof_id,
@@ -127,9 +150,39 @@ def plan_units(proofs: list[J.Proof], expert: list[tuple[J.Proof, int]]) -> list
     return out
 
 
+def _pv_unit(proof_id: str, step: int, repeat: int, set_: str) -> dict:
+    return {"key": f"{proof_id}|{PV.CONDITION}|{step}|r{repeat}", "proof_id": proof_id, "condition": PV.CONDITION,
+            "step": step, "repeat": repeat, "set": set_}
+
+
+def plan_proof_view(proofs: list[J.Proof], expert: list[tuple[J.Proof, int]]) -> list[dict]:
+    units = [_pv_unit(p.proof_id, st, r, "expert") for p, st in expert for r in PV.REPEATS]
+    for proof in proofs:
+        units += [_pv_unit(proof.proof_id, s.step, r, "proofs") for r in PV.REPEATS for s in proof.steps]
+    seen, out = set(), []
+    for u in units:
+        if u["key"] not in seen:
+            seen.add(u["key"])
+            out.append(u)
+    return out
+
+
+def label_proof_view(client: nj.NimClient, unit: dict, proof: J.Proof, s: oj.LocalSettings,
+                     sleep: Callable[[float], None] = time.sleep) -> dict:
+    name = judge_for(s.model, s.prompt, PV.CONDITION, "proof", unit["repeat"])
+    res = PV.label_target(client, PV.target_view(proof, unit["step"]), s, name, sleep=sleep)
+    ans = res.to_json()
+    if ans.get("issue"):
+        ans["issue"] = dict(ans["issue"], judge=name, proof_id=proof.proof_id)
+    return {"key": unit["key"], "proof_id": proof.proof_id, "condition": PV.CONDITION, "step": unit["step"],
+            "repeat": unit["repeat"], "set": unit["set"], "answer": ans}
+
+
 def label_unit(client: nj.NimClient, unit: dict, proof: J.Proof, s: oj.LocalSettings, view: str,
                sleep: Callable[[float], None] = time.sleep) -> dict:
     cond = unit["condition"]
+    if cond == PV.CONDITION:
+        return label_proof_view(client, unit, proof, s, sleep)
     name = judge_for(s.model, s.prompt, cond, view)
     if cond == "batched":
         shown, back = proof, None
@@ -201,6 +254,8 @@ def estimate(units: list[dict], by_id: dict[str, J.Proof], s: oj.LocalSettings, 
         proof = by_id[u["proof_id"]]
         if u["condition"] == "batched":
             ptok += oj.estimated_prompt_tokens(proof, s)
+        elif u["condition"] == PV.CONDITION:
+            ptok += oj.estimated_prompt_tokens(PV.target_view(proof, u["step"]), s)
         else:
             st = next(x for x in proof.steps if x.step == u["step"])
             ptok += oj.estimated_prompt_tokens(goal_view(proof.theorem, proof.statement, st, view), s)
@@ -217,10 +272,16 @@ def estimate(units: list[dict], by_id: dict[str, J.Proof], s: oj.LocalSettings, 
 def estimate_text(e: dict) -> str:
     k = e["by_kind"]
     lat = ", ".join(f"{t} s: {h:.1f} h" for t, h in e["hours_if_answers_take_s"].items())
-    return "\n".join([
-        f"One-goal judge, {e['model']} (prompt {e['prompt']}, view {e['view']}): {e['requests']:,} requests "
-        f"to send now: {k.get('expert:one_goal', 0)} expert-sample steps, {k.get('proofs:batched', 0)} proofs "
-        f"batched, {k.get('proofs:one_goal', 0)} steps of those proofs one at a time.",
+    if e["view"] == "proof":
+        first = (f"Proof view, {e['model']} (prompt {e['prompt']}, view proof): {e['requests']:,} requests to send "
+                 f"now: {k.get('expert:proof_view', 0)} expert-sample step requests and "
+                 f"{k.get('proofs:proof_view', 0)} step requests of {e['proofs']:,} proofs (each step twice, "
+                 "the whole proof in every request).")
+    else:
+        first = (f"One-goal judge, {e['model']} (prompt {e['prompt']}, view {e['view']}): {e['requests']:,} requests "
+                 f"to send now: {k.get('expert:one_goal', 0)} expert-sample steps, {k.get('proofs:batched', 0)} proofs "
+                 f"batched, {k.get('proofs:one_goal', 0)} steps of those proofs one at a time.")
+    return "\n".join([first,
         f"Prompt tokens about {e['prompt_tokens']:,} (3 chars/token, errs high). Cost: $0 (NVIDIA's free API).",
         f"Time: {e['hours_at_rpm']:.1f} h at --rpm {e['rpm']:g} ({e['hours_at_40_rpm']:.1f} h at 40/min); with "
         f"{e['workers']} workers, if each answer takes {lat}.",
@@ -246,6 +307,10 @@ def export(out: str | Path, echo: Callable[[str], None] = print) -> dict:
         st.setdefault(k, {})[s] = st.setdefault(k, {}).get(s, 0) + 1
     summ = {"status": st, "label_rows": int(len(lab)),
             "judges": sorted(lab["judge"].astype(str).unique().tolist()) if len(lab) else []}
+    if any(rec.get("condition") == PV.CONDITION for rec in done.values()):
+        echo_df = PV.echo_frame(done)
+        echo_df.to_parquet(out / "echo.parquet", index=False)
+        summ["echo"] = PV.echo_summary(echo_df)
     (out / "summary.json").write_text(json.dumps(summ, indent=1))
     echo(f"{len(lab):,} label rows -> {out / 'labels.parquet'}; " +
          "; ".join(f"{k}: " + ", ".join(f"{s} {n}" for s, n in v.items()) for k, v in sorted(st.items())))
@@ -281,12 +346,16 @@ def run_label(steps: pd.DataFrame, out: str | Path, s: oj.LocalSettings, *, clie
     by_id = {p.proof_id: p for p in proofs}
     for p, _ in expert:
         by_id.setdefault(p.proof_id, p)
-    units = plan_units(proofs, expert)
+    units = plan_units(proofs, expert, view)
     sp = out / SAMPLE
     meta = {"model": s.model, "prompt": s.prompt, "view": view, "seed": seed, "n_proofs": n_proofs,
             "proof_ids": [p.proof_id for p in proofs], "expert_items": str(items) if expert else None,
             "unit_keys": [u["key"] for u in units], "endpoint": client.host,
-            "judges": {c: judge_for(s.model, s.prompt, c, view) for c in ("batched", "one_goal")}}
+            "judges": ({f"{PV.CONDITION}_r{r}": judge_for(s.model, s.prompt, PV.CONDITION, view, r) for r in PV.REPEATS}
+                       if view == "proof" else
+                       {c: judge_for(s.model, s.prompt, c, view) for c in ("batched", "one_goal")}),
+            "temperature": s.temperature, "retry_temperature": max(s.temperature, 0.3), "decoding_seed": s.seed,
+            "max_tokens": s.num_predict(1)}
     if sp.exists():
         old = json.loads(sp.read_text())
         for k in ("model", "prompt", "view", "seed", "proof_ids"):
@@ -297,7 +366,7 @@ def run_label(steps: pd.DataFrame, out: str | Path, s: oj.LocalSettings, *, clie
     if limit is not None:
         pending = pending[:limit]
     echo(f"Sending to {client.host}: {len(pending):,} chat requests, model {s.model}, prompt {s.prompt}, "
-         f"temperature 0, view {view}. Each request holds one public Mathlib proof or one goal of it. Key from "
+         f"temperature {s.temperature:g}, view {view}. Each request holds one public Mathlib proof or one goal of it. Key from "
          f"${nj.DEFAULT_ENV_KEY} (never printed or written). Cost: $0.")
     if not pending:
         export(out, echo)
@@ -410,7 +479,11 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], nj.NimClien
         ap.error(f"no steps table at {steps_path}")
     labels = J._read_table(labels_path) if Path(labels_path).exists() else None
     cfg = J.load_config(a.config)
-    s = nj.settings_for(a.model, a.prompt, retries=a.retries, seed=a.seed, min_tokens=a.max_tokens)
+    try:
+        prompt = prompt_for(a.view, a.prompt)
+    except ValueError as exc:
+        ap.error(str(exc))
+    s = nj.settings_for(a.model, prompt, retries=a.retries, seed=a.seed, min_tokens=a.max_tokens)
     steps = J._read_table(steps_path).assign(proof_id=lambda d: d["proof_id"].astype(str))
     out = a.out or default_out(a.model, a.view)
     if a.cmd == "estimate":
@@ -419,15 +492,17 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], nj.NimClien
         by_id = {p.proof_id: p for p in proofs}
         for p, _ in expert:
             by_id.setdefault(p.proof_id, p)
-        units = plan_units(proofs, expert)
+        units = plan_units(proofs, expert, a.view)
         if Path(out, PROGRESS).exists():
             units = todo(units, read_progress(Path(out) / PROGRESS))
         echo(estimate_text(estimate(units, by_id, s, a.view, a.rpm, a.workers)))
         if a.example and proofs:
             p = proofs[0]
             client = nj.NimClient("https://offline.invalid/v1", None, limiter=None, structured="json_schema")
-            body = client.request_body(oj.chat_body(goal_view(p.theorem, p.statement, p.steps[0], a.view), s))
-            echo(f"First one-goal request of the proof sample ({p.proof_id}, step {p.steps[0].step}):")
+            shown = (PV.target_view(p, p.steps[0].step) if a.view == "proof"
+                     else goal_view(p.theorem, p.statement, p.steps[0], a.view))
+            body = client.request_body(oj.chat_body(shown, s, num_predict=s.num_predict(1)))
+            echo(f"First request of the proof sample ({p.proof_id}, step {p.steps[0].step}):")
             echo(json.dumps(body, indent=1, ensure_ascii=False))
         return 0
 
