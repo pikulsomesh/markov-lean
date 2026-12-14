@@ -1,4 +1,6 @@
-% DRAFT for the authors' wording. Not yet \input by main.tex; the paper loop decides where it goes.
+% DRAFT for the authors' wording.
+% DRAFT (Dec 14): now \input in sections/appendix.tex after judge_switch_replication, as a subsection (the
+% appendix has used all 26 section letters).
 % Numbers are macros (\nhc...) from results/names_hidden_compare/numbers.tex, made by
 %   scripts/names_hidden_compare.sh            (FINAL=1 once the names-hidden run is complete)
 % from existing labels only (no API call). While the run is incomplete the macros file defines
@@ -7,7 +9,7 @@
 % stops if the two disagree. Sentences marked "(speculative)" are readings, not tested claims.
 \input{../results/names_hidden_compare/numbers.tex}
 
-\section{Where reading the whole proof changes the labels}
+\subsection{Where reading the whole proof changes the labels}
 \label{app:names-hidden-vs-batched}
 
 \nhcPartial
@@ -77,9 +79,11 @@ differ.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/names_hidden_compare.pdf}
+% DRAFT (Dec 14): caption defines the matched ratio and the consensus so it stands alone.
 \caption{Batched against names-hidden labels of the same steps (Step~5 preview, one model and prompt).
-(A--C) Ratio of the within-proof matched ratio $\rho_{\mathrm{wp}}$, batched over names hidden, by Mathlib
-folder, by home area (the most frequent Claude consensus code of the proof) and by the place of the earlier
+(A--C) Ratio of the within-proof matched ratio $\rho_{\mathrm{wp}}$ (adjacent steps against equally similar far
+steps of the same proof), batched over names hidden, by Mathlib folder, by home area (the most frequent code of the
+Claude consensus (the area both Claude judges give a step) in the proof) and by the place of the earlier
 step of each pair in the proof; below 1, the batched labels hold more order coherence than their content
 explains. (D--F) Share of steps with the same code in both labellings. Points: estimates; bars: 95\%
 bootstrap intervals over proofs; dashed line: all steps. Groups with fewer than 25 proofs are pooled as

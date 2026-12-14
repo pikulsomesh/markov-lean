@@ -1,32 +1,29 @@
 % Every number is a macro or from results/robustness (Dec 8). ICML asks for one paragraph of 4 to 6 sentences.
-% DRAFT: abstract cut to the question, the design and the two primary estimands, each with its caveat.
-% DRAFT (clarity pass): first sentence split in two; it ran to 50 words.
+% DRAFT (Dec 14): abstract rewritten as the measurement version, 6 sentences (was 7). The order answer now comes
+% from the names-hidden one-goal run (macros resOGB, from the Step judge's one-goal REPORT.md under results/calibration);
+% the 'maybe' sentence and the goal-focus clause are gone; gold accuracy moved into the lesson sentence.
 Lean is a proof assistant in which a proof is a sequence of tactics, commands
 that each turn the current goal, the proposition still to be proved, into
-new goals. We ask whether a proof moves between areas of mathematics, taking
-a goal's area to be its top-level class in the Mathematics Subject
-Classification (MSC 2020).
-% DRAFT: judges and their checks in one sentence; the expert comparison with 0.109 removed.
-Two large language model (LLM) judges, models that name the area of each
-goal after reading the whole proof, label the steps of \resNumProofs{} proofs from Mathlib, Lean's mathematics
-library, with \resGoldAccHaiku\% and \resGoldAccSonnet\% accuracy on
-benchmark statements of known area, though other judges and a first expert check reproduce few of their single switches.
-% DRAFT: one primary prevalence estimand, reported with the range of Table 3.
-% DRAFT (Dec 13, data-flow check): prevalence is over the 7,781 proofs with 2+ consensus steps (33.1% over all 8,423).
-Our primary prevalence, the share of proofs of 8 or more tactics with two or more steps both judges label alike whose
-shared labels change area at least once, is \resSwitchJudgeHas\% [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi], but it runs from 1.8\% to
-62\% as the label rule and proof length change, so it describes the labels as much as the proofs.
-% DRAFT: one primary order estimand; it sits in same-goal moves (App. goal_focus).
-Our primary order statistic, the within-proof matched ratio, compares adjacent steps with equally similar
-steps further apart in the same proof: adjacent steps switch at \resCoherenceWP{}
-[\resCoherenceWPLo, \resCoherenceWPHi] times the far rate, mostly where the next step keeps working on the same goal.
-% DRAFT: the answer to "is the movement ordered?" is maybe: not yet separable from persistent judge errors (App. order_sim).
-% DRAFT (clarity pass): 'labellers without proof context' named as what they are.
-Whether the movement is ordered is a maybe: classifiers that see one goal at a time barely show this effect, but judge
-errors repeated over a few neighbouring steps, on a few percent of steps, would produce it with no order in the
-proofs, and our labels, made with the whole proof in view, cannot yet tell the two apart.
-% DRAFT: like-for-like prover numbers (tool on judged against self-labelled past steps).
-% DRAFT (clarity pass): 'next-area tool' was not defined in the abstract.
+new goals.
+% DRAFT (Dec 14): question and judges in one sentence.
+We ask whether a proof moves between areas of mathematics, taking a goal's area to be its top-level class in the
+Mathematics Subject Classification (MSC 2020), and label the steps of \resNumProofs{} proofs from Mathlib, Lean's
+mathematics library, with two large language model (LLM) judges, models that name each goal's area after
+reading the whole proof.
+% DRAFT (Dec 14): prevalence sentence shortened; numbers unchanged.
+Where both judges agree, the labels change area at least once in \resSwitchJudgeHas\% [\resSwitchJudgeHasLo,
+\resSwitchJudgeHasHi] of proofs of 8 or more tactics with two such steps, a share that runs from 1.8\% to 62\% with
+the label rule and proof length.
+% DRAFT (Dec 14): the order statistic now reported for the consensus and for the names-hidden one-goal judge.
+A within-proof matched ratio, which compares adjacent steps with equally similar steps further apart in the same
+proof, is \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi] for the judges' labels (1 means no order), but one
+judge labelling
+\resOGBProofsUsed{} of these proofs one goal at a time, with the theorem's name and statement hidden, gives \resOGBRhoAllOneGoalBare{} [\resOGBRhoAllOneGoalBareLo, \resOGBRhoAllOneGoalBareHi],
+against \resOGBRhoAllBatched{} [\resOGBRhoAllBatchedLo, \resOGBRhoAllBatchedHi] when it reads the same proofs whole.
+% DRAFT (Dec 14): the lesson of the measurement version.
+The order coherence of whole-proof labels is thus of the size that reading the whole proof produces, and
+sequence-level conclusions drawn from LLM labels can be unreliable even when single labels are about 90\% accurate
+(\resGoldAccHaiku\% and \resGoldAccSonnet\% on benchmark statements of known area).
 For provers, a tool that predicts the next area ranks the destination of a switch among its top three for 87\% of
 switches when past steps carry judge labels but 50\% when it labels them itself, and filtering the retrieval
 of lemmas to the step's area loses 4.6 points of recall@10, the share of cited lemmas ranked in the top ten.

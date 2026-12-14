@@ -63,78 +63,75 @@ further apart in the same proof whose goals are equally similar
   labelled with an area, the top-level class of the Mathematics Subject
   Classification (MSC 2020), by two large language model judges, and we keep
   the steps where both agree. A switch is a change of area between
+  % DRAFT (Dec 14): caption shortened for space; content unchanged.
   consecutive labelled steps. (A) Three Mathlib proofs, one box per labelled
   step coloured by area, with a black bar at each switch. (B) Switches per
-  move by proof length, observed and after shuffling each proof's own areas;
-  overall the observed rate is 0.71 [0.70, 0.72] times the shuffled rate. (C) Where the
-  next step goes, for the eight areas with most steps: each row gives the
-  share of a step's moves into each area, and the boxed diagonal is the
-  share that stays (all counts: Figure~\ref{fig:area-matrix}). (D) Proofs
-  keep a dominant area: the share of steps in the same area as the step $k$
+  move by proof length, observed and after shuffling each proof's own areas
+  (overall ratio 0.71 [0.70, 0.72]). (C) Where the next step goes, for the eight areas with most steps: each row
+  gives the share of a step's moves into each area; the boxed diagonal is the share that stays
+  (Figure~\ref{fig:area-matrix}). (D) The share of steps in the same area as the step $k$
   labelled steps earlier stays near 0.8, while a first-order area chain, in
-  which the next area depends only on the current one, decays to 0.47 at $k = 8$ when simulated with the
-  observed proof lengths; a model
+  which the next area depends only on the current one, decays to 0.47 at $k = 8$; a model
   with a home area per proof (Section~\ref{sec:home}) follows the data, but so
-  % DRAFT: the within-proof shuffle is now drawn in panel D.
-  does shuffling each proof's own areas (grey triangles) from $k = 2$ on (Appendix~\ref{app:home-nulls}),
-  so the curve reflects each proof's mix of areas more than its order.
-  Intervals and bands are 95\% bootstrap intervals over the
-  \resSwitchJudgeProofs{} proofs.}
+  does shuffling each proof's own areas (grey triangles) from $k = 2$ on (Appendix~\ref{app:home-nulls}).
+  Intervals and bands: 95\% bootstrap over the \resSwitchJudgeProofs{} proofs.}
   \label{fig:area-moves}
 \end{figure*}
 
 % DRAFT: primary estimands declared; everything else is a sensitivity analysis; the "no" outcome stated.
-% DRAFT (clarity pass): 'We fix ... would have answered no' read as a pre-set test; reworded as a summary choice, the 'answered no' sentence cut (analysis paper, no pass/fail framing).
-We summarize each half of the question with one quantity and report the others as sensitivity analyses: the share
-of Mathlib proofs of 8 or more tactics, each weighted equally, whose labels, kept where both judges agree, change
-area at least once
-(the prevalence), and $\rho_{\mathrm{wp}}$ with all three similarity measures of
-Section~\ref{sec:coherence-def}, which weights pairs of steps.
-% DRAFT: prevalence given as a range; the order effect stated with its size and the open context question.
-The prevalence is \resSwitchJudgeHas\% [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] but runs from 1.8\% to 62\%
-with the label rule and proof length, so we report it as a range. $\rho_{\mathrm{wp}}$ is \resCoherenceWP{}
-% DRAFT (clarity pass): 'an order effect of 5 to 10%' said what the 5 to 10% is a share of.
-[\resCoherenceWPLo, \resCoherenceWPHi], 5 to 10\% fewer adjacent switches by simulation if judge errors are independent,
-% DRAFT: where the effect sits (App. goal_focus) and the persistent-error answer (App. order_sim).
-% DRAFT (clarity pass): answer first; the last clause repeated the next paragraph ('What could make this wrong'). Saves a line.
-found mostly where the next step keeps working on the same goal. Our answer to whether the movement is ordered
-is maybe: judge errors that repeat one wrong area over a few neighbouring steps, on a few percent of steps, would
-produce it with no order in the proofs.
+% DRAFT (Dec 14): shortened; the sensitivity-analysis clause dropped for space.
+We summarize each half of the question with one quantity: the prevalence, the share of Mathlib proofs of 8 or
+more tactics whose labels, kept where both judges agree, change area at least once, and $\rho_{\mathrm{wp}}$ with
+all three similarity measures of Section~\ref{sec:coherence-def}. The prevalence is \resSwitchJudgeHas\%
+[\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] but runs from 1.8\% to 62\% with the label rule and proof length.
+% DRAFT (Dec 14): order answer from the names-hidden one-goal run (resOGB macros); label coherence and proof-order
+% coherence separated; the 'maybe' answer and the goal-focus clause removed.
+For order we separate label coherence, neighbouring labels sharing an area, from proof-order coherence, proofs
+staying in an area. The judges' labels are coherent ($\rho_{\mathrm{wp}} = \resCoherenceWP{}$
+[\resCoherenceWPLo, \resCoherenceWPHi]), but labels made without the proof's context are not: one judge labelling
+\resOGBSteps{} steps of \resOGBProofsUsed{} proofs one goal per request, with the theorem's name and statement
+hidden, gives \resOGBRhoAllOneGoalBare{} [\resOGBRhoAllOneGoalBareLo, \resOGBRhoAllOneGoalBareHi], against
+\resOGBRhoAllBatched{} [\resOGBRhoAllBatchedLo, \resOGBRhoAllBatchedHi] when it reads the same proofs whole
+(Table~\ref{tab:three-ratios}). The coherence of whole-proof labels is of the size that reading the whole proof
+produces.
 % DRAFT: "home area" claim reframed; a hidden home fits no better than heterogeneity-aware chains.
 Each proof keeps a dominant area, which a first-order area chain cannot reproduce
 but a shuffle of the proof's own steps nearly can (Figure~\ref{fig:area-moves}D).
 % DRAFT: next-area claim tied to judge labels of past steps.
-% DRAFT (clarity pass): 'a classifier's' named: it is the goal-only classifier of Section 3.3.
-The next area is predictable from judge labels of past steps, much less so from a goal-only classifier's labels, and the lemmas a
-step cites (its premises) come from several areas, so limiting premise retrieval to the step's area loses recall.
-% DRAFT: "as much as or more than" changed to "comparable to".
-Research formalizations keep their areas in runs to a degree comparable to Mathlib.
+% DRAFT (Dec 14): the goal-only classifier is described where it is first used.
+The next area is predictable from judge labels of past steps, much less so from those of a classifier that labels
+each goal on its own, and the lemmas a step cites (its premises) come from several areas, so limiting premise
+retrieval to the step's area loses recall.
+% DRAFT (Dec 14): the research formalizations are called case studies.
+Six research formalizations, the case studies of Section~\ref{sec:projects}, keep their labels in runs to a degree
+comparable to Mathlib.
 
 \paragraph{What could make this wrong.}
-% DRAFT: threats shortened; the full list is in the Limitations.
-The answer rests on the judges' labels. A judge reads the whole proof and may
-% DRAFT: persistent errors named as a threat to the order effect (App. order_sim).
-smooth its labels into runs or repeat an error over neighbouring steps, and a relabel with the steps shuffled is
-too small to rule this out (Section~\ref{sec:switches}). The gold set checks statements, not steps, and single switches replicate poorly
+% DRAFT (Dec 14): threats rewritten for the measurement version: label uncertainty versus sampling uncertainty.
+The answer rests on LLM labels. The one-goal comparison uses one judge from another model family, and labels made
+one goal at a time carry errors of their own, which pull $\rho_{\mathrm{wp}}$ toward 1
+(Section~\ref{sec:coherence-def}). Our intervals cover the sampling of proofs, not judge errors, context or judge
+family. The gold set checks statements, not steps, and single switches replicate poorly
 (Section~\ref{sec:data}), so the prevalence is a range over label choices.
 
 \paragraph{Contributions.}
 \begin{itemize}
   % DRAFT: judge count stated as run and kept; the replication checks named.
+  % DRAFT (Dec 14): shortened for space.
   \item Step-level MSC 2020 labels for \resNumProofs{} traced Mathlib
   proofs from two LLM judges, checked on a gold set built only from benchmark metadata
   \citep{zheng2022minif2f,tsoukalas2024putnambench}, against judges of other
-% DRAFT (clarity pass): pass/fail wording removed; 'expert check' says whose labels.
-  model families (three of the five we ran agree closely enough to use) and by one expert's labels, which show
-  that single switches replicate poorly.
-  % DRAFT: M2 removed from the contributions; the order effect stated as small.
-% DRAFT (clarity pass): one 60-word sentence split in two; 'classifiers that label each goal on its own' given their one name.
-  \item A within-proof, goal-matched switch ratio $\rho_{\mathrm{wp}}$, checked against goal-only classifiers and
-  by simulation: the order beyond goal content is small, sits in moves that keep one goal and is not yet separable
-  from persistent judge errors. A description of detours, lasting moves and a dominant area per proof.
+  model families and against one expert's labels, which show that single switches replicate poorly.
+  % DRAFT (Dec 14): the measurement method and the size and source of label-made coherence, with Table 1.
+  % DRAFT (Dec 14): 'persistent label errors' now 'label errors at measured rates' (calibrated no-order null).
+  \item A within-proof, goal-matched switch ratio $\rho_{\mathrm{wp}}$ with controls for each proof's area mix, goal
+  content, label errors at measured rates and whole-proof context (Table~\ref{tab:three-ratios}), and the finding that the
+  coherence of whole-proof labels is of the size that whole-proof reading produces.
+  % DRAFT (Dec 14): structure: detours, dominant area and the goal tree.
+  \item A description of detours, lasting moves, a dominant area per proof and the goal tree of each proof.
   % DRAFT: provers bullet gives like-for-like numbers.
   \item For provers, like-for-like next-area prediction (87\% top-3 with judge labels of past
   steps, 50\% without) and premise-retrieval tests of area filters and move bonuses.
-  % DRAFT: AI-versus-human comparison moved out of the contributions.
-  \item The same measurement on four human-written and two AI-written research formalizations under one rule.
+  % DRAFT (Dec 14): research formalizations named as case studies.
+  \item The same measurement on case studies: four human-written and two AI-written research formalizations.
 \end{itemize}
