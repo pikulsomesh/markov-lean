@@ -69,7 +69,8 @@ TERMS = [
     ("GLM", r"\bGLM\b", r"GLM\s+5\.3", False),
     ("MiniMax", r"MiniMax", r"MiniMax\s+M", False),
     ("Mistral", r"Mistral", r"Mistral\s+(Large|Medium|Small|\d)", False),
-    ("Step judge", r"\bStep\b(?!\s+\d|-)", r"Step\s+5", False),
+    # DRAFT (Dec 14 r13): the Step judge is now the StepFun judge (defined as StepFun's Step~5 preview).
+    ("StepFun judge", r"StepFun|\bStep\b(?!\s+\d|~\d|-)", r"StepFun's\s+Step~?\s*5", False),
     ("implied timescale", r"implied\s+timescales?", r"implied\s+timescales?\s+\$t_i|implied\s+timescales?,\s+the", True),
     ("Chapman-Kolmogorov", r"Chapman", r"Chapman--Kolmogorov\s+test\s+checks", True),
     ("target", r"\btargets?\b", r"target\s+is\s+the\s+statement|targets?,\s+the\s+statements?|targets?\s+\(the\s+statements?|the\s+target\s+is\s+the\s+statement", True),
