@@ -396,13 +396,13 @@ def _home_panel(ax, sim: pd.DataFrame, detours: dict | None = None, max_lag: int
     ax.set_xlabel("Labelled steps later")
     ax.set_ylabel("Same area as now")
     ax.set_xticks(range(1, max_lag + 1))
-    ax.set_ylim(0.2, 1.02)  # headroom above the curves holds the detour note
+    ax.set_ylim(0.2, 1.02)  # headroom above the curves (the detour note moved to the caption)
     ax.set_yticks([0.2, 0.4, 0.6, 0.8])
     ax.legend(frameon=False, loc="lower left", handlelength=1.8, borderaxespad=0.1, labelspacing=0.25)
     if detours:
+        # The detour shares belong to Section 4.3, not to this lag curve: they are kept in the numbers JSON and
+        # stated in the caption, not drawn on the panel.
         o, sh = detours["observed"], detours["shuffle"]
-        ax.text(0.98, 0.98, f"switches that later return\n{o['detour']:.0%} (shuffled {sh['detour']:.0%})",
-                transform=ax.transAxes, ha="right", va="top", fontsize=8, color=style.COLORS["gray_dark"])
         out["detours"] = {"observed": o, "shuffle": sh}
     return out
 
@@ -623,9 +623,11 @@ def fig_coherence(S: dict, raw: tuple[float, float, float] | None = None):
                          elinewidth=1.0, mew=0.9, mfc=c if role == "result" else "white")
         handles.append(h)
     axA.axhline(1.0, **style.REFERENCE_LINE)
-    names = {"[0.00, 0.25)": "<.25", "[0.25, 0.50)": ".25–\n.5", "[0.50, 0.75)": ".5–\n.75",
+    # one line per tick label, set at an angle so neighbours do not collide (two-line labels read badly)
+    names = {"[0.00, 0.25)": "<.25", "[0.25, 0.50)": ".25–.5", "[0.50, 0.75)": ".5–.75",
              "[0.75, 1.00)": "≥.75", "identical target": "same"}
-    axA.set_xticks(x, [names.get(b["bin"], b["bin"]) for b in bins])
+    axA.set_xticks(x, [names.get(b["bin"], b["bin"]) for b in bins], rotation=30, ha="right",
+                   rotation_mode="anchor")
     axA.set_xlabel("Similarity of the two targets", labelpad=2)
     axA.set_ylabel("Switch ratio")
     axA.set_ylim(0.2, 1.16)

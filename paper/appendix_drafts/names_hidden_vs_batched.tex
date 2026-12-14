@@ -15,8 +15,10 @@
 \nhcPartial
 The production judges read a whole proof in one request. A judge that reads neighbouring steps can give
 them the same area because they are neighbours, which would make proofs look more coherent than their goals
-are. This appendix compares two labellings of the same steps by one model, Step~5 (preview) on NVIDIA's
-API, with the same prompt and decoding.
+are.
+% DRAFT (Dec 14 r13): judge named as in the main text.
+This appendix compares two labellings of the same steps by one model, the StepFun judge
+(\texttt{stepfun-ai/step-5-preview} on NVIDIA's API), with the same prompt and decoding.
 A \emph{batched} label comes from a request that holds the whole proof. A \emph{names-hidden} label comes
 from a request that holds one step only: the goal before the step and the tactic, without the theorem's
 name, its statement or any other step. Each label is a two-digit code of the Mathematics Subject
@@ -32,9 +34,12 @@ code frequencies.
 On \nhcSteps{} steps of \nhcProofs{} proofs (from \nhcSampled{} sampled), $\rho_{\mathrm{wp}}$ is
 \nhcRhoBatched{} \nhcRhoBatchedCI{} for batched labels and \nhcRhoHidden{} \nhcRhoHiddenCI{} for
 names-hidden labels, a ratio of \nhcRatioAll{} \nhcRatioAllCI{}. The two labellings give the same code at
-\nhcAgree{} \nhcAgreeCI{} of steps ($\kappa = \nhcKappa$). The order coherence of the batched labels is
-therefore of the size that reading the neighbouring steps can produce; labels made one goal at a time show
-none on these proofs.
+\nhcAgree{} \nhcAgreeCI{} of steps ($\kappa = \nhcKappa$).
+% DRAFT (Dec 14 r13): reading softened to what the comparison supports (noise in one-goal labels pulls the ratio
+% toward 1).
+Labels made one goal at a time show no order coherence on these proofs, and the batched labels do. One-goal labels
+also switch more often (below), and independent label errors pull $\rho_{\mathrm{wp}}$ toward 1, so this comparison
+alone does not separate what reading the neighbouring steps adds from the extra noise of one-goal labels.
 
 \paragraph{By Mathlib folder, home area and place in the proof.}
 Figure~\ref{fig:names-hidden-compare} splits the ratio and the agreement. A proof's \emph{home area} is the
@@ -60,9 +65,11 @@ proof, \nhcPfHiddenGivenBatched\% \nhcPfHiddenGivenBatchedCI{} of the proofs who
 area also change area with names hidden. A batched switch is thus usually seen without the context; most
 extra names-hidden switches are single steps that a whole-proof reader keeps in the surrounding area
 (speculative).
+% DRAFT (Dec 14 r13): the 306 proofs explained (292 of that run's 300 sampled proofs plus 14 proofs in which it
+% labelled only expert items; checked against the label files of both runs).
 The extra switches come from labelling one goal at a time, not from hiding the names: on the
 \nhcShownSteps{} steps of \nhcShownProofs{} proofs that an earlier one-goal run with names shown also
-labelled, the switch rate is \nhcShownSwitchShown\% \nhcShownSwitchShownCI{} with names shown,
+labelled (292 of the 300 proofs that run sampled, and 14 proofs in which it labelled only the expert's items), the switch rate is \nhcShownSwitchShown\% \nhcShownSwitchShownCI{} with names shown,
 \nhcShownSwitchHidden\% \nhcShownSwitchHiddenCI{} with names hidden and \nhcShownSwitchBatched\%
 \nhcShownSwitchBatchedCI{} batched.
 
@@ -70,7 +77,8 @@ labelled, the switch rate is \nhcShownSwitchShown\% \nhcShownSwitchShownCI{} wit
 The names-hidden run labelled the steps of the sampled proofs, not the expert's items, so only
 \nhcExItemsAll{} expert items carry both labels. On them, batched labels agree with the expert at
 \nhcExBatchedAll{} \nhcExBatchedAllCI{} and names-hidden labels at \nhcExHiddenAll{} \nhcExHiddenAllCI;
-the intervals are too wide to rank the two. For scale, on the expert's own items Step~5 agrees with the
+% DRAFT (Dec 14 r13): judge renamed.
+the intervals are too wide to rank the two. For scale, on the expert's own items the StepFun judge agrees with the
 expert at \nhcCtxBatchedWholeProofAll{} \nhcCtxBatchedWholeProofAllCI{} with whole-proof requests
 (\nhcCtxBatchedWholeProofAllN{} items) and \nhcCtxOneGoalNamesShownAll{} \nhcCtxOneGoalNamesShownAllCI{}
 with one goal per request and names shown (\nhcCtxOneGoalNamesShownAllN{} items); these two sets of items
@@ -80,7 +88,8 @@ differ.
 \centering
 \includegraphics[width=\textwidth]{figures/names_hidden_compare.pdf}
 % DRAFT (Dec 14): caption defines the matched ratio and the consensus so it stands alone.
-\caption{Batched against names-hidden labels of the same steps (Step~5 preview, one model and prompt).
+% DRAFT (Dec 14 r13): judge renamed.
+\caption{Batched against names-hidden labels of the same steps (the StepFun judge, one model and prompt).
 (A--C) Ratio of the within-proof matched ratio $\rho_{\mathrm{wp}}$ (adjacent steps against equally similar far
 steps of the same proof), batched over names hidden, by Mathlib folder, by home area (the most frequent code of the
 Claude consensus (the area both Claude judges give a step) in the proof) and by the place of the earlier

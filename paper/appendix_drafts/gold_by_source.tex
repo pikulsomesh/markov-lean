@@ -32,7 +32,8 @@ judge that always names the stratum's most common area: 1.00 for miniF2F, 0.35 f
 
 \paragraph{Judges and measures.}
 We use the ten judges of Appendix~\ref{app:gold-by-area}: two Claude models, Haiku and Sonnet, and eight models from
-other developers (Nemotron at 30B, 120B and 550B parameters, GLM, Step, Mistral, MiniMax and Kimi). Accuracy is the
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+other developers (Nemotron at 30B, 120B and 550B parameters, GLM, StepFun, Mistral, MiniMax and Kimi). Accuracy is the
 share of statements whose label equals the gold class. For one judge on one stratum the interval is a 95\% Wilson
 score interval, an interval for a proportion that stays inside $[0,1]$. For differences between strata and for the
 mean over judges (each judge weighted equally) the interval is a 95\% percentile bootstrap that resamples statements
@@ -43,7 +44,8 @@ On PutnamBench alone the mean accuracy over judges is 0.87 [0.82, 0.91], close t
 statements; the overall minus the PutnamBench accuracy is $+0.02$ [$-0.02$, $+0.07$]
 (Figure~\ref{fig:gold-by-source}A, circles). Haiku has 0.90 [0.83, 0.94] on PutnamBench and Sonnet 0.87
 [0.80, 0.92], against 0.91 and 0.90 overall; across judges PutnamBench accuracy runs from 0.76 (Nemotron 30B) to 0.92
-(Step). The two Claude judges also labelled the 289 PutnamBench statements whose tags name a group of neighbouring
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+(StepFun). The two Claude judges also labelled the 289 PutnamBench statements whose tags name a group of neighbouring
 classes (for example ``analysis'', MSC~26 to 49); counting a label as right when it falls in the group, both have 0.89
 [0.86, 0.92] on all 417 PutnamBench statements.
 

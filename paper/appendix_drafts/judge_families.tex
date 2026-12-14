@@ -25,7 +25,8 @@ The gold set is the \emph{strict} part of the benchmark gold set
 (Section~\ref{sec:method}): problems from miniF2F, ProofNet and PutnamBench whose benchmark metadata
 names a single top-level class of the Mathematics Subject Classification (MSC~2020).
 Seven judges labelled the same 158 strict problems: two Claude models (Haiku and Sonnet) and five models
-served by NVIDIA's hosted API, each from a different family (Nemotron, GLM, Step, Mistral and MiniMax).
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+served by NVIDIA's hosted API, each from a different family (Nemotron, GLM, StepFun, Mistral and MiniMax).
 Each judge gives one MSC code per problem from the Lean statement, with the prompt of the main labelling run.
 The 158 problems hold 11 gold areas with 2 to 25 problems each (Figure~\ref{fig:judge-families-areas}).
 For each judge and gold area $c$ we report the true positive rate
@@ -86,7 +87,8 @@ problems (Figure~\ref{fig:judge-families-errors}C).
 In nine of the eleven areas the difference lies between $-0.06$ and $+0.10$; Claude is higher on fields and
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result.
 polynomials (+0.17 [0.04, 0.36], 7 problems) and complex analysis (+0.05 [0.01, 0.10], 12 problems).
-Both gaps come mostly from the lower recall of Nemotron and MiniMax in those areas; GLM and Step match the
+% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+Both gaps come mostly from the lower recall of Nemotron and MiniMax in those areas; GLM and StepFun match the
 Claude judges there.
 None of the statement features above (notation, length, source) changes the error rate of the Claude judges
 differently from the other judges: every interaction lies within $\pm 0.05$ with intervals that include zero.

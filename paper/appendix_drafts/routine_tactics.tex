@@ -1,7 +1,8 @@
 % DRAFT: wording is the author's to rewrite
 % Every number is copied from results/robustness/routine_tactics/REPORT.md (src/markov_lean/routine_tactics.py),
 % computed on a GitHub-hosted runner from the saved labels in data/repro and the saved Step labels on the branches
-% one-goal-labels (165b6b5) and one-goal-bare-labels (4eab663, names-hidden run still in progress), with no API call.
+% one-goal-labels (165b6b5) and one-goal-bare-labels (dd68b38, the complete names-hidden run), with no API call.
+% DRAFT (Dec 14 r13): rerun on the complete names-hidden labels (dd68b38); Step judge renamed StepFun judge.
 % Rerun: .github/workflows/routine-tactics.yml, or
 %   python -m markov_lean.routine_tactics --extra "name=labels.parquet#suffix@sample.json" ...
 % Figure: paper/figures/fig_routine_tactics.pdf (a copy of results/robustness/routine_tactics/routine_tactics.pdf).
@@ -45,11 +46,15 @@ step whose label is one of the three classes counts as unlabelled; for a single 
 the consensus the shared label. Intervals are 95\% percentile bootstraps over proofs (2{,}000 resamples); the
 ratio of a variant to all steps uses a paired bootstrap over the same resampled proofs.
 
-\paragraph{Labellers.} Besides the consensus and the two Claude judges, we use the Step 5 (preview) judge of
+% DRAFT (Dec 14 r13): sample B described with the complete run (1,000 sampled, 982 labelled whole, all 1,000 one
+% goal at a time); the hidden items stated as in the names-hidden appendix; 'still going' sentence removed.
+\paragraph{Labellers.} Besides the consensus and the two Claude judges, we use the StepFun judge of
 Appendix~\ref{app:one-goal} on its two samples of Mathlib proofs: on sample A (269 proofs labelled whole) it read
-each proof whole and, separately, one goal per call; on sample B (686 proofs labelled whole) it read each proof
-whole and, separately, one goal per call with names of lemmas and hypotheses hidden. The names-hidden run on
-sample B was still going (717 of its 1{,}000 proofs labelled), so those numbers are partial.
+each proof whole and, separately, one goal per call; on sample B (1{,}000 sampled proofs, 982 labelled whole and all
+1{,}000 one goal per call) it read each proof whole and, separately, one goal per call with the theorem's name, its
+statement and the other steps hidden (Appendix~\ref{app:names-hidden-vs-batched}). Each labeller is scored on all
+the steps it labelled, so the sample B values differ slightly from those of Table~\ref{tab:three-ratios}, which keeps
+the \resOGBSteps{} steps labelled in both conditions.
 
 \paragraph{The headline ratio.} Table~\ref{tab:routine-tactics} and Figure~\ref{fig:routine-tactics}(A) give
 $\rho_{\mathrm{wp}}$ under each rule. For the consensus, removing routine steps (16{,}009 labelled steps, 17.6\%;
@@ -59,27 +64,37 @@ a ratio of 1.003 [0.981, 1.026]. Treating 03, 06 and 68 as non-areas (11{,}063 s
 0.903 [0.872, 0.935] (1.007 [0.980, 1.034]). The narrower and wider tactic rules agree: 0.890 [0.864, 0.915]
 without arithmetic closers and 0.891 [0.857, 0.926] without closing steps, and the pairs form gives 0.882 [0.851,
 0.914]. Haiku and Sonnet move by at most 0.016 under any rule (Haiku 0.846 with all steps, 0.836 to 0.851 under the
-rules; Sonnet 0.865, 0.849 to 0.875). The Step whole-proof labels have wider intervals and move toward more order
-when routine steps leave: on sample B, 0.876 [0.808, 0.942] with all steps, 0.817 [0.748, 0.891] without routine
-steps (ratio 0.933 [0.865, 1.002]) and 0.805 [0.728, 0.892] with both rules (0.919 [0.843, 0.998]); on sample A,
-0.911 [0.810, 1.021] and 0.881 [0.745, 1.057].
+rules; Sonnet 0.865, 0.849 to 0.875).
+% DRAFT (Dec 14 r13): StepFun whole-proof values on sample B from the complete run; they no longer move toward more
+% order without routine steps.
+The StepFun whole-proof labels have wider intervals and also move little: on sample B, 0.871 [0.818, 0.926] with
+all steps, 0.869 [0.804, 0.941] without routine steps (ratio 0.997 [0.934, 1.057]) and 0.856 [0.778, 0.939] with
+both rules (0.983 [0.904, 1.062]); on sample A, 0.911 [0.810, 1.021] with all steps and 0.881 [0.745, 1.057] with
+both rules.
 
+% DRAFT (Dec 14 r13): names-hidden values and the paired ratios on sample B from the complete run.
 \paragraph{Against a labeller that reads one goal at a time.} The one-goal labels move the other way from where
-they start. On sample B the names-hidden one-goal labels give 0.988 [0.935, 1.044] with all steps and 0.936
-[0.880, 0.996] without routine steps (ratio 0.948 [0.902, 0.993]); on sample A the one-goal labels give 0.977
+they start. On sample B the names-hidden one-goal labels give 0.997 [0.949, 1.047] with all steps and 0.961
+[0.905, 1.017] without routine steps (ratio 0.963 [0.924, 1.004]); on sample A the one-goal labels give 0.977
 [0.900, 1.064] and 0.926 [0.845, 1.020]. A labeller that sees one goal at a time thus shows some order once routine
 steps are gone, as expected if goal content alone makes the non-routine steps of a proof look alike. To compare
 the consensus with a one-goal labeller on identical pairs, we keep the steps labelled by both, remove a step
 under a rule when either label calls for it, and divide the consensus ratio by the one-goal ratio, with a paired
-bootstrap. On sample B this ratio is 0.860 [0.788, 0.937] with all steps, 0.925 [0.844, 1.018] without routine
-steps, 0.872 [0.787, 0.966] without 03/06/68, 0.963 [0.864, 1.080] with both rules and 0.999 [0.900, 1.116]
+bootstrap. On sample B this ratio is 0.847 [0.787, 0.912] with all steps, 0.890 [0.819, 0.972] without routine
+steps, 0.864 [0.789, 0.943] without 03/06/68, 0.916 [0.832, 1.006] with both rules and 0.963 [0.872, 1.065]
 without closing steps. On sample A it is 0.884 [0.775, 1.006] with all steps, 0.932 [0.807, 1.079] without
-routine steps and 0.998 [0.845, 1.195] with both rules. So the consensus ratio itself does not depend on routine
-steps, but about half of its gap to a one-goal labeller sits at routine and closing steps: there a judge that reads
-the whole proof labels the step with its neighbours' area, and a judge that reads only the goal does not.
+routine steps and 0.998 [0.845, 1.195] with both rules.
+% DRAFT (Dec 14 r13): share of the gap restated from the complete run (about a quarter at routine steps, about
+% three quarters at closing steps).
+So the consensus ratio itself does not depend on routine steps, but part of its gap to a one-goal labeller sits at
+routine and closing steps: on sample B, about a quarter of the gap goes without routine steps and about three
+quarters without closing steps. There a judge that reads the whole proof labels the step with its neighbours' area,
+and a judge that reads only the goal does not.
 
 \paragraph{Proof-level prevalence.} Figure~\ref{fig:routine-tactics}(B) gives the share of proofs with a switch.
-For the consensus it is 0.359 [0.349, 0.370] with all steps (7{,}781 proofs), 0.331 [0.321, 0.342] without routine
+% DRAFT (Dec 14 r13): the all-steps interval is the main text's (\resSwitchJudgeHasLo{} to \resSwitchJudgeHasHi{});
+% this run's own bootstrap gives [0.349, 0.370].
+For the consensus it is 0.359 [0.348, 0.370] with all steps (7{,}781 proofs), 0.331 [0.321, 0.342] without routine
 steps, 0.330 [0.319, 0.341] without 03/06/68 and 0.307 [0.297, 0.318] with both rules; the pairs form gives 0.307
 [0.297, 0.317] and the rule on closing steps 0.292 [0.282, 0.303]. With both rules the share is about one seventh
 lower. The adjacent switch rate barely moves (0.109 with all steps, 0.106 with both rules), so the drop comes
@@ -95,9 +110,13 @@ functions; 14.2\% against 8.2\% of other steps), 11, 18 and 68, and less often i
 $\rho_{\mathrm{wp}}$ of every Claude labeller by about 1\% or less, with intervals that sit within $\pm 3.5\%$ of
 no change; the share of proofs with a switch falls by about 3 points for each rule and 5 points for both for the consensus,
 and more for Haiku,
-whose 03/06/68 labels make up a larger part of its switches. The order effect relative to a one-goal labeller is
-smaller without routine steps (about 7\% fewer switches instead of 14\%), and its interval then includes 1 on both
-Step samples, so part of what the whole-proof judges add is carrying an area through side-condition steps. The
+whose 03/06/68 labels make up a larger part of its switches.
+% DRAFT (Dec 14 r13): reading restated from the complete run: without routine steps the interval no longer includes
+% 1 on sample B; without closing steps it does on both samples.
+The order effect relative to a one-goal labeller is smaller without routine steps (about 11\% fewer switches
+instead of 15\% on sample B, whose interval still excludes 1; 7\% on sample A, whose interval includes 1) and
+smaller still without closing steps (4\% and 5\%, both intervals including 1), so part of what the whole-proof
+judges add is carrying an area through side-condition and closing steps. The
 list of routine tactics is a choice; the narrow list of arithmetic closers and the list-free rule on closing steps
 bracket it and give the same picture.
 
@@ -108,24 +127,26 @@ bracket it and give the same picture.
   at matched goal similarity; below 1 means neighbours switch less than their content predicts) changes by about
   1\% or less for the Claude labellers when routine tactics or the MSC classes 03, 06 and 68 are left out. Removed:
   labelled steps and proofs (with fewer than two labelled steps left) removed from the consensus (the area both
-  Claude judges give a step). Step B: the Step judge on sample B reading whole proofs (686 proofs) and one goal per
-  call with names hidden (partial, 717 proofs). Last column: share of consensus proofs with at least one switch.
+  Claude judges give a step). StepFun B: the StepFun judge on sample B reading whole proofs (982 proofs) and one goal
+  per call with names hidden (1{,}000 proofs), each on all its own labelled steps. Last column: share of consensus
+  proofs with at least one switch.
   95\% bootstrap intervals over proofs.}
   \label{tab:routine-tactics}
   \setlength{\tabcolsep}{3pt}
   \resizebox{\textwidth}{!}{%
   \begin{tabular}{lrrlllllr}
     \toprule
-    Rule & \multicolumn{2}{c}{Removed} & Consensus & Haiku & Sonnet & Step B, whole & Step B, one goal & Proofs w/ switch \\
+% DRAFT (Dec 14 r13): StepFun B columns from the complete names-hidden run (results/robustness/routine_tactics).
+    Rule & \multicolumn{2}{c}{Removed} & Consensus & Haiku & Sonnet & StepFun B, whole & StepFun B, one goal & Proofs w/ switch \\
          & steps & proofs & & & & & & \\
     \midrule
-    All steps & -- & -- & 0.897 [0.874, 0.919] & 0.846 [0.832, 0.860] & 0.865 [0.850, 0.881] & 0.876 [0.808, 0.942] & 0.988 [0.935, 1.044] & 0.359 \\
-    No routine & 16{,}009 & 109 & 0.900 [0.872, 0.929] & 0.851 [0.835, 0.867] & 0.875 [0.856, 0.894] & 0.817 [0.748, 0.891] & 0.936 [0.880, 0.996] & 0.331 \\
-    No arithmetic closers & 2{,}102 & 12 & 0.890 [0.864, 0.915] & 0.841 [0.826, 0.855] & 0.863 [0.848, 0.880] & 0.885 [0.812, 0.956] & 0.989 [0.932, 1.049] & 0.352 \\
-    No closing steps & 27{,}375 & 258 & 0.891 [0.857, 0.926] & 0.836 [0.817, 0.855] & 0.849 [0.827, 0.871] & 0.802 [0.718, 0.892] & 0.944 [0.869, 1.020] & 0.292 \\
-    No 03/06/68 & 11{,}063 & 842 & 0.904 [0.879, 0.932] & 0.848 [0.831, 0.866] & 0.867 [0.850, 0.884] & 0.857 [0.775, 0.952] & 0.951 [0.885, 1.014] & 0.330 \\
-    No routine, no 03/06/68 & 24{,}939 & 945 & 0.903 [0.872, 0.935] & 0.846 [0.826, 0.867] & 0.871 [0.851, 0.891] & 0.805 [0.728, 0.892] & 0.890 [0.827, 0.956] & 0.307 \\
-    Pairs form, no routine end & -- & -- & 0.882 [0.851, 0.914] & 0.836 [0.818, 0.854] & 0.854 [0.832, 0.876] & 0.872 [0.781, 0.966] & 0.938 [0.867, 1.009] & 0.307 \\
+    All steps & -- & -- & 0.897 [0.874, 0.919] & 0.846 [0.832, 0.860] & 0.865 [0.850, 0.881] & 0.871 [0.818, 0.926] & 0.997 [0.949, 1.047] & 0.359 \\
+    No routine & 16{,}009 & 109 & 0.900 [0.872, 0.929] & 0.851 [0.835, 0.867] & 0.875 [0.856, 0.894] & 0.869 [0.804, 0.941] & 0.961 [0.905, 1.017] & 0.331 \\
+    No arithmetic closers & 2{,}102 & 12 & 0.890 [0.864, 0.915] & 0.841 [0.826, 0.855] & 0.863 [0.848, 0.880] & 0.875 [0.817, 0.934] & 0.994 [0.945, 1.047] & 0.352 \\
+    No closing steps & 27{,}375 & 258 & 0.891 [0.857, 0.926] & 0.836 [0.817, 0.855] & 0.849 [0.827, 0.871] & 0.831 [0.755, 0.920] & 0.933 [0.869, 1.000] & 0.292 \\
+    No 03/06/68 & 11{,}063 & 842 & 0.904 [0.879, 0.932] & 0.848 [0.831, 0.866] & 0.867 [0.850, 0.884] & 0.861 [0.797, 0.933] & 0.977 [0.922, 1.039] & 0.330 \\
+    No routine, no 03/06/68 & 24{,}939 & 945 & 0.903 [0.872, 0.935] & 0.846 [0.826, 0.867] & 0.871 [0.851, 0.891] & 0.856 [0.778, 0.939] & 0.935 [0.874, 1.002] & 0.307 \\
+    Pairs form, no routine end & -- & -- & 0.882 [0.851, 0.914] & 0.836 [0.818, 0.854] & 0.854 [0.832, 0.876] & 0.858 [0.782, 0.933] & 0.958 [0.891, 1.031] & 0.307 \\
     \bottomrule
   \end{tabular}}
 \end{table*}
@@ -135,8 +156,10 @@ bracket it and give the same picture.
   \includegraphics[width=\textwidth]{figures/fig_routine_tactics.pdf}
   \caption{Leaving out routine tactics or the MSC classes 03, 06 and 68 moves the headline ratio little and the
   share of proofs with a switch by a few points. (A) Within-proof matched ratio $\rho_{\mathrm{wp}}$ under each
-  rule for the Claude consensus, each Claude judge and the Step judge on its two samples (whole proof, one goal per
-  call, and one goal per call with names hidden, the last partial); dashed line at 1 (no order effect).
+  rule for the Claude consensus, each Claude judge and the StepFun judge (``Step'' in the panels) on its two samples
+  (whole proof, one goal per call, and one goal per call with names hidden); dashed line at 1 (no order effect). The
+  figure still shows the StepFun sample B values from the partial run (717 proofs); Table~\ref{tab:routine-tactics}
+  gives the values from the complete run.
   (B) Share of proofs with at least two labelled steps that have at least one switch. Bars are 95\% bootstrap
   intervals over proofs.}
   \label{fig:routine-tactics}
