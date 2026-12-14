@@ -89,15 +89,14 @@ mostly after closing one, show none beyond goal content (adjusted 0.99 [0.95, 1.
 nor do two goals made by one step. Putting sibling subtrees in random order raises $\rho_{\mathrm{wp}}$ by 0.047
 [0.034, 0.058] over the author's order as inferred from the tree (Appendix~\ref{app:goal_tree}).
 
-% DRAFT (Dec 14): persistent errors (App. order_sim, order_trims, error_persistence) and whole-proof context
-% (names-hidden run: resOGB macros; App. names-hidden-vs-batched).
-\paragraph{Persistent errors and whole-proof context.} Errors that repeat one wrong area over runs of 1 to 4
-neighbouring steps, on 0.6\% to 4.1\% of steps, would produce the judges' value with no order in the proofs
-(Appendix~\ref{app:order_sim}), and relabelling the worst-placed 0.14\% [0.10, 0.18] of steps brings it to 1
-(Appendix~\ref{app:order_trims}). The judges' errors, however, repeat mostly across whole proofs, which
-$\rho_{\mathrm{wp}}$ does not count: their excess repeat at the next step is at most 0.16 over eight label
-comparisons, against 0.43 for those error runs (Appendix~\ref{app:error_persistence}).
-Whole-proof context instead makes coherence of the judges' size. The Step judge
+% DRAFT (Dec 14): calibrated no-order null replaces the error-run simulation sentences (results/error_persistence/REPORT.md,
+% Part 3, src/markov_lean/no_order_null.py; Claude consensus, 2.5% to 97.5% quantiles over labellers and settings);
+% whole-proof context (names-hidden run: resOGB macros; App. names-hidden-vs-batched).
+\paragraph{Label errors and whole-proof context.} With no order effect, goal-only content and label errors at their
+measured rates (wrong labels, error runs, and off-by-one shifts to the neighbouring step) give $\rho_{\mathrm{wp}}$
+from 0.745 to 1.011 over labellers and settings, mostly through the shifts, so errors at these rates neither require
+nor exclude an order effect (Appendix~\ref{app:error_persistence}). Whole-proof context does make coherence of the
+judges' size. The Step judge
 (Appendix~\ref{app:judge-families}) labelled \resOGBProofs{} sampled proofs both whole and one goal per request,
 with the theorem's name and statement hidden (Table~\ref{tab:three-ratios}); whole over names hidden, the ratio is
 \resOGBRatioAllBatchedOverOneGoalBare{} [\resOGBRatioAllBatchedOverOneGoalBareLo,
@@ -110,11 +109,12 @@ proofs carry none.
 
 % DRAFT (Dec 14): the comparison table asked for: three ratios with intervals, samples and what each control removes.
 % Values: resCoherence* (the confound summary named in results.tex), 0.71 and 0.96 as printed in Section 4.2 and
-% App. coherence-robustness, order_sim (0.6 to 4.1%), resOGB* (one-goal REPORT.md).
+% App. coherence-robustness, no-order null (results/error_persistence/REPORT.md, Part 3), resOGB* (one-goal REPORT.md).
+% DRAFT (Dec 14): error-run simulation row replaced by the calibrated no-order null (range over labellers and settings).
 \begin{table*}[t]
   \caption{Order coherence of the labels under each control. A ratio divides the rate at which adjacent labelled
   steps change area by a reference rate; below 1, neighbouring labels share an area more often than the reference
-  predicts. Brackets: 95\% bootstrap intervals over proofs, which cover sampling, not label error. Consensus: the area
+  predicts. Brackets: 95\% bootstrap intervals over proofs, which cover sampling, not label error; range: 2.5\% to 97.5\% quantiles over labellers and error settings. Consensus: the area
   both Claude judges give a step; Step: a judge of another model family.}
   \label{tab:three-ratios}
   \centering\small
@@ -125,7 +125,7 @@ proofs carry none.
     Consensus, raw $\rho$ & 0.71 [0.70, 0.72] & \resSwitchJudgeProofs{} proofs & the proof's area mix (shuffle in proof) \\
     Consensus, $\rho_{\mathrm{wp}}$ & \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi] & 45\% of their adjacent pairs & also goal similarity (matched cells) \\
     Consensus, classifier-adjusted & \resCoherenceCal{} [\resCoherenceCalLo, \resCoherenceCalHi] & same pairs & also order a goal-only classifier makes \\
-    Error-run simulation, no order & 0.90 at 0.6--4.1\% of steps & same pairs & the size persistent label errors can make \\
+    No order, measured label errors & range 0.745--1.011 & same pairs & what label errors alone can make \\
     Step, whole proof, $\rho_{\mathrm{wp}}$ & \resOGBRhoAllBatched{} [\resOGBRhoAllBatchedLo, \resOGBRhoAllBatchedHi] & \resOGBSteps{} steps, \resOGBProofsUsed{} proofs & as consensus $\rho_{\mathrm{wp}}$ \\
     Step, one goal, names hidden & \resOGBRhoAllOneGoalBare{} [\resOGBRhoAllOneGoalBareLo, \resOGBRhoAllOneGoalBareHi] & same steps & also whole-proof context, persistent errors \\
     \bottomrule

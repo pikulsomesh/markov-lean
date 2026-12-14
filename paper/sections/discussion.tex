@@ -15,9 +15,10 @@ Most of the apparent coherence of the labels is the similarity of consecutive go
 against a shuffle the switch rate falls by 29\%, at matched goal similarity by 10\% ($\rho_{\mathrm{wp}} =
 \resCoherenceWP$). Is the movement ordered? The whole-proof labels are, but labels made one goal at a time,
 without the theorem's name and statement, show no order beyond goal content (Table~\ref{tab:three-ratios}), so the
-coherence of whole-proof labels is of the size that reading the whole proof produces. The lesson for sequence-level conclusions drawn from LLM labels is that
-labels about 90\% accurate one at a time can still create order that a statistic over neighbouring labels reads as
-structure; a labelling without that context is needed to tell the two apart.
+coherence of whole-proof labels is of the size that reading the whole proof produces. % DRAFT (Dec 14): lesson sentence tightened for space; content unchanged.
+For sequence-level conclusions from LLM labels, labels about 90\% accurate one at a time can still create order that
+a statistic over neighbouring labels reads as structure; telling the two apart needs labels made without that
+context.
 
 % DRAFT: like-for-like next-area numbers.
 For machine learning, the next area is predictable
@@ -47,6 +48,10 @@ reflect Mathlib's proof style as much as the mathematics.
 % subset caveats are stated in the Introduction and Section 3.3.
 The names-hidden run uses one judge of another model family, and independent errors in its labels pull
 $\rho_{\mathrm{wp}}$ toward 1, so it cannot show an order effect smaller than its own noise.
+% DRAFT (Dec 14): calibrated no-order null (results/error_persistence/REPORT.md, Part 3): errors at measured rates
+% neither require nor exclude an order effect; off-by-one shifts give most of the range.
+Label errors at measured rates, mostly off-by-one shifts, allow 0.745 to 1.011 with no order effect
+(Appendix~\ref{app:error_persistence}), so they neither require nor exclude order.
 % DRAFT: name cues and contamination.
 % DRAFT (Dec 14): the main judges' prompt still shows the theorem's name; the names-hidden run removes it for one judge.
 The main judges' prompt shows the theorem's name, which can encode its area, and
