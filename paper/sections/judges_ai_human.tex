@@ -6,7 +6,10 @@
 Both main judges are Claude models, so their agreement could reflect a shared
 reading rather than the steps. We ran five judges from other model families
 on the labelled Mathlib proofs and on 176 balanced strict gold problems, and compared
-every judge, the two Claude judges included, on those same 176 problems.
+every judge, the two Claude judges included, on those same problems.
+% DRAFT (Dec 14 r14): five judges ran on Mathlib proofs; eight labelled the area gold set (App. gold-by-area).
+Eight models from other developers label the separate area gold set of Appendix~\ref{app:gold-by-area}: these five
+and three more (Nemotron at 30B and 550B parameters, and Kimi; the Nemotron above is the 120B model) that did not run on Mathlib proofs.
 % DRAFT (Dec 14 r13): the StepFun judge named; figure panels made by code still say Step.
 The StepFun judge is \texttt{stepfun-ai/step-5-preview}; figure panels in these appendices label it ``Step''.
 % DRAFT (Dec 13): values rerun after 5 of the 176 problems became ring-theory family labels
@@ -16,8 +19,9 @@ accuracy is 86.0\% [80.0, 90.4] for GLM, 85.4\% [79.3, 89.9] for Haiku
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 and for StepFun, 84.2\% [78.0, 88.9] for Sonnet, 80.7\% [74.1, 85.9] for Nemotron
 and 75.4\% [68.5, 81.3] for MiniMax (95\% Wilson score intervals for a proportion). A Mistral judge
-labelled 158 of the 171 problems, 90.5\% of them correctly, before its run
-stopped; it has no agreement measure and its labels are not used. On the 158 problems
+labelled 158 of the 171 problems, 90.5\% of them correctly, before we stopped its run;
+% DRAFT (Dec 14 r14): stopped run stated with its coverage.
+it labelled 96 of the expert's steps and no Mathlib proofs we analyse, so it has no agreement measure and its labels are not used. On the 158 problems
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 that every judge labelled, GLM and Mistral reach 90.5\%, StepFun 89.2\%, Sonnet
 88.6\%, Haiku 88.0\%, Nemotron 83.5\% and MiniMax 79.1\%, so the ordering of
@@ -27,15 +31,20 @@ On the
 \resGoldStrict{} strict gold problems (one known class) the Claude judges reach \resGoldAccHaiku\%
 and \resGoldAccSonnet\%; that is a different problem set, and those figures
 are not comparable with the ones above. We use an other-family judge's labels
-when its accuracy on the 176 problems is within 5 points of the better Claude
+% DRAFT (Dec 14 r14): rule stated on the 171 scored problems; admission by agreement with Claude is circular, said plainly.
+when its accuracy on the 171 scored problems is within 5 points of the better Claude
 judge and its step-level $\kappa$ with the Claude consensus is at least 0.60.
+The second condition admits judges partly because they agree with the Claude judges, so the admitted judges cannot be
+an independent check of those judges; MiniMax fails the first condition, and Mistral has no Mathlib labels to test.
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 Nemotron, GLM and StepFun meet both; MiniMax is 9.9 points below Haiku. The
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result (171-problem intervals).
 intervals are about 11 points wide, so the accuracies of the first four
-judges cannot be told apart. GLM's run on the
-research projects is incomplete, because most of its requests on the
-human-written projects timed out at NVIDIA's service, so GLM does not enter
+judges cannot be told apart. We stopped GLM's run on the
+% DRAFT (Dec 14 r14): stopped GLM run stated with its coverage.
+research projects after most of its requests on the
+human-written projects timed out at NVIDIA's service. It covers 1{,}823 Navier--Stokes, 659 Euler and 140 Carleson
+proofs with two or more labelled steps and fewer than 30 in each other project, so GLM does not enter
 the project comparison below. On the 1{,}365 steps of 96 Mathlib proofs that
 the two Claude judges and GLM all labelled, Cohen's $\kappa$ is 0.754
 [0.688, 0.811] between Haiku and Sonnet, 0.681 [0.591, 0.760] between Haiku
@@ -76,11 +85,12 @@ ordered than Mathlib's.
 The Riemann hypothesis project (RH) has a raw StepFun judge ratio of
 \resPJStepRH. A bootstrap over its proofs gives no interval at the project
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
-level, since it is one project. The StepFun judge labelled only part of the
-2{,}319 sampled proofs, and \resPJStepRHProofs{} of them enter the analysis.
-The requests it did not answer timed out or ran past the output limit, which
-may favour the longer proofs, and a length adjustment cannot recover proofs
-that are missing. Reweighting the analysed proofs to the length mix of the
+level, since it is one project. The StepFun judge labelled 1{,}658 of the
+% DRAFT (Dec 14 r14): RH coverage and the length difference stated (results/robustness/case/REPORT.md, part 3).
+2{,}319 sampled proofs, and the \resPJStepRHProofs{} of them with two or more labelled steps enter the analysis.
+The requests it did not answer timed out or ran past the output limit, and the 661 missing proofs are longer:
+a median of 15 tactics against 5 for the labelled proofs (mean 19.0 against 8.0). A length adjustment cannot
+recover proofs that are missing. Reweighting the analysed proofs to the length mix of the
 whole sample moves the RH ratio from 0.85 to 0.80 [0.77, 0.83], so if the
 missing proofs behave like analysed proofs of the same length, RH is more
 coherent than reported, not less.
