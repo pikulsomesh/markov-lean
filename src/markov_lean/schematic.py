@@ -167,9 +167,10 @@ def fig_overview(summary: Path | None = CONFOUND):
                  color=style.COLORS["red"] if (i in dropped) else INK,
                  fontweight="bold" if i in dropped else "normal")
     xb = strip(xb0, cons, dropped=dropped)
-    arrow(xb0 + span / 2, 1.20, xb0 + span / 2, STRIP_Y + CELL + 0.05)
-    text(XB, STRIP_Y + CELL / 2, "Kept", size=FS_SMALL, fontweight="bold", color=INK)
     x_d = xb[dropped[0]]
+    # the arrow sits over the column the judges disagree on, so its head points at the hatched (dropped) box
+    arrow(x_d, 1.20, x_d, STRIP_Y + CELL + 0.05)
+    text(XB, STRIP_Y + CELL / 2, "Kept", size=FS_SMALL, fontweight="bold", color=INK)
     ax.plot([x_d, x_d], [STRIP_Y - 0.02, STRIP_Y - 0.09], color=MUTED, lw=0.5)
     text(x_d, STRIP_Y - 0.15, "judges disagree: dropped", size=FS_SMALL - 0.5, color=NOTE, ha="center")
     text(XB, 0.70, "Checked on gold benchmark\nstatements, judges from other\nmodel families, expert labels",

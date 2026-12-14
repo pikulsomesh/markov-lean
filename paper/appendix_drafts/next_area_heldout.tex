@@ -13,13 +13,15 @@ which labelled every step while reading the whole proof. An online tool would no
 predicts the area of the next step, the past steps' areas must come from something that saw only those steps.
 Here every area is a \emph{one-goal label}: the Step judge (Step 5 preview, a model from another family on a
 hosted endpoint) labelled each step in a request of its own that showed only the step's tactic and the goal
-before it, with the theorem name, its statement and all other steps hidden. The run covers 1{,}000 sampled
-proofs (15{,}959 of 15{,}969 requests labelled when this analysis ran; the analysis is one command and is rerun
-when the rest arrive). We ask how well the next area can be predicted from these labels, and whether reading
+before it, with the theorem name, its statement and all other steps hidden.
+% DRAFT (Dec 14 r14): run size from the complete run that the numbers below use (REPORT.md, labels dd68b38).
+The run covers 1{,}000 sampled proofs; 15{,}967 of its 15{,}969 requests returned a label (two ended at the
+model's token limit). We ask how well the next area can be predicted from these labels, and whether reading
 the goal tree of Appendix~\ref{app:goal_tree} instead of the trace order helps.
 
+% DRAFT (Dec 14 r14): target count from the complete run (REPORT.md).
 \paragraph{Task and models.} A proof's labelled steps in trace order form its sequence; at each labelled step
-$t$ after the first (14{,}959 targets), a model gives a distribution over the 38 areas (two-digit codes of the
+$t$ after the first (14{,}967 targets), a model gives a distribution over the 38 areas (two-digit codes of the
 Mathematics Subject Classification, MSC 2020). At that point the tactic of step $t-1$ has run, so the goal of
 step $t$ is visible, as are the tactics and one-goal labels of steps $1,\dots,t-1$; the tactic of step $t$ and
 its label are not. No model reads a Claude label. We compare six models, all fitted on training proofs only:
@@ -48,13 +50,15 @@ models are paired on the same resamples.
 
 \paragraph{Results.} Table~\ref{tab:next-area-heldout} and Figure~\ref{fig:next-area-heldout} give the
 results. Held out by file, goal text alone reaches top-1 accuracy 0.744 [0.720, 0.770], the first-order chain
-0.835 [0.817, 0.853], proof home 0.854 [0.837, 0.871] and the goal tree 0.854 [0.837, 0.871]. The goal tree
+% DRAFT (Dec 14 r14): by-file intervals of proof home and goal tree corrected to REPORT.md.
+0.835 [0.817, 0.853], proof home 0.854 [0.838, 0.871] and the goal tree 0.854 [0.838, 0.871]. The goal tree
 is above the chain by 0.019 [0.014, 0.025] in top-1 over all targets, by 0.089 [0.073, 0.107] on branch steps
 and by 0.151 [0.134, 0.169] on switch steps, where the chain almost always predicts no change (top-1 0.020
 [0.011, 0.030]). With goal text added to both, the tree is above the chain by 0.015 [0.011, 0.020] (branch
 steps 0.065 [0.050, 0.082]). Held out by folder, goal text drops to 0.644 [0.616, 0.675] while the sequence
 models barely move, and the tree is above the chain by 0.017 [0.013, 0.020] alone and by 0.021 [0.016, 0.026]
-with goal text. The tree does not beat proof home: their difference is 0.000 [$-0.012$, 0.010] by file, and
+% DRAFT (Dec 14 r14): by-file difference interval corrected to REPORT.md.
+with goal text. The tree does not beat proof home: their difference is 0.000 [$-0.011$, 0.011] by file, and
 proof home is the more accurate of the two on switch steps (0.335 [0.316, 0.352] against 0.171 [0.157,
 0.187]). Adding goal text to the tree raises accuracy on switch steps (0.222 [0.204, 0.241]) but not over all
 targets (0.851 [0.834, 0.868]), because the weights were tuned for log loss on fold~0. Macro-F1 ranks the
