@@ -249,7 +249,7 @@ TRACED = [
     ("retrieval_proofs", "retrieval eval", "proofs of folds 1-4 with a step citing a corpus lemma",
      ("json", R + "robustness/retrieval_check/summary.json", ["eval", "proofs"]), 4889, "retrieval_appendix.tex:13", ""),
     ("retrieval_steps", "retrieval eval", "their evaluation steps",
-     ("json", R + "robustness/retrieval_check/summary.json", ["eval", "steps"]), 15322, "retrieval_appendix.tex:13,22", ""),
+     ("json", R + "robustness/retrieval_check/summary.json", ["eval", "steps"]), 15322, "retrieval_appendix.tex:13,64", ""),
     ("embed_proofs", "step embedding", "random train proofs, 8+ tactics, file with an area (seed 0)",
      ("json", R + "step-embed/metrics.json", ["n_proofs"]), 4000, "step_embedding.tex:7", "see note k"),
     ("embed_steps", "step embedding", "their steps",
