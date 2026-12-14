@@ -2,8 +2,8 @@
 % (the appendix has no letters left for a new \section). The paper loop decides where it goes.
 % Every number is copied from results/gold_by_area/REPORT.md (python -m markov_lean.gold_by_area run),
 % computed from saved labels with no API call. Figure: paper/figures/gold_by_area.pdf.
-% It extends Appendix app:judge-families (160 shared problems, seven judges) and does not repeat it:
-% here the full 546 strict problems, three more judges, and the expert-labelled Mathlib steps, which are the
+% It extends Appendix app:judge-families (158 shared problems, seven judges) and does not repeat it:
+% here the full 533 strict problems, three more judges, and the expert-labelled Mathlib steps, which are the
 % only gold that reaches the areas with the most Mathlib steps (13, 18, 28, 46).
 
 % DRAFT: wording to be revised by the author.
@@ -13,18 +13,19 @@
 \paragraph{Question.}
 Each proof step's area is the two-digit top-level class of the Mathematics Subject Classification (MSC~2020) that a
 language-model judge gives the goal before the step.
-Appendix~\ref{app:judge-families} measures per-area accuracy on 160 benchmark statements that seven judges all
+Appendix~\ref{app:judge-families} measures per-area accuracy on 158 benchmark statements that seven judges all
 labelled. Those statements cover 11 areas, and none of the four areas that hold the most Mathlib steps and switches:
 commutative algebra (13), category theory (18), measure and integration (28) and functional analysis (46).
 This appendix asks how accurate each judge is in each area on every gold label we have, and which areas the judges
 confuse with which.
 
+% DRAFT (Dec 13): statement-gold numbers rerun on the corrected gold set (13 Herstein chapter 4 problems are ring theory, now family).
 \paragraph{Gold labels.}
 We use two kinds of gold and keep them apart, because they measure different things.
-\emph{Statement gold} is the strict benchmark set of Section~\ref{sec:method}: 546 miniF2F, ProofNet and
+\emph{Statement gold} is the strict benchmark set of Section~\ref{sec:method}: 533 miniF2F, ProofNet and
 PutnamBench statements whose benchmark metadata names one MSC class, labelled by ten judges (two Claude models, Haiku
 and Sonnet, and eight models from other developers served through NVIDIA's hosted interface: Nemotron at three sizes,
-30B, 120B and 550B parameters, GLM, Step, Mistral, MiniMax and Kimi). Each judge covers 519 to 546 of the statements.
+30B, 120B and 550B parameters, GLM, Step, Mistral, MiniMax and Kimi). Each judge covers 507 to 533 of the statements.
 \emph{Step gold} is the set of expert step labels of Appendix~\ref{app:expert}: an author labelled 303 Mathlib proof
 steps drawn from 150 proofs; we use the 254 steps (138 proofs) the author marked as sure.
 These steps were drawn where Haiku and Sonnet agree, so the two Claude judges give the same label on every one of
@@ -46,21 +47,21 @@ We rank a judge's areas only where the area has at least 10 gold items; below th
 nothing more.
 
 \paragraph{Overall accuracy.}
-On the 546 statements, accuracy runs from 0.75 [0.71, 0.78] (Nemotron 30B) to 0.91 [0.89, 0.94] (GLM), with Step and
-Mistral at 0.91 [0.88, 0.93]; Haiku has 0.89 [0.86, 0.91] and Sonnet 0.88 [0.85, 0.90]
+On the 533 statements, accuracy runs from 0.76 [0.72, 0.80] (Nemotron 30B) to 0.93 [0.91, 0.95] (GLM), with Step and
+Mistral at 0.93 [0.90, 0.95]; Haiku has 0.91 [0.88, 0.93] and Sonnet 0.90 [0.87, 0.92]
 (Figure~\ref{fig:gold-by-area}C, squares).
 On the expert steps (circles), Claude has 0.81 [0.76, 0.86], Step one goal 0.87 [0.82, 0.91], Nemotron 120B 0.74
 [0.68, 0.79], Nemotron 550B 0.82 [0.77, 0.86] and Nemotron 30B 0.44 [0.38, 0.50].
 On the steps that both labelled, Step one goal is $+0.06$ [$-0.00$, $+0.12$] above Claude and Mistral $+0.10$
 [$+0.04$, $+0.18$] (96 steps); Nemotron 120B is $-0.08$ [$-0.15$, $-0.01$] below.
-Accuracy on steps is lower than on statements for every judge but Mistral (0.91 and 0.94): by 0.02 to 0.08 for
-Claude, GLM, Step and Nemotron 550B, by 0.15 for Nemotron 120B and by 0.31 for Nemotron 30B.
+Accuracy on steps is lower than on statements for every judge but Mistral (0.93 and 0.94): by 0.04 to 0.10 for
+Claude, GLM, Step and Nemotron 550B, by 0.18 for Nemotron 120B and by 0.32 for Nemotron 30B.
 
 \paragraph{The four Mathlib areas.}
 The benchmark statements contain no item from 13, 18, 28 or 46, so statement gold says nothing about recall there.
 It says something about false labels: Nemotron 30B labels 36 group-theory statements (20) as category theory (18),
-every judge sends one to ten linear-algebra statements (15) to functional analysis (46), and nine of the ten send
-one to six of them to commutative algebra (13).
+every judge sends one to ten linear-algebra statements (15) to functional analysis (46), and four of the ten send
+one to four of them to commutative algebra (13).
 On the expert steps (Figure~\ref{fig:gold-by-area}A, bold codes):
 \begin{itemize}
   \item \emph{Category theory (18, 18 steps)}: every judge finds all it labelled (recall 1.00 [0.82, 1.00] for those
@@ -74,9 +75,10 @@ On the expert steps (Figure~\ref{fig:gold-by-area}A, bold codes):
 \end{itemize}
 
 \paragraph{Weakest areas.}
-On statements, the weakest areas are the same for nearly every judge: sequences and series (40, 11 statements;
-recall 0.45 to 0.73 for all judges but Nemotron 30B, which has 0.09 [0.02, 0.38]), linear algebra (15, 69 to 78;
-0.48 for MiniMax to 0.77 for Nemotron 30B, Claude 0.62 to 0.68) and complex analysis (30, 12 to 16; 0.44 to 0.92).
+On statements, the weakest areas are much the same across judges: sequences and series (40, 11 statements;
+recall 0.45 to 0.73 for all judges but Nemotron 30B, which has 0.09 [0.02, 0.38]), complex analysis (30, 12 to 16;
+0.44 to 0.92) and, for seven of the ten judges, linear algebra (15, 59 to 65; 0.56 for MiniMax to 0.89 for
+Nemotron 30B, Claude 0.74 to 0.82).
 In linear algebra the judges rarely give 15 to a statement from another area (precision at least 0.98, Nemotron 30B
 0.92) but often give a linear-algebra statement another code.
 On the expert steps, Claude's weakest areas with at least 10 steps are probability (60, 10 steps; recall 0.40
@@ -93,8 +95,8 @@ The most common confusions are shared across judges (Figure~\ref{fig:gold-by-are
 polynomials read as commutative algebra (12$\to$13; 13 steps, seven judges), measure and integration read as real
 functions (28$\to$26; 10 steps, six judges), probability read as measure and integration (60$\to$28; 8 steps, seven
 judges) and commutative algebra read as associative rings (13$\to$16; 8 steps, four judges).
-On statements, linear algebra is read as fields and polynomials (15 statements), number theory (14), functional
-analysis (10) or commutative algebra (8), each by nine or ten of the judges, and number theory as combinatorics
+On statements, linear algebra is read as functional analysis (10 statements), fields and polynomials (8), number
+theory (8) or combinatorics (8), each by nine or ten of the judges, and number theory as combinatorics
 (11$\to$05; 13 statements, all ten judges).
 These are pairs where the mathematics overlaps: a polynomial ring is a commutative ring, a probability is a measure,
 and a Lebesgue integral of a real function is both 26 and 28.
@@ -122,7 +124,7 @@ that labels the rest is under way, and the analysis reruns from the saved labels
   (A)~Recall on the 254 expert steps the author was sure of, per expert area (steps in brackets; bold, the areas with
   the most Mathlib steps), for the three labellers that labelled every step; bars, 95\% Wilson intervals.
   (B)~Expert area against Claude's label on the same steps (count in each cell; shade, share of the row).
-  (C)~Overall accuracy on the 546 benchmark statements (squares) and on the expert steps (circles); Claude is the
+  (C)~Overall accuracy on the 533 benchmark statements (squares) and on the expert steps (circles); Claude is the
   Haiku and Sonnet consensus, which is the same on every expert step.}
   \label{fig:gold-by-area}
 \end{figure*}

@@ -9,31 +9,31 @@ Step-level gold (expert, sure): 254 steps from 137 proofs; counts by area: 28 (3
 
 | judge | n | accuracy [Wilson] | proof bootstrap |
 |---|---|---|---|
-| Haiku | 546 | 0.89 [0.86, 0.91] |  |
-| Sonnet | 546 | 0.88 [0.85, 0.90] |  |
-| Nemotron 120B | 530 | 0.89 [0.87, 0.92] |  |
-| Nemotron 550B | 546 | 0.86 [0.83, 0.89] |  |
-| Nemotron 30B | 545 | 0.75 [0.71, 0.78] |  |
-| GLM | 528 | 0.91 [0.89, 0.94] |  |
-| Step | 530 | 0.91 [0.88, 0.93] |  |
-| Mistral | 525 | 0.91 [0.88, 0.93] |  |
-| MiniMax | 530 | 0.84 [0.80, 0.87] |  |
-| Kimi | 519 | 0.88 [0.85, 0.90] |  |
+| Haiku | 533 | 0.91 [0.88, 0.93] |  |
+| Sonnet | 533 | 0.90 [0.87, 0.92] |  |
+| Nemotron 120B | 520 | 0.91 [0.88, 0.93] |  |
+| Nemotron 550B | 533 | 0.89 [0.86, 0.91] |  |
+| Nemotron 30B | 532 | 0.76 [0.72, 0.80] |  |
+| GLM | 518 | 0.93 [0.91, 0.95] |  |
+| Step | 520 | 0.93 [0.90, 0.95] |  |
+| Mistral | 515 | 0.93 [0.90, 0.95] |  |
+| MiniMax | 520 | 0.85 [0.82, 0.88] |  |
+| Kimi | 507 | 0.90 [0.87, 0.92] |  |
 
 Recall per gold area (gold items of the most-covered judge in brackets):
 
-| judge | 03 (4) | 05 (20) | 11 (223) | 12 (7) | 15 (78) | 20 (93) | 26 (13) | 30 (16) | 40 (11) | 54 (76) | 60 (5) |
+| judge | 03 (4) | 05 (20) | 11 (223) | 12 (7) | 15 (65) | 20 (93) | 26 (13) | 30 (16) | 40 (11) | 54 (76) | 60 (5) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Haiku | 0.50 | 0.95 | 0.96 | 0.86 | 0.68 | 0.94 | 1.00 | 0.56 | 0.45 | 0.95 | 1.00 |
-| Sonnet | 0.25 | 0.90 | 0.95 | 0.86 | 0.62 | 0.96 | 0.77 | 0.69 | 0.73 | 0.95 | 0.80 |
-| Nemotron 120B | 0.00 | 0.75 | 0.99 | 0.57 | 0.68 | 0.90 | 0.92 | 0.75 | 0.64 | 0.96 | 0.75 |
-| Nemotron 550B | 0.50 | 1.00 | 0.96 | 0.71 | 0.62 | 0.92 | 0.85 | 0.56 | 0.55 | 0.89 | 0.80 |
-| Nemotron 30B | 0.50 | 0.35 | 0.95 | 0.71 | 0.77 | 0.51 | 1.00 | 0.44 | 0.09 | 0.70 | 0.40 |
-| GLM | 0.00 | 0.95 | 0.96 | 0.86 | 0.71 | 0.96 | 0.92 | 0.92 | 0.73 | 0.96 | 1.00 |
-| Step | 0.00 | 0.95 | 0.97 | 0.86 | 0.73 | 0.96 | 0.83 | 0.75 | 0.73 | 0.95 | 1.00 |
-| Mistral | 0.00 | 1.00 | 0.96 | 0.71 | 0.71 | 0.96 | 0.83 | 0.92 | 0.73 | 0.95 | 1.00 |
-| MiniMax | 0.00 | 0.90 | 0.96 | 0.43 | 0.48 | 0.88 | 1.00 | 0.58 | 0.45 | 0.89 | 0.75 |
-| Kimi | 0.25 | 0.95 | 0.96 | 0.86 | 0.59 | 0.97 | 0.91 | 0.64 | 0.64 | 0.92 | 0.75 |
+| Haiku | 0.50 | 0.95 | 0.96 | 0.86 | 0.82 | 0.94 | 1.00 | 0.56 | 0.45 | 0.95 | 1.00 |
+| Sonnet | 0.25 | 0.90 | 0.95 | 0.86 | 0.74 | 0.96 | 0.77 | 0.69 | 0.73 | 0.95 | 0.80 |
+| Nemotron 120B | 0.00 | 0.75 | 0.99 | 0.57 | 0.79 | 0.90 | 0.92 | 0.75 | 0.64 | 0.96 | 0.75 |
+| Nemotron 550B | 0.50 | 1.00 | 0.96 | 0.71 | 0.74 | 0.92 | 0.85 | 0.56 | 0.55 | 0.89 | 0.80 |
+| Nemotron 30B | 0.50 | 0.35 | 0.95 | 0.71 | 0.89 | 0.51 | 1.00 | 0.44 | 0.09 | 0.70 | 0.40 |
+| GLM | 0.00 | 0.95 | 0.96 | 0.86 | 0.83 | 0.96 | 0.92 | 0.92 | 0.73 | 0.96 | 1.00 |
+| Step | 0.00 | 0.95 | 0.97 | 0.86 | 0.84 | 0.96 | 0.83 | 0.75 | 0.73 | 0.95 | 1.00 |
+| Mistral | 0.00 | 1.00 | 0.96 | 0.71 | 0.83 | 0.96 | 0.83 | 0.92 | 0.73 | 0.95 | 1.00 |
+| MiniMax | 0.00 | 0.90 | 0.96 | 0.43 | 0.56 | 0.88 | 1.00 | 0.58 | 0.45 | 0.89 | 0.75 |
+| Kimi | 0.25 | 0.95 | 0.96 | 0.86 | 0.70 | 0.97 | 0.91 | 0.64 | 0.64 | 0.92 | 0.75 |
 
 Weakest areas per judge (lowest recall among areas with at least 10 gold items):
 
@@ -41,51 +41,51 @@ Weakest areas per judge (lowest recall among areas with at least 10 gold items):
 |---|---|---|---|---|
 | Haiku | 40 Sequences, series | 11 | 0.45 [0.21, 0.72] | 0.50 [0.24, 0.76] |
 | Haiku | 30 Complex functions | 16 | 0.56 [0.33, 0.77] | 0.90 [0.60, 0.98] |
-| Haiku | 15 Linear algebra | 78 | 0.68 [0.57, 0.77] | 0.98 [0.90, 1.00] |
-| Sonnet | 15 Linear algebra | 78 | 0.62 [0.50, 0.72] | 0.98 [0.89, 1.00] |
+| Haiku | 15 Linear algebra | 65 | 0.82 [0.70, 0.89] | 0.98 [0.90, 1.00] |
 | Sonnet | 30 Complex functions | 16 | 0.69 [0.44, 0.86] | 0.92 [0.65, 0.99] |
 | Sonnet | 40 Sequences, series | 11 | 0.73 [0.43, 0.90] | 0.47 [0.26, 0.69] |
+| Sonnet | 15 Linear algebra | 65 | 0.74 [0.62, 0.83] | 0.98 [0.89, 1.00] |
 | Nemotron 120B | 40 Sequences, series | 11 | 0.64 [0.35, 0.85] | 0.78 [0.45, 0.94] |
-| Nemotron 120B | 15 Linear algebra | 73 | 0.68 [0.57, 0.78] | 1.00 [0.93, 1.00] |
 | Nemotron 120B | 05 Combinatorics | 20 | 0.75 [0.53, 0.89] | 0.83 [0.61, 0.94] |
+| Nemotron 120B | 30 Complex functions | 12 | 0.75 [0.47, 0.91] | 1.00 [0.70, 1.00] |
 | Nemotron 550B | 40 Sequences, series | 11 | 0.55 [0.28, 0.79] | 0.43 [0.21, 0.67] |
 | Nemotron 550B | 30 Complex functions | 16 | 0.56 [0.33, 0.77] | 1.00 [0.70, 1.00] |
-| Nemotron 550B | 15 Linear algebra | 78 | 0.62 [0.50, 0.72] | 0.98 [0.89, 1.00] |
+| Nemotron 550B | 15 Linear algebra | 65 | 0.74 [0.62, 0.83] | 0.98 [0.89, 1.00] |
 | Nemotron 30B | 40 Sequences, series | 11 | 0.09 [0.02, 0.38] | 0.33 [0.06, 0.79] |
 | Nemotron 30B | 05 Combinatorics | 20 | 0.35 [0.18, 0.57] | 0.29 [0.15, 0.49] |
 | Nemotron 30B | 30 Complex functions | 16 | 0.44 [0.23, 0.67] | 1.00 [0.65, 1.00] |
-| GLM | 15 Linear algebra | 73 | 0.71 [0.60, 0.80] | 0.98 [0.90, 1.00] |
 | GLM | 40 Sequences, series | 11 | 0.73 [0.43, 0.90] | 0.62 [0.36, 0.82] |
+| GLM | 15 Linear algebra | 63 | 0.83 [0.71, 0.90] | 0.98 [0.90, 1.00] |
 | GLM | 26 Real functions | 12 | 0.92 [0.65, 0.99] | 0.85 [0.58, 0.96] |
-| Step | 15 Linear algebra | 73 | 0.73 [0.61, 0.82] | 0.98 [0.90, 1.00] |
 | Step | 40 Sequences, series | 11 | 0.73 [0.43, 0.90] | 0.57 [0.33, 0.79] |
 | Step | 30 Complex functions | 12 | 0.75 [0.47, 0.91] | 0.90 [0.60, 0.98] |
-| Mistral | 15 Linear algebra | 69 | 0.71 [0.59, 0.80] | 0.98 [0.90, 1.00] |
+| Step | 26 Real functions | 12 | 0.83 [0.55, 0.95] | 0.71 [0.45, 0.88] |
 | Mistral | 40 Sequences, series | 11 | 0.73 [0.43, 0.90] | 0.62 [0.36, 0.82] |
+| Mistral | 15 Linear algebra | 59 | 0.83 [0.72, 0.91] | 0.98 [0.90, 1.00] |
 | Mistral | 26 Real functions | 12 | 0.83 [0.55, 0.95] | 0.83 [0.55, 0.95] |
 | MiniMax | 40 Sequences, series | 11 | 0.45 [0.21, 0.72] | 0.71 [0.36, 0.92] |
-| MiniMax | 15 Linear algebra | 73 | 0.48 [0.37, 0.59] | 1.00 [0.90, 1.00] |
+| MiniMax | 15 Linear algebra | 63 | 0.56 [0.43, 0.67] | 1.00 [0.90, 1.00] |
 | MiniMax | 30 Complex functions | 12 | 0.58 [0.32, 0.81] | 0.88 [0.53, 0.98] |
-| Kimi | 15 Linear algebra | 75 | 0.59 [0.47, 0.69] | 0.98 [0.88, 1.00] |
 | Kimi | 40 Sequences, series | 11 | 0.64 [0.35, 0.85] | 0.50 [0.27, 0.73] |
 | Kimi | 30 Complex functions | 14 | 0.64 [0.39, 0.84] | 0.82 [0.52, 0.95] |
+| Kimi | 15 Linear algebra | 63 | 0.70 [0.58, 0.80] | 0.98 [0.88, 1.00] |
 
 Most common confusions (distinct items, judges that make them):
 
 | gold | judge said | items | judges |
 |---|---|---|---|
 | 20 Group theory | 18 Category theory | 36 | 1 |
-| 15 Linear algebra | 12 Fields, polynomials | 15 | 10 |
-| 15 Linear algebra | 11 Number theory | 14 | 10 |
 | 11 Number theory | 05 Combinatorics | 13 | 10 |
 | 15 Linear algebra | 46 Functional analysis | 10 | 10 |
 | 20 Group theory | 11 Number theory | 10 | 10 |
+| 15 Linear algebra | 11 Number theory | 8 | 10 |
+| 15 Linear algebra | 12 Fields, polynomials | 8 | 10 |
 | 15 Linear algebra | 05 Combinatorics | 8 | 9 |
-| 15 Linear algebra | 13 Commutative algebra | 8 | 9 |
 | 30 Complex functions | 26 Real functions | 8 | 9 |
 | 05 Combinatorics | 11 Number theory | 8 | 6 |
 | 54 General topology | 03 Logic | 8 | 4 |
 | 05 Combinatorics | 03 Logic | 7 | 1 |
+| 11 Number theory | 26 Real functions | 6 | 8 |
 
 ## Step level: expert labels the author was sure of
 
@@ -232,31 +232,26 @@ Benchmark statements given one of these codes (no gold item is in them, so each 
 
 | code | judge | items labelled | of items | their gold areas |
 |---|---|---|---|---|
-| 13 | Haiku | 1 | 546 | 15 (1) |
-| 13 | Sonnet | 2 | 546 | 15 (2) |
-| 13 | MiniMax | 7 | 530 | 15 (6), 12 (1) |
-| 13 | Mistral | 1 | 525 | 15 (1) |
-| 13 | Nemotron 550B | 3 | 546 | 15 (3) |
-| 13 | Nemotron 30B | 8 | 545 | 15 (4), 20 (4) |
-| 13 | Nemotron 120B | 7 | 530 | 15 (6), 12 (1) |
-| 13 | Step | 1 | 530 | 15 (1) |
-| 13 | GLM | 1 | 528 | 15 (1) |
-| 18 | Nemotron 30B | 37 | 545 | 20 (36), 54 (1) |
-| 28 | Haiku | 3 | 546 | 30 (3) |
-| 28 | MiniMax | 1 | 530 | 60 (1) |
-| 28 | Mistral | 1 | 525 | 30 (1) |
-| 28 | Kimi | 1 | 519 | 30 (1) |
-| 28 | Nemotron 120B | 1 | 530 | 60 (1) |
-| 46 | Haiku | 3 | 546 | 15 (3) |
-| 46 | Sonnet | 4 | 546 | 15 (4) |
-| 46 | MiniMax | 12 | 530 | 15 (10), 54 (2) |
-| 46 | Mistral | 2 | 525 | 15 (2) |
-| 46 | Kimi | 5 | 519 | 15 (4), 54 (1) |
-| 46 | Nemotron 550B | 3 | 546 | 15 (2), 54 (1) |
-| 46 | Nemotron 30B | 1 | 545 | 15 (1) |
-| 46 | Nemotron 120B | 1 | 530 | 15 (1) |
-| 46 | Step | 4 | 530 | 15 (3), 54 (1) |
-| 46 | GLM | 3 | 528 | 15 (3) |
+| 13 | MiniMax | 4 | 520 | 15 (3), 12 (1) |
+| 13 | Nemotron 550B | 1 | 533 | 15 (1) |
+| 13 | Nemotron 30B | 5 | 532 | 20 (4), 15 (1) |
+| 13 | Nemotron 120B | 5 | 520 | 15 (4), 12 (1) |
+| 18 | Nemotron 30B | 37 | 532 | 20 (36), 54 (1) |
+| 28 | Haiku | 3 | 533 | 30 (3) |
+| 28 | MiniMax | 1 | 520 | 60 (1) |
+| 28 | Mistral | 1 | 515 | 30 (1) |
+| 28 | Kimi | 1 | 507 | 30 (1) |
+| 28 | Nemotron 120B | 1 | 520 | 60 (1) |
+| 46 | Haiku | 3 | 533 | 15 (3) |
+| 46 | Sonnet | 4 | 533 | 15 (4) |
+| 46 | MiniMax | 12 | 520 | 15 (10), 54 (2) |
+| 46 | Mistral | 2 | 515 | 15 (2) |
+| 46 | Kimi | 5 | 507 | 15 (4), 54 (1) |
+| 46 | Nemotron 550B | 3 | 533 | 15 (2), 54 (1) |
+| 46 | Nemotron 30B | 1 | 532 | 15 (1) |
+| 46 | Nemotron 120B | 1 | 520 | 15 (1) |
+| 46 | Step | 4 | 520 | 15 (3), 54 (1) |
+| 46 | GLM | 3 | 518 | 15 (3) |
 
 ## Expert steps (sure) by kind: switch endpoints (strata A1, F1) and stays (A0, F0)
 
@@ -298,16 +293,16 @@ Benchmark statements given one of these codes (no gold item is in them, so each 
 
 | set | judge | errors | near share |
 |---|---|---|---|
-| problem | Haiku | 61 | 0.56 |
-| problem | Sonnet | 68 | 0.44 |
-| problem | MiniMax | 86 | 0.53 |
-| problem | Mistral | 47 | 0.51 |
-| problem | Kimi | 64 | 0.44 |
-| problem | Nemotron 550B | 74 | 0.58 |
-| problem | Nemotron 30B | 138 | 0.31 |
-| problem | Nemotron 120B | 56 | 0.71 |
-| problem | Step | 47 | 0.51 |
-| problem | GLM | 45 | 0.49 |
+| problem | Haiku | 48 | 0.44 |
+| problem | Sonnet | 55 | 0.31 |
+| problem | MiniMax | 76 | 0.47 |
+| problem | Mistral | 37 | 0.38 |
+| problem | Kimi | 52 | 0.31 |
+| problem | Nemotron 550B | 61 | 0.49 |
+| problem | Nemotron 30B | 127 | 0.27 |
+| problem | Nemotron 120B | 46 | 0.65 |
+| problem | Step | 37 | 0.38 |
+| problem | GLM | 35 | 0.34 |
 | step_sure | Claude | 47 | 0.60 |
 | step_sure | Mistral | 6 | 0.67 |
 | step_sure | Nemotron 550B | 45 | 0.49 |
