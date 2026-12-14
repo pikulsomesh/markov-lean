@@ -28,7 +28,9 @@ with Mathlib; they are 150 of the 8{,}423 pilot proofs and 130 of the 7{,}781 he
   LeanDojo Benchmark 4 proofs and of their tactic steps; for derived samples the steps column holds what the
   sample is counted in. Every count is rebuilt from the saved inputs in \texttt{data/repro/}, or read from the
   committed result file named in \texttt{results/data\_flow/counts.csv} where it needs inputs outside them
-  (marked $^\dagger$).}
+  % DRAFT (Dec 14 r16): rows added for every population the main text uses; marked rows not yet in counts.csv.
+  (marked $^\dagger$). Rows marked $^\ddagger$ are read from the result report of the appendix that uses them and
+  are not yet in \texttt{counts.csv}.}
   \label{tab:data-flow}
   \begin{tabular}{@{}llrrl@{}}
     \toprule
@@ -38,6 +40,16 @@ with Mathlib; they are 150 of the 8{,}423 pilot proofs and 130 of the 7{,}781 he
     \quad training split & random split, train & 59{,}557 & 250{,}814 & \\
     \quad\quad Pilot & 8+ tactic steps (all such proofs) & 8{,}423 & 128{,}559 & judges' input, Table~\ref{tab:data} \\
     \quad\quad\quad labelled steps & both judges, $\leq$48 steps a proof & 8{,}423 & 125{,}469 & label variants \\
+    % DRAFT (Dec 14 r16): populations of the per-judge ratios, the constant labeller and the StepFun sample
+    % (the confound run, results/goal-constants, results/robustness/judge_free_agree,
+    % results/robustness/noise_lag REPORT.md files).
+    \quad\quad\quad each judge alone$^\ddagger$ & a matched adjacent pair, own labels & 8{,}133 & 57{,}031 pairs & per-judge $\rho_{\mathrm{wp}}$ \\
+    \quad\quad\quad constant labeller$^\ddagger$ & 2+ steps it labels & 7{,}886 & & judge-free ratio \\
+    \quad\quad\quad StepFun sample$^\ddagger$ & random sample & 1{,}000 & & context test \\
+    & \quad labelled whole and one goal at a time & 982 & 15{,}258 & Table~\ref{tab:three-ratios} \\
+    & \quad also consensus-labelled & 941 & 11{,}701 & noise matching \\
+    & \quad second one-goal call (names shown) & 306 & 4{,}840 & \\
+    & \quad\quad both calls agree, matched pairs & 259 & 1{,}770 pairs & Table~\ref{tab:three-ratios} \\
     \quad\quad\quad consensus & 1+ consensus steps & 7{,}926 & 91{,}195 & \\
     \quad\quad\quad\quad Headline & 2+ consensus steps & 7{,}781 & 91{,}050 & all main results \\
     & \quad moves; switches & & 83{,}269; 9{,}069 & \\
@@ -48,12 +60,17 @@ with Mathlib; they are 150 of the 8{,}423 pilot proofs and 130 of the 7{,}781 he
     \quad\quad\quad\quad\quad\quad retrieval$^\dagger$ & a step cites a lemma in the corpus & 4{,}889 & 15{,}322 & retrieval \\
     \quad\quad\quad\quad\quad nested blocks once$^\dagger$ & still 8+ tactics & 7{,}578 & 80{,}708 moves & project comparison \\
     \quad\quad\quad\quad\quad with cited lemmas & 2+ steps with both labels & 5{,}664 & & judge-free check \\
+    % DRAFT (Dec 14 r16): constant-labeller and triangulated populations added.
+    \quad\quad\quad\quad\quad with constant labels$^\ddagger$ & 2+ steps with both labels & 7{,}312 & & judge-free agreement \\
+    \quad\quad\quad\quad\quad\quad triangulated$^\ddagger$ & 2+ steps where the two agree & 5{,}567 & & Table~\ref{tab:three-ratios} \\
     \quad\quad\quad\quad\quad third judge$^\dagger$ & random subsample & 125 & 312 switches & judge replication \\
     \quad\quad\quad coarse areas$^\dagger$ & 2+ consensus steps, 6 groups & 8{,}185 & & Table~\ref{tab:prevalence} \\
     \quad\quad\quad cited lemmas & 2+ cited-lemma steps (plain) & 6{,}662 & 29.9\% labelled & Section~\ref{sec:premises} \\
     \quad\quad\quad shuffled order$^\dagger$ & random sample, steps shuffled & 300 & & judge-order control \\
     & \quad consensus in both orders & 265 & 2{,}978 & \\
     & \quad consensus in every run & 257 & 2{,}763 & \\
+    % DRAFT (Dec 14 r16): Haiku shuffled-order population added (Table 1 row).
+    & \quad Haiku labels in every run$^\ddagger$ & 280 & 4{,}573 & Table~\ref{tab:three-ratios} \\
     \quad\quad\quad embedding$^\dagger$ & random sample, file with an area & 4{,}000 & 60{,}601 & step embedding \\
     \quad cited lemmas, all splits & 2+ cited-lemma steps (plain) & 16{,}298 & 32.6\% labelled & judge-free ratio \\
     \quad cited lemmas, strict & 2+ cited-lemma steps (strict) & 10{,}199 & & lemma history \\

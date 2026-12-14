@@ -9,7 +9,7 @@ B. Label each goal's area: two LLM judges give each goal a top-level MSC 2020 co
    labels.
 C. Compare neighbours: adjacent labelled steps against far steps (3 to 10 apart) of the same proof with equally
    similar goals; the within-proof matched ratio is their switch-rate ratio (1 = no order, below 1 = runs).
-D. Describe the moves: a home area, detours that return to it and lasting moves that do not.
+D. Describe the moves: a dominant area, detours that return to it and lasting moves that do not.
 
 The proof is illustrative (its codes are invented to show the stages); the one number drawn, the matched ratio and
 its interval, is read from the confound run's ``summary.json``, never typed.  Drawn at print size (6.75 in) in the
@@ -207,8 +207,8 @@ def fig_overview(summary: Path | None = CONFOUND):
     header(XD, "D", "Describe moves")
     xd = strip(XD, kept)
     home = max(set(kept), key=kept.count)
-    # home area band over the whole proof
-    bracket(xd[0] - CELL / 2, xd[-1] + CELL / 2, STRIP_Y + CELL + 0.03, f"home area {home}", below=False)
+    # dominant area band over the whole proof ("home area" is only the hidden state of the home model)
+    bracket(xd[0] - CELL / 2, xd[-1] + CELL / 2, STRIP_Y + CELL + 0.03, f"dominant area {home}", below=False)
     det = [i for i, c in enumerate(kept) if c == "03"]
     lst = [i for i, c in enumerate(kept) if c == "54"]
     bracket(xd[det[0]] - CELL / 2, xd[det[-1]] + CELL / 2, STRIP_Y - 0.03, "detour")
@@ -216,7 +216,7 @@ def fig_overview(summary: Path | None = CONFOUND):
     text(XD, 1.72, "Detour: the proof later\nreturns to the area it left.\nLasting move: it never does.", size=FS_SMALL,
          color=NOTE,
          linespacing=1.15)
-    text(XD, 0.70, "Next area: predicted from\nthe goal and the home area.\nCited lemmas: mix areas.",
+    text(XD, 0.70, "Next area: hard to predict\nwithout look-ahead labels.\nCited lemmas: mix areas.",
          size=FS_SMALL, color=NOTE, va="top", linespacing=1.25)
 
     # ------------------------------------------------------------------ progression arrows between stages

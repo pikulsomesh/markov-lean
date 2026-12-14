@@ -6,10 +6,11 @@ analysis may close with an algebraic identity, and a number theory goal may
 reduce to a counting argument. In the Lean proof assistant
 \citep{demoura2021lean4}, a proof is a sequence of tactics, commands that each
 turn the current goal, the proposition still to be proved, into new goals.
+% DRAFT (Dec 14 r16): provers described as generating tactics or whole proofs (DeepSeek-Prover-V1.5 is cited as a
+% whole-proof prover in Related work).
 Neural provers for Lean
-\citep{yang2023leandojo,xin2025deepseekproverv15} do not represent which area
-of mathematics a goal belongs to: they sample tactics from a language model and expand the most likely
-branches. Whether a prover could gain from knowing where a proof is heading
+\citep{yang2023leandojo,xin2025deepseekproverv15} generate tactics or whole proofs with a language model and do
+not represent which area of mathematics a goal belongs to. Whether a prover could gain from knowing where a proof is heading
 depends on a prior question that has not been measured. Do single formal
 proofs move between areas of mathematics, and if they do, is the movement ordered?
 
@@ -38,6 +39,7 @@ further apart in the same proof whose goals are equally similar
 % DRAFT: caption sentence on the ratio made grammatical. Drawn by `python -m markov_lean.schematic`.
 \begin{figure*}[t]
   \centering
+% DRAFT (Dec 14 r16): figure panel D now says "dominant area" and that the next area is hard to predict without look-ahead labels.
   \includegraphics[width=\textwidth]{figures/fig_overview.pdf}
   \caption{How the analysis works, on one made-up proof. (A) Proofs of 8 or
   more tactics from Mathlib, Lean's mathematics library, and from research
@@ -64,14 +66,15 @@ further apart in the same proof whose goals are equally similar
   \caption{Under the judges' labels, Mathlib proofs change area, their labels come in runs, and each proof keeps a
   dominant area (the area most of its labelled steps have). A step's label is the area both judges give it; a switch
   is a change of area between consecutive labelled steps. (A) Three Mathlib proofs, one box per labelled step coloured
-  by area, a black bar at each switch. (B) Switches per move by proof length, observed and with each proof's own areas
-  shuffled (overall ratio 0.71 [0.70, 0.72]). (C) Share of a step's moves into each area, for the eight areas with most
-  steps; the boxed diagonal (stays) is printed and left out of the colour scale. (D) Share of steps in the same area
+  by area, a bar at each switch. (B) Switches per move by proof length, observed and with each proof's areas
+  % DRAFT (Dec 14 r16): caption shortened for space (wording only).
+  shuffled (ratio 0.71 [0.70, 0.72]). (C) Share of a step's moves into each area, eight areas with most steps; stays
+  (boxed diagonal) printed, outside the colour scale. (D) Share of steps in the area
   % DRAFT (Dec 14 r15): the per-proof chain (App. home-nulls, cache chain) replaces the pooled chain; zoomed axis.
-  as the step $k$ labelled steps earlier: observed, a per-proof chain (an area chain pooled over proofs, mixed with the proof's own past areas;
-  Appendix~\ref{app:home-nulls}), a model with a hidden home area per proof
-  (Section~\ref{sec:home}) and the within-proof shuffle, within 0.022 of the data from $k = 2$ on; baselines are offset
-  slightly in $k$. Intervals and bands: 95\% bootstrap over the
+  of the step $k$ labelled steps earlier: observed, a per-proof chain (a pooled area chain mixed with the proof's own
+  past areas; Appendix~\ref{app:home-nulls}), a model with a hidden home area per proof
+  (Section~\ref{sec:home}) and the within-proof shuffle, within 0.022 of the data from $k = 2$ on. Intervals:
+  95\% bootstrap over the
   \resSwitchJudgeProofs{} proofs.}
   \label{fig:area-moves}
 \end{figure*}
@@ -93,7 +96,9 @@ staying in an area. The judges' labels are coherent ($\rho_{\mathrm{wp}} = \resC
 % DRAFT (Dec 14 r13): the one-goal judge named and defined (StepFun judge); conclusion restated: context and the
 % noise of one-goal labels not yet separated.
 A judge of another model family, StepFun's Step~5 preview (\texttt{stepfun-ai/step-5-preview}; the \emph{StepFun
-judge}), labelling \resOGBSteps{} steps of \resOGBProofsUsed{} proofs one goal per request, with the theorem's name
+judge}), labelling
+% DRAFT (Dec 14 r16): step count cut for space (Table 1 gives it).
+\resOGBProofsUsed{} proofs one goal per request, with the theorem's name
 and statement hidden, gives \resOGBRhoAllOneGoalBare{} [\resOGBRhoAllOneGoalBareLo, \resOGBRhoAllOneGoalBareHi],
 against \resOGBRhoAllBatched{} [\resOGBRhoAllBatchedLo, \resOGBRhoAllBatchedHi] when it reads the same proofs whole
 (Table~\ref{tab:three-ratios}). The comparison cannot yet separate whole-proof context from the noise of one-goal
@@ -106,9 +111,10 @@ but a shuffle of the proof's own steps nearly can (Section~\ref{sec:home}).
 % DRAFT: next-area claim tied to judge labels of past steps.
 % DRAFT (Dec 14): the goal-only classifier is described where it is first used.
 % DRAFT (Dec 14 r14): prover results stated as no detectable gain at this budget.
-For provers we find no detectable gain at our budget: the next area is predictable from judge labels of past steps, which
-look ahead, much less so from those of a classifier that labels each goal on its own, and the lemmas a step cites
-(its premises) come from several areas, so limiting premise retrieval to the step's area loses recall.
+% DRAFT (Dec 14 r16): prover results framed as a bounded null (Section 4.4).
+For provers our small tests give a bounded null (Section~\ref{sec:premises}): the next area is predictable mainly
+from judge labels of past steps, which look ahead, and the lemmas a step cites (its premises) come from several
+areas, so limiting premise retrieval to the step's area loses recall.
 % DRAFT (Dec 14): the research formalizations are called case studies.
 Six research formalizations, the case studies of Section~\ref{sec:projects}, keep their labels in runs to a degree
 comparable to Mathlib.
@@ -133,7 +139,7 @@ family.
   % DRAFT: provers bullet gives like-for-like numbers.
   % DRAFT (Dec 14 r13): 87% labelled as a look-ahead upper bound; results called null or negative.
   % DRAFT (Dec 14 r14): 'null or negative' replaced.
-  \item For provers, no detectable gain at our budget in next-area prediction, retrieval or search.
+  % DRAFT (Dec 14 r16): prover bullet cut; the bounded null is a Results paragraph (Section 4.4), not a contribution.
   % DRAFT (Dec 14): research formalizations named as case studies.
   \item The same measurement on case studies: four human-written and two AI-written research formalizations.
 \end{itemize}
