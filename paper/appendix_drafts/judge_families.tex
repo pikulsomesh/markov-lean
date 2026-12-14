@@ -24,7 +24,8 @@ $\rho_{\mathrm{wp}}$ (Section~\ref{sec:coherence-def}, Eq.~\ref{eq:within-proof}
 The gold set is the \emph{strict} part of the benchmark gold set
 (Section~\ref{sec:method}): problems from miniF2F, ProofNet and PutnamBench whose benchmark metadata
 names a single top-level class of the Mathematics Subject Classification (MSC~2020).
-Seven judges labelled the same 158 strict problems: two Claude models (Haiku and Sonnet) and five models
+% DRAFT (Dec 14 r15): gold sets named once and used consistently (strict set 533, judge sample 171, shared sample 158).
+Seven judges labelled the same 158 problems, the shared sample of Appendix~\ref{app:third-judge}: two Claude models (Haiku and Sonnet) and five models
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 served by NVIDIA's hosted API, each from a different family (Nemotron, GLM, StepFun, Mistral and MiniMax).
 Each judge gives one MSC code per problem from the Lean statement, with the prompt of the main labelling run.
@@ -48,7 +49,8 @@ The other five judges have false positive rates of at most 2.7\% in every area.
 \begin{figure*}[t]
   \centering
   \maybefigure{judge_families_areas}{\textwidth}
-  \caption{Per-area accuracy of seven judges on 158 strict gold problems.
+% DRAFT (Dec 14 r15): gold sets named once and used consistently (strict set 533, judge sample 171, shared sample 158).
+  \caption{Per-area accuracy of seven judges on the shared sample of 158 strict gold problems.
   (A)~True positive rate (recall) per gold area; the number of problems of each area is under its code.
   (B)~False positive rate, the percentage of problems from other areas that the judge gives this code.
   All judges miss the two logic problems (03) and half of the sequences-and-series problems (40); the lower
@@ -99,7 +101,8 @@ answers best (area under the ROC curve 0.91); Haiku's (0.80) lies within the ran
 \begin{figure*}[t]
   \centering
   \maybefigure{judge_families_errors}{\textwidth}
-  \caption{The judges' errors are shared across families (158 strict gold problems).
+% DRAFT (Dec 14 r15): gold sets named once and used consistently (strict set 533, judge sample 171, shared sample 158).
+  \caption{The judges' errors are shared across families (shared sample, 158 strict gold problems).
   (A)~Cohen's $\kappa$ (agreement corrected for chance) of the error indicators for each pair of judges.
   (B)~Share of problems by the number of judges wrong on them, observed (solid) and expected if each judge
   erred independently at its own rate (hatched); bars, 95\% bootstrap intervals over problems.

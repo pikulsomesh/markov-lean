@@ -47,12 +47,17 @@ cells), and the true head tactic, a goal-local label, gives 0.98
 value in Figure~\ref{fig:coherence}B). Pooled matching does not return 1 for a goal-only labeller: the classifier gives 1.09
 under it. Dividing the judges' ratio by the classifier's on the same pairs
 gives 0.94 [0.90, 0.98] with all three measures matched (0.84 in cosine
-cells); dividing by the tactic's gives 0.91 [0.88, 0.93]. We read this as the
-order effect beyond goal content: with all three measures matched, 6\% fewer switches than goal
-similarity predicts against the classifier and 9\% against the tactic, within the 5\% to 10\% range of the
-simulation in Appendix~\ref{app:confound-calibration}, and 16\% in cosine cells, against 22\% for the
+cells); dividing by the tactic's gives 0.91 [0.88, 0.93]. 
+% DRAFT (Dec 14 r15): read as an order effect only under error-free labels; with label errors the no-order range is the reference.
+With error-free labels this would be an order effect beyond goal content: with all three measures matched, 6\% fewer switches than goal
+similarity predicts against the classifier and 9\% against the tactic, close to the simulation in
+Appendix~\ref{app:confound-calibration}, and 16\% in cosine cells, against 22\% for the
 % DRAFT (Dec 14): rho_cm defined here, its first use, since the Method no longer mentions it.
 cross-proof ratio $\rho_{\mathrm{cm}}$, which pools the similarity cells over proofs (Appendix~\ref{app:context-free}).
+% DRAFT (Dec 14 r15): sentence added: these ratios lie inside the no-order range under measured label errors.
+With label errors at their measured rates, labels with no order give ratios from about 0.76 to 1.00
+(Appendix~\ref{app:error_persistence}), and all of these ratios lie inside that range, so they do not establish order
+beyond whole-proof labels.
 
 \paragraph{Robustness.}
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result.
@@ -81,7 +86,8 @@ both switches and stays, 200 bootstrap resamples).
   \centering
   \includegraphics[width=\columnwidth]{figures/fig_coherence_folders.pdf}
   % DRAFT: caption says the filled markers come from a test that Appendix C.1 shows to be liberal.
-  \caption{The order effect is below 1 in all 17 Mathlib folders with at
+  % DRAFT (Dec 14 r15): caption no longer calls the ratio an order effect.
+  \caption{Label coherence is below 1 in all 17 Mathlib folders with at
   least 100 labelled proofs as a point estimate. Within-proof matched ratio $\rho_{\mathrm{wp}}$
   with cosine cells (adjacent steps against equally similar far steps of the
   same proof) per folder, with its number of proofs that have a matched pair,
@@ -100,8 +106,9 @@ uses, show no order effect at fixed similarity: in cosine cells 1.00 [0.97, 1.02
 % DRAFT (Dec 13, data-flow check): pool named for 16,298.
 labelled Mathlib proofs and 1.01 [0.99, 1.03] on all LeanDojo proofs (16,298 proofs of all splits
 with two or more labelled steps; matching covers 21\% of their adjacent
-pairs), and 1.02 [1.00, 1.04] on the LeanDojo proofs with all three measures matched. Whatever the judges' order
-effect is, the lemmas a step cites do not carry it.
+pairs), and 1.02 [1.00, 1.04] on the LeanDojo proofs with all three measures matched. 
+% DRAFT (Dec 14 r15): 'order effect' replaced by the judges' coherence.
+Whatever produces the judges' coherence, the lemmas a step cites do not carry it.
 
 
 % `python -m markov_lean.confound_sim --reps 100 --jobs 4`; numbers from results/review3/calibration/summary.json.
@@ -127,7 +134,9 @@ $\rho_{\mathrm{wp}}$ (all three measures) is 0.994, 0.973 and 1.003 for the
 three labellers, and 0.957 for the full-state labeller without noise; the
 permutation test rejects at 5\% in 14\%, 74\% and 0\% of replicates, so it is
 liberal when labels are a near-deterministic function of the full goal, but
-no labeller without an order effect comes near the judges' 0.90. Where
+% DRAFT (Dec 14 r15): qualified: true for independent errors only; persistent errors can reach 0.90 with no order.
+no labeller without an order effect and with independent errors at these rates comes near the judges' 0.90; errors
+that persist across steps can (Appendix~\ref{app:error_persistence}). Where
 $\tau=0.90$, $\rho_{\mathrm{wp}}$ is off by $-0.009$, $-0.042$ and $-0.007$;
 in cosine cells the target labeller is off by $-0.068$. The
 pooled ratio $\rho_{\mathrm{cm}}$ is off by $+0.033$, $+0.040$ and
@@ -136,9 +145,11 @@ ratio by $-0.08$ to $-0.31$. Read back through these curves, the judges'
 0.90 corresponds to $\tau=0.905$, 0.934 and 0.903 (0.946 for the noise-free
 full-state labeller). Dividing by the classifier's ratio (0.96) is right
 for the full-state labeller ($-0.003$) and overcorrects by about 0.03 for
-the other two. The order effect beyond goal content is therefore between 5
-% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
-and 10\% fewer switches, bracketed by the raw and the classifier-adjusted ratio.
+the other two. 
+% DRAFT (Dec 14 r15): conditional on error-free labels; not an established order effect.
+If the judges' errors were independent at these rates, the order effect beyond goal content would be between 5
+and 10\% fewer switches, bracketed by the raw and the classifier-adjusted ratio; with persistent errors at measured
+rates the same ratios are also reached with no order (Appendix~\ref{app:error_persistence}).
 
 \begin{figure*}[t]\centering
 \IfFileExists{figures/confound_calibration.pdf}%

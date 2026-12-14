@@ -10,7 +10,8 @@
 them (the \emph{trace order}). A Lean proof is, however, a tree of goals: a step works on one goal and leaves
 zero, one or several new goals, each of which is later worked on by its own step. Two consecutive steps of the
 trace may therefore be a goal and the goal it produced, or two unrelated goals. This section rebuilds that tree,
-measures switches along its parent-to-child edges, and asks how much of the order effect depends on the order in
+% DRAFT (Dec 14 r15): wording: label coherence, not an established order effect.
+measures switches along its parent-to-child edges, and asks how much of the judges' label coherence depends on the order in
 which the author wrote independent goals. Area, consensus label, move, switch and the within-proof matched ratio
 $\rho_{\mathrm{wp}}$ are as in Appendix~\ref{app:goal_focus}.
 
@@ -45,7 +46,8 @@ area about a quarter less often than goal content predicts, against 6\% less (cl
 moves of the main text. Continuation edges (0.688 [0.647, 0.733]) and split edges (0.673 [0.636, 0.711]) do not
 differ. Siblings, by contrast, show no effect beyond goal content (0.909 [0.874, 0.945], classifier-adjusted 1.003 [0.933,
 1.079]): two goals produced by one step are as alike in area as their content predicts and no more. In the trace
-order, the order effect sits in the moves that are tree edges (0.760 [0.724, 0.798], classifier-adjusted 0.822 [0.763,
+% DRAFT (Dec 14 r15): wording: label coherence, not an established order effect.
+order, the low ratio sits in the moves that are tree edges (0.760 [0.724, 0.798], classifier-adjusted 0.822 [0.763,
 0.886]); the other trace moves, which jump between branches, show none (0.996 [0.970, 1.022]). The share of
 proofs with at least one area change is 32.8\% [31.8, 33.8] along tree edges and 35.9\% [34.9, 37.0] along the
 trace; the difference, $-3.1$ points [$-3.5$, $-2.7$], is proofs whose only switches are jumps between branches.
@@ -75,7 +77,8 @@ matters little ($0.1058$ against $0.1086$, difference $-0.0029$ [$-0.0036$, $-0.
 fixed by the tree. The trace order gives 0.897, above the random orders by $+0.033$ [0.016, 0.050] and above the
 author order by $+0.080$ [0.062, 0.098]: the way LeanDojo places nested blocks dilutes the headline ratio.
 
-\paragraph{Reading.} The order effect lives on the edges from a goal to the goals it produces, and there it is
+% DRAFT (Dec 14 r15): wording: label coherence, not an established order effect.
+\paragraph{Reading.} The judges' coherence lies on the edges from a goal to the goals it produces, and there it is
 larger than the headline: a quarter fewer switches than goal content predicts, against 6\% along the trace.
 Goals that share a parent carry no effect beyond their content, and jumps between branches of the tree carry none
 at all. The written order of sibling goals adds a small effect of its own: placing each \texttt{have} body next to
@@ -87,7 +90,8 @@ links, not read from source positions.
 \begin{table}[t]
   \centering
   \small
-  \caption{The order effect lives on edges from a goal to the goals it produces; siblings and jumps between
+  % DRAFT (Dec 14 r15): wording: label coherence, not an established order effect.
+  \caption{Label coherence lies on edges from a goal to the goals it produces; siblings and jumps between
   branches show none beyond goal content. Pairs of consensus-labelled steps by relation in the goal tree:
   number of pairs, switch rate, the matched ratio (adjacent pairs against pairs 3 to 10 tree edges apart, or 3 to
   10 trace steps apart for trace moves, of the same proof at matched goal similarity; below 1 means fewer

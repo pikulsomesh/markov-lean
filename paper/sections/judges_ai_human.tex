@@ -4,8 +4,13 @@
 % (scripts/thursday.sh); the ai_vs_human figure from `python -m markov_lean.ai_cases run`.
 
 Both main judges are Claude models, so their agreement could reflect a shared
-reading rather than the steps. We ran five judges from other model families
-on the labelled Mathlib proofs and on 176 balanced strict gold problems, and compared
+reading rather than the steps.
+% DRAFT (Dec 14 r15): the five judges named here, since the Method now names only the three it uses.
+We ran five judges from other model families (Nemotron 3.5 Super, GLM 5.3 Flash, the StepFun judge,
+MiniMax M3.1 Flash and Mistral Large 4)
+% DRAFT (Dec 14 r15): gold sets named once and used consistently (strict set 533, judge sample 171, shared sample 158).
+on the labelled Mathlib proofs and on 176 problems drawn from the strict set (Section~\ref{sec:method}) balanced
+across areas, and compared
 every judge, the two Claude judges included, on those same problems.
 % DRAFT (Dec 14 r14): five judges ran on Mathlib proofs; eight labelled the area gold set (App. gold-by-area).
 Eight models from other developers label the separate area gold set of Appendix~\ref{app:gold-by-area}: these five
@@ -14,25 +19,29 @@ and three more (Nemotron at 30B and 550B parameters, and Kimi; the Nemotron abov
 The StepFun judge is \texttt{stepfun-ai/step-5-preview}; figure panels in these appendices label it ``Step''.
 % DRAFT (Dec 13): values rerun after 5 of the 176 problems became ring-theory family labels
 % (appendix gold-by-source); results/gold_by_source/same_set.csv. Wording for the author.
-On the 171 of them that keep one known class, exact
+% DRAFT (Dec 14 r15): gold sets named once and used consistently (strict set 533, judge sample 171, shared sample 158).
+On the 171 of them that keep one known class, the \emph{judge sample} of Section~\ref{sec:method}, exact
 accuracy is 86.0\% [80.0, 90.4] for GLM, 85.4\% [79.3, 89.9] for Haiku
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 and for StepFun, 84.2\% [78.0, 88.9] for Sonnet, 80.7\% [74.1, 85.9] for Nemotron
 and 75.4\% [68.5, 81.3] for MiniMax (95\% Wilson score intervals for a proportion). A Mistral judge
 labelled 158 of the 171 problems, 90.5\% of them correctly, before we stopped its run;
 % DRAFT (Dec 14 r14): stopped run stated with its coverage.
-it labelled 96 of the expert's steps, and no labels of it on the Mathlib sample are saved, so it has no agreement measure and its labels are not used. On the 158 problems
+% DRAFT (Dec 14 r15): gold sets named once and used consistently (strict set 533, judge sample 171, shared sample 158).
+it labelled 96 of the expert's steps, and no labels of it on the Mathlib sample are saved, so it has no agreement measure and its labels are not used. On the \emph{shared sample}, the 158 problems
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 that every judge labelled, GLM and Mistral reach 90.5\%, StepFun 89.2\%, Sonnet
 88.6\%, Haiku 88.0\%, Nemotron 83.5\% and MiniMax 79.1\%, so the ordering of
 the first five changes with the problem set.
 % DRAFT: Claude gold accuracy is on the strict gold problems, as in the main text.
 On the
-\resGoldStrict{} strict gold problems (one known class) the Claude judges reach \resGoldAccHaiku\%
+% DRAFT (Dec 14 r15): gold sets named once and used consistently (strict set 533, judge sample 171, shared sample 158).
+strict set, all \resGoldStrict{} problems with one known class, the Claude judges reach \resGoldAccHaiku\%
 and \resGoldAccSonnet\%; that is a different problem set, and those figures
 are not comparable with the ones above. We use an other-family judge's labels
 % DRAFT (Dec 14 r14): rule stated on the 171 scored problems; admission by agreement with Claude is circular, said plainly.
-when its accuracy on the 171 scored problems is within 5 points of the better Claude
+% DRAFT (Dec 14 r15): gold sets named once and used consistently (strict set 533, judge sample 171, shared sample 158).
+when its accuracy on the judge sample is within 5 points of the better Claude
 judge and its step-level $\kappa$ with the Claude consensus is at least 0.60.
 The second condition admits judges partly because they agree with the Claude judges, so the admitted judges cannot be
 an independent check of those judges; MiniMax fails the first condition, and Mistral has no Mathlib labels to test.
