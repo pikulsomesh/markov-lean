@@ -3,8 +3,8 @@ import pandas as pd
 import pytest
 
 from markov_lean.retrieval_check import (
-    BM25, Scorer, area_mask, expected_hits, file_fold, is_infrastructure, popularity_prior, row_normalise,
-    step_recall, tokenize)
+    BM25, CONDITIONS, FILTER_NOTIONS, HARD, Scorer, area_mask, expected_hits, file_fold, is_infrastructure,
+    popularity_prior, premise_statement, row_normalise, step_recall, tokenize)
 
 
 def test_tokenize_splits_names_and_keeps_symbols():
@@ -122,3 +122,87 @@ def test_load_corpus_places_premises_and_whitelist(tmp_path):
     assert c.loc["Nat.cast_add", "infra"]  # cast name
     assert c.loc["Set.mem_union", "infra"] and c.loc["Set.mem_union", "area"] >= 0  # glue folder keeps its code
     assert c.loc["Option.some_ne_none", "infra"] and c.loc["Option.some_ne_none", "area"] == -1  # null folder
+
+
+def test_scorer_statement_and_content_filters():
+    # folder areas 3, 5, none, 5; content areas 5, 3, 5, 5
+    corpus = pd.DataFrame({"area": [3, 5, -1, 5], "infra": [False, False, True, False],
+                           "content_area": [5, 3, 5, 5]})
+    ev = pd.DataFrame({"goal": [5, 3], "file_area": [3, 3], "proof_area": [3, -1], "fold": [0, 0],
+                       "pred_cur": [np.array([3, -1, -1])] * 2, "pred_next": [np.array([3, 5, -1])] * 2})
+    S = np.array([[4.0, 3.0, 2.0, 1.0], [1.0, 2.0, 3.0, 4.0]], np.float32)
+    sc = Scorer(S, ev, corpus, np.zeros((5, 4), np.float32))
+    # the statement area (3) differs from the goal area (5); a missing statement area leaves the step unfiltered
+    assert sc.condition("bm25", "stmt")[1].tolist() == [[True, False, False, False], [True] * 4]
+    assert sc.condition("bm25", "stmt_wl")[1].tolist() == [[True, False, True, False], [True] * 4]
+    # content filter compares the premise's content area, not its folder, with the goal area
+    assert sc.condition("bm25", "content")[1].tolist() == [[True, False, True, True], [False, True, False, False]]
+    assert sc.condition("bm25", "content_wl")[1].tolist() == [[True, False, True, True], [False, True, True, False]]
+    # an older cache without the columns: no statement area (unfiltered) and no content area (nothing passes)
+    sc2 = Scorer(S, ev.drop(columns="proof_area"), corpus.drop(columns="content_area"), np.zeros((5, 4), np.float32))
+    assert sc2.condition("bm25", "stmt")[1].all() and not sc2.condition("bm25", "content")[1].any()
+
+
+def test_every_condition_has_notions_and_hard_filters_are_conditions():
+    assert set(FILTER_NOTIONS) == set(CONDITIONS)
+    assert set(HARD) < set(CONDITIONS)
+    assert premise_statement("Nat.foo\n⊢ 1 = 1") == "⊢ 1 = 1" and premise_statement("Nat.foo") == ""
+
+
+def _targets():
+    # 3 proofs; steps 0..3; targets per step; allowed flags for two filters
+    tl = pd.DataFrame({"row": [0, 0, 1, 2, 2, 3], "move": [1, 1, 2, 1, 1, 2],
+                       "inside": [True, False, False, True, True, False],
+                       "content_inside": [True, True, False, False, True, False]})
+    for c in CONDITIONS[1:]:
+        tl[f"allowed:{c}"] = True
+    tl["allowed:area"] = tl["inside"]
+    return tl, np.array([0, 0, 1, 2])
+
+
+def test_removal_counts_shares_and_steps_losing_one():
+    pytest.importorskip("deeptime")  # Boot lives with the bridge-lemma analysis
+    from markov_lean.bridge_lemmas import Boot
+    from markov_lean.retrieval_check import removal
+
+    tl, pidx = _targets()
+    out, df = removal(tl, pidx, Boot(3, 200, 0))
+    a = out["area"]
+    assert (a["all"]["targets"], a["all"]["removed"]) == (6, 3)
+    assert a["all"]["share"]["est"] == pytest.approx(0.5)
+    assert (a["stay"]["targets"], a["stay"]["removed"], a["switch"]["removed"]) == (4, 1, 2)
+    # stay steps 0 and 2: step 0 loses one, step 2 none; switch steps 1 and 3 both lose theirs
+    assert a["stay"]["steps_losing_one"]["est"] == pytest.approx(0.5)
+    assert a["switch"]["steps_losing_one"]["est"] == pytest.approx(1.0)
+    assert 0 <= a["all"]["share"]["lo"] <= 0.5 <= a["all"]["share"]["hi"] <= 1
+    # soft bonuses remove nothing
+    assert out["boost_area"]["all"]["removed"] == 0
+    assert set(df["condition"]) == set(CONDITIONS[1:]) and set(df["steps"]) == {"all", "stay", "switch"}
+
+
+def test_notion_crosstab_separates_folder_and_content():
+    pytest.importorskip("deeptime")
+    from markov_lean.bridge_lemmas import Boot
+    from markov_lean.retrieval_check import notion_crosstab
+
+    tl, pidx = _targets()
+    ct = notion_crosstab(tl, pidx, Boot(3, 200, 0))
+    assert ct["n"] == 6
+    assert (ct["both_inside"]["n"], ct["folder_only"]["n"], ct["content_only"]["n"], ct["neither"]["n"]) == (2, 1, 1, 2)
+    assert ct["content_inside_given_folder_outside"]["est"] == pytest.approx(1 / 3)
+    assert ct["content_outside_given_folder_inside"]["est"] == pytest.approx(1 / 3)
+    assert notion_crosstab(tl.drop(columns="content_inside"), pidx, Boot(3, 10, 0)) == {}
+
+
+def test_area_models_tags_extra_texts_out_of_fold():
+    pytest.importorskip("deeptime")
+    from markov_lean.retrieval_check import area_models
+
+    words = {0: "Finset.sum Finset.card Nat.choose", 5: "Real.exp Real.log deriv", 7: "Matrix.det Matrix.trace"}
+    st = pd.DataFrame({"goal": [0, 5, 7] * 20, "goal_next": [0, 5, 7] * 20, "fold": [i % 4 for i in range(60)],
+                       "text": [words[g] for g in [0, 5, 7] * 20]})
+    extra = pd.DataFrame({"text": ["Finset.sum Nat.choose", "Real.log deriv", "Real.exp"], "fold": [0, 1, 4]})
+    cur, nxt, ext = area_models(st, folds=5, say=lambda *_: None, extra=extra)
+    assert (cur[:, 0] == st["goal"].to_numpy()).all()
+    assert ext[:, 0].tolist() == [0, 5, 5]  # fold 4 holds no steps, so its texts use the model of folds 0-3
+    assert area_models(st, folds=4, say=lambda *_: None)[2] is None

@@ -47,6 +47,14 @@ The LeanDojo ReProver dense retriever was planned as a third; see REPORT.md for 
 * ``area_wl``: ``area`` plus an infrastructure whitelist that is always allowed (:func:`is_infrastructure`).
 * ``file``: hard filter to the area of the theorem's own file (the file-area baseline).
 * ``file_wl``: ``file`` plus the whitelist.
+* ``stmt``: hard filter to premises whose folder area equals the area of the theorem statement (the judges'
+  consensus whole-proof label, which the judge prompt defines as the area of the theorem's statement).
+  A step whose theorem has no consensus statement area is left unfiltered.
+* ``stmt_wl``: ``stmt`` plus the whitelist.
+* ``content``: hard filter to premises whose *content* area equals the step's consensus area.  A premise's
+  content area is the top area the goal-text model of :func:`area_models` (trained on the judged step goals
+  of the other folds) gives its statement, so it describes what the lemma says rather than where it is filed.
+* ``content_wl``: ``content`` plus the whitelist.
 * ``pred3_wl``: hard filter to the three areas a goal-text model predicts for the current step, plus the
   whitelist (what a prover could do without judges).
 * ``boost_area``: no filter; premises in the step's consensus area get a bonus beta added to the score
@@ -62,7 +70,15 @@ retriever ranks highest (ties broken uniformly at random, in expectation).  We r
 steps for k in {1, 10, 50, 100}, and recall@all, the share of cited premises the filter lets through at
 all.  95% intervals: 2,000 bootstraps over proofs; differences between conditions are paired.
 
-Outputs in ``--out``: ``REPORT.md``, ``summary.json``, ``recall.csv``, ``tuning.csv``.
+**Removed premises.**  For each filter, the number and share of target premises (cited lemmas the corpus
+holds) that the filter takes out of the candidate pool entirely, so that no retriever using it can rank
+them; counted over targets, split by stay and switch steps, with the share of steps that lose at least one
+target.  Soft bonuses remove nothing by construction.  The four notions of area are kept apart: the current
+goal's area (judges), the theorem statement's area (judges' whole-proof label), the area of the folder a
+lemma is filed in, and the area of the lemma's content (goal-text model on its statement); the theorem's own
+file folder is a fifth anchor, used by ``file``.
+
+Outputs in ``--out``: ``REPORT.md``, ``summary.json``, ``recall.csv``, ``removed.csv``, ``tuning.csv``.
 """
 from __future__ import annotations
 
@@ -84,8 +100,26 @@ FOLDS = 5
 TUNE_FOLD = 0
 BETAS = (0.0, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0)
 GAMMAS = (0.0, 0.05, 0.1, 0.2, 0.3, 0.5, 1.0)
-CONDITIONS = ("none", "area", "area_wl", "file", "file_wl", "pred3_wl", "boost_area", "boost_next3",
-              "boost_area_sw", "boost_next3_sw")
+CONDITIONS = ("none", "area", "area_wl", "stmt", "stmt_wl", "file", "file_wl", "content", "content_wl",
+              "pred3_wl", "boost_area", "boost_next3", "boost_area_sw", "boost_next3_sw")
+HARD = ("area", "area_wl", "stmt", "stmt_wl", "file", "file_wl", "content", "content_wl", "pred3_wl")
+# Which area of the step (or its theorem) each condition compares with which area of the premise.
+FILTER_NOTIONS = {
+    "none": ("", ""),
+    "area": ("current goal (judges)", "premise folder"),
+    "area_wl": ("current goal (judges)", "premise folder"),
+    "stmt": ("theorem statement (judges)", "premise folder"),
+    "stmt_wl": ("theorem statement (judges)", "premise folder"),
+    "file": ("theorem's file folder", "premise folder"),
+    "file_wl": ("theorem's file folder", "premise folder"),
+    "content": ("current goal (judges)", "premise content (goal-text model)"),
+    "content_wl": ("current goal (judges)", "premise content (goal-text model)"),
+    "pred3_wl": ("current goal (goal-text model, top 3)", "premise folder"),
+    "boost_area": ("current goal (judges)", "premise folder"),
+    "boost_next3": ("next goal (goal-text model, top 3)", "premise folder"),
+    "boost_area_sw": ("current goal (judges)", "premise folder"),
+    "boost_next3_sw": ("next goal (goal-text model, top 3)", "premise folder"),
+}
 RETRIEVERS = ("bm25", "bm25_pop")
 CONDITION_NOTES = {
     "none": "no filter",
@@ -93,6 +127,11 @@ CONDITION_NOTES = {
     "area_wl": "hard filter to the step's area, infrastructure whitelist always allowed",
     "file": "hard filter: premise area equals the area of the theorem's file",
     "file_wl": "hard filter to the file's area, infrastructure whitelist always allowed",
+    "stmt": "hard filter: premise area equals the theorem statement's area (judges' whole-proof label; steps "
+            "whose theorem has no consensus statement area are left unfiltered)",
+    "stmt_wl": "hard filter to the theorem statement's area, infrastructure whitelist always allowed",
+    "content": "hard filter: premise content area (goal-text model on its statement) equals the step's consensus area",
+    "content_wl": "hard filter on premise content area, infrastructure whitelist always allowed",
     "pred3_wl": "hard filter to the 3 areas a goal-text model predicts for this step, plus the whitelist",
     "boost_area": "no filter; bonus for premises in the step's consensus area",
     "boost_next3": "no filter; bonus for premises in the 3 areas predicted for the next step",
@@ -306,12 +345,15 @@ def popularity_prior(pop: np.ndarray) -> np.ndarray:
     return (out / np.maximum(out.max(1, keepdims=True), 1e-9)).astype(np.float32)
 
 
-def area_models(st: pd.DataFrame, folds: int = FOLDS, say=print) -> tuple[np.ndarray, np.ndarray]:
+def area_models(st: pd.DataFrame, folds: int = FOLDS, say=print, extra: pd.DataFrame | None = None
+                ) -> tuple[np.ndarray, np.ndarray, np.ndarray | None]:
     """Out-of-fold top-3 areas for the current step (goal text) and for the next step (goal text + area).
 
     Logistic regressions on TF-IDF (term frequency times inverse document frequency) features of the
     goal's identifiers; the next-step model also sees the step's consensus area.  Trained on the
-    labelled steps of the other folds.  Returns two arrays (rows of ``st`` x 3) of area indices.
+    labelled steps of the other folds.  Returns two arrays (rows of ``st`` x 3) of area indices, and a
+    third for the rows of ``extra`` (columns ``text, fold``; None when not given): the current-step model
+    applied to other texts of the same fold, such as premise statements (their content area).
     """
     from scipy.sparse import hstack
     from sklearn.feature_extraction.text import TfidfVectorizer
@@ -322,17 +364,24 @@ def area_models(st: pd.DataFrame, folds: int = FOLDS, say=print) -> tuple[np.nda
     cur = np.full((len(st), 3), -1, np.int64)
     nxt = np.full((len(st), 3), -1, np.int64)
     eye = sparse.identity(K, format="csr", dtype=np.float64)
+    ext = None if extra is None else np.full((len(extra), 3), -1, np.int64)
     for f in range(folds):
         tr = (st["fold"] != f).to_numpy()
         te = (st["fold"] == f).to_numpy()
-        if not te.any():
+        xe = None if extra is None else (extra["fold"] == f).to_numpy()
+        if not te.any() and (xe is None or not xe.any()):
             continue
         vec = TfidfVectorizer(token_pattern=r"[A-Za-z_][A-Za-z0-9_.']+", min_df=3, max_features=30000,
                               sublinear_tf=True)
         a = st[tr & (st["goal"] >= 0).to_numpy()]
         xa = vec.fit_transform(a["text"])
-        xb_text = vec.transform(st.loc[te, "text"])
         lr = LogisticRegression(max_iter=300, C=2.0).fit(xa, a["goal"])
+        if xe is not None and xe.any():
+            pe = lr.predict_proba(vec.transform(extra.loc[xe, "text"]))
+            ext[xe] = lr.classes_[np.argsort(-pe, 1)[:, :3]]
+        if not te.any():
+            continue
+        xb_text = vec.transform(st.loc[te, "text"])
         p = lr.predict_proba(xb_text)
         cur[te] = lr.classes_[np.argsort(-p, 1)[:, :3]]
         a2 = a[a["goal_next"] >= 0]
@@ -343,7 +392,12 @@ def area_models(st: pd.DataFrame, folds: int = FOLDS, say=print) -> tuple[np.nda
         p2 = lr2.predict_proba(xb2)
         nxt[te] = lr2.classes_[np.argsort(-p2, 1)[:, :3]]
         say(f"retrieval-check: area models fold {f} done ({te.sum()} steps)")
-    return cur, nxt
+    return cur, nxt, ext
+
+
+def premise_statement(text: str) -> str:
+    """The statement part of a corpus text (name on the first line, statement after it)."""
+    return text.split("\n", 1)[1] if "\n" in text else ""
 
 
 def prepare(premise_path, labels_path, steps_path, corpus_paths, cache: Path, say=print) -> dict:
@@ -409,13 +463,16 @@ def prepare(premise_path, labels_path, steps_path, corpus_paths, cache: Path, sa
     say(f"retrieval-check: {len(ev)} evaluation steps, {len(tg)} target premises; popularity")
     pop = popularity(premise, resolver, name_ix)
     am = cache / "area_models.npz"
-    if am.exists():
+    if am.exists() and "content3" in np.load(am).files:
         z = np.load(am)
-        cur3, nxt3 = z["cur3"], z["nxt3"]
+        cur3, nxt3, content3 = z["cur3"], z["nxt3"], z["content3"]
     else:
-        say("retrieval-check: area models")
-        cur3, nxt3 = area_models(st[["goal", "goal_next", "fold", "text"]].reset_index(drop=True), say=say)
-        np.savez(am, cur3=cur3, nxt3=nxt3)
+        say("retrieval-check: area models (steps, and premise statements for their content area)")
+        extra = pd.DataFrame({"text": [premise_statement(t) for t in corpus["text"]], "fold": corpus["fold"]})
+        cur3, nxt3, content3 = area_models(st[["goal", "goal_next", "fold", "text"]].reset_index(drop=True),
+                                           say=say, extra=extra)
+        np.savez(am, cur3=cur3, nxt3=nxt3, content3=content3)
+    corpus["content_area"] = content3[:, 0]
     ev["pred_cur"] = list(cur3[ev["sidx"].to_numpy()])
     ev["pred_next"] = list(nxt3[ev["sidx"].to_numpy()])
     acc = {"cur_top1": float((cur3[:, 0] == st["goal"].to_numpy())[st["goal"].to_numpy() >= 0].mean()),
@@ -424,9 +481,12 @@ def prepare(premise_path, labels_path, steps_path, corpus_paths, cache: Path, sa
     sw = m & (st["goal_next"] != st["goal"]).to_numpy()
     acc["next_top3"] = float((nxt3 == st["goal_next"].to_numpy()[:, None]).any(1)[m].mean())
     acc["next_top3_switch"] = float((nxt3 == st["goal_next"].to_numpy()[:, None]).any(1)[sw].mean())
+    fa = corpus["area"].to_numpy()
+    acc["premise_content_equals_folder"] = float((content3[:, 0] == fa)[fa >= 0].mean())
+    acc["premise_folder_in_content_top3"] = float((content3 == fa[:, None]).any(1)[fa >= 0].mean())
     corpus.to_parquet(cache / "corpus.parquet", index=False)
-    ev[["proof_id", "step", "pidx", "fold", "goal", "goal_next", "move", "file_area", "self_ix", "all_found",
-        "text"]].assign(pred_cur=[list(x) for x in ev["pred_cur"]], pred_next=[list(x) for x in ev["pred_next"]]
+    ev[["proof_id", "step", "pidx", "fold", "goal", "goal_next", "move", "file_area", "proof_area", "self_ix",
+        "all_found", "text"]].assign(pred_cur=[list(x) for x in ev["pred_cur"]], pred_next=[list(x) for x in ev["pred_next"]]
                         ).to_parquet(cache / "steps.parquet", index=False)
     tg[["row", "doc"]].to_parquet(cache / "targets.parquet", index=False)
     np.save(cache / "popularity.npy", pop)
@@ -451,6 +511,12 @@ class Scorer:
         g = ev["goal"].to_numpy()[:, None]
         self.m_area = area_mask(self.doc_area, g)
         self.m_file = area_mask(self.doc_area, ev["file_area"].to_numpy()[:, None])
+        # the theorem statement's area (no consensus: the step is left unfiltered) and the premises' content
+        # area (absent in older caches: no premise passes)
+        stmt = ev["proof_area"].to_numpy() if "proof_area" in ev else np.full(len(ev), -1)
+        self.m_stmt = area_mask(self.doc_area, stmt[:, None]) | (stmt < 0)[:, None]
+        content = corpus["content_area"].to_numpy() if "content_area" in corpus else np.full(len(corpus), -1)
+        self.m_content = area_mask(content, g)
         self.m_cur3 = area_mask(self.doc_area, np.stack(ev["pred_cur"].to_numpy()))
         self.m_next3 = area_mask(self.doc_area, np.stack(ev["pred_next"].to_numpy()))
 
@@ -473,6 +539,14 @@ class Scorer:
             return b, self.m_file
         if cond == "file_wl":
             return b, self.m_file | wl
+        if cond == "stmt":
+            return b, self.m_stmt
+        if cond == "stmt_wl":
+            return b, self.m_stmt | wl
+        if cond == "content":
+            return b, self.m_content
+        if cond == "content_wl":
+            return b, self.m_content | wl
         if cond == "pred3_wl":
             return b, self.m_cur3 | wl
         nb = row_normalise(b) if retriever == "bm25" else b
@@ -573,11 +647,68 @@ def evaluate(bm: BM25, ev: pd.DataFrame, tg: pd.DataFrame, corpus: pd.DataFrame,
     tl = t[["row", "doc"]].copy()
     tl["inside"] = corpus["area"].to_numpy()[tl["doc"]] == e["goal"].to_numpy()[tl["row"]]
     tl["infra"] = ~ni
+    tl["move"] = e["move"].to_numpy()[tl["row"]]
+    if "content_area" in corpus:
+        tl["content_inside"] = corpus["content_area"].to_numpy()[tl["doc"]] == e["goal"].to_numpy()[tl["row"]]
+    # whether each filter lets the target into the candidate pool at all (its recall@all, 0 or 1)
+    for c in CONDITIONS:
+        tl[f"allowed:{c}"] = H[:, combos.index(("bm25", c)) * nk + len(KS)] > 0.5
     for r in RETRIEVERS:
         ci = combos.index((r, "none"))
         for j, k in enumerate(KS):
             tl[f"{r}@{k}"] = H[:, ci * nk + j]
     return e, R, R_ni, combos, tl
+
+
+def removal(tl: pd.DataFrame, pidx_of_row: np.ndarray, boot, conditions=CONDITIONS[1:]) -> tuple[dict, pd.DataFrame]:
+    """What each filter takes out of the candidate pool: target premises with ``allowed:<cond>`` False.
+
+    ``tl``: one row per target with ``row`` (its step), ``move`` (1 stay, 2 switch) and ``allowed:<cond>``
+    columns; ``pidx_of_row``: the proof of each step row.  For all, stay and switch steps: the number of
+    targets, the number and share removed, and the share of steps that lose at least one target, with
+    bootstrap intervals over proofs (``boot``).
+    """
+    rows = tl["row"].to_numpy()
+    tp = np.asarray(pidx_of_row)[rows]
+    mv = tl["move"].to_numpy()
+    subsets = {"all": np.ones(len(tl), bool), "stay": mv == 1, "switch": mv == 2}
+    out, recs = {}, []
+    for c in conditions:
+        rem = ~tl[f"allowed:{c}"].to_numpy(bool)
+        for sname, m in subsets.items():
+            x = boot.ratio(tp[m], rem[m].astype(float))
+            st_rows, inv = np.unique(rows[m], return_inverse=True)
+            lost = np.zeros(len(st_rows))
+            np.maximum.at(lost, inv, rem[m].astype(float))
+            y = boot.ratio(np.asarray(pidx_of_row)[st_rows], lost)
+            d = {"targets": int(m.sum()), "removed": int(rem[m].sum()),
+                 "share": {"est": x["est"], "lo": x["lo"], "hi": x["hi"]}, "steps": int(len(st_rows)),
+                 "steps_losing_one": {"est": y["est"], "lo": y["lo"], "hi": y["hi"]}}
+            out.setdefault(c, {})[sname] = d
+            recs.append(dict(condition=c, step_area=FILTER_NOTIONS[c][0], premise_area=FILTER_NOTIONS[c][1],
+                             steps=sname, n_targets=d["targets"], n_removed=d["removed"], share=x["est"],
+                             share_lo=x["lo"], share_hi=x["hi"], n_steps=d["steps"],
+                             steps_losing_one=y["est"], steps_losing_one_lo=y["lo"], steps_losing_one_hi=y["hi"]))
+    return out, pd.DataFrame(recs)
+
+
+def notion_crosstab(tl: pd.DataFrame, pidx_of_row: np.ndarray, boot) -> dict:
+    """Targets by whether their folder area and their content area equal the current goal's area."""
+    if "content_inside" not in tl:
+        return {}
+    tp = np.asarray(pidx_of_row)[tl["row"].to_numpy()]
+    fo, co = tl["inside"].to_numpy(bool), tl["content_inside"].to_numpy(bool)
+    out = {"n": int(len(tl))}
+    for name, v in (("folder_inside", fo), ("content_inside", co), ("both_inside", fo & co),
+                    ("folder_only", fo & ~co), ("content_only", ~fo & co), ("neither", ~fo & ~co)):
+        x = boot.ratio(tp, v.astype(float))
+        out[name] = {"n": int(v.sum()), "est": x["est"], "lo": x["lo"], "hi": x["hi"]}
+    x = boot.ratio(tp[~fo], co[~fo].astype(float))
+    out["content_inside_given_folder_outside"] = {"n": int((~fo).sum()), "est": x["est"], "lo": x["lo"],
+                                                  "hi": x["hi"]}
+    x = boot.ratio(tp[fo], (~co[fo]).astype(float))
+    out["content_outside_given_folder_inside"] = {"n": int(fo.sum()), "est": x["est"], "lo": x["lo"], "hi": x["hi"]}
+    return out
 
 
 def summarise(e: pd.DataFrame, R: np.ndarray, R_ni: np.ndarray, combos, n_boot: int, seed: int,
@@ -638,7 +769,7 @@ def summarise(e: pd.DataFrame, R: np.ndarray, R_ni: np.ndarray, combos, n_boot: 
     # whitelist: share of the hard-filter loss it removes, at recall@all and recall@100
     rescue = {}
     for r in RETRIEVERS:
-        for hard, wl in (("area", "area_wl"), ("file", "file_wl")):
+        for hard, wl in (("area", "area_wl"), ("stmt", "stmt_wl"), ("file", "file_wl"), ("content", "content_wl")):
             for j, k in enumerate(klab):
                 if k not in ("all", "100", "10"):
                     continue
@@ -661,8 +792,13 @@ def summarise(e: pd.DataFrame, R: np.ndarray, R_ni: np.ndarray, combos, n_boot: 
                 for k in KS:
                     x = boot.ratio(tp[m], tl[f"{r}@{k}"].to_numpy()[m])
                     targets[r][g][str(k)] = {"est": x["est"], "lo": x["lo"], "hi": x["hi"]}
+    removed, removed_df, crosstab = {}, pd.DataFrame(), {}
+    if tl is not None and any(c.startswith("allowed:") for c in tl.columns):
+        removed, removed_df = removal(tl, pidx, boot)
+        crosstab = notion_crosstab(tl, pidx, boot)
     return ({"recall": out, "differences": diffs, "whitelist_share_of_loss_removed": rescue,
-             "unfiltered_recall_by_target_area": targets}, pd.DataFrame(rows))
+             "unfiltered_recall_by_target_area": targets, "removed": removed, "area_notions": crosstab},
+            pd.DataFrame(rows), removed_df)
 
 
 # ----------------------------------------------------------------------------- report
@@ -749,6 +885,23 @@ def render(s: dict) -> str:
           f"frequency of the goal's identifiers, trained out of fold): current area top-1 "
           f"{100 * acc['cur_top1']:.1f}%, top-3 {100 * acc['cur_top3']:.1f}%; next area top-3 "
           f"{100 * acc['next_top3']:.1f}% (on switch steps {100 * acc['next_top3_switch']:.1f}%).", ""]
+    L += removal_section(s)
+    L += ["## Recall of every retriever and filter", "",
+          "Mean recall over all evaluation steps, and in brackets below each level the paired change against the "
+          "same retriever with no filter (percentage points, 95% intervals over proofs). Every retriever and "
+          "filter cell is in this one table; the per-retriever sections below add recall@1, recall@50, "
+          "recall@all and the split by move type.", "",
+          "| condition | step area | premise area | BM25 @10 | BM25 @100 | BM25 + pop. @10 | BM25 + pop. @100 |",
+          "|---|---|---|---|---|---|---|"]
+    for c in CONDITIONS:
+        a, b = FILTER_NOTIONS[c]
+        cells = []
+        for r in RETRIEVERS:
+            for k in ("10", "100"):
+                lev = _pc(rec[r][c]["all"][k])
+                cells.append(lev if c == "none" else f"{lev}<br>{_pp(d(r, c, 'all', k))}")
+        L.append(f"| `{c}` | {a or 'none'} | {b or 'none'} | " + " | ".join(cells) + " |")
+    L.append("")
     for r, title in (("bm25", "BM25"), ("bm25_pop", "BM25 + popularity")):
         L += [f"## {title}: recall on all evaluation steps", "",
               "| condition | recall@1 | recall@10 | recall@50 | recall@100 | recall@all |", "|---|---|---|---|---|---|"]
@@ -804,7 +957,7 @@ def render(s: dict) -> str:
           "Share of the recall lost by a hard filter (against no filter) that adding the whitelist wins back.", "",
           "| retriever | filter | recall@10 | recall@100 | recall@all |", "|---|---|---|---|---|"]
     for r in RETRIEVERS:
-        for h in ("area", "file"):
+        for h in ("area", "stmt", "file", "content"):
             L.append(f"| {r} | `{h}` | " + " | ".join(_pc(w.get(f"{r}:{h}:{k}")) for k in ("10", "100", "all")) + " |")
     L += ["", "## Sensitivity: steps whose every cited name is in the corpus", "",
           "| retriever | condition | recall@10 | recall@100 | recall@all |", "|---|---|---|---|---|"]
@@ -861,6 +1014,65 @@ def render(s: dict) -> str:
     return "\n".join(L)
 
 
+def removal_section(s: dict) -> list[str]:
+    """REPORT.md lines: the targets each filter removes from the pool, and how the area notions relate."""
+    rm = s["results"].get("removed") or {}
+    if not rm:
+        return []
+    acc = s["area_model_accuracy"]
+    L = ["## What each filter removes from the candidate pool", "",
+         "A filter removes a target premise (a cited lemma the corpus holds) when it takes it out of the candidate "
+         "pool entirely, so that no retriever using the filter can rank it; this does not depend on the retriever. "
+         "Counts are over target premises of the evaluation folds; shares are removed targets over all targets "
+         "(95% intervals over proofs). The last columns give the share of steps that lose at least one target. "
+         "Soft bonuses reorder the pool and remove nothing.", "",
+         "Four notions of area enter the filters and are kept apart here: (1) the area of the current goal, the "
+         "judges' consensus label of the step; (2) the area of the theorem statement, the judges' consensus "
+         "whole-proof label (the judge prompt asks for the area of the theorem's statement); (3) the area of the "
+         "folder a lemma is filed in (`configs/premise_msc.yaml`); (4) the area of a lemma's own content, the top "
+         "area the goal-text model (trained on judged step goals of the other folds) gives the lemma's statement. "
+         "The `file` filters use a fifth anchor, the folder area of the theorem's own file.", "",
+         "| condition | step area | premise area | targets removed (all) | share removed: all | stay | switch | "
+         "steps losing one: stay | switch |",
+         "|---|---|---|---|---|---|---|---|---|"]
+    for c in CONDITIONS[1:]:
+        x = rm[c]
+        a, b = FILTER_NOTIONS[c]
+        L.append(f"| `{c}` | {a} | {b} | {x['all']['removed']:,} of {x['all']['targets']:,} | "
+                 f"{_pc(x['all']['share'])} | {_pc(x['stay']['share'])} | {_pc(x['switch']['share'])} | "
+                 f"{_pc(x['stay']['steps_losing_one'])} | {_pc(x['switch']['steps_losing_one'])} |")
+    x = rm["area"]
+    ev = s["eval"]
+    L += ["", f"Missing anchors: {ev.get('steps_without_statement_area') or 0:,} evaluation steps belong to theorems "
+          "whose two judges gave different statement areas; `stmt` and `stmt_wl` leave those steps unfiltered. "
+          f"{ev.get('steps_without_file_area') or 0:,} steps have a theorem file whose folder maps to no area; "
+          "`file` lets no premise through on them and `file_wl` only the whitelist, as in the earlier version of "
+          "this check.", ""]
+    L += [f"Stay steps hold {x['stay']['targets']:,} targets ({x['stay']['steps']:,} steps) and switch steps "
+          f"{x['switch']['targets']:,} ({x['switch']['steps']:,} steps); steps whose next step has no consensus "
+          "area count only in \"all\".", ""]
+    ct = s["results"].get("area_notions") or {}
+    if ct:
+        L += ["How the premise's folder area and content area relate to the current goal's area, over target "
+              "premises (share of all targets unless stated):", "",
+              "| targets | n | share |", "|---|---|---|"]
+        for k, lab in (("folder_inside", "folder area equals the goal's area"),
+                       ("content_inside", "content area equals the goal's area"),
+                       ("both_inside", "both equal it"), ("folder_only", "folder area only"),
+                       ("content_only", "content area only"), ("neither", "neither"),
+                       ("content_inside_given_folder_outside", "content area equals it, among targets whose folder "
+                        "area does not"),
+                       ("content_outside_given_folder_inside", "content area differs, among targets whose folder "
+                        "area equals it")):
+            L.append(f"| {lab} | {ct[k]['n']:,} | {_pc(ct[k])} |")
+        L += ["", f"The content tagger is a goal-text model with top-1 accuracy {100 * acc['cur_top1']:.1f}% on judged "
+              f"step goals; on premise statements its top area equals the premise's folder area for "
+              f"{100 * acc['premise_content_equals_folder']:.1f}% of premises with a folder area (top 3: "
+              f"{100 * acc['premise_folder_in_content_top3']:.1f}%). Part of the gap between notions (3) and (4) "
+              "is tagger error, not mathematics.", ""]
+    return L
+
+
 def plain_summary(s: dict) -> str:
     rec, diff = s["results"]["recall"], s["results"]["differences"]
     w = s["results"]["whitelist_share_of_loss_removed"]
@@ -883,6 +1095,18 @@ def plain_summary(s: dict) -> str:
              "is smaller than the share filtered out because the unfiltered retriever already ranks premises from "
              f"other areas low: it puts {_pc(T['outside_area']['10'])} of them in its top 10, against "
              f"{_pc(T['inside_area']['10'])} of premises from the step's own area.")
+    rm = s["results"].get("removed") or {}
+    if rm:
+        def share(c, st="all"):
+            return _pc(rm[c][st]["share"])
+        p.append(f"* **What the filters take out of the pool.** Of {rm['area']['all']['targets']:,} cited premises, "
+                 f"the filter to the current goal's area removes {rm['area']['all']['removed']:,} "
+                 f"({share('area')}): {share('area', 'stay')} at stay steps and {share('area', 'switch')} at switch "
+                 f"steps. With the whitelist it removes {share('area_wl')} (stay {share('area_wl', 'stay')}, switch "
+                 f"{share('area_wl', 'switch')}). Filtering to the theorem statement's area removes {share('stmt')} "
+                 f"({share('stmt_wl')} with the whitelist), to the theorem file's folder area {share('file')}, and to "
+                 f"the premises' content area rather than their folder area {share('content')} "
+                 f"({share('content_wl')} with the whitelist). Soft bonuses remove none.")
     p.append(f"* **The whitelist removes about half of it.** Always allowing infrastructure premises raises "
              f"recall@all to {_pc(R['area_wl']['all']['all'])}; it wins back {_pc(w.get(r + ':area:100'))} of the "
              f"recall@100 the area filter lost and {_pc(w.get(r + ':area:10'))} of the recall@10. The filtered "
@@ -928,8 +1152,9 @@ def run(premise: str, labels: str, steps: str, corpus_paths: list[str], out: str
     best, tdf = tune(bm, ev, tg, corpus, prior, batch, say=say)
     tdf.to_csv(out_p / "tuning.csv", index=False)
     e, R, R_ni, combos, tl = evaluate(bm, ev, tg, corpus, prior, best, batch, say=say)
-    res, table = summarise(e, R, R_ni, combos, n_boot, seed, tl)
+    res, table, removed_df = summarise(e, R, R_ni, combos, n_boot, seed, tl)
     table.to_csv(out_p / "recall.csv", index=False, float_format="%.5f")
+    removed_df.to_csv(out_p / "removed.csv", index=False, float_format="%.5f")
     s = {"inputs": {"premise": premise, "labels": labels, "steps": steps, "corpus": corpus_paths},
          "settings": {"ks": list(KS), "folds": FOLDS, "tune_fold": TUNE_FOLD, "betas": list(BETAS),
                       "gammas": list(GAMMAS), "bm25": {"k1": bm.k1, "b": bm.b}, "n_boot": n_boot, "seed": seed,
@@ -941,6 +1166,8 @@ def run(premise: str, labels: str, steps: str, corpus_paths: list[str], out: str
          "results": res, "tuning": tdf.to_dict("records"), "command": command,
          "seconds": round(time.time() - t0, 1)}
     s["eval"]["non_infra_steps"] = int(np.isfinite(R_ni[:, 0]).sum())
+    s["eval"]["steps_without_statement_area"] = int((e["proof_area"] < 0).sum()) if "proof_area" in e else None
+    s["eval"]["steps_without_file_area"] = int((e["file_area"] < 0).sum())
     (out_p / "summary.json").write_text(json.dumps(s, indent=1, default=float))
     (out_p / "REPORT.md").write_text(render(s).replace("SUMMARY_PLACEHOLDER", plain_summary(s)))
     say(f"retrieval-check: wrote {out_p} ({time.time() - t0:.0f}s)")
