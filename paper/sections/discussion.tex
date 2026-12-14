@@ -2,26 +2,22 @@
 \label{sec:discussion}
 
 % DRAFT: answer qualified by the label rule and by the size of the order effect.
-Do Lean proofs move between areas of mathematics? Under the judges' labels they do, at a rate that depends on
-the label rule: about a third of
-% DRAFT (clarity pass): same range as the abstract (1.8% to 62%); the 62% end was missing here.
-Mathlib proofs of 8 or more tactics change area under the consensus, and 1.8\% to 62\% across label rules
-and proof lengths.
+% DRAFT (Dec 14): shortened for space.
+Do Lean proofs move between areas of mathematics? Under the judges' labels they do: about a third of
+Mathlib proofs of 8 or more tactics, and 1.8\% to 62\% across label rules and proof lengths.
 % DRAFT: dominant area instead of home area; lasting share given with both definitions.
 A proof keeps a dominant area and leaves it mostly on short detours, often
 to settle a side condition, while 40\% of switches
 are lasting changes of subject (25\% under the stricter definition of Appendix~\ref{app:triggers}).
 % DRAFT: one effect-size headline from the primary estimand; matched and calibrated values no longer mixed.
-With the primary estimand, adjacent steps switch area 10\% less often than equally similar far steps
-($\rho_{\mathrm{wp}} = \resCoherenceWP$), a true effect of 5 to 10\% by simulation if judge errors are independent
-(Appendix~\ref{app:confound-calibration}), while the raw comparison with a shuffle suggests 29\%. Most of the apparent coherence of a proof is therefore
-the similarity of consecutive goals and each proof's mix of areas.
-% DRAFT: the order answer is maybe, as in the abstract and Section 4.2 (App. goal_focus, order_sim, one-goal).
-Is the movement ordered? Maybe: the remaining short-range stickiness sits in moves that keep one goal, and it may
-live in the proofs, in the judges' reading of whole proofs or in errors they repeat over neighbouring steps. A
-% DRAFT (clarity pass): 'an effect whose interval holds none' was unclear; the promise about a future run cut.
-first relabel with one goal per call (\resOGProofsUsed{} proofs, one judge) gives an interval,
-[\resOGRhoAllOneGoalLo, \resOGRhoAllOneGoalHi], that holds both 1 and the consensus value.
+% DRAFT (Dec 14): order answer from the names-hidden one-goal run (resOGB macros); simulation sentence cut.
+Most of the apparent coherence of the labels is the similarity of consecutive goals and each proof's mix of areas:
+against a shuffle the switch rate falls by 29\%, at matched goal similarity by 10\% ($\rho_{\mathrm{wp}} =
+\resCoherenceWP$). Is the movement ordered? The whole-proof labels are, but labels made one goal at a time,
+without the theorem's name and statement, show no order beyond goal content (Table~\ref{tab:three-ratios}), so the
+coherence of whole-proof labels is of the size that reading the whole proof produces. The lesson for sequence-level conclusions drawn from LLM labels is that
+labels about 90\% accurate one at a time can still create order that a statistic over neighbouring labels reads as
+structure; a labelling without that context is needed to tell the two apart.
 
 % DRAFT: like-for-like next-area numbers.
 For machine learning, the next area is predictable
@@ -34,8 +30,10 @@ several areas, and soft area bonuses help little.
 % DRAFT: Haiku research-lemma search added to this sentence.
 Area priors on tactic candidates in best-first search changed at most two of 244
 % DRAFT (clarity pass): 'elaborate' is Lean jargon.
-miniF2F problems, 212 of whose statements compile under the prover's Lean version, and
-\resHSOnlyLm{} of \resHSGoals{} research-project lemmas with Claude Haiku 5.5
+% DRAFT (Dec 14): the count of compiling statements cut for space (Appendix search keeps it).
+miniF2F problems and
+% DRAFT (Dec 14): 'case-study lemmas' for 'research-project lemmas'.
+\resHSOnlyLm{} of \resHSGoals{} case-study lemmas with Claude Haiku 5.5
 proposing tactics (Appendix~\ref{sec:search}).
 
 % DRAFT: research-formalization summary cut for space (Section 4.5 states it).
@@ -45,12 +43,13 @@ proposing tactics (Appendix~\ref{sec:search}).
 Proof depth is a crude clock: one \texttt{simp} can do the work of several steps, so switch rates per move
 reflect Mathlib's proof style as much as the mathematics.
 % DRAFT: context and persistent-error limitations merged; points to the one-goal relabel.
-A judge labels all
-steps of a proof in one call and gives bookkeeping goals the surrounding
-area, and judge errors repeated over a few neighbouring steps would alone produce the order effect
-(Appendix~\ref{app:order_sim}); the one-goal relabel that removes both is small (Section~\ref{sec:switches}).
+% DRAFT (Dec 14): rewritten for the names-hidden run: one judge, one family, and its own errors; the interval and
+% subset caveats are stated in the Introduction and Section 3.3.
+The names-hidden run uses one judge of another model family, and independent errors in its labels pull
+$\rho_{\mathrm{wp}}$ toward 1, so it cannot show an order effect smaller than its own noise.
 % DRAFT: name cues and contamination.
-The judge prompt shows the theorem's name, which can encode its area, and
+% DRAFT (Dec 14): the main judges' prompt still shows the theorem's name; the names-hidden run removes it for one judge.
+The main judges' prompt shows the theorem's name, which can encode its area, and
 the judges may have seen Mathlib and the benchmarks in training; both could raise gold accuracy and pull step
 labels toward the statement's area.
 % DRAFT: MSC classes mix subject with Mathlib idiom.
@@ -60,11 +59,10 @@ The
 gold set checks whole statements, the first expert pass is one labeller on
 % DRAFT (clarity pass): 'labelled the statement' said what the expert did.
 301 steps who mostly gave each step the statement's area, and both main judges come from
-% DRAFT: permutation test reason restated; intervals only.
-one model family. The matched ratio's stratified permutation test rejects too often in simulation, so we report
-bootstrap intervals only.
+% DRAFT (Dec 14): permutation-test sentence cut (Section 3.3 states it).
+one model family.
 % DRAFT: premise-area sentence cut for space (it is in Section 4.4).
 % DRAFT: research projects traced with another extractor on their own Lean and Mathlib versions.
-% DRAFT: shortened by a line for space.
-The Mathlib proofs come from LeanDojo's trace of one commit; the research projects from our own extractor on their
+% DRAFT (Dec 14): 'case studies' for 'research projects'.
+The Mathlib proofs come from LeanDojo's trace of one commit; the case studies from our own extractor on their
 own Lean and Mathlib versions.
