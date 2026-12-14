@@ -3,7 +3,8 @@
 
 \subsection{Data and judges}
 \label{sec:data}
-After filtering to proofs of at least 8 tactics, the data hold \resNumProofs{}
+% DRAFT (Dec 13, data-flow check): the filter keeps training-split proofs only.
+After filtering to training proofs of at least 8 tactics, the data hold \resNumProofs{}
 % DRAFT (clarity pass): denominator stated once: the text and figures switch from 8,423 to 7,781 proofs without saying why.
 proofs with \resNumSteps{} steps (Table~\ref{tab:data} in Appendix~\ref{app:repro}); Mathlib estimates
 below use the \resSwitchJudgeProofs{} proofs with two or more consensus-labelled steps.
@@ -27,7 +28,8 @@ gives both Claude areas at 20.2\% [12.4, 28.8] of 312 sampled switches and
 % DRAFT (clarity pass): 'expert' tied to who labelled.
 A first check against expert labels is provisional: one author, acting as the expert, labelled 301 sampled steps,
 seeing each step's goal with the theorem's statement but no judge label.
-The consensus agrees with these labels on 77\% of steps ($\kappa = 0.76$), yet
+% DRAFT (Dec 13, numbers audit): value corrected against the saved result.
+The consensus agrees with these labels on 77\% of steps ($\kappa = 0.75$), yet
 the expert gives both sides of only 26\% [9, 43] of 23 sampled judge switches
 different areas.
 % DRAFT: exact interval (App. ppi_exact) replaces the bootstrap interval [0.014, 0.089], which under-covers.
@@ -79,7 +81,8 @@ adjacent pairs that have an equally similar far pair in their own proof. The goa
 % DRAFT: the 0.99 row is each step's own tactic name (control:tactic@all3, results/review3/confound), not a classifier.
 [0.93, 0.99] on the same pairs and each step's own tactic name 0.99
 (Figure~\ref{fig:coherence}B), so
-calibrating against the classifier leaves \resCoherenceCal{}
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+dividing by the classifier's ratio leaves \resCoherenceCal{}
 % DRAFT: cosine-cell calibrated ratio reported beside the headline.
 % DRAFT (clarity pass): two different 'calibrated 0.84' values sat four lines apart; this one now reads as a sensitivity value.
 [\resCoherenceCalLo, \resCoherenceCalHi] (0.84 with cosine cells only).
@@ -93,9 +96,11 @@ the goal changes most: for the fifth of adjacent moves whose targets share
 least ($\mathrm{Jaccard}<0.25$) the ratio is 0.94 [0.92, 0.97]
 (Figure~\ref{fig:coherence}A).
 % DRAFT: where the coherence comes from (results/robustness/goal_focus, App. goal_focus).
-It sits in moves where the next step keeps working on the goal the last one produced (calibrated 0.84 [0.77,
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+It sits in moves where the next step keeps working on the goal the last one produced (adjusted 0.84 [0.77,
 0.91]); the 39\% of moves where the proof turns to another goal, mostly after closing one, carry 53\% of switches
-and show no order effect beyond goal content (calibrated 0.99 [0.95, 1.03]; Appendix~\ref{app:goal_focus}).
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+and show no order effect beyond goal content (adjusted 0.99 [0.95, 1.03]; Appendix~\ref{app:goal_focus}).
 % DRAFT: simulation sentence states the order effect as 5 to 10% fewer adjacent switches.
 % DRAFT: simulation result conditioned on independent judge errors; file-resampling and specification-curve sentence cut for space (App. spec-curve).
 With judge errors independent across steps, a simulation with a known order effect maps the judges' 0.90 to a
@@ -133,7 +138,8 @@ proofs it gives $\rho_{\mathrm{wp}} = \resOGRhoAllOneGoal$ [\resOGRhoAllOneGoalL
   proof in the same similarity cell. This within-proof matched ratio
   $\rho_{\mathrm{wp}}$ compares adjacent steps with equally similar far steps. (B) From the raw ratio, to $\rho_{\mathrm{wp}}$ with
   cells on all three similarity measures, to $\rho_{\mathrm{wp}}$ divided by
-  that of a classifier that labels each goal on its own (calibrated); then
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+  that of a classifier that labels each goal on its own (adjusted); then
   $\rho_{\mathrm{wp}}$ for three labellers with no proof context: that
   % DRAFT: second no-context labeller is the step's true tactic name (control:tactic@all3), not a classifier.
   classifier, the name of each step's own tactic, and the
@@ -142,7 +148,7 @@ proofs it gives $\rho_{\mathrm{wp}} = \resOGRhoAllOneGoal$ [\resOGRhoAllOneGoalL
   Consensus labels are the areas both judges give a step; every row uses
   them except the one-judge rows. Intervals are 95\% bootstrap intervals over the
   % DRAFT: cited-lemma row denominator corrected to the LeanDojo proofs it is computed on.
-  \resSwitchJudgeProofs{} proofs (for the cited-lemma row, the 16{,}298 LeanDojo proofs with two or more cited-lemma labels).
+  \resSwitchJudgeProofs{} proofs (for the cited-lemma row, all 16{,}298 LeanDojo proofs with two or more cited-lemma labels).
   % DRAFT (figure pass, Dec 13): says what the two reference lines mark, for the author's wording.
   The dotted line marks the Mathlib value of $\rho_{\mathrm{wp}}$, 0.90, and the dashed line marks 1, no runs.}
   \label{fig:coherence}
@@ -202,11 +208,12 @@ bottleneck (Appendix~\ref{sec:suggest}).
 Premise areas, the areas of the lemmas a step cites, switch
 \resSwitchPremiseRate{} times per move against \resSwitchPremiseRateShuffle{}
 for a shuffle, over the \resSwitchPremiseProofs{} proofs with two or more
-labelled steps (\resSwitchPremiseCoverage\% of steps cite a lemma whose folder
+% DRAFT (Dec 13, data-flow check): coverage now over this sample's steps (29.9%); 32.6% was over all benchmark steps.
+labelled steps (29.9\% of these steps cite a lemma whose folder
 maps to an area).
 % DRAFT: premise ratio given with its sample (all LeanDojo proofs, all three measures) and the Mathlib value.
 At matched goal similarity their within-proof ratio is 1.02
-[1.00, 1.04] on the 16{,}298 LeanDojo proofs with two or more such labels, and 1.00 [0.97, 1.02] on the labelled Mathlib proofs with cosine cells.
+[1.00, 1.04] on all 16{,}298 LeanDojo proofs with two or more such labels, and 1.00 [0.97, 1.02] on the labelled Mathlib proofs with cosine cells.
 Premise labels agree with the judges on only 60\% of steps, and
 noise of that size alone could put them near 1 (Appendix~\ref{app:context-free}).
 What the lemmas show is that a step's goal tends to stay in one area while

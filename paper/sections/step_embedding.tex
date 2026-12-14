@@ -4,8 +4,9 @@
 % `python -m markov_lean.step_embed` (results/step-embed/metrics.json).
 
 We embed each tactic step by the goal it acts on and project the embeddings
+% DRAFT (Dec 13, data-flow check): drawn from the training-split sample, with a file that has an area.
 with uniform manifold approximation and projection (\textsc{umap}). The sample is 60{,}601 steps of 4{,}000 random LeanDojo
-proofs with eight or more tactics (1{,}609 Mathlib files, 29 areas). A step's text
+training proofs with eight or more tactics whose file has an area (1{,}609 Mathlib files, 29 areas). A step's text
 is its full goal state and, separately, the target of its first goal; each is
 embedded with a 256-dimensional TF-IDF and truncated-SVD model fitted on the
 sample, and the two are concatenated. A step's area is the \textsc{msc} area of

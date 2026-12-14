@@ -5,8 +5,11 @@
 
 % DRAFT: data table limited to measured rows (no placeholder rows).
 \begin{table}[t]
-  \caption{Data. Proof counts are after filtering to at least 8 tactics;
-  benchmark sets contribute statements only.}
+  % DRAFT (Dec 13, data-flow check): caption names the training split and the Batteries and Aesop proofs counted as Mathlib.
+  \caption{Data. The LeanDojo row is the training split filtered to at least 8 tactics
+  (the whole benchmark has 61{,}544 proofs and 259{,}580 steps); it includes 150 proofs from Batteries,
+  the general-purpose Lean library, and Aesop, which ship with the benchmark and which we count as Mathlib.
+  Benchmark sets contribute statements only.}
   \label{tab:data}
   \centering\small
   \setlength{\tabcolsep}{5pt}
@@ -14,7 +17,8 @@
     \toprule
     Source & Proofs & Steps & Use \\
     \midrule
-    LeanDojo Benchmark 4 & \resNumProofs & \resNumSteps & area labels, transitions \\
+% DRAFT (Dec 13, data-flow check): row is the training split filtered to 8+ tactics, not the whole benchmark (61,544 proofs, 259,580 steps).
+    LeanDojo Benchmark 4 (training) & \resNumProofs & \resNumSteps & area labels, transitions \\
     miniF2F (test) & \resSearchProblemsMiniF & -- & search \\
     miniF2F, PutnamBench, ProofNet & \resGoldProblems & -- & gold set \\
     \bottomrule
@@ -36,7 +40,8 @@
     Prevalence & proof: changes area at least once & none & label granularity, judge confidence, proof length \\
     Raw ratio $\rho$ & proof (Eq.~\ref{eq:shuffle-main}) & 1 & goal similarity of neighbours; label noise pulls it to 1 \\
     Matched ratio $\rho_{\mathrm{wp}}$ & step pair in a cell (Eq.~\ref{eq:within-proof}) & 1 & how finely content is matched \\
-    Calibrated ratio & judges' over goal-only $\rho_{\mathrm{wp}}$ & 1 & content that the cells miss \\
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+    Classifier-adjusted ratio & judges' over goal-only $\rho_{\mathrm{wp}}$ & 1 & content that the cells miss \\
     Premise ratio & $\rho$ or $\rho_{\mathrm{wp}}$ on premise areas & 1 & premise-label noise pulls it to 1 \\
     \bottomrule
   \end{tabular}
@@ -52,8 +57,10 @@ prover, and \texttt{configs/search\_eval\_cpu\_b64.yaml} and
 \texttt{configs/search\_eval\_cpu\_classifier.yaml} for the search budget and
 conditions. The proof sample, the clustering, the permutations and the
 bootstraps use fixed seeds. The model fit, the gold check and the search ran
-on a computer with 16 GB of memory and no GPU; the stability sweep, the
-non-reversible fits, the content-matched analysis and its calibration ran on
+% DRAFT (Dec 13, numbers audit): value corrected against the saved result.
+on an Apple M2 computer with 16 GB of memory, the prover on its integrated GPU; the stability sweep, the
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+non-reversible fits, the content-matched analysis and its goal-only classifier ran on
 4-core cloud machines without a GPU. The Claude judges ran through the
 Anthropic Message Batches API, and the judges from other families through
 hosted inference endpoints. Every table, figure and number in the paper is

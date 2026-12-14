@@ -102,7 +102,8 @@ Largest far lag & 6 & 0.859 & 0.789--0.937 \\
 \paragraph{Resampling unit.} Proofs from one Mathlib file or namespace share
 definitions, so an interval that resamples proofs may be too narrow. Resampling
 2{,}116 files gives [0.873, 0.920] for the matched ratio and [0.899, 0.980] for
-the calibrated ratio (0.937); resampling 2{,}387 namespaces gives [0.874,
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+the classifier-adjusted ratio (0.937); resampling 2{,}387 namespaces gives [0.874,
 0.919] and [0.900, 0.973]; resampling the 30 top-level Mathlib folders gives
 [0.861, 0.929] and [0.889, 0.978]. The share of proofs that switch area,
 35.9\%, has the interval [34.1, 37.8] when files are resampled.
@@ -123,7 +124,8 @@ and the step takes the most common MSC code of those files. This labels 85.6\%
 of steps and agrees with the consensus on 60.8\% of them (Cohen's $\kappa$
 0.58). As a content-only labeller it gives a matched ratio of 0.969 [0.921,
 1.020], and the judges' ratio on the same pairs divided by it is 0.933 [0.872,
-0.997], close to the 0.937 calibrated against the goal-only classifier. It differs from the definition labeller of
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+0.997], close to the 0.937 obtained with the goal-only classifier. It differs from the definition labeller of
 Appendix~\ref{app:goal-constants}, which reads the area of the definitions a goal mentions and gives its own ratio.
 
 % DRAFT: denominators per judge.
@@ -190,9 +192,9 @@ why Equation~\ref{eq:within-proof} compares pairs only within a proof
 (Appendix~\ref{app:confound}).
 
 \emph{Judges shown shuffled proofs.} To test whether the judges' reading
-order makes the runs, both judges labelled \resCtlProofs{} proofs
-(\resCtlSteps{} steps) again with the steps in shuffled order and their
-positions hidden. The raw ratio is \resCtlOrdered{} [\resCtlOrderedLo,
+% DRAFT (Dec 13, data-flow check): 300 relabelled, 265 with consensus in both orders (raw ratio), 257 with consensus in every run (cross-run comparisons).
+order makes the runs, both judges labelled 300 sampled proofs again with the steps in shuffled order and their
+positions hidden; \resCtlProofs{} of them (\resCtlSteps{} steps) keep two or more steps both judges label alike in both orders. The raw ratio is \resCtlOrdered{} [\resCtlOrderedLo,
 \resCtlOrderedHi] for the labels made in order and \resCtlShuffled{}
 [\resCtlShuffledLo, \resCtlShuffledHi] for the shuffled ones; matched within
 proof, the two give \resCtlMatchedOrdered{} and \resCtlMatchedShuffled{}
@@ -207,7 +209,8 @@ ratio near 1 would mean that the order effect comes from the judges' context,
 and one near the in-order value that it comes from the goals.
 
 % DRAFT: raw ratios given to three digits with their sample.
-\emph{(iv) Premise labels.} On the same steps, in the 5{,}664 proofs with premise-labelled steps, the judges' raw
+% DRAFT (Dec 13, data-flow check): 5,664 defined.
+\emph{(iv) Premise labels.} On the same steps, in the 5{,}664 Mathlib proofs with two or more steps that carry both a consensus and a premise label, the judges' raw
 ratio is 0.896 [0.882, 0.909] and the premise labels' 0.977 [0.970, 0.985]. Premise labels agree with the judges on 60\% of
 steps, and passing the judges' sequences through that confusion gives 0.99,
 so premise-label noise is enough to explain why they sit near 1. Premise

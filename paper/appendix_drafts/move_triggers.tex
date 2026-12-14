@@ -39,13 +39,15 @@ We group tactics into seven \emph{families}: structural (\texttt{intro}, \texttt
 (\texttt{have}, \texttt{show}, \texttt{suffices}, \texttt{calc}), rewrite (\texttt{rw} and its
 variants), simp (\texttt{simp} and cast normalisation), exact/apply (\texttt{exact}, \texttt{apply},
 \texttt{refine}), arithmetic automation (\texttt{linarith}, \texttt{nlinarith}, \texttt{norm\_num},
-\texttt{ring}, \texttt{omega}, \texttt{positivity}) and domain automation (\texttt{continuity},
-\texttt{measurability}, \texttt{fun\_prop}, \texttt{aesop}); 1.6\% of moves fall in none of them.
+% DRAFT (Dec 13, numbers audit): value corrected against the saved result.
+\texttt{ring}, \texttt{omega}, \texttt{positivity}, \texttt{aesop}) and domain automation (\texttt{continuity},
+\texttt{measurability}, \texttt{fun\_prop}, \texttt{filter\_upwards}, \texttt{gcongr}); 1.6\% of moves fall in none of them.
 All intervals are 95\% bootstrap intervals over proofs (1{,}000 resamples, the same resamples for
 every label source, so that comparisons between judges are paired). We report effect sizes and
 intervals and do not test hypotheses.
 
-The corpora are the Mathlib sample (all 8{,}423 proofs, of which the 7{,}781 with 8 or more tactics enter the main text) and the six research projects of
+% DRAFT (Dec 13, data-flow check): the 7,781 are the proofs with 2+ consensus steps, not the 8+ tactic filter.
+The corpora are the Mathlib sample (all 8{,}423 proofs of 8 or more tactics, of which the 7{,}781 with two or more steps both judges label alike enter the main text) and the six research projects of
 Section~\ref{sec:projects}. No competition benchmark in the paper has step-level labels, so the
 comparison across corpora is between the library and research projects only.
 
@@ -71,9 +73,11 @@ Every family moves less often than chance, but by different amounts
 (Figure~\ref{fig:triggers}A). Structural tactics are the most coherent: their moves switch at
 0.49 [0.47, 0.52] of the shuffle rate. Claims and rewrites follow at 0.60, simp at 0.74 [0.71, 0.78]
 and exact/apply at 0.81 [0.78, 0.83]; the two automation families are near 0.8 with wider intervals.
-The order holds for each judge alone (structural 0.67 for Haiku and 0.53 for Sonnet; exact/apply 0.78
-and 0.84), and in each research project with enough moves: structural tactics are the most coherent
-family in PNT+ (0.50 [0.44, 0.56]), Carleson (0.45 [0.40, 0.50]), sphere packing (0.47) and the
+% DRAFT (Dec 13, numbers audit): value corrected against the saved result.
+The order holds for Sonnet alone (structural 0.53, exact/apply 0.84); with Haiku's labels claims (0.63) and
+rewrites (0.62) are more coherent than structural tactics (0.67), and exact/apply stays near the end (0.78).
+Structural tactics are also the most coherent family in each research project with enough moves:
+PNT+ (0.50 [0.44, 0.56]), Carleson (0.45 [0.40, 0.50]), sphere packing (0.47) and the
 polynomial Freiman--Ruzsa project (PFR, 0.47), and exact/apply is the least coherent of the large
 families in all four. Introducing variables or splitting cases keeps the goal's subject; closing a goal
 with a lemma, or handing it to automation, is where a different area is most likely to appear next.
@@ -242,7 +246,8 @@ runs the paper reports, and how far could they move the ratio?
 
 We answer by keeping the disagreeing steps and filling them in several ways
 (Figure~\ref{fig:triggers-disagree}C). Dropping them, as the paper does, gives 0.71 [0.70, 0.73].
-Using Haiku's code or Sonnet's code throughout gives 0.73 and 0.72, and taking one of the two at random
+% DRAFT (Dec 13, numbers audit): value corrected against the saved result.
+Using Haiku's code or Sonnet's code throughout gives 0.72 and 0.72, and taking one of the two at random
 for each step gives 0.82 [0.82, 0.83]. Filling each disagreeing step with the area of its consensus
 neighbours manufactures runs and gives 0.50 [0.49, 0.51]; this is how far noise that copies context
 could push the ratio down. The opposite extreme takes, at each disagreeing step, whichever of the two
@@ -288,7 +293,8 @@ and one of its similarity bins is ``identical target'', so switches between equa
 both sides of Equation~\eqref{eq:within-proof}. Counting them as noise in either of two direct ways
 leaves the headline where it is. If no pair with the same target may switch, the ratio is 0.894
 [0.872, 0.916] against \resExpRhoAllJudge{} [\resExpRhoAllJudgeLo, \resExpRhoAllJudgeHi]; dropping those pairs gives the same 0.894. With the same
-state as the definition, both treatments give 0.897. Each judge alone moves by less than 0.01
+% DRAFT (Dec 13, numbers audit): value corrected against the saved result.
+state as the definition, both treatments give 0.896. Each judge alone moves by less than 0.01
 (Haiku 0.846 to 0.853, Sonnet 0.865 to 0.870).
 
 A stronger reading takes the switch rate between equal targets as a noise rate $c$ that every pair
@@ -305,7 +311,8 @@ consensus's 12.9\% adjacent switch rate in the matched pairs (10.9\% over all ad
 Restricted to pairs with the same target, adjacent steps still share an area more often than far
 steps with the same target (0.91 [0.82, 1.01] for the consensus, 0.82 [0.78, 0.86] for Haiku, 0.84
 [0.79, 0.90] for Sonnet). Because the target is the same in both cases, this part of the effect comes
-from the hypotheses or from the judges' context rather than from the target; the calibrated ratio of
+% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
+from the hypotheses or from the judges' context rather than from the target; the classifier-adjusted ratio of
 the main text addresses the context.
 
 \subsection{Limitations and next data}

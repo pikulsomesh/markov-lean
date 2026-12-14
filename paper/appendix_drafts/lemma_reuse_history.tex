@@ -73,7 +73,8 @@ within-file reuse ratio is 0.95 [0.82, 1.13] for any switch, 0.87 [0.74, 1.03]
 for proofs with a detour and 0.97 [0.79, 1.24] for proofs that end in a
 different area from the one they start in. Without labels, with the areas of
 the lemmas a step cites in place of the judges (Section~\ref{sec:premises}),
-the ratio is 0.96 [0.80, 1.14] over 10{,}199 proofs. The one raw difference,
+% DRAFT (Dec 13, data-flow check): names the pool and the cited-lemma variant behind 10,199.
+the ratio is 0.96 [0.80, 1.14] over 10{,}199 proofs (all LeanDojo splits, counting only lemmas resolved by their exact or own-namespace name). The one raw difference,
 that crossing lemmas are cited at all slightly more often (ratio 1.09 [1.04,
 1.15]), goes away within file (0.94 [0.87, 1.01]), so it reflects which files
 hold crossing proofs. Citations from proofs in another area give the same
@@ -107,9 +108,10 @@ popular at a switch than elsewhere.
   popular plumbing is over-represented at switches. (A) Within-file ratio of
   reuse (other traced proofs citing the lemma) between crossing lemmas and
   one-area lemmas, standardized over file~$\times$ proof length; red rows
-  use consensus (the area both Claude judges give a step) (7{,}781 pilot proofs, the Mathlib sample both judges labelled; detour and
+% DRAFT (Dec 13, data-flow check): both judges labelled all 8,423; the 7,781 have 2+ consensus steps.
+  use consensus (the area both Claude judges give a step) (the 7{,}781 Mathlib proofs with two or more steps both judges label alike; detour and
   ends-elsewhere rows compare with proofs that never switch), the blue row
-  uses the areas of cited lemmas (10{,}199 proofs). Log scale; dashed line at 1.
+  uses the areas of cited lemmas (10{,}199 proofs of all LeanDojo splits). Log scale; dashed line at 1.
   (B) Share of citations made at a switch, by the number of other proofs
   citing the cited lemma, for plumbing and other lemmas; dashed line: share
   of all moves that are switches. Intervals are 95\% bootstrap intervals over
@@ -188,8 +190,9 @@ depth). With the depth mix held at that of all proofs, the rate goes from
 on which many others depend switch less, 7.3\% [6.6, 8.0] against 10.8\%
 [10.0, 11.5] for files with few dependents.
 
-The judge-free rate gives the same ordering over all 10{,}198 traced proofs
-with file metadata. A step switches there when the areas of its cited lemmas
+% DRAFT (Dec 13, data-flow check): 10,198 = the 10,199 strict cited-lemma proofs whose file is in the commit metadata.
+The judge-free rate gives the same ordering over the 10{,}198 of the 10{,}199 cited-lemma proofs above
+whose file has commit metadata (the one left out is from Batteries, the general-purpose Lean library). A step switches there when the areas of its cited lemmas
 change, standardized to the length mix of all proofs. That rate rises from
 9.3\% [7.2, 11.3] in shallow files to 33.4\% [32.4, 34.5] in deep ones; by
 year, with the depth mix held fixed, it is 24.1\% [22.3, 26.2] for 2018 or

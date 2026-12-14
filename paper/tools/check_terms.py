@@ -31,7 +31,7 @@ TERMS = [
     ("Fleiss' kappa", r"Fleiss", r"Fleiss'\s+\$\\kappa\$,\s+(the|which)|Fleiss'\s+\$\\kappa\s*=[^$]*\$,\s+(where|the)", True),
     ("raw ratio rho", r"\$\\rho\$|\$\\rho\s*=|raw\s+(coherence\s+)?ratio", r"raw\s+coherence\s+ratio\s+\$\\rho", False),
     ("matched ratio rho_wp", r"\\rho_\{\\mathrm\{wp\}\}|matched\s+ratio", r"within-proof\s+matched\s+ratio\s+(\$\\rho_\{\\mathrm\{wp\}\}\$\s+)?compares|matched\s+ratio[^.]*compares\s+adjacent|compares\s+adjacent\s+steps\s+with\s+steps|\(the\s+matched\s+ratio\)|\(adjacent\s+steps\s+against", True),
-    ("calibrated ratio", r"[Cc]alibrat", r"calibrated\s+ratio\s+divides|[Cc]alibrating\s+against\s+a\s+classifier\s+that", False),
+    ("classifier-adjusted ratio", r"classifier-adjusted", r"classifier-adjusted\s+ratio\s+divides|dividing\s+by\s+the\s+classifier's\s+ratio", False),
     ("goal-only classifier", r"goal-only\s+(classifier|labeller|model)", r"classifier\s+that\s+(reads|labels|sees)\s+(one|each)\s+goal|labellers?\s+that\s+see\s+one\s+goal|label\s+each\s+goal\s+on\s+its\s+own", True),
     ("premise", r"\bpremises?\b", r"\((its|their)\s+premises\)|\(premises\)|their\s+premises|areas?\s+of\s+(the\s+)?(a\s+)?lemmas?\s+(a\s+)?(the\s+)?step\s+cites|premises?,\s+the\s+lemmas|premises\s+of\s+a\s+step\s+are\s+the\s+lemmas", True),
     ("consensus", r"\bconsensus\b", r"consensus\s+(label|area|code)s?,?\s+(\(?the\s+)?(code|areas?)\s+both|[Cc]onsensus\s+labels?\s+(are|is)\s+the|consensus\s+labels?,\s+the\s+areas?\s+both|consensus\s+codes?\s+\(the\s+code|consensus\s+\(the\s+area", True),
