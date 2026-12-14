@@ -96,33 +96,38 @@ $t$, which used the tactic of step $t$; a tool that reads only goals cannot see 
   \centering
   \footnotesize
   \caption{Next area from one-goal labels, on the same 12{,}040 held-out targets in 808 proofs for both splits.
-  Top-1 and top-3 accuracy over all targets, and top-1 accuracy on the 1{,}828 switch steps. Chain: first-order
+  Top-1 and top-3 accuracy over all targets, and top-1 accuracy on the 1{,}828 switch steps.
+  % DRAFT r17: switch top-3 by file added: the source of the main text's 49.5% (chain) and 66.7% (goal text)
+  % (results/robustness/next_area_heldout/REPORT.md, one-goal labels held out by file, switch top-3).
+  Switch top-3 (by file): the destination among the model's top three areas, the figure Section~\ref{sec:home} quotes;
+  goal text reads the goal of step $t$ itself, so it tags the visible goal rather than forecasting a later one. Chain: first-order
   chain on the previous step's area; goal tree: the same on the area of the step's parent in the goal tree; text
   mixtures are weighted geometric means tuned on file fold~0. Home and excursion is the hidden semi-Markov model
   of Appendix~\ref{app:home-model} on one-goal areas. 95\% bootstrap intervals over proofs.}
   \label{tab:next-area-heldout}
   \scriptsize
   \setlength{\tabcolsep}{2pt}
-  \begin{tabular}{lcccccc}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lccccccc}
     \toprule
-    & \multicolumn{3}{c}{Held out by file} & \multicolumn{3}{c}{Held out by folder} \\
-    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
-    Model & Top-1 & Top-3 & Switch top-1 & Top-1 & Top-3 & Switch top-1 \\
+    & \multicolumn{4}{c}{Held out by file} & \multicolumn{3}{c}{Held out by folder} \\
+    \cmidrule(lr){2-5}\cmidrule(lr){6-8}
+    Model & Top-1 & Top-3 & Switch top-1 & Switch top-3 & Top-1 & Top-3 & Switch top-1 \\
     \midrule
-    Most frequent area & 0.342 [0.306, 0.380] & 0.730 [0.702, 0.758] & 0.165 [0.141, 0.189] & 0.034 [0.022, 0.047] & 0.421 [0.385, 0.458] & 0.043 [0.025, 0.063] \\
-    Goal text & 0.744 [0.720, 0.770] & 0.884 [0.866, 0.902] & 0.329 [0.309, 0.349] & 0.644 [0.616, 0.675] & 0.835 [0.813, 0.855] & 0.289 [0.263, 0.312] \\
-    First-order chain & 0.835 [0.817, 0.853] & 0.913 [0.900, 0.925] & 0.020 [0.011, 0.030] & 0.835 [0.817, 0.853] & 0.894 [0.881, 0.908] & 0.009 [0.005, 0.013] \\
+    Most frequent area & 0.342 [0.306, 0.380] & 0.730 [0.702, 0.758] & 0.165 [0.141, 0.189] & 0.376 [0.350, 0.404] & 0.034 [0.022, 0.047] & 0.421 [0.385, 0.458] & 0.043 [0.025, 0.063] \\
+    Goal text & 0.744 [0.720, 0.770] & 0.884 [0.866, 0.902] & 0.329 [0.309, 0.349] & 0.667 [0.636, 0.699] & 0.644 [0.616, 0.675] & 0.835 [0.813, 0.855] & 0.289 [0.263, 0.312] \\
+    First-order chain & 0.835 [0.817, 0.853] & 0.913 [0.900, 0.925] & 0.020 [0.011, 0.030] & 0.495 [0.461, 0.528] & 0.835 [0.817, 0.853] & 0.894 [0.881, 0.908] & 0.009 [0.005, 0.013] \\
 % DRAFT (Dec 14 r16): model "proof home" renamed proof mix ("home area" is only the home-and-excursion state).
-    Proof mix & 0.854 [0.837, 0.871] & 0.945 [0.939, 0.952] & 0.335 [0.316, 0.352] & 0.854 [0.837, 0.871] & 0.943 [0.936, 0.950] & 0.333 [0.314, 0.350] \\
-    Home and excursion & 0.860 [0.845, 0.874] & 0.941 [0.934, 0.948] & 0.217 [0.197, 0.236] & 0.858 [0.843, 0.872] & 0.934 [0.925, 0.941] & 0.201 [0.181, 0.219] \\
-    Goal tree & 0.854 [0.837, 0.871] & 0.917 [0.905, 0.930] & 0.171 [0.156, 0.188] & 0.852 [0.834, 0.869] & 0.907 [0.894, 0.920] & 0.170 [0.155, 0.186] \\
-    Goal tree + goal text & 0.851 [0.834, 0.868] & 0.929 [0.918, 0.941] & 0.222 [0.204, 0.241] & 0.826 [0.805, 0.845] & 0.918 [0.904, 0.931] & 0.220 [0.201, 0.239] \\
-    Chain + goal text & 0.835 [0.817, 0.853] & 0.925 [0.913, 0.937] & 0.128 [0.109, 0.148] & 0.805 [0.783, 0.824] & 0.911 [0.896, 0.925] & 0.113 [0.093, 0.133] \\
+    Proof mix & 0.854 [0.837, 0.871] & 0.945 [0.939, 0.952] & 0.335 [0.316, 0.352] & 0.650 [0.625, 0.673] & 0.854 [0.837, 0.871] & 0.943 [0.936, 0.950] & 0.333 [0.314, 0.350] \\
+    Home and excursion & 0.860 [0.845, 0.874] & 0.941 [0.934, 0.948] & 0.217 [0.197, 0.236] & 0.612 [0.585, 0.636] & 0.858 [0.843, 0.872] & 0.934 [0.925, 0.941] & 0.201 [0.181, 0.219] \\
+    Goal tree & 0.854 [0.837, 0.871] & 0.917 [0.905, 0.930] & 0.171 [0.156, 0.188] & 0.550 [0.516, 0.583] & 0.852 [0.834, 0.869] & 0.907 [0.894, 0.920] & 0.170 [0.155, 0.186] \\
+    Goal tree + goal text & 0.851 [0.834, 0.868] & 0.929 [0.918, 0.941] & 0.222 [0.204, 0.241] & 0.625 [0.593, 0.657] & 0.826 [0.805, 0.845] & 0.918 [0.904, 0.931] & 0.220 [0.201, 0.239] \\
+    Chain + goal text & 0.835 [0.817, 0.853] & 0.925 [0.913, 0.937] & 0.128 [0.109, 0.148] & 0.576 [0.543, 0.610] & 0.805 [0.783, 0.824] & 0.911 [0.896, 0.925] & 0.113 [0.093, 0.133] \\
     \midrule
-    Goal tree $-$ chain & 0.019 [0.014, 0.025] & 0.005 [0.002, 0.008] & 0.151 [0.134, 0.169] & 0.017 [0.013, 0.020] & 0.013 [0.008, 0.018] & 0.161 [0.146, 0.177] \\
-    Tree + text $-$ chain + text & 0.015 [0.011, 0.020] & 0.005 [0.002, 0.007] & 0.094 [0.077, 0.112] & 0.021 [0.016, 0.026] & 0.007 [0.004, 0.010] & 0.107 [0.090, 0.123] \\
+    Goal tree $-$ chain & 0.019 [0.014, 0.025] & 0.005 [0.002, 0.008] & 0.151 [0.134, 0.169] & -- & 0.017 [0.013, 0.020] & 0.013 [0.008, 0.018] & 0.161 [0.146, 0.177] \\
+    Tree + text $-$ chain + text & 0.015 [0.011, 0.020] & 0.005 [0.002, 0.007] & 0.094 [0.077, 0.112] & -- & 0.021 [0.016, 0.026] & 0.007 [0.004, 0.010] & 0.107 [0.090, 0.123] \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
 \end{table*}
 
 \begin{figure*}[t]

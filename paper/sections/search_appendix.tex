@@ -61,7 +61,13 @@ against random scores. The language model and the three reweighted
 conditions disagree on at most 2 of the 244 problems: the MSM prior solves 2
 problems the language model misses and loses none, the classifier prior and
 random scores 1 each (Holm-adjusted $p = 1.000$ for all three). Neither prior
-changes search by more than random reweighting does at this budget. In a
+changes search by more than random reweighting does at this budget.
+% DRAFT r17: bootstrap intervals over 1 or 2 discordant problems are rough, so an exact bound is added: Clopper-Pearson
+% 95% upper bounds on the share of discordant problems, from the counts above (2 and 1 of 244; scipy.stats.beta).
+These paired bootstrap intervals rest on 2 and 1 discordant problems, too few for a bootstrap to be reliable. An
+exact bound needs no resampling: a prior can change the solve rate by at most the share of problems on which it
+disagrees with the language model, and the Clopper--Pearson 95\% upper bound on that share is 2.9\% for the MSM
+prior (2 of 244) and 2.3\% for the classifier prior (1 of 244). In a
 second run with 12 expansions per problem, the MSM prior changed the miniF2F
 solve rate by $-0.4$ points [$-1.2$, 0.0], and on PutnamBench
 \citep{tsoukalas2024putnambench} every condition solved the same problems, a
@@ -102,7 +108,11 @@ solves \resHSLm{} (\resHSLmRate\%) and the classifier prior \resHSCls{}
 (\resHSClsRate\%), a paired change of \resHSGain{} points [\resHSGainLo,
 \resHSGainHi] over lemmas (Table~\ref{tab:haiku-search}). One lemma is solved
 only with Haiku's ranking and none only with the prior (exact McNemar
-$p = \resHSP$). Much of this agreement is forced. A prior only changes which
+$p = \resHSP$).
+% DRAFT r17: exact bound beside the normal-approximation interval, which rests on one discordant lemma
+% (Clopper-Pearson upper bound for 1 of 1,032; scipy.stats.beta).
+That interval rests on one discordant lemma; the exact 95\% upper bound on the share of lemmas on which the two
+rankings disagree, and so on the size of the change, is 0.5\% (Clopper--Pearson, 1 of 1{,}032). Much of this agreement is forced. A prior only changes which
 state is expanded next, so it cannot change a search that expands every state
 it reaches (\resHSExhausted{} lemmas) or one that closes the goal at the first
 expansion (\resHSFirstExpansion{}). On the \resHSRoomGoals{} lemmas where the

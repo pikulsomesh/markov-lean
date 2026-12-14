@@ -63,10 +63,18 @@ on an Apple M2 computer with 16 GB of memory, the prover on its integrated GPU; 
 non-reversible fits, the content-matched analysis and its goal-only classifier ran on
 4-core cloud machines without a GPU. The Claude judges ran through the
 Anthropic Message Batches API, and the judges from other families through
-hosted inference endpoints. Every table, figure and number in the paper is
-written by one command from the saved results, so a number in the text
+hosted inference endpoints.
+% DRAFT r17: reproducibility claim narrowed to what holds: macros and run tables are written by one command; typed
+% numbers are listed and searched by scripts/numbers_audit.py; population counts traced by scripts/data_flow.py,
+% whose double-dagger rows of Table 4 are still read from appendix reports.
+The numbers set as macros and the run tables are written by one command (\texttt{markov-lean paper}) from the
+saved results, so they cannot drift from their source; figures are drawn from the saved results by the analysis code.
+Every other number typed in the text is listed, with the result files that contain it, by
+\texttt{scripts/numbers\_audit.py}, and every Mathlib population count is rebuilt or traced by
+\texttt{scripts/data\_flow.py} (Table~\ref{tab:data-flow}; rows marked $^\ddagger$ there are read from the report of
+the appendix that uses them).
 % DRAFT (Dec 14 r14): code link now a phrase from links.tex (anonymous build: anonymized repository, link in the supplementary material).
-cannot drift from its source. The code, configurations and result tables are \codelink.
+The code, configurations and result tables are \codelink.
 
 \subsection{Judge prompt and output}
 \label{app:judge-prompt}
@@ -146,8 +154,10 @@ confident steps count, and falls for longer proofs.
   proofs. Each confidence row keeps the steps on which both judges report at
   least that confidence, and the proofs with two or more such steps. The
   % DRAFT (Dec 14 r13): the six coarse groups listed with their codes.
-  coarse rows merge codes of the Mathematics Subject Classification (MSC) into six groups (algebra and number theory: 06, 08, 11--20, 22; analysis: 26--49, 65; geometry and topology: 51--58; discrete mathematics and computer science: 05, 68, 90, 91, 94; probability and statistics: 60, 62; logic, applied and other: 00, 01, 03, 70--86, 92, 93, 97), or merge the ten most frequent disagreement pairs, before forming the consensus label (the area both judges give a step). A single judge labels
-  every step, so its rows include the steps the consensus drops. }
+  coarse rows merge codes of the Mathematics Subject Classification (MSC) into six groups (algebra and number theory: 06, 08, 11--20, 22; analysis: 26--49, 65; geometry and topology: 51--58; discrete mathematics and computer science: 05, 68, 90, 91, 94; probability and statistics: 60, 62; logic, applied and other: 00, 01, 03, 70--86, 92, 93, 97), or merge the ten most frequent disagreement pairs, before forming the consensus label (the area both judges give a step).
+  % DRAFT r17: 'every step' narrowed to the steps shown (at most 48 a proof; App. judge-prompt).
+  A single judge labels every step it is shown (all steps of proofs with at most 48 tactics, an even sample of 48
+  otherwise), so its rows include the steps the consensus drops. }
   \label{tab:prevalence}
   \centering\small
   \begin{tabular}{@{}lrrl@{}}
@@ -155,8 +165,8 @@ confident steps count, and falls for longer proofs.
     Variant & Proofs & Change area & Raw ratio [95\% CI] \\
     \midrule
     Consensus, 8+ tactics (headline) & 7{,}781 & 35.9\% & 0.710 [0.699, 0.720] \\
-    Haiku alone, every step & 8{,}423 & 60.3\% & 0.722 [0.714, 0.729] \\
-    Sonnet alone, every step & 8{,}423 & 54.3\% & 0.711 [0.703, 0.719] \\
+    Haiku alone, every shown step & 8{,}423 & 60.3\% & 0.722 [0.714, 0.729] \\
+    Sonnet alone, every shown step & 8{,}423 & 54.3\% & 0.711 [0.703, 0.719] \\
     \midrule
     Six coarse groups, headline steps & 7{,}781 & 22.6\% & 0.709 [0.693, 0.725] \\
     Six coarse groups & 8{,}185 & 23.5\% & 0.696 [0.682, 0.711] \\
