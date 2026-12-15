@@ -361,44 +361,69 @@ def _by_length(ax, st: pd.DataFrame) -> dict:
 
 
 
-def _shuffle_curve(nulls: pd.DataFrame, lags: np.ndarray) -> np.ndarray:
-    """The within-proof shuffle's share of steps in the same area k labelled steps later (home_nulls run)."""
-    sh = nulls[nulls["series"] == "Within-proof shuffle"].copy()
+def _null_curve(nulls: pd.DataFrame, lags: np.ndarray, series: str = "Within-proof shuffle") -> np.ndarray:
+    """One home_nulls series' share of steps in the same area k labelled steps later (NaN where it is missing)."""
+    sh = nulls[nulls["series"] == series].copy()
     sh = sh[sh["statistic"].str.startswith("same_area_lag_")]
     sh["lag"] = sh["statistic"].str.extract(r"lag_(\d+)").astype(int)
     return sh.set_index("lag")["value"].reindex(lags).to_numpy()
 
 
+def _shuffle_curve(nulls: pd.DataFrame, lags: np.ndarray) -> np.ndarray:
+    """The within-proof shuffle's share of steps in the same area k labelled steps later (home_nulls run)."""
+    return _null_curve(nulls, lags, "Within-proof shuffle")
+
+
 def _home_panel(ax, sim: pd.DataFrame, detours: dict | None = None, max_lag: int = 8,
                 nulls: pd.DataFrame | None = None) -> dict:
-    """Same area k labelled steps later: observed, a first-order area chain, the home-and-excursion model and,
-    when ``nulls`` (results/robustness/home_nulls/simulation.csv) is given, the within-proof shuffle."""
+    """Same area k labelled steps later: observed, a chain baseline, the home-and-excursion model and,
+    when ``nulls`` (results/robustness/home_nulls/simulation.csv) is given, the within-proof shuffle.
+
+    The chain baseline is the per-proof cache chain of the home_nulls run (the pooled first-order chain mixed with
+    the proof's own past areas) when ``nulls`` holds it, else the pooled first-order chain. With the cache chain
+    every curve stays between about 0.79 and 0.90, so the y axis is zoomed to that band and the baselines are
+    offset slightly in x so that overlapping markers stay visible."""
     rows = sim[sim["statistic"].str.startswith("same area at lag")].copy()
     rows["lag"] = rows["statistic"].str.extract(r"lag (\d+)").astype(int)
     rows = rows[rows["lag"] <= max_lag].sort_values("lag")
     k = rows["lag"].to_numpy()
     out = {"lag": k.tolist()}
-    series = [("observed", "result", "Observed", "-"),
-              ("M0 first-order chain", "baseline", "First-order area chain", "--"),
-              ("M2 home and excursion", "control", "Home-area model", ":")]
+    cache = None
+    if nulls is not None and (nulls["series"] == "Cache chain").any():
+        cache = _null_curve(nulls, k, "Cache chain")
+        if np.isnan(cache).any():
+            cache = None
+    series = [("observed", "result", "Observed", "-", 0.0)]
+    if cache is not None:
+        rows["per-proof cache chain"] = cache
+        series.append(("per-proof cache chain", "baseline", "Per-proof chain", "--", -0.12))
+    else:
+        series.append(("M0 first-order chain", "baseline", "First-order area chain", "--", 0.0))
+    series.append(("M2 home and excursion", "control", "Home-area model", ":", 0.12 if cache is not None else 0.0))
     if nulls is not None:
         rows["within-proof shuffle"] = _shuffle_curve(nulls, k)
-        series.append(("within-proof shuffle", "context", "Shuffled within proof", "-."))
-    for col, role, lab, ls in series:
+        series.append(("within-proof shuffle", "context", "Shuffled within proof", "-.",
+                       0.24 if cache is not None else 0.0))
+    for col, role, lab, ls, dx in series:
         c, mk = style.ROLE[role]
         y = rows[col].to_numpy()
         if role == "result":
             lo, hi = rows[f"{col} lo"].to_numpy(), rows[f"{col} hi"].to_numpy()
             ax.fill_between(k, lo, hi, color=c, alpha=0.18, lw=0)
-        ax.plot(k, y, ls=ls, marker=mk, color=c, ms=3.5 if role == "context" else 4, lw=1.3, label=lab,
+        ax.plot(k + dx, y, ls=ls, marker=mk, color=c, ms=3.5 if role == "context" else 4, lw=1.3, label=lab,
                 mfc=c if role == "result" else "white", mew=1.0)
         out[col] = np.round(y, 4).tolist()
     ax.set_xlabel("Labelled steps later")
     ax.set_ylabel("Same area as now")
     ax.set_xticks(range(1, max_lag + 1))
-    ax.set_ylim(0.2, 1.02)  # headroom above the curves (the detour note moved to the caption)
-    ax.set_yticks([0.2, 0.4, 0.6, 0.8])
-    ax.legend(frameon=False, loc="lower left", handlelength=1.8, borderaxespad=0.1, labelspacing=0.25)
+    if cache is not None:
+        ax.set_ylim(0.77, 1.0)  # zoomed: every curve lies in 0.79 to 0.90; the legend sits above them
+        ax.set_yticks([0.8, 0.85, 0.9])
+        ax.legend(frameon=False, loc="upper right", handlelength=1.8, borderaxespad=0.0, labelspacing=0.15)
+    else:
+        ax.set_ylim(0.2, 1.02)  # headroom above the curves (the detour note moved to the caption)
+        ax.set_yticks([0.2, 0.4, 0.6, 0.8])
+        ax.legend(frameon=False, loc="lower left", handlelength=1.8, borderaxespad=0.1, labelspacing=0.25)
     if detours:
         # The detour shares belong to Section 4.3, not to this lag curve: they are kept in the numbers JSON and
         # stated in the caption, not drawn on the panel.
@@ -488,7 +513,9 @@ def fig_area_matrix(labels: pd.DataFrame, min_steps: int = 300):
     M = mc.pivot_table(index="from", columns="to", values="n", aggfunc="sum").reindex(index=areas, columns=areas)
     M = M.fillna(0).to_numpy()
     with style.context():
-        fig, ax = plt.subplots(figsize=(style.TEXT_WIDTH, 5.6), layout="constrained")
+        # the column labels are the codes alone (the row labels name them), so the matrix gets the room the rotated
+        # names took and its cell counts can be printed at a readable size
+        fig, ax = plt.subplots(figsize=(style.TEXT_WIDTH, 5.9), layout="constrained")
         Z = np.ma.masked_where(M == 0, M)
         im = ax.imshow(Z, cmap=style.seq_cmap(), norm=LogNorm(1, M.max()), aspect="equal")
         for i in range(len(areas)):
@@ -498,14 +525,16 @@ def fig_area_matrix(labels: pd.DataFrame, min_steps: int = 300):
                     lum = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
                     v = int(M[i, j])
                     ax.text(j, i, f"{v / 1000:.0f}k" if v >= 10_000 else (f"{v / 1000:.1f}k" if v >= 1000 else v),
-                            ha="center", va="center", fontsize=5.5, color="white" if lum < 0.5 else "black")
+                            ha="center", va="center", fontsize=6.5, color="white" if lum < 0.5 else "black")
         names = [f"{a} {area_name(a)}" for a in areas]
-        ax.set_xticks(range(len(areas)), names, rotation=50, ha="right", rotation_mode="anchor")
+        ax.set_xticks(range(len(areas)), areas)
+        ax.xaxis.tick_top()
+        ax.xaxis.set_label_position("top")
         ax.set_yticks(range(len(areas)), names)
         ax.tick_params(length=0)
         for s in ax.spines.values():
             s.set_visible(False)
-        ax.set_xlabel("Area of the next labelled step")
+        ax.set_xlabel("Area of the next labelled step (MSC code)")
         ax.set_ylabel("Area of the step")
         cb = fig.colorbar(im, ax=ax, shrink=0.6, pad=0.01)
         cb.set_label("Consecutive pairs (log scale)")
@@ -630,10 +659,10 @@ def fig_coherence(S: dict, raw: tuple[float, float, float] | None = None):
                    rotation_mode="anchor")
     axA.set_xlabel("Similarity of the two targets", labelpad=2)
     axA.set_ylabel("Switch ratio")
-    axA.set_ylim(0.2, 1.16)
-    axA.set_yticks([0.2, 0.6, 1.0])
-    # the lower left is empty: the first bins' ratios are all above 0.6
-    axA.legend(handles, ["vs. shuffle", "vs. far steps"], loc="lower left", ncol=1, frameon=False, handlelength=1.0,
+    axA.set_ylim(0.2, 1.5)
+    axA.set_yticks([0.2, 0.6, 1.0, 1.4])
+    # the legend sits in the headroom above 1.1 on the right, where no marker or interval reaches
+    axA.legend(handles, ["vs. shuffle", "vs. far steps"], loc="upper right", ncol=1, frameon=False, handlelength=1.0,
                borderaxespad=0.1, handletextpad=0.3, labelspacing=0.3)
     # B and C: grouped forests
     rowsB = [(g, lab, _coh_value(S, k), role) for g, lab, k, role in COHERENCE_CHAIN]

@@ -67,9 +67,11 @@ further apart in the same proof whose goals are equally similar
   by area, a black bar at each switch. (B) Switches per move by proof length, observed and with each proof's own areas
   shuffled (overall ratio 0.71 [0.70, 0.72]). (C) Share of a step's moves into each area, for the eight areas with most
   steps; the boxed diagonal (stays) is printed and left out of the colour scale. (D) Share of steps in the same area
-  as the step $k$ labelled steps earlier: observed, a first-order area chain (the next area depends only on the
-  current one), a model with a hidden home area per proof (Section~\ref{sec:home}) and the within-proof shuffle (grey
-  triangles), which matches the data from $k = 2$ on. Intervals and bands: 95\% bootstrap over the
+  % DRAFT (Dec 14 r15): the per-proof chain (App. home-nulls, cache chain) replaces the pooled chain; zoomed axis.
+  as the step $k$ labelled steps earlier: observed, a per-proof chain (an area chain pooled over proofs, mixed with the proof's own past areas;
+  Appendix~\ref{app:home-nulls}), a model with a hidden home area per proof
+  (Section~\ref{sec:home}) and the within-proof shuffle, within 0.022 of the data from $k = 2$ on; baselines are offset
+  slightly in $k$. Intervals and bands: 95\% bootstrap over the
   \resSwitchJudgeProofs{} proofs.}
   \label{fig:area-moves}
 \end{figure*}
@@ -78,7 +80,8 @@ further apart in the same proof whose goals are equally similar
 % DRAFT (Dec 14): shortened; the sensitivity-analysis clause dropped for space.
 We summarize each half of the question with one quantity: the prevalence, the share of Mathlib proofs of 8 or
 more tactics whose labels, kept where both judges agree, change area at least once, and $\rho_{\mathrm{wp}}$ with
-all three similarity measures of Section~\ref{sec:coherence-def}.
+% DRAFT (Dec 14 r15): the similarity measures are not named before Section 3.3, so the forward reference says so.
+goals matched on three measures of similarity, defined in Section~\ref{sec:coherence-def}.
 % DRAFT (Dec 14 r14): full range over label rules, confidence rows included.
 The prevalence is \resSwitchJudgeHas\% [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] but runs from 1.8\% to 60\%
 across label rules (Section~\ref{sec:switches}).
@@ -97,8 +100,9 @@ against \resOGBRhoAllBatched{} [\resOGBRhoAllBatchedLo, \resOGBRhoAllBatchedHi] 
 labels, so order in the labels is not established beyond whole-proof labels.
 % DRAFT (Dec 14 r14): clause above states that order is not established beyond whole-proof labels.
 % DRAFT: "home area" claim reframed; a hidden home fits no better than heterogeneity-aware chains.
-Each proof keeps a dominant area, which a first-order area chain cannot reproduce
-but a shuffle of the proof's own steps nearly can (Figure~\ref{fig:area-moves}D).
+% DRAFT (Dec 14 r15): the pooled chain named as pooled (Figure 2D now shows a per-proof chain).
+Each proof keeps a dominant area, which a first-order area chain pooled over proofs cannot reproduce
+but a shuffle of the proof's own steps nearly can (Section~\ref{sec:home}).
 % DRAFT: next-area claim tied to judge labels of past steps.
 % DRAFT (Dec 14): the goal-only classifier is described where it is first used.
 % DRAFT (Dec 14 r14): prover results stated as no detectable gain at this budget.

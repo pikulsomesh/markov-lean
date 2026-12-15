@@ -27,26 +27,31 @@ the code both judges give it, is its area; steps where they disagree are left
 % DRAFT (Dec 14 r13): dropping disagreement steps is not neutral (App. coherence-robustness, two-judge-model).
 unlabelled. Dropping them is not neutral: a disagreement lies between two agreed steps at 34.3\% of switches and
 % DRAFT (Dec 14 r14): stated as a change, since that comparison's consensus value (0.895) uses other matching features.
-8.7\% of stays, and counting positions over all labelled steps lowers $\rho_{\mathrm{wp}}$ (below) by 0.085, to
-0.810 (Appendix~\ref{app:two-judge-model}). We report Cohen's $\kappa$, the agreement between the judges
+% DRAFT (Dec 14 r15): base of the change stated (0.895 with that appendix's matching features, not the headline 0.897).
+8.7\% of stays, and counting positions over all labelled steps lowers $\rho_{\mathrm{wp}}$ (below) from 0.895 to
+0.810 with that comparison's matching features (Appendix~\ref{app:two-judge-model}). We report Cohen's $\kappa$, the agreement between the judges
 corrected for chance (0 is chance, 1 is perfect), and each judge's accuracy
 on a gold set of \resGoldProblems{} problems from the miniF2F benchmark of competition problems and the PutnamBench
 and ProofNet benchmarks of competition and textbook problems
 \citep{zheng2022minif2f,tsoukalas2024putnambench,azerbayev2023proofnet}.
 Each problem's code follows from the benchmark's own metadata, and the judge
-sees it as a one-step proof. No gold label exists for a single step inside a library
+% DRAFT (Dec 14 r15): the strict set defined once; the judge sample named (App. third-judge).
+sees it as a one-step proof. The \emph{strict set} is the \resGoldStrict{} problems whose metadata names exactly
+one class; it holds no problem from classes 13, 18, 28 or 46, which hold most Mathlib steps. No gold label exists for a single step inside a library
 proof, so the gold set checks statements, not steps. Judges from other model
 families label the same proofs; we use a judge's labels only if its
 % DRAFT (Dec 14 r13): the gold set the selection rule uses is named.
 % DRAFT (Dec 14 r14): 171 scored problems; admission by agreement with Claude said to be circular; all judges reported.
-gold accuracy on 171 balanced problems with one known class is within 5 points of the better Claude judge and its
+% DRAFT (Dec 14 r15): the 171 problems named as the judge sample (strict problems balanced across areas).
+gold accuracy on the \emph{judge sample}, 171 strict problems balanced across areas, is within 5 points of the better
+Claude judge and its
 step-level $\kappa$ with the Claude consensus is at least 0.60. The second condition admits judges partly for
 agreeing with Claude, so the admitted judges are not an independent check of the Claude labels.
 % DRAFT (Dec 14): judge list shortened for space.
 % DRAFT (Dec 14 r13): the StepFun judge named as in the Introduction; appendix figure panels still say Step.
-We ran five: Nemotron 3.5 Super, GLM 5.3 Flash, the StepFun judge (``Step'' in appendix figure panels), MiniMax
-M3.1 Flash and Mistral Large 4 (stopped early), use the first three, and report all five in
-Appendix~\ref{app:third-judge}.
+% DRAFT (Dec 14 r15): judge list cut for space; the appendix names all five and the figure-panel name.
+We ran five and use three, Nemotron 3.5 Super, GLM 5.3 Flash and the StepFun judge (all five:
+Appendix~\ref{app:third-judge}).
 
 % DRAFT (clarity pass): 'free' is jargon (it meant: costs no model call).
 A second label, which needs no judge, is the premise area: the premises of a step are the
@@ -109,12 +114,19 @@ the adjacent switch rate over the far switch rate reweighted to the adjacent
 pairs' strata. It is 1 when whether two steps of a proof share an area
 depends only on how similar their goals are, and below 1 when neighbours share
 an area more often than equally similar steps further apart.
+% DRAFT (Dec 14 r15): the no-order reference under label errors is the calibrated range of Table 1, not 1.
+With label errors the no-order reference is not 1 but the range that no-order labels with errors at measured rates
+give (Section~\ref{sec:switches}).
 % DRAFT (Dec 14): the subset rho_wp describes (45% of adjacent pairs, moved here from Section 4.2) and the two
 % kinds of coherence, so the text can say which one each number measures.
+% DRAFT (Dec 14 r15): trace order is not the written order; the inferred author order gives a lower ratio (App. goal_tree;
+% results/robustness/rechecks/REPORT.md part 3).
+Positions follow LeanDojo's trace order, not the order the proof is written in; the author order inferred from the
+goal tree gives 0.817 [0.795, 0.839] against 0.897 (Appendix~\ref{app:goal_tree}), so trace order is conservative.
 % DRAFT (Dec 14 r13): what the 45% subset favours, in one clause.
 It is defined only on the adjacent pairs that have an equally similar far pair in their own proof (45\% of
-adjacent pairs in Mathlib, weighted toward longer proofs, since a proof with fewer than 4 labelled steps has no far
-pair) and describes that subset. For a given labeller it measures \emph{label coherence},
+% DRAFT (Dec 14 r15): reason for the weighting cut for space (a proof needs 4 labelled steps for a far pair).
+adjacent pairs in Mathlib, weighted toward longer proofs) and describes that subset. For a given labeller it measures \emph{label coherence},
 neighbouring labels sharing an area beyond their goals' similarity; it measures \emph{proof-order coherence},
 proofs staying in an area, only if the labeller adds no order of its own.
 % DRAFT: permutation test demoted; intervals carry the evidence.
@@ -126,7 +138,8 @@ from judge errors, context or judge family, which Section~\ref{sec:switches} exa
 The cells use TF-IDF features, which can miss content a labeller reads. We
 therefore also compute $\rho_{\mathrm{wp}}$ for labellers that see one goal
 and nothing else: a linear classifier on TF-IDF over Lean identifiers,
-trained on the judges' labels and cross-fitted over Mathlib files, and the
+% DRAFT (Dec 14 r15): cross-fitting glossed.
+trained on the judges' labels and cross-fitted over Mathlib files (each file labelled by a model trained on other files), and the
 % DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
 same classifier trained to predict the next tactic. The classifier-adjusted ratio
 divides the judges' $\rho_{\mathrm{wp}}$ by the goal-only classifier's on the
