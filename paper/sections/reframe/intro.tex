@@ -5,18 +5,21 @@
 \label{sec:intro}
 
 Proofs often borrow from more than one area of mathematics. An inequality in analysis may close with an algebraic
-identity, and a number theory goal may reduce to a counting argument. In the Lean proof assistant
-\citep{demoura2021lean4}, tactics, commands that each turn a goal (the proposition still to be proved) into new
-goals, build a proof as a tree of goals. Neural provers and premise retrievers for Lean
+identity, and a number theory statement may reduce to a counting argument. In the Lean proof assistant
+% DRAFT r24: "goal" defined at its first use, in the form check_terms.py reads.
+\citep{demoura2021lean4}, a proof is a tree of goals, the propositions still to be proved, built by tactics,
+commands that each turn a goal into new goals. Neural provers and premise retrievers for Lean
 \citep{yang2023leandojo,xin2025deepseekproverv15} read each goal as text and have no notion of its area. Whether
 they could gain from one depends on questions that have not been measured: how many areas a formal proof touches,
 whether nearby goals share an area, and where along a proof the area changes.
 
 No Lean source records the area of a goal, so we label it. A goal's area is its top-level class in the
 Mathematics Subject Classification (MSC 2020) \citep{msc2020}, such as 11 for number theory or 26 for real
-functions. Two LLM judges, Claude Haiku 5.5 and Claude Sonnet 5.5, read each proof and name the area of the goal
-before every step of \resNumProofs{} proofs from Mathlib, Lean's community mathematics library
-\citep{mathlib2020}, traced by LeanDojo \citep{yang2023leandojo}. Measuring order in such labels is harder than it
+% DRAFT r24: LLM and judge defined at first use; "every step" corrected (at most 48 sampled steps a proof).
+functions. Two judges, models that read each proof, name the area of the goal before each step (48 evenly spaced
+steps in longer proofs) of \resNumProofs{} proofs from Mathlib, Lean's community mathematics library
+\citep{mathlib2020}, traced by LeanDojo \citep{yang2023leandojo}; both are large language model (LLM) judges,
+Claude Haiku 5.5 and Claude Sonnet 5.5. Measuring order in such labels is harder than it
 looks. Consecutive goals share most of their text, so any labeller produces runs of one area; and a labeller that
 reads the whole proof can carry one area forward from step to step whatever each goal says. A comparison with a
 shuffle therefore measures goal similarity and labeller context as much as the proof.
@@ -41,21 +44,19 @@ The answers, with 95\% intervals from a bootstrap over proofs:
   \resGoldAccSonnet\%), but agreement between judges of several model families does not check correctness, because
   their errors fall on the same problems. What a judge reads changes its labels' order more than which judge it is
   (Section~\ref{sec:reliability}).
+  % DRAFT r24: RQ2 and RQ3 shortened for space; each end of the prevalence range named by its rule; switch ratio
+  % and goal-only classifier glossed; central no-order setting (results/error_persistence/no_order_null.csv); tree
+  % edges against the permutation null and the tree no-order range (results/reframe/tree_no_order).
   \item \textbf{RQ2.} \resSwitchJudgeHas\% [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] of proofs change area
-  % DRAFT r23: term not yet defined here, so said plainly.
-  where the two judges agree; the share ranges from 7.0\% to 60.3\% with the area grouping and the label rule,
-  % DRAFT r23: lower end now the LLM-free-confirmed rule on the same proofs; the data cannot narrow the range.
-  and the data cannot narrow it.
-  The switch ratio goes from 0.71 against a shuffle to \resCoherenceWP{} at matched goal similarity and
-  \resCoherenceCal{} against a goal-only classifier. The same judge labelling one goal at a time gives no runs: for
-  Haiku, 0.85 [0.83, 0.88] whole against 0.99 [0.95, 1.03] and 1.02 [0.98, 1.06] one goal, on the same proofs;
-  StepFun's judge shows the same gap (Section~\ref{sec:switches}).
-  \item \textbf{RQ3.} In whole-proof labels, the coherence that survives a goal-only classifier sits on goal-tree
-  % DRAFT r23: print-order clause removed (true by construction); fully linked proofs added; "calibrated" removed.
-  edges, from a goal to the goals it produces (0.745 [0.700, 0.794] adjusted for the goal-only classifier; 0.794
-  [0.718, 0.880] in proofs whose every goal is linked); siblings and trace-adjacent steps that are not tree edges sit
-  at about 1. When Haiku labels one goal at a time, its tree edges show no runs either (0.94 and 0.97, intervals
-  including 1; Section~\ref{sec:tree}).
+  where the two judges agree, from 2.0\% (a labeller using no LLM must confirm the switch with the same codes) to
+  60.3\% (Haiku alone) under other rules. The switch ratio, the adjacent switch rate over a reference rate, goes
+  from 0.71 against a shuffle to \resCoherenceWP{} at matched goal similarity (0.92 to 0.95 with no order and label
+  errors at measured rates). The same judge labelling one goal at a time gives no runs: for Haiku, 0.85 [0.83, 0.88]
+  whole against 0.99 [0.95, 1.03] and 1.02 [0.98, 1.06] one goal, on the same proofs (Section~\ref{sec:switches}).
+  \item \textbf{RQ3.} In whole-proof labels, runs sit on goal-tree edges, from a goal to the goals it produces:
+  0.680, below a goal-preserving permutation (0.746) and the range label errors give with no order (0.816 to
+  1.015), and 0.745 [0.698, 0.795] adjusted for a classifier that reads one goal. When Haiku labels one goal at a
+  time, its tree edges show no runs (0.94 and 0.97, intervals including 1; Section~\ref{sec:tree}).
   \item \textbf{RQ4.} Six research formalizations give matched ratios like Mathlib's (0.83 to 0.93) but more of
   their proofs change area (48\% to 80\%; Section~\ref{sec:projects}).
   \item \textbf{RQ5.} Proofs cross areas by citing lemmas from other areas. Restricting retrieval to the goal's area
@@ -65,20 +66,20 @@ The answers, with 95\% intervals from a bootstrap over proofs:
 \end{itemize}
 % DRAFT r23: strongest claim narrowed: the data do not separate carrying forward from seeing context, and much of
 % the gap sits at closing steps (App. routine-tactics).
+% DRAFT r24: shortened for space (Section 8 lists what is not claimed).
 The strongest claim the evidence supports is that the apparent area coherence of a formal proof is mostly goal
-similarity and labeller context: whole-proof labels put a goal and the goals it produces in one area more often
-than one-goal labels do, much of the difference sits at closing steps, and the data cannot tell whether context
-reveals the area or the judge repeats it. We do not claim that proofs move
-between areas in an order that is a property of the mathematics, that agreeing judges are correct, or that area
-knowledge helps provers (Section~\ref{sec:discussion}).
+similarity and labeller context; the data cannot tell whether context reveals a goal's area or the judge repeats it
+(Section~\ref{sec:discussion}).
 
 \paragraph{Contributions.}
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
   \item A measurement framework for area structure in formal proofs: three quantities, the within-proof matched
-  ratio, and a chain of controls for goal similarity, label errors and labeller context.
+  % DRAFT r24: contribution item shortened for space.
+  ratio, and controls for goal similarity, label errors and labeller context.
   % DRAFT r23: the annotation and structural results merged into one item for space.
+  % DRAFT r24: judge count worded as in Section 3 (StepFun's judge in three contexts, Table three-ratios).
   \item Coherence measured with LLM labels depends on what the labeller reads (one judge in five reading contexts,
-  judges of three model families), and in whole-proof labels it lies along the goal tree.
+  the StepFun judge in three), and in whole-proof labels it lies along the goal tree.
   \item Downstream tests with bounded nulls for retrieval and proof search, and step-level MSC labels for
   \resNumProofs{} Mathlib proofs with the code to recompute every number.
 \end{itemize}

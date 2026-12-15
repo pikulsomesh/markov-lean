@@ -7,15 +7,21 @@
 % DRAFT r23: prevalence given as a range on one population (stricter rule added: switches the LLM-free
 % labeller also sees, results/robustness/judge_free_agree), with what the data cannot do; table pointer fixed
 % (Table prevalence is in App. area-chord, not App. two-judge-model).
-\paragraph{Diversity.} Most proofs stay in one area, and how many change area depends on the label rule. Under the
-consensus, \resSwitchJudgeHas\% [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] of the \resSwitchJudgeProofs{} proofs
-with two or more labelled steps change area at least once, and 10.7\% of labelled steps lie outside their proof's
-most common area. On the same proofs, six coarse area groups give 22.6\%, and counting only switches that a
-labeller using no language model also sees gives 7.0\% [6.5, 7.6]; on all \resNumProofs{} proofs each judge alone
-gives 54.3\% to 60.3\% and a latent-class model 55.5\% (Table~\ref{tab:prevalence} in Appendix~\ref{app:area-chord}; Appendices~\ref{app:two-judge-model}
-and~\ref{app:judge-free-agree}). Without step-level ground truth the data cannot narrow this range. One-goal labels switch in fewer proofs than whole-proof labels of the same
-judge (Haiku: 43.3\% with the statement, 39.6\% without, against 58.3\% whole, on the same 2{,}114 proofs), so
-prevalence is a property of the labels as much as of the proofs.
+% DRAFT r24: paragraph rewritten for space and for item order: each end of the range named by its rule
+% (2.0% no-LLM labeller with matching codes, results/robustness/judge_free_agree; 60.3% Haiku alone), subsets
+% 1.8% to 6.6% (Table prevalence), coarse groups and the latent-class model left to the appendix; one-goal contrast
+% on the 2,000 proofs without the expert's two-step proofs, and prevalence without the 170 long proofs
+% (results/reframe/population_hygiene/REPORT.md parts 1 and 3).
+\paragraph{Diversity.} Under the consensus, \resSwitchJudgeHas\% [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] of
+the \resSwitchJudgeProofs{} proofs with two or more labelled steps change area at least once (35.3\% without the
+170 proofs whose steps were subsampled), and 10.7\% of labelled steps lie outside their proof's most common area.
+The share depends on the label rule: from 2.0\% [1.6, 2.3] when a labeller using no LLM must see the switch with
+the same codes (7.0\% with any codes) to 60.3\% for Haiku alone on all \resNumProofs{} proofs, with 1.8\% to 6.6\%
+on stricter subsets (Table~\ref{tab:prevalence} in Appendix~\ref{app:area-chord};
+Appendix~\ref{app:judge-free-agree}). Without step-level ground truth the data cannot narrow this range. On the
+same 2{,}000 proofs, Haiku's one-goal labels switch in fewer proofs than its whole-proof labels (44.2\% with the
+statement, 40.7\% without, against 59.8\%; Appendix~\ref{app:population-checks}), so prevalence is a property of the
+labels as much as of the proofs.
 % DRAFT r23: detour defined; the comparison read the right way round (detours are rarer than in a shuffle).
 A switch is a \emph{detour} when the proof later returns to the area it left: 59.6\% [58.6, 60.6] of switches are,
 fewer than the 73.5\% of a shuffle of the proof's own areas (Section~\ref{sec:home}).
@@ -26,10 +32,16 @@ the shuffled rate. A goal-only classifier that reads one goal gives almost the s
 (Appendix~\ref{app:context-free}), so this ratio mostly measures that consecutive goals look alike. At matched goal
 similarity within the proof the ratio is \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi], and divided by
 the goal-only classifier's ratio on the same pairs \resCoherenceCal{} [\resCoherenceCalLo, \resCoherenceCalHi].
-Label errors at rates measured on our data, some repeated on neighbouring steps, give 0.745 to 1.011 with no order
-at all (the \emph{no-order range}; Appendix~\ref{app:error_persistence}), and relabelling 125 steps, 0.14\% of
-labelled steps, would bring \resCoherenceWP{} to 1 (Appendix~\ref{app:order_trims}). Matching therefore removes
-most of the apparent order, and what is left is within what errors can make.
+% DRAFT r24: central setting given as the reference and the 0.745 end separately, with the parameters that set it
+% (results/error_persistence/REPORT.md Part 3 and no_order_null.csv, Claude rows).
+With no order at all and errors at the rates measured on our data (9.7\% of labels wrong, an error continuing to the
+next step with probability 0.039, 4.6\% of labels taking the next step's label), labels give 0.923 to 0.946 (the
+\emph{central setting}; means over three goal-only labellers), 52\% to 75\% of the observed gap below 1. Rates drawn
+over their measured ranges give 0.786 to 0.981. The low end of the full \emph{no-order range}, 0.745 to 1.011,
+needs all three at their bounds at once: 18.5\% wrong, continuation 0.144, shift up to 20.2\%
+% DRAFT r24: closing clause shortened for space.
+(Appendix~\ref{app:error_persistence}). Matching thus removes most of the apparent order; the rest lies below the
+central setting but inside the drawn range.
 
 \begin{figure*}[t]
   \centering
@@ -41,53 +53,54 @@ most of the apparent order, and what is left is within what errors can make.
   against each proof's shuffle; within the proof at matched goal similarity ($\rho_{\mathrm{wp}}$); and divided by
   the $\rho_{\mathrm{wp}}$ of a classifier that reads one goal on the same pairs. Grey band (on the $\rho_{\mathrm{wp}}$ row,
   % DRAFT r23: the band is a range of rho_wp, so it is drawn on that row only.
-  the statistic it applies to): the range that label errors at measured rates give with no order. (B) $\rho_{\mathrm{wp}}$ of one judge reading the whole proof (circles) and the
+  % DRAFT r24: two bands (central setting and full range); panel B rows named by the context pair.
+  the statistic it applies to): what label errors give with no order, at the measured rates (dark, 0.923 to 0.946)
+  and over all error settings (light, 0.745 to 1.011). (B) $\rho_{\mathrm{wp}}$ of one judge reading the whole proof (A, circles) and the
   same judge labelling one goal per request with the statement (squares) or with the theorem's name and statement
   hidden (open triangles), and, for Haiku, with each goal's two neighbours (D, diamonds) or one goal with the
-  names of the lemmas its tactic cites (E, open squares), on the proofs both label sets share (number in
-  parentheses). (C) Classifier-adjusted
+  % DRAFT r24: rows say which context pair they compare.
+  names of the lemmas its tactic cites (E, open squares); each row compares A with one context on the proofs both
+  label sets share (number in parentheses). (C) Classifier-adjusted
   $\rho_{\mathrm{wp}}$ by relation in the goal tree: consensus labels (upper rows; edge, a goal and a goal it
   produces), and Haiku's tree edges in the five reading contexts on the 2{,}000 proofs that have all five (lower rows). Lines: 95\% bootstrap intervals over
   proofs.}
   \label{fig:progression}
 \end{figure*}
 
+% DRAFT r24: paragraph shortened for space. Kept: Haiku's contrasts; Sonnet's 445 proofs said to be the first 300
+% of the 2,000 plus the expert sample (Table data-flow); why noise matching differs between StepFun and the consensus
+% (App. noise_lag); Sonnet's shuffle difference beside Haiku's (Table shuffled-variants); 0.847 and 0.993 defined
+% (App. routine-tactics, sample B; Table claude-one-goal); contexts D and E (annotation_matrix/pairs.csv).
 \paragraph{Labeller context.} The largest remaining factor is what the labeller reads
-(Figure~\ref{fig:progression}B). Claude Haiku 5.5, labelling the same 2{,}114 proofs, gives $\rho_{\mathrm{wp}} =
-0.855$ [0.826, 0.880] reading whole proofs, 0.989 [0.950, 1.027] one goal at a time with the statement and 1.019
-[0.978, 1.063] with the statement hidden; whole over one goal is 0.864 [0.825, 0.908] and 0.838 [0.798, 0.882].
-% DRAFT r23: StepFun values left to Table three-ratios for space.
-StepFun shows the same gap (Table~\ref{tab:three-ratios}), and Sonnet, on 445 proofs, gives 0.923 whole against 0.973 and 1.054 one goal (whole over one goal 0.949 [0.861,
-1.053] and 0.876 [0.791, 0.970]). Two explanations predict this
-gap. Whole-proof context may let a judge see the area a goal belongs to, so that one-goal labels miss real order;
-or a judge that reads the whole proof may carry an area forward, so that whole-proof runs are made by the labeller.
-% DRAFT r23: the test-retest argument against noise replaced by the noise-matched analysis (App. noise_lag), the
-% shuffled-order control (Table shuffled-variants) and the routine/closing-step analysis (App. routine-tactics).
-One-goal labels are noisier, and independent noise pulls $\rho_{\mathrm{wp}}$ toward 1. Noise added to StepFun's
-whole-proof labels until they switch as often as its one-goal labels explains 45\% to 72\% of its gap, depending on
-the rate matched, and 0 to 1\% for the consensus (Appendix~\ref{app:noise_lag}). Shuffling the order in which the judge reads the steps moves Haiku
-($+0.090$ [0.011, 0.175]) but not the consensus or Sonnet (Table~\ref{tab:shuffled-variants}). Without closing
-steps, the consensus over StepFun's one-goal labels is 0.963 [0.872, 1.065] instead of 0.847
-(Appendix~\ref{app:routine-tactics}). The instruction to give bookkeeping goals the area of
-the surrounding argument does not explain it either: without it, Haiku's whole-proof ratio is unchanged (ratio
-0.993 [0.961, 1.028]).
-% DRAFT (Dec 15): contexts D and E, results/reframe/annotation_matrix/pairs.csv, Haiku on the 2,000 proofs with all five.
-Contexts D and E locate the gap. On the 2{,}000 proofs with all five contexts, Haiku gives 0.854 [0.827,
-0.882] whole, 0.941 [0.913, 0.972] with each goal's two neighbours (D) and 1.000 [0.962, 1.040] with one goal and
-its cited lemma names (E), against 1.019 for one goal alone. Nearby goals produce about half of the whole-proof
-runs (D sits 0.078 [0.024, 0.130] below C) and lemma names none. Both explanations still fit: a neighbouring goal
-can show the area a goal belongs to, or invite the judge to repeat it.
+(Figure~\ref{fig:progression}B). Claude Haiku 5.5, on the same 2{,}114 proofs, gives $\rho_{\mathrm{wp}} = 0.855$
+[0.826, 0.880] reading whole proofs, 0.989 [0.950, 1.027] one goal at a time with the statement and 1.019 [0.978,
+1.063] without; whole over one goal is 0.864 [0.825, 0.908] and 0.838 [0.798, 0.882]. StepFun shows the same gap
+(Table~\ref{tab:three-ratios}), and Sonnet, on 445 proofs (the first 300 of the 2{,}000 and the expert sample's),
+gives 0.923 whole against 0.973 and 1.054 (ratios 0.949 [0.861, 1.053] and 0.876 [0.791, 0.970]). Whole-proof
+context may let a judge see a goal's area, or let it carry an area forward. One-goal labels are noisier, which
+pulls $\rho_{\mathrm{wp}}$ toward 1, but noise added to StepFun's whole-proof labels until they switch as often as
+its one-goal labels explains only 45\% to 72\% of its gap, and 0 to 1\% for the consensus, which already switches
+as often as one-goal labels at adjacent pairs (11.6\% against 11.7\%) and more at far pairs, so matching adds almost
+no noise (Appendix~\ref{app:noise_lag}). Shuffling the order in which the judge reads the steps moves Haiku
+($+0.090$ [0.011, 0.175]) but not Sonnet ($+0.000$ [$-0.061$, 0.065]) or the consensus
+(Table~\ref{tab:shuffled-variants}). The consensus $\rho_{\mathrm{wp}}$ over StepFun's one-goal
+$\rho_{\mathrm{wp}}$ on the same steps is 0.847 [0.787, 0.912], and 0.963 [0.872, 1.065] without \emph{closing
+steps}, whose tactic leaves fewer goals than it found (Appendix~\ref{app:routine-tactics}). Dropping the prompt's
+instruction to give bookkeeping goals the surrounding area leaves Haiku's whole-proof $\rho_{\mathrm{wp}}$ unchanged
+(with over without, 0.993 [0.961, 1.028], 2{,}000 proofs). On those 2{,}000 proofs Haiku gives 0.941 [0.913, 0.972]
+with each goal's two neighbours (D) and 1.000 [0.962, 1.040] with one goal and its cited lemma names (E), against
+0.854 whole and 1.019 one goal: nearby goals produce about half of the whole-proof runs (D is 0.078 [0.024, 0.130]
+below C) and lemma names none. A neighbouring goal can show a goal's area or invite the judge to repeat it; these
+data do not separate the two.
 
+% DRAFT r24: paragraph shortened for space (the next-area tool sentence left to its appendices).
 \paragraph{Order in the sequence of areas.}
 \label{sec:home}
-Beyond adjacent steps, proofs keep their mix of areas. A first-order area chain pooled over proofs predicts that
-56\% of steps share the area of the step six labelled steps earlier; the observed share is 82\%, and a shuffle of
-each proof's own areas gives 83\%, within 0.022 of the observed curve from lag 2 on
-(Figure~\ref{fig:area-moves} in Appendix~\ref{app:dynamics}). The slow decay is each proof's mix, not its order. A
-hidden semi-Markov model that gives each proof a home area predicts held-out next areas no better than chains that
-learn each proof's own areas (Appendix~\ref{app:home-nulls}).
-% DRAFT r23: the next-area tool sentence cut for space (Appendices suggest and next-area-heldout keep it).
-A next-area tool built on this model is in Appendices~\ref{sec:suggest} and~\ref{app:next-area-heldout}.
+Beyond adjacent steps, proofs keep their mix of areas: 82\% of steps share the area of the step six labelled steps
+earlier, against 56\% under a first-order area chain pooled over proofs and 83\% under a shuffle of each proof's own
+areas (Figure~\ref{fig:area-moves} in Appendix~\ref{app:dynamics}). The slow decay is each proof's mix, not its
+order: a hidden semi-Markov model that gives each proof a home area predicts held-out next areas no better than
+chains that learn each proof's own areas (Appendix~\ref{app:home-nulls}).
 
 \begin{table}[t]
   \caption{Each control moves the ratio toward 1. Ratio: adjacent switch rate over a reference; 95\% bootstrap
@@ -104,7 +117,9 @@ A next-area tool built on this model is in Appendices~\ref{sec:suggest} and~\ref
     \quad over goal-only classifier & \resCoherenceCal{} [\resCoherenceCalLo, \resCoherenceCalHi] & 6{,}578 \\
 % DRAFT r23: LLM-free said plainly in the row label.
     \quad where no-LLM labels agree & 1.02 [0.94, 1.11] & 5{,}567 \\
-    No order, label errors & 0.745--1.011 & 6{,}578 \\
+% DRAFT r24: central setting as the reference row; the full range kept beside it.
+    No order, errors at measured rates & 0.923--0.946 & 6{,}578 \\
+    \quad all error settings & 0.745--1.011 & 6{,}578 \\
     \midrule
     Haiku, whole proof & 0.855 [0.826, 0.880] & 2{,}114 \\
     Haiku, one goal & 0.989 [0.950, 1.027] & 2{,}114 \\

@@ -8,16 +8,24 @@
 % results/reframe/retrieval; prover bound results/robustness/prover_bounds.
 % DRAFT r23: prevalence range by label rule (7.0% LLM-free-confirmed to 60.3% Haiku alone, same sources as
 % Section 4); "calibrated" and the print-order clause removed.
-A Lean proof is a tree of goals, and each goal can be about a different area of mathematics. On
-\resNumProofs{} proofs from Mathlib, Lean's mathematics library, we measure three things separately: diversity
-(does a proof involve several areas), coherence (do neighbouring goals share an area more often than equally
-similar goals further apart) and transitions (where in the proof a goal's area changes). Under two judges built on large language models (LLMs) that
-read whole proofs, \resSwitchJudgeHas\% of proofs change area at least once where they agree, and 7\% to 60\%
-under other label rules. Coherence shrinks as each source of
-apparent order is removed: the switch ratio goes from 0.71 against a shuffle to \resCoherenceWP{} at matched goal
-similarity, and to about 1 when the same judges label one goal at a time (Claude Haiku 5.5: 0.85 whole against
-0.99 to 1.02 one goal, on the same 2{,}114 proofs; StepFun's Step 5 preview shows the same gap). In whole-proof
-labels the remaining runs sit on the edges from a goal to the goals it produces (ratio 0.75 after adjusting for a
-classifier that reads one goal), but they too vanish when Haiku labels one goal at a time (0.94 to 0.97). Shown
-each goal with its two neighbours, Haiku restores about half of the whole-proof runs on the trace. Area
-priors give small or no gains in lemma retrieval and proof search.
+% DRAFT r24: abstract rewritten so every term is defined or dropped (Lean, goal, area, LLM, judge, switch ratio,
+% area prior); prevalence range named by its rule at each end (2.0% no-LLM labeller with matching codes,
+% results/robustness/judge_free_agree; 60.3% Haiku alone); trace ratio set against the central no-order setting
+% (results/error_persistence/no_order_null.csv); tree edges against the permutation null (0.746,
+% results/reframe/tree_edges) and the tree no-order range (0.816 to 1.015, results/reframe/tree_no_order).
+In the Lean proof assistant, a proof is a tree of goals, the propositions still to be proved, and each goal can be
+about a different area, its top-level class in the Mathematics Subject Classification. On \resNumProofs{} proofs
+from Mathlib, Lean's mathematics library, we measure three things separately: diversity (does a proof involve
+several areas), coherence (do neighbouring goals share an area more often than equally similar goals further apart)
+and transitions (where in the proof a goal's area changes). Where two large language model (LLM) judges, models
+that read whole proofs, agree, \resSwitchJudgeHas\% of proofs change area at least once; other label rules give
+2\% (switches that a labeller using no LLM confirms with the same area) to 60\% (one judge alone). Coherence
+shrinks as each source of apparent order is removed: the ratio of adjacent to reference switch rates goes from 0.71
+against a shuffle to \resCoherenceWP{} at matched goal similarity, against 0.92 to 0.95 from label errors at
+measured rates with no order, and to about 1 when the same judges label one goal at a time (Claude Haiku 5.5: 0.85
+whole against 0.99 to 1.02 one goal, on the same 2{,}114 proofs; StepFun's Step 5 preview shows the same gap). In
+whole-proof labels the remaining runs sit on the edges from a goal to the goals it produces: their ratio, 0.68, is
+below both a permutation of labels among goals at the same tree depth (0.75) and label errors with no order (0.82
+to 1.02). Adjusted for a classifier that reads one goal, it is 0.75 in whole-proof labels and 0.94 to 0.97 when
+Haiku labels one goal at a time. Shown each goal with its two neighbours, Haiku restores about half of the
+whole-proof runs on the trace. Area information gives small or no gains in lemma retrieval and proof search.

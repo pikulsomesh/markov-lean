@@ -31,6 +31,9 @@ CONFOUND = Path("results/review3/confound/summary.json")
 TREE = Path("results/reframe/tree_edges/edge_types.csv")
 TREE_CTX = Path("results/reframe/tree_edges_contexts_de/summary.csv")
 ENVELOPE = (0.745, 1.011)   # no-order envelope of the consensus rho_wp: results/error_persistence/REPORT.md, Part 3
+# r24: the central setting (measured point rates) drawn darker inside the full range: means of the three goal-only
+# labellers, results/error_persistence/no_order_null.csv (claude, central: 0.923, 0.935, 0.946)
+ENVELOPE_CENTRAL = (0.923, 0.946)
 ENVELOPE_ROW = 1             # the row of panel A that the envelope applies to (consensus_steps: the rho_wp row)
 
 
@@ -86,7 +89,7 @@ def context_contrasts(am: Path = AM) -> list[dict]:
 
 
 TREE_ROWS = [("A+B", "Tree edge"), ("A", "Edge, continuation"), ("B", "Edge, split"),
-             ("C", "Siblings"), ("D", "Same branch"), ("E", "Other branch"),
+             ("C", "Siblings"), ("D", "Same branch, 2-10 edges"), ("E", "Other branch, 3-10"),
              ("F", "Trace pair, no edge")]
 
 
@@ -135,6 +138,8 @@ def draw(A: list[dict], B: list[dict], C: list[dict]):
         # the no-order range is a range of rho_wp, so the band spans only the rho_wp row
         y_wp = ys[ENVELOPE_ROW]
         ax.fill_betweenx([y_wp - 0.42, y_wp + 0.42], *ENVELOPE, color=style.COLORS["gray_bg"], lw=0, zorder=0)
+        ax.fill_betweenx([y_wp - 0.42, y_wp + 0.42], *ENVELOPE_CENTRAL, color=style.COLORS["gray_light"], lw=0,
+                         zorder=0)
         for y, r in zip(ys, A):
             ax.errorbar(r["value"], y, xerr=[[r["value"] - r["ci"][0]], [r["ci"][1] - r["value"]]], fmt="o",
                         color=red, ms=5, capsize=0, lw=1.2)
@@ -155,7 +160,8 @@ def draw(A: list[dict], B: list[dict], C: list[dict]):
                         xerr=[[r["one_goal"] - r["one_goal_ci"][0]], [r["one_goal_ci"][1] - r["one_goal"]]],
                         fmt=mk, color=col, mfc=col if filled else "white", ms=5 if mk != "D" else 4.5, capsize=0,
                         lw=1.2, zorder=3)
-        ax.set_yticks(ys, [f"{r['judge']} ({r['proofs']:,})" for r in B])
+        # r24: rows named by the context pair they compare, so no two rows share a label
+        ax.set_yticks(ys, [f"{r['judge']}, A vs {r['context']} ({r['proofs']:,})" for r in B])
         ax.set_ylim(-0.6, len(B) - 0.4)
         names = {"A": "A, whole proof", "B": "B, one goal", "C": "C, one goal, statement hidden",
                  "D": "D, goal and its two neighbours", "E": "E, one goal and cited lemmas"}
@@ -194,7 +200,8 @@ def build(out: Path) -> dict:
     fig = draw(A, B, C)
     style.save(fig, out)
     style.check(fig, out.parent / "preview" / out.name)
-    vals = {"consensus": A, "context": B, "tree": C, "envelope": ENVELOPE, "font": style.font_in_use()}
+    vals = {"consensus": A, "context": B, "tree": C, "envelope": ENVELOPE, "envelope_central": ENVELOPE_CENTRAL,
+            "font": style.font_in_use()}
     out.with_suffix(".json").write_text(json.dumps(vals, indent=1, default=list))
     return vals
 

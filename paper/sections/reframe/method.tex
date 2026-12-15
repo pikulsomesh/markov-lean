@@ -24,8 +24,10 @@ where they disagree are left unlabelled. They agree at Cohen's $\kappa = \resJud
 chance; 0 is chance, 1 perfect). We check each judge on a \emph{gold set} of \resGoldStrict{} problems from
 miniF2F, PutnamBench and ProofNet whose metadata names one MSC class
 \citep{zheng2022minif2f,tsoukalas2024putnambench,azerbayev2023proofnet}; it checks statements, not steps inside a
-library proof. Judges of three other families, Nemotron 3.5 Super, GLM 5.3 Flash and StepFun's Step 5 preview (the
-\emph{StepFun judge}), label subsets (Appendix~\ref{app:third-judge}).
+library proof.
+% DRAFT r24: judges counted by developer, as in Section 3 (seven judges, six developers).
+Judges from five other developers label the gold problems; three of them, Nemotron 3.5 Super, GLM 5.3 Flash and
+StepFun's Step 5 preview (the \emph{StepFun judge}), also label Mathlib subsets (Appendix~\ref{app:third-judge}).
 
 What a labeller reads is a variable we control. We use six \emph{reading contexts}:
 \begin{description}[leftmargin=0pt,itemsep=0pt,topsep=2pt,parsep=0pt,font=\normalfont\itshape]
@@ -45,8 +47,9 @@ separate nearby goals and lemma names from the rest of the proof.
 Let $y_{p,1},\dots,y_{p,L_p}$ be the areas of the labelled steps of proof $p$ in order and $n_{p,a}$ the number in
 area $a$. A move is a pair of consecutive labelled steps; a switch is a move between two areas.
 
-\emph{Diversity} is the \emph{prevalence}, the share of proofs with at least one switch, and the share of steps
-outside a proof's most common area.
+% DRAFT r24: diversity definition shortened for space.
+\emph{Diversity} is the \emph{prevalence}, the share of proofs with a switch, and the share of steps off a proof's
+most common area.
 
 \emph{Coherence.} The switch rate of $p$ and its expectation when the proof's own labels are shuffled are
 \begin{align}

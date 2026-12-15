@@ -3,43 +3,39 @@
 \section{What the evidence supports}
 \label{sec:discussion}
 
-% DRAFT r23: prevalence as a range by label rule; "for every judge" narrowed to the contrasts whose intervals
-% exclude 1 (Sonnet and StepFun with the statement shown include 1); tree claim without the order-invariance.
-\paragraph{What we claim.} Lean proofs in Mathlib move between areas of mathematics, and research formalizations
-move more: 7\% to 60\% of Mathlib proofs of 8 or more tactics change area, depending on the label rule, against
-two thirds or more in human-written research projects. A proof keeps a dominant area and leaves it mostly on short
-detours. Whole-proof labels put adjacent steps in one area more often than one-goal labels with the statement
-hidden, for all three judges compared on the same proofs; with the statement shown, only Haiku's contrast
-excludes 1. In whole-proof labels these runs sit on the edges of the goal tree, between a step and the steps that
-work on the goals it produces; the same judge reading one goal at a time puts no runs there.
+% DRAFT r24: both paragraphs shortened for space; each end of the prevalence range named by its rule and the
+% lowest subset share acknowledged; the no-order statement split into the central setting and the measured ranges.
+\paragraph{What we claim.} Lean proofs in Mathlib move between areas of mathematics: 2\% (switches a labeller using
+no LLM confirms with the same code) to 60\% (one judge alone) of proofs of 8 or more tactics change area, 1.8\% on
+the strictest subset, and two thirds or more in human-written research projects. A proof keeps a dominant area and
+leaves it mostly on short detours. Whole-proof labels put adjacent steps in one area more often than one-goal labels
+with the statement hidden, for all three judges compared on the same proofs (with the statement shown, only Haiku's
+contrast excludes 1), and these runs sit on goal-tree edges; the same judge reading one goal at a time puts none
+there.
 
 \paragraph{What we do not claim.} We do not claim that proofs are coherent in area beyond what whole-proof labels
-show: labels made one goal at a time have no runs, on the trace or on the tree, and label errors alone span the
-observed trace ratio. Nor can these labels settle whether context reveals a goal's area or a judge carries it
-forward: both fit what neighbouring goals and lemma names do.
-% DRAFT r23: prover sentence shortened for space (Section 6 gives the bounds).
-Nor do we claim that area labels help provers (Section~\ref{sec:premises}). The judges' labels of switches remain the least
-reliable part of the data (Section~\ref{sec:reliability}).
+show: one-goal labels have no runs, and label errors over their measured ranges span the observed trace ratio
+(0.92 to 0.95 at the measured rates). Nor do we claim that context reveals rather than repeats a goal's area, that
+area labels help provers (Section~\ref{sec:premises}), or that the judges' switch labels, the least reliable part of
+the data (Section~\ref{sec:reliability}), are correct.
 
+% DRAFT r24: limitations shortened for space; the one-goal sample's stratification and its reweighted contrast
+% added (results/reframe/population_hygiene/REPORT.md part 2).
 \paragraph{Limitations.} Switch rates per move reflect Mathlib's proof style as much as the mathematics, and MSC
 classes mix subject with idiom: analysis written through filters can read as topology. The whole-proof judges see
-the theorem's name, which can encode its area, and the tactic text, which names cited lemmas; their prompt gives
-bookkeeping goals the area of the surrounding argument (Appendix~\ref{app:judge-prompt}), which can create runs, and
-they may have seen Mathlib and the benchmarks in training. Independent errors in one-goal labels pull
-$\rho_{\mathrm{wp}}$ toward 1 and can hide a small order effect.
-% DRAFT r23: the goal-truncation sentence cut for space (Appendix A states the 1,500-character cut).
-The classifier's own label errors pull its ratio toward 1 (Proposition~\ref{prop:noise}), so the
-classifier-adjusted values can under-correct. One expert labelled 301 steps, and no second human rater checked them.
-One-goal contrasts rest on Haiku (2{,}114 proofs; D and E on 2{,}000), Sonnet (445) and StepFun
-(982); the one-goal tree analysis uses Haiku alone. The matched ratio uses only pairs that have equally similar far pairs in the same
-proof: 44.5\% of the 83{,}269 adjacent pairs enter it, and the excluded pairs switch less often (0.093 against
-0.129), so the ratio describes the more varied parts of proofs. Goal trees are recovered from the goals before and
-after each tactic; steps that no rule links to a parent form no tree edge and hang under the previous trace step
-% DRAFT r23: unlinked-step rule matches the code and Appendix goal_tree.
-only for distances and orders (Appendix~\ref{app:goal_tree}).
+the theorem's name and the tactic text, which names cited lemmas; their prompt gives bookkeeping goals the area of
+the surrounding argument (Appendix~\ref{app:judge-prompt}), and they may have seen Mathlib in training. Independent
+errors pull one-goal $\rho_{\mathrm{wp}}$ toward 1 and can hide a small order effect, and the classifier's own
+errors (Proposition~\ref{prop:noise}) can make classifier-adjusted values under-correct. One expert labelled 301
+steps, with no second human rater.
+% DRAFT r24: the sample's design stated as the group table shows it (33 of 41 proof-label groups give one proof;
+% results/reframe/population_hygiene/REPORT.md part 2), replacing "rare areas are over-represented".
+The 2{,}000-proof one-goal sample is not proportional to proof area (33 of 41 areas give one proof); reweighted to all proofs (effective size 78), Haiku's whole over one-goal
+ratio is 0.70 [0.55, 0.84] with the statement and 0.75 [0.68, 0.83] without (Appendix~\ref{app:population-checks}).
+The matched ratio covers 44.5\% of adjacent pairs, which switch more than the rest (0.129 against 0.093). Steps
+that no rule links to a parent goal form no tree edge (Appendix~\ref{app:goal_tree}).
 
-\paragraph{Conclusion.} Asking whether Lean proofs move between areas separates into three questions with different
-answers. Diversity is real and larger outside Mathlib. Coherence, along the trace and along the goal tree, depends
-on what the labeller reads: judges given the whole proof follow the goal tree, and Haiku given one goal does not.
-% DRAFT r23: conclusion narrowed to the judge the one-goal tree analysis used.
-Studies that label proof steps with language models should therefore report the labeller's context with the result.
+% DRAFT r24: conclusion shortened for space.
+\paragraph{Conclusion.} Diversity is real and larger outside Mathlib; coherence, along the trace and along the goal
+tree, depends on what the labeller reads: judges given the whole proof follow the goal tree, and Haiku given one
+goal does not. Studies that label proof steps with language models should report the labeller's context.

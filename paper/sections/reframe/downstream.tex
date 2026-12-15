@@ -23,7 +23,8 @@
     \multicolumn{2}{@{}l}{\emph{Share of proofs that change area}} \\
     \quad Mathlib & 36.3\% [35.2, 37.4] \\
     \quad Human-written projects (4) & 67\% to 80\% \\
-    \quad AI-written projects (2) & 48\% to 55\% \\
+% DRAFT r24: the two AI-written cases are one repository revision (configs/cases/navier_stokes.yaml, euler.yaml).
+    \quad AI-written, one repository (2 parts) & 48\% to 55\% \\
     \quad $\rho_{\mathrm{wp}}$, all six projects & 0.83 to 0.93 \\
     \multicolumn{2}{@{}l}{\emph{Retrieval, recall@10}} \\
     \quad No area information & 28.6\% [27.6, 29.5] \\
@@ -31,7 +32,8 @@
     \quad Filter, then fill from the rest & $-4.2$ [$-4.8$, $-3.5$] \\
     \quad Bonus for the step's area & $+0.2$ [$-0.1$, $+0.5$] \\
     \quad \quad on steps before a switch & $+1.5$ [$+0.4$, $+2.7$] \\
-    \quad Bonus for other areas & $-3.3$ [$-3.7$, $-3.0$] \\
+% DRAFT r24: row says which areas get the bonus (results/reframe/retrieval/REPORT.md, boost_cross).
+    \quad Bonus for areas other than the step's & $-3.3$ [$-3.7$, $-3.0$] \\
     \multicolumn{2}{@{}l}{\emph{Provers, share of problems changed}} \\
     \quad miniF2F, 212 problems & at most 2.6\% to 3.4\% \\
     \quad research lemmas, 402 & at most 1.4\% \\
@@ -51,6 +53,11 @@ project). More of their proofs change area (Table~\ref{tab:downstream}): 67\% to
 Mathlib's no-order range, and the pooled value moves between 0.855 and 0.889 when any one project is left out
 (Figure~\ref{fig:projects-like} in Appendix~\ref{app:projects-like}). Projects differ in how often their proofs move,
 not in how their labels cluster.
+% DRAFT r24: what was checked in the open-problem repositories (results/reframe/sorry_scan/REPORT.md); their Lean
+% sources are not in this repository, only the traced steps.
+For the Navier--Stokes, Euler and Riemann hypothesis repositories, which describe their main results as free of
+\texttt{sorry}, we checked only that no traced tactic contains the literal word \texttt{sorry}; we did not check
+their sources, axioms or main theorems (Appendix~\ref{app:projects-like}).
 
 \paragraph{Cited lemmas mix areas.}
 \label{sec:premises}
@@ -61,21 +68,16 @@ could put them near 1 (Appendix~\ref{app:context-free}). Limiting retrieval to l
 exclude a cited lemma on 33.1\% [31.9, 34.4] of the steps that cite a lemma placed exactly in a Mathlib folder
 (Appendix~\ref{app:lemma-kinds}).
 
+% DRAFT r24: retrieval and prover paragraphs shortened for space; values left to Table 3 and the appendices.
 \paragraph{Retrieval.} BM25, a bag-of-words ranking of the 61{,}540 Mathlib lemmas by the goal's text, with a prior
 on how often each lemma is cited, finds 28.6\% of cited lemmas among its top ten (recall@10) on 15{,}322 steps.
-Filtering to the step's area lowers recall@10 by 4.6 [4.0, 5.4] points, and by 3.9 to 5.0 points for three other
-retrievers; a filter that fills the remaining places from the unfiltered ranking still costs 4.2 [3.5, 4.8]. A soft
-bonus for the step's area changes recall@10 by $+0.2$ [$-0.1$, 0.5] points over all steps and by $+1.5$ [0.4, 2.7]
-on steps just before a switch; the same bonus for an area drawn at random from the step's own proof gives 0.5 [0.4,
-% DRAFT r23: the other-area bonus left to Table downstream for space.
-0.6] points less, and 2.6 [1.6, 3.7] less before a switch (Appendix~\ref{app:retrieval}). The step's area comes from judges that read the tactic text, which can
-% DRAFT r23: leakage and oracle grouping stated in the main text (App. retrieval gives the detail).
-name the cited lemma, and steps before a switch are found with the next step's label, so these gains are upper
-bounds. Area information helps only around transitions, and only as a soft signal.
+Filtering to the step's area costs 4.6 [4.0, 5.4] points, and 3.9 to 5.0 for three other retrievers; a soft bonus
+for the step's area gains $+1.5$ [0.4, 2.7] only on steps just before a switch, 2.6 [1.6, 3.7] more than a bonus for
+a random area of the proof (Table~\ref{tab:downstream}; Appendix~\ref{app:retrieval}). The step's area comes from
+judges that read the tactic text, which can name the cited lemma, and steps before a switch are found with the next
+step's label, so these gains are upper bounds.
 
-\paragraph{Provers.} Area priors in best-first search (a 4-bit DeepSeek-Prover-V1.5-RL, one seed) changed at most 2
-of the 212 miniF2F problems whose statements Lean accepts, and, with Claude Haiku 5.5 proposing tactics, at most 1 of
-402 lemmas from research projects where the order of expansion could matter. The exact 95\% upper bounds on the
-share of problems changed are 3.4\% for a prior from a label-free model of area jumps and 2.6\% (miniF2F) and 1.4\%
-(lemmas) for a prior from a goal-text classifier (Appendix~\ref{sec:search}). These bound one prior weight, one
-quantized prover and BM25 on traced Mathlib theorems.
+\paragraph{Provers.} Area priors, which reweight candidate tactics in best-first search by the area of the goal each
+leads to, changed at most 2 of 212 miniF2F problems (a 4-bit DeepSeek-Prover-V1.5-RL, one seed) and, with Claude Haiku 5.5
+proposing tactics, at most 1 of 402 research lemmas; the exact 95\% upper bounds on the share changed are 2.6\% to
+3.4\% and 1.4\% (Appendix~\ref{sec:search}), for one prior weight and one quantized prover.
