@@ -7,9 +7,10 @@
 \begin{table}[t]
   \centering
   % DRAFT r24: caption gives gold accuracy before the 13-label correction and the vote's 158 problems.
+  % DRAFT mixed: the 13 problems described as leaving the strict set, as App. gold-by-source says.
   \caption{Reliability checks on the area labels. Accuracy against gold areas is a check on statements; the other
-  rows are on proof steps. 95\% bootstrap intervals (exact for the expert's rows). Gold accuracy is after correcting
-  13 labels (88.8\% and 87.5\% on the 546 before). Vote: the 158 problems all seven judges labelled. Repeat:
+  rows are on proof steps. 95\% bootstrap intervals (exact for the expert's rows). Gold accuracy is on 533 problems, after
+  13 that both judges got wrong moved to a family label (88.8\% and 87.5\% on all 546). Vote: the 158 problems all seven judges labelled. Repeat:
   statement shown; hidden.}
   \label{tab:reliability}
   \small
@@ -42,10 +43,12 @@
 
 % DRAFT r24: paragraph shortened for space (values left to Table 1); accuracy before the 13-label correction and on
 % the name-free PutnamBench subset added (App. gold-by-source); judges counted by developer; 158 against 171 explained.
+% DRAFT mixed: the 13 relabelled problems described as leaving the strict set (App. gold-by-source).
 \paragraph{Accuracy against fixed answers.} On the strict gold set, statements whose area is fixed by their source,
 Haiku and Sonnet reach \resGoldAccHaiku\% [\resGoldAccHaikuLo, \resGoldAccHaikuHi] and \resGoldAccSonnet\%
 [\resGoldAccSonnetLo, \resGoldAccSonnetHi] exact accuracy (\resGoldMajority\% for always naming the most common
-area); 88.8\% and 87.5\% on the 546 problems before 13 mislabelled exercises were corrected; and 90\% [83, 94] and
+area); 88.8\% and 87.5\% on all 546 problems, 13 of which, mislabelled and wrong for both judges, left the
+strict set for a family label; and 90\% [83, 94] and
 87\% [80, 92] on the 128 PutnamBench statements, whose names carry no area (Appendix~\ref{app:gold-by-source}).
 Seven judges from six developers, voting, reach 89.6\% [84.5, 94.0] on the 158 problems all of them labelled (a
 Mistral Large 4 judge stopped after 158 of 171 and saved no Mathlib labels, so it enters only this vote). Their
@@ -54,13 +57,15 @@ Appendix~\ref{app:third-judge}).
 
 % DRAFT blind: two expert passes, statement shown and goal alone (App. expert; results/calibration/expert,
 % results/robustness/ppi_exact, results/reframe/blind_check). Labelling time left out.
-\paragraph{Agreement with an expert.} One author, acting as the expert, labelled steps from adjacent
+% DRAFT mixed: the first pass's far pairs named, so the step count adds up (App. expert); the goal-only rate read
+% against its interval, which includes the judges' rate, and the unsure-free subset said to be the expert's choice.
+\paragraph{Agreement with an expert.} One author, acting as the expert, labelled steps from
 consensus-labelled pairs, judge switches over-sampled, with no judge label shown. Given goal, tactic and statement
-(301 steps), the expert mostly labelled the theorem's area and split 6 of 23 judge switches. Given the goal alone (200
+(301 steps from adjacent and far pairs), the expert mostly labelled the theorem's area and split 6 of 23 judge switches. Given the goal alone (200
 steps from 50 switches and 50 stays), the expert agrees with the consensus on 80\% [71, 87] of steps at stays and
-37\% [28, 47] at switch ends; the population-weighted switch rate is 0.051 [0.011, 0.131] (exact) against the
-judges' 0.109 (0.004 [0.000, 0.090] on the 61 pairs with no unsure step): the rate moves with who labels and what
-they read (Appendix~\ref{app:expert}).
+37\% [28, 47] at switch ends; the population-weighted adjacent switch rate is 0.051, exact 95\% interval [0.011,
+0.131], which includes the judges' 0.109 (0.004 [0.000, 0.090] on the 61 pairs with no step marked unsure, a subset
+the expert chose; Appendix~\ref{app:expert-blind}).
 
 % DRAFT r24: stability and goal-text paragraphs merged and shortened for space (values in Table 1).
 \paragraph{Stability and goal text.} Haiku repeats its one-goal labels on 95.5\% and 95.9\% of steps, and two

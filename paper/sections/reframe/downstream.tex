@@ -11,8 +11,11 @@
   \caption{Outside Mathlib and downstream. Research projects: areas both
   % DRAFT r23: consensus spelled out in the caption.
   Claude judges give, proofs of 8 or more tactics.
-  Retrieval: recall@10 of BM25 with a popularity prior on 15{,}322 steps, and paired changes in points. Provers:
-  exact 95\% upper bounds on the share of problems an area prior changes.}
+  % DRAFT mixed: BM25 and recall@10 explained where first used; the prover bound named as the upper end of a
+  % two-sided exact interval (App. search).
+  Retrieval: recall@10 (share of cited lemmas in the top ten) of BM25, a bag-of-words ranking, with a popularity
+  prior on 15{,}322 steps, and paired changes in points. Provers: upper ends of exact 95\% intervals for the share
+  of problems an area prior changes.}
   \label{tab:downstream}
   \small
   \setlength{\tabcolsep}{3pt}
@@ -35,7 +38,8 @@
 % DRAFT r24: row says which areas get the bonus (results/reframe/retrieval/REPORT.md, boost_cross).
     \quad Bonus for areas other than the step's & $-3.3$ [$-3.7$, $-3.0$] \\
     \multicolumn{2}{@{}l}{\emph{Provers, share of problems changed}} \\
-    \quad miniF2F, 212 problems & at most 2.6\% to 3.4\% \\
+% DRAFT mixed: 212 of the 244 miniF2F problems are those whose statements Lean accepts (App. search).
+    \quad miniF2F, 212 of 244 problems & at most 2.6\% to 3.4\% \\
     \quad research lemmas, 402 & at most 1.4\% \\
     \bottomrule
   \end{tabular}
@@ -55,8 +59,9 @@ Mathlib's no-order range, and the pooled value moves between 0.855 and 0.889 whe
 not in how their labels cluster.
 % DRAFT r24: what was checked in the open-problem repositories (results/reframe/sorry_scan/REPORT.md); their Lean
 % sources are not in this repository, only the traced steps.
+% DRAFT mixed: sorry explained at first use.
 For the Navier--Stokes, Euler and Riemann hypothesis repositories, which describe their main results as free of
-\texttt{sorry}, we checked only that no traced tactic contains the literal word \texttt{sorry}; we did not check
+\texttt{sorry} (Lean's placeholder for a missing proof), we checked only that no traced tactic contains the literal word \texttt{sorry}; we did not check
 their sources, axioms or main theorems (Appendix~\ref{app:projects-like}).
 
 \paragraph{Cited lemmas mix areas.}
@@ -77,7 +82,9 @@ a random area of the proof (Table~\ref{tab:downstream}; Appendix~\ref{app:retrie
 judges that read the tactic text, which can name the cited lemma, and steps before a switch are found with the next
 step's label, so these gains are upper bounds.
 
+% DRAFT mixed: the 212 problems named as those whose statements Lean accepts; the bound called the upper end of an
+% exact two-sided interval (App. search).
 \paragraph{Provers.} Area priors, which reweight candidate tactics in best-first search by the area of the goal each
-leads to, changed at most 2 of 212 miniF2F problems (a 4-bit DeepSeek-Prover-V1.5-RL, one seed) and, with Claude Haiku 5.5
-proposing tactics, at most 1 of 402 research lemmas; the exact 95\% upper bounds on the share changed are 2.6\% to
-3.4\% and 1.4\% (Appendix~\ref{sec:search}), for one prior weight and one quantized prover.
+leads to, changed at most 2 of the 212 miniF2F problems whose statements Lean accepts (a 4-bit DeepSeek-Prover-V1.5-RL, one seed) and, with Claude Haiku 5.5
+proposing tactics, at most 1 of 402 research lemmas; the upper ends of exact 95\% intervals for the share changed
+are 2.6\% to 3.4\% and 1.4\% (Appendix~\ref{sec:search}), for one prior weight and one quantized prover.

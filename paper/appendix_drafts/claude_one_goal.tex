@@ -106,7 +106,9 @@ whole-proof labels. Each run covers one draw of proofs and one prompt; the inter
 run hold the expert sample's steps, at most two one-goal labels each. Table~\ref{tab:population-checks} gives the share
 of proofs that change area on both populations, with all three label sets read on the steps that have one-goal
 labels. Dropping the 114 proofs raises each share by 0.9 to 1.5 points and leaves the whole-minus-one-goal
-differences within their intervals. The main text uses the 2{,}000 proofs.
+% DRAFT mixed: which population the main text uses for which number, stated.
+differences within their intervals. The main text gives these shares on the 2{,}000 proofs, and Haiku's
+$\rho_{\mathrm{wp}}$ in contexts A to C on the 2{,}114.
 
 \paragraph{Sample design and reweighting.} The order behind the 2{,}000 proofs allocates shown steps across the 41
 proof-label areas of the pilot proofs with two or more shown steps, so it is not proportional to proof area: five
@@ -126,7 +128,11 @@ not tree edges 0.990 [0.968, 1.012] (0.984). The goal-similarity cells are refit
   difference whole minus one goal (points). Bottom: the 2{,}000 proofs unweighted and reweighted to the proof areas of the pilot proofs, the 8{,}423
   that the judges label, with the within-proof matched ratio $\rho_{\mathrm{wp}}$ (adjacent steps against far steps of the
   same proof with equally similar goals) and the paired ratio of whole-proof to one-goal $\rho_{\mathrm{wp}}$. A: whole
-  proof; B: one goal, statement shown; C: one goal, statement hidden. 95\% bootstrap intervals over proofs.}
+  proof; B: one goal, statement shown; C: one goal, statement hidden. 95\% bootstrap intervals over proofs.
+  % DRAFT mixed: why the unweighted row differs from Table claude-one-goal and Section 5 (1.024 against 1.019 for C):
+  % population_hygiene.rho_weighted fits the goal-text features and similarity cells on the 2,000 proofs alone.
+  The goal-text features and similarity cells of the bottom rows are fitted on the 2{,}000 proofs alone, so their
+  unweighted values differ slightly from those of Table~\ref{tab:claude-one-goal} (C: 1.024 here, 1.019 there).}
   \label{tab:population-checks}
   \centering\footnotesize
   \setlength{\tabcolsep}{3pt}

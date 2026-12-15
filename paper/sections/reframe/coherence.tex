@@ -15,8 +15,9 @@
 \paragraph{Diversity.} Under the consensus, \resSwitchJudgeHas\% [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] of
 the \resSwitchJudgeProofs{} proofs with two or more labelled steps change area at least once (35.3\% without the
 170 proofs whose steps were subsampled), and 10.7\% of labelled steps lie outside their proof's most common area.
-The share depends on the label rule: from 2.0\% [1.6, 2.3] when a labeller using no LLM must see the switch with
-the same codes (7.0\% with any codes) to 60.3\% for Haiku alone on all \resNumProofs{} proofs, with 1.8\% to 6.6\%
+% DRAFT mixed: the labeller using no LLM defined at first use (App. goal-constants).
+The share depends on the label rule: from 2.0\% [1.6, 2.3] when a labeller using no LLM, which gives a goal the
+area of the Mathlib definitions it mentions (Appendix~\ref{app:goal-constants}), must see the switch with the same codes (7.0\% with any codes) to 60.3\% for Haiku alone on all \resNumProofs{} proofs, with 1.8\% to 6.6\%
 on stricter subsets (Table~\ref{tab:prevalence} in Appendix~\ref{app:area-chord};
 Appendix~\ref{app:judge-free-agree}). Without step-level ground truth the data cannot narrow this range. On the
 same 2{,}000 proofs, Haiku's one-goal labels switch in fewer proofs than its whole-proof labels (44.2\% with the
@@ -24,7 +25,8 @@ statement, 40.7\% without, against 59.8\%; Appendix~\ref{app:population-checks})
 labels as much as of the proofs.
 % DRAFT r23: detour defined; the comparison read the right way round (detours are rarer than in a shuffle).
 A switch is a \emph{detour} when the proof later returns to the area it left: 59.6\% [58.6, 60.6] of switches are,
-fewer than the 73.5\% of a shuffle of the proof's own areas (Section~\ref{sec:home}).
+% DRAFT mixed: self-reference to this section removed.
+fewer than the 73.5\% of a shuffle of the proof's own areas.
 
 \paragraph{Coherence, one control at a time.} Figure~\ref{fig:progression}A and Table~\ref{tab:three-ratios} add
 one control at a time. Against a shuffle of each proof's areas, the consensus labels switch at 0.71 [0.70, 0.72] of
@@ -80,14 +82,17 @@ Rates that leave trace neighbours off the goal tree at their observed 0.984 give
 gives 0.923 whole against 0.973 and 1.054 (ratios 0.949 [0.861, 1.053] and 0.876 [0.791, 0.970]). Whole-proof
 context may let a judge see a goal's area, or let it carry an area forward. One-goal labels are noisier, which
 pulls $\rho_{\mathrm{wp}}$ toward 1, but noise added to StepFun's whole-proof labels until they switch as often as
-its one-goal labels explains only 45\% to 72\% of its gap, and 0 to 1\% for the consensus, which already switches
+% DRAFT mixed: intervals of the StepFun noise shares added (App. noise_lag).
+its one-goal labels explains 45\% [30, 67] to 72\% [49, 107] of its gap, by matching target, and 0 to 1\% for the consensus, which already switches
 as often as one-goal labels at adjacent pairs (11.6\% against 11.7\%) and more at far pairs, so matching adds almost
 no noise (Appendix~\ref{app:noise_lag}). Shuffling the order in which the judge reads the steps moves Haiku
 ($+0.090$ [0.011, 0.175]) but not Sonnet ($+0.000$ [$-0.061$, 0.065]) or the consensus
 (Table~\ref{tab:shuffled-variants}). The consensus $\rho_{\mathrm{wp}}$ over StepFun's one-goal
 $\rho_{\mathrm{wp}}$ on the same steps is 0.847 [0.787, 0.912], and 0.963 [0.872, 1.065] without \emph{closing
-steps}, whose tactic leaves fewer goals than it found (Appendix~\ref{app:routine-tactics}). Dropping the prompt's
-instruction to give bookkeeping goals the surrounding area leaves Haiku's whole-proof $\rho_{\mathrm{wp}}$ unchanged
+steps}, whose tactic leaves fewer goals than it found (Appendix~\ref{app:routine-tactics}).
+% DRAFT mixed: bookkeeping goals defined as the prompt defines them (App. judge-prompt).
+Dropping the prompt's
+instruction to give bookkeeping goals (introducing variables, splitting conjunctions) the surrounding area leaves Haiku's whole-proof $\rho_{\mathrm{wp}}$ unchanged
 (with over without, 0.993 [0.961, 1.028], 2{,}000 proofs). On those 2{,}000 proofs Haiku gives 0.941 [0.913, 0.972]
 with each goal's two neighbours (D) and 1.000 [0.962, 1.040] with one goal and its cited lemma names (E), against
 0.854 whole and 1.019 one goal: nearby goals produce about half of the whole-proof runs (D is 0.078 [0.024, 0.130]

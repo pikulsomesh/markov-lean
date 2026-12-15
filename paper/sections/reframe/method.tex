@@ -26,20 +26,18 @@ miniF2F, PutnamBench and ProofNet whose metadata names one MSC class
 \citep{zheng2022minif2f,tsoukalas2024putnambench,azerbayev2023proofnet}; it checks statements, not steps inside a
 library proof.
 % DRAFT r24: judges counted by developer, as in Section 3 (seven judges, six developers).
-Judges from five other developers label the gold problems; three of them, Nemotron 3.5 Super, GLM 5.3 Flash and
+% DRAFT mixed: the problem set named (the 171-problem judge sample of App. judges), so "five" matches Section 4;
+% the area gold set of App. gold-by-area adds a sixth developer.
+Judges from five other developers label 171 of the gold problems; three of them, Nemotron 3.5 Super, GLM 5.3 Flash and
 StepFun's Step 5 preview (the \emph{StepFun judge}), also label Mathlib subsets (Appendix~\ref{app:third-judge}).
 
-What a labeller reads is a variable we control. We use six \emph{reading contexts}:
-\begin{description}[leftmargin=0pt,itemsep=0pt,topsep=2pt,parsep=0pt,font=\normalfont\itshape]
-  \item[A, whole proof] the theorem and all its steps in one request (the main labels);
-  \item[As, shuffled] as A, with the steps shown in random order;
-  \item[B, one goal] one goal and its tactic per request, with the theorem's statement;
-  \item[C, one goal, statement hidden] as B, with the theorem's name and statement hidden;
-  \item[D, neighbours] the previous, current and next goal, statement hidden;
-  \item[E, cited lemmas] as C, with the names of the lemmas the tactic cites.
-\end{description}
-A one-goal labeller cannot carry an area from step to step; any runs in its labels come from the goals themselves
-or from its errors. Contexts D and E, labelled by Claude Haiku 5.5 on 2{,}000 of the proofs it labelled in B and C,
+% DRAFT mixed: the context list set as one paragraph, since Section 1 now defines the contexts; content unchanged.
+The \emph{reading contexts} of Section~\ref{sec:intro} are: A, the theorem and all its steps in one request (the
+main labels); As, as A with the steps in random order; B, one goal and its tactic per request, with the theorem's
+name and statement; C, as B with name and statement hidden; D, the previous, current and next goal, statement
+hidden; and E, as C with the names of the lemmas the tactic cites.
+% DRAFT mixed: first clause cut, since Section 1 now says it.
+Runs in one-goal labels can come only from the goals themselves or from errors. Contexts D and E, labelled by Claude Haiku 5.5 on 2{,}000 of the proofs it labelled in B and C,
 separate nearby goals and lemma names from the rest of the proof.
 
 \subsection{Three quantities}
@@ -74,11 +72,13 @@ over strata holding both,
 \end{equation}
 It is 1 when whether two steps share an area depends only on how similar their goals are. It covers the 44.5\% of
 adjacent pairs that have an equally similar far pair; excluded pairs switch less (0.093 against 0.129) and come from
-shorter proofs (Appendix~\ref{app:goal_tree}). The \emph{classifier-adjusted} ratio divides the judges'
+% DRAFT mixed: pointer corrected to the appendix that holds the matched-subset comparison.
+shorter proofs (Appendix~\ref{app:noise_lag}). The \emph{classifier-adjusted} ratio divides the judges'
 $\rho_{\mathrm{wp}}$ by that of a goal-only classifier (a linear model on TF-IDF features of one goal, trained on
 the judges' labels and cross-fitted over Mathlib files) on the same pairs; it is 1 if the judges order their labels
 no more than a labeller that reads one goal. Label errors also move $\rho_{\mathrm{wp}}$: errors independent across
-steps pull it toward 1 (Proposition~\ref{prop:noise}), errors repeated on neighbouring steps pull it below 1, so
+% DRAFT mixed: the proposition's appendix and its assumption named.
+steps and of the goal pull it toward 1 (Proposition~\ref{prop:noise}, Appendix~\ref{app:formal-noise}), errors repeated on neighbouring steps pull it below 1, so
 the no-order reference is a range, which we simulate from error rates measured on our data
 (Appendix~\ref{app:error_persistence}).
 
