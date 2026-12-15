@@ -97,7 +97,7 @@ def test_free_labels_fill_the_table_and_judge_columns_wait(tmp_path, paper_dir):
     row = {ln.split("&")[0].strip(): [c.strip() for c in ln.split("&")[1:]] for ln in lines}
     assert row[r"Sphere packing (dim.\ 8)"][:6] == ["784", "6{,}159", "0.560", "51.0", "1.5", "0.580"]
     assert row["PNT+"][:6] == ["1{,}644", "26{,}791", "0.497", "60.0", "1.8", "0.517"]
-    assert row["Carleson (control)"][:6] == ["2{,}153", "32{,}510", "0.500", "56.0", "1.7", "0.525"]
+    assert row["Carleson (reference)"][:6] == ["2{,}153", "32{,}510", "0.500", "56.0", "1.7", "0.525"]
     assert all(c == r"\tbd" for c in row["PFR"])                          # no results/pfr
     assert all(c == r"\tbd" for r in row.values() for c in r[6:])         # judge columns wait on the labels
     m = _macros(paper_dir / "figures" / "results_macros.tex")

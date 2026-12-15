@@ -1,12 +1,15 @@
 % Links that differ between the two builds. Anonymous build: the code link is
-% the anonymous mirror (replace ANONYMOUS-ID once the mirror is registered) and
-% the site link prints nothing. Named build: the public repository and site.
+% a marked placeholder until the anonymous mirror is registered, and the site
+% link prints nothing. Named build: the public repository and site.
+% \codelink is a phrase that completes "The code ... are \codelink."
+% DRAFT (Dec 14 r14): no mirror address exists yet; the anonymous build names an anonymized repository
+% whose link goes in the supplementary material (author to register the mirror and put its address here).
 \ifanonymous
-  \newcommand{\codelink}{\url{https://anonymous.4open.science/r/ANONYMOUS-ID}}
+  \newcommand{\codelink}{in an anonymized repository (link in the supplementary material)}
   \newcommand{\sitelink}{}
 \else
   % named-build-only: begin
-  \newcommand{\codelink}{\url{https://github.com/pikulsomesh/markov-lean}}
+  \newcommand{\codelink}{at \url{https://github.com/pikulsomesh/markov-lean}}
   \newcommand{\sitelink}{\url{https://pikulsomesh.github.io/markov-lean}}
   % named-build-only: end
 \fi

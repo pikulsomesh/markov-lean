@@ -1,0 +1,101 @@
+% DRAFT (Dec 14 r14): wording is the author's to rewrite
+% Every number is copied from results/robustness/rechecks/REPORT.md (src/markov_lean/rechecks.py), computed from
+% saved labels (data/repro, data/repro/error_persistence, results/goal-constants, results/gold_by_area) with no API call:
+%   PYTHONPATH=src python -m markov_lean.rechecks
+% Figure: paper/figures/fig_rechecks.pdf (a copy of results/robustness/rechecks/rechecks.pdf).
+
+\subsection{Four further checks: the goal tree with StepFun labels, chance confirmations, step order, accuracy at switches}
+\label{app:rechecks}
+
+\paragraph{Terms.} The \emph{consensus} keeps a step's area where Claude Haiku~5.5 and Claude Sonnet~5.5 give the
+same two-digit Mathematics Subject Classification (MSC 2020) code. A \emph{move} joins two consecutive labelled
+steps of a proof in LeanDojo's trace order, and a \emph{switch} is a move whose two areas differ. The
+within-proof matched ratio $\rho_{\mathrm{wp}}$ is the switch rate of the moves of a kind over the switch rate of
+pairs of the same proof 3 to 10 labelled steps apart in the same goal-similarity cell (all three similarity measures
+of Appendix~\ref{app:confound}); below 1, neighbours agree more than goal similarity predicts. StepFun is the judge
+stepfun-ai/step-5-preview, run once on the whole proof per call and once on one goal per call with the theorem name
+and statement hidden (Appendix~\ref{app:noise_lag}). Intervals are 95\% percentile bootstraps over proofs (2{,}000
+resamples) unless marked exact (Clopper-Pearson).
+
+\paragraph{The goal-tree split with StepFun labels.} Appendix~\ref{app:goal_tree} finds, on the consensus, that the
+order effect sits on moves that are edges of the goal tree (a step and the step that works on a goal it produced)
+and is absent from the other moves. We recompute the split, with the same tree, pairs, cells and statistic (not
+classifier-adjusted), on the 982 proofs that StepFun labelled whole, for each labeller on its own labelled steps
+(Table~\ref{tab:rechecks-tree}, Figure~\ref{fig:rechecks}A shows the 11{,}701 steps all three label). On these
+proofs the consensus gives 0.715 [0.629, 0.820] on tree edges and 0.982 [0.917, 1.050] on the other moves, a gap of
+0.267 [0.146, 0.379]. StepFun reading whole proofs repeats the pattern: 0.742 [0.652, 0.837] against 0.965 [0.904,
+1.028], gap 0.223 [0.113, 0.331]. StepFun labelling one goal per call does not: 0.964 [0.878, 1.050] on tree
+edges and 1.056 [1.007, 1.112] on the other moves, gap 0.092 [$-0.006$, 0.195]. Its tree-edge ratio is above the
+whole-proof one by 0.223 [0.115, 0.335] on the same resamples, and its gap is smaller by 0.132 [$-0.265$, 0.003].
+The split by the printed states (same-goal moves against focus changes, Appendix~\ref{app:goal_focus}) gives the same
+reading: 0.727 [0.629, 0.851] and 0.942 [0.881, 1.005] for the consensus, 0.743 [0.644, 0.850] and 0.945 [0.886,
+1.007] for StepFun whole proof, 1.006 [0.908, 1.107] and 1.022 [0.976, 1.074] for StepFun one goal. On the common
+steps the one-goal labels give 1.028 [0.895, 1.178] on tree edges and 1.029 [0.958, 1.106] elsewhere, a gap of
+0.001 [$-0.161$, 0.155]. For reference, the goal-only classifier of Appendix~\ref{app:goal_tree}, which labels each
+goal on its own, gives 0.925 [0.876, 0.978] on tree edges and 0.979 [0.947, 1.016] on the other moves of all pilot
+proofs. Labels made one goal at a time thus behave like a goal-only labeller: the concentration on parent-to-child
+edges appears only in labels from judges that read the whole proof.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{The order effect sits on goal-tree edges for labels made from the whole proof and is absent for labels
+  made one goal at a time. Within-proof matched ratio $\rho_{\mathrm{wp}}$ (the matched ratio), which compares adjacent steps with steps further apart of equal similarity (1 means no order), of trace moves split by the goal tree and by the printed states, on
+  the 982 proofs StepFun labelled whole, each labeller on its own labelled steps (moves in parentheses). Gap: other
+  moves minus tree edges. 95\% bootstrap intervals over proofs.}
+  \label{tab:rechecks-tree}
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{lccc}
+    \toprule
+    & Claude consensus & StepFun, whole proof & StepFun, one goal \\
+    & (10{,}747) & (14{,}278) & (14{,}276) \\
+    \midrule
+    Tree edges & 0.715 [0.629, 0.820] & 0.742 [0.652, 0.837] & 0.964 [0.878, 1.050] \\
+    Other moves & 0.982 [0.917, 1.050] & 0.965 [0.904, 1.028] & 1.056 [1.007, 1.112] \\
+    Gap & 0.267 [0.146, 0.379] & 0.223 [0.113, 0.331] & 0.092 [$-0.006$, 0.195] \\
+    \midrule
+    Same goal & 0.727 [0.629, 0.851] & 0.743 [0.644, 0.850] & 1.006 [0.908, 1.107] \\
+    Focus change & 0.942 [0.881, 1.005] & 0.945 [0.886, 1.007] & 1.022 [0.976, 1.074] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{A chance baseline for the judge-free confirmations.} Appendix~\ref{app:judge-free-agree} counts a
+consensus switch as confirmed when the labeller that uses no language model (Appendix~\ref{app:goal-constants})
+labels both steps and its two labels differ; 7.0\% [6.5, 7.6] of the 7{,}781 pilot proofs have a confirmed switch,
+10.4\% [9.8, 11.1] when that labeller reads the target only. To see how much of this chance gives, we keep each
+proof's judge switches and its number of switches of the judge-free labeller on the moves it labels, and place the
+latter on those moves at random. The share of proofs with a confirmed switch then has a closed-form expectation (a
+hypergeometric probability per proof, the same if the judge switches are placed instead); 1{,}000 seeded
+placements agree with it. Chance gives 6.0\% [5.6, 6.5] and 8.1\% [7.6, 8.6]: the excess is 1.0 points [0.7, 1.3]
+and 2.3 points [2.0, 2.7], ratios of 1.17 [1.12, 1.22] and 1.28 [1.24, 1.33] (Figure~\ref{fig:rechecks}B). None of
+the 1{,}000 random placements reaches the observed share. Per switch, the judge-free labeller confirms 10.6\% [9.8,
+11.6] of judge switches against 7.8\% [7.2, 8.4] by chance, and 28.1\% [26.5, 29.7] against 19.2\% [18.3, 20.1]
+with the target only. So the 7\% to 10\% of proofs is mostly what the two labellers' switch counts give together;
+the part that chance does not give is 1 to 2 points of proofs.
+
+\paragraph{Step order.} The headline uses LeanDojo's trace order. Appendix~\ref{app:goal_tree} reports
+$\rho_{\mathrm{wp}}$ of 0.897 [0.874, 0.919] in trace order, 0.817 [0.795, 0.839] in the author order inferred from
+the goal tree (each \texttt{have} body right after its \texttt{have}), and 0.863 [0.845, 0.883] averaged over random
+orders of sibling subtrees; trace minus author order is 0.080 [0.062, 0.098]. A source-order value would need the
+position of each tactic in its file. The pilot tables keep, per tactic, the trace index, theorem, file, tactic text
+and the printed states, but no position; LeanDojo Benchmark~4 stores start and end positions per theorem only, and
+per-tactic positions exist only in a traced copy of Mathlib, which is not part of the released data. We therefore
+do not report a source-order value; it needs a new extraction.
+
+\paragraph{Accuracy at switches and stays.} On the expert's sure steps (Appendix~\ref{app:expert}), the consensus
+is right on 173 of 193 steps of stays, 0.896 (exact [0.844, 0.936]), and on 34 of 61 switch endpoints, 0.557
+(exact [0.424, 0.685]); the difference is 0.339 [0.219, 0.450] with a bootstrap over the 137 proofs, since the two
+steps of a sampled pair share a proof. StepFun labelling one goal shows no such drop: 0.870 (exact [0.815, 0.914])
+and 0.869 (exact [0.758, 0.942]), difference 0.002 [$-0.102$, 0.112] (Figure~\ref{fig:rechecks}C).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_rechecks.pdf}
+  \caption{(A) Within-proof matched ratio $\rho_{\mathrm{wp}}$ (the matched ratio), 1 meaning no order, of trace moves that are or are not goal-tree edges, and of same-goal moves and
+  focus changes, on the 11{,}701 steps that the Claude consensus (the area both Claude judges give a step) and both StepFun runs label; dashed line at 1.
+  (B) Share of proofs with a switch that the labeller without a language model confirms (dots with 95\% bootstrap
+  intervals) and the same share for 1{,}000 random placements of its switches within each proof (grey). (C)
+  Accuracy against the expert on sure steps of stays and at switch endpoints, with exact 95\% intervals.}
+  \label{fig:rechecks}
+\end{figure*}

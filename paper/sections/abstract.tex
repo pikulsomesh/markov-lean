@@ -10,23 +10,23 @@ We ask whether a proof moves between areas of mathematics, taking a goal's area 
 Mathematics Subject Classification (MSC 2020), and label the steps of \resNumProofs{} proofs from Mathlib, Lean's
 mathematics library, with two large language model (LLM) judges, models that name each goal's area after
 reading the whole proof.
-% DRAFT (Dec 14 r13): prevalence range now on one population (same proofs, other label rules) with the judge-free floor.
+% DRAFT (Dec 14 r14): full range over label rules (confidence rows included); 'floor' and 'same sample' dropped.
 Where both judges agree, the labels change area at least once in \resSwitchJudgeHas\% [\resSwitchJudgeHasLo,
-\resSwitchJudgeHasHi] of proofs of 8 or more tactics with two such steps; on the same sample the share is 22.6\% with
-six coarse groups of classes and 54\% to 60\% for either judge alone, and a labeller without a language model
-confirms a switch in 7\% to 10\% of them.
+\resSwitchJudgeHasHi] of proofs of 8 or more tactics with two such steps, but the share depends on the label rule,
+from 1.8\% when both judges must be confident to 60\% for one judge alone, and a labeller without a language model
+agrees with a judge switch in 7\% to 10\% of them.
 % DRAFT (Dec 14 r13): the one-goal judge named as another model family; its sample stated as sampled proofs.
 A within-proof matched ratio, which compares adjacent steps with equally similar steps further apart in the same
 proof, is \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi] for the judges' labels (1 means no order), and a
 judge of another model family gives \resOGBRhoAllBatched{} [\resOGBRhoAllBatchedLo, \resOGBRhoAllBatchedHi] when it
 reads \resOGBProofsUsed{} sampled proofs whole but \resOGBRhoAllOneGoalBare{} [\resOGBRhoAllOneGoalBareLo,
 \resOGBRhoAllOneGoalBareHi] when it labels them one goal at a time, with the theorem's name and statement hidden.
-% DRAFT (Dec 14 r13): conclusion restated: whole-proof context not yet separated from one-goal label noise; accuracy
-% tied to statements, not steps.
-Whole-proof labels thus show order coherence that one-goal labels do not, but the comparison cannot yet separate
-whole-proof context from the noise of one-goal labels, so order read from LLM labels needs such controls even when
-the judges label about 90\% of benchmark statements correctly (\resGoldAccHaiku\% and \resGoldAccSonnet\%).
-% DRAFT (Dec 14 r13): prover results called null or negative; the 87% look-ahead figure removed from the abstract.
-For provers the results are null or negative: a tool that predicts the next area from its own labels of past steps
+% DRAFT (Dec 14 r14): order stated as not established beyond whole-proof labels, with the no-order error range.
+Order in the labels is therefore not established beyond whole-proof labels: label errors at measured rates with no
+order effect give 0.76 to 1.00, and the comparison cannot yet separate whole-proof context from the noise of one-goal
+labels, though the judges label about 90\% of benchmark statements correctly (\resGoldAccHaiku\% and
+\resGoldAccSonnet\%).
+% DRAFT (Dec 14 r14): prover results stated as no detectable gain at this budget.
+For provers the area signal gives no detectable gain at our budget: a tool that predicts the next area from its own labels of past steps
 ranks the destination of a switch among its top three for 50\% of switches, and filtering the retrieval
 of lemmas to the step's area loses 4.6 points of recall@10, the share of cited lemmas ranked in the top ten.

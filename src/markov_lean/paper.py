@@ -275,7 +275,7 @@ for _w, _i in GOLD_JUDGES.items():
 CASE_PROJECTS = [("sphere_packing", "Sphere", r"Sphere packing (dim.\ 8)", "premise_own_area"),
                  ("pnt", "PNT", r"PNT+", "premise_own_area"),
                  ("pfr", "PFR", "PFR", "premise_pfr_area"),
-                 ("carleson", "Carleson", "Carleson (control)", "premise_own_area")]
+                 ("carleson", "Carleson", "Carleson (reference)", "premise_own_area")]
 CASE_CONTROL = "carleson"
 CASE_MACROS = [  # (suffix, what, format)
     ("Proofs", "proofs extracted", "int"),

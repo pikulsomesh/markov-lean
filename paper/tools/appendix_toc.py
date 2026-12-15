@@ -45,7 +45,7 @@ SUPPORTS = {
     "app:judge-switch-replication": r"single switches replicate poorly, Sec.~\ref{sec:data}",
     "app:judge-families": r"judges of other families, Sec.~\ref{sec:data}",
     "app:goal-constants": r"a judge-free labeller, Sec.~\ref{sec:switches}",
-    "app:judge-free-agree": r"judge-free floor of the prevalence, Sec.~\ref{sec:switches}",
+    "app:judge-free-agree": r"judge-free agreement with switches, Sec.~\ref{sec:switches}",  # r14: "floor" dropped
     "app:expert": r"expert check, Sec.~\ref{sec:data}",
     "app:ppi_exact": r"expert-corrected switch rate, Sec.~\ref{sec:switches}",
     "app:dynamics": r"detours and dominant area, Sec.~\ref{sec:home}",
