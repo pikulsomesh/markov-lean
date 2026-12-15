@@ -49,8 +49,10 @@ differ. Siblings, by contrast, show no effect beyond goal content (0.909 [0.874,
 % DRAFT (Dec 14 r15): wording: label coherence, not an established order effect.
 order, the low ratio sits in the moves that are tree edges (0.760 [0.724, 0.798], classifier-adjusted 0.822 [0.763,
 0.886]); the other trace moves, which jump between branches, show none (0.996 [0.970, 1.022]). The share of
-proofs with at least one area change is 32.8\% [31.8, 33.8] along tree edges and 35.9\% [34.9, 37.0] along the
-trace; the difference, $-3.1$ points [$-3.5$, $-2.7$], is proofs whose only switches are jumps between branches.
+% DRAFT r21: one interval for the headline prevalence (Section 4.2's [34.8, 37.0]); this analysis's own resamples
+% give [34.9, 37.0] (results/robustness/goal_tree/REPORT.md) and are used only for the paired difference.
+proofs with at least one area change is 32.8\% [31.8, 33.8] along tree edges and 35.9\% [34.8, 37.0] along the
+trace (the headline prevalence); the difference, over paired resamples, $-3.1$ points [$-3.5$, $-2.7$], is proofs whose only switches are jumps between branches.
 Restricted to the proofs in which every goal is linked (36{,}058 tree edges), the tree ratio is 0.696 [0.648,
 0.743], classifier-adjusted 0.794 [0.718, 0.880].
 
@@ -65,7 +67,14 @@ written order with its mean over 200 random orders.
 
 The trace order is not the written order. LeanDojo lists the tactics of an enclosing \texttt{by} block before
 those of a \texttt{have ... := by} block nested in it, so the body of a \texttt{have} appears after the steps
-that use it. Without source positions in the traces, we take as the \emph{author order} the depth-first order in
+% DRAFT r21: what is known and what is inferred about nested have blocks, stated once and matched in Apps. goal_focus
+% and case studies (scripts/have_trace_order.py; results/robustness/have_trace_order/REPORT.md). Our loader keeps
+% LeanDojo's list order (src/markov_lean/data.py); the placement is read from the traces, not from LeanDojo's code.
+that use it. The \texttt{have} step itself is recorded with the block's text, and each tactic inside the block,
+written on one line or several, is a step of its own. We read this placement from the traces, not from LeanDojo's
+code: of the 2{,}733 such \texttt{have} steps in the 8{,}423 proofs whose first inner tactic we can match by its text,
+2{,}726 have it later, with other steps in between (median 6 steps), and 7 right after. A \texttt{have} proved by
+a term has no inner steps. Without source positions in the traces, we take as the \emph{author order} the depth-first order in
 which a \texttt{have} body (a child linked through its hypothesis) comes right after the \texttt{have}, as in the
 source, and other children keep their trace order; it equals the trace in 53.4\% of proofs. In the author order
 $\rho_{\mathrm{wp}}$ is 0.817 [0.795, 0.839], against 0.863 [0.845, 0.883] for random sibling orders: a

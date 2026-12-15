@@ -68,8 +68,14 @@ goal, most often after closing one, and there the switch rate of neighbours is w
 coherence beyond goal content measured in Appendix~\ref{app:confound} comes from moves that keep transforming one
 % DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
 goal, where it is larger than the headline suggests (16\% fewer switches than the goal-only classifier predicts,
-against 6\% over all moves). The classification depends on what LeanDojo traces: a \texttt{have} whose proof is
-written inline is one step, so its side proof is invisible and the move counts as same-goal.
+% DRAFT r21: nested have blocks described as in Appendix goal_tree and the case-study appendix (one account): a
+% have proved by a term has no inner steps; the inner tactics of a have ... := by block are traced but listed after
+% the enclosing block (results/robustness/have_trace_order/REPORT.md).
+against 6\% over all moves). The classification depends on what LeanDojo traces. A \texttt{have} proved by a term is
+one step, so its side proof is invisible and the move counts as same-goal. The tactics inside a
+\texttt{have ... := by} block, on one line or several, are traced as steps of their own but listed after the steps of
+the enclosing block (Appendix~\ref{app:goal_tree}), so the move from the \texttt{have} to the next listed step
+usually stays on the enclosing goal.
 
 \begin{table}[t]
   \centering

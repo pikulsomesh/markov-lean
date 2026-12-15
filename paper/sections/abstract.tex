@@ -8,38 +8,35 @@
 % (triangulated 1.02 [0.94, 1.11]: results/robustness/judge_free_agree/REPORT.md; tree split 0.822 [0.763, 0.886]
 % and 1.017 [0.972, 1.059]: results/robustness/goal_tree/REPORT.md; no-order means at central rates 0.923 to 0.946
 % and envelope 0.745 to 1.011: results/error_persistence/REPORT.md, Part 3).
-We ask whether a proof in the Lean proof assistant, in which a proof is a sequence of tactics, commands that each turn
-the current goal, the proposition still to be proved, into new goals, moves between areas of mathematics, taking a goal's area to be its top-level class in
-the Mathematics Subject Classification (MSC 2020), and label the steps of \resNumProofs{} proofs from Mathlib, Lean's
-mathematics library, with two large language model (LLM) judges, models that name each goal's area after reading the whole
-proof; on a strict gold set of benchmark statements they are right on \resGoldAccHaiku\% and \resGoldAccSonnet\%.
-% DRAFT r19: lead result: whole-proof labels form runs; labels made without the whole proof do not.
-% DRAFT r20: triangulated 1.02 [0.94, 1.11] removed from the abstract (its agreement filter pulls it toward 1 by
-% design, App. judge-free-agree); Section 4.2 keeps it with that caveat.
+% DRAFT r21: abstract shortened to fit the left column of page 1; numbers cut to the headline ones (the central-setting
+% means, the per-rule denominators and "cited lemmas" left to Section 4). Every remaining number is a macro or as
+% before; the miniF2F bound is new (results/robustness/prover_bounds/summary.json).
+% DRAFT r21: a Lean proof described as the tree of goals its tactics build, not a sequence of tactics; the judges moved
+% to their own sentence.
+In the Lean proof assistant, tactics, commands that each turn a goal, the proposition still to be proved, into new
+goals, build a proof as a tree of goals; we ask whether such a proof moves between areas of mathematics, taking a
+goal's area to be its top-level class in the Mathematics Subject Classification (MSC 2020).
+% DRAFT r21: judge sentence split from the question; gold accuracy kept.
+Two large language model (LLM) judges, models that name each goal's area after reading the whole proof, label the steps of
+\resNumProofs{} proofs from Mathlib, Lean's mathematics library, and are right on \resGoldAccHaiku\% and
+\resGoldAccSonnet\% of a strict gold set of benchmark statements.
+% DRAFT r21: the StepFun proofs said to be drawn by area, not sampled at random (App. names-hidden-vs-batched).
 A within-proof matched ratio, which compares adjacent steps with equally similar steps further apart in the same
 proof and falls below 1 when labels come in runs, is \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi] for
-the judges' labels, and a judge
-of another model family gives \resOGBRhoAllBatched{} [\resOGBRhoAllBatchedLo, \resOGBRhoAllBatchedHi] reading
-\resOGBProofsUsed{} sampled proofs whole but \resOGBRhoAllOneGoalBare{} [\resOGBRhoAllOneGoalBareLo,
-\resOGBRhoAllOneGoalBareHi] labelling them one goal at a time with the theorem's name and statement hidden.
-% DRAFT r19: goal-tree split reported beside the headline (co-primary).
-In the judges' labels the runs sit on steps from a goal to the goals it produces, 0.822 [0.763, 0.886] after
-adjusting for a classifier that reads one goal, and not on the other steps, 1.017 [0.972, 1.059].
-% DRAFT r19: the no-order range called an envelope over error settings, with the means at the measured rates.
-% DRAFT r20: the error setting behind each range named (results/error_persistence/REPORT.md, Part 3: means at the
-% central setting 0.923 to 0.946; outer quantiles over all settings 0.745 to 1.011).
-With no order, label errors at the central measured rates give means of 0.923 to 0.946 (an envelope of 0.745 to 1.011
-over all error settings); the one-goal comparison cannot yet separate whole-proof context from label noise, so order is not established beyond whole-proof labels.
-% DRAFT r19: prevalence moved after the order results; the clause on agreement with a labeller without a language
-% model left to Section 4.2 for space.
+the judges' labels; a judge of another model family gives \resOGBRhoAllBatched{} [\resOGBRhoAllBatchedLo,
+\resOGBRhoAllBatchedHi] reading \resOGBProofsUsed{} proofs, drawn by area and not at random, whole, but
+\resOGBRhoAllOneGoalBare{} [\resOGBRhoAllOneGoalBareLo, \resOGBRhoAllOneGoalBareHi] labelling them one goal at a time
+with the theorem's name and statement hidden.
+% DRAFT r21: the goal-tree split labelled exploratory (found after the main analysis); the no-order envelope named
+% as covering the calibrated error settings, with the central means cut.
+In an exploratory split, the runs sit on steps from a goal to the goals it produces (0.822 [0.763, 0.886] after
+adjusting for a classifier that reads one goal), not on other steps (1.017 [0.972, 1.059]); with no order, label
+errors at calibrated rates give 0.745 to 1.011, so order is not established beyond whole-proof labels.
+% DRAFT r21: prevalence sentence shortened (per-rule denominators left to Section 4.2 and Table 5).
 Where both judges agree, \resSwitchJudgeHas\% [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] of proofs of 8 or more
-% DRAFT r20: the range said to compare rules on their own proofs (Table 5: 1,873 and 8,423 proofs).
-tactics with two such steps change area at least once, but the share runs from 1.8\% to 60\% across label rules,
-each on the proofs it keeps.
-% DRAFT (Dec 14 r16): prover results stated as a bounded null.
-% DRAFT r18: retrieval clause shortened.
-% DRAFT r19: next-area clause cut for space (Section 4.3 keeps the 50.0%); retrieval clause shortened.
-% DRAFT r20: prover sentence names the tests as small and states the exact bound (App. search: Clopper-Pearson
-% 95% upper bound on the share of problems changed, 2 of 244); 'bounded null' left to Section 4.4.
-In small tests, area priors change at most 2 of 244 competition problems in proof search (exact 95\% bound 2.9\%), and
-filtering lemma retrieval to the step's area loses 4.6 points of top-ten recall of cited lemmas.
+tactics with two such steps change area at least once, but the share runs from 1.8\% to 60\% across label rules.
+% DRAFT r21: the miniF2F bound taken over the 212 problems Lean accepts and named by its prior (results/robustness/
+% prover_bounds/summary.json: 2 of 212, 3.4%, Markov state model prior).
+In small tests, area priors change at most 2 of the 212 competition problems that Lean accepts in proof search (exact
+95\% bound 3.4\%, for a prior from a Markov state model, a label-free model of goal states), and filtering lemma retrieval to the step's area
+loses 4.6 points of top-ten recall.

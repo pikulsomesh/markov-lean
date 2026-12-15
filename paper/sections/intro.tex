@@ -4,8 +4,9 @@
 Proofs often borrow from more than one area of mathematics. An inequality in
 analysis may close with an algebraic identity, and a number theory goal may
 reduce to a counting argument. In the Lean proof assistant
-\citep{demoura2021lean4}, a proof is a sequence of tactics, commands that each
-turn the current goal, the proposition still to be proved, into new goals.
+% DRAFT r21: a proof described as the tree of goals that its tactics build, as in Section 4.2 (not only a sequence).
+\citep{demoura2021lean4}, tactics, commands that each
+turn a goal, the proposition still to be proved, into new goals, build a proof as a tree of goals.
 % DRAFT (Dec 14 r16): provers described as generating tactics or whole proofs (DeepSeek-Prover-V1.5 is cited as a
 % whole-proof prover in Related work).
 Neural provers for Lean
@@ -100,8 +101,9 @@ staying in an area. The judges' labels are coherent ($\rho_{\mathrm{wp}} = \resC
 A judge of another model family, StepFun's Step~5 preview (\texttt{stepfun-ai/step-5-preview}; the \emph{StepFun
 judge}), labelling
 % DRAFT (Dec 14 r16): step count cut for space (Table 1 gives it).
+% DRAFT r21: the condition given a short name (statement-hidden), used for it throughout.
 \resOGBProofsUsed{} proofs one goal per request, with the theorem's name
-and statement hidden, gives \resOGBRhoAllOneGoalBare{} [\resOGBRhoAllOneGoalBareLo, \resOGBRhoAllOneGoalBareHi],
+and statement hidden (\emph{statement-hidden} labels), gives \resOGBRhoAllOneGoalBare{} [\resOGBRhoAllOneGoalBareLo, \resOGBRhoAllOneGoalBareHi],
 against \resOGBRhoAllBatched{} [\resOGBRhoAllBatchedLo, \resOGBRhoAllBatchedHi] when it reads the same proofs whole
 (Table~\ref{tab:three-ratios}). The comparison cannot yet separate whole-proof context from the noise of one-goal
 labels, so order in the labels is not established beyond whole-proof labels.

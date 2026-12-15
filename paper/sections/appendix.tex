@@ -7,7 +7,8 @@
 \begin{table}[t]
   % DRAFT (Dec 13, data-flow check): caption names the training split and the Batteries and Aesop proofs counted as Mathlib.
   \caption{Data. The LeanDojo row is the training split filtered to at least 8 tactics
-  (the whole benchmark has 61{,}544 proofs and 259{,}580 steps); it includes 150 proofs from Batteries,
+  % DRAFT r21: proofs and distinct theorem names told apart (results/data_flow/REPORT.md: 61,544 / 61,542).
+  (the whole benchmark has 61{,}544 traced proofs, with 61{,}542 distinct theorem names, and 259{,}580 steps); it includes 150 proofs from Batteries,
   the general-purpose Lean library, and Aesop, which ship with the benchmark and which we count as Mathlib.
   Benchmark sets contribute statements only.}
   \label{tab:data}
@@ -35,7 +36,9 @@
   averaged over the unit given; intervals are 95\% bootstrap intervals over
   % DRAFT r19: the no-order column said to hold for error-free labels; with errors Table 1 gives the band.
   proofs. The no-order values hold for error-free labels; with label errors at measured or bounded rates, labels
-  with no order give an envelope of 0.745 to 1.011 for the within-proof ratio of Table~\ref{tab:three-ratios}.}
+  % DRAFT r21: the settings the envelope covers named.
+  with no order give an envelope of 0.745 to 1.011 for the within-proof ratio of Table~\ref{tab:three-ratios}, over
+  the calibrated error settings of Appendix~\ref{app:error_persistence}.}
   \label{tab:estimands}
   \centering\small
   \begin{tabular}{@{}llll@{}}

@@ -26,7 +26,8 @@ The proofs are not a simple random sample: they are the first 1{,}000 of the ord
 draw proofs, stratified by Haiku's proof-level area and taking first from the areas with the most unlabelled steps.
 At this size nearly all come from four areas (28, 11, 13 and 18), and a third from the \texttt{MeasureTheory} folder;
 the first 300 are the shuffled-order control's proofs.
-A \emph{batched} label comes from a request that holds the whole proof. A \emph{names-hidden} label comes
+% DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
+A \emph{batched} label comes from a request that holds the whole proof. A \emph{statement-hidden} label comes
 from a request that holds one step only: the goal before the step and the tactic, without the theorem's
 name, its statement or any other step. Each label is a two-digit code of the Mathematics Subject
 Classification (MSC~2020). The \emph{within-proof matched ratio} $\rho_{\mathrm{wp}}$
@@ -40,7 +41,8 @@ code frequencies.
 \paragraph{Overall.}
 On \nhcSteps{} steps of \nhcProofs{} proofs (from \nhcSampled{} sampled), $\rho_{\mathrm{wp}}$ is
 \nhcRhoBatched{} \nhcRhoBatchedCI{} for batched labels and \nhcRhoHidden{} \nhcRhoHiddenCI{} for
-names-hidden labels, a ratio of \nhcRatioAll{} \nhcRatioAllCI{}. The two labellings give the same code at
+% DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
+statement-hidden labels, a ratio of \nhcRatioAll{} \nhcRatioAllCI{}. The two labellings give the same code at
 \nhcAgree{} \nhcAgreeCI{} of steps ($\kappa = \nhcKappa$).
 % DRAFT (Dec 14 r13): reading softened to what the comparison supports (noise in one-goal labels pulls the ratio
 % toward 1).
@@ -67,27 +69,35 @@ agreement suggests (results/names\_hidden\_compare/splits.csv), because inside o
 carry the same code and chance agreement is high.
 
 \paragraph{Switches.}
-Names-hidden labels switch at \nhcSwSwitchRateNamesHidden\% \nhcSwSwitchRateNamesHiddenCI{} of adjacent
+% DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
+Statement-hidden labels switch at \nhcSwSwitchRateNamesHidden\% \nhcSwSwitchRateNamesHiddenCI{} of adjacent
 pairs, batched labels at \nhcSwSwitchRateBatched\% \nhcSwSwitchRateBatchedCI. Of the batched switches,
-\nhcSwHiddenGivenBatched\% \nhcSwHiddenGivenBatchedCI{} are also names-hidden switches and
-\nhcSwSameCodesGivenBatched\% \nhcSwSameCodesGivenBatchedCI{} have the same two codes; of the names-hidden
+% DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
+\nhcSwHiddenGivenBatched\% \nhcSwHiddenGivenBatchedCI{} are also statement-hidden switches and
+% DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
+\nhcSwSameCodesGivenBatched\% \nhcSwSameCodesGivenBatchedCI{} have the same two codes; of the statement-hidden
 switches, \nhcSwBatchedGivenHidden\% \nhcSwBatchedGivenHiddenCI{} are batched switches. At the level of the
 proof, \nhcPfHiddenGivenBatched\% \nhcPfHiddenGivenBatchedCI{} of the proofs whose batched labels change
-area also change area with names hidden. A batched switch is thus usually seen without the context; most
-extra names-hidden switches are single steps that a whole-proof reader keeps in the surrounding area
+% DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
+area also change area with the theorem name and statement hidden. A batched switch is thus usually seen without the context; most
+% DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
+extra statement-hidden switches are single steps that a whole-proof reader keeps in the surrounding area
 (speculative).
 % DRAFT (Dec 14 r13): the 306 proofs explained (292 of that run's 300 sampled proofs plus 14 proofs in which it
 % labelled only expert items; checked against the label files of both runs).
 The extra switches come from labelling one goal at a time, not from hiding the names: on the
 \nhcShownSteps{} steps of \nhcShownProofs{} proofs that an earlier one-goal run with names shown also
 labelled (292 of the 300 proofs that run sampled, and 14 proofs in which it labelled only the expert's items), the switch rate is \nhcShownSwitchShown\% \nhcShownSwitchShownCI{} with names shown,
-\nhcShownSwitchHidden\% \nhcShownSwitchHiddenCI{} with names hidden and \nhcShownSwitchBatched\%
+% DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
+\nhcShownSwitchHidden\% \nhcShownSwitchHiddenCI{} with name and statement hidden and \nhcShownSwitchBatched\%
 \nhcShownSwitchBatchedCI{} batched.
 
 \paragraph{Against the expert labels.}
-The names-hidden run labelled the steps of the sampled proofs, not the expert's items, so only
+% DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
+The statement-hidden run labelled the steps of the sampled proofs, not the expert's items, so only
 \nhcExItemsAll{} expert items carry both labels. On them, batched labels agree with the expert at
-\nhcExBatchedAll{} \nhcExBatchedAllCI{} and names-hidden labels at \nhcExHiddenAll{} \nhcExHiddenAllCI;
+% DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
+\nhcExBatchedAll{} \nhcExBatchedAllCI{} and statement-hidden labels at \nhcExHiddenAll{} \nhcExHiddenAllCI;
 % DRAFT (Dec 14 r13): judge renamed.
 the intervals are too wide to rank the two. For scale, on the expert's own items the StepFun judge agrees with the
 expert at \nhcCtxBatchedWholeProofAll{} \nhcCtxBatchedWholeProofAllCI{} with whole-proof requests
@@ -100,10 +110,12 @@ differ.
 \includegraphics[width=\textwidth]{figures/names_hidden_compare.pdf}
 % DRAFT (Dec 14): caption defines the matched ratio and the consensus so it stands alone.
 % DRAFT (Dec 14 r13): judge renamed.
-\caption{Batched against names-hidden labels of the same steps (the StepFun judge, one model and prompt).
+% DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
+\caption{Batched against statement-hidden labels of the same steps (the StepFun judge, one model and prompt).
 (A--C) Ratio of the within-proof matched ratio $\rho_{\mathrm{wp}}$ (adjacent steps against equally similar far
 % DRAFT (Dec 14 r16): "home area" replaced by dominant area; figure panel B relabelled to match.
-steps of the same proof), batched over names hidden, by Mathlib folder, by dominant area (the most frequent code of the
+% DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
+steps of the same proof), batched over statement-hidden, by Mathlib folder, by dominant area (the most frequent code of the
 Claude consensus (the area both Claude judges give a step) in the proof) and by the place of the earlier
 step of each pair in the proof; below 1, the batched labels hold more order coherence than their content
 explains. (D--F) Share of steps with the same code in both labellings. Points: estimates; bars: 95\%
