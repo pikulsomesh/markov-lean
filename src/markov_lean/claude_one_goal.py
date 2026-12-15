@@ -31,6 +31,13 @@ submit is recorded in ``state.json`` and ``advance`` returns right after it so t
 
 This module never reads, prints or writes the API key; the SDK reads ANTHROPIC_API_KEY.
 
+A second design, ``CONTEXTS_DESIGN`` (``--design contexts``, approved Dec 15 2026, capped at $33), labels the
+same 2,000 proofs with ``claude-haiku-5-5`` once in each of two more contexts, both with the theorem name and
+statement hidden as in the goal view: ``neighbours`` (the judged step shown between the steps before and after
+it in the proof, numbered 1 to 3, and only the middle label kept) and ``premises`` (the goal view with the
+names of the lemmas the tactic cites, from ``data/repro/premise_labels.parquet``, added under the tactic).
+Judge names: ``<model>#neighbours_bare`` and ``<model>#premises_bare``.
+
 Exit codes of ``advance``: 0 all labels collected, 10 something was submitted (save the folder, then call
 again), 3 waiting on batches, 2 stopped by the budget check.
 """
@@ -58,6 +65,9 @@ NO_BK = "no_bookkeeping"
 PILOT = 2000
 CHUNK = 10000
 DEFAULT_MAX_USD = 68.0  # the author's approved amount (Dec 15 2026); gates the projection from billed tokens
+NEIGHBOURS = "neighbours"
+PREMISES = "premises"
+DEFAULT_PREMISES = Path("data") / "repro" / "premise_labels.parquet"
 
 DEFAULT_DESIGN = {
     "seed": 0,
@@ -68,6 +78,18 @@ DEFAULT_DESIGN = {
     },
 }
 
+CONTEXTS_DESIGN = {
+    "seed": 0,
+    "proofs": 2000,
+    "views": (NEIGHBOURS, PREMISES),
+    "max_usd": 33.0,
+    "out": Path("results") / "claude_contexts",
+    "models": {
+        "claude-haiku-5-5": {"proofs": 2000, "repeats": 1, "expert": False, "no_bookkeeping": False},
+    },
+}
+DESIGNS = {"one_goal": DEFAULT_DESIGN, "contexts": CONTEXTS_DESIGN}
+
 SYSTEM_NO_BOOKKEEPING = J.SYSTEM_PROMPT.replace(" " + P.BOOKKEEPING_LINE, "")
 if SYSTEM_NO_BOOKKEEPING == J.SYSTEM_PROMPT:  # the production prompt changed; this copy must be redone by hand
     raise RuntimeError("production prompt no longer holds the bookkeeping line")
@@ -76,6 +98,9 @@ if SYSTEM_NO_BOOKKEEPING == J.SYSTEM_PROMPT:  # the production prompt changed; t
 def judge_name(model: str, condition: str, repeat: int = 1) -> str:
     if condition == NO_BK:
         return f"{model}#{NO_BK}"
+    if condition in (NEIGHBOURS, PREMISES):
+        base = f"{model}#{condition}_bare"
+        return base if repeat == 1 else f"{base}_r{repeat}"
     base = f"{model}#one_goal" if condition == "statement" else f"{model}#one_goal_bare"
     return base if repeat == 1 else f"{base}_r{repeat}"
 
@@ -91,7 +116,7 @@ def plan_units(proofs: list[J.Proof], expert: list[tuple[J.Proof, int]], design:
     units: list[list] = []
     for mi, (model, m) in enumerate(design["models"].items()):
         mine: list[tuple] = []
-        for view in VIEWS:
+        for view in design.get("views", VIEWS):
             for r in range(1, m["repeats"] + 1):
                 for p in proofs[: m["proofs"]]:
                     for s in p.steps:
@@ -104,7 +129,8 @@ def plan_units(proofs: list[J.Proof], expert: list[tuple[J.Proof, int]], design:
                 mine.append((model, "proofs", NO_BK, 1, p.proof_id, -1))
         random.Random(design["seed"] * 1000 + mi).shuffle(mine)
         tag = "h" if "haiku" in model else "s" if "sonnet" in model else f"m{mi}"
-        units += [[f"og-{tag}-{i:07d}", *u] for i, u in enumerate(mine)]
+        prefix = "og" if "views" not in design else "cx"
+        units += [[f"{prefix}-{tag}-{i:07d}", *u] for i, u in enumerate(mine)]
     return units
 
 
@@ -115,12 +141,48 @@ def proof_index(proofs: list[J.Proof], expert: list[tuple[J.Proof, int]]) -> dic
     return by_id
 
 
-def request_for(unit: list, by_id: dict[str, J.Proof], cfg: J.JudgeConfig) -> dict:
+def neighbour_view(proof: J.Proof, step: int) -> tuple[J.Proof, int]:
+    """The judged step between its neighbours in the proof (as the judges see the proof), theorem and statement
+    hidden, renumbered from 1; returns the proof and the judged step's shown number."""
+    idx = next(i for i, x in enumerate(proof.steps) if x.step == step)
+    lo = max(0, idx - 1)
+    window = proof.steps[lo: idx + 2]
+    shown = [J.Step(step=k + 1, tactic=x.tactic, state_before=x.state_before,
+                    state_after=x.state_after if k < len(window) - 1 else og.HIDDEN) for k, x in enumerate(window)]
+    return J.Proof(proof_id="neighbours", theorem=og.HIDDEN, statement=og.HIDDEN, steps=shown,
+                   n_steps_total=len(shown)), idx - lo + 1
+
+
+def premise_view(proof: J.Proof, step: int, premises: dict[tuple[str, int], str]) -> J.Proof:
+    """The goal view (names hidden) with the names of the lemmas the tactic cites under the tactic."""
+    st = next(x for x in proof.steps if x.step == step)
+    cited = (premises.get((proof.proof_id, int(step))) or "").split()
+    note = ", ".join(cited) if cited else "none recorded"
+    st = J.Step(step=st.step, tactic=f"{st.tactic}\n(lemmas cited by this tactic: {note})",
+                state_before=st.state_before, state_after=st.state_after)
+    return og.goal_view(proof.theorem, proof.statement, st, "goal")
+
+
+def load_premises(path: str | Path | None) -> dict[tuple[str, int], str]:
+    if not path or not Path(path).exists():
+        return {}
+    pl = pd.read_parquet(path, columns=["proof_id", "step", "cited"])
+    return {(str(r.proof_id), int(r.step)): (r.cited or "") for r in pl.itertuples()}
+
+
+def request_for(unit: list, by_id: dict[str, J.Proof], cfg: J.JudgeConfig,
+                premises: dict[tuple[str, int], str] | None = None) -> dict:
     cid, model, _set, cond, _r, pid, step = unit
     judge = next(j for j in cfg.judges if j.model == model)
     proof = by_id[pid]
     if cond == NO_BK:
         system, shown = SYSTEM_NO_BOOKKEEPING, proof
+    elif cond == NEIGHBOURS:
+        system, shown = J.SYSTEM_PROMPT, neighbour_view(proof, step)[0]
+    elif cond == PREMISES:
+        if premises is None:
+            raise ValueError("the premises context needs the premise table")
+        system, shown = J.SYSTEM_PROMPT, premise_view(proof, step, premises)
     else:
         st = next(x for x in proof.steps if x.step == step)
         system, shown = J.SYSTEM_PROMPT, og.goal_view(proof.theorem, proof.statement, st, cond)
@@ -133,14 +195,15 @@ def request_for(unit: list, by_id: dict[str, J.Proof], cfg: J.JudgeConfig) -> di
     }}
 
 
-def estimate(units: list[list], by_id: dict[str, J.Proof], cfg: J.JudgeConfig) -> dict:
+def estimate(units: list[list], by_id: dict[str, J.Proof], cfg: J.JudgeConfig,
+             premises: dict[tuple[str, int], str] | None = None) -> dict:
     """Heuristic tokens and dollars per model at the batch price (3 characters per token: errs high)."""
     schema = json.dumps(J.output_schema())
     sys_tok = {s: J._tokens(s + schema, cfg.chars_per_token) for s in (J.SYSTEM_PROMPT, SYSTEM_NO_BOOKKEEPING)}
     per: dict[str, dict] = {}
     for u in units:
-        r = request_for(u, by_id, cfg)["params"]
-        n_steps = len(by_id[u[5]].steps) if u[3] == NO_BK else 1
+        r = request_for(u, by_id, cfg, premises)["params"]
+        n_steps = len(by_id[u[5]].steps) if u[3] == NO_BK else 3 if u[3] == NEIGHBOURS else 1
         inp = sys_tok[r["system"]] + J._tokens(r["messages"][0]["content"], cfg.chars_per_token)
         out = min(r["max_tokens"], cfg.thinking_tokens + cfg.output_tokens_fixed + cfg.output_tokens_per_step * n_steps)
         v = per.setdefault(u[1], {"requests": 0, "input_tokens": 0, "output_tokens": 0, "usd": 0.0})
@@ -238,8 +301,9 @@ def _model_units(units: list[list]) -> dict[str, list[list]]:
 
 
 def submit_range(client: Any, model: str, mine: list[list], start: int, end: int, by_id: dict[str, J.Proof],
-                 cfg: J.JudgeConfig, state: dict, out: Path, echo: Callable[[str], None]) -> None:
-    reqs = [request_for(u, by_id, cfg) for u in mine[start:end]]
+                 cfg: J.JudgeConfig, state: dict, out: Path, echo: Callable[[str], None],
+                 premises: dict[tuple[str, int], str] | None = None) -> None:
+    reqs = [request_for(u, by_id, cfg, premises) for u in mine[start:end]]
     batch = client.messages.batches.create(requests=reqs)
     state["batches"].append({"id": batch.id, "model": model, "start": start, "end": end,
                              "submitted_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
@@ -251,7 +315,7 @@ def submit_range(client: Any, model: str, mine: list[list], start: int, end: int
 
 
 def collect_batch(client: Any, b: dict, units_by_id: dict[str, list], cfg: J.JudgeConfig, out: Path,
-                  shown_steps: dict[str, list[int]]) -> dict:
+                  shown_steps: dict[str, list[int]], by_id: dict[str, J.Proof] | None = None) -> dict:
     """Label rows (true steps) and billed usage of one ended batch; rows go to batches/<id>.parquet."""
     rows, issues = [], []
     tok = {"input": 0, "output": 0, "cache_write": 0, "cache_read": 0}
@@ -272,13 +336,19 @@ def collect_batch(client: Any, b: dict, units_by_id: dict[str, list], cfg: J.Jud
             tok["cache_write"] += J._get(usage, "cache_creation_input_tokens", 0) or 0
             tok["cache_read"] += J._get(usage, "cache_read_input_tokens", 0) or 0
         name = judge_name(model, cond, rep)
+        pos = 1
         if cond == NO_BK:
             entry = {"proof_id": pid, "judge": name, "steps": shown_steps.get(pid, [])}
+        elif cond == NEIGHBOURS:
+            if by_id is None:
+                raise ValueError("the neighbours context needs the proofs to map labels back")
+            nv, pos = neighbour_view(by_id[pid], step)
+            entry = {"proof_id": pid, "judge": name, "steps": [s.step for s in nv.steps]}
         else:
             entry = {"proof_id": pid, "judge": name, "steps": [1]}
         r, issue = J.parse_result(result, entry)
         if cond != NO_BK:
-            r = [{**x, "step": int(step)} for x in r if x["step"] == 1]
+            r = [{**x, "step": int(step)} for x in r if x["step"] == pos]
             if issue and issue.get("issue") == "partial" and r:
                 issue = None  # the dropped proof-level code is expected
         rows += r
@@ -299,7 +369,8 @@ def collect_batch(client: Any, b: dict, units_by_id: dict[str, list], cfg: J.Jud
 
 
 def advance(out: Path, by_id: dict[str, J.Proof], cfg: J.JudgeConfig, client: Any, max_usd: float,
-            echo: Callable[[str], None] = print, pilot: int = PILOT, chunk: int = CHUNK) -> int:
+            echo: Callable[[str], None] = print, pilot: int = PILOT, chunk: int = CHUNK,
+            premises: dict[tuple[str, int], str] | None = None) -> int:
     units = read_units(out)
     state = read_state(out)
     if state.get("halted"):
@@ -317,7 +388,7 @@ def advance(out: Path, by_id: dict[str, J.Proof], cfg: J.JudgeConfig, client: An
         if st.processing_status != "ended":
             echo(J.batch_status_line(b["id"], st, 0))
             continue
-        state["collected"][b["id"]] = collect_batch(client, b, units_by_id, cfg, out, shown_steps)
+        state["collected"][b["id"]] = collect_batch(client, b, units_by_id, cfg, out, shown_steps, by_id)
         write_state(out, state)
         c = state["collected"][b["id"]]
         echo(f"Collected {b['id']}: {c['labels']:,} labels, {c['issues']} issues, ${c['usd']:.2f}")
@@ -327,7 +398,7 @@ def advance(out: Path, by_id: dict[str, J.Proof], cfg: J.JudgeConfig, client: An
     # 2. pilot: the first `pilot` requests of each model
     if not state["batches"]:
         for model, mu in mine.items():
-            submit_range(client, model, mu, 0, min(pilot, len(mu)), by_id, cfg, state, out, echo)
+            submit_range(client, model, mu, 0, min(pilot, len(mu)), by_id, cfg, state, out, echo, premises)
         return 10
     pending = [b for b in state["batches"] if b["id"] not in state["collected"]]
     rest_left = any(upto.get(m, 0) < len(mu) for m, mu in mine.items())
@@ -354,7 +425,8 @@ def advance(out: Path, by_id: dict[str, J.Proof], cfg: J.JudgeConfig, client: An
         for model, mu in mine.items():  # one batch per call, so the caller saves the folder after each
             start = upto.get(model, 0)
             if start < len(mu):
-                submit_range(client, model, mu, start, min(start + chunk, len(mu)), by_id, cfg, state, out, echo)
+                submit_range(client, model, mu, start, min(start + chunk, len(mu)), by_id, cfg, state, out, echo,
+                             premises)
                 return 10
     if pending:
         echo(f"Waiting on {len(pending)} batches.")
@@ -406,18 +478,21 @@ def status(out: Path) -> str:
 def main(argv: list[str] | None = None, client: Any = None, echo: Callable[[str], None] = print) -> int:
     ap = argparse.ArgumentParser(prog="python -m markov_lean.claude_one_goal", description=__doc__.split("\n")[0])
     ap.add_argument("--config", default=str(J.DEFAULT_CONFIG))
-    ap.add_argument("--out", default=str(DEFAULT_OUT))
+    ap.add_argument("--out", default=None, help="output folder (default: the design's)")
+    ap.add_argument("--design", choices=sorted(DESIGNS), default="one_goal")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("plan", "advance"):
         p = sub.add_parser(name)
         p.add_argument("--steps", required=True)
         p.add_argument("--labels", required=True)
         p.add_argument("--items", default=str(og.DEFAULT_ITEMS))
-        p.add_argument("--max-usd", type=float, default=DEFAULT_MAX_USD)
+        p.add_argument("--max-usd", type=float, default=None, help="default: the design's approved amount")
+        p.add_argument("--premises", default=str(DEFAULT_PREMISES))
     sub.add_parser("export")
     sub.add_parser("status")
     a = ap.parse_args(argv)
-    out = Path(a.out)
+    design = DESIGNS[a.design]
+    out = Path(a.out) if a.out else Path(design.get("out", DEFAULT_OUT))
     if a.cmd == "status":
         echo(status(out))
         return 0
@@ -425,15 +500,20 @@ def main(argv: list[str] | None = None, client: Any = None, echo: Callable[[str]
         export(out, echo)
         return 0
     cfg = J.load_config(a.config)
-    proofs, expert = load_inputs(a.steps, a.labels, a.items or None, cfg)
+    max_usd = a.max_usd if a.max_usd is not None else design.get("max_usd", DEFAULT_MAX_USD)
+    max_usd = min(max_usd, design.get("max_usd", max_usd))  # never above what the author approved for the design
+    proofs, expert = load_inputs(a.steps, a.labels, a.items or None, cfg, design)
     by_id = proof_index(proofs, expert)
+    premises = load_premises(a.premises) if PREMISES in design.get("views", ()) else None
     if a.cmd == "plan" or not (out / "units.json.gz").exists():
-        units = plan_units(proofs, expert)
+        units = plan_units(proofs, expert, design)
         if (out / "units.json.gz").exists() and read_units(out) != units:
             echo("units.json.gz differs from the plan the inputs give now; refusing to continue")
             return 1
-        est = estimate(units, by_id, cfg)
-        cap = cfg.max_dollars  # the heuristic errs high, so it is held to the config cap; --max-usd gates billed spend
+        est = estimate(units, by_id, cfg, premises)
+        # the heuristic errs high, so it is held to the config cap (the contexts design: its approved amount);
+        # --max-usd gates billed spend
+        cap = cfg.max_dollars if "views" not in design else max_usd
         echo(f"{est['requests']:,} requests; heuristic estimate ${est['usd']:.2f} at the batch price (cap ${cap:.2f}): "
              + ", ".join(f"{m} {v['requests']:,} requests ${v['usd']:.2f}" for m, v in est["per_model"].items()))
         if est["usd"] > cap:
@@ -445,7 +525,7 @@ def main(argv: list[str] | None = None, client: Any = None, echo: Callable[[str]
             return 0
     if client is None:
         client = J.make_client()
-    return advance(out, by_id, cfg, client, a.max_usd, echo)
+    return advance(out, by_id, cfg, client, max_usd, echo, premises=premises)
 
 
 if __name__ == "__main__":

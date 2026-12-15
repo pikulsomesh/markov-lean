@@ -131,3 +131,20 @@ def test_usage_price(model):
     cfg = J.load_config(str(J.DEFAULT_CONFIG))
     p = cfg.pricing[model]
     assert C.usage_usd(model, 1_000_000, 0, 0, 0, cfg) == pytest.approx(p.input / 2)
+
+
+def test_context_views_show_neighbours_and_premises():
+    steps = [J.Step(step=i, tactic=f"tac{i}", state_before=f"goal {i}", state_after=f"after {i}") for i in range(4)]
+    proof = J.Proof(proof_id="p", theorem="thm_name", statement="stmt", steps=steps, n_steps_total=4)
+    first, pos = C.neighbour_view(proof, 0)
+    assert pos == 1 and [s.tactic for s in first.steps] == ["tac0", "tac1"]
+    mid, pos = C.neighbour_view(proof, 2)
+    assert pos == 2 and [s.tactic for s in mid.steps] == ["tac1", "tac2", "tac3"]
+    text = J.render_user(mid)
+    assert "thm_name" not in text and "stmt" not in text and "after 3" not in text
+    pv = J.render_user(C.premise_view(proof, 1, {("p", 1): "Nat.succ_le foo_bar"}))
+    assert "Nat.succ_le, foo_bar" in pv and "thm_name" not in pv
+    assert "none recorded" in J.render_user(C.premise_view(proof, 2, {}))
+    units = C.plan_units([proof], [], C.CONTEXTS_DESIGN)
+    assert len(units) == 8 and {u[3] for u in units} == {C.NEIGHBOURS, C.PREMISES}
+    assert C.judge_name("claude-haiku-5-5", C.NEIGHBOURS) == "claude-haiku-5-5#neighbours_bare"
