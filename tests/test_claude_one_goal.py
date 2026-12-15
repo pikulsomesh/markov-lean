@@ -1,0 +1,150 @@
+import json
+from types import SimpleNamespace
+
+import pytest
+
+from markov_lean import claude_one_goal as C
+from markov_lean import judge as J
+from markov_lean import prompts as P
+
+DESIGN = {"seed": 0, "proofs": 3, "models": {
+    "claude-haiku-5-5": {"proofs": 3, "repeats": 2, "expert": True, "no_bookkeeping": True},
+    "claude-sonnet-5-5": {"proofs": 1, "repeats": 1, "expert": True, "no_bookkeeping": False},
+}}
+
+
+def _proofs():
+    proofs = J.synthetic_proofs(3, 3, 40, seed=1)
+    expert = [(proofs[0], proofs[0].steps[0].step)]
+    return proofs, expert
+
+
+class FakeBatches:
+    def __init__(self, answer):
+        self.created, self.status, self.answer = [], {}, answer
+
+    def create(self, requests):
+        bid = f"msgbatch_{len(self.created)}"
+        self.created.append((bid, requests))
+        self.status[bid] = "in_progress"
+        return SimpleNamespace(id=bid)
+
+    def retrieve(self, bid):
+        counts = SimpleNamespace(processing=0, succeeded=0, errored=0, expired=0, canceled=0)
+        return SimpleNamespace(processing_status=self.status[bid], request_counts=counts)
+
+    def results(self, bid):
+        reqs = dict(self.created)[bid]
+        for r in reqs:
+            yield self.answer(r)
+
+
+def _answer(r):
+    text = r["params"]["messages"][0]["content"]
+    steps = [int(x.split("]")[0]) for x in text.split("[step ")[1:]]
+    data = {"steps": [{"step": s, "msc": "11", "confidence": 0.9} for s in steps], "proof_msc": "11",
+            "proof_confidence": 0.8}
+    msg = {"stop_reason": "end_turn", "content": [{"type": "text", "text": json.dumps(data)}],
+           "usage": {"input_tokens": 1000, "output_tokens": 500}}
+    return {"custom_id": r["custom_id"], "result": {"type": "succeeded", "message": msg}}
+
+
+def test_plan_counts_and_order():
+    proofs, expert = _proofs()
+    units = C.plan_units(proofs, expert, DESIGN)
+    n_steps = sum(len(p.steps) for p in proofs)
+    haiku = [u for u in units if u[1] == "claude-haiku-5-5"]
+    sonnet = [u for u in units if u[1] == "claude-sonnet-5-5"]
+    assert len(haiku) == 2 * 2 * (n_steps + 1) + 3
+    assert len(sonnet) == 2 * (len(proofs[0].steps) + 1)
+    assert len({u[0] for u in units}) == len(units)
+    assert units == C.plan_units(proofs, expert, DESIGN)  # deterministic
+
+
+def test_requests_hide_what_the_view_hides():
+    proofs, expert = _proofs()
+    cfg = J.load_config(str(J.DEFAULT_CONFIG))
+    by_id = C.proof_index(proofs, expert)
+    units = C.plan_units(proofs, expert, DESIGN)
+    bare = next(u for u in units if u[3] == "goal")
+    shown = next(u for u in units if u[3] == "statement")
+    whole = next(u for u in units if u[3] == C.NO_BK)
+    rb = C.request_for(bare, by_id, cfg)["params"]
+    rs = C.request_for(shown, by_id, cfg)["params"]
+    rw = C.request_for(whole, by_id, cfg)["params"]
+    assert by_id[bare[5]].theorem not in rb["messages"][0]["content"]
+    assert by_id[shown[5]].theorem in rs["messages"][0]["content"]
+    assert rs["system"] == J.SYSTEM_PROMPT and P.BOOKKEEPING_LINE in rs["system"]
+    assert P.BOOKKEEPING_LINE not in rw["system"]
+    assert rw["messages"][0]["content"].count("[step ") == len(by_id[whole[5]].steps)
+
+
+def test_advance_pilot_then_rest_then_labels(tmp_path):
+    proofs, expert = _proofs()
+    cfg = J.load_config(str(J.DEFAULT_CONFIG))
+    by_id = C.proof_index(proofs, expert)
+    units = C.plan_units(proofs, expert, DESIGN)
+    C.write_plan(tmp_path, units, C.estimate(units, by_id, cfg))
+    client = SimpleNamespace(messages=SimpleNamespace(batches=FakeBatches(_answer)))
+    b = client.messages.batches
+    assert C.advance(tmp_path, by_id, cfg, client, 68.0, pilot=4, chunk=10) == 10
+    assert len(b.created) == 2  # one pilot per model
+    assert C.advance(tmp_path, by_id, cfg, client, 68.0, pilot=4, chunk=10) == 3
+    for bid in b.status:
+        b.status[bid] = "ended"
+    rc, calls = 10, 0
+    while rc == 10:
+        rc = C.advance(tmp_path, by_id, cfg, client, 68.0, pilot=4, chunk=10)
+        for bid in b.status:
+            b.status[bid] = "ended"
+        calls += 1
+    assert rc == 0
+    sent = [r["custom_id"] for _, reqs in b.created for r in reqs]
+    assert sorted(sent) == sorted(u[0] for u in units)  # every request once, none twice
+    lab = __import__("pandas").read_parquet(tmp_path / "labels.parquet")
+    og = lab[lab["judge"] == "claude-haiku-5-5#one_goal"]
+    assert set(zip(og.proof_id, og.step)) == {(p.proof_id, s.step) for p in proofs for s in p.steps}
+    assert "claude-haiku-5-5#one_goal_bare_r2" in set(lab["judge"])
+    assert (lab[lab["judge"] == "claude-haiku-5-5#no_bookkeeping"]["step"] == J.PROOF_LEVEL_STEP).sum() == 3
+    assert json.loads((tmp_path / "summary.json").read_text())["spent_usd"] > 0
+
+
+def test_projection_over_cap_stops(tmp_path):
+    proofs, expert = _proofs()
+    cfg = J.load_config(str(J.DEFAULT_CONFIG))
+    by_id = C.proof_index(proofs, expert)
+    units = C.plan_units(proofs, expert, DESIGN)
+    C.write_plan(tmp_path, units, C.estimate(units, by_id, cfg))
+    client = SimpleNamespace(messages=SimpleNamespace(batches=FakeBatches(_answer)))
+    b = client.messages.batches
+    assert C.advance(tmp_path, by_id, cfg, client, 0.0001, pilot=4, chunk=10) == 10
+    for bid in b.status:
+        b.status[bid] = "ended"
+    assert C.advance(tmp_path, by_id, cfg, client, 0.0001, pilot=4, chunk=10) == 2
+    assert len(b.created) == 2
+    assert C.advance(tmp_path, by_id, cfg, client, 68.0, pilot=4, chunk=10) == 2  # stays stopped
+    assert "STOPPED" in C.status(tmp_path)
+
+
+@pytest.mark.parametrize("model", ["claude-haiku-5-5", "claude-sonnet-5-5"])
+def test_usage_price(model):
+    cfg = J.load_config(str(J.DEFAULT_CONFIG))
+    p = cfg.pricing[model]
+    assert C.usage_usd(model, 1_000_000, 0, 0, 0, cfg) == pytest.approx(p.input / 2)
+
+
+def test_context_views_show_neighbours_and_premises():
+    steps = [J.Step(step=i, tactic=f"tac{i}", state_before=f"goal {i}", state_after=f"after {i}") for i in range(4)]
+    proof = J.Proof(proof_id="p", theorem="thm_name", statement="stmt", steps=steps, n_steps_total=4)
+    first, pos = C.neighbour_view(proof, 0)
+    assert pos == 1 and [s.tactic for s in first.steps] == ["tac0", "tac1"]
+    mid, pos = C.neighbour_view(proof, 2)
+    assert pos == 2 and [s.tactic for s in mid.steps] == ["tac1", "tac2", "tac3"]
+    text = J.render_user(mid)
+    assert "thm_name" not in text and "stmt" not in text and "after 3" not in text
+    pv = J.render_user(C.premise_view(proof, 1, {("p", 1): "Nat.succ_le foo_bar"}))
+    assert "Nat.succ_le, foo_bar" in pv and "thm_name" not in pv
+    assert "none recorded" in J.render_user(C.premise_view(proof, 2, {}))
+    units = C.plan_units([proof], [], C.CONTEXTS_DESIGN)
+    assert len(units) == 8 and {u[3] for u in units} == {C.NEIGHBOURS, C.PREMISES}
+    assert C.judge_name("claude-haiku-5-5", C.NEIGHBOURS) == "claude-haiku-5-5#neighbours_bare"
