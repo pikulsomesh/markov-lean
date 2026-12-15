@@ -1,0 +1,40 @@
+% DRAFT (Dec 15 reframe): new Section 7 for the author's wording; replaces the old Discussion. Limitations reuse
+% the old text, with the reading-context and single-family points added.
+\section{What the evidence supports}
+\label{sec:discussion}
+
+\paragraph{What we claim.} Lean proofs in Mathlib move between areas of mathematics, and research formalizations
+move more: a third of Mathlib proofs of 8 or more tactics change area in the judges' labels, against two thirds or
+more in human-written research projects. A proof keeps a dominant area and leaves it mostly on short detours.
+Labellers that read the whole proof put adjacent steps in one area more often than labellers that read one goal,
+for every judge we could compare on the same proofs (Claude Haiku, Claude Sonnet and StepFun). In whole-proof labels
+these runs sit on the edges of the goal tree, between a step and the steps that work on the goals it produces, and
+are the same whatever order the tree is written in; the same judge reading one goal at a time puts no runs there.
+
+\paragraph{What we do not claim.} We do not claim that proofs are coherent in area beyond what whole-proof labels
+show: labels made one goal at a time have no runs, on the trace or on the tree, and label errors alone span the
+observed trace ratio. Which of the two readings is right, that context reveals a goal's area or that a judge carries
+it forward, these labels cannot settle; contexts D and E are designed to. We do not
+claim that area labels help provers: our tests bound the effect of an area prior to a few percent of problems, and
+a soft retrieval bonus helps only on steps next to a transition. The judges' labels of switches remain the least
+reliable part of the data (Section~\ref{sec:reliability}).
+
+\paragraph{Limitations.} Switch rates per move reflect Mathlib's proof style as much as the mathematics, and MSC
+classes mix subject with idiom: analysis written through filters can read as topology. The whole-proof judges see
+the theorem's name, which can encode its area, and the tactic text, which names cited lemmas; their prompt gives
+bookkeeping goals the area of the surrounding argument (Appendix~\ref{app:judge-prompt}), which can create runs, and
+they may have seen Mathlib and the benchmarks in training. Independent errors in one-goal labels pull
+$\rho_{\mathrm{wp}}$ toward 1 and can hide a small order effect. Goal states over 1{,}500 characters are cut in the
+middle. The classifier's own label errors pull its ratio toward 1 (Proposition~\ref{prop:noise}), so the
+calibrated values can under-correct. One expert labelled 301 steps, and no second human rater checked them.
+The one-goal contrasts rest on Haiku for 2{,}114 proofs, Sonnet for 445 and StepFun for 982; the tree analysis on
+one-goal labels uses Haiku alone. The matched ratio uses only pairs that have equally similar far pairs in the same
+proof: 44.5\% of the 83{,}269 adjacent pairs enter it, and the excluded pairs switch less often (0.093 against
+0.129), so the ratio describes the more varied parts of proofs. Goal trees are recovered from the goals before and
+after each tactic, and steps that no rule links to a parent are left out of every tree relation
+(Appendix~\ref{app:goal_tree}).
+
+\paragraph{Conclusion.} Asking whether Lean proofs move between areas separates into three questions with different
+answers. Diversity is real and larger outside Mathlib. Coherence, along the trace and along the goal tree, depends
+on what the labeller reads: a judge given the whole proof follows the goal tree, and a judge given one goal does not.
+Studies that label proof steps with language models should therefore report the labeller's context with the result.

@@ -4,6 +4,30 @@
 
 \section{How proofs move between areas}
 \label{app:dynamics}
+% DRAFT (Dec 15 reframe): figure moved here from the main text, unchanged.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_area_moves.pdf}
+  % DRAFT (Dec 14 r14): caption made to stand alone and shortened; detour shares left to Section 4.3, pointers to the
+  % appendix figures cut for space.
+  \caption{Under the judges' labels, Mathlib proofs change area, their labels come in runs, and each proof keeps a
+  dominant area (the area most of its labelled steps have). A step's label is the area both judges give it; a switch
+  is a change of area between consecutive labelled steps. (A) Three Mathlib proofs, one box per labelled step coloured
+  % DRAFT r20: what the p-group example's hops stand for (labels 20, 20, 20, 11, 11, 11, 11, 20, 11 on one argument).
+  by area, a bar at each switch; the p-group proof's hops between group theory (20) and number theory (11) within one
+  % DRAFT r22: interpretive clause replaced by what the hops are (20 and 11 share one of the six coarse groups, Table 5).
+argument are hops that the six coarse groups of Section~\ref{sec:switches} merge. (B) Switches per move by proof length, observed and with each proof's areas
+  % DRAFT (Dec 14 r16): caption shortened for space (wording only).
+  shuffled (ratio 0.71 [0.70, 0.72]). (C) Share of a step's moves into each area, eight areas with most steps; stays
+  (boxed diagonal) printed, outside the colour scale. (D) Share of steps in the area
+  % DRAFT (Dec 14 r15): the per-proof chain (App. home-nulls, cache chain) replaces the pooled chain; zoomed axis.
+  of the step $k$ labelled steps earlier: observed, a per-proof chain (a pooled area chain mixed with the proof's own
+  past areas; Appendix~\ref{app:home-nulls}), a model with a hidden home area per proof
+  (Section~\ref{sec:home}) and the within-proof shuffle, within 0.022 of the data from $k = 2$ on. Intervals:
+  95\% bootstrap over the
+  \resSwitchJudgeProofs{} proofs.}
+  \label{fig:area-moves}
+\end{figure*}
 % results/robustness/area_dynamics/REPORT.md (PR 108) and results/robustness/home_model/REPORT.md (PR 114).
 All numbers in this section use the consensus labels of the 7{,}781 Mathlib proofs with two or more
 consensus-labelled steps: 83{,}269 moves between consecutive labelled steps, of which 9{,}069 (10.9\%) are

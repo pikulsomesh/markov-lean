@@ -1,0 +1,77 @@
+% DRAFT (Dec 15 reframe): introduction rebuilt around the broader question (how area structure appears in formal
+% proofs) with three quantities and five research questions, following the audit outline. Every sentence is new
+% and for the author's wording; numbers as in the abstract.
+\section{Introduction}
+\label{sec:intro}
+
+Proofs often borrow from more than one area of mathematics. An inequality in analysis may close with an algebraic
+identity, and a number theory goal may reduce to a counting argument. In the Lean proof assistant
+\citep{demoura2021lean4}, tactics, commands that each turn a goal (the proposition still to be proved) into new
+goals, build a proof as a tree of goals. Neural provers and premise retrievers for Lean
+\citep{yang2023leandojo,xin2025deepseekproverv15} read each goal as text and have no notion of its area. Whether
+they could gain from one depends on questions that have not been measured: how many areas a formal proof touches,
+whether nearby goals share an area, and where along a proof the area changes.
+
+No Lean source records the area of a goal, so we label it. A goal's area is its top-level class in the
+Mathematics Subject Classification (MSC 2020) \citep{msc2020}, such as 11 for number theory or 26 for real
+functions. Two LLM judges, Claude Haiku 5.5 and Claude Sonnet 5.5, read each proof and name the area of the goal
+before every step of \resNumProofs{} proofs from Mathlib, Lean's community mathematics library
+\citep{mathlib2020}, traced by LeanDojo \citep{yang2023leandojo}. Measuring order in such labels is harder than it
+looks. Consecutive goals share most of their text, so any labeller produces runs of one area; and a labeller that
+reads the whole proof can carry one area forward from step to step whatever each goal says. A comparison with a
+shuffle therefore measures goal similarity and labeller context as much as the proof.
+
+We separate three quantities (Section~\ref{sec:method}). \emph{Diversity} is whether a proof involves several
+areas. \emph{Coherence} is whether neighbouring goals share an area more often than equally similar goals
+elsewhere in the same proof, measured by the within-proof matched ratio $\rho_{\mathrm{wp}}$, which is 1 without
+order and below 1 when labels come in runs. \emph{Transitions} are where the area changes, along the printed trace
+or along the goal tree. We then ask five research questions (RQ):
+\begin{description}[leftmargin=0pt,itemsep=1pt,topsep=2pt,parsep=0pt,font=\normalfont\bfseries]
+  \item[RQ1] How reliable are LLM area labels, and how does what the labeller reads change them?
+  \item[RQ2] How diverse are proofs in area, and how much coherence is left once goal similarity, label errors and
+  labeller context are each accounted for?
+  \item[RQ3] Where along the proof tree do areas change?
+  \item[RQ4] Do research formalizations, written by people or by AI systems, look like Mathlib?
+  \item[RQ5] Does area information help premise retrieval or proof search?
+\end{description}
+
+The answers, with 95\% intervals from a bootstrap over proofs:
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+  \item \textbf{RQ1.} The judges are accurate on competition statements (\resGoldAccHaiku\% and
+  \resGoldAccSonnet\%), but agreement between judges of several model families does not check correctness, because
+  their errors fall on the same problems. What a judge reads changes its labels' order more than which judge it is
+  (Section~\ref{sec:reliability}).
+  \item \textbf{RQ2.} \resSwitchJudgeHas\% [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] of proofs change area
+  under the judges' consensus; the share ranges from 22.6\% to 60.3\% with the area grouping and the label rule.
+  The switch ratio goes from 0.71 against a shuffle to \resCoherenceWP{} at matched goal similarity and
+  \resCoherenceCal{} against a goal-only classifier. The same judge labelling one goal at a time gives no runs: for
+  Haiku, 0.85 [0.83, 0.88] whole against 0.99 [0.95, 1.03] and 1.02 [0.98, 1.06] one goal, on the same proofs;
+  StepFun's judge shows the same gap (Section~\ref{sec:switches}).
+  \item \textbf{RQ3.} In whole-proof labels, the coherence that survives a goal-only classifier sits on goal-tree
+  edges, from a goal to the goals it produces (calibrated 0.745 [0.700, 0.794]); siblings and trace-adjacent steps
+  that are not tree edges sit at about 1, and the tree-edge ratio does not depend on how the tree is printed. When
+  Haiku labels one goal at a time, its tree edges show no runs either (calibrated 0.943 and 0.961, intervals
+  including 1; Section~\ref{sec:tree}).
+  \item \textbf{RQ4.} Six research formalizations give matched ratios like Mathlib's (0.83 to 0.93) but more of
+  their proofs change area (48\% to 80\%; Section~\ref{sec:projects}).
+  \item \textbf{RQ5.} Proofs cross areas by citing lemmas from other areas. Restricting retrieval to the goal's area
+  loses 4.6 points of recall@10; a soft area bonus gains 1.5 points only on steps just before a switch; area priors
+  change at most 2.6\% of competition problems in proof search (Section~\ref{sec:premises}).
+\end{itemize}
+The strongest claim the evidence supports is that the apparent area coherence of a formal proof is mostly goal
+similarity and labeller context: a judge that reads the whole proof carries a goal's area to the goals it produces,
+and a judge that reads one goal does not. We do not claim that proofs move
+between areas in an order that is a property of the mathematics, that agreeing judges are correct, or that area
+knowledge helps provers (Section~\ref{sec:discussion}).
+
+\paragraph{Contributions.}
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+  \item A measurement framework for area structure in formal proofs: three quantities, the within-proof matched
+  ratio, and a chain of controls for goal similarity, label errors and labeller context.
+  \item An annotation result: coherence measured with LLM labels depends on what the labeller reads, shown with the
+  same judges in five reading contexts and with judges of three model families.
+  \item A structural result: in whole-proof labels the coherence that survives the controls lies along the goal
+  tree, not the printed order, and the same judge reading one goal at a time does not reproduce it.
+  \item Downstream tests with bounded nulls for retrieval and proof search, and step-level MSC labels for
+  \resNumProofs{} Mathlib proofs with the code to recompute every number.
+\end{itemize}

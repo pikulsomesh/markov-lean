@@ -1,0 +1,55 @@
+% DRAFT (Dec 15 reframe): Section 5 (RQ3) new, from results/reframe/tree_edges/REPORT.md (PR 186) and, for the
+% one-goal labels, results/reframe/tree_edges_contexts/ (Haiku whole proof against Haiku one goal on the same
+% 2,114 proofs; reduced bootstrap). For the author's wording.
+\section{Transitions along the goal tree (RQ3)}
+\label{sec:tree}
+
+The trace is one way of writing a tree down. We therefore ask where in the tree the coherence of
+Section~\ref{sec:switches} sits, comparing each relation with pairs 3 to 10 tree edges apart in the same proof and
+goal-similarity cell (Figure~\ref{fig:tree}A and Figure~\ref{fig:progression}C).
+
+\paragraph{Tree edges.} A step and the step that works on a goal it produced switch area at 0.087 [0.083, 0.090]
+per pair, half the rate of trace neighbours that are not tree edges (0.171). Their matched ratio is 0.680 [0.653,
+0.709], 0.745 [0.700, 0.794] after dividing by the goal-only classifier's ratio on the same pairs, whether the
+parent produced one goal (calibrated 0.753) or several (0.739). Siblings, goals produced by one step, are at 0.909
+[0.873, 0.945] and 1.003 [0.933, 1.076] calibrated, the classifier's own level; steps adjacent in the trace that
+are not tree edges are at 0.984 [0.963, 1.006]; and pairs on one branch switch 0.971 [0.940, 1.003] times as often
+as pairs on different branches at the same tree distance. The tree-edge ratio is similar across subtree sizes
+(0.657 to 0.712) and proof lengths (0.666 to 0.723; Figure~\ref{fig:tree}D).
+
+\paragraph{Order of writing.} The trace ratio depends on how the tree is linearised: 0.817 [0.795, 0.839] in the
+order the author wrote the tactics, 0.897 in LeanDojo's trace, 0.909 breadth-first and 0.912 for random orders
+consistent with the tree (Figure~\ref{fig:tree}C). The tree-edge ratio is 0.680 under every order, so the trace
+ratio of Section~\ref{sec:switches} mixes tree edges with other pairs in proportions the printer chooses, and the
+headline value is conservative.
+
+\paragraph{A goal-preserving null.} Permuting labels within a proof among steps at the same tree depth and in the
+same similarity bin keeps the goals, the tree and the proof's area counts. This null moves few labels (1.9\% per
+permutation), and its tree-edge ratio averages 0.746 (middle 95\% of 200 permutations [0.734, 0.758]); the observed
+0.680 is below every permutation (observed over null 0.911 [0.894, 0.930]; Figure~\ref{fig:tree}B).
+
+% DRAFT (Dec 15): results/reframe/tree_edges_contexts (markov_lean.tree_edges_contexts): Haiku's own labels on its
+% 2,114 one-goal proofs, same trees, pairs and classifier in every run.
+\paragraph{Does the tree result need whole-proof context?} It does. We repeat the analysis with Haiku's own labels on
+the 2{,}114 proofs it labelled in three contexts (same trees, reference pairs and classifier;
+Figure~\ref{fig:progression}C, lower rows). Reading whole proofs, Haiku's tree edges give 0.682 [0.651, 0.715]
+(calibrated 0.749 [0.683, 0.816]), as the consensus does. Labelling one goal at a time, the same judge gives 0.918
+[0.869, 0.970] with the statement shown (calibrated 0.943 [0.837, 1.048]) and 0.964 [0.911, 1.026] with it hidden
+(calibrated 0.961 [0.856, 1.063]); against the goal-preserving null, the whole-proof labels sit at 0.915 [0.893,
+0.936] and the hidden-statement labels at 1.003 [0.977, 1.028]. The tree result therefore describes how a judge that
+reads the whole proof labels it: it carries a goal's area to the goals that goal produces. Context D, which shows a judge
+only the previous, current and next goal, tests whether this much local context is enough.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_tree_edges.pdf}
+  \caption{Area coherence sits on goal-tree edges, whatever order the tree is written in. Consensus labels,
+  \resSwitchJudgeProofs{} proofs. (A) Matched ratio $\rho$ by relation, against pairs 3 to 10 tree edges apart in
+  the same proof and goal-similarity cell, for the judges (filled) and the goal-only classifier (open diamonds):
+  continuation and split tree edges, siblings, one branch, different branches, and trace neighbours that are not tree
+  edges. (B) Tree-edge and trace ratios against 200 permutations of labels within proof, tree depth and similarity
+  bin. (C) $\rho_{\mathrm{wp}}$ of five linearisations of the same trees; band: the tree-edge ratio, the same under
+  every order. (D) Tree-edge ratio by the size of the child's subtree and by proof-length tertile. Dashed: 1, no
+  order. Lines and band: 95\% bootstrap intervals over proofs.}
+  \label{fig:tree}
+\end{figure*}

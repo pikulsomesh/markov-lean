@@ -1,0 +1,62 @@
+% DRAFT (Dec 15 reframe): new Section 3 for the author's wording. Numbers: results/reframe/annotation_matrix
+% (REPORT.md parts 1-3, 5), results/gold_by_source, results/review3 (expert), data/repro/claude_one_goal.
+\section{How reliable are step labels? (RQ1)}
+\label{sec:reliability}
+% DRAFT (Dec 15 reframe): summary table of the reliability checks (results/reframe/annotation_matrix REPORT parts
+% 1b, 3, 5; results/gold_by_source; expert: results/calibration/expert).
+\begin{table}[t]
+  \centering
+  \caption{Reliability checks on the area labels. Accuracy against gold areas is a check on statements; the other
+  rows are on proof steps. 95\% bootstrap intervals (exact binomial for the expert's switches).}
+  \label{tab:reliability}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Check & Value [95\%] & On \\
+    \midrule
+    Haiku, gold accuracy & \resGoldAccHaiku\% [\resGoldAccHaikuLo, \resGoldAccHaikuHi] & \resGoldStrict{} statements \\
+    Sonnet, gold accuracy & \resGoldAccSonnet\% [\resGoldAccSonnetLo, \resGoldAccSonnetHi] & same \\
+    Most common area & \resGoldMajority\% & same \\
+    Seven judges, vote & 89.6\% [84.5, 94.0] & 158 problems \\
+    \quad one family left out & 88.3\% to 90.2\% & same \\
+    \quad errors shared (Fleiss $\kappa$) & 0.65 [0.51, 0.76] & same \\
+    Consensus vs expert ($\kappa$) & \resExpKappa{} (77\% agree) & 301 steps \\
+    \quad expert splits a judge switch & 6 of 23 [10, 48]\% & 23 switches \\
+    Haiku one goal, repeat ($\kappa$) & 0.947; 0.952 no statement & 2{,}114 proofs \\
+    Haiku whole proof, rerun ($\kappa$) & 0.807 & 300 proofs \\
+    Goal-text classifier, file held out & 74.3\% [73.5, 75.1] & all steps \\
+    \quad folder held out & 57.8\% [56.7, 58.9] & all steps \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Accuracy against fixed answers.} Table~\ref{tab:reliability} collects the checks. On the strict gold set, statements whose area is fixed by their source,
+Haiku reaches \resGoldAccHaiku\% [\resGoldAccHaikuLo, \resGoldAccHaikuHi] and Sonnet \resGoldAccSonnet\%
+[\resGoldAccSonnetLo, \resGoldAccSonnetHi] exact accuracy, against \resGoldMajority\% for always answering the most
+common area; the two agree on steps at $\kappa = \resJudgeKappa$ (Appendix~\ref{app:gold-by-source}). Seven judges
+from six model families, voting, reach 89.6\% [84.5, 94.0] on 158 gold problems, and 88.3\% to 90.2\% with any one
+family left out. Their errors are not independent: the Fleiss $\kappa$ of their right-or-wrong indicators is 0.65
+[0.51, 0.76], so a problem one judge misses is a problem most miss, and adding judges from other families buys
+little accuracy (Appendix~\ref{app:third-judge}).
+
+\paragraph{Agreement with an expert.} One author, acting as the expert, labelled 301 sampled steps from the goal and
+the theorem's statement, without seeing a judge label. The consensus agrees on 77\% of steps ($\kappa =
+\resExpKappa$), but the expert gives different areas to both sides of only 6 of 23 sampled judge switches (exact
+interval [10, 48]\%). The expert nearly always gave a step the area of the theorem's statement, so this check lowers
+our confidence in step-level switch counts without bounding them (Appendix~\ref{app:expert}).
+
+\paragraph{Stability.} Asked again, Haiku repeats its one-goal labels on 95.5\% of steps ($\kappa = 0.947$, statement
+shown) and 95.9\% ($\kappa = 0.952$, names hidden), and the two runs' ratios differ by 0.02 and 0.03. Two
+whole-proof runs of Haiku agree on 85.1\% of steps ($\kappa = 0.807$, 300 proofs) and their ratios differ by 0.014
+[$-0.048$, 0.079]. Context, not sampling noise, is what moves the labels (Section~\ref{sec:switches}).
+
+\paragraph{What the goal text alone carries.} A classifier that sees only a step's goal, trained across folds that
+hold out whole Mathlib files, matches the consensus on 74.3\% [73.5, 75.1] of steps (macro-F1 0.445, expected
+calibration error 0.072), and on 57.8\% when a whole top-level folder is held out
+(Appendix~\ref{app:context-free}). Most of an area label is in the goal itself; the part that is not is where the
+judges' reading of the proof enters.
+
+% DRAFT: one-sentence consequence for the rest of the paper.
+These checks shape the rest of the paper: every comparison of reading contexts below holds the judge and the proofs
+fixed, and every ratio is read against the range that label errors alone produce.

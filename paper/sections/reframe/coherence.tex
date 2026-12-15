@@ -1,0 +1,101 @@
+% DRAFT (Dec 15 reframe): Section 4 (RQ2) assembled from the old Sections 4.2 and 4.3 with the Claude one-goal run
+% added. New numbers: Haiku and Sonnet one-goal contrasts from results/reframe/annotation_matrix/pairs.csv (same
+% proofs, same judge); the rest as in r22. For the author's wording.
+\section{Diversity and coherence (RQ2)}
+\label{sec:switches}
+
+\paragraph{Diversity.} Most proofs stay in one area. Under the consensus, \resSwitchJudgeHas\%
+[\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] of the \resSwitchJudgeProofs{} proofs with two or more labelled steps
+change area at least once, and 10.7\% of labelled steps lie outside their proof's most common area. The prevalence
+depends on the grouping and the label rule, so we report it per population: on the same proofs, six coarse area
+groups give 22.6\%; on all \resNumProofs{} proofs, each judge alone gives 54.3\% (Sonnet) to 60.3\% (Haiku), and a
+latent-class model that keeps the steps the judges disagree on gives 55.5\% (Table~\ref{tab:prevalence} in
+Appendix~\ref{app:two-judge-model}). One-goal labels switch in fewer proofs than whole-proof labels of the same
+judge (Haiku: 43.3\% with the statement, 39.6\% without, against 58.3\% whole, on the same 2{,}114 proofs), so
+prevalence is a property of the labels as much as of the proofs. When a proof leaves its most common area it
+usually returns: 59.6\% [58.6, 60.6] of switches are detours, against 73.5\% for a shuffle of the proof's own areas
+(Section~\ref{sec:home}).
+
+\paragraph{Coherence, one control at a time.} Figure~\ref{fig:progression}A and Table~\ref{tab:three-ratios} add
+one control at a time. Against a shuffle of each proof's areas, the consensus labels switch at 0.71 [0.70, 0.72] of
+the shuffled rate. A goal-only classifier that reads one goal gives almost the same raw ratio
+(Appendix~\ref{app:context-free}), so this ratio mostly measures that consecutive goals look alike. At matched goal
+similarity within the proof the ratio is \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi], and divided by
+the goal-only classifier's ratio on the same pairs \resCoherenceCal{} [\resCoherenceCalLo, \resCoherenceCalHi].
+Label errors at rates measured on our data, some repeated on neighbouring steps, give 0.745 to 1.011 with no order
+at all (the \emph{no-order range}; Appendix~\ref{app:error_persistence}), and relabelling 125 steps, 0.14\% of
+labelled steps, would bring \resCoherenceWP{} to 1 (Appendix~\ref{app:order_trims}). Matching therefore removes
+most of the apparent order, and what is left is within what errors can make.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_progression.pdf}
+  \caption{Measured area coherence shrinks as each source of apparent order is removed, disappears when a judge
+  labels one goal at a time, and lies on goal-tree edges only in whole-proof labels. Switch ratio: adjacent switch rate over a
+  reference rate; 1 (dashed) is no order for error-free labels, below 1 means runs. (A) Claude consensus labels:
+  against each proof's shuffle; within the proof at matched goal similarity ($\rho_{\mathrm{wp}}$); and divided by
+  a goal-only classifier's $\rho_{\mathrm{wp}}$ on the same pairs. Grey band: the range that label errors at
+  measured rates give with no order. (B) $\rho_{\mathrm{wp}}$ of one judge reading the whole proof (circles) and the
+  same judge labelling one goal per request with the statement (squares) or with the theorem's name and statement
+  hidden (open triangles), on the proofs both label sets share (number in parentheses). (C) Classifier-adjusted
+  $\rho_{\mathrm{wp}}$ by relation in the goal tree: consensus labels (upper rows; edge, a goal and a goal it
+  produces), and Haiku's tree edges in three reading contexts on its 2{,}114 proofs (lower rows). Lines: 95\% bootstrap intervals over
+  proofs.}
+  \label{fig:progression}
+\end{figure*}
+
+\paragraph{Labeller context.} The largest remaining factor is what the labeller reads
+(Figure~\ref{fig:progression}B). Claude Haiku 5.5, labelling the same 2{,}114 proofs, gives $\rho_{\mathrm{wp}} =
+0.855$ [0.826, 0.880] reading whole proofs, 0.989 [0.950, 1.027] one goal at a time with the statement and 1.019
+[0.978, 1.063] with the statement hidden; whole over one goal is 0.864 [0.825, 0.908] and 0.838 [0.798, 0.882]. The
+StepFun judge gives \resOGBRhoAllBatched{} [\resOGBRhoAllBatchedLo, \resOGBRhoAllBatchedHi] whole against
+\resOGBRhoAllOneGoalBare{} [\resOGBRhoAllOneGoalBareLo, \resOGBRhoAllOneGoalBareHi] one goal with the statement hidden on
+the same \resOGBProofsUsed{} proofs, and Sonnet, on 445 proofs, gives 0.923 whole against 0.973 and 1.054 one goal (whole over one goal 0.949 [0.861,
+1.053] and 0.876 [0.791, 0.970]). Two explanations predict this
+gap. Whole-proof context may let a judge see the area a goal belongs to, so that one-goal labels miss real order;
+or a judge that reads the whole proof may carry an area forward, so that whole-proof runs are made by the labeller.
+One-goal labels are noisier, and independent noise pulls $\rho_{\mathrm{wp}}$ toward 1, but Haiku's repeated
+one-goal requests agree on 95.5\% of steps ($\kappa = 0.947$) and their ratios agree (0.989 and 1.011), so call
+noise does not explain the gap (Section~\ref{sec:reliability}). The instruction to give bookkeeping goals the area of
+the surrounding argument does not explain it either: without it, Haiku's whole-proof ratio is unchanged (ratio
+0.993 [0.961, 1.028]). We cannot tell from these labels which explanation holds; contexts D and E, which show
+neighbouring goals or cited lemma names without the whole proof, are meant to separate them.
+
+\paragraph{Order in the sequence of areas.}
+\label{sec:home}
+Beyond adjacent steps, proofs keep their mix of areas. A first-order area chain pooled over proofs predicts that
+56\% of steps share the area of the step six labelled steps earlier; the observed share is 82\%, and a shuffle of
+each proof's own areas gives 83\%, within 0.022 of the observed curve from lag 2 on
+(Figure~\ref{fig:area-moves} in Appendix~\ref{app:dynamics}). The slow decay is each proof's mix, not its order. A
+hidden semi-Markov model that gives each proof a home area predicts held-out next areas no better than chains that
+learn each proof's own areas (Appendix~\ref{app:home-nulls}).
+With Mathlib files held out, a next-area tool that pools this model with the goal-only classifier ranks the
+destination of a switch among its top three areas for 87.2\% [86.2, 88.3] of switches given the judges' labels of
+past steps, an upper bound because those labels look ahead, and for 50.0\% [48.8, 51.2] labelling past steps itself
+(Appendices~\ref{sec:suggest} and~\ref{app:next-area-heldout}).
+
+\begin{table}[t]
+  \caption{Each control moves the ratio toward 1. Ratio: adjacent switch rate over a reference; 95\% bootstrap
+  intervals over proofs (sampling only). Whole/one goal: the same judge on the same proofs.}
+  \label{tab:three-ratios}
+  \centering\small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Labels and reference & Ratio [95\%] & Proofs \\
+    \midrule
+    Consensus, raw (shuffle) & 0.71 [0.70, 0.72] & \resSwitchJudgeProofs \\
+    Consensus, $\rho_{\mathrm{wp}}$ & \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi] & 6{,}578 \\
+    \quad over goal-only classifier & \resCoherenceCal{} [\resCoherenceCalLo, \resCoherenceCalHi] & 6{,}578 \\
+    \quad kept where LLM-free agrees & 1.02 [0.94, 1.11] & 5{,}567 \\
+    No order, label errors & 0.745--1.011 & 6{,}578 \\
+    \midrule
+    Haiku, whole proof & 0.855 [0.826, 0.880] & 2{,}114 \\
+    Haiku, one goal & 0.989 [0.950, 1.027] & 2{,}114 \\
+    Haiku, one goal, no statement & 1.019 [0.978, 1.063] & 2{,}114 \\
+    Haiku, whole / one goal & 0.864 [0.825, 0.908] & 2{,}114 \\
+    StepFun, whole proof & \resOGBRhoAllBatched{} [\resOGBRhoAllBatchedLo, \resOGBRhoAllBatchedHi] & \resOGBProofsUsed \\
+    StepFun, one goal, no statement & \resOGBRhoAllOneGoalBare{} [\resOGBRhoAllOneGoalBareLo, \resOGBRhoAllOneGoalBareHi] & \resOGBProofsUsed \\
+    \bottomrule
+  \end{tabular}
+\end{table}
