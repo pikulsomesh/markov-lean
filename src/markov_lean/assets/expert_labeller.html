@@ -96,7 +96,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
         <summary>Statement (the proof's initial goal)</summary>
         <pre class="stmt" id="stmt"></pre>
       </details>
-      <div class="label">Tactic at this step</div>
+      <div class="label" id="tacticLabel">Tactic at this step</div>
       <pre class="tactic" id="tactic"></pre>
       <div class="label">Goal before this step: label this</div>
       <pre class="goal" id="goal"></pre>
@@ -106,6 +106,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width
       <p>Give the MSC 2020 top-level area that the mathematics of <b>this goal</b> belongs to, as a working mathematician would classify it. Classify the goal, not the tactic: <code>simp</code>, <code>ring</code> or <code>omega</code> say nothing about the area.</p>
       <p class="full-only">A step can sit in a different area from the theorem (a real-analysis estimate inside a number-theory proof): label what the step is about. A goal that is only bookkeeping (introducing variables, splitting a conjunction) takes the area of the surrounding argument, which here means the theorem's area, unless the goal itself is about logic or set theory.</p>
       <p class="goal-only" style="display:none">This pass shows <b>only the tactic and the goal</b>: no theorem name and no statement, on purpose. Read the hypotheses and the target and label the area they are about. Don't guess what the whole proof is about. If the goal is only bookkeeping and nothing in it points to an area, press <b>Can't tell</b>; if two areas fit about equally, mark <b>unsure</b>. Take the time a careful label needs: the point of this pass is to look at the goal itself.</p>
+      <p class="blind-only" style="display:none">This pass shows <b>only the goal</b>: no theorem name, no statement and no tactic, on purpose. The lines above the <code>⊢</code> are the hypotheses (the objects and facts available); the line starting with <code>⊢</code> is what remains to be proved. Label the area of mathematics that this goal is about, as you would classify a short lemma stating it. Use the types and objects in the hypotheses as well as the target. Do not try to guess the whole proof. Always pick the closest area; if it is a guess or two areas fit about equally well, press <b>Unsure</b> first and then pick the one you lean to. Press <b>Can't tell</b> only when the goal has no mathematical content at all (for example <code>⊢ True</code>).</p>
       <p>These are the judges' instructions, word for word where possible. Steps come in a random order from many proofs, so judge each goal on its own. Mark <b>unsure</b> when two areas are about equally plausible; <b>skip</b> only when you cannot tell at all.</p>
       <p>Your labels save to <code id="labelsFile">data/expert/labels.csv</code> after every answer. You can stop any time and come back: run the same command and it picks up where you left off.</p>
     </div>
@@ -166,6 +167,14 @@ async function load() {
     mode = d.mode || "full";
     if (mode !== "full") LS = LS + "-" + mode;  // a separate browser backup per pass
     if (d.labels_file) $("labelsFile").textContent = d.labels_file;
+    if (mode === "blind") {
+      $("title").textContent = "Area of each goal (goal text only)";
+      document.title = "Blind goal labels";
+      ["thmLabel", "thm", "stmtBox", "tacticLabel", "tactic"].forEach((k) => ($(k).style.display = "none"));
+      document.querySelectorAll(".full-only").forEach((e) => (e.style.display = "none"));
+      document.querySelectorAll(".blind-only").forEach((e) => (e.style.display = ""));
+      $("guide").style.display = "block";
+    }
     if (mode === "goal") {
       $("title").textContent = "Area of each goal (goal only, no theorem shown)";
       document.title = "Goal-only labels";
@@ -176,7 +185,7 @@ async function load() {
     }
     labels = await (await fetch("/api/labels")).json();
   } catch (e) {
-    banner("This page needs its little local server. In Terminal: cd ~/markov-lean && scripts/expert_labels.sh");
+    banner("This page needs its little local server. Start it again in Terminal (see the guide) and reload this page.");
     return;
   }
   // labels saved only in this browser (server was down) go back to the server
@@ -269,7 +278,7 @@ async function post(row, quiet) {
     return true;
   } catch (e) {
     s.className = "stat err"; s.textContent = "NOT SAVED to the file";
-    banner("Could not reach the local server, so this answer is kept only in this browser. Start it again (scripts/expert_labels.sh) and reload; it will catch up.");
+    banner("Could not reach the local server, so this answer is kept only in this browser. Start it again in Terminal (see the guide) and reload; it will catch up.");
     return false;
   }
 }
@@ -293,7 +302,7 @@ function next(unlabelledFirst) {
       const j = (idx + k) % items.length;
       if (!labels[items[j].item]) { idx = j; return show(); }
     }
-    $("current").innerHTML = "<b>All done.</b> Thank you. Push the labels with the command in the PR.";
+    $("current").innerHTML = "<b>All done.</b> Thank you. Stop the server (Ctrl-C in Terminal) and push the labels as the guide says.";
     return stats();
   }
   idx = Math.min(items.length - 1, idx + 1); show();

@@ -10,8 +10,7 @@ draws 152 pairs of consensus-labelled steps that enter $\rho_{\mathrm{wp}}$ in f
 call a switch (24 draws from 9{,}069) or a stay (52 from 74{,}200), and far pairs the judges call a switch (24 from
 29{,}426) or a stay (52 from 130{,}738), with more draws where the variance is. That gives 303 distinct steps. A local
 page showed one step at a time in random order, with the theorem's name and statement, the tactic and the goal before
-it, and no judge label or neighbouring step. The labeller labelled 301 steps (2 skipped, 47 marked unsure) in 18.8
-minutes, a median of 3.3 seconds a step.
+it, and no judge label or neighbouring step. The labeller labelled 301 steps (2 skipped, 47 marked unsure).
 
 % DRAFT: usable pairs and the interval method stated.
 % DRAFT (Dec 14 r14): the exact (Clopper-Pearson) interval [10, 48], as in Section 4.1, replaces the bootstrap [9, 43].
@@ -30,11 +29,37 @@ The ratio $\rho_{\mathrm{wp}}$ cannot be estimated this way: the sample holds to
 runs from near 0 past 2.
 
 % DRAFT: "likely upper bounds" removed.
-We read this pass as provisional. Its labels nearly always give both steps of a pair one area, and three seconds a
-step fits labelling from the statement rather than from the goal; the judges were asked to label the goal.
+We read this pass as provisional. Its labels nearly always give both steps of a pair one area, which fits labelling from the statement rather
+than from the goal; the judges were asked to label the goal.
 % DRAFT: process note removed; what this pass can and cannot support stated.
-A goal-only relabel of the sampled switch pairs, by people and by a judge that sees one goal per call, is not part
-of this paper. The prevalence and switch counts of
+Appendix~\ref{app:expert-blind} repeats the pass with the goal alone. The prevalence and switch counts of
 Section~\ref{sec:switches} are therefore the judges', and this pass lowers our confidence in them without bounding
 them. The order statistics compare the judges' labels with themselves, so this pass does not test them, and they
 remain open to the context effect of Section~\ref{sec:switches}.
+
+% DRAFT blind: results/reframe/blind_check/REPORT.md and summary.json; design in data/expert/blind/design.json
+% (expert_labels.py sample-blind); exact intervals from ppi_exact.py. No labelling time reported.
+\subsection{A second pass with the goal alone}
+\label{app:expert-blind}
+The same author labelled a fresh sample of 100 adjacent pairs of consensus-labelled steps, 50 drawn uniformly with
+replacement from the 9{,}069 judge switches and 50 from the 74{,}200 judge stays, 200 distinct steps in all. A local
+page showed one step at a time in random order with its goal text only: no theorem name or statement, no tactic, no
+neighbouring step and no judge label, and the page did not say which steps were paired. Haiku and Sonnet agree on
+every sampled step, so the consensus, Haiku and Sonnet give the same agreement figures. The expert labelled all 200
+steps (none skipped as impossible to tell) and marked 64 unsure, 35 at switch ends and 29 at stays.
+
+The expert's area equals the consensus on 80.0\% [71.1, 86.7] of the steps from judge stays and 37.0\% [28.2, 46.8]
+of the steps at the ends of a judge switch (Wilson intervals). The expert also labels a switch in 7 of 50 judge
+switches (14\% [7, 26]) and in 2 of 50 judge stays (4\% [1, 14]). With known stratum weights, the difference
+(prediction-powered) estimator of Appendix~\ref{app:ppi_exact} gives an adjacent switch rate of 0.051, exact interval
+[0.011, 0.131] (Jeffreys [0.021, 0.125]), against the judges' 0.109; the ratio of the two is 0.47 [0.10, 1.20]. On
+the 61 pairs with neither step marked unsure (26 switches, 35 stays) the rate is 0.004 [0.000, 0.090]. The labeller
+chose that subset, so it is not a random sample of moves. A percentile bootstrap within strata gives narrower
+intervals ([0.011, 0.107] and [0.000, 0.013]) but under-covers when a stratum holds few switches
+(Appendix~\ref{app:ppi_exact}), so we report the exact ones.
+
+Two readings fit these numbers. The judges may split goals that a reader of the goal alone keeps in one area, or one
+person reading goals alone may keep returning to the areas they know best. Either way the second pass agrees with the
+first and with Section~\ref{sec:switches}: the switch rate depends on who labels and what they read. The pass has
+one labeller and samples adjacent pairs only, so it cannot estimate the within-proof ratio $\rho_{\mathrm{wp}}$, and
+it does not tell which reading is right.

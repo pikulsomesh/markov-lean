@@ -5,6 +5,7 @@
     python -m markov_lean.expert_labels status     # how many items are labelled
     python -m markov_lean.expert_labels sample-goal  # the goal-only second pass (data/expert/goal_only/)
     python -m markov_lean.expert_labels serve --goal # ... and its page; status --goal likewise
+    python -m markov_lean.expert_labels sample-blind # the blinded third pass (data/expert/blind/): goal text only
 
 Why pairs.  The paper's estimands are about pairs of labelled steps of one proof: the switch rate per
 move (adjacent pairs) and the within-proof matched ratio ``rho_wp`` (adjacent pairs against far pairs,
@@ -62,6 +63,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DIR = Path("data") / "expert"
 GOAL_DIR = DEFAULT_DIR / "goal_only"   # the goal-only second pass (``sample-goal``)
 GOAL_STRATA = ("A1", "F1")             # the pairs where the judges switch area
+BLIND_DIR = DEFAULT_DIR / "blind"      # the blinded third pass (``sample-blind``)
+BLIND_N = {"A1": 50, "A0": 50, "F1": 0, "F0": 0}  # adjacent pairs only: judge switches and judge stays
 DEFAULT_STEPS = "data/pilot3/sample_steps.parquet"
 DEFAULT_LABELS = "data/pilot3/judge_labels.parquet"
 ASSET = Path(__file__).resolve().parent / "assets" / "expert_labeller.html"
@@ -262,7 +265,7 @@ def sample(steps_path: str = DEFAULT_STEPS, labels_path: str = DEFAULT_LABELS, o
     st = pop["steps"]
     for side in ("i", "j"):
         r = units[f"row_{side}"].to_numpy()
-        units[f"proof_id"] = st.proof_id.to_numpy()[r]
+        units["proof_id"] = st.proof_id.to_numpy()[r]
         units[f"step_{side}"] = st.step.to_numpy()[r]
         for j in ("consensus", "haiku", "sonnet"):
             units[f"{j}_{side}"] = st[j].to_numpy(object)[r]
@@ -329,6 +332,38 @@ def sample_goal(design_dir: str | Path = DEFAULT_DIR, out: str | Path = GOAL_DIR
     (out / "items.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
     log(f"{len(sel)} pairs in {'/'.join(strata)}, {len(items)} distinct steps to label -> {out / 'items.json'}")
     return items
+
+
+# --------------------------------------------------------------------------- blinded third pass
+
+
+def sample_blind(steps_path: str = DEFAULT_STEPS, labels_path: str = DEFAULT_LABELS, out: str | Path = BLIND_DIR,
+                 n: dict[str, int] | None = None, seed: int = 2, log=print) -> dict:
+    """The blinded third pass: a fresh draw of adjacent pairs (``A1`` judge switches, ``A0`` judge stays,
+    uniform within each stratum), labelled from the goal text alone.  No theorem name, no statement, no
+    tactic (a tactic can cite a lemma whose name gives the area away) and no judge label.  The design,
+    population totals and selection probabilities are written exactly as ``sample`` writes them, so the
+    same difference estimator applies (``blind_check.py``); only ``items.json`` is cut down to the goal."""
+    out = Path(out)
+    design = sample(steps_path, labels_path, out, dict(BLIND_N, **(n or {})), seed, log)
+    data = json.loads((out / "items.json").read_text())
+    items = [{"item": "b" + it["item"][1:], "proof_id": it["proof_id"], "step": it["step"], "goal": it["goal"]}
+             for it in data["items"]]
+    rename = {"e" + it["item"][1:]: it["item"] for it in items}
+    units = pd.read_csv(out / "design.csv", dtype={"item_i": str, "item_j": str, "proof_id": str})
+    units["item_i"] = units.item_i.map(rename)
+    units["item_j"] = units.item_j.map(rename)
+    units.to_csv(out / "design.csv", index=False)
+    shown = "goal before the step only; no theorem name, no statement, no tactic, no judge label; random order"
+    (out / "items.json").write_text(json.dumps({"version": 1, "mode": "blind", "seed": seed, "shown": shown,
+                                                "items": items}, ensure_ascii=False, indent=0))
+    design.update({"pass": "blind", "shown": shown,
+                   "inputs": {"steps": DEFAULT_STEPS, "labels": DEFAULT_LABELS}})
+    (out / "design.json").write_text(json.dumps(design, indent=1))
+    pj = json.loads((out / "population.json").read_text())
+    pj["inputs"] = {"steps": DEFAULT_STEPS, "labels": DEFAULT_LABELS}
+    (out / "population.json").write_text(json.dumps(pj, indent=1))
+    return design
 
 
 # --------------------------------------------------------------------------- labels file
@@ -497,6 +532,13 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--out", default=str(GOAL_DIR))
     g.add_argument("--strata", default=",".join(GOAL_STRATA), help="comma-separated strata (default A1,F1)")
     g.add_argument("--seed", type=int, default=1)
+    b = sub.add_parser("sample-blind", help="write the blinded third pass (data/expert/blind/)")
+    b.add_argument("--steps", default=DEFAULT_STEPS)
+    b.add_argument("--labels", default=DEFAULT_LABELS)
+    b.add_argument("--out", default=str(BLIND_DIR))
+    b.add_argument("--seed", type=int, default=2)
+    b.add_argument("--n-a1", type=int, default=BLIND_N["A1"])
+    b.add_argument("--n-a0", type=int, default=BLIND_N["A0"])
     v = sub.add_parser("serve", help="the labelling page on a local port (labels saved to the repo)")
     v.add_argument("--items", default=str(DEFAULT_DIR / "items.json"))
     v.add_argument("--labels-out", default=str(DEFAULT_DIR / "labels.csv"))
@@ -515,6 +557,8 @@ def main(argv: list[str] | None = None) -> int:
             a.labels_out = str(GOAL_DIR / "labels.csv")
     if a.cmd == "sample":
         sample(a.steps, a.labels, a.out, {h: getattr(a, f"n_{h.lower()}") for h in STRATA}, a.seed)
+    elif a.cmd == "sample-blind":
+        sample_blind(a.steps, a.labels, a.out, {"A1": a.n_a1, "A0": a.n_a0}, a.seed)
     elif a.cmd == "sample-goal":
         sample_goal(a.design, a.out, tuple(h.strip() for h in a.strata.split(",") if h.strip()), a.seed)
     elif a.cmd == "serve":
