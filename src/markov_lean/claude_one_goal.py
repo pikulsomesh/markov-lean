@@ -1,0 +1,452 @@
+"""One goal per call with the Claude judges (Message Batches, half price).
+
+``python -m markov_lean.claude_one_goal plan|advance|export|status``
+
+The Claude counterpart of ``markov_lean.one_goal`` (the free NVIDIA run): every step of the sampled Mathlib
+proofs is labelled in a request of its own, holding only that step's tactic and goal (``one_goal.goal_view``),
+with the production system prompt, user prompt, schema, effort and max_tokens of ``configs/judge.yaml``.
+
+Design (``DEFAULT_DESIGN``, chosen by the author on Dec 15 2026):
+
+* ``claude-haiku-5-5``: the 2,000-proof sample (``nim_context_control.sample_proofs``, seed 0) and the expert
+  sample, each step twice in each of two views: ``statement`` (theorem name and statement shown) and ``goal``
+  (both hidden); plus one whole-proof request per sampled proof with the production prompt minus its
+  bookkeeping line (``prompts.BOOKKEEPING_LINE``).
+* ``claude-sonnet-5-5``: the first 300 proofs of the same sample and the expert sample, each step once in each
+  view.
+
+Judge names in ``labels.parquet`` (true step numbers): ``<model>#one_goal`` (statement view),
+``<model>#one_goal_bare`` (goal view), a ``_r2`` suffix for the second repeat, and
+``<model>#no_bookkeeping`` (whole proof; its proof-level row keeps step -1). One-goal answers' proof-level
+codes are dropped: the request shows one step, so they say nothing about the proof.
+
+Spending is staged so a wrong estimate cannot run far: ``advance`` first submits a pilot of ``PILOT`` requests
+per model (the requests are in a fixed shuffled order, so the pilot is a random slice). Only when the pilot
+has ended does it project the whole run from the pilot's billed tokens; it submits the rest only if that projection
+is within ``--max-usd`` (default $68, the amount approved; never above the $85 cap per submit of
+``configs/judge.yaml``). The heuristic estimate of ``plan`` (3 characters per token, 400 thinking tokens per
+request) errs high and is held to the $85 cap only.
+Otherwise it stops and writes the projection to ``state.json``. A request is never submitted twice: every
+submit is recorded in ``state.json`` and ``advance`` returns right after it so the caller can save the folder.
+
+This module never reads, prints or writes the API key; the SDK reads ANTHROPIC_API_KEY.
+
+Exit codes of ``advance``: 0 all labels collected, 10 something was submitted (save the folder, then call
+again), 3 waiting on batches, 2 stopped by the budget check.
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import json
+import random
+import sys
+import time
+from pathlib import Path
+from typing import Any, Callable
+
+import pandas as pd
+
+from . import judge as J
+from . import nim_context_control as ncc
+from . import one_goal as og
+from . import prompts as P
+
+DEFAULT_OUT = Path("results") / "claude_one_goal"
+VIEWS = ("statement", "goal")
+NO_BK = "no_bookkeeping"
+PILOT = 2000
+CHUNK = 10000
+DEFAULT_MAX_USD = 68.0  # the author's approved amount (Dec 15 2026); gates the projection from billed tokens
+
+DEFAULT_DESIGN = {
+    "seed": 0,
+    "proofs": 2000,
+    "models": {
+        "claude-haiku-5-5": {"proofs": 2000, "repeats": 2, "expert": True, "no_bookkeeping": True},
+        "claude-sonnet-5-5": {"proofs": 300, "repeats": 1, "expert": True, "no_bookkeeping": False},
+    },
+}
+
+SYSTEM_NO_BOOKKEEPING = J.SYSTEM_PROMPT.replace(" " + P.BOOKKEEPING_LINE, "")
+if SYSTEM_NO_BOOKKEEPING == J.SYSTEM_PROMPT:  # the production prompt changed; this copy must be redone by hand
+    raise RuntimeError("production prompt no longer holds the bookkeeping line")
+
+
+def judge_name(model: str, condition: str, repeat: int = 1) -> str:
+    if condition == NO_BK:
+        return f"{model}#{NO_BK}"
+    base = f"{model}#one_goal" if condition == "statement" else f"{model}#one_goal_bare"
+    return base if repeat == 1 else f"{base}_r{repeat}"
+
+
+# --------------------------------------------------------------------------- plan
+
+
+def plan_units(proofs: list[J.Proof], expert: list[tuple[J.Proof, int]], design: dict = DEFAULT_DESIGN) -> list[list]:
+    """Every request as [custom_id, model, set, condition, repeat, proof_id, true_step] in submit order.
+
+    true_step is -1 for a whole-proof request. The order is shuffled once with the design's seed, per model,
+    so any prefix (the pilot) is a random slice of that model's requests."""
+    units: list[list] = []
+    for mi, (model, m) in enumerate(design["models"].items()):
+        mine: list[tuple] = []
+        for view in VIEWS:
+            for r in range(1, m["repeats"] + 1):
+                for p in proofs[: m["proofs"]]:
+                    for s in p.steps:
+                        mine.append((model, "proofs", view, r, p.proof_id, s.step))
+                if m["expert"]:
+                    for p, step in expert:
+                        mine.append((model, "expert", view, r, p.proof_id, step))
+        if m["no_bookkeeping"]:
+            for p in proofs[: m["proofs"]]:
+                mine.append((model, "proofs", NO_BK, 1, p.proof_id, -1))
+        random.Random(design["seed"] * 1000 + mi).shuffle(mine)
+        tag = "h" if "haiku" in model else "s" if "sonnet" in model else f"m{mi}"
+        units += [[f"og-{tag}-{i:07d}", *u] for i, u in enumerate(mine)]
+    return units
+
+
+def proof_index(proofs: list[J.Proof], expert: list[tuple[J.Proof, int]]) -> dict[str, J.Proof]:
+    by_id = {p.proof_id: p for p in proofs}
+    for p, _ in expert:
+        by_id.setdefault(p.proof_id, p)
+    return by_id
+
+
+def request_for(unit: list, by_id: dict[str, J.Proof], cfg: J.JudgeConfig) -> dict:
+    cid, model, _set, cond, _r, pid, step = unit
+    judge = next(j for j in cfg.judges if j.model == model)
+    proof = by_id[pid]
+    if cond == NO_BK:
+        system, shown = SYSTEM_NO_BOOKKEEPING, proof
+    else:
+        st = next(x for x in proof.steps if x.step == step)
+        system, shown = J.SYSTEM_PROMPT, og.goal_view(proof.theorem, proof.statement, st, cond)
+    return {"custom_id": cid, "params": {
+        "model": model,
+        "max_tokens": judge.max_tokens,  # thinking counts toward this
+        "system": system,
+        "messages": [{"role": "user", "content": J.render_user(shown)}],
+        "output_config": {"effort": judge.effort, "format": {"type": "json_schema", "schema": J.output_schema()}},
+    }}
+
+
+def estimate(units: list[list], by_id: dict[str, J.Proof], cfg: J.JudgeConfig) -> dict:
+    """Heuristic tokens and dollars per model at the batch price (3 characters per token: errs high)."""
+    schema = json.dumps(J.output_schema())
+    sys_tok = {s: J._tokens(s + schema, cfg.chars_per_token) for s in (J.SYSTEM_PROMPT, SYSTEM_NO_BOOKKEEPING)}
+    per: dict[str, dict] = {}
+    for u in units:
+        r = request_for(u, by_id, cfg)["params"]
+        n_steps = len(by_id[u[5]].steps) if u[3] == NO_BK else 1
+        inp = sys_tok[r["system"]] + J._tokens(r["messages"][0]["content"], cfg.chars_per_token)
+        out = min(r["max_tokens"], cfg.thinking_tokens + cfg.output_tokens_fixed + cfg.output_tokens_per_step * n_steps)
+        v = per.setdefault(u[1], {"requests": 0, "input_tokens": 0, "output_tokens": 0, "usd": 0.0})
+        price = cfg.pricing[u[1]]
+        v["requests"] += 1
+        v["input_tokens"] += inp
+        v["output_tokens"] += out
+        v["usd"] += (inp * price.input + out * price.output) / 1e6 * cfg.batch_discount
+    for v in per.values():
+        v["usd"] = round(v["usd"], 2)
+    return {"per_model": per, "usd": round(sum(v["usd"] for v in per.values()), 2),
+            "requests": sum(v["requests"] for v in per.values())}
+
+
+def load_inputs(steps_path: str, labels_path: str, items: str | None, cfg: J.JudgeConfig,
+                design: dict = DEFAULT_DESIGN) -> tuple[list[J.Proof], list[tuple[J.Proof, int]]]:
+    steps = J._read_table(steps_path).assign(proof_id=lambda d: d["proof_id"].astype(str))
+    labels = J._read_table(labels_path) if Path(labels_path).exists() else None
+    proofs = ncc.sample_proofs(steps, labels, cfg, design["proofs"], design["seed"])
+    expert = og.expert_steps(steps, items, cfg) if items else []
+    return proofs, expert
+
+
+def write_plan(out: Path, units: list[list], est: dict) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    with gzip.open(out / "units.json.gz", "wt") as f:
+        json.dump(units, f)
+    (out / "estimate.json").write_text(json.dumps(est, indent=1))
+
+
+def read_units(out: Path) -> list[list]:
+    with gzip.open(out / "units.json.gz", "rt") as f:
+        return json.load(f)
+
+
+# --------------------------------------------------------------------------- state and spending
+
+
+def read_state(out: Path) -> dict:
+    p = out / "state.json"
+    if p.exists():
+        return json.loads(p.read_text())
+    return {"batches": [], "collected": {}, "halted": None}
+
+
+def write_state(out: Path, state: dict) -> None:
+    (out / "state.json").write_text(json.dumps(state, indent=1))
+
+
+def usage_usd(model: str, inp: int, out_tok: int, cache_w: int, cache_r: int, cfg: J.JudgeConfig) -> float:
+    """Billed dollars at the batch price; cache writes 1.25x and reads 0.1x input (Sonnet 5.5 reads 0.05x)."""
+    p = cfg.pricing[model]
+    read = 0.05 if "sonnet-5-5" in model else 0.1
+    dollars = inp * p.input + cache_w * p.input * 1.25 + cache_r * p.input * read + out_tok * p.output
+    return dollars / 1e6 * cfg.batch_discount
+
+
+def spent(state: dict) -> dict[str, dict]:
+    per: dict[str, dict] = {}
+    for b in state["collected"].values():
+        v = per.setdefault(b["model"], {"requests": 0, "usd": 0.0})
+        v["requests"] += b["requests"]
+        v["usd"] += b["usd"]
+    return per
+
+
+def projection(state: dict, units: list[list]) -> dict:
+    """Pilot cost per request, per model, times that model's requests: the whole run's projected dollars."""
+    per_spent = spent(state)
+    totals: dict[str, int] = {}
+    for u in units:
+        totals[u[1]] = totals.get(u[1], 0) + 1
+    proj = {}
+    for model, n in totals.items():
+        s = per_spent.get(model)
+        if not s or not s["requests"]:
+            return {}
+        proj[model] = round(s["usd"] / s["requests"] * n, 2)
+    return {"per_model": proj, "usd": round(sum(proj.values()), 2)}
+
+
+def submitted_upto(state: dict) -> dict[str, int]:
+    """Per model, how many of its requests (in submit order) are in a batch already."""
+    done: dict[str, int] = {}
+    for b in state["batches"]:
+        done[b["model"]] = max(done.get(b["model"], 0), b["end"])
+    return done
+
+
+def _model_units(units: list[list]) -> dict[str, list[list]]:
+    by: dict[str, list[list]] = {}
+    for u in units:
+        by.setdefault(u[1], []).append(u)
+    return by
+
+
+def submit_range(client: Any, model: str, mine: list[list], start: int, end: int, by_id: dict[str, J.Proof],
+                 cfg: J.JudgeConfig, state: dict, out: Path, echo: Callable[[str], None]) -> None:
+    reqs = [request_for(u, by_id, cfg) for u in mine[start:end]]
+    batch = client.messages.batches.create(requests=reqs)
+    state["batches"].append({"id": batch.id, "model": model, "start": start, "end": end,
+                             "submitted_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+    write_state(out, state)  # recorded before anything else can fail
+    echo(f"Created batch {batch.id}: {model} requests {start:,} to {end:,}")
+
+
+# --------------------------------------------------------------------------- collect
+
+
+def collect_batch(client: Any, b: dict, units_by_id: dict[str, list], cfg: J.JudgeConfig, out: Path,
+                  shown_steps: dict[str, list[int]]) -> dict:
+    """Label rows (true steps) and billed usage of one ended batch; rows go to batches/<id>.parquet."""
+    rows, issues = [], []
+    tok = {"input": 0, "output": 0, "cache_write": 0, "cache_read": 0}
+    n = 0
+    for result in client.messages.batches.results(b["id"]):
+        n += 1
+        cid = J._get(result, "custom_id")
+        u = units_by_id.get(cid)
+        if u is None:
+            issues.append({"custom_id": cid, "issue": "unknown_custom_id"})
+            continue
+        _cid, model, _set, cond, rep, pid, step = u
+        msg = J._get(J._get(result, "result"), "message")
+        usage = J._get(msg, "usage")
+        if usage is not None:
+            tok["input"] += J._get(usage, "input_tokens", 0) or 0
+            tok["output"] += J._get(usage, "output_tokens", 0) or 0
+            tok["cache_write"] += J._get(usage, "cache_creation_input_tokens", 0) or 0
+            tok["cache_read"] += J._get(usage, "cache_read_input_tokens", 0) or 0
+        name = judge_name(model, cond, rep)
+        if cond == NO_BK:
+            entry = {"proof_id": pid, "judge": name, "steps": shown_steps.get(pid, [])}
+        else:
+            entry = {"proof_id": pid, "judge": name, "steps": [1]}
+        r, issue = J.parse_result(result, entry)
+        if cond != NO_BK:
+            r = [{**x, "step": int(step)} for x in r if x["step"] == 1]
+            if issue and issue.get("issue") == "partial" and r:
+                issue = None  # the dropped proof-level code is expected
+        rows += r
+        if issue:
+            issues.append({**issue, "custom_id": cid, "true_step": step})
+    df = J.labels_frame(rows)
+    (out / "batches").mkdir(parents=True, exist_ok=True)
+    df.to_parquet(out / "batches" / f"{b['id']}.parquet", index=False)
+    if issues:
+        (out / "batches" / f"{b['id']}.issues.json").write_text(json.dumps(issues))
+    usd = usage_usd(b["model"], tok["input"], tok["output"], tok["cache_write"], tok["cache_read"], cfg)
+    return {"model": b["model"], "requests": n, "labels": len(df), "issues": len(issues), "tokens": tok,
+            "usd": round(usd, 4)}
+
+
+
+# --------------------------------------------------------------------------- advance
+
+
+def advance(out: Path, by_id: dict[str, J.Proof], cfg: J.JudgeConfig, client: Any, max_usd: float,
+            echo: Callable[[str], None] = print, pilot: int = PILOT, chunk: int = CHUNK) -> int:
+    units = read_units(out)
+    state = read_state(out)
+    if state.get("halted"):
+        echo(f"Stopped earlier: {state['halted']}")
+        return 2
+    shown_steps = {pid: [s.step for s in p.steps] for pid, p in by_id.items()}
+    units_by_id = {u[0]: u for u in units}
+    mine = _model_units(units)
+
+    # 1. collect every ended batch not yet collected
+    for b in state["batches"]:
+        if b["id"] in state["collected"]:
+            continue
+        st = client.messages.batches.retrieve(b["id"])
+        if st.processing_status != "ended":
+            echo(J.batch_status_line(b["id"], st, 0))
+            continue
+        state["collected"][b["id"]] = collect_batch(client, b, units_by_id, cfg, out, shown_steps)
+        write_state(out, state)
+        c = state["collected"][b["id"]]
+        echo(f"Collected {b['id']}: {c['labels']:,} labels, {c['issues']} issues, ${c['usd']:.2f}")
+
+    upto = submitted_upto(state)
+    cap = min(max_usd, cfg.max_dollars)
+    # 2. pilot: the first `pilot` requests of each model
+    if not state["batches"]:
+        for model, mu in mine.items():
+            submit_range(client, model, mu, 0, min(pilot, len(mu)), by_id, cfg, state, out, echo)
+        return 10
+    pending = [b for b in state["batches"] if b["id"] not in state["collected"]]
+    rest_left = any(upto.get(m, 0) < len(mu) for m, mu in mine.items())
+    if rest_left:
+        pilot_open = [b for b in pending if b["start"] == 0]
+        if pilot_open:
+            echo("Waiting on the pilot batches.")
+            return 3
+        proj = projection(state, units)
+        state["projection"] = proj
+        write_state(out, state)
+        if not proj:
+            state["halted"] = "the pilot billed nothing, so no projection; the rest was not submitted"
+            write_state(out, state)
+            echo(state["halted"])
+            return 2
+        echo(f"Projected from the pilot: ${proj['usd']:.2f} for the whole run (cap ${cap:.2f}); "
+             + ", ".join(f"{m} ${v:.2f}" for m, v in proj["per_model"].items()))
+        if proj["usd"] > cap:
+            state["halted"] = f"projected ${proj['usd']:.2f} is over the ${cap:.2f} cap; the rest was not submitted"
+            write_state(out, state)
+            echo(state["halted"])
+            return 2
+        for model, mu in mine.items():  # one batch per call, so the caller saves the folder after each
+            start = upto.get(model, 0)
+            if start < len(mu):
+                submit_range(client, model, mu, start, min(start + chunk, len(mu)), by_id, cfg, state, out, echo)
+                return 10
+    if pending:
+        echo(f"Waiting on {len(pending)} batches.")
+        return 3
+    export(out, echo)
+    return 0
+
+
+# --------------------------------------------------------------------------- export and status
+
+
+def export(out: Path, echo: Callable[[str], None] = print) -> pd.DataFrame:
+    parts = [pd.read_parquet(p) for p in sorted((out / "batches").glob("*.parquet"))]
+    df = pd.concat(parts, ignore_index=True) if parts else J.labels_frame([])
+    df = df.drop_duplicates(["proof_id", "step", "judge"]).sort_values(["judge", "proof_id", "step"])
+    df.to_parquet(out / "labels.parquet", index=False)
+    df.to_csv(out / "labels.csv", index=False)
+    state = read_state(out)
+    summary = {"labels_by_judge": df["judge"].value_counts().sort_index().to_dict(),
+               "spent": {m: {"requests": v["requests"], "usd": round(v["usd"], 2)} for m, v in spent(state).items()},
+               "spent_usd": round(sum(v["usd"] for v in spent(state).values()), 2)}
+    (out / "summary.json").write_text(json.dumps(summary, indent=1))
+    echo(json.dumps(summary, indent=1))
+    return df
+
+
+def status(out: Path) -> str:
+    if not (out / "units.json.gz").exists():
+        return "not planned"
+    units = read_units(out)
+    state = read_state(out)
+    sp = spent(state)
+    total = len(units)
+    sub = sum(b["end"] - b["start"] for b in state["batches"])
+    got = sum(v["requests"] for v in sp.values())
+    usd = sum(v["usd"] for v in sp.values())
+    msg = (f"{total:,} requests planned; {sub:,} submitted in {len(state['batches'])} batches; {got:,} answered; "
+           f"${usd:.2f} billed so far")
+    if state.get("projection"):
+        msg += f"; projected ${state['projection']['usd']:.2f}"
+    if state.get("halted"):
+        msg += f"; STOPPED: {state['halted']}"
+    return msg
+
+
+# --------------------------------------------------------------------------- cli
+
+
+def main(argv: list[str] | None = None, client: Any = None, echo: Callable[[str], None] = print) -> int:
+    ap = argparse.ArgumentParser(prog="python -m markov_lean.claude_one_goal", description=__doc__.split("\n")[0])
+    ap.add_argument("--config", default=str(J.DEFAULT_CONFIG))
+    ap.add_argument("--out", default=str(DEFAULT_OUT))
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name in ("plan", "advance"):
+        p = sub.add_parser(name)
+        p.add_argument("--steps", required=True)
+        p.add_argument("--labels", required=True)
+        p.add_argument("--items", default=str(og.DEFAULT_ITEMS))
+        p.add_argument("--max-usd", type=float, default=DEFAULT_MAX_USD)
+    sub.add_parser("export")
+    sub.add_parser("status")
+    a = ap.parse_args(argv)
+    out = Path(a.out)
+    if a.cmd == "status":
+        echo(status(out))
+        return 0
+    if a.cmd == "export":
+        export(out, echo)
+        return 0
+    cfg = J.load_config(a.config)
+    proofs, expert = load_inputs(a.steps, a.labels, a.items or None, cfg)
+    by_id = proof_index(proofs, expert)
+    if a.cmd == "plan" or not (out / "units.json.gz").exists():
+        units = plan_units(proofs, expert)
+        if (out / "units.json.gz").exists() and read_units(out) != units:
+            echo("units.json.gz differs from the plan the inputs give now; refusing to continue")
+            return 1
+        est = estimate(units, by_id, cfg)
+        cap = cfg.max_dollars  # the heuristic errs high, so it is held to the config cap; --max-usd gates billed spend
+        echo(f"{est['requests']:,} requests; heuristic estimate ${est['usd']:.2f} at the batch price (cap ${cap:.2f}): "
+             + ", ".join(f"{m} {v['requests']:,} requests ${v['usd']:.2f}" for m, v in est["per_model"].items()))
+        if est["usd"] > cap:
+            echo("The estimate is over the cap; nothing planned or submitted.")
+            return 2
+        if not (out / "units.json.gz").exists():
+            write_plan(out, units, est)
+        if a.cmd == "plan":
+            return 0
+    if client is None:
+        client = J.make_client()
+    return advance(out, by_id, cfg, client, a.max_usd, echo)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
