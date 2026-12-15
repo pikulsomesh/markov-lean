@@ -73,7 +73,9 @@ including those where the goal target also changes most (0.91 [0.87, 0.95]).
 % DRAFT: folder p-values qualified as coming from the liberal permutation test.
 It is below 1 in all 17 Mathlib folders with at least 100
 proofs (the stratified permutation test with Holm's step-down correction gives $p<0.05$ in 14, but
-Appendix~\ref{app:confound-calibration} shows that test to be liberal) and above 1 only for the pooled smaller folders, and leaving any one folder out keeps it
+% DRAFT r22: 'other' is the proofs from Batteries and Aesop, outside Mathlib (evaluate.folder_label gives no folder
+% outside Mathlib), not pooled smaller folders.
+Appendix~\ref{app:confound-calibration} shows that test to be liberal) and above 1 only for the proofs from Batteries and Aesop, outside Mathlib, and leaving any one folder out keeps it
 between 0.82 and 0.83 (Figure~\ref{fig:coherence-folders}).
 A logistic regression of switching on lag band, with proof fixed effects,
 splines of the three similarity measures, identical targets, goal-count change
@@ -92,7 +94,10 @@ both switches and stays, 200 bootstrap resamples).
   least 100 labelled proofs as a point estimate. Within-proof matched ratio $\rho_{\mathrm{wp}}$
   with cosine cells (adjacent steps against equally similar far steps of the
   same proof) per folder, with its number of proofs that have a matched pair,
-  and for the pooled smaller folders (other); filled where the stratified permutation
+  % DRAFT r22: 'other' defined, and why the counts sum to less (6,345 over the 18 rows of
+  % the confound summary.json) than the 6,577 proofs with a matched pair (REPORT.md, consensus row).
+  and for the proofs from Batteries and Aesop, outside Mathlib (other); folders with fewer than 100 labelled proofs
+  are not shown, so the counts add up to fewer than the 6{,}577 proofs with a matched pair. Filled where the stratified permutation
   $p < 0.05$ after Holm's step-down correction for the 17 folders, a test that
   Appendix~\ref{app:confound-calibration} shows to be liberal, so the bootstrap intervals are the evidence. Consensus labels; 95\% bootstrap
   intervals over proofs; dotted line at the ratio over all folders, dashed

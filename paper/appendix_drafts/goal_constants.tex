@@ -4,7 +4,9 @@
 \section{A labeller that uses no language model}
 \label{app:goal-constants}
 Every area label in the main text comes from language-model judges. To see how much of the result depends on them,
-we built a second labeller that reads only the goal. For each step we take the goal state before the tactic (the
+% DRAFT r22: the two names of this labeller tied together (Section 4.2 calls it the LLM-free labeller).
+we built a second labeller that reads only the goal, the \emph{constant labeller} (the LLM-free labeller of
+Section~\ref{sec:switches}). For each step we take the goal state before the tactic (the
 hypotheses and the target Lean displays) and find the Mathlib \emph{definitions} it mentions: structures, classes
 and defined functions such as \texttt{Finset.sum}, \texttt{MeasureTheory.Measure} or \texttt{Filter.Tendsto};
 theorems and local variables are ignored. Each definition gets the MSC top-level code of the Mathlib folder that

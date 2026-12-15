@@ -20,23 +20,24 @@ goal's area to be its top-level class in the Mathematics Subject Classification 
 Two large language model (LLM) judges, models that name each goal's area after reading the whole proof, label the steps of
 \resNumProofs{} proofs from Mathlib, Lean's mathematics library, and are right on \resGoldAccHaiku\% and
 \resGoldAccSonnet\% of a strict gold set of benchmark statements.
-% DRAFT r21: the StepFun proofs said to be drawn by area, not sampled at random (App. names-hidden-vs-batched).
+% DRAFT r22: abstract rebuilt around fewer intervals (2, was 6; the StepFun pair's intervals are in Section 1). The judge sentence is unchanged. The order sentence
+% now gives the StepFun pair before the no-order envelope; the envelope is said in words (label errors at rates set
+% from our data, some repeated on neighbouring steps) instead of 'calibrated rates'; the goal-tree split stays as one
+% exploratory clause without its interval. The prevalence range is given on fixed populations (Table 5: 22.6% coarse
+% groups on the same 7,781 proofs; 54.3% to 60.3% single judges on 8,423) instead of 'label rules'. The prover
+% bound is the classifier prior's (results/robustness/prover_bounds/summary.json: 1 of 212, 2.6%), so the Markov
+% state model leaves the abstract; 'top-ten recall' said in words.
 A within-proof matched ratio, which compares adjacent steps with equally similar steps further apart in the same
 proof and falls below 1 when labels come in runs, is \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi] for
-the judges' labels; a judge of another model family gives \resOGBRhoAllBatched{} [\resOGBRhoAllBatchedLo,
-\resOGBRhoAllBatchedHi] reading \resOGBProofsUsed{} proofs, drawn by area and not at random, whole, but
-\resOGBRhoAllOneGoalBare{} [\resOGBRhoAllOneGoalBareLo, \resOGBRhoAllOneGoalBareHi] labelling them one goal at a time
-with the theorem's name and statement hidden.
-% DRAFT r21: the goal-tree split labelled exploratory (found after the main analysis); the no-order envelope named
-% as covering the calibrated error settings, with the central means cut.
-In an exploratory split, the runs sit on steps from a goal to the goals it produces (0.822 [0.763, 0.886] after
-adjusting for a classifier that reads one goal), not on other steps (1.017 [0.972, 1.059]); with no order, label
-errors at calibrated rates give 0.745 to 1.011, so order is not established beyond whole-proof labels.
-% DRAFT r21: prevalence sentence shortened (per-rule denominators left to Section 4.2 and Table 5).
+the judges' labels; a judge of another model family gives \resOGBRhoAllBatched{} reading \resOGBProofsUsed{} proofs,
+drawn by area and not at random, whole, but \resOGBRhoAllOneGoalBare{} labelling them one goal at a time with the
+theorem's name and statement hidden.
+Label errors alone, at rates set from our data and some repeated on neighbouring steps, give 0.745 to 1.011 with no
+order, so order is not established beyond whole-proof labels; in an exploratory split, the runs sit on steps from a
+goal to the goals it produces.
 Where both judges agree, \resSwitchJudgeHas\% [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] of proofs of 8 or more
-tactics with two such steps change area at least once, but the share runs from 1.8\% to 60\% across label rules.
-% DRAFT r21: the miniF2F bound taken over the 212 problems Lean accepts and named by its prior (results/robustness/
-% prover_bounds/summary.json: 2 of 212, 3.4%, Markov state model prior).
-In small tests, area priors change at most 2 of the 212 competition problems that Lean accepts in proof search (exact
-95\% bound 3.4\%, for a prior from a Markov state model, a label-free model of goal states), and filtering lemma retrieval to the step's area
-loses 4.6 points of top-ten recall.
+tactics with two such steps change area at least once; merging areas into six coarse groups gives 22.6\% of the same
+proofs, and each judge alone gives 54\% to 60\% of all proofs.
+In small tests, a prior from a classifier trained on the judges' labels changes 1 of the 212 competition problems
+that Lean accepts in proof search (exact 95\% upper bound 2.6\%), and filtering lemma retrieval to the step's area
+lowers the share of cited lemmas ranked in the top ten by 4.6 points.

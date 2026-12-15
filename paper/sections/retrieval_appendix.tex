@@ -10,8 +10,9 @@ The corpus is the 61{,}540 uniquely filed theorems of the LeanDojo Benchmark 4 M
 lemmas, two names are filed in more than one file), each with its name and
 statement. The targets of a step are the lemmas it cites that the corpus holds (22.1\% of cited names; the rest are
 local hypotheses, definitions, instances and core names). Steps are split into five folds by hashed Mathlib file; fold 0
+% DRAFT r22: switch steps defined as in Sec. 4.4 and App. suggest (results/robustness/retrieval_check/REPORT.md).
 tunes the two weights below and the other four give 15{,}322 evaluation steps from 4{,}889 proofs (1{,}172 switch
-steps). BM25 (Okapi best matching 25) scores a premise by the inverse document frequency of each goal term it holds,
+steps, steps just before a switch: the next step's consensus area differs). BM25 (Okapi best matching 25) scores a premise by the inverse document frequency of each goal term it holds,
 with saturation in term count and a length normalisation ($k_1 = 1.2$, $b = 0.75$). The stronger retriever adds to
 BM25 a weight $\gamma = 0.3$ times the premise's log citation count in the training folds. Recall@$k$ is the share of a
 step's cited lemmas among the $k$ ranked highest; recall@all under a filter is the share the filter lets through. The

@@ -18,7 +18,9 @@ A \emph{move} joins two consecutive consensus steps of one proof, and a \emph{sw
 The benchmark contains every proof the LeanDojo tracer extracted from Mathlib at commit \texttt{29dcec07}, together
 with the libraries Mathlib depends on: 1{,}019 of its proofs come from Batteries (the general-purpose Lean
 library) and Aesop (a proof-search tactic). They stay in every population below because the benchmark files them
-with Mathlib; they are 150 of the 8{,}423 pilot proofs and 130 of the 7{,}781 headline proofs.
+% DRAFT r22: the pilot defined at first use here.
+with Mathlib; they are 150 of the 8{,}423 pilot proofs, the training-split proofs of 8 or more tactic steps that the
+judges label, and 130 of the 7{,}781 headline proofs.
 
 \begin{table*}[t]
   \centering
@@ -49,8 +51,12 @@ with Mathlib; they are 150 of the 8{,}423 pilot proofs and 130 of the 7{,}781 he
     \quad\quad\quad constant labeller$^\ddagger$ & 2+ steps it labels & 7{,}886 & & judge-free ratio \\
     % DRAFT r19: sampling described as drawn (one_goal.py -> context_control.plan -> ollama_judge.stratified_sample):
     % the first 1,000 of the context controls' order, stratified by Haiku's proof label; not a random sample.
-    \quad\quad\quad StepFun sample$^\ddagger$ & first 1{,}000, label-stratified order & 1{,}000 & & context test \\
-    & \quad labelled whole and one goal at a time & 982 & 15{,}258 & Table~\ref{tab:three-ratios} \\
+    % DRAFT r22: StepFun sample A (statement shown; the StepFun one-goal calibration REPORT.md,
+    % 4,237 steps of 269 proofs; App. one-goal) added; the statement-hidden sample renamed sample B.
+    \quad\quad\quad StepFun sample A$^\ddagger$ & first 300, label-stratified order & 300 & & context test \\
+    & \quad whole and one goal, statement shown & 269 & 4{,}237 & Table~\ref{tab:three-ratios} \\
+    \quad\quad\quad StepFun sample B$^\ddagger$ & first 1{,}000, label-stratified order & 1{,}000 & & context test \\
+    & \quad whole and one goal, statement hidden & 982 & 15{,}258 & Table~\ref{tab:three-ratios} \\
     & \quad also consensus-labelled & 941 & 11{,}701 & noise matching \\
     & \quad second one-goal call (names shown) & 306 & 4{,}840 & \\
     & \quad\quad both calls agree, matched pairs & 259 & 1{,}770 pairs & Table~\ref{tab:three-ratios} \\
@@ -101,3 +107,9 @@ control, 300 pilot proofs, the first 300 of the order in which the context contr
 proof-level area), were relabelled; 265 have consensus steps in both reading orders, which is the
 population for the raw ratio, and 257 have consensus steps in every run, which is the population for the
 comparisons across runs.
+% DRAFT r22: the two StepFun samples told apart, and the 306 proofs explained.
+The two StepFun samples are cut from the same label-stratified order: sample A is its first 300 proofs, labelled
+whole and one goal at a time with the theorem statement shown (Appendix~\ref{app:one-goal}), and sample B its first
+1{,}000, labelled whole and one goal at a time with the statement and name hidden
+(Appendix~\ref{app:names-hidden-vs-batched}). The 306 proofs and 4{,}840 steps of sample B's second one-goal call are
+the steps of sample B that sample A's one-goal run also labelled, plus steps of the expert sample.

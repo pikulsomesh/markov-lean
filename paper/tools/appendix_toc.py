@@ -70,7 +70,8 @@ SUPPORTS = {
     "app:projects-like": r"Figure~\ref{fig:projects-like}, Sec.~\ref{sec:projects}",
     "app:case-pairs": r"area pairs and what each project proves, Sec.~\ref{sec:projects}",
     "app:walkthroughs": r"case studies, Sec.~\ref{sec:projects}",
-    "app:msm": r"a label-free check; no main-text claim",
+    # DRAFT r22: the main text cites this appendix (Sec. 4.2 label-free switch share; Sec. 4.4 MSM prior).
+    "app:msm": r"label-free switch share, Sec.~\ref{sec:switches}; MSM prior, Sec.~\ref{sec:premises}",
     # DRAFT r17: the prover results now sit in Sec. 4.4, and the walkthroughs support the case studies of Sec. 4.5.
     "sec:search": r"provers, Sec.~\ref{sec:premises}",
     "app:search-paths": r"background to the provers, Sec.~\ref{sec:premises}",
