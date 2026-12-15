@@ -683,7 +683,8 @@ def draw(tab: pd.DataFrame, out: Path, name: str = "projects", band: tuple[float
     ys = np.array(ys)
     gaps = [(ys[i - 1] + ys[i]) / 2 for i in range(1, len(ys)) if t["_g"].iloc[i] != t["_g"].iloc[i - 1]]
     with style.context():
-        fig, axes = plt.subplots(1, 2, figsize=(style.TEXT_WIDTH, 1.95), layout="constrained", sharey=True)
+        # not sharey: panel B gets its own row labels (names only; panel A's also give the proof counts)
+        fig, axes = plt.subplots(1, 2, figsize=(style.TEXT_WIDTH, 1.95), layout="constrained")
         for ax, (col, lo, hi, scale) in zip(axes, [("rho_wp_all3", "rho_wp_all3_lo", "rho_wp_all3_hi", 1.0),
                                                    ("prevalence", "prevalence_lo", "prevalence_hi", 100.0)]):
             for yi, r in zip(ys, t.itertuples()):
@@ -710,6 +711,8 @@ def draw(tab: pd.DataFrame, out: Path, name: str = "projects", band: tuple[float
         axB.set_xlabel("Proofs that switch area at least once (%)")
         axA.set_ylim(ys[-1] - 0.6, ys[0] + 0.9)
         axA.set_yticks(ys, [f"{n} ({p:,})" for n, p in zip(t["name"], t["proofs"])])
+        axB.set_ylim(axA.get_ylim())
+        axB.set_yticks(ys, list(t["name"]))
         # direct group labels instead of a legend: every share is above 30%, so the left of B is empty
         for k in order:
             yy = ys[(t["authorship"] == k).to_numpy()]

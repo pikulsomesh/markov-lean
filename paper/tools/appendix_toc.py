@@ -80,23 +80,37 @@ SUPPORTS = {
     "app:related": r"Sec.~\ref{sec:related}",
 }
 
+# DRAFT r18: shorter contents-page titles for the two sections whose full titles overran the line.
+SHORT = {
+    "app:rechecks": r"Four further checks",
+    "app:routine-tactics": r"The headline without routine tactics or classes 03, 06 and 68",
+}
+
 INPUT = re.compile(r"^\\input\{((?:sections|appendix_drafts)/[^}]+)\}|^\\IfFileExists\{((?:sections|appendix_drafts)/[^}]+)\}", re.M)
 SECTION = re.compile(r"^\\(sub)?section\{(.+?)\}\s*\n(?:\s*%[^\n]*\n)*\s*\\label\{([^}]+)\}", re.M)
 
 
-def sections():
-    files = [PAPER / "sections" / "appendix.tex"]
-    for m in INPUT.finditer(files[0].read_text()):
+def _expand(path: Path) -> str:
+    """The file's text with each listed \\input spliced in at its place, so sections come in document order
+    (r18: a subsection input at the end of section A used to be listed after section B)."""
+    text = path.read_text()
+
+    def sub(m):
         name = m.group(1) or m.group(2)
-        files.append(PAPER / (name if name.endswith(".tex") else name + ".tex"))
-    for f in files:
+        f = PAPER / (name if name.endswith(".tex") else name + ".tex")
         if f.name == OUT.name or not f.exists():
+            return ""
+        return "\n" + f.read_text() + "\n"
+
+    return INPUT.sub(sub, text)
+
+
+def sections():
+    for m in SECTION.finditer(_expand(PAPER / "sections" / "appendix.tex")):
+        sub, title, label = m.group(1), m.group(2), m.group(3)
+        if sub and label not in SUPPORTS:
             continue
-        for m in SECTION.finditer(f.read_text()):
-            sub, title, label = m.group(1), m.group(2), m.group(3)
-            if sub and label not in SUPPORTS:
-                continue
-            yield bool(sub), title, label
+        yield bool(sub), SHORT.get(label, title), label
 
 
 def main():
@@ -113,7 +127,10 @@ def main():
         indent, box = ("2em", "3.2em") if sub else ("1em", "2.2em")
         what = SUPPORTS.get(label)
         what = f"\\hfill{{\\footnotesize\\itshape {what}}}" if what else ""
-        lines.append(f"\\hspace*{{{indent}}}\\makebox[{box}][l]{{\\ref{{{label}}}}}{title}{what}\\quad\\pageref{{{label}}}\\par")
+        # r18: hanging indent, so a line that wraps starts under the title, not at the margin
+        hang = "3.2em" if not sub else "5.2em"
+        lines.append(f"\\hangindent={hang}\\hangafter=1\\hspace*{{{indent}}}\\makebox[{box}][l]{{\\ref{{{label}}}}}"
+                     f"{title}{what}\\quad\\pageref{{{label}}}\\par")
     lines.append("}")
     lines.append("\\clearpage")
     OUT.write_text("\n".join(lines) + "\n")

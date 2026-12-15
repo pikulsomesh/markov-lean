@@ -41,8 +41,9 @@ Each problem's code follows from the benchmark's own metadata, and the judge
 sees it as a one-step proof. The \emph{strict set} is the \resGoldStrict{} problems whose metadata names exactly
 % DRAFT (Dec 14 r16): 'most Mathlib steps' corrected: these four classes hold 33.7% of consensus steps
 % (data/repro/pilot_judge_labels.parquet, 91,050 steps of the 7,781 headline proofs).
-one class; it holds no problem from classes 13, 18, 28 or 46, which hold about a third of Mathlib's consensus
-steps. No gold label exists for a single step inside a library
+% DRAFT r18: the four classes named at first use.
+one class; it holds no problem from classes 13 (commutative algebra), 18 (category theory), 28 (measure and
+integration) or 46 (functional analysis), which hold about a third of Mathlib's consensus steps. No gold label exists for a single step inside a library
 proof, so the gold set checks statements, not steps. Judges from other model
 families label the same proofs; we use a judge's labels only if its
 % DRAFT (Dec 14 r13): the gold set the selection rule uses is named.
@@ -60,8 +61,8 @@ Appendix~\ref{app:third-judge}).
 
 % DRAFT (clarity pass): 'free' is jargon (it meant: costs no model call).
 A second label, which needs no judge, is the premise area: the premises of a step are the
-lemmas it cites, and its premise area is the majority Mathlib folder (a directory of Mathlib's source tree, such
-as \texttt{Analysis} or \texttt{NumberTheory}) of the
+lemmas it cites, and its premise area is the majority Mathlib folder % DRAFT r18: folder gloss shortened for space.
+(a source directory such as \texttt{Analysis} or \texttt{NumberTheory}) of the
 % DRAFT: code path moved out of the main text; Mathlib folder defined.
 lemmas a step cites, mapped to MSC classes (Appendix~\ref{app:repro}).
 It measures what a step uses, not what its goal is about.
@@ -87,8 +88,8 @@ averaging over proofs, is 1 when a proof's areas come in random order and
 below 1 when they come in runs. Label errors that are independent across
 % DRAFT: Proposition 1 located at first mention.
 steps would pull $\rho$ toward 1 (Proposition~\ref{prop:noise} in Appendix~\ref{app:formal-noise}); the
-judges' errors are not independent (Appendix~\ref{app:formal-noise}), so
-this is a guide, not a guarantee.
+% DRAFT r18: repeated appendix pointer cut for space.
+judges' errors are not independent, so this is a guide, not a guarantee.
 
 The raw ratio mixes order with content. Consecutive goals are near copies, so
 a labeller that reads one goal at a time also forms runs. The within-proof
