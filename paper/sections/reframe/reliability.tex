@@ -29,8 +29,8 @@
     \quad errors shared (Fleiss $\kappa$) & 0.65 [0.51, 0.76] & same \\
     Consensus vs expert ($\kappa$) & \resExpKappa{} (77\% agree) & 301 steps \\
     \quad expert splits a switch & 6 of 23 [10, 48]\% & 23 switches \\
-% DRAFT r24: expert-corrected adjacent switch rate (results/robustness/ppi_exact/REPORT.md).
-    \quad switch rate & 4.6\% [1.1, 12.2] & judges: 10.9\% \\
+% DRAFT blind: goal-only expert pass (results/reframe/blind_check/REPORT.md); exact interval.
+    Expert, goal alone: rate & 5.1\% [1.1, 13.1] & judges: 10.9\% \\
 % DRAFT r23: rows shortened so the table fits its column (it was 39pt too wide).
     Haiku one goal, repeat ($\kappa$) & 0.947; 0.952 & 2{,}114 proofs \\
     Haiku whole, rerun ($\kappa$) & 0.807 & 300 proofs \\
@@ -52,16 +52,15 @@ Mistral Large 4 judge stopped after 158 of 171 and saved no Mathlib labels, so i
 errors fall on the same problems, so more judges buy little accuracy (Table~\ref{tab:reliability};
 Appendix~\ref{app:third-judge}).
 
-% DRAFT r24: how the sample was drawn, the corrected switch rate against the judges' and what the check cannot
-% settle (App. expert; results/calibration/expert and results/robustness/ppi_exact).
-\paragraph{Agreement with an expert.} One author, acting as the expert, labelled 301 of 303 steps (47 marked
-unsure) drawn from pairs of consensus-labelled steps, with judge switches over-sampled (24 of 9{,}069 adjacent
-switches, 52 of 74{,}200 stays). Each step was shown with its goal, tactic and the theorem's statement and no judge
-label, at a median of 3.3 seconds a step. The consensus agrees on 77\% of steps ($\kappa = \resExpKappa$), but the
-expert splits only 6 of 23 judge switches, and the expert's adjacent switch rate, weighted to the population, is
-0.046 [0.011, 0.122] against the judges' 0.109, an interval that includes 0.109. The expert mostly labelled the
-theorem's area rather than the goal's, so this check cannot settle how many proofs change area
-(Appendix~\ref{app:expert}).
+% DRAFT blind: two expert passes, statement shown and goal alone (App. expert; results/calibration/expert,
+% results/robustness/ppi_exact, results/reframe/blind_check). Labelling time left out.
+\paragraph{Agreement with an expert.} One author, acting as the expert, labelled steps from adjacent
+consensus-labelled pairs, judge switches over-sampled, with no judge label shown. Given goal, tactic and statement
+(301 steps), the expert mostly labelled the theorem's area and split 6 of 23 judge switches. Given the goal alone (200
+steps from 50 switches and 50 stays), the expert agrees with the consensus on 80\% [71, 87] of steps at stays and
+37\% [28, 47] at switch ends; the population-weighted switch rate is 0.051 [0.011, 0.131] (exact) against the
+judges' 0.109 (0.004 [0.000, 0.090] on the 61 pairs with no unsure step): the rate moves with who labels and what
+they read (Appendix~\ref{app:expert}).
 
 % DRAFT r24: stability and goal-text paragraphs merged and shortened for space (values in Table 1).
 \paragraph{Stability and goal text.} Haiku repeats its one-goal labels on 95.5\% and 95.9\% of steps, and two
