@@ -29,9 +29,10 @@ unlabelled. Dropping them is not neutral: a disagreement lies between two agreed
 % DRAFT (Dec 14 r14): stated as a change, since that comparison's consensus value (0.895) uses other matching features.
 % DRAFT (Dec 14 r15): base of the change stated (0.895 with that appendix's matching features, not the headline 0.897).
 % DRAFT (Dec 14 r16): population of the 0.895 stated here (similarity cells from the steps either judge labelled).
+% DRAFT r19: 0.895 named as the consensus value with cells from the labelled steps, so it is not read as the headline.
 8.7\% of stays, and counting positions over all labelled steps lowers $\rho_{\mathrm{wp}}$ (below) from 0.895 to
-0.810 with similarity cells from the 125{,}470 steps either judge labelled (the headline 0.897 uses all 128{,}559;
-Appendix~\ref{app:two-judge-model}). We report Cohen's $\kappa$, the agreement between the judges
+% DRAFT r22: shortened for space; the 0.895 is still said not to be the headline (App. two-judge-model).
+0.810, both with cells from the steps either judge labelled, not the headline's (Appendix~\ref{app:two-judge-model}). We report Cohen's $\kappa$, the agreement between the judges
 corrected for chance (0 is chance, 1 is perfect), and each judge's accuracy
 on a gold set of \resGoldProblems{} problems from the miniF2F benchmark of competition problems and the PutnamBench
 and ProofNet benchmarks of competition and textbook problems
@@ -56,8 +57,10 @@ agreeing with Claude, so the admitted judges are not an independent check of the
 % DRAFT (Dec 14): judge list shortened for space.
 % DRAFT (Dec 14 r13): the StepFun judge named as in the Introduction; appendix figure panels still say Step.
 % DRAFT (Dec 14 r15): judge list cut for space; the appendix names all five and the figure-panel name.
-We ran five and use three, Nemotron 3.5 Super, GLM 5.3 Flash and the StepFun judge (all five:
-Appendix~\ref{app:third-judge}).
+% DRAFT r22: the admission numbers on the judge sample (results/gold_by_source/same_set.csv: StepFun and Haiku 146 of
+% 171, Sonnet 144 of 171).
+We ran five and use three, Nemotron 3.5 Super, GLM 5.3 Flash and the StepFun judge (85.4\% on the judge sample, as
+Haiku, against Sonnet's 84.2\%; all five: Appendix~\ref{app:third-judge}).
 
 % DRAFT (clarity pass): 'free' is jargon (it meant: costs no model call).
 A second label, which needs no judge, is the premise area: the premises of a step are the
@@ -127,7 +130,9 @@ give (Section~\ref{sec:switches}).
 % kinds of coherence, so the text can say which one each number measures.
 % DRAFT (Dec 14 r15): trace order is not the written order; the inferred author order gives a lower ratio (App. goal_tree;
 % results/robustness/rechecks/REPORT.md part 3).
-Positions follow LeanDojo's trace order, not the order the proof is written in; the author order inferred from the
+% DRAFT r22: why trace order differs from the written order, in one clause (App. goal_tree).
+Positions follow LeanDojo's trace order, which lists the tactics inside a \texttt{have ... := by} block after the
+enclosing block's steps, not the order the proof is written in; the author order inferred from the
 goal tree gives 0.817 [0.795, 0.839] against 0.897 (Appendix~\ref{app:goal_tree}), so trace order is conservative.
 % DRAFT (Dec 14 r13): what the 45% subset favours, in one clause.
 It is defined only on the adjacent pairs that have an equally similar far pair in their own proof (45\% of
@@ -137,8 +142,8 @@ neighbouring labels sharing an area beyond their goals' similarity; it measures 
 proofs staying in an area, only if the labeller adds no order of its own.
 % DRAFT: permutation test demoted; intervals carry the evidence.
 % DRAFT (Dec 14): sampling uncertainty separated from label uncertainty; matching sentence on rho_cm cut (App. context-free).
-We give 95\% intervals from a bootstrap over proofs. They describe sampling uncertainty only, not label uncertainty
-from judge errors, context or judge family, which Section~\ref{sec:switches} examines with separate controls.
+% DRAFT r22: shortened for space (the Introduction states what the intervals leave out).
+We give 95\% intervals from a bootstrap over proofs; they cover proof sampling only.
 % DRAFT (Dec 14 r13): permutation-test sentence cut for space (App. confound keeps it).
 
 The cells use TF-IDF features, which can miss content a labeller reads. We

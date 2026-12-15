@@ -4,8 +4,9 @@
 Proofs often borrow from more than one area of mathematics. An inequality in
 analysis may close with an algebraic identity, and a number theory goal may
 reduce to a counting argument. In the Lean proof assistant
-\citep{demoura2021lean4}, a proof is a sequence of tactics, commands that each
-turn the current goal, the proposition still to be proved, into new goals.
+% DRAFT r21: a proof described as the tree of goals that its tactics build, as in Section 4.2 (not only a sequence).
+\citep{demoura2021lean4}, tactics, commands that each
+turn a goal, the proposition still to be proved, into new goals, build a proof as a tree of goals.
 % DRAFT (Dec 14 r16): provers described as generating tactics or whole proofs (DeepSeek-Prover-V1.5 is cited as a
 % whole-proof prover in Related work).
 Neural provers for Lean
@@ -66,7 +67,10 @@ further apart in the same proof whose goals are equally similar
   \caption{Under the judges' labels, Mathlib proofs change area, their labels come in runs, and each proof keeps a
   dominant area (the area most of its labelled steps have). A step's label is the area both judges give it; a switch
   is a change of area between consecutive labelled steps. (A) Three Mathlib proofs, one box per labelled step coloured
-  by area, a bar at each switch. (B) Switches per move by proof length, observed and with each proof's areas
+  % DRAFT r20: what the p-group example's hops stand for (labels 20, 20, 20, 11, 11, 11, 11, 20, 11 on one argument).
+  by area, a bar at each switch; the p-group proof's hops between group theory (20) and number theory (11) within one
+  % DRAFT r22: interpretive clause replaced by what the hops are (20 and 11 share one of the six coarse groups, Table 5).
+argument are hops that the six coarse groups of Section~\ref{sec:switches} merge. (B) Switches per move by proof length, observed and with each proof's areas
   % DRAFT (Dec 14 r16): caption shortened for space (wording only).
   shuffled (ratio 0.71 [0.70, 0.72]). (C) Share of a step's moves into each area, eight areas with most steps; stays
   (boxed diagonal) printed, outside the colour scale. (D) Share of steps in the area
@@ -86,8 +90,9 @@ more tactics whose labels, kept where both judges agree, change area at least on
 % DRAFT (Dec 14 r15): the similarity measures are not named before Section 3.3, so the forward reference says so.
 goals matched on three measures of similarity, defined in Section~\ref{sec:coherence-def}.
 % DRAFT (Dec 14 r14): full range over label rules, confidence rows included.
-The prevalence is \resSwitchJudgeHas\% [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] but runs from 1.8\% to 60\%
-across label rules (Section~\ref{sec:switches}).
+% DRAFT r22: the range given on fixed populations (Table 5): coarse groups on the same proofs, single judges on all.
+The prevalence is \resSwitchJudgeHas\% [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi]; on the same proofs six coarse
+area groups give 22.6\%, and each judge alone 54.3\% to 60.3\% of all proofs (Section~\ref{sec:switches}).
 % DRAFT (Dec 14): order answer from the names-hidden one-goal run (resOGB macros); label coherence and proof-order
 % coherence separated; the 'maybe' answer and the goal-focus clause removed.
 For order we separate label coherence, neighbouring labels sharing an area, from proof-order coherence, proofs
@@ -98,26 +103,31 @@ staying in an area. The judges' labels are coherent ($\rho_{\mathrm{wp}} = \resC
 A judge of another model family, StepFun's Step~5 preview (\texttt{stepfun-ai/step-5-preview}; the \emph{StepFun
 judge}), labelling
 % DRAFT (Dec 14 r16): step count cut for space (Table 1 gives it).
+% DRAFT r21: the condition given a short name (statement-hidden), used for it throughout.
 \resOGBProofsUsed{} proofs one goal per request, with the theorem's name
-and statement hidden, gives \resOGBRhoAllOneGoalBare{} [\resOGBRhoAllOneGoalBareLo, \resOGBRhoAllOneGoalBareHi],
+and statement hidden (\emph{statement-hidden} labels), gives \resOGBRhoAllOneGoalBare{} [\resOGBRhoAllOneGoalBareLo, \resOGBRhoAllOneGoalBareHi],
 against \resOGBRhoAllBatched{} [\resOGBRhoAllBatchedLo, \resOGBRhoAllBatchedHi] when it reads the same proofs whole
 (Table~\ref{tab:three-ratios}). The comparison cannot yet separate whole-proof context from the noise of one-goal
 labels, so order in the labels is not established beyond whole-proof labels.
 % DRAFT (Dec 14 r14): clause above states that order is not established beyond whole-proof labels.
 % DRAFT: "home area" claim reframed; a hidden home fits no better than heterogeneity-aware chains.
 % DRAFT (Dec 14 r15): the pooled chain named as pooled (Figure 2D now shows a per-proof chain).
-Each proof keeps a dominant area, which a first-order area chain pooled over proofs cannot reproduce
+% DRAFT r22: 'first-order area chain pooled over proofs' said in words before Section 4.3 defines it.
+Each proof keeps a dominant area, which one area-to-area transition matrix shared by all proofs cannot reproduce
 but a shuffle of the proof's own steps nearly can (Section~\ref{sec:home}).
 % DRAFT: next-area claim tied to judge labels of past steps.
 % DRAFT (Dec 14): the goal-only classifier is described where it is first used.
 % DRAFT (Dec 14 r14): prover results stated as no detectable gain at this budget.
 % DRAFT (Dec 14 r16): prover results framed as a bounded null (Section 4.4).
-For provers our small tests give a bounded null (Section~\ref{sec:premises}): the next area is predictable mainly
+% DRAFT r22: 'bounded null' defined.
+For provers our small tests give a bounded null, no detected effect and an exact upper bound on its size
+(Section~\ref{sec:premises}): the next area is predictable mainly
 from judge labels of past steps, which look ahead, and the lemmas a step cites (its premises) come from several
 areas, so limiting premise retrieval to the step's area loses recall.
 % DRAFT (Dec 14): the research formalizations are called case studies.
-Six research formalizations, the case studies of Section~\ref{sec:projects}, keep their labels in runs to a degree
-comparable to Mathlib.
+% DRAFT r19: case-study claim matched to Figure 4 (every ratio inside Mathlib's no-order range, Table 1).
+Six research formalizations, the case studies of Section~\ref{sec:projects}, give matched ratios like Mathlib's, all
+within the range that label errors alone give.
 
 % DRAFT (Dec 14 r14): threats paragraph cut to one sentence for space (Table 1 and the Limitations carry the rest).
 % DRAFT r18: shortened for space.

@@ -2,41 +2,42 @@
 % DRAFT (Dec 14): abstract rewritten as the measurement version, 6 sentences (was 7). The order answer now comes
 % from the names-hidden one-goal run (macros resOGB, from the Step judge's one-goal REPORT.md under results/calibration);
 % the 'maybe' sentence and the goal-focus clause are gone; gold accuracy moved into the lesson sentence.
-Lean is a proof assistant in which a proof is a sequence of tactics, commands
-that each turn the current goal, the proposition still to be proved, into
-new goals.
-% DRAFT (Dec 14): question and judges in one sentence.
-% DRAFT (Dec 14 r16): abstract cut to 5 sentences: gold accuracy moved into this sentence, the order conclusion merged
-% into the ratio sentence; no number dropped.
-% DRAFT r18: gold accuracy now names one set, the strict set (macros resGoldAccHaiku, resGoldAccSonnet); the 171-problem
-% judge sample, which Appendix third-judge calls not comparable, is given in Section 4.1. Abstract shortened (343 to
-% 319 words, 30 to 29 numbers counting interval ends) with every headline kept.
-We ask whether a proof moves between areas of mathematics, taking a goal's area to be its top-level class in the
-Mathematics Subject Classification (MSC 2020), and label the steps of \resNumProofs{} proofs from Mathlib, Lean's
-mathematics library, with two large language model (LLM) judges, models that name each goal's area after
-reading the whole proof; on a strict gold set of benchmark statements they are right on \resGoldAccHaiku\% and
-\resGoldAccSonnet\%.
-% DRAFT (Dec 14 r14): full range over label rules (confidence rows included); 'floor' and 'same sample' dropped.
-% DRAFT (Dec 14 r15): 'of them' made explicit (proofs) with its chance level (App. rechecks, part 2).
-% DRAFT r18: label-rule range shortened (end points kept; which rule gives each is in Section 4.2).
-Where both judges agree, the labels change area at least once in \resSwitchJudgeHas\% [\resSwitchJudgeHasLo,
-\resSwitchJudgeHasHi] of proofs of 8 or more tactics with two such steps, but the share runs from 1.8\% to 60\% across
-label rules, and a labeller without a language model agrees with a judge switch in 7\% to 10\% of proofs, against
-6\% to 8\% by chance.
-% DRAFT (Dec 14 r13): the one-goal judge named as another model family; its sample stated as sampled proofs.
-% DRAFT (Dec 14 r16): no-order range given as the 2.5% to 97.5% quantiles (results/error_persistence/REPORT.md,
-% Part 3), was the means 0.76 to 1.00; 'measured rates' now 'measured or bounded rates' (the off-by-one shift rate
-% is bounded, not measured); the order conclusion joined to this sentence.
-% DRAFT r18: split in two; quantiles said as the central 95% range.
+% DRAFT r19: abstract reordered to lead with what holds up (whole-proof labels show runs that one-goal and LLM-free
+% labels do not; the runs sit on goal-to-child steps; prevalence depends on the label rule); 6 sentences. The Lean
+% sentence is merged into the question sentence. No new claim; every number is a macro or from results/
+% (triangulated 1.02 [0.94, 1.11]: results/robustness/judge_free_agree/REPORT.md; tree split 0.822 [0.763, 0.886]
+% and 1.017 [0.972, 1.059]: results/robustness/goal_tree/REPORT.md; no-order means at central rates 0.923 to 0.946
+% and envelope 0.745 to 1.011: results/error_persistence/REPORT.md, Part 3).
+% DRAFT r21: abstract shortened to fit the left column of page 1; numbers cut to the headline ones (the central-setting
+% means, the per-rule denominators and "cited lemmas" left to Section 4). Every remaining number is a macro or as
+% before; the miniF2F bound is new (results/robustness/prover_bounds/summary.json).
+% DRAFT r21: a Lean proof described as the tree of goals its tactics build, not a sequence of tactics; the judges moved
+% to their own sentence.
+In the Lean proof assistant, tactics, commands that each turn a goal, the proposition still to be proved, into new
+goals, build a proof as a tree of goals; we ask whether such a proof moves between areas of mathematics, taking a
+goal's area to be its top-level class in the Mathematics Subject Classification (MSC 2020).
+% DRAFT r21: judge sentence split from the question; gold accuracy kept.
+Two large language model (LLM) judges, models that name each goal's area after reading the whole proof, label the steps of
+\resNumProofs{} proofs from Mathlib, Lean's mathematics library, and are right on \resGoldAccHaiku\% and
+\resGoldAccSonnet\% of a strict gold set of benchmark statements.
+% DRAFT r22: abstract rebuilt around fewer intervals (2, was 6; the StepFun pair's intervals are in Section 1). The judge sentence is unchanged. The order sentence
+% now gives the StepFun pair before the no-order envelope; the envelope is said in words (label errors at rates set
+% from our data, some repeated on neighbouring steps) instead of 'calibrated rates'; the goal-tree split stays as one
+% exploratory clause without its interval. The prevalence range is given on fixed populations (Table 5: 22.6% coarse
+% groups on the same 7,781 proofs; 54.3% to 60.3% single judges on 8,423) instead of 'label rules'. The prover
+% bound is the classifier prior's (results/robustness/prover_bounds/summary.json: 1 of 212, 2.6%), so the Markov
+% state model leaves the abstract; 'top-ten recall' said in words.
 A within-proof matched ratio, which compares adjacent steps with equally similar steps further apart in the same
-proof, is \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi] for the judges' labels, inside the central 95\%
-range, 0.745 to 1.011, that label errors at measured or bounded rates give with no order. A judge of another model
-family gives \resOGBRhoAllBatched{} [\resOGBRhoAllBatchedLo, \resOGBRhoAllBatchedHi] reading
-\resOGBProofsUsed{} sampled proofs whole but \resOGBRhoAllOneGoalBare{} [\resOGBRhoAllOneGoalBareLo,
-\resOGBRhoAllOneGoalBareHi] labelling them one goal at a time with the theorem's name and statement hidden; this cannot yet separate
-whole-proof context from one-goal label noise, so order is not established beyond whole-proof labels.
-% DRAFT (Dec 14 r16): prover results stated as a bounded null.
-% DRAFT r18: retrieval clause shortened.
-For provers our small tests give a bounded null: a tool that predicts the next area from its own labels of past steps
-ranks the destination of a switch among its top three for 50\% of switches, and filtering lemma retrieval to the
-step's area loses 4.6 points of recall@10, the share of cited lemmas ranked in the top ten.
+proof and falls below 1 when labels come in runs, is \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi] for
+the judges' labels; a judge of another model family gives \resOGBRhoAllBatched{} reading \resOGBProofsUsed{} proofs,
+drawn by area and not at random, whole, but \resOGBRhoAllOneGoalBare{} labelling them one goal at a time with the
+theorem's name and statement hidden.
+Label errors alone, at rates set from our data and some repeated on neighbouring steps, give 0.745 to 1.011 with no
+order, so order is not established beyond whole-proof labels; in an exploratory split, the runs sit on steps from a
+goal to the goals it produces.
+Where both judges agree, \resSwitchJudgeHas\% [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] of proofs of 8 or more
+tactics with two such steps change area at least once; merging areas into six coarse groups gives 22.6\% of the same
+proofs, and each judge alone gives 54\% to 60\% of all proofs.
+In small tests, a prior from a classifier trained on the judges' labels changes 1 of the 212 competition problems
+that Lean accepts in proof search (exact 95\% upper bound 2.6\%), and filtering lemma retrieval to the step's area
+lowers the share of cited lemmas ranked in the top ten by 4.6 points.

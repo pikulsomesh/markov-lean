@@ -5,7 +5,11 @@
 % Written by `python -m markov_lean.walkthroughs export --tex DIR`; numbers come from the judges' labels.
 
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
-For each case study a fixed rule picks five proofs, listed in a table per case; we walk through one of them, the typical switching proof, step by step, with every judge's area label for each step and a short note on the mathematics at each switch. The walkthroughs of all five, with the same notes, are in the released walkthrough files. Table~\ref{tab:wt-stats} gives each case's switch rate under the judge used for its walkthroughs (StepFun, the only judge that labelled every project except PFR; for PFR, the steps where Claude Haiku and Claude Sonnet agree), and Table~\ref{tab:wt-judges} gives $\rho$ under every judge.
+% DRAFT r22: the seventh project named: the Riemann hypothesis project is not one of the six case studies of
+% Section 4.5; its lemmas enter the prover test of Section 4.4. The sentence on the released walkthrough files cut
+% (the last sentence of the next paragraph says it).
+We walk through the six case studies of Section~\ref{sec:projects} and the Riemann hypothesis project, which is not
+a case study but supplies prover lemmas (Section~\ref{sec:premises}). For each a fixed rule picks five proofs, listed in a table per case; we walk through one of them, the typical switching proof, step by step, with every judge's area label for each step and a short note on the mathematics at each switch. Table~\ref{tab:wt-stats} gives each case's switch rate under the judge used for its walkthroughs (StepFun, the only judge that labelled every project except PFR; for PFR, the steps where Claude Haiku and Claude Sonnet agree), and Table~\ref{tab:wt-judges} gives $\rho$ under every judge.
 
 Proofs are chosen by a fixed rule on the case's main judge's labels, never by hand. A proof's length is its number of labelled steps and its switch rate is switches per move between consecutive labelled steps. The pool is the proofs of 4 to 60 labelled steps (and at most 100 steps in all) that every judge covering the case labelled, falling back to two judges, then one, when fewer than 30 qualify. From it we take, in order: the proof of 6 to 20 labelled steps whose switch rate is nearest the case's median (typical); the same among proofs with at least one switch, against the median of switching proofs (typical switching); the least-switching, then longest, proof of at least max(12, the pool's 90th percentile) labelled steps (long, coherent); the proof of 10 to 40 labelled steps with the highest switch rate (frequent switcher); and the proof of 8 to 40 labelled steps with the most immediate returns, a switch from area A to B followed at once by B back to A (back and forth). Each proof is used once and remaining ties go to the smallest SHA-1 hash of the proof's name.
 
@@ -58,7 +62,8 @@ PFR & -- & -- & -- & 0.70 [0.68, 0.72] & 0.71 [0.68, 0.73] & 0.69 [0.66, 0.72] \
 \label{app:wt:rh}
 
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
-The Riemann hypothesis and GRH for Dirichlet L-functions (mixed; \texttt{leanprover-\allowbreak{}community/\allowbreak{}riemann-\allowbreak{}hypothesis}). With StepFun as the judge, the 1,636 labelled proofs switch area at 0.128 per move against 0.151 when each proof's own labels are shuffled, a raw ratio $\rho$ of 0.85 [0.82, 0.88] (95\% bootstrap interval over proofs). The median proof has 5 labelled steps and 27\% of proofs switch at least once. The most frequent pairs of areas at a switch are 11$\leftrightarrow$15 (18\%), 11$\leftrightarrow$13 (8\%), 11$\leftrightarrow$20 (6\%). Of the switches, 25\% go straight back to the area they left, against 38\% in shuffled proofs.
+% DRAFT r22: GRH spelled out at first use.
+The Riemann hypothesis and the generalized Riemann hypothesis (GRH) for Dirichlet L-functions (mixed; \texttt{leanprover-\allowbreak{}community/\allowbreak{}riemann-\allowbreak{}hypothesis}). With StepFun as the judge, the 1,636 labelled proofs switch area at 0.128 per move against 0.151 when each proof's own labels are shuffled, a raw ratio $\rho$ of 0.85 [0.82, 0.88] (95\% bootstrap interval over proofs). The median proof has 5 labelled steps and 27\% of proofs switch at least once. The most frequent pairs of areas at a switch are 11$\leftrightarrow$15 (18\%), 11$\leftrightarrow$13 (8\%), 11$\leftrightarrow$20 (6\%). Of the switches, 25\% go straight back to the area they left, against 38\% in shuffled proofs.
 
 % DRAFT (Dec 14 r15): reworded so it does not read as a proof of the open problem; what is formalized is said, and we
 % make no claim about the main theorem (configs/cases/rh.yaml; configs/walkthroughs/annotations.yaml changed to match).
@@ -121,6 +126,8 @@ Back and forth & \texttt{SchwartzBruhat (unnamed)} & 9 & 6 & 4 & 0.75 & 0.56 \\
 \end{tabular}
 \end{table}
 
+% DRAFT r22: earlier tables placed before this section starts (see the note before Euler).
+\FloatBarrier
 \subsection{Navier--Stokes}
 
 \label{app:wt:navier_stokes}
@@ -189,6 +196,9 @@ Back and forth & \texttt{derivativeCoefficient\_\allowbreak{}le} & 18 & 8 & 5 & 
 \end{tabular}
 \end{table}
 
+% DRAFT r22: the Navier--Stokes table placed before this section starts; left pending, it made the Euler
+% walkthrough table run past the foot of its page.
+\FloatBarrier
 \subsection{Euler}
 
 \label{app:wt:euler}

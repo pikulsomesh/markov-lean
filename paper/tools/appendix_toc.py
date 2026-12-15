@@ -51,6 +51,9 @@ SUPPORTS = {
     "app:judge-switch-replication": r"single switches replicate poorly, Sec.~\ref{sec:data}",
     "app:judge-families": r"judges of other families, Sec.~\ref{sec:data}",
     "app:gold-by-area": r"accuracy at switches and stays, Sec.~\ref{sec:switches}",
+    # DRAFT r20: two subsections the main text now cites.
+    "app:gold-by-source": r"accuracy without name cues, Sec.~\ref{sec:data}",
+    "app:folder-echo": r"labels and the theorem's folder, Sec.~\ref{sec:data}",
     "app:goal-constants": r"a judge-free labeller, Sec.~\ref{sec:switches}",
     "app:judge-free-agree": r"judge-free agreement with switches, Sec.~\ref{sec:switches}",  # r14: "floor" dropped
     "app:expert": r"expert check, Sec.~\ref{sec:data}",
@@ -65,8 +68,10 @@ SUPPORTS = {
     "app:retrieval": r"area filters in retrieval, Sec.~\ref{sec:premises}",
     "app:projects": r"case studies, Sec.~\ref{sec:projects}",
     "app:projects-like": r"Figure~\ref{fig:projects-like}, Sec.~\ref{sec:projects}",
+    "app:case-pairs": r"area pairs and what each project proves, Sec.~\ref{sec:projects}",
     "app:walkthroughs": r"case studies, Sec.~\ref{sec:projects}",
-    "app:msm": r"a label-free check; no main-text claim",
+    # DRAFT r22: the main text cites this appendix (Sec. 4.2 label-free switch share; Sec. 4.4 MSM prior).
+    "app:msm": r"label-free switch share, Sec.~\ref{sec:switches}; MSM prior, Sec.~\ref{sec:premises}",
     # DRAFT r17: the prover results now sit in Sec. 4.4, and the walkthroughs support the case studies of Sec. 4.5.
     "sec:search": r"provers, Sec.~\ref{sec:premises}",
     "app:search-paths": r"background to the provers, Sec.~\ref{sec:premises}",

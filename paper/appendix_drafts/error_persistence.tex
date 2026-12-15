@@ -100,7 +100,9 @@ for the StepFun judge (one minus its 92.9\% accuracy on the 520 of the 533 state
 on the judge sample of Appendix~\ref{app:third-judge}, 171 problems, it has 85.4\%), with a range of 0.052 to 0.097.
 The run persistence is
 $\pi = 0.039$, with a range of 0 to 0.144, as above. \emph{Off-by-one shifts} are labels that belong to the previous
-or next step (Appendix~\ref{app:label-alignment}): the point estimate is 0.046 of labels one step early, and up to
+% DRAFT r19: where the 0.046 is derived named (App. label-alignment now states it).
+or next step: the point estimate, derived in Appendix~\ref{app:label-alignment} from the switch-timing asymmetry, is
+0.046 of labels one step early, and up to
 0.202 early or 0.103 late are left open. Labels made one goal per request cannot be shifted. Four calibration
 settings span these ranges: \emph{weakest} (lowest error share, $\pi = 0$, no shift), \emph{central} (the point
 estimates), \emph{strongest} (highest error share and $\pi$, the largest open early shift) and \emph{drawn} (each
@@ -117,8 +119,15 @@ below 1, $(1 - \text{null mean}) / (1 - \text{observed})$, that no-order labels 
 (Figure~\ref{fig:no-order-null}).
 
 For the Claude consensus, no-order labels with calibrated errors give $\rho_{\mathrm{wp}}$ between 0.745 and 1.011
-(the lowest 2.5\% and highest 97.5\% quantiles over labellers and settings), a range that contains the judges'
-0.897 [0.874, 0.919]. At the central setting the means are 0.923 to 0.946, which reach 0.52 to 0.75 of the gap
+% DRAFT r21: the envelope's settings named, and the error-run settings of App. order_sim placed outside it.
+(the lowest 2.5\% and highest 97.5\% quantiles over labellers and the four calibrated settings), a range that contains the judges'
+0.897 [0.874, 0.919]. The error runs of 1 to 4 steps of Appendix~\ref{app:order_sim} are not among these settings:
+they last far longer than measured (an adjacent excess of 0.43 against at most 0.16) and give 0.483 to 0.801,
+mostly below the envelope.
+% DRAFT r20: the means over settings that Table 1 gives, named (same REPORT, Part 3: weakest target-only 1.002 to
+% strongest full-state 0.757).
+From the weakest to the strongest setting the means run from 1.002 to 0.757 (Table~\ref{tab:three-ratios}).
+At the central setting the means are 0.923 to 0.946, which reach 0.52 to 0.75 of the gap
 (full-state labeller 0.75 [0.61, 0.96] over the judges' interval). Most of this comes from the shifts: with the
 central shift and no other errors the means are 0.919 to 0.959, with the central errors and no shift 0.963 to 0.989.
 Over the calibration bounds and the judges' interval the share runs from $-0.02$ to 3.01, that is, from none of the
@@ -126,7 +135,8 @@ gap to well beyond it; under the drawn setting the judges' value sits at the 0.3
 % DRAFT (Dec 14 r13): judge renamed.
 For the StepFun judge on whole proofs, 0.867 [0.809, 0.928], the range is 0.708 to 1.041 and the central share 0.37 [0.26, 0.68] to
 0.68 [0.48, 1.27]; on these proofs the full-state labeller's content alone, without errors, already gives 0.911. For
-the StepFun judge one goal at a time with names hidden, 1.017 [0.964, 1.069], the range is 0.836 to 1.036, and in every
+% DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
+the StepFun judge one goal at a time with the theorem name and statement hidden, 1.017 [0.964, 1.069], the range is 0.836 to 1.036, and in every
 setting 0.793 or more of the replicates lie at or below the observed value. Errors on top of the goal-only content
 make far pairs switch more often than the judges' do (0.271 to 0.527 at the central setting, against 0.180), because
 the content already differs from the judges' labels, so these error shares are, if anything, generous.
@@ -164,7 +174,8 @@ which have no shifts and no shared context, lie at or above what goal-only conte
   0.897 and its 95\% interval.
   % DRAFT (Dec 14 r13): judge renamed; the panel labels still read ``Step''.
   (B) The StepFun judge's sample of proofs (``Step'' in the panel); dashed lines and bands, its whole-proof 0.867
-  and one-goal names-hidden 1.017 values; the top row (open markers) is the one-goal null, drawn without shifts.
+  % DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
+  and one-goal statement-hidden 1.017 values; the top row (open markers) is the one-goal null, drawn without shifts.
   (C) Share of the gap below 1 reached by no-order labels: markers at the central setting and the judges' value,
   lines from the weakest setting at the lower end of the observed 95\% interval to the strongest at its upper end
   (arrows: beyond the axis).}

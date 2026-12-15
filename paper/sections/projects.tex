@@ -19,7 +19,10 @@ folder of the lemmas it cites, mapped to \textsc{msc} classes, optionally also
 counting the project's own lemmas by the file that defines them. Judge areas
 are the two Claude judges' agreed \textsc{msc} codes, as in
 Section~\ref{sec:switches}. The extractor records a nested tactic block twice,
-once as the parent step and once per child, and the judges skip the parents.
+% DRAFT r21: the case-study extractor's order set beside LeanDojo's, as in Apps. goal_focus and goal_tree.
+once as the parent step and once per child, with the children right after their parent, and the judges skip the
+parents. LeanDojo also records a \texttt{have ... := by} step and the tactics inside its block, but lists those
+tactics after the steps of the enclosing block (Appendix~\ref{app:goal_tree}).
 
 % DRAFT: "control" replaced by Carleson as the reference for the differences below.
 Premise areas switch about as often in Carleson

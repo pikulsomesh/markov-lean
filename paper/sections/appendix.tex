@@ -7,7 +7,8 @@
 \begin{table}[t]
   % DRAFT (Dec 13, data-flow check): caption names the training split and the Batteries and Aesop proofs counted as Mathlib.
   \caption{Data. The LeanDojo row is the training split filtered to at least 8 tactics
-  (the whole benchmark has 61{,}544 proofs and 259{,}580 steps); it includes 150 proofs from Batteries,
+  % DRAFT r21: proofs and distinct theorem names told apart (results/data_flow/REPORT.md: 61,544 / 61,542).
+  (the whole benchmark has 61{,}544 traced proofs, with 61{,}542 distinct theorem names, and 259{,}580 steps); it includes 150 proofs from Batteries,
   the general-purpose Lean library, and Aesop, which ship with the benchmark and which we count as Mathlib.
   Benchmark sets contribute statements only.}
   \label{tab:data}
@@ -27,10 +28,17 @@
 
 % Moved from the Method section (Dec 9) so the main text stays within 8 pages.
 \begin{table}[t]
+  % DRAFT r20: the two cited-lemma populations named (switch rates on the 6,662 pilot proofs; the matched ratio in
+  % Section 4.4 on the 16,298 LeanDojo proofs, confound summary.json, premise_leandojo_info).
   \caption{The quantities we estimate, on the \resSwitchJudgeProofs{} Mathlib
-  proofs of 8 or more tactics (\resSwitchPremiseProofs{} for the areas of cited lemmas),
+  proofs of 8 or more tactics (for the areas of cited lemmas, switch rates on \resSwitchPremiseProofs{} and the ratio
+  at matched goal similarity on all 16{,}298 LeanDojo proofs with two or more such labels),
   averaged over the unit given; intervals are 95\% bootstrap intervals over
-  proofs.}
+  % DRAFT r19: the no-order column said to hold for error-free labels; with errors Table 1 gives the band.
+  proofs. The no-order values hold for error-free labels; with label errors at measured or bounded rates, labels
+  % DRAFT r21: the settings the envelope covers named.
+  with no order give an envelope of 0.745 to 1.011 for the within-proof ratio of Table~\ref{tab:three-ratios}, over
+  the calibrated error settings of Appendix~\ref{app:error_persistence}.}
   \label{tab:estimands}
   \centering\small
   \begin{tabular}{@{}llll@{}}
@@ -148,8 +156,18 @@ moves with the choices behind it. Merging codes before the consensus turns
 some disagreements into agreed steps, so the coarse rows cover more proofs.
 The raw ratio barely moves with granularity, rises toward 1 when only
 confident steps count, and falls for longer proofs.
+% DRAFT r22: the matched ratio under coarser groupings (results/robustness/grouped_ratio/REPORT.md; code
+% src/markov_lean/grouped_ratio.py).
+The within-proof matched ratio $\rho_{\mathrm{wp}}$ of Section~\ref{sec:switches} moves less than the share. On the
+headline steps, with the same matched pairs, it is 0.897 [0.874, 0.919] with full codes, 0.896 [0.864, 0.928] with
+the six coarse groups (22.6\% of proofs change area) and 0.872 [0.827, 0.920] with two clusters, analysis against the
+rest (Appendix~\ref{app:ts-clusters}; 11.1\%). Merging before the consensus gives 0.902 [0.870, 0.933] for the six
+groups (8{,}185 proofs) and 0.874 [0.832, 0.917] for the two clusters (12.1\% of 8{,}361 proofs). Coarser areas make
+switches rarer but leave adjacent labels about as much more alike than far ones
+(\texttt{results/robustness/grouped\_ratio}).
 
-\begin{table}[t]
+% DRAFT r22: placement [!ht] so the table follows its text and page 22 is not left near empty.
+\begin{table}[!ht]
   \caption{The share of proofs that change area depends on label granularity,
   judge confidence and proof length. Raw ratios are switch rates over the within-proof shuffle expectation (the rate if the proof's own labels were in random order), with 95\% bootstrap intervals over
   proofs. Each confidence row keeps the steps on which both judges report at
@@ -158,7 +176,13 @@ confident steps count, and falls for longer proofs.
   coarse rows merge codes of the Mathematics Subject Classification (MSC) into six groups (algebra and number theory: 06, 08, 11--20, 22; analysis: 26--49, 65; geometry and topology: 51--58; discrete mathematics and computer science: 05, 68, 90, 91, 94; probability and statistics: 60, 62; logic, applied and other: 00, 01, 03, 70--86, 92, 93, 97), or merge the ten most frequent disagreement pairs, before forming the consensus label (the area both judges give a step).
   % DRAFT r17: 'every step' narrowed to the steps shown (at most 48 a proof; App. judge-prompt).
   A single judge labels every step it is shown (all steps of proofs with at most 48 tactics, an even sample of 48
-  otherwise), so its rows include the steps the consensus drops. }
+  otherwise), so its rows include the steps the consensus drops.
+  % DRAFT r20: denominators named: each row's share is of its own Proofs column.
+  Each row's share is of its own proofs (the Proofs column): the proofs with two or more steps the rule keeps, so the
+  rows are not one population (1.8\% is of 1{,}873 proofs, 60.3\% of all 8{,}423).
+  % DRAFT r22: same-population ranges stated.
+  On one population the share still moves: 22.6\% to 35.9\% of the 7{,}781 headline proofs with coarse or full codes,
+  and 54.3\% to 60.3\% of all 8{,}423 proofs with one judge alone. }
   \label{tab:prevalence}
   \centering\small
   \begin{tabular}{@{}lrrl@{}}
@@ -276,6 +300,9 @@ behind Figure~\ref{fig:area-moves}C and D.
 \input{appendix_drafts/gold_by_area}
 \FloatBarrier
 \input{appendix_drafts/gold_by_source}
+\FloatBarrier
+% DRAFT r20: folder-echo reanalysis (results/robustness/folder_echo), a subsection beside the name-cue check.
+\input{appendix_drafts/folder_echo}
 \FloatBarrier
 \input{appendix_drafts/goal_constants}
 \FloatBarrier

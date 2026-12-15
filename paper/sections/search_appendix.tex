@@ -66,8 +66,13 @@ changes search by more than random reweighting does at this budget.
 % 95% upper bounds on the share of discordant problems, from the counts above (2 and 1 of 244; scipy.stats.beta).
 These paired bootstrap intervals rest on 2 and 1 discordant problems, too few for a bootstrap to be reliable. An
 exact bound needs no resampling: a prior can change the solve rate by at most the share of problems on which it
-disagrees with the language model, and the Clopper--Pearson 95\% upper bound on that share is 2.9\% for the MSM
-prior (2 of 244) and 2.3\% for the classifier prior (1 of 244). In a
+% DRAFT r21: the exact bounds use the 212 problems that elaborate, since the 32 that do not are unsolved in every
+% condition and no prior can change them (results/robustness/prover_bounds/summary.json; the bounds over all 244,
+% 2.9% and 2.3%, kept in parentheses).
+disagrees with the language model. No prior can change the \resSearchStatementErrorsMiniF{} problems that fail to
+elaborate, so the share is taken over the other 212, and the upper end of its Clopper--Pearson 95\% interval is 3.4\% for
+the MSM prior (2 of 212) and 2.6\% for the classifier prior (1 of 212); over all 244 problems these are 2.9\% and
+2.3\%. In a
 second run with 12 expansions per problem, the MSM prior changed the miniF2F
 solve rate by $-0.4$ points [$-1.2$, 0.0], and on PutnamBench
 \citep{tsoukalas2024putnambench} every condition solved the same problems, a
@@ -78,9 +83,15 @@ With one seed and 244 problems, the paired design would detect changes of about
 (Appendix~\ref{app:formal-prior}); here at most 2 of 244 are, so the paired intervals
 below are the better guide to what remains possible for this prover.
 % DRAFT (Dec 14 r15): upper bound read from the existing paired intervals; no new runs.
-The same intervals also bound the gain from above: their upper ends are \resSearchGainHiMiniF{} points for the MSM
+% DRAFT r20: the exact bound is the one the main text uses; the lemma bound added from the counts below (1 of 1,032
+% discordant, Clopper-Pearson upper end 0.0054, scipy.stats.beta).
+The paired intervals' upper ends are \resSearchGainHiMiniF{} points for the MSM
 prior and \resSearchClassifierGainHiMiniF{} for the classifier prior on miniF2F, and \resHSGainHi{} on the research
-lemmas below.
+% DRAFT r21: exact bounds named by prior and taken over the problems a prior can change (212 that elaborate; 402
+% lemmas where the order of expansion can matter); results/robustness/prover_bounds/summary.json.
+lemmas below; Section~\ref{sec:premises} uses the exact bounds instead: 3.4\% for the MSM prior on the 212 miniF2F
+problems that elaborate, and 1.4\% for the classifier prior on the \resHSRoomGoals{} research lemmas where it can act
+(1 lemma is solved by one condition only).
 
 \paragraph{A stronger proposer on research lemmas.}
 % DRAFT: Haiku search on research-project lemmas, for the author to rewrite. Numbers from
@@ -111,13 +122,17 @@ only with Haiku's ranking and none only with the prior (exact McNemar
 $p = \resHSP$).
 % DRAFT r17: exact bound beside the normal-approximation interval, which rests on one discordant lemma
 % (Clopper-Pearson upper bound for 1 of 1,032; scipy.stats.beta).
-That interval rests on one discordant lemma; the exact 95\% upper bound on the share of lemmas on which the two
-rankings disagree, and so on the size of the change, is 0.5\% (Clopper--Pearson, 1 of 1{,}032). Much of this agreement is forced. A prior only changes which
+% DRAFT r21: the exact bound moved to the sentence on the 402 lemmas where the prior can act, below
+% (results/robustness/prover_bounds/summary.json).
+That interval rests on one discordant lemma. Much of this agreement is forced. A prior only changes which
 state is expanded next, so it cannot change a search that expands every state
 it reaches (\resHSExhausted{} lemmas) or one that closes the goal at the first
 expansion (\resHSFirstExpansion{}). On the \resHSRoomGoals{} lemmas where the
 order could matter, the two conditions solve \resHSRoomLm{} and
-\resHSRoomCls{}. As on miniF2F, knowing a goal's area as the judges see it
+% DRAFT r21: exact bound moved here and taken over these lemmas.
+\resHSRoomCls{}, and the upper end of the Clopper--Pearson 95\% interval on the share of these lemmas on which the
+two rankings disagree, and so on the size of the change, is 1.4\% (1 of \resHSRoomGoals; 0.5\% over all
+\resHSGoals{} lemmas). As on miniF2F, knowing a goal's area as the judges see it
 does not change which lemmas search proves at this budget. The runs cost
 \$\resHSUsd{} in API fees.
 

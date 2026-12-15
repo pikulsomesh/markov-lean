@@ -580,7 +580,8 @@ def figure(res: dict, figures: Path, partial: str | None) -> list[Path]:
             pad = 0.04 * (hi - lo)
             for ax in axes[i]:
                 ax.set_xlim(lo - pad, hi + pad)
-        axes[0, 1].set_xlabel("batched / names hidden (ratio of $\\rho_{\\mathrm{wp}}$)")
+        # the one-goal run hides the theorem's name and statement: "statement hidden" in the paper
+        axes[0, 1].set_xlabel("batched / statement hidden (ratio of $\\rho_{\\mathrm{wp}}$)")
         axes[1, 1].set_xlabel("step agreement")
         handles = [Line2D([], [], **style.REFERENCE_LINE),
                    Line2D([], [], color=style.COLORS["gray_light"], lw=0.8)]
@@ -588,7 +589,9 @@ def figure(res: dict, figures: Path, partial: str | None) -> list[Path]:
                    fontsize=style.TICK_PT - 1, bbox_to_anchor=(0.5, -0.03))
         if partial:
             fig.suptitle("PARTIAL labels: not final", color=style.COLORS["gray_dark"], fontsize=style.TICK_PT)
-        fig.tight_layout(rect=(0, 0.03, 1, 1))
+        # h_pad leaves room between the rows for the second row's panel letters, which are placed after the layout
+        # and would otherwise run into the first row's x-axis label
+        fig.tight_layout(rect=(0, 0.03, 1, 1), h_pad=2.2)
         # panel letters at the left edge of each panel's tick labels
         fig.canvas.draw()
         inv = fig.transFigure.inverted()
