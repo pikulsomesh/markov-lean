@@ -196,6 +196,21 @@ def default_registry() -> None:
                       gold_judge=STEP, note="whole-proof labels of the names-hidden run"))
     register(LabelSet("step/C", "Step", "C", "nh1000", _file_judge(bare, f"{STEP}#one_goal_bare"), bare,
                       gold_judge=STEP))
+    cog = "claude_one_goal/labels.parquet"
+    if (REPRO / cog).exists():
+        # Claude one-goal run (Dec 15): Haiku on 2,114 proofs, each context twice; Sonnet on the StepFun 445.
+        # One universe for the whole file, so the goal-text cells are those of the first --add analysis.
+        for ctx, tag in (("B", "one_goal"), ("C", "one_goal_bare")):
+            register(LabelSet(f"haiku/{ctx}", "Haiku", ctx, "cog", _file_judge(cog, f"{HAIKU}#{tag}"), cog,
+                              gold_judge=HAIKU))
+            register(LabelSet(f"haiku/{ctx}-r2", "Haiku repeat", ctx, "cog",
+                              _file_judge(cog, f"{HAIKU}#{tag}_r2"), cog, gold_judge=HAIKU,
+                              note="the same requests sent a second time (test-retest)"))
+            register(LabelSet(f"sonnet/{ctx}", "Sonnet", ctx, "cog", _file_judge(cog, f"{SONNET}#{tag}"), cog,
+                              gold_judge=SONNET))
+        register(LabelSet("haiku/A-nobk", "Haiku no bookkeeping", "A", "cog",
+                          _file_judge(cog, f"{HAIKU}#no_bookkeeping"), cog, gold_judge=HAIKU,
+                          note="whole proof, without the instruction to give bookkeeping goals the surrounding area"))
     register(LabelSet("expert/B", "Expert", "B", "expert",
                       lambda P: expert_rows(P["expert_labels"]), "results/calibration/expert/labels.csv",
                       sequence=False, note="sampled pairs of steps, not whole sequences"))

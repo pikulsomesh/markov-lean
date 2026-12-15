@@ -1,5 +1,34 @@
 \section{Coherence at fixed goal similarity}
 \label{app:confound}
+% DRAFT (Dec 15 reframe): figure moved here from the main text, unchanged.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_coherence.pdf}
+  % DRAFT (Dec 14): caption shortened for space and tied to the judges' labels; content unchanged.
+  % DRAFT (Dec 14 r14): caption made to stand alone (ratio defined, per-judge cells named) and shortened.
+  \caption{In the judges' labels, adjacent steps share an area more often than equally similar steps
+  further apart; labellers that see one goal at a time do not reproduce this. (A) Switch ratio (adjacent switch rate
+  % DRAFT (Dec 14 r16): panel A text shortened for space; target and rho_wp still defined here.
+  % DRAFT r19: two words cut for space ("the", "two").
+  over a reference rate; below 1, runs) by Jaccard similarity (shared over all tokens) of the goals' targets
+  (the statements after the hypotheses; ``same'': identical), against the proof's shuffle (open squares) and
+  far pairs 3 to 10 apart in the same proof and cell (filled circles; this matched ratio $\rho_{\mathrm{wp}}$
+  compares adjacent steps with steps as similar further apart). (B) Raw ratio;
+  $\rho_{\mathrm{wp}}$ with all three measures, alone and divided by a goal-only classifier's (adjusted);
+  $\rho_{\mathrm{wp}}$ for that classifier, tactic names and cited lemmas' Mathlib folders. (C)
+  % DRAFT (Dec 14 r16): panel C's matching per row named (length rows use cosine cells, pooled 0.83, not the
+  % all-measures 0.90); populations per row named (one-judge rows: 8,133 proofs; cited lemmas: 16,298).
+  % DRAFT r19: the length rows' own dotted reference named (Mathlib's cosine-cell value); words cut for space.
+  $\rho_{\mathrm{wp}}$ with other cells, by judge (all three measures) and by proof length (cosine cells). Consensus
+  % DRAFT (Dec 14 r15): the dashed line said to hold only for error-free labels; legend of
+  % panel A moved off the data.
+  % DRAFT r19: the population of rho_wp named (6,578 proofs hold a matched pair; results/review3/confound/REPORT.md);
+  % the length rows' own reference line named (figure code now draws it at the cosine-cell value).
+  labels but one-judge rows; 95\% bootstrap intervals over proofs: \resSwitchJudgeProofs{} headline proofs (6{,}578
+  with a matched pair), 8{,}133 for one-judge rows, 16{,}298 for cited lemmas. Dotted: Mathlib's 0.90 (length rows:
+  cosine-cell \resCoherenceWPCos{}); dashed: 1 (no order, error-free labels).}
+  \label{fig:coherence}
+\end{figure*}
 % Run with `python -m markov_lean.confound` on data/pilot3, the premise-folder labels and all LeanDojo
 % proofs; numbers from results/review3/confound/summary.json (2,000 bootstraps and permutations, seed 0).
 
