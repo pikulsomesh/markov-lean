@@ -7,12 +7,12 @@ Reads only committed result files (no API call, no labels recomputed):
 
 * ``results/reframe/annotation_matrix/label_sets.csv`` and ``pairs.csv`` (``markov_lean.annotation_matrix``):
   the consensus raw and within-proof matched ratios, and the same-proof contrasts between whole-proof and one-goal
-  labels of one judge;
+  labels of one judge (Haiku's contexts D and E against A on the 2,000 proofs that have them);
 * ``results/review3/confound/summary.json`` (``markov_lean.confound``): the classifier-adjusted ratio;
 * ``results/reframe/tree_edges/edge_types.csv`` (``markov_lean.tree_edges``): calibrated ratios by goal-tree
   relation;
-* ``results/reframe/tree_edges_contexts/summary.csv`` (``markov_lean.tree_edges_contexts``): the calibrated
-  tree-edge ratio of Haiku's labels in three reading contexts on the same 2,114 proofs.
+* ``results/reframe/tree_edges_contexts_de/summary.csv`` (``markov_lean.tree_edges_contexts --set de``): the
+  calibrated tree-edge ratio of Haiku's labels in five reading contexts (A to E) on the same 2,000 proofs.
 
 Writes ``<out>.pdf`` and ``.png`` and a ``<out>.json`` with every plotted value and interval, so a number in the
 caption or text can be checked against what was drawn.
@@ -29,7 +29,7 @@ from . import style
 AM = Path("results/reframe/annotation_matrix")
 CONFOUND = Path("results/review3/confound/summary.json")
 TREE = Path("results/reframe/tree_edges/edge_types.csv")
-TREE_CTX = Path("results/reframe/tree_edges_contexts/summary.csv")
+TREE_CTX = Path("results/reframe/tree_edges_contexts_de/summary.csv")
 ENVELOPE = (0.745, 1.011)   # no-order envelope of the consensus rho_wp: results/error_persistence/REPORT.md, Part 3
 
 
@@ -58,6 +58,7 @@ def consensus_steps(am: Path = AM, confound: Path = CONFOUND) -> list[dict]:
 # (judge label, whole-proof key, [(context, one-goal key)]) ; each contrast is on the proofs both label sets share
 CONTEXT_ROWS = [
     ("Haiku", "haiku/A", [("B", "haiku/B"), ("C", "haiku/C")]),
+    ("Haiku ", "haiku/A", [("D", "haiku/D"), ("E", "haiku/E")]),
     ("Sonnet", "sonnet/A", [("B", "sonnet/B"), ("C", "sonnet/C")]),
     ("StepFun", "step/A-nh", [("C", "step/C")]),
     ("StepFun ", "step/A-og", [("B", "step/B")]),
@@ -88,8 +89,9 @@ TREE_ROWS = [("A+B", "Tree edge"), ("A", "Edge, continuation"), ("B", "Edge, spl
              ("F", "Trace pair, no edge")]
 
 
-TREE_CTX_ROWS = [("haiku_A", "Haiku tree edge", "A"), ("haiku_B", "Haiku tree edge", "B"),
-                 ("haiku_C", "Haiku tree edge", "C")]
+TREE_CTX_ROWS = [("haiku_A", "Haiku edge, A", "A"), ("haiku_B", "Haiku edge, B", "B"),
+                 ("haiku_C", "Haiku edge, C", "C"), ("haiku_D", "Haiku edge, D", "D"),
+                 ("haiku_E", "Haiku edge, E", "E")]
 
 
 def tree_relations(path: Path = TREE, ctx_path: Path = TREE_CTX) -> list[dict]:
@@ -105,11 +107,18 @@ def tree_relations(path: Path = TREE, ctx_path: Path = TREE_CTX) -> list[dict]:
     return out
 
 
+def _markers(red, blue, dark, red_light):
+    # context -> (marker, colour, filled); A to C as before, D and E added for the Dec 15 Haiku run
+    return {"A": ("o", red, True), "B": ("s", blue, True), "C": ("^", dark, False),
+            "D": ("D", red_light, True), "E": ("s", blue, False)}
+
+
 def draw(A: list[dict], B: list[dict], C: list[dict]):
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
 
     red, blue, dark = style.COLORS["red"], style.COLORS["blue"], style.COLORS["gray_dark"]
+    MK = _markers(red, blue, dark, style.COLORS["red_light"])
     with style.context():
         fig, axes = plt.subplots(1, 3, figsize=(style.TEXT_WIDTH, 2.75), layout="constrained",
                                  gridspec_kw={"width_ratios": [1, 1.15, 1.15]})
@@ -138,28 +147,28 @@ def draw(A: list[dict], B: list[dict], C: list[dict]):
             ax.plot([r["whole"], r["one_goal"]], [y, y], color=style.COLORS["gray_light"], lw=1, zorder=1)
             ax.errorbar(r["whole"], y, xerr=[[r["whole"] - r["whole_ci"][0]], [r["whole_ci"][1] - r["whole"]]],
                         fmt="o", color=red, ms=5, capsize=0, lw=1.2, zorder=3)
-            mk, col = ("s", blue) if r["context"] == "B" else ("^", dark)
+            mk, col, filled = MK[r["context"]]
             ax.errorbar(r["one_goal"], y,
                         xerr=[[r["one_goal"] - r["one_goal_ci"][0]], [r["one_goal_ci"][1] - r["one_goal"]]],
-                        fmt=mk, color=col, mfc="white" if r["context"] == "C" else col, ms=5, capsize=0, lw=1.2,
-                        zorder=3)
+                        fmt=mk, color=col, mfc=col if filled else "white", ms=5 if mk != "D" else 4.5, capsize=0,
+                        lw=1.2, zorder=3)
         ax.set_yticks(ys, [f"{r['judge']} ({r['proofs']:,})" for r in B])
         ax.set_ylim(-0.6, len(B) - 0.4)
-        fig.legend([Line2D([], [], marker="o", color=red, ls=""),
-                    Line2D([], [], marker="s", color=blue, ls=""),
-                    Line2D([], [], marker="^", color=dark, mfc="white", ls="")],
-                   ["whole proof", "one goal, statement shown", "one goal, name and statement hidden"],
-                   loc="outside upper center", ncol=3, frameon=False, fontsize=8, handletextpad=0.2,
-                   columnspacing=1.2)
+        names = {"A": "A, whole proof", "B": "B, one goal", "C": "C, one goal, statement hidden",
+                 "D": "D, goal and its two neighbours", "E": "E, one goal and cited lemmas"}
+        fig.legend([Line2D([], [], marker=MK[c][0], color=MK[c][1], mfc=MK[c][1] if MK[c][2] else "white", ls="")
+                    for c in "ABCDE"], [names[c] for c in "ABCDE"],
+                   loc="outside upper center", ncol=5, frameon=False, fontsize=7, handletextpad=0.1,
+                   columnspacing=0.8)
 
         ax = axes[2]
         ys = list(range(len(C)))[::-1]
         for y, r in zip(ys, C):
             xerr = [[r["value"] - r["ci"][0]], [r["ci"][1] - r["value"]]]
             if "context" in r:   # Haiku's tree edges by reading context, markers as in panel B
-                mk, col = {"A": ("o", red), "B": ("s", blue), "C": ("^", dark)}[r["context"]]
-                ax.errorbar(r["value"], y, xerr=xerr, fmt=mk, color=col, mfc="white" if r["context"] == "C" else col,
-                            ms=4.5, capsize=0, lw=1.2)
+                mk, col, filled = MK[r["context"]]
+                ax.errorbar(r["value"], y, xerr=xerr, fmt=mk, color=col, mfc=col if filled else "white",
+                            ms=4.5 if mk != "D" else 4, capsize=0, lw=1.2)
                 continue
             hero = r["type"] in ("A+B", "A", "B")
             col = red if hero else dark

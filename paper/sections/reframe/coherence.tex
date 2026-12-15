@@ -37,9 +37,11 @@ most of the apparent order, and what is left is within what errors can make.
   a goal-only classifier's $\rho_{\mathrm{wp}}$ on the same pairs. Grey band: the range that label errors at
   measured rates give with no order. (B) $\rho_{\mathrm{wp}}$ of one judge reading the whole proof (circles) and the
   same judge labelling one goal per request with the statement (squares) or with the theorem's name and statement
-  hidden (open triangles), on the proofs both label sets share (number in parentheses). (C) Classifier-adjusted
+  hidden (open triangles), and, for Haiku, with each goal's two neighbours (D, diamonds) or one goal with the
+  names of the lemmas its tactic cites (E, open squares), on the proofs both label sets share (number in
+  parentheses). (C) Classifier-adjusted
   $\rho_{\mathrm{wp}}$ by relation in the goal tree: consensus labels (upper rows; edge, a goal and a goal it
-  produces), and Haiku's tree edges in three reading contexts on its 2{,}114 proofs (lower rows). Lines: 95\% bootstrap intervals over
+  produces), and Haiku's tree edges in the five reading contexts on the 2{,}000 proofs that have all five (lower rows). Lines: 95\% bootstrap intervals over
   proofs.}
   \label{fig:progression}
 \end{figure*}
@@ -58,8 +60,13 @@ One-goal labels are noisier, and independent noise pulls $\rho_{\mathrm{wp}}$ to
 one-goal requests agree on 95.5\% of steps ($\kappa = 0.947$) and their ratios agree (0.989 and 1.011), so call
 noise does not explain the gap (Section~\ref{sec:reliability}). The instruction to give bookkeeping goals the area of
 the surrounding argument does not explain it either: without it, Haiku's whole-proof ratio is unchanged (ratio
-0.993 [0.961, 1.028]). We cannot tell from these labels which explanation holds; contexts D and E, which show
-neighbouring goals or cited lemma names without the whole proof, are meant to separate them.
+0.993 [0.961, 1.028]).
+% DRAFT (Dec 15): contexts D and E, results/reframe/annotation_matrix/pairs.csv, Haiku on the 2,000 proofs with all five.
+Contexts D and E locate the gap. On the 2{,}000 proofs with all five contexts, Haiku gives 0.854 [0.827,
+0.882] whole, 0.941 [0.913, 0.972] with each goal's two neighbours (D) and 1.000 [0.962, 1.040] with one goal and
+its cited lemma names (E), against 1.019 for one goal alone. Nearby goals produce about half of the whole-proof
+runs (D sits 0.078 [0.024, 0.130] below C) and lemma names none. Both explanations still fit: a neighbouring goal
+can show the area a goal belongs to, or invite the judge to repeat it.
 
 \paragraph{Order in the sequence of areas.}
 \label{sec:home}

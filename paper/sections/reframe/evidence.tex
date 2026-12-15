@@ -13,9 +13,8 @@ are the same whatever order the tree is written in; the same judge reading one g
 
 \paragraph{What we do not claim.} We do not claim that proofs are coherent in area beyond what whole-proof labels
 show: labels made one goal at a time have no runs, on the trace or on the tree, and label errors alone span the
-observed trace ratio. Which of the two readings is right, that context reveals a goal's area or that a judge carries
-it forward, these labels cannot settle; contexts D and E are designed to. We do not
-claim that area labels help provers: our tests bound the effect of an area prior to a few percent of problems, and
+observed trace ratio. Nor can these labels settle whether context reveals a goal's area or a judge carries it
+forward: both fit what neighbouring goals and lemma names do. We do not claim that area labels help provers: our tests bound the effect of an area prior to a few percent of problems, and
 a soft retrieval bonus helps only on steps next to a transition. The judges' labels of switches remain the least
 reliable part of the data (Section~\ref{sec:reliability}).
 
@@ -27,8 +26,8 @@ they may have seen Mathlib and the benchmarks in training. Independent errors in
 $\rho_{\mathrm{wp}}$ toward 1 and can hide a small order effect. Goal states over 1{,}500 characters are cut in the
 middle. The classifier's own label errors pull its ratio toward 1 (Proposition~\ref{prop:noise}), so the
 calibrated values can under-correct. One expert labelled 301 steps, and no second human rater checked them.
-The one-goal contrasts rest on Haiku for 2{,}114 proofs, Sonnet for 445 and StepFun for 982; the tree analysis on
-one-goal labels uses Haiku alone. The matched ratio uses only pairs that have equally similar far pairs in the same
+One-goal contrasts rest on Haiku (2{,}114 proofs; D and E on 2{,}000), Sonnet (445) and StepFun
+(982); the one-goal tree analysis uses Haiku alone. The matched ratio uses only pairs that have equally similar far pairs in the same
 proof: 44.5\% of the 83{,}269 adjacent pairs enter it, and the excluded pairs switch less often (0.093 against
 0.129), so the ratio describes the more varied parts of proofs. Goal trees are recovered from the goals before and
 after each tactic, and steps that no rule links to a parent are left out of every tree relation
