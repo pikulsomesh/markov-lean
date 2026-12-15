@@ -45,3 +45,43 @@ tree edges lie inside theirs. The
 simulation lays errors along the trace, the order a whole-proof judge reads; error runs that follow the tree, a
 judge carrying an area from a goal to the goals it produces, are not modelled and are the alternative this table
 cannot exclude.
+
+% DRAFT (trace pinned, Dec 15): new paragraph and table, for the author's wording. Numbers from
+% results/reframe/trace_pinned/REPORT.md (src/markov_lean/trace_pinned.py; the 3,000 drawn replicates above plus
+% 6,000 more, seed 1; no API call).
+\paragraph{Error rates restricted by the labels.} The full range stacks every error quantity at the end of its
+measured range at once. The labels themselves limit which combinations are possible: in the drawn replicates the
+ratio of trace pairs that are not tree edges moves with the trace ratio (correlation 0.981 over 9{,}000 replicates),
+and the observed ratio on those pairs is 0.984 [0.963, 1.006]. Keeping the drawn replicates whose ratio on those
+pairs falls inside that interval (1{,}399 of 9{,}000) leaves error runs that continue with probability at most 0.127
+and off-by-one shifts of at most 4.9\% of labels (97.5\% quantiles); the error share itself is not narrowed (0.068 to
+0.182). Table~\ref{tab:trace-pinned} gives the ratios of the kept replicates, with two other readings: the interval
+widened by half its width on each side, and every replicate weighted by a normal likelihood of the observed ratio.
+In all three, no more than 0.1\% of kept replicates reach the observed trace ratio of 0.897, and the no-order mean
+accounts for 0.37 of its gap below 1 (kept replicates). This reading assumes that trace pairs that are not tree
+edges carry no order of their own; if an order effect lowered them too, the labels would carry less error and the
+range would sit closer to 1. Error runs that follow the tree would lower tree edges and the trace but not these
+pairs, so the restriction does not cover them.
+
+\begin{table}[h]
+  \centering
+  \small
+  % DRAFT (trace pinned, Dec 15): new table.
+  \caption{No-order ratios with the error rates restricted by trace pairs that are not tree edges (2.5\% to 97.5\%
+  quantiles of the kept or weighted replicates, the three labellers that see one goal pooled). Kept: ratio on those
+  pairs inside its observed 95\% interval, [0.963, 1.006]; widened: inside [0.942, 1.027]; weighted: every replicate
+  weighted by a normal likelihood of the observed 0.984. Unrestricted: all 9{,}000 drawn replicates.}
+  \label{tab:trace-pinned}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lllll}
+    \toprule
+    Reading & Replicates & Trace, $\rho_{\mathrm{wp}}$ & Tree edges & Siblings \\
+    \midrule
+    Observed & & 0.897 & 0.680 & 0.909 \\
+    Unrestricted & 9{,}000 & 0.800--0.978 & 0.859--0.984 & 0.939--1.013 \\
+    Kept & 1{,}399 & 0.936--0.993 & 0.938--0.997 & 0.953--1.017 \\
+    Widened & 3{,}084 & 0.910--0.988 & 0.926--0.992 & 0.950--1.016 \\
+    Weighted & 1{,}307 effective & 0.933--0.992 & 0.938--0.997 & 0.953--1.018 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
