@@ -1,0 +1,93 @@
+% DRAFT r23: new subsection, wording is the author's to rewrite. It documents the Claude runs that the main text's
+% one-goal contrasts rest on. Sources: design and prompts src/markov_lean/claude_one_goal.py (DEFAULT_DESIGN,
+% CONTEXTS_DESIGN) and src/markov_lean/one_goal.py (goal_view); labels and spending data/repro/claude_one_goal and
+% data/repro/claude_contexts (summary.json); trace estimates results/reframe/annotation_matrix/pairs.csv and
+% label_sets.csv; tree edges results/reframe/tree_edges_contexts/summary.csv (2,114 proofs) and
+% results/reframe/tree_edges_contexts_de/summary.csv (2,000 proofs). No new API call.
+
+\subsection{The Claude judges one goal at a time and in contexts D and E}
+\label{app:claude-one-goal}
+
+% DRAFT r23: what the runs are and how the proofs were drawn.
+\paragraph{Runs.} The contrasts of Sections~\ref{sec:switches} and~\ref{sec:tree} between whole-proof and one-goal
+labels of one judge come from three runs of the Claude judges, sent through the Message Batches interface with the
+production system prompt, user prompt, answer schema, effort and output limit of the main labels
+(Appendix~\ref{app:judge-prompt}). The proofs are the first 2{,}000 of the label-stratified order from which the
+context controls draw (the order of Appendix~\ref{app:names-hidden-vs-batched}, seed 0), so they are not a simple
+random sample; the StepFun judge's 1{,}000 statement-hidden proofs are the first 1{,}000 of them. To these the runs
+add the steps of the expert sample (Appendix~\ref{app:expert}).
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
+  \item \emph{Claude Haiku 5.5, contexts B and C}: every step of the 2{,}000 proofs and of the expert sample, 30{,}763
+  steps in 2{,}114 proofs (the 114 proofs outside the 2{,}000 hold two expert steps each), labelled one goal per
+  request with the theorem's name and statement shown (B) and hidden (C). Each request was sent twice; the second
+  answers (\emph{repeat}) measure how stable a one-goal label is. The same run labelled the 2{,}000 proofs once more
+  whole, with the prompt's line on bookkeeping goals removed.
+  \item \emph{Claude Sonnet 5.5, contexts B and C}: the first 300 of the 2{,}000 proofs and the expert sample, 5{,}456
+  steps in 445 proofs, each step once in each context. These are the 445 proofs of the StepFun judge's
+  statement-shown run.
+  \item \emph{Claude Haiku 5.5, contexts D and E}: the 30{,}535 steps of the 2{,}000 proofs, once each. In D the
+  judged step is shown between the steps before and after it, numbered 1 to 3, and only the middle label is kept;
+  in E the request of context C adds, under the tactic, the names of the lemmas the tactic cites. Both hide the
+  theorem's name and statement.
+\end{itemize}
+A one-goal request holds one step: its tactic and the goal before it, with the goal after it hidden, so the judge
+sees no other step. The whole-proof labels compared with each run are the production labels (context A) of the
+same steps. The one-goal run cost \$19.51 for Haiku and \$33.77 for Sonnet, and the context run \$10.29 for Haiku;
+% DRAFT r23: request counts named by file, so every figure here has a source the audit reads.
+the request counts are in \texttt{data/\allowbreak{}repro/\allowbreak{}claude\_one\_goal} and
+\texttt{data/\allowbreak{}repro/\allowbreak{}claude\_contexts}.
+
+% DRAFT r23: why 2,114 and 2,000 give the same ratios.
+\paragraph{Two populations.} The 114 two-step proofs hold no pair of steps 3 or more apart, so they add no matched
+pair to $\rho_{\mathrm{wp}}$, and the ratios on 2{,}114 and on 2{,}000 proofs agree to the third decimal (context
+C: 1.019 on both; context B: 0.989 and 0.990). They do enter the shares of proofs that change area, which are
+therefore reported on the 2{,}114 proofs.
+
+% DRAFT r23: table of the main estimates; every value from the files named in the comment at the top.
+\begin{table}[h]
+  \caption{The Claude runs one goal at a time and in contexts D and E. Trace: the within-proof matched ratio
+  $\rho_{\mathrm{wp}}$ (adjacent steps against far steps of the same proof with equally similar goals) of each label
+  set on the proofs shown, and the paired ratio of the whole-proof value to the
+  other context's (below 1: fewer switches in whole-proof labels). Tree edges: the matched ratio of goal-tree edges
+  (a step and a step that works on a goal it produced) against pairs 3 to 10 tree edges apart, divided by the
+  ratio of a classifier that reads one goal on the same pairs (classifier-adjusted). 95\% bootstrap intervals over proofs
+  (tree edges: 500 resamples).}
+  \label{tab:claude-one-goal}
+  \centering\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Labels & Proofs & $\rho_{\mathrm{wp}}$ [95\%] & Whole over this [95\%] \\
+    \midrule
+    Haiku, A, whole proof & 2{,}114 & 0.855 [0.826, 0.880] & -- \\
+    Haiku, B & 2{,}114 & 0.989 [0.950, 1.027] & 0.864 [0.825, 0.908] \\
+    \quad repeat & 2{,}114 & 1.011 [0.970, 1.053] & 0.845 [0.804, 0.888] \\
+    Haiku, C & 2{,}114 & 1.019 [0.978, 1.063] & 0.838 [0.798, 0.882] \\
+    \quad repeat & 2{,}114 & 0.986 [0.947, 1.030] & 0.867 [0.821, 0.910] \\
+    Haiku, A, no bookkeeping line & 2{,}000 & 0.860 [0.833, 0.887] & 0.993 [0.961, 1.028] \\
+    Haiku, D, two neighbours & 2{,}000 & 0.941 [0.913, 0.972] & 0.907 [0.867, 0.942] \\
+    Haiku, E, cited lemma names & 2{,}000 & 1.000 [0.962, 1.040] & 0.854 [0.812, 0.898] \\
+    Sonnet, A, whole proof & 445 & 0.923 [0.866, 0.990] & -- \\
+    Sonnet, B & 445 & 0.973 [0.887, 1.067] & 0.949 [0.861, 1.053] \\
+    Sonnet, C & 445 & 1.054 [0.959, 1.159] & 0.876 [0.791, 0.970] \\
+    \midrule
+    & & \multicolumn{2}{l}{Tree edges, classifier-adjusted [95\%]} \\
+    Haiku, A / B / C & 2{,}114 & \multicolumn{2}{l}{0.749 [0.683, 0.816] / 0.943 [0.837, 1.048] / 0.961 [0.856, 1.063]} \\
+    Haiku, A / B / C & 2{,}000 & \multicolumn{2}{l}{0.728 [0.660, 0.803] / 0.939 [0.831, 1.051] / 0.973 [0.869, 1.098]} \\
+    Haiku, D / E & 2{,}000 & \multicolumn{2}{l}{0.928 [0.833, 1.040] / 0.950 [0.849, 1.055]} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% DRAFT r23: agreement and prevalence of each run, and the reading.
+\paragraph{Agreement and prevalence.} A one-goal label repeats on 95.5\% of steps in context B ($\kappa = 0.947$) and
+95.9\% in C ($\kappa = 0.952$), and agrees with the same judge's whole-proof label on 73.9\% (B, $\kappa = 0.698$) and
+72.5\% (C, $\kappa = 0.682$); Sonnet's agree with its whole-proof labels on 80.8\% (B, $\kappa = 0.745$) and 78.0\% (C,
+$\kappa = 0.706$). Of the 2{,}114 proofs, 58.3\% change area in Haiku's whole-proof labels, 43.3\% in B and 39.6\% in C;
+of Sonnet's 445, 57.1\%, 44.3\% and 40.2\%. On the 2{,}000 proofs, D gives 59.5\% and E 42.4\%, against 59.8\% whole.
+Context D sits 0.078 [0.024, 0.130] below C in $\rho_{\mathrm{wp}}$ and E 0.019 [$-0.031$, 0.067] below C.
+
+\paragraph{Reading.} Whole-proof labels have fewer adjacent switches than one-goal labels of the same judge on the
+same steps for Haiku in both contexts and for Sonnet with the statement hidden; for Sonnet with the statement shown
+the interval includes 1. The repeat moves the one-goal ratios by 0.022 (B) and 0.034 (C), less than the gap to the
+whole-proof labels. Each run covers one draw of proofs and one prompt; the intervals cover proof sampling only.

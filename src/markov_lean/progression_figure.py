@@ -31,6 +31,7 @@ CONFOUND = Path("results/review3/confound/summary.json")
 TREE = Path("results/reframe/tree_edges/edge_types.csv")
 TREE_CTX = Path("results/reframe/tree_edges_contexts_de/summary.csv")
 ENVELOPE = (0.745, 1.011)   # no-order envelope of the consensus rho_wp: results/error_persistence/REPORT.md, Part 3
+ENVELOPE_ROW = 1             # the row of panel A that the envelope applies to (consensus_steps: the rho_wp row)
 
 
 def _ci(s: str) -> tuple[float, float]:
@@ -130,15 +131,17 @@ def draw(A: list[dict], B: list[dict], C: list[dict]):
             ax.set_xlabel("Switch ratio (below 1: runs)")
 
         ax = axes[0]
-        ax.axvspan(*ENVELOPE, color=style.COLORS["gray_bg"], lw=0, zorder=0)
         ys = list(range(len(A)))[::-1]
+        # the no-order range is a range of rho_wp, so the band spans only the rho_wp row
+        y_wp = ys[ENVELOPE_ROW]
+        ax.fill_betweenx([y_wp - 0.42, y_wp + 0.42], *ENVELOPE, color=style.COLORS["gray_bg"], lw=0, zorder=0)
         for y, r in zip(ys, A):
             ax.errorbar(r["value"], y, xerr=[[r["value"] - r["ci"][0]], [r["ci"][1] - r["value"]]], fmt="o",
                         color=red, ms=5, capsize=0, lw=1.2)
             ax.text(r["value"], y + 0.22, f"{r['value']:.2f}", ha="center", va="bottom", fontsize=8, color=red)
         ax.set_yticks(ys, [r["label"] for r in A])
         ax.set_ylim(-0.6, len(A) - 0.3)
-        ax.text(ENVELOPE[0] + 0.005, -0.5, "no-order range\nwith label errors", fontsize=7,
+        ax.text(ENVELOPE[0] + 0.005, y_wp - 0.40, "no-order range", fontsize=7,
                 color=style.COLORS["gray_dark"], va="bottom")
 
         ax = axes[1]

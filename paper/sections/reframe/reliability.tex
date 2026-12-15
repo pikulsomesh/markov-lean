@@ -7,7 +7,8 @@
 \begin{table}[t]
   \centering
   \caption{Reliability checks on the area labels. Accuracy against gold areas is a check on statements; the other
-  rows are on proof steps. 95\% bootstrap intervals (exact binomial for the expert's switches).}
+  rows are on proof steps. 95\% bootstrap intervals (exact binomial for the expert's switches). Repeat: statement
+  shown; hidden.}
   \label{tab:reliability}
   \small
   \setlength{\tabcolsep}{3pt}
@@ -22,10 +23,11 @@
     \quad one family left out & 88.3\% to 90.2\% & same \\
     \quad errors shared (Fleiss $\kappa$) & 0.65 [0.51, 0.76] & same \\
     Consensus vs expert ($\kappa$) & \resExpKappa{} (77\% agree) & 301 steps \\
-    \quad expert splits a judge switch & 6 of 23 [10, 48]\% & 23 switches \\
-    Haiku one goal, repeat ($\kappa$) & 0.947; 0.952 no statement & 2{,}114 proofs \\
-    Haiku whole proof, rerun ($\kappa$) & 0.807 & 300 proofs \\
-    Goal-text classifier, file held out & 74.3\% [73.5, 75.1] & all steps \\
+    \quad expert splits a switch & 6 of 23 [10, 48]\% & 23 switches \\
+% DRAFT r23: rows shortened so the table fits its column (it was 39pt too wide).
+    Haiku one goal, repeat ($\kappa$) & 0.947; 0.952 & 2{,}114 proofs \\
+    Haiku whole, rerun ($\kappa$) & 0.807 & 300 proofs \\
+    Goal classifier, file held out & 74.3\% [73.5, 75.1] & all steps \\
     \quad folder held out & 57.8\% [56.7, 58.9] & all steps \\
     \bottomrule
   \end{tabular}
@@ -49,11 +51,14 @@ our confidence in step-level switch counts without bounding them (Appendix~\ref{
 \paragraph{Stability.} Asked again, Haiku repeats its one-goal labels on 95.5\% of steps ($\kappa = 0.947$, statement
 shown) and 95.9\% ($\kappa = 0.952$, names hidden), and the two runs' ratios differ by 0.02 and 0.03. Two
 whole-proof runs of Haiku agree on 85.1\% of steps ($\kappa = 0.807$, 300 proofs) and their ratios differ by 0.014
-[$-0.048$, 0.079]. Context, not sampling noise, is what moves the labels (Section~\ref{sec:switches}).
+% DRAFT r23: repeat agreement no longer used to rule out noise; it bounds run-to-run sampling only.
+[$-0.048$, 0.079]. Repeats bound sampling noise between runs, not how much noisier one-goal labels are than
+whole-proof ones; Section~\ref{sec:switches} tests that.
 
 \paragraph{What the goal text alone carries.} A classifier that sees only a step's goal, trained across folds that
-hold out whole Mathlib files, matches the consensus on 74.3\% [73.5, 75.1] of steps (macro-F1 0.445, expected
-calibration error 0.072), and on 57.8\% when a whole top-level folder is held out
+hold out whole Mathlib files, matches the consensus on 74.3\% [73.5, 75.1] of steps (macro-F1, the mean of per-area F1 scores,
+% DRAFT r23: macro-F1 defined at first use; the calibration error moved to App. context-free for space.
+0.445), and on 57.8\% when a whole top-level folder is held out
 (Appendix~\ref{app:context-free}). Most of an area label is in the goal itself; the part that is not is where the
 judges' reading of the proof enters.
 
