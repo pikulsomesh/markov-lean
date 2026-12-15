@@ -24,7 +24,10 @@ match); failing that, to a step that added a hypothesis whose type is the step's
 steps after the first step of a proof, 84.9\% link exactly, 4.5\% through a hypothesis and 1.8\% by target only.
 The remaining 8.7\% stay unlinked: their goals are made inside terms (\texttt{(by positivity)} in an argument, a
 \texttt{<;>} combinator, an \texttt{obtain ... := by} block) and never appear in a printed state. We do not
-invent links for them; in the tree they hang under the previous step of the trace. Keeping only
+invent links for them: they form no tree edge, and only for tree distances and the orders compared below do
+% DRAFT r23: unlinked-step rule stated as the code applies it (goal_tree.full_parents is used for distances and
+% orders only; tree_edges.pair_types forms edges from real links only), matching Section 7.
+they hang under the previous step of the trace. Keeping only
 consensus-labelled steps, each step's parent becomes its nearest labelled ancestor. This gives 74{,}470
 \emph{tree edges} between labelled steps in 7{,}781 proofs: 47{,}109 \emph{continuation} edges (the parent left
 one goal) and 27{,}361 \emph{split} edges (the parent left several). Two labelled steps whose parents are the same
@@ -48,7 +51,10 @@ differ. Siblings, by contrast, show no effect beyond goal content (0.909 [0.874,
 1.079]): two goals produced by one step are as alike in area as their content predicts and no more. In the trace
 % DRAFT (Dec 14 r15): wording: label coherence, not an established order effect.
 order, the low ratio sits in the moves that are tree edges (0.760 [0.724, 0.798], classifier-adjusted 0.822 [0.763,
-0.886]); the other trace moves, which jump between branches, show none (0.996 [0.970, 1.022]). The share of
+0.886]); the other trace moves, which jump between branches, show none (0.996 [0.970, 1.022]).
+% DRAFT r23: the two values for non-edge trace moves differ by reference set; both stated.
+Section~\ref{sec:tree} gives 0.984 [0.963, 1.006] for the same moves because there the reference is pairs 3 to 10
+tree edges apart, and here it is far pairs in the trace. The share of
 % DRAFT r21: one interval for the headline prevalence (Section 4.2's [34.8, 37.0]); this analysis's own resamples
 % give [34.9, 37.0] (results/robustness/goal_tree/REPORT.md) and are used only for the paired difference.
 proofs with at least one area change is 32.8\% [31.8, 33.8] along tree edges and 35.9\% [34.8, 37.0] along the
@@ -77,7 +83,10 @@ code: of the 2{,}733 such \texttt{have} steps in the 8{,}423 proofs whose first 
 a term has no inner steps. Without source positions in the traces, we take as the \emph{author order} the depth-first order in
 which a \texttt{have} body (a child linked through its hypothesis) comes right after the \texttt{have}, as in the
 source, and other children keep their trace order; it equals the trace in 53.4\% of proofs. In the author order
-$\rho_{\mathrm{wp}}$ is 0.817 [0.795, 0.839], against 0.863 [0.845, 0.883] for random sibling orders: a
+% DRAFT r23: this null is not the one of Section 5 (0.909 breadth-first, 0.912 random topological orders); stated.
+$\rho_{\mathrm{wp}}$ is 0.817 [0.795, 0.839], against 0.863 [0.845, 0.883] for random sibling orders read
+depth-first (Section~\ref{sec:tree} gives 0.912 for random orders consistent with the tree, which need not be
+depth-first, and 0.909 breadth-first): a
 difference of $-0.047$ [$-0.058$, $-0.034$], ratio 0.946 [0.933, 0.960]. None of the 200 random orders reaches
 the author value (their spread is [0.852, 0.876]). The goal-only classifier barely moves with the order (0.940
 author against 0.944 random), so the classifier-adjusted contrast is about the same: 0.869 [0.834, 0.905] against 0.914

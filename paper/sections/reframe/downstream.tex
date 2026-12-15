@@ -8,7 +8,9 @@
 % rows; results/reframe/retrieval/REPORT.md, BM25 with popularity; results/robustness/prover_bounds/summary.json).
 \begin{table}[t]
   \centering
-  \caption{Outside Mathlib and downstream. Research projects: consensus labels, proofs of 8 or more tactics.
+  \caption{Outside Mathlib and downstream. Research projects: areas both
+  % DRAFT r23: consensus spelled out in the caption.
+  Claude judges give, proofs of 8 or more tactics.
   Retrieval: recall@10 of BM25 with a popularity prior on 15{,}322 steps, and paired changes in points. Provers:
   exact 95\% upper bounds on the share of problems an area prior changes.}
   \label{tab:downstream}
@@ -40,10 +42,13 @@
 \paragraph{Research formalizations.} We apply the same consensus labels and rules (proofs of 8 or more tactics,
 nested blocks counted once) to six projects outside Mathlib: four written by people (the prime number theorem and
 beyond, PNT+; Carleson's theorem; sphere packing in dimension 8; the polynomial Freiman--Ruzsa conjecture, PFR) and
-two written mostly by an AI system (Navier--Stokes and Euler). Their proofs are more diverse than Mathlib's (Table~\ref{tab:downstream}): 67\% to
-80\% of the human-written projects' proofs change area, 48\% to 55\% of the AI-written ones, against 36.3\% [35.2,
-37.4] in Mathlib. Coherence looks the same: $\rho_{\mathrm{wp}}$ ranges from 0.83 to 0.93 across projects, inside
-Mathlib's no-order envelope, and the pooled value moves between 0.855 and 0.889 when any one project is left out
+% DRAFT r23: the two AI-written cases come from one repository revision (configs/cases/navier_stokes.yaml and
+% euler.yaml); Mathlib's 36.3% population stated (projects.csv, 7,578 proofs, nested blocks counted once).
+two written mostly by an AI system (Navier--Stokes and Euler, from one revision of one repository, so in effect one
+project). More of their proofs change area (Table~\ref{tab:downstream}): 67\% to 80\% (human-written) and 48\% to
+55\% (AI-written), against 36.3\% [35.2, 37.4] of 7{,}578 Mathlib proofs under the same rules (Section~\ref{sec:switches} keeps nested blocks' parent steps: 35.9\%). Coherence looks the same: $\rho_{\mathrm{wp}}$ ranges from 0.83 to 0.93 across projects, inside
+% DRAFT r23: one name for the no-order range.
+Mathlib's no-order range, and the pooled value moves between 0.855 and 0.889 when any one project is left out
 (Figure~\ref{fig:projects-like} in Appendix~\ref{app:projects-like}). Projects differ in how often their proofs move,
 not in how their labels cluster.
 
@@ -52,8 +57,9 @@ not in how their labels cluster.
 Premise areas, the areas of the lemmas a step cites, show no runs: their within-proof ratio is 1.02 [1.00, 1.04]
 on 16{,}298 LeanDojo proofs, though they agree with the judges on only 60\% of steps, and noise of that size alone
 could put them near 1 (Appendix~\ref{app:context-free}). Limiting retrieval to lemmas from the goal's own area would
-exclude a cited lemma on 33.1\% [31.9, 34.4] of the steps that cite a lemma placed in an area by a strict resolver,
-and on 19\% to 27\% after dropping citations whose names mark them as library plumbing (Appendix~\ref{app:lemma-kinds}).
+% DRAFT r23: clause on dropped citations cut for space (Appendix lemma-kinds gives it).
+exclude a cited lemma on 33.1\% [31.9, 34.4] of the steps that cite a lemma placed exactly in a Mathlib folder
+(Appendix~\ref{app:lemma-kinds}).
 
 \paragraph{Retrieval.} BM25, a bag-of-words ranking of the 61{,}540 Mathlib lemmas by the goal's text, with a prior
 on how often each lemma is cited, finds 28.6\% of cited lemmas among its top ten (recall@10) on 15{,}322 steps.
@@ -61,8 +67,11 @@ Filtering to the step's area lowers recall@10 by 4.6 [4.0, 5.4] points, and by 3
 retrievers; a filter that fills the remaining places from the unfiltered ranking still costs 4.2 [3.5, 4.8]. A soft
 bonus for the step's area changes recall@10 by $+0.2$ [$-0.1$, 0.5] points over all steps and by $+1.5$ [0.4, 2.7]
 on steps just before a switch; the same bonus for an area drawn at random from the step's own proof gives 0.5 [0.4,
-0.6] points less, and 2.6 [1.6, 3.7] less before a switch. A bonus for lemmas from other areas costs 3.3 [3.0, 3.7]
-points (Appendix~\ref{app:retrieval}). Area information helps only around transitions, and only as a soft signal.
+% DRAFT r23: the other-area bonus left to Table downstream for space.
+0.6] points less, and 2.6 [1.6, 3.7] less before a switch (Appendix~\ref{app:retrieval}). The step's area comes from judges that read the tactic text, which can
+% DRAFT r23: leakage and oracle grouping stated in the main text (App. retrieval gives the detail).
+name the cited lemma, and steps before a switch are found with the next step's label, so these gains are upper
+bounds. Area information helps only around transitions, and only as a soft signal.
 
 \paragraph{Provers.} Area priors in best-first search (a 4-bit DeepSeek-Prover-V1.5-RL, one seed) changed at most 2
 of the 212 miniF2F problems whose statements Lean accepts, and, with Claude Haiku 5.5 proposing tactics, at most 1 of

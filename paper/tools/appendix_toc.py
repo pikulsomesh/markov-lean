@@ -46,6 +46,7 @@ SUPPORTS = {
     "app:goal_tree": r"goal tree, Sec.~\ref{sec:switches}",
     "app:routine-tactics": r"routine steps removed, Sec.~\ref{sec:switches}",
     "app:names-hidden-vs-batched": r"StepFun rows of Table~\ref{tab:three-ratios}",
+    "app:claude-one-goal": r"Claude one-goal and context D, E rows, Secs.~\ref{sec:switches} and~\ref{sec:tree}",
     "app:two-judge-model": r"steps the judges disagree on, Sec.~\ref{sec:switches}",
     "app:third-judge": r"judge choice and the StepFun judge, Sec.~\ref{sec:method}",
     "app:judge-switch-replication": r"single switches replicate poorly, Sec.~\ref{sec:data}",
@@ -91,7 +92,11 @@ SHORT = {
     "app:routine-tactics": r"The headline without routine tactics or classes 03, 06 and 68",
 }
 
-INPUT = re.compile(r"^\\input\{((?:sections|appendix_drafts)/[^}]+)\}|^\\IfFileExists\{((?:sections|appendix_drafts)/[^}]+)\}", re.M)
+INPUT = re.compile(
+    r"^\\input\{((?:sections|appendix_drafts)/[^}]+)\}"
+    r"|^\\IfFileExists\{((?:sections|appendix_drafts)/[^}]+)\}",
+    re.M,
+)
 SECTION = re.compile(r"^\\(sub)?section\{(.+?)\}\s*\n(?:\s*%[^\n]*\n)*\s*\\label\{([^}]+)\}", re.M)
 
 

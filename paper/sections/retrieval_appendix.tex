@@ -15,8 +15,18 @@ tunes the two weights below and the other four give 15{,}322 evaluation steps fr
 steps, steps just before a switch: the next step's consensus area differs). BM25 (Okapi best matching 25) scores a premise by the inverse document frequency of each goal term it holds,
 with saturation in term count and a length normalisation ($k_1 = 1.2$, $b = 0.75$). The stronger retriever adds to
 BM25 a weight $\gamma = 0.3$ times the premise's log citation count in the training folds. Recall@$k$ is the share of a
-step's cited lemmas among the $k$ ranked highest; recall@all under a filter is the share the filter lets through. The
-LeanDojo dense retriever could not be downloaded in our environment, so we report BM25 only.
+step's cited lemmas among the $k$ ranked highest; recall@all under a filter is the share the filter lets through.
+% DRAFT r23: the two further retrievers and the controls of results/reframe/retrieval/REPORT.md now reported here
+% (Table retrieval-more); 'BM25 only' no longer true.
+The LeanDojo dense retriever could not be downloaded in our environment. As a stand-in we add latent semantic
+analysis (LSA: TF-IDF weights projected on 256 directions by a truncated singular value decomposition and ranked by
+cosine similarity), which is a linear model and not a neural retriever, and the reciprocal-rank fusion of BM25 and
+LSA (Table~\ref{tab:retrieval-more}).
+% DRAFT r23: the switch-step grouping named as an oracle quantity, and the leakage through tactic text stated.
+Grouping steps by whether a switch follows uses the next step's label, which a prover does not have, so results on
+steps before a switch are an upper bound for what a prover could use. The step's area is the consensus of judges
+that read the tactic text, which can name the cited lemmas, so the area label may carry information about the
+targets.
 
 % DRAFT (Dec 14): new paragraph on the four notions of area and the two new filters (statement area, lemma content area).
 Four notions of area enter the filters, and we keep them apart. The first two belong to the step: the area of the
@@ -92,6 +102,40 @@ using the filter can rank it; soft bonuses reorder the pool and remove nothing.
     Soft bonus, switch-tuned & goal / folder & $-0.5$ [$-0.9$, $-0.2$] & $-0.7$ [$-1.2$, $-0.2$] & $-0.3$ [$-0.7$, $+0.0$] & $-1.9$ [$-2.5$, $-1.3$] \\
     Soft bonus & next top 3 / folder & $+0.0$ & $+0.0$ & $+0.0$ & $+0.0$ \\
     Soft bonus, switch-tuned & next top 3 / folder & $-0.1$ [$-0.2$, $+0.1$] & $+0.1$ [$-0.1$, $+0.3$] & $-0.3$ [$-0.5$, $-0.0$] & $-1.6$ [$-2.1$, $-1.2$] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% DRAFT r23: new table from results/reframe/retrieval/REPORT.md (same steps, folds and bootstrap as Table retrieval):
+% the retrievers the main text counts, filter then fill, random-area controls and the other-area bonus.
+\begin{table}[h]
+  \caption{Further retrievers and controls (15{,}322 steps; 95\% intervals over proofs, 2{,}000 resamples). Top:
+  recall@10 with no filter and its paired change, in points, under the hard filter to the goal's area; LSA is
+  latent semantic analysis, RRF the reciprocal-rank fusion of BM25 and LSA. Bottom, BM25 with the popularity prior:
+  paired changes in recall@10 against no filter. Filter, then fill: the goal's area first, then every other lemma
+  in the retriever's order. A random area is drawn from the areas both Claude judges give the steps of the step's own proof (equal to the
+  step's own area for 83\% of steps) or of all judged steps; the bonus is the size tuned for the goal's area
+  ($\beta = 0.2$). Steps before a switch: the next step's consensus area (the area both Claude judges give) differs (1{,}172
+  steps).}
+  \label{tab:retrieval-more}
+  \centering\footnotesize\setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Retriever & No filter & Hard filter, change \\
+    \midrule
+    BM25 & 26.9\% [25.9, 27.8] & $-5.0$ [$-5.7$, $-4.4$] \\
+    BM25 + popularity & 28.6\% [27.6, 29.5] & $-4.6$ [$-5.4$, $-4.0$] \\
+    LSA & 21.5\% [20.7, 22.3] & $-3.9$ [$-4.5$, $-3.3$] \\
+    BM25 and LSA, RRF & 25.0\% [24.1, 25.9] & $-4.3$ [$-5.0$, $-3.7$] \\
+    \midrule
+    Condition (BM25 + popularity) & All steps & Before a switch \\
+    \midrule
+    Filter, then fill & $-4.2$ [$-4.8$, $-3.5$] & $-2.6$ [$-4.9$, $-0.3$] \\
+    Bonus, goal's area & $+0.2$ [$-0.1$, $+0.5$] & $+1.5$ [$+0.4$, $+2.7$] \\
+    Bonus, random area of the proof & $-0.3$ [$-0.6$, $-0.0$] & $-1.1$ [$-2.0$, $-0.2$] \\
+    \quad goal's area minus this & $+0.5$ [$+0.4$, $+0.6$] & $+2.6$ [$+1.6$, $+3.7$] \\
+    Bonus, random area of all steps & $-0.8$ [$-0.9$, $-0.7$] & $-0.4$ [$-0.7$, $-0.1$] \\
+    Bonus, other areas & $-3.3$ [$-3.7$, $-3.0$] & $-2.5$ [$-3.6$, $-1.5$] \\
     \bottomrule
   \end{tabular}
 \end{table}

@@ -42,25 +42,33 @@ The answers, with 95\% intervals from a bootstrap over proofs:
   their errors fall on the same problems. What a judge reads changes its labels' order more than which judge it is
   (Section~\ref{sec:reliability}).
   \item \textbf{RQ2.} \resSwitchJudgeHas\% [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] of proofs change area
-  under the judges' consensus; the share ranges from 22.6\% to 60.3\% with the area grouping and the label rule.
+  % DRAFT r23: term not yet defined here, so said plainly.
+  where the two judges agree; the share ranges from 7.0\% to 60.3\% with the area grouping and the label rule,
+  % DRAFT r23: lower end now the LLM-free-confirmed rule on the same proofs; the data cannot narrow the range.
+  and the data cannot narrow it.
   The switch ratio goes from 0.71 against a shuffle to \resCoherenceWP{} at matched goal similarity and
   \resCoherenceCal{} against a goal-only classifier. The same judge labelling one goal at a time gives no runs: for
   Haiku, 0.85 [0.83, 0.88] whole against 0.99 [0.95, 1.03] and 1.02 [0.98, 1.06] one goal, on the same proofs;
   StepFun's judge shows the same gap (Section~\ref{sec:switches}).
   \item \textbf{RQ3.} In whole-proof labels, the coherence that survives a goal-only classifier sits on goal-tree
-  edges, from a goal to the goals it produces (calibrated 0.745 [0.700, 0.794]); siblings and trace-adjacent steps
-  that are not tree edges sit at about 1, and the tree-edge ratio does not depend on how the tree is printed. When
-  Haiku labels one goal at a time, its tree edges show no runs either (calibrated 0.94 and 0.97, intervals
+  % DRAFT r23: print-order clause removed (true by construction); fully linked proofs added; "calibrated" removed.
+  edges, from a goal to the goals it produces (0.745 [0.700, 0.794] adjusted for the goal-only classifier; 0.794
+  [0.718, 0.880] in proofs whose every goal is linked); siblings and trace-adjacent steps that are not tree edges sit
+  at about 1. When Haiku labels one goal at a time, its tree edges show no runs either (0.94 and 0.97, intervals
   including 1; Section~\ref{sec:tree}).
   \item \textbf{RQ4.} Six research formalizations give matched ratios like Mathlib's (0.83 to 0.93) but more of
   their proofs change area (48\% to 80\%; Section~\ref{sec:projects}).
   \item \textbf{RQ5.} Proofs cross areas by citing lemmas from other areas. Restricting retrieval to the goal's area
   loses 4.6 points of recall@10; a soft area bonus gains 1.5 points only on steps just before a switch; area priors
-  change at most 2.6\% of competition problems in proof search (Section~\ref{sec:premises}).
+  % DRAFT r23: bound given as the range over the two priors of Table prover-bounds.
+  change at most 2.6\% to 3.4\% of competition problems in proof search (Section~\ref{sec:premises}).
 \end{itemize}
+% DRAFT r23: strongest claim narrowed: the data do not separate carrying forward from seeing context, and much of
+% the gap sits at closing steps (App. routine-tactics).
 The strongest claim the evidence supports is that the apparent area coherence of a formal proof is mostly goal
-similarity and labeller context: a judge that reads the whole proof carries a goal's area to the goals it produces,
-and a judge that reads one goal does not. We do not claim that proofs move
+similarity and labeller context: whole-proof labels put a goal and the goals it produces in one area more often
+than one-goal labels do, much of the difference sits at closing steps, and the data cannot tell whether context
+reveals the area or the judge repeats it. We do not claim that proofs move
 between areas in an order that is a property of the mathematics, that agreeing judges are correct, or that area
 knowledge helps provers (Section~\ref{sec:discussion}).
 
@@ -68,10 +76,9 @@ knowledge helps provers (Section~\ref{sec:discussion}).
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
   \item A measurement framework for area structure in formal proofs: three quantities, the within-proof matched
   ratio, and a chain of controls for goal similarity, label errors and labeller context.
-  \item An annotation result: coherence measured with LLM labels depends on what the labeller reads, shown with the
-  same judges in five reading contexts and with judges of three model families.
-  \item A structural result: in whole-proof labels the coherence that survives the controls lies along the goal
-  tree, not the printed order, and the same judge reading one goal at a time does not reproduce it.
+  % DRAFT r23: the annotation and structural results merged into one item for space.
+  \item Coherence measured with LLM labels depends on what the labeller reads (one judge in five reading contexts,
+  judges of three model families), and in whole-proof labels it lies along the goal tree.
   \item Downstream tests with bounded nulls for retrieval and proof search, and step-level MSC labels for
   \resNumProofs{} Mathlib proofs with the code to recompute every number.
 \end{itemize}
