@@ -79,6 +79,14 @@ lemma is filed in, and the area of the lemma's content (goal-text model on its s
 file folder is a fifth anchor, used by ``file``.
 
 Outputs in ``--out``: ``REPORT.md``, ``summary.json``, ``recall.csv``, ``removed.csv``, ``tuning.csv``.
+
+**Extended run** (``--reframe``, default ``--out results/reframe/retrieval``): the same steps, targets and
+folds with four retrievers (BM25, BM25 + popularity, latent semantic analysis over TF-IDF with a 256-dimension
+truncated SVD, which is not a neural embedder, and its reciprocal rank fusion with BM25), recall@10/50/100 and
+the mean reciprocal rank, the conditions of ``REFRAME_CONDITIONS`` (hard filter with fallback, a bonus for
+premises of other areas, and the same filter and bonus with a random area drawn from the step's proof or from
+all judged steps), and splits by step (stay, switch) and by proof (with or without an area transition).  It
+leaves the run above and its outputs unchanged.
 """
 from __future__ import annotations
 
@@ -486,8 +494,9 @@ def prepare(premise_path, labels_path, steps_path, corpus_paths, cache: Path, sa
     acc["premise_folder_in_content_top3"] = float((content3 == fa[:, None]).any(1)[fa >= 0].mean())
     corpus.to_parquet(cache / "corpus.parquet", index=False)
     ev[["proof_id", "step", "pidx", "fold", "goal", "goal_next", "move", "file_area", "proof_area", "self_ix",
-        "all_found", "text"]].assign(pred_cur=[list(x) for x in ev["pred_cur"]], pred_next=[list(x) for x in ev["pred_next"]]
-                        ).to_parquet(cache / "steps.parquet", index=False)
+        "all_found", "text"]].assign(pred_cur=[list(x) for x in ev["pred_cur"]],
+                                     pred_next=[list(x) for x in ev["pred_next"]]
+                                     ).to_parquet(cache / "steps.parquet", index=False)
     tg[["row", "doc"]].to_parquet(cache / "targets.parquet", index=False)
     np.save(cache / "popularity.npy", pop)
     meta = {"coverage": coverage, "area_model_accuracy": acc, "data": data.notes}
@@ -598,17 +607,27 @@ def _grid_recall(bm: BM25, e: pd.DataFrame, t: pd.DataFrame, corpus: pd.DataFram
     return step_recall(hit, t["row"].to_numpy(), len(e))
 
 
-def tune(bm: BM25, ev: pd.DataFrame, tg: pd.DataFrame, corpus: pd.DataFrame, prior: np.ndarray, batch: int,
-         say=print) -> tuple[dict, pd.DataFrame]:
-    """Gamma (popularity), then beta (boosts) with gamma fixed, on the tuning fold; objective: mean recall@10."""
+def tune_gamma(bm: BM25, ev: pd.DataFrame, tg: pd.DataFrame, corpus: pd.DataFrame, prior: np.ndarray, batch: int
+               ) -> tuple[float, list[dict]]:
+    """The popularity weight gamma of ``bm25_pop`` on the tuning fold (mean recall@10), with the tuning rows."""
     rows_t = ev.index[ev["fold"] == TUNE_FOLD]
     e = ev.loc[rows_t].reset_index(drop=True)
     remap = pd.Series(np.arange(len(rows_t)), index=rows_t)
     t = tg[tg["row"].isin(rows_t)].assign(row=lambda d: remap[d["row"]].to_numpy()).reset_index(drop=True)
     g1 = [("bm25_pop", "none", g, 0.0) for g in GAMMAS]
     tab = _tuning_rows(e, _grid_recall(bm, e, t, corpus, prior, g1, batch), g1)
-    gamma = max(tab, key=lambda x: x["recall10_all"])["gamma"]
+    return max(tab, key=lambda x: x["recall10_all"])["gamma"], tab
+
+
+def tune(bm: BM25, ev: pd.DataFrame, tg: pd.DataFrame, corpus: pd.DataFrame, prior: np.ndarray, batch: int,
+         say=print) -> tuple[dict, pd.DataFrame]:
+    """Gamma (popularity), then beta (boosts) with gamma fixed, on the tuning fold; objective: mean recall@10."""
+    gamma, tab = tune_gamma(bm, ev, tg, corpus, prior, batch)
     say(f"retrieval-check: tuned gamma = {gamma}")
+    rows_t = ev.index[ev["fold"] == TUNE_FOLD]
+    e = ev.loc[rows_t].reset_index(drop=True)
+    remap = pd.Series(np.arange(len(rows_t)), index=rows_t)
+    t = tg[tg["row"].isin(rows_t)].assign(row=lambda d: remap[d["row"]].to_numpy()).reset_index(drop=True)
     g2 = [(r, c, gamma, b) for r in RETRIEVERS for c in ("boost_area", "boost_next3") for b in BETAS]
     tab += _tuning_rows(e, _grid_recall(bm, e, t, corpus, prior, g2, batch), g2)
     tdf = pd.DataFrame(tab)
@@ -1174,6 +1193,794 @@ def run(premise: str, labels: str, steps: str, corpus_paths: list[str], out: str
     return s
 
 
+# ----------------------------------------------------------------------------- reframe extension
+#
+# A second run of the same evaluation (``--reframe``), written to its own folder, that adds a dense retriever
+# (latent semantic analysis), its fusion with BM25, a hard filter with fallback, a cross-area bonus and
+# randomised area labels, with recall@10/50/100 and the mean reciprocal rank.  The conditions and retrievers of
+# the run above are untouched: their code paths, tuning and outputs are the same.
+
+REFRAME_RETRIEVERS = ("bm25", "bm25_pop", "lsa", "bm25_lsa_rrf")
+REFRAME_CONDITIONS = ("none", "area", "area_wl", "area_fill", "area_wl_fill", "boost_area", "boost_area_sw",
+                      "boost_next3", "boost_cross", "area_rand_proof", "area_rand_global", "boost_rand_proof",
+                      "boost_rand_global")
+RANDOM_CONDITIONS = ("area_rand_proof", "area_rand_global", "boost_rand_proof", "boost_rand_global")
+# bonuses whose size is the tuned boost_area beta, so that only which premises get the bonus changes
+MIRROR_BETA = ("boost_cross", "boost_rand_proof", "boost_rand_global")
+REFRAME_BOOSTS = ("boost_area", "boost_next3", "boost_cross")
+SWEEP_BETAS = (0.05, 0.1, 0.2, 0.3, 0.5, 1.0)
+SWEEP_CONDITIONS = ("boost_area", "boost_cross", "boost_rand_proof", "boost_rand_global")
+SWEEP_RETRIEVER = "bm25_pop"
+LSA_DIMS = 256
+RRF_K = 60
+N_DRAWS = 4
+REFRAME_NOTES = {
+    "none": "no filter",
+    "area": "hard filter: premise area equals the step's consensus area",
+    "area_wl": "hard filter to the step's area, infrastructure whitelist always allowed",
+    "area_fill": "rerank with fallback: premises of the step's area first, in the retriever's order, then every "
+                 "other premise in the retriever's order, so no premise is unreachable",
+    "area_wl_fill": "as area_fill, with the whitelist counted as inside the area",
+    "boost_area": "no filter; bonus beta for premises in the step's consensus area",
+    "boost_area_sw": "as boost_area, beta tuned for switch steps (an upper bound: a prover does not know which "
+                     "steps switch)",
+    "boost_next3": "no filter; bonus for premises in the 3 areas predicted for the next step",
+    "boost_cross": "no filter; bonus (the boost_area beta) for premises filed in another area than the step's, "
+                   "whitelist excluded",
+    "area_rand_proof": "hard filter to a random area drawn from the consensus areas of the step's own proof",
+    "area_rand_global": "hard filter to a random area drawn from the consensus areas of all judged steps",
+    "boost_rand_proof": "bonus (the boost_area beta) for a random area drawn from the step's own proof",
+    "boost_rand_global": "bonus (the boost_area beta) for a random area drawn from all judged steps",
+}
+RETRIEVER_NAMES = {"bm25": "BM25", "bm25_pop": "BM25 + popularity", "lsa": "LSA (TF-IDF + SVD)",
+                   "bm25_lsa_rrf": "BM25 + LSA fused (RRF)"}
+
+
+class LSA:
+    """Latent semantic analysis: TF-IDF over the BM25 terms, truncated SVD, cosine similarity.
+
+    A linear projection of word counts, not a neural embedder.
+    """
+
+    def __init__(self, dims: int = LSA_DIMS, seed: int = 0, min_df: int = 2):
+        self.dims, self.seed, self.min_df = dims, seed, min_df
+
+    def fit(self, docs: list[str]) -> "LSA":
+        from sklearn.decomposition import TruncatedSVD
+        from sklearn.feature_extraction.text import TfidfVectorizer
+
+        self.vec = TfidfVectorizer(analyzer=tokenize, min_df=self.min_df, sublinear_tf=True, dtype=np.float32)
+        X = self.vec.fit_transform(docs)
+        k = max(1, min(self.dims, X.shape[1] - 1, X.shape[0] - 1))
+        self.svd = TruncatedSVD(n_components=k, random_state=self.seed)
+        self.Z = self._unit(self.svd.fit_transform(X))
+        self.explained = float(self.svd.explained_variance_ratio_.sum())
+        return self
+
+    @staticmethod
+    def _unit(Z: np.ndarray) -> np.ndarray:
+        n = np.linalg.norm(Z, axis=1, keepdims=True)
+        return (Z / np.where(n > 0, n, 1.0)).astype(np.float32)
+
+    def embed(self, queries: list[str]) -> np.ndarray:
+        return self._unit(self.svd.transform(self.vec.transform(queries)))
+
+    def scores(self, queries: list[str]) -> np.ndarray:
+        return self.embed(queries) @ self.Z.T
+
+
+def rrf(*score_mats: np.ndarray, k: int = RRF_K) -> np.ndarray:
+    """Reciprocal rank fusion: sum over rankings of 1 / (k + rank), ranks from 1 with ties at their mean rank.
+
+    A candidate excluded (``-inf``) by any input stays excluded.
+    """
+    from scipy.stats import rankdata
+
+    out = np.zeros(score_mats[0].shape, np.float64)
+    bad = np.zeros(score_mats[0].shape, bool)
+    for S in score_mats:
+        bad |= ~np.isfinite(S)
+        out += 1.0 / (k + rankdata(-np.nan_to_num(S, neginf=-np.finfo(np.float32).max), axis=1, method="average"))
+    out[bad] = -np.inf
+    return out.astype(np.float32)
+
+
+def fill_scores(b: np.ndarray, first: np.ndarray) -> np.ndarray:
+    """Scores that put every ``first`` candidate above every other one, keeping the order within each group."""
+    fin = np.isfinite(b)
+    hi = np.where(fin, b, -np.inf).max(1)
+    lo = np.where(fin, b, np.inf).min(1)
+    span = np.where(np.isfinite(hi) & np.isfinite(lo), hi - lo, 0.0) + 1.0
+    return (b.astype(np.float64) + span[:, None] * first).astype(np.float64)
+
+
+def rank_stats(rows: np.ndarray, target: np.ndarray, allowed: np.ndarray | None, ks: Iterable[int]
+               ) -> tuple[np.ndarray, np.ndarray]:
+    """Expected hits at each k (as :func:`expected_hits`) and the expected reciprocal rank of each target.
+
+    With g allowed candidates above the target and m tied with it, its position is uniform on g+1 .. g+m+1,
+    so E[1/position] = (H(g+m+1) - H(g)) / (m+1), H the harmonic numbers.  A disallowed or excluded target
+    scores 0.
+    """
+    from scipy.special import digamma
+
+    ks = np.asarray(list(ks), float)
+    J = len(target)
+    st = rows[np.arange(J), target]
+    gt = rows > st[:, None]
+    eq = rows == st[:, None]
+    if allowed is not None:
+        gt &= allowed
+        eq &= allowed
+        ok = allowed[np.arange(J), target] & np.isfinite(st)
+    else:
+        ok = np.isfinite(st)
+    g = np.count_nonzero(gt, axis=1).astype(float)
+    m = np.maximum(np.count_nonzero(eq, axis=1).astype(float) - 1.0, 0.0)
+    p = np.clip((ks[None, :] - g[:, None]) / (m[:, None] + 1.0), 0.0, 1.0) * ok[:, None]
+    rr = (digamma(g + m + 2.0) - digamma(g + 1.0)) / (m + 1.0) * ok
+    return p, rr
+
+
+def step_max(values: np.ndarray, step_of_target: np.ndarray, n_steps: int) -> np.ndarray:
+    """Largest per-target value of each step (steps x columns; NaN for a step without targets)."""
+    values = np.asarray(values, float)
+    if values.ndim == 1:
+        values = values[:, None]
+    out = np.full((n_steps, values.shape[1]), -np.inf)
+    np.maximum.at(out, step_of_target, values)
+    out[np.isneginf(out)] = np.nan
+    return out
+
+
+class ReframeScorer(Scorer):
+    """:class:`Scorer` with the LSA and fused retrievers and the new conditions.
+
+    ``D``: LSA scores of the batch (the theorem itself ``-inf``).  ``ev`` may carry ``rand_proof`` and
+    ``rand_global`` (one array of N_DRAWS area indices per step) for the randomised controls.
+    """
+
+    def __init__(self, S, ev, corpus, prior, D: np.ndarray | None = None):
+        super().__init__(S, ev, corpus, prior)
+        self.D = D
+        self._F = None
+        self.m_cross = (self.doc_area[None, :] >= 0) & ~self.m_area & ~self.infra[None, :]
+        self._rand = {}
+
+    def base(self, retriever: str, gamma: float) -> np.ndarray:
+        if retriever == "lsa":
+            return self.D
+        if retriever == "bm25_lsa_rrf":
+            if self._F is None:
+                self._F = rrf(self.S, self.D)
+            return self._F
+        return super().base(retriever, gamma)
+
+    def rand_mask(self, kind: str, draw: int) -> np.ndarray:
+        key = (kind, draw)
+        if key not in self._rand:
+            a = np.stack(self.ev[f"rand_{kind}"].to_numpy())[:, draw]
+            self._rand[key] = area_mask(self.doc_area, a[:, None])
+        return self._rand[key]
+
+    def condition(self, retriever: str, cond: str, gamma: float = 0.0, beta: float = 0.0, draw: int = 0
+                  ) -> tuple[np.ndarray, np.ndarray | None]:
+        if cond in CONDITIONS and (retriever in RETRIEVERS or not cond.startswith("boost")):
+            return super().condition(retriever, cond, gamma, beta)
+        b = self.base(retriever, gamma)
+        wl = self.infra[None, :]
+        if cond == "area_fill":
+            return fill_scores(b, self.m_area), None
+        if cond == "area_wl_fill":
+            return fill_scores(b, self.m_area | wl), None
+        if cond in ("area_rand_proof", "area_rand_global"):
+            return b, self.rand_mask(cond.split("_")[-1], draw)
+        nb = b if retriever == "bm25_pop" else row_normalise(b)
+        if cond.removesuffix("_sw") == "boost_area":
+            return nb + beta * self.m_area, None
+        if cond.removesuffix("_sw") == "boost_next3":
+            return nb + beta * self.m_next3, None
+        if cond == "boost_cross":
+            return nb + beta * self.m_cross, None
+        if cond in ("boost_rand_proof", "boost_rand_global"):
+            return nb + beta * self.rand_mask(cond.split("_")[-1], draw), None
+        raise ValueError(cond)
+
+
+def proof_areas(labels_path, steps_path) -> pd.DataFrame:
+    """Consensus area of every judged step (``proof_id, step, goal, move``), from the judge labels."""
+    from .bridge_lemmas import _code, judge_tables
+    from .bridges import read_table
+
+    goal, _, _ = judge_tables(read_table(labels_path))
+    st = read_table(steps_path)[KEY].assign(proof_id=lambda d: d["proof_id"].astype(str))
+    st = st.drop_duplicates().sort_values(KEY, kind="stable").merge(goal[KEY + ["goal"]], on=KEY, how="left")
+    st["goal"] = [_code(c) for c in st["goal"]]
+    nxt = st[KEY + ["goal"]].assign(step=st["step"] - 1).rename(columns={"goal": "goal_next"})
+    st = st.merge(nxt, on=KEY, how="left")
+    st["goal_next"] = st["goal_next"].fillna(-1).astype("int64")
+    st["move"] = np.where((st["goal"] >= 0) & (st["goal_next"] >= 0), np.where(st["goal"] == st["goal_next"], 1, 2), 0)
+    return st
+
+
+def random_areas(ev: pd.DataFrame, judged: pd.DataFrame, draws: int = N_DRAWS, seed: int = 0
+                 ) -> tuple[np.ndarray, np.ndarray]:
+    """Random areas per evaluation step: from the consensus areas of the step's own proof, and from all of them.
+
+    Each draw takes an area with the probability it has among the judged steps (of the proof, or overall),
+    so the random label has the same distribution as the real one, without its link to the step.
+    """
+    rng = np.random.default_rng(seed)
+    lab = judged[judged["goal"] >= 0]
+    pool = lab["goal"].to_numpy()
+    by_proof = {p: g.to_numpy() for p, g in lab.groupby("proof_id")["goal"]}
+    own = ev["goal"].to_numpy()
+    rp = np.empty((len(ev), draws), np.int64)
+    for i, (p, g0) in enumerate(zip(ev["proof_id"], own)):
+        areas = by_proof.get(p)
+        rp[i] = rng.choice(areas if areas is not None and len(areas) else np.array([g0]), size=draws)
+    rg = rng.choice(pool, size=(len(ev), draws))
+    return rp, rg
+
+
+def _subframe(ev: pd.DataFrame, tg: pd.DataFrame, keep) -> tuple[pd.DataFrame, pd.DataFrame]:
+    e = ev.loc[keep].reset_index(drop=True)
+    remap = pd.Series(np.arange(len(keep)), index=keep)
+    t = tg[tg["row"].isin(keep)].assign(row=lambda d: remap[d["row"]].to_numpy()).reset_index(drop=True)
+    return e, t
+
+
+_CTX: dict = {}
+
+
+def _batch_job(lohi: tuple[int, int]) -> tuple[np.ndarray, Any]:
+    """One batch of the reframe run: scores, a ReframeScorer, and ``_CTX['fn']`` applied to it."""
+    lo, hi = lohi
+    c = _CTX
+    e, row = c["e"], c["row"]
+    m = (row >= lo) & (row < hi)
+    tix = np.flatnonzero(m)
+    S = score_batch(c["bm"], e, lo, hi)
+    D = c["lsa"].scores(e["text"].iloc[lo:hi].tolist())
+    D[~np.isfinite(S)] = -np.inf  # the theorem itself
+    sc = ReframeScorer(S, e.iloc[lo:hi], c["corpus"], c["prior"], D)
+    return tix, c["fn"](sc, row[m] - lo, c["doc"][m])
+
+
+def map_batches(fn, bm: BM25, lsa: LSA, e: pd.DataFrame, t: pd.DataFrame, corpus: pd.DataFrame,
+                prior: np.ndarray, batch: int, workers: int = 1):
+    """Yield (target index, ``fn(scorer, rows, docs)``) per batch of steps, in worker processes when workers > 1."""
+    _CTX.clear()
+    _CTX.update(fn=fn, bm=bm, lsa=lsa, e=e, row=t["row"].to_numpy(), doc=t["doc"].to_numpy(), corpus=corpus,
+                prior=prior)
+    jobs = [(lo, min(lo + batch, len(e))) for lo in range(0, len(e), batch)]
+    try:
+        if workers <= 1:
+            yield from map(_batch_job, jobs)
+        else:
+            import multiprocessing
+
+            with multiprocessing.get_context("fork").Pool(workers) as pool:
+                yield from pool.imap(_batch_job, jobs)
+    finally:
+        _CTX.clear()
+
+
+def tune_reframe(bm: BM25, lsa: LSA, ev: pd.DataFrame, tg: pd.DataFrame, corpus: pd.DataFrame,
+                 prior: np.ndarray, gamma: float, batch: int, workers: int = 1, say=print) -> tuple[dict, pd.DataFrame]:
+    """Betas of the bonuses for every retriever on the tuning fold (gamma fixed), objective mean recall@10.
+
+    ``boost_area`` takes the best positive beta, so that its bonus is always on and the controls that reuse
+    its size (``MIRROR_BETA``) have one; the other bonuses may take 0, as in the earlier check.
+    """
+    e, t = _subframe(ev, tg, ev.index[ev["fold"] == TUNE_FOLD])
+    grid = [(r, c, gamma, b) for r in REFRAME_RETRIEVERS for c in REFRAME_BOOSTS for b in BETAS]
+
+    def fn(sc, rows, docs):
+        return np.stack([_hits(sc, rows, docs, r, c, g, b, (10,))[:, 0] for r, c, g, b in grid], 1)
+
+    hit = np.zeros((len(t), len(grid)))
+    for tix, h in map_batches(fn, bm, lsa, e, t, corpus, prior, batch, workers):
+        hit[tix] = h
+    tdf = pd.DataFrame(_tuning_rows(e, step_recall(hit, t["row"].to_numpy(), len(e)), grid))
+    tdf.loc[tdf["retriever"] != "bm25_pop", "gamma"] = np.nan
+    best = {"gamma": gamma}
+    for r in REFRAME_RETRIEVERS:
+        for c in REFRAME_BOOSTS:
+            d = tdf[(tdf["retriever"] == r) & (tdf["condition"] == c)]
+            best[f"{r}:{c}_sw"] = float(d.loc[d["recall10_switch"].idxmax(), "beta"])
+            if c == "boost_area":
+                d = d[d["beta"] > 0]
+            best[f"{r}:{c}"] = float(d.loc[d["recall10_all"].idxmax(), "beta"])
+        best[f"{r}:boost_cross_tuned"] = best.pop(f"{r}:boost_cross")
+        best.pop(f"{r}:boost_cross_sw")
+        best.pop(f"{r}:boost_next3_sw")
+        for c in MIRROR_BETA:
+            best[f"{r}:{c}"] = best[f"{r}:boost_area"]
+    say(f"retrieval-reframe: tuned {best}")
+    return best, tdf
+
+
+def evaluate_reframe(bm: BM25, lsa: LSA, ev: pd.DataFrame, tg: pd.DataFrame, corpus: pd.DataFrame,
+                     prior: np.ndarray, best: dict, batch: int, draws: int = N_DRAWS, workers: int = 1,
+                     say=print) -> dict:
+    """Per-target hits at KS and 'all' and reciprocal ranks for every retriever and condition (evaluation
+    folds), with the random conditions averaged over their draws; plus a beta sweep of the bonuses."""
+    e, t = _subframe(ev, tg, ev.index[ev["fold"] != TUNE_FOLD])
+    combos = [(r, c) for r in REFRAME_RETRIEVERS for c in REFRAME_CONDITIONS]
+    sweep = [(c, b) for c in SWEEP_CONDITIONS for b in SWEEP_BETAS]
+    nk = len(KS) + 1
+    ks_all = list(KS) + [len(corpus)]
+
+    def fn(sc, rows, docs):
+        H = np.zeros((len(rows), len(combos), nk), np.float32)
+        RR = np.zeros((len(rows), len(combos)), np.float32)
+        HS = np.zeros((len(rows), len(sweep)), np.float32)
+        for ci, (r, c) in enumerate(combos):
+            nd = draws if c in RANDOM_CONDITIONS else 1
+            beta = best.get(f"{r}:{c}", 0.0)
+            for d in range(nd):
+                scores, allowed = sc.condition(r, c, best["gamma"], beta, draw=d)
+                p, rr = rank_stats(scores[rows], docs, None if allowed is None else allowed[rows], ks_all)
+                H[:, ci] += p / nd
+                RR[:, ci] += rr / nd
+        for si, (c, b) in enumerate(sweep):
+            nd = draws if c in RANDOM_CONDITIONS else 1
+            for d in range(nd):
+                scores, _ = sc.condition(SWEEP_RETRIEVER, c, best["gamma"], b, draw=d)
+                HS[:, si] += expected_hits(scores[rows], docs, None, (10,))[:, 0] / nd
+        return H, RR, HS
+
+    H = np.zeros((len(t), len(combos), nk), np.float32)
+    RR = np.zeros((len(t), len(combos)), np.float32)
+    HS = np.zeros((len(t), len(sweep)), np.float32)
+    t0 = time.time()
+    for bi, (tix, (h, rr, hs)) in enumerate(map_batches(fn, bm, lsa, e, t, corpus, prior, batch, workers)):
+        H[tix], RR[tix], HS[tix] = h, rr, hs
+        if bi % 10 == 0:
+            say(f"retrieval-reframe: evaluated {bi + 1} of {-(-len(e) // batch)} batches ({time.time() - t0:.0f}s)")
+    row = t["row"].to_numpy()
+    R = step_recall(H.reshape(len(t), -1), row, len(e)).reshape(len(e), len(combos), nk)
+    MRR = step_max(RR, row, len(e))
+    RS = step_recall(HS, row, len(e))
+    return {"e": e, "t": t, "combos": combos, "R": R, "MRR": MRR, "sweep": sweep, "RS": RS}
+
+
+REFRAME_SUBSETS = ("all", "stay", "switch", "proof_transition", "proof_no_transition")
+REFRAME_METRICS = ("1", "10", "50", "100", "all", "mrr")
+# paired comparisons beyond "minus none": (condition, against)
+REFRAME_PAIRS = (("boost_area", "boost_rand_proof"), ("boost_area", "boost_rand_global"),
+                 ("area", "area_rand_proof"), ("area", "area_rand_global"), ("boost_area", "boost_cross"),
+                 ("area_fill", "area"), ("area_wl_fill", "area_wl"))
+
+
+def _est(x: dict) -> dict:
+    return {k: x[k] for k in ("est", "lo", "hi")}
+
+
+def summarise_reframe(ev_out: dict, judged: pd.DataFrame, n_boot: int, seed: int) -> tuple[dict, pd.DataFrame]:
+    from .bridge_lemmas import Boot, interval
+
+    e, R, MRR, combos = ev_out["e"], ev_out["R"], ev_out["MRR"], ev_out["combos"]
+    proofs = {p: i for i, p in enumerate(dict.fromkeys(e["proof_id"]))}
+    pidx = e["proof_id"].map(proofs).to_numpy()
+    boot = Boot(len(proofs), n_boot, seed)
+    trans = judged.groupby("proof_id")["move"].apply(lambda m: bool((m == 2).any()))
+    has_t = e["proof_id"].map(trans).fillna(False).to_numpy(bool)
+    subsets = {"all": np.ones(len(e), bool), "stay": (e["move"] == 1).to_numpy(), "switch": (e["move"] == 2).to_numpy(),
+               "proof_transition": has_t, "proof_no_transition": ~has_t}
+
+    def col(ci: int, metric: str) -> np.ndarray:
+        return MRR[:, ci] if metric == "mrr" else R[:, ci, REFRAME_METRICS.index(metric)]
+
+    rows, levels, diffs = [], {}, {}
+
+    def add(r, c, comparison, s, metric, x, m):
+        rows.append(dict(retriever=r, condition=c, comparison=comparison, steps=s, n_steps=int(m.sum()),
+                         n_proofs=int(len(np.unique(pidx[m]))), metric=metric, est=x["est"], lo=x["lo"], hi=x["hi"]))
+
+    boots = {}
+    for ci, (r, c) in enumerate(combos):
+        base = combos.index((r, "none"))
+        for s, m in subsets.items():
+            for metric in REFRAME_METRICS:
+                x = boot.ratio(pidx[m], col(ci, metric)[m])
+                levels.setdefault(r, {}).setdefault(c, {}).setdefault(s, {})[metric] = _est(x)
+                add(r, c, "level", s, metric, x, m)
+                if c == "none":
+                    continue
+                y = boot.ratio(pidx[m], col(ci, metric)[m] - col(base, metric)[m])
+                boots[(r, c, s, metric)] = y
+                diffs.setdefault(r, {}).setdefault(c, {}).setdefault(s, {})[metric] = _est(y)
+                add(r, c, "minus_none", s, metric, y, m)
+    # does the change against no filter differ between subsets?
+    contrasts = {}
+    for r, c in combos:
+        if c == "none":
+            continue
+        for name, a, b in (("switch_minus_stay", "switch", "stay"),
+                           ("transition_minus_no_transition", "proof_transition", "proof_no_transition")):
+            for metric in ("10", "mrr"):
+                ya, yb = boots[(r, c, a, metric)], boots[(r, c, b, metric)]
+                iv = interval(ya["est"] - yb["est"], ya["_boot"] - yb["_boot"])
+                contrasts.setdefault(r, {}).setdefault(c, {}).setdefault(name, {})[metric] = iv
+                rows.append(dict(retriever=r, condition=c, comparison=f"minus_none:{name}", steps=name,
+                                 n_steps=int((subsets[a] | subsets[b]).sum()), n_proofs=None, metric=metric,
+                                 est=iv["est"], lo=iv["lo"], hi=iv["hi"]))
+    pairs = {}
+    for r in REFRAME_RETRIEVERS:
+        for c, against in REFRAME_PAIRS:
+            ci, cj = combos.index((r, c)), combos.index((r, against))
+            for s, m in subsets.items():
+                for metric in REFRAME_METRICS:
+                    y = boot.ratio(pidx[m], col(ci, metric)[m] - col(cj, metric)[m])
+                    pairs.setdefault(r, {}).setdefault(f"{c}_minus_{against}", {}).setdefault(s, {})[metric] = _est(y)
+                    add(r, c, f"minus_{against}", s, metric, y, m)
+    # beta sweep: change in recall@10 against no filter, on all, stay and switch steps
+    sweep = []
+    base = combos.index((SWEEP_RETRIEVER, "none"))
+    for si, (c, b) in enumerate(ev_out["sweep"]):
+        for s in ("all", "stay", "switch"):
+            m = subsets[s]
+            y = boot.ratio(pidx[m], ev_out["RS"][m, si] - R[m, base, REFRAME_METRICS.index("10")])
+            sweep.append(dict(retriever=SWEEP_RETRIEVER, condition=c, beta=b, steps=s, **_est(y)))
+    counts = {s: {"steps": int(m.sum()), "proofs": int(len(np.unique(pidx[m])))} for s, m in subsets.items()}
+    return ({"levels": levels, "minus_none": diffs, "contrasts": contrasts, "pairs": pairs, "sweep": sweep,
+             "subsets": counts}, pd.DataFrame(rows))
+
+
+def reframe_figure(s: dict, stem: Path) -> None:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    from . import style
+
+    lv, mn, sw = s["results"]["levels"], s["results"]["minus_none"], s["results"]["sweep"]
+    with style.context():
+        fig, axes = plt.subplots(1, 3, figsize=(style.TEXT_WIDTH, 2.7), layout="constrained",
+                                 gridspec_kw={"width_ratios": [1.15, 1.2, 1.0]})
+        # A: recall@10 of each retriever under four conditions
+        ax = axes[0]
+        conds = [("none", "no filter", style.ROLE["baseline"]), ("area", "hard filter", style.ROLE["result"]),
+                 ("area_fill", "filter + fallback", style.ROLE["secondary"]),
+                 ("boost_area", "area bonus", style.ROLE["control"])]
+        xs = np.arange(len(REFRAME_RETRIEVERS))
+        for j, (c, lab, (col, mk)) in enumerate(conds):
+            off = (j - 1.5) * 0.17
+            v = [lv[r][c]["all"]["10"] for r in REFRAME_RETRIEVERS]
+            est = np.array([x["est"] for x in v]) * 100
+            err = np.array([[x["est"] - x["lo"], x["hi"] - x["est"]] for x in v]).T * 100
+            ax.errorbar(xs + off, est, yerr=err, fmt=mk, color=col, ms=4, lw=1, capsize=0, label=lab)
+        ax.set_xticks(xs, ["BM25", "BM25\n+pop.", "LSA", "BM25\n+LSA"])
+        ax.set_ylabel("Recall@10 (%)")
+        ax.legend(frameon=False, loc="lower left", fontsize=7, handletextpad=0.2, borderaxespad=0.1)
+        lo_y = min(lv[r][c]["all"]["10"]["lo"] for r in REFRAME_RETRIEVERS for c, *_ in conds) * 100
+        ax.set_ylim(max(0, lo_y - 9), None)
+        # B: real area against random areas of the same distribution (BM25 + popularity), stay and switch
+        ax = axes[1]
+        r = SWEEP_RETRIEVER
+        items = [("boost_area", "bonus: step's area"), ("boost_rand_proof", "bonus: random (proof)"),
+                 ("boost_rand_global", "bonus: random (all)"), ("boost_cross", "bonus: other areas"),
+                 ("area_fill", "filter + fallback"), ("area", "filter: step's area"),
+                 ("area_rand_proof", "filter: random (proof)"), ("area_rand_global", "filter: random (all)")]
+        ys = np.arange(len(items))[::-1]
+        for (sub, lab, (col, mk), dy) in (("stay", "stay steps", style.ROLE["baseline"], 0.15),
+                                          ("switch", "switch steps", style.ROLE["result"], -0.15)):
+            v = [mn[r][c][sub]["10"] for c, _ in items]
+            est = np.array([x["est"] for x in v]) * 100
+            err = np.array([[x["est"] - x["lo"], x["hi"] - x["est"]] for x in v]).T * 100
+            ax.errorbar(est, ys + dy, xerr=err, fmt=mk, color=col, ms=4, lw=1, capsize=0, label=lab)
+        ax.axvline(0, **style.REFERENCE_LINE)
+        ax.set_yticks(ys, [lab for _, lab in items], fontsize=7)
+        ax.set_xlabel("Change in recall@10 (points)")
+        ax.legend(frameon=False, loc="upper left", fontsize=7, handletextpad=0.2, borderaxespad=0.1)
+        # C: beta sweep, all steps
+        ax = axes[2]
+        lines = [("boost_area", "step's area", style.ROLE["result"], "-"),
+                 ("boost_cross", "other areas", style.ROLE["baseline"], "--"),
+                 ("boost_rand_proof", "random (proof)", style.ROLE["control"], ":"),
+                 ("boost_rand_global", "random (all)", style.ROLE["context"], "-.")]
+        for c, lab, (col, mk), ls in lines:
+            pts = sorted((x for x in sw if x["condition"] == c and x["steps"] == "all"), key=lambda x: x["beta"])
+            b = np.array([x["beta"] for x in pts])
+            est = np.array([x["est"] for x in pts]) * 100
+            ax.fill_between(b, [x["lo"] * 100 for x in pts], [x["hi"] * 100 for x in pts], color=col, alpha=0.15, lw=0)
+            ax.plot(b, est, marker=mk, ms=3.5, color=col, ls=ls, label=lab)
+        ax.axhline(0, **style.REFERENCE_LINE)
+        ax.set_xscale("log")
+        ticks = [b for b in SWEEP_BETAS if b != 0.3]
+        ax.set_xticks(ticks, [f"{b:g}" for b in ticks])
+        ax.minorticks_off()
+        ax.set_xlabel("Bonus size beta")
+        ax.set_ylabel("Change in recall@10 (points)")
+        ax.legend(frameon=False, loc="lower left", fontsize=7, handletextpad=0.3, borderaxespad=0.1)
+        style.panel_labels(axes, xs=[-0.2, -0.75, -0.25])
+    style.save(fig, stem)
+    plt.close(fig)
+
+
+def _load_cached(cache_p: Path) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, np.ndarray]:
+    corpus = pd.read_parquet(cache_p / "corpus.parquet")
+    ev = pd.read_parquet(cache_p / "steps.parquet")
+    ev["pred_cur"] = [np.asarray(x, int) for x in ev["pred_cur"]]
+    ev["pred_next"] = [np.asarray(x, int) for x in ev["pred_next"]]
+    tg = pd.read_parquet(cache_p / "targets.parquet")
+    prior = popularity_prior(np.load(cache_p / "popularity.npy"))
+    return corpus, ev, tg, prior
+
+
+def run_reframe(premise: str, labels: str, steps: str, corpus_paths: list[str], out: str, cache: str, *,
+                n_boot: int = 2000, seed: int = 0, batch: int = 128, draws: int = N_DRAWS, workers: int = 1,
+                command: str = "", say=print) -> dict:
+    """The reframe run: four retrievers, the conditions of REFRAME_CONDITIONS, recall@k and MRR, two splits."""
+    t0 = time.time()
+    cache_p, out_p = Path(cache), Path(out)
+    out_p.mkdir(parents=True, exist_ok=True)
+    meta = prepare(premise, labels, steps, corpus_paths, cache_p, say=say)
+    corpus, ev, tg, prior = _load_cached(cache_p)
+    say("retrieval-reframe: BM25 and LSA indexes")
+    bm = BM25().fit(corpus["text"].tolist())
+    lsa = LSA().fit(corpus["text"].tolist())
+    say(f"retrieval-reframe: LSA {lsa.Z.shape[1]} dims, {len(lsa.vec.vocabulary_)} terms, "
+        f"{100 * lsa.explained:.1f}% of TF-IDF variance")
+    judged = proof_areas(labels, steps)
+    rp, rg = random_areas(ev, judged, draws, seed)
+    ev["rand_proof"], ev["rand_global"] = list(rp), list(rg)
+    gamma, gtab = tune_gamma(bm, ev, tg, corpus, prior, batch)
+    best, tdf = tune_reframe(bm, lsa, ev, tg, corpus, prior, gamma, batch, workers, say=say)
+    tdf = pd.concat([pd.DataFrame(gtab), tdf], ignore_index=True)
+    tdf.to_csv(out_p / "tuning.csv", index=False)
+    ev_out = evaluate_reframe(bm, lsa, ev, tg, corpus, prior, best, batch, draws, workers, say=say)
+    res, table = summarise_reframe(ev_out, judged, n_boot, seed)
+    table.to_csv(out_p / "recall.csv", index=False, float_format="%.5f")
+    e = ev_out["e"]
+    rp_e = np.stack(e["rand_proof"].to_numpy())
+    rg_e = np.stack(e["rand_global"].to_numpy())
+    jl = judged[judged["goal"] >= 0]
+    s = {"inputs": {"premise": premise, "labels": labels, "steps": steps, "corpus": corpus_paths},
+         "settings": {"ks": list(KS), "folds": FOLDS, "tune_fold": TUNE_FOLD, "betas": list(BETAS),
+                      "gammas": list(GAMMAS), "bm25": {"k1": bm.k1, "b": bm.b},
+                      "lsa": {"dims": int(lsa.Z.shape[1]), "terms": int(len(lsa.vec.vocabulary_)),
+                              "min_df": lsa.min_df, "explained_variance": lsa.explained, "seed": lsa.seed},
+                      "rrf_k": RRF_K, "random_draws": draws, "sweep_betas": list(SWEEP_BETAS),
+                      "sweep_retriever": SWEEP_RETRIEVER, "n_boot": n_boot, "seed": seed, "workers": workers,
+                      "resampling_unit": "proof", "retrievers": list(REFRAME_RETRIEVERS),
+                      "conditions": list(REFRAME_CONDITIONS)},
+         "coverage": meta["coverage"], "area_model_accuracy": meta["area_model_accuracy"], "tuned": best,
+         "eval": {"steps": int(len(e)), "proofs": int(e["proof_id"].nunique()),
+                  "switch": int((e["move"] == 2).sum()), "stay": int((e["move"] == 1).sum()),
+                  "targets": int(len(ev_out["t"])),
+                  "judged_steps": int(len(jl)), "judged_proofs": int(jl["proof_id"].nunique()),
+                  "random_proof_equals_own": float((rp_e == e["goal"].to_numpy()[:, None]).mean()),
+                  "random_global_equals_own": float((rg_e == e["goal"].to_numpy()[:, None]).mean())},
+         "results": res, "command": command, "seconds": None}
+    s["seconds"] = round(time.time() - t0, 1)
+    (out_p / "summary.json").write_text(json.dumps(s, indent=1, default=float))
+    reframe_figure(s, out_p / "retrieval_reframe")
+    (out_p / "REPORT.md").write_text(render_reframe(s))
+    say(f"retrieval-reframe: wrote {out_p} ({time.time() - t0:.0f}s)")
+    return s
+
+
+def _mrr(x: dict | None, signed: bool = False) -> str:
+    if not x or not np.isfinite(x.get("est", np.nan)):
+        return "n/a"
+    f = "+.3f" if signed else ".3f"
+    return f"{x['est']:{f}} [{x['lo']:{f}}, {x['hi']:{f}}]"
+
+
+def _cell(x: dict | None, metric: str, signed: bool = False) -> str:
+    if metric == "mrr":
+        return _mrr(x, signed)
+    return _pp(x) if signed else _pc(x)
+
+
+SUBSET_NAMES = {"all": "all steps", "stay": "stay steps", "switch": "switch steps",
+                "proof_transition": "proofs with a transition", "proof_no_transition": "proofs without one"}
+
+
+def reframe_summary(s: dict) -> list[str]:
+    """The plain-language bullets, written from the numbers."""
+    lv, mn, pr = s["results"]["levels"], s["results"]["minus_none"], s["results"]["pairs"]
+    ct, tuned = s["results"]["contrasts"], s["tuned"]
+    R = SWEEP_RETRIEVER
+    p = []
+    best_r = max(REFRAME_RETRIEVERS, key=lambda r: lv[r]["none"]["all"]["10"]["est"])
+    p.append("* **Retrievers without area information.** Recall@10 with no filter: " + "; ".join(
+        f"{RETRIEVER_NAMES[r]} {_pc(lv[r]['none']['all']['10'])} (MRR {_mrr(lv[r]['none']['all']['mrr'])})"
+        for r in REFRAME_RETRIEVERS) + f". The strongest at 10 is {RETRIEVER_NAMES[best_r]}. LSA is a linear "
+        "projection of word counts, not a neural embedder, so it is a weak stand-in for a learned dense retriever.")
+    p.append("* **A hard area filter costs recall with every retriever.** Change in recall@10 against no filter: " +
+             "; ".join(f"{RETRIEVER_NAMES[r]} {_pp(mn[r]['area']['all']['10'])} points" for r in REFRAME_RETRIEVERS)
+             + "; in MRR: " + "; ".join(f"{RETRIEVER_NAMES[r]} {_mrr(mn[r]['area']['all']['mrr'], True)}"
+                                          for r in REFRAME_RETRIEVERS) + ".")
+    p.append(f"* **Filtering with a fallback.** Putting the step's area first and filling the remaining slots from "
+             f"the unfiltered ranking ({RETRIEVER_NAMES[R]}) changes recall@10 by "
+             f"{_pp(mn[R]['area_fill']['all']['10'])} points and recall@100 by "
+             f"{_pp(mn[R]['area_fill']['all']['100'])} against no filter, and recall@100 by "
+             f"{_pp(pr[R]['area_fill_minus_area']['all']['100'])} against the plain hard filter. The fallback "
+             "makes every premise reachable again but keeps the reordering that pushes other areas down (the "
+             "bonus of `boost_area` at its largest size). It only differs from the hard filter where the step's "
+             "area holds fewer premises than k; with the whitelist counted as inside the area (`area_wl_fill`) "
+             "that never happens within the top 100, so it equals `area_wl` there "
+             f"({_pp(pr[R]['area_wl_fill_minus_area_wl']['all']['100'])} at 100).")
+    p.append(f"* **The real area against a random one.** With {RETRIEVER_NAMES[R]}, the soft bonus for the step's "
+             f"own area (beta = {tuned[R + ':boost_area']}) changes recall@10 by "
+             f"{_pp(mn[R]['boost_area']['all']['10'])} points; the same bonus for a random area drawn from the "
+             f"step's own proof by {_pp(mn[R]['boost_rand_proof']['all']['10'])}, and for a random area drawn "
+             f"from all judged steps by {_pp(mn[R]['boost_rand_global']['all']['10'])}. Real minus random (proof): "
+             f"{_pp(pr[R]['boost_area_minus_boost_rand_proof']['all']['10'])} points, and on switch steps "
+             f"{_pp(pr[R]['boost_area_minus_boost_rand_proof']['switch']['10'])}. The draw from the proof equals "
+             f"the step's own area {100 * s['eval']['random_proof_equals_own']:.0f}% of the time (most proofs stay "
+             "in one area), so this control differs from the real label mostly where a proof mixes areas. As a "
+             "hard filter, the "
+             f"step's area keeps recall@10 at {_pc(lv[R]['area']['all']['10'])}, a random area from the proof at "
+             f"{_pc(lv[R]['area_rand_proof']['all']['10'])} and a random area from all steps at "
+             f"{_pc(lv[R]['area_rand_global']['all']['10'])}.")
+    p.append(f"* **A bonus for other areas.** Giving the same bonus to premises filed in another area "
+             f"(whitelist excluded) changes recall@10 by {_pp(mn[R]['boost_cross']['all']['10'])} points "
+             f"({RETRIEVER_NAMES[R]}); on switch steps by {_pp(mn[R]['boost_cross']['switch']['10'])}. "
+             f"Tuned on its own on the tuning fold, its best size is beta = {tuned[R + ':boost_cross_tuned']}.")
+    p.append(f"* **Stay and switch steps.** With {RETRIEVER_NAMES[R]}, the own-area bonus changes recall@10 by "
+             f"{_pp(mn[R]['boost_area']['switch']['10'])} points on switch steps and "
+             f"{_pp(mn[R]['boost_area']['stay']['10'])} on stay steps (switch minus stay "
+             f"{_pp(ct[R]['boost_area']['switch_minus_stay']['10'])}); the hard filter by "
+             f"{_pp(mn[R]['area']['switch']['10'])} and {_pp(mn[R]['area']['stay']['10'])}.")
+    p.append(f"* **Proofs with and without an area transition.** With {RETRIEVER_NAMES[R]}, the hard filter "
+             f"changes recall@10 by {_pp(mn[R]['area']['proof_transition']['10'])} points in proofs with at least one "
+             f"transition and {_pp(mn[R]['area']['proof_no_transition']['10'])} in proofs without one; the own-area "
+             f"bonus by {_pp(mn[R]['boost_area']['proof_transition']['10'])} and "
+             f"{_pp(mn[R]['boost_area']['proof_no_transition']['10'])}.")
+    return p
+
+
+def render_reframe(s: dict) -> str:
+    lv, mn, pr, ct = (s["results"][k] for k in ("levels", "minus_none", "pairs", "contrasts"))
+    tuned, ev, cov, st = s["tuned"], s["eval"], s["coverage"], s["settings"]
+    sub = s["results"]["subsets"]
+    L = ["# Premise retrieval with area information: more retrievers, metrics and controls", "",
+         "This extends the premise retrieval check in `results/robustness/retrieval_check/` (same steps, same "
+         "cited premises, same folds, same BM25 and BM25 + popularity retrievers). It adds a third retriever "
+         "and its fusion with BM25, recall@10/50/100 and the mean reciprocal rank for every condition, a hard "
+         "filter with fallback, a bonus for premises from other areas, and controls that hand the same bonus or "
+         "filter a random area of the same distribution. Numbers for the conditions both runs share are the same "
+         "as in that folder.", "",
+         "**The dense retriever here is not a neural embedder.** It is latent semantic analysis (LSA): TF-IDF "
+         "weights of the Lean identifiers and symbols, projected onto 256 directions by a truncated singular "
+         "value decomposition, and ranked by cosine similarity. It needs no GPU and no download, and it stands in "
+         "for a learned dense retriever such as ReProver only in that it compares goals and premises in a "
+         "low-dimensional space instead of by shared terms.", "",
+         "## Plain-language summary", "", *reframe_summary(s), "",
+         "All intervals are 95% bootstrap intervals over proofs (2,000 resamples); changes are paired, on the "
+         "same steps. Figure: `retrieval_reframe.pdf` / `.png` (A: recall@10 of each retriever under four "
+         "conditions; B: change in recall@10 against no filter for the step's area, random areas and other "
+         "areas, on stay and switch steps, BM25 + popularity; C: change in recall@10 as the bonus size grows, "
+         "BM25 + popularity, all steps).", "",
+         "## Definitions", "",
+         "* **Area**: a two-digit MSC 2020 class (Mathematics Subject Classification). A step's area is the class "
+         "both Claude judges gave its goal (the consensus). A premise's area is the class of its Mathlib folder.",
+         "* **Cited premises** (targets): the lemmas named in the step's tactic text that the corpus holds, as in "
+         "the earlier check.",
+         "* **Recall@k**: the share of a step's cited premises among the k premises ranked highest, averaged over "
+         "steps (ties in random order, in expectation).",
+         "* **MRR** (mean reciprocal rank): for each step, 1 divided by the rank of its best-ranked cited premise "
+         "(0 when a filter removes all of them), averaged over steps. A premise's rank is its expected position "
+         "when ties are put in random order; with several cited premises the step takes the largest of their "
+         "expected reciprocal ranks.",
+         "* **BM25** and **BM25 + popularity**: as in the earlier check (k1 = 1.2, b = 0.75; popularity weight "
+         f"gamma = {tuned['gamma']}, tuned on the tuning fold).",
+         "* **LSA**: TF-IDF (sublinear term frequency) over the BM25 terms that occur in at least "
+         f"{st['lsa']['min_df']} premises ({st['lsa']['terms']:,} terms), truncated SVD to {st['lsa']['dims']} "
+         "dimensions "
+         f"({100 * st['lsa']['explained_variance']:.1f}% of the TF-IDF variance), cosine similarity between the "
+         "goal and the premise text.",
+         f"* **BM25 + LSA fused (RRF)**: reciprocal rank fusion, the sum over the two rankings of 1 / ({st['rrf_k']} "
+         "+ rank). Under a hard filter, the fused order is restricted to the allowed premises.",
+         "* **Bonus** (soft conditions): the retriever's score divided by the query's top score (BM25 + popularity "
+         "is already on that scale), plus beta for the premises the condition favours.",
+         "* **Stay / switch step**: the next step's consensus area equals / differs from this step's.",
+         "* **Proof with a transition**: a proof in which at least one pair of consecutive judged steps has "
+         "different consensus areas; every evaluation step of the proof falls in that group.",
+         "* **Random area (proof)**: for each step, an area drawn at random from the consensus areas of all judged "
+         "steps of its own proof, each with its frequency there (the step's own area included). **Random area "
+         "(all)**: drawn from the consensus areas of all judged steps. Both keep the distribution of the real "
+         f"label and drop its link to the step. Each random condition is the average of {st['random_draws']} "
+         f"independent draws per step. The draw equals the step's own area {100 * ev['random_proof_equals_own']:.1f}% "
+         f"of the time (proof) and {100 * ev['random_global_equals_own']:.1f}% (all).", "",
+         "Conditions:", ""]
+    for c in REFRAME_CONDITIONS:
+        L.append(f"* `{c}`: {REFRAME_NOTES[c]}")
+    L += ["", "Bonus sizes (beta), tuned on the tuning fold for mean recall@10 over all steps (`_sw`: over switch "
+          "steps). `boost_area` takes the best positive beta, so its bonus is always on; `boost_cross` and the "
+          "random bonuses reuse it for the same retriever, so that only which premises get the bonus changes. "
+          "The last column is the best beta for the cross-area bonus tuned on its own:", "",
+          "| retriever | boost_area | boost_area_sw | boost_next3 | boost_cross (own tuning) |",
+          "|---|---|---|---|---|"]
+    for r in REFRAME_RETRIEVERS:
+        L.append(f"| {RETRIEVER_NAMES[r]} | {tuned[r + ':boost_area']} | {tuned[r + ':boost_area_sw']} | "
+                 f"{tuned[r + ':boost_next3']} | {tuned[r + ':boost_cross_tuned']} |")
+    L += ["", "For the other bonuses, a beta of 0 means no bonus helped on the tuning fold, so the condition equals "
+          "`none`.", "",
+          "## Data", "",
+          f"* Corpus: {cov['corpus_premises']:,} premises (LeanDojo Benchmark 4 Mathlib theorems, name and statement).",
+          f"* Evaluation: {ev['steps']:,} steps in {ev['proofs']:,} proofs with {ev['targets']:,} cited premises "
+          f"(folds 1 to 4 of 5; fold 0 tunes gamma and beta). {ev['stay']:,} stay steps, {ev['switch']:,} switch "
+          "steps; steps whose next step has no consensus area count in the other groups only.",
+          f"* Proof split: {sub['proof_transition']['steps']:,} steps in {sub['proof_transition']['proofs']:,} "
+          f"proofs with a transition, {sub['proof_no_transition']['steps']:,} steps in "
+          f"{sub['proof_no_transition']['proofs']:,} proofs without one (judged steps: {ev['judged_steps']:,} in "
+          f"{ev['judged_proofs']:,} proofs).", ""]
+    for r in REFRAME_RETRIEVERS:
+        L += [f"## {RETRIEVER_NAMES[r]}", "", "All evaluation steps; second line of each cell: paired change against "
+              "no filter (percentage points for recall, raw units for MRR).", "",
+              "| condition | recall@10 | recall@50 | recall@100 | MRR |", "|---|---|---|---|---|"]
+        for c in REFRAME_CONDITIONS:
+            cells = []
+            for metric in ("10", "50", "100", "mrr"):
+                x = _cell(lv[r][c]["all"][metric], metric)
+                if c != "none":
+                    x += "<br>" + _cell(mn[r][c]["all"][metric], metric, True)
+                cells.append(x)
+            L.append(f"| `{c}` | " + " | ".join(cells) + " |")
+        L += ["", "Change in recall@10 against no filter by group (points):", "",
+              "| condition | stay | switch | switch minus stay | proofs with a transition | proofs without one "
+              "| with minus without |", "|---|---|---|---|---|---|---|"]
+        for c in REFRAME_CONDITIONS[1:]:
+            d = mn[r][c]
+            L.append(f"| `{c}` | {_pp(d['stay']['10'])} | {_pp(d['switch']['10'])} | "
+                     f"{_pp(ct[r][c]['switch_minus_stay']['10'])} | {_pp(d['proof_transition']['10'])} | "
+                     f"{_pp(d['proof_no_transition']['10'])} | "
+                     f"{_pp(ct[r][c]['transition_minus_no_transition']['10'])} |")
+        L += ["", "Change in MRR against no filter by group:", "",
+              "| condition | stay | switch | proofs with a transition | proofs without one |", "|---|---|---|---|---|"]
+        for c in REFRAME_CONDITIONS[1:]:
+            d = mn[r][c]
+            L.append(f"| `{c}` | {_mrr(d['stay']['mrr'], True)} | {_mrr(d['switch']['mrr'], True)} | "
+                     f"{_mrr(d['proof_transition']['mrr'], True)} | {_mrr(d['proof_no_transition']['mrr'], True)} |")
+        L += ["", "Paired comparisons (all steps; recall in points, MRR in raw units):", "",
+              "| comparison | recall@10 | recall@100 | MRR | recall@10, switch steps |", "|---|---|---|---|---|"]
+        for c, against in REFRAME_PAIRS:
+            d = pr[r][f"{c}_minus_{against}"]
+            L.append(f"| `{c}` minus `{against}` | {_pp(d['all']['10'])} | {_pp(d['all']['100'])} | "
+                     f"{_mrr(d['all']['mrr'], True)} | {_pp(d['switch']['10'])} |")
+        L.append("")
+    L += [f"## Bonus size ({RETRIEVER_NAMES[SWEEP_RETRIEVER]}, evaluation folds)", "",
+          "Change in recall@10 against no filter (points) as beta grows; the same bonus given to the step's own "
+          "area, to other areas, and to a random area. This sweep is descriptive: beta is chosen on the tuning "
+          "fold above, not here.", "",
+          "| beta | steps | step's area | other areas | random (proof) | random (all) |", "|---|---|---|---|---|---|"]
+    sw = {(x["condition"], x["beta"], x["steps"]): x for x in s["results"]["sweep"]}
+    for b in st["sweep_betas"]:
+        for subn in ("all", "stay", "switch"):
+            L.append(f"| {b:g} | {subn} | " + " | ".join(_pp(sw[(c, b, subn)]) for c in SWEEP_CONDITIONS) + " |")
+    L += ["", "## Caveats", "",
+          "* LSA is a linear, count-based model fitted on the premise corpus alone; a neural retriever trained "
+          "on proof data could use area information differently, and this run says nothing about one.",
+          "* The fused retriever ranks by rank positions only, so the hard filter restricts the fused order rather "
+          "than fusing two filtered rankings.",
+          "* The random conditions average a few draws per step; the intervals resample proofs, not draws.",
+          "* Steps, targets, the whitelist and the area of a premise are those of the earlier check, with its "
+          "caveats (targets from tactic text only, folder areas, no accessibility restriction).", "",
+          "## Command", "",
+          "From the repository root, with the inputs of the earlier check (LeanDojo tables in `data/leandojo/`, the "
+          "judge sample in `data/pilot3/`, the premise labels of `markov-lean premise-labels`):", "", "```",
+          "PYTHONPATH=src python -m markov_lean.retrieval_check --reframe \\",
+          "    --premise results/premise-switches/all_proofs/labels.parquet \\",
+          "    --labels data/pilot3/judge_labels.parquet --steps data/pilot3/sample_steps.parquet \\",
+          "    --corpus data/leandojo/leandojo_train.parquet data/leandojo/leandojo_val.parquet "
+          "data/leandojo/leandojo_test.parquet \\",
+          "    --out results/reframe/retrieval --cache /tmp/work/retrieval_cache", "```", "",
+          *(["This checkout holds none of those four inputs, so the run behind these numbers read the same files "
+             "from a copy outside the repository; `summary.json` records the exact command and paths.", ""]
+            if str(s.get("inputs", {}).get("labels", "")).startswith("/") else []),
+          f"Runtime: {s['seconds'] / 60:.0f} minutes on {__import__('os').cpu_count()} CPU cores with the cache of "
+          "the earlier check in place (add about 15 minutes to build it). No API call, no download. Tests: "
+          "`PYTHONPATH=src python -m pytest -q tests/test_retrieval_check.py tests/test_retrieval_conditions.py`.", ""]
+    return "\n".join(L)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--premise", default="results/premise-switches/all_proofs/labels.parquet")
@@ -1181,16 +1988,28 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--steps", default="data/pilot3/sample_steps.parquet")
     ap.add_argument("--corpus", nargs="+", default=[f"data/leandojo/leandojo_{s}.parquet"
                                                      for s in ("train", "val", "test")])
-    ap.add_argument("--out", default="results/robustness/retrieval_check")
+    ap.add_argument("--out", default=None,
+                    help="default results/robustness/retrieval_check, or results/reframe/retrieval with --reframe")
+    ap.add_argument("--reframe", action="store_true",
+                    help="the extended run: LSA and fused retrievers, fallback, cross-area and random-area "
+                         "conditions, recall@10/50/100 and MRR")
+    ap.add_argument("--draws", type=int, default=N_DRAWS, help="random-area draws per step (--reframe)")
+    ap.add_argument("--workers", type=int, default=4, help="worker processes (--reframe)")
     ap.add_argument("--cache", default="/tmp/work/retrieval_cache")
     ap.add_argument("--n-boot", type=int, default=2000)
     ap.add_argument("--batch", type=int, default=128)
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args(argv)
     cmd = "python -m markov_lean.retrieval_check " + " ".join(argv if argv is not None else __import__("sys").argv[1:])
-    s = run(a.premise, a.labels, a.steps, a.corpus, a.out, a.cache, n_boot=a.n_boot, seed=a.seed, batch=a.batch,
-            command=cmd)
-    print(json.dumps({"out": a.out, "seconds": s["seconds"]}))
+    if a.reframe:
+        s = run_reframe(a.premise, a.labels, a.steps, a.corpus, a.out or "results/reframe/retrieval", a.cache,
+                        n_boot=a.n_boot, seed=a.seed, batch=a.batch, draws=a.draws, workers=a.workers,
+                        command=cmd)
+    else:
+        s = run(a.premise, a.labels, a.steps, a.corpus, a.out or "results/robustness/retrieval_check", a.cache,
+                n_boot=a.n_boot, seed=a.seed, batch=a.batch, command=cmd)
+    print(json.dumps({"out": a.out or ("results/reframe/retrieval" if a.reframe else
+                                         "results/robustness/retrieval_check"), "seconds": s["seconds"]}))
     return 0
 
 
