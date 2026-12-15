@@ -18,40 +18,18 @@ never return, an upper count since late switches have little room to return.
 % DRAFT: one effect-size headline from the primary estimand; matched and calibrated values no longer mixed.
 % DRAFT (Dec 14): order answer from the names-hidden one-goal run (resOGB macros); simulation sentence cut.
 % DRAFT (Dec 14 r14): order paragraph shortened for space; order stated as not established beyond whole-proof labels.
-Is the movement ordered? Whole-proof labels are ($\rho_{\mathrm{wp}} = \resCoherenceWP$), but labels made one goal at a
-time, with the theorem's name and statement hidden, show no order beyond goal content, and we cannot yet tell whether
-whole-proof context makes this order or one-goal labels lose it to their own noise (Table~\ref{tab:three-ratios}).
-Judges about 90\% accurate on statements can thus still create order that a statistic over neighbouring labels reads
-as structure.
+% DRAFT (Dec 14 r16): order answer shortened for space.
+Is the movement ordered? Whole-proof labels are, but one-goal labels with names hidden show no order beyond goal
+content, and we cannot yet tell whether whole-proof context makes this order or one-goal labels lose it to their
+noise (Table~\ref{tab:three-ratios}).
 
 % DRAFT: like-for-like next-area numbers.
 % DRAFT (Dec 14 r13): ML results called null or negative; 87% named an upper bound.
 % DRAFT (Dec 14 r14): 'null or negative' replaced by the detectable size and the setup limits.
-For machine learning we find no detectable gain at our budget.
-% DRAFT (Dec 14 r15): upper bounds the existing paired intervals allow (Apps. search, retrieval); no new runs.
-% DRAFT (Dec 14 r15): upper bounds shortened for space.
-Paired 95\% intervals reach at most 2.0 points of miniF2F solve rate, 0.1 on the research lemmas and 0.5 of
-recall@10 for a soft area bonus. % DRAFT (Dec 14 r14): next-area figures left to Section 4.4 for space.
-The next area beats
-an area chain only with judge labels of past steps, which look ahead. % DRAFT (Dec 14 r14): shortened for space.
-A hard area filter costs retrieval recall, because cited lemmas span several areas, and soft bonuses help little.
-% DRAFT: move-bonus sentence cut for space (Section 4.4).
-% DRAFT: miniF2F count given with the problems that elaborate.
-% DRAFT: Haiku research-lemma search added to this sentence.
-Area priors on tactics in best-first search changed at most 2 of 244
-% DRAFT (clarity pass): 'elaborate' is Lean jargon.
-% DRAFT (Dec 14): the count of compiling statements cut for space (Appendix search keeps it).
-% DRAFT (Dec 14 r15): the prover named (App. search).
-miniF2F problems, where this design detects changes of about 6 points or more with a 4-bit DeepSeek-Prover-V1.5-RL
-and one seed, and
-% DRAFT (Dec 14): 'case-study lemmas' for 'research-project lemmas'.
-% DRAFT (Dec 14 r13): proposer named in the appendix only, for space.
-% DRAFT (Dec 14 r14): the searched projects named (RH in, PFR out).
-% DRAFT (Dec 14 r15): the RH project introduced where it first appears, without reading as a proof of the open problem.
-\resHSOnlyLm{} of \resHSGoals{} lemmas from five case studies and a large Lean development built around the Riemann
-hypothesis (Appendix~\ref{sec:search}). The retriever is
-BM25 alone, its corpus holds only traced Mathlib theorems (22.1\% of cited names), and cited lemmas miss those
-that \texttt{simp}, Lean's simplifier, uses without naming them.
+% DRAFT (Dec 14 r16): prover paragraph cut to one sentence; the search results and upper bounds moved to Section 4.4.
+For provers our tests give a bounded null (Section~\ref{sec:premises}): the next area beats an area chain only with
+judge labels of past steps, which look ahead, and a hard area filter costs retrieval recall because cited lemmas span
+several areas.
 
 % DRAFT: research-formalization summary cut for space (Section 4.5 states it).
 
@@ -83,6 +61,11 @@ seen Mathlib and the benchmarks in training.
 % DRAFT (Dec 14 r14): shortened for space.
 % DRAFT (Dec 14 r14): shortened for space.
 MSC classes mix the subject with Mathlib's idiom: analysis written through filters can read as topology.
+% DRAFT (Dec 14 r16): two limitations added: the middle cut of long goal states (App. repro; dropping them gives
+% 0.893, App. coherence-robustness) and the bias of the classifier adjustment from the classifier's own label noise.
+Goal states over 1{,}500 characters are cut in the middle, which can pair one goal's hypotheses with another's target,
+and the classifier's own label errors pull its ratio toward 1 (Proposition~\ref{prop:noise}), so the adjustment can
+under-correct.
 % DRAFT (Dec 14 r13): gold-set clause cut for space (the Introduction states it).
 % DRAFT (clarity pass): 'labelled the statement' said what the expert did.
 % DRAFT (Dec 14): permutation-test sentence cut (Section 3.3 states it).

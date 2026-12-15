@@ -10,9 +10,11 @@ consensus-labelled steps: 83{,}269 moves between consecutive labelled steps, of 
 switches. A switch away from area $a$ is a \emph{detour} when the proof later returns to $a$ and a \emph{lasting
 move} when it never does; an \emph{immediate return} is a detour that comes back at the next labelled step.
 % DRAFT (Dec 14 r14): one definition (the dominant area of Section 4.3); the narrower uses of "home" here point to it.
-A proof's \emph{dominant area} is the area most of its labelled steps have (Section~\ref{sec:home}). Here
-\emph{home area} means something narrower: the area of the proof's first labelled step in the descriptive tables and
-the goal-text model, and a hidden state in the model of Section~\ref{app:home-model}. Intervals are 95\% bootstrap intervals over proofs; ``shuffle'' puts each
+% DRAFT (Dec 14 r16): "home area" kept for the hidden state of the home-and-excursion model only; first area named.
+A proof's \emph{dominant area} is the area most of its labelled steps have (Section~\ref{sec:home}), and its
+\emph{first area} is the area of its first labelled step, used in the descriptive tables and the goal-text model.
+As everywhere in the paper, \emph{home area} means only the hidden state of the model of
+Section~\ref{app:home-model}. Intervals are 95\% bootstrap intervals over proofs; ``shuffle'' puts each
 proof's own areas in random order.
 
 \paragraph{Detours, dwell and return.}
@@ -84,7 +86,8 @@ Mathlib file, so no file is in both the training and the test fold. Log loss is 
 probability given to the area that came next. Destination accuracy, for switches only, ranks the true destination
 among the areas other than the current one. The switch AUROC is the chance that a random switching move gets a higher
 switch probability than a random staying move. The goal-text model is a logistic regression on term frequency times
-inverse document frequency (TF-IDF) features of the goal's identifiers, with the current and home areas as further
+% DRAFT (Dec 14 r16): "home" replaced by first area.
+inverse document frequency (TF-IDF) features of the goal's identifiers, with the current and first areas as further
 features. 59.6\% of switch destinations are areas the proof has already visited.
 
 \begin{table}[h]
@@ -102,9 +105,10 @@ features. 59.6\% of switch destinations are areas the proof has already visited.
     Most common area & 2.878 & -- & 0.148 & 0.372 & 0.321 \\
     First-order chain & 0.575 & 0.671 & 0.307 & 0.607 & 0.594 \\
     Second-order chain & 0.526 & 0.742 & 0.454 & 0.686 & 0.590 \\
-    First-order chain, return-home boost & 0.533 & 0.760 & 0.500 & 0.732 & 0.588 \\
+% DRAFT (Dec 14 r16): "home area" kept for the hidden state of the home-and-excursion model only; first area named.
+    First-order chain, return-to-first-area boost & 0.533 & 0.760 & 0.500 & 0.732 & 0.588 \\
     Home-and-excursion model (M2) & 0.459 & 0.778 & 0.552 & 0.793 & -- \\
-    Goal text, current and home area & -- & 0.770$^{*}$ & 0.597 & 0.838 & 0.754 \\
+    Goal text, current and first area & -- & 0.770$^{*}$ & 0.597 & 0.838 & 0.754 \\
     \bottomrule
   \end{tabular}\\[2pt]
   % DRAFT: footnote says the folds differ.

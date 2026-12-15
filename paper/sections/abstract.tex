@@ -6,10 +6,13 @@ Lean is a proof assistant in which a proof is a sequence of tactics, commands
 that each turn the current goal, the proposition still to be proved, into
 new goals.
 % DRAFT (Dec 14): question and judges in one sentence.
+% DRAFT (Dec 14 r16): abstract cut to 5 sentences: gold accuracy moved into this sentence, the order conclusion merged
+% into the ratio sentence; no number dropped.
 We ask whether a proof moves between areas of mathematics, taking a goal's area to be its top-level class in the
 Mathematics Subject Classification (MSC 2020), and label the steps of \resNumProofs{} proofs from Mathlib, Lean's
 mathematics library, with two large language model (LLM) judges, models that name each goal's area after
-reading the whole proof.
+reading the whole proof and label about 90\% of benchmark statements correctly (\resGoldAccHaiku\% and
+\resGoldAccSonnet\%).
 % DRAFT (Dec 14 r14): full range over label rules (confidence rows included); 'floor' and 'same sample' dropped.
 % DRAFT (Dec 14 r15): 'of them' made explicit (proofs) with its chance level (App. rechecks, part 2).
 Where both judges agree, the labels change area at least once in \resSwitchJudgeHas\% [\resSwitchJudgeHasLo,
@@ -17,20 +20,18 @@ Where both judges agree, the labels change area at least once in \resSwitchJudge
 from 1.8\% when both judges must be confident to 60\% for one judge alone, and a labeller without a language model
 agrees with a judge switch in 7\% to 10\% of proofs, against 6\% to 8\% by chance.
 % DRAFT (Dec 14 r13): the one-goal judge named as another model family; its sample stated as sampled proofs.
-% DRAFT (Dec 14 r15): '1 means no order' replaced by the calibrated no-order range under measured label errors
-% (Table 1 rows), which is the reference; the range moved here from the next sentence.
+% DRAFT (Dec 14 r16): no-order range given as the 2.5% to 97.5% quantiles (results/error_persistence/REPORT.md,
+% Part 3), was the means 0.76 to 1.00; 'measured rates' now 'measured or bounded rates' (the off-by-one shift rate
+% is bounded, not measured); the order conclusion joined to this sentence.
 A within-proof matched ratio, which compares adjacent steps with equally similar steps further apart in the same
-proof, is \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi] for the judges' labels, inside the range of 0.76
-to 1.00 that label errors at measured rates give with no order, and a
+proof, is \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi] for the judges' labels, inside the range of 0.745
+to 1.011 (2.5\% to 97.5\% quantiles) that label errors at measured or bounded rates give with no order, and a
 judge of another model family gives \resOGBRhoAllBatched{} [\resOGBRhoAllBatchedLo, \resOGBRhoAllBatchedHi] when it
 reads \resOGBProofsUsed{} sampled proofs whole but \resOGBRhoAllOneGoalBare{} [\resOGBRhoAllOneGoalBareLo,
-\resOGBRhoAllOneGoalBareHi] when it labels them one goal at a time, with the theorem's name and statement hidden.
-% DRAFT (Dec 14 r14): order stated as not established beyond whole-proof labels, with the no-order error range.
-% DRAFT (Dec 14 r15): the error range now stands in the sentence above.
-Order in the labels is therefore not established beyond whole-proof labels: the comparison cannot yet separate
-whole-proof context from the noise of one-goal labels, though the judges label about 90\% of benchmark statements
-correctly (\resGoldAccHaiku\% and \resGoldAccSonnet\%).
-% DRAFT (Dec 14 r14): prover results stated as no detectable gain at this budget.
-For provers the area signal gives no detectable gain at our budget: a tool that predicts the next area from its own labels of past steps
+\resOGBRhoAllOneGoalBareHi] when it labels them one goal at a time, with the theorem's name and statement hidden, a
+comparison that cannot yet separate whole-proof context from the noise of one-goal labels, so order is not
+established beyond whole-proof labels.
+% DRAFT (Dec 14 r16): prover results stated as a bounded null.
+For provers our small tests give a bounded null: a tool that predicts the next area from its own labels of past steps
 ranks the destination of a switch among its top three for 50\% of switches, and filtering the retrieval
 of lemmas to the step's area loses 4.6 points of recall@10, the share of cited lemmas ranked in the top ten.

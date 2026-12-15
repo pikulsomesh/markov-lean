@@ -633,7 +633,8 @@ def rows_csv(S: dict) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
 # --------------------------------------------------------------------------- figure
 
 
-FIG_MODELS = [("goal text", "goal text"), ("first-order chain", "chain"), ("proof home", "proof home"),
+# proof home is shown as "proof mix": "home area" names only the hidden state of the home-and-excursion model.
+FIG_MODELS = [("goal text", "goal text"), ("first-order chain", "chain"), ("proof home", "proof mix"),
               ("goal tree", "goal tree"), ("goal tree + goal text", "tree + text"),
               ("chain + goal text", "chain + text")]
 

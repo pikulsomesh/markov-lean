@@ -28,8 +28,10 @@ the code both judges give it, is its area; steps where they disagree are left
 unlabelled. Dropping them is not neutral: a disagreement lies between two agreed steps at 34.3\% of switches and
 % DRAFT (Dec 14 r14): stated as a change, since that comparison's consensus value (0.895) uses other matching features.
 % DRAFT (Dec 14 r15): base of the change stated (0.895 with that appendix's matching features, not the headline 0.897).
+% DRAFT (Dec 14 r16): population of the 0.895 stated here (similarity cells from the steps either judge labelled).
 8.7\% of stays, and counting positions over all labelled steps lowers $\rho_{\mathrm{wp}}$ (below) from 0.895 to
-0.810 with that comparison's matching features (Appendix~\ref{app:two-judge-model}). We report Cohen's $\kappa$, the agreement between the judges
+0.810 with similarity cells from the 125{,}470 steps either judge labelled (the headline 0.897 uses all 128{,}559;
+Appendix~\ref{app:two-judge-model}). We report Cohen's $\kappa$, the agreement between the judges
 corrected for chance (0 is chance, 1 is perfect), and each judge's accuracy
 on a gold set of \resGoldProblems{} problems from the miniF2F benchmark of competition problems and the PutnamBench
 and ProofNet benchmarks of competition and textbook problems
@@ -37,7 +39,10 @@ and ProofNet benchmarks of competition and textbook problems
 Each problem's code follows from the benchmark's own metadata, and the judge
 % DRAFT (Dec 14 r15): the strict set defined once; the judge sample named (App. third-judge).
 sees it as a one-step proof. The \emph{strict set} is the \resGoldStrict{} problems whose metadata names exactly
-one class; it holds no problem from classes 13, 18, 28 or 46, which hold most Mathlib steps. No gold label exists for a single step inside a library
+% DRAFT (Dec 14 r16): 'most Mathlib steps' corrected: these four classes hold 33.7% of consensus steps
+% (data/repro/pilot_judge_labels.parquet, 91,050 steps of the 7,781 headline proofs).
+one class; it holds no problem from classes 13, 18, 28 or 46, which hold about a third of Mathlib's consensus
+steps. No gold label exists for a single step inside a library
 proof, so the gold set checks statements, not steps. Judges from other model
 families label the same proofs; we use a judge's labels only if its
 % DRAFT (Dec 14 r13): the gold set the selection rule uses is named.

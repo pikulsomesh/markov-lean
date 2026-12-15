@@ -30,7 +30,8 @@ its label are not. No model reads a Claude label. We compare six models, all fit
 (1) \emph{goal text}, the area tagger of the tool (a multinomial logistic regression on term frequency--inverse
 document frequency, TF-IDF, features of the identifiers in a goal) trained on one-goal labels and applied to
 the goal of step $t$; (2) a \emph{first-order chain}, the probability of the area of step $t$ given the
-one-goal area of step $t-1$; (3) \emph{proof home}, the counts of the proof's past one-goal areas shrunk to the
+% DRAFT (Dec 14 r16): model "proof home" renamed proof mix ("home area" is only the home-and-excursion state).
+one-goal area of step $t-1$; (3) \emph{proof mix}, the counts of the proof's past one-goal areas shrunk to the
 training frequencies, so its top area is the most frequent past area; (4) a \emph{goal-tree} chain, the same
 transition model given the area of step $t$'s parent in the goal tree (its nearest labelled ancestor; a step
 with no linked parent falls back to step $t-1$); (5) goal tree with goal text and (6) chain with goal text,
@@ -39,7 +40,8 @@ isolates the tree. 91.6\% of targets have a linked parent; for 18.7\% of targets
 that parent is not the previous labelled step, and only there do models (2) and (4) read different areas.
 
 \paragraph{Splits and measures.} \emph{By file}: Mathlib files are hashed into five folds as above; fold~0
-tunes the mixture weights and the home shrinkage, and each of folds 1 to 4 is scored by models fitted on the
+% DRAFT (Dec 14 r16): shrinkage named for the proof-mix model.
+tunes the mixture weights and the proof-mix shrinkage, and each of folds 1 to 4 is scored by models fitted on the
 other four. \emph{By folder}: each top-level Mathlib folder is predicted by models fitted on proofs from all
 other folders (folders with fewer than 20 sampled proofs are held out together), with weights tuned on the
 proofs of file fold~0, which are never scored. Both splits score the same 12{,}040 targets in 808 proofs, of
@@ -53,19 +55,23 @@ models are paired on the same resamples.
 \paragraph{Results.} Table~\ref{tab:next-area-heldout} and Figure~\ref{fig:next-area-heldout} give the
 results. Held out by file, goal text alone reaches top-1 accuracy 0.744 [0.720, 0.770], the first-order chain
 % DRAFT (Dec 14 r14): by-file intervals of proof home and goal tree corrected to REPORT.md.
-0.835 [0.817, 0.853], proof home 0.854 [0.838, 0.871] and the goal tree 0.854 [0.838, 0.871]. The goal tree
+% DRAFT (Dec 14 r16): model "proof home" renamed proof mix ("home area" is only the home-and-excursion state).
+0.835 [0.817, 0.853], proof mix 0.854 [0.838, 0.871] and the goal tree 0.854 [0.838, 0.871]. The goal tree
 is above the chain by 0.019 [0.014, 0.025] in top-1 over all targets, by 0.089 [0.073, 0.107] on branch steps
 and by 0.151 [0.134, 0.169] on switch steps, where the chain almost always predicts no change (top-1 0.020
 [0.011, 0.030]). With goal text added to both, the tree is above the chain by 0.015 [0.011, 0.020] (branch
 steps 0.065 [0.050, 0.082]). Held out by folder, goal text drops to 0.644 [0.616, 0.675] while the sequence
 models barely move, and the tree is above the chain by 0.017 [0.013, 0.020] alone and by 0.021 [0.016, 0.026]
 % DRAFT (Dec 14 r14): by-file difference interval corrected to REPORT.md.
-with goal text. The tree does not beat proof home: their difference is 0.000 [$-0.011$, 0.011] by file, and
-proof home is the more accurate of the two on switch steps (0.335 [0.316, 0.352] against 0.171 [0.157,
+% DRAFT (Dec 14 r16): model "proof home" renamed proof mix ("home area" is only the home-and-excursion state).
+with goal text. The tree does not beat proof mix: their difference is 0.000 [$-0.011$, 0.011] by file, and
+% DRAFT (Dec 14 r16): model "proof home" renamed proof mix ("home area" is only the home-and-excursion state).
+proof mix is the more accurate of the two on switch steps (0.335 [0.316, 0.352] against 0.171 [0.157,
 0.187]). Adding goal text to the tree raises accuracy on switch steps (0.222 [0.204, 0.241]) but not over all
 targets (0.851 [0.834, 0.868]), because the weights were tuned for log loss on fold~0. Macro-F1 ranks the
 models in the same order as top-1 but with wide, skewed intervals, since most areas occur in few proofs (goal
-tree 0.544 [0.497, 0.561], chain 0.510 [0.465, 0.527], goal text 0.225 [0.188, 0.244], proof home 0.668
+% DRAFT (Dec 14 r16): model "proof home" renamed proof mix ("home area" is only the home-and-excursion state).
+tree 0.544 [0.497, 0.561], chain 0.510 [0.465, 0.527], goal text 0.225 [0.188, 0.244], proof mix 0.668
 [0.520, 0.674]). Calibration is close for every model held out by file (ECE from 0.007 for home and excursion to 0.055
 for goal tree with goal text); held out by folder, the chain and the tree become overconfident (ECE 0.104 and
 0.097).
@@ -106,7 +112,8 @@ $t$, which used the tactic of step $t$; a tool that reads only goals cannot see 
     Most frequent area & 0.342 [0.306, 0.380] & 0.730 [0.702, 0.758] & 0.165 [0.141, 0.189] & 0.034 [0.022, 0.047] & 0.421 [0.385, 0.458] & 0.043 [0.025, 0.063] \\
     Goal text & 0.744 [0.720, 0.770] & 0.884 [0.866, 0.902] & 0.329 [0.309, 0.349] & 0.644 [0.616, 0.675] & 0.835 [0.813, 0.855] & 0.289 [0.263, 0.312] \\
     First-order chain & 0.835 [0.817, 0.853] & 0.913 [0.900, 0.925] & 0.020 [0.011, 0.030] & 0.835 [0.817, 0.853] & 0.894 [0.881, 0.908] & 0.009 [0.005, 0.013] \\
-    Proof home & 0.854 [0.837, 0.871] & 0.945 [0.939, 0.952] & 0.335 [0.316, 0.352] & 0.854 [0.837, 0.871] & 0.943 [0.936, 0.950] & 0.333 [0.314, 0.350] \\
+% DRAFT (Dec 14 r16): model "proof home" renamed proof mix ("home area" is only the home-and-excursion state).
+    Proof mix & 0.854 [0.837, 0.871] & 0.945 [0.939, 0.952] & 0.335 [0.316, 0.352] & 0.854 [0.837, 0.871] & 0.943 [0.936, 0.950] & 0.333 [0.314, 0.350] \\
     Home and excursion & 0.860 [0.845, 0.874] & 0.941 [0.934, 0.948] & 0.217 [0.197, 0.236] & 0.858 [0.843, 0.872] & 0.934 [0.925, 0.941] & 0.201 [0.181, 0.219] \\
     Goal tree & 0.854 [0.837, 0.871] & 0.917 [0.905, 0.930] & 0.171 [0.156, 0.188] & 0.852 [0.834, 0.869] & 0.907 [0.894, 0.920] & 0.170 [0.155, 0.186] \\
     Goal tree + goal text & 0.851 [0.834, 0.868] & 0.929 [0.918, 0.941] & 0.222 [0.204, 0.241] & 0.826 [0.805, 0.845] & 0.918 [0.904, 0.931] & 0.220 [0.201, 0.239] \\

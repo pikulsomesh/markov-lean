@@ -548,7 +548,8 @@ def figure(res: dict, figures: Path, partial: str | None) -> list[Path]:
 
     from . import style
 
-    titles = {"folder": "Mathlib folder", "home_area": "Home area (MSC 2020)", "position": "Place in the proof"}
+    # the proof's most frequent consensus code: the paper calls it the dominant area
+    titles = {"folder": "Mathlib folder", "home_area": "Dominant area (MSC 2020)", "position": "Place in the proof"}
     with style.context():
         fig, axes = plt.subplots(2, 3, figsize=(style.TEXT_WIDTH, 4.8))
         h = res["headline"]
