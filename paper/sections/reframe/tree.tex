@@ -28,17 +28,16 @@ same similarity bin keeps the goals, the tree and the proof's area counts. This 
 permutation), and its tree-edge ratio averages 0.746 (middle 95\% of 200 permutations [0.734, 0.758]); the observed
 0.680 is below every permutation (observed over null 0.911 [0.894, 0.930]; Figure~\ref{fig:tree}B).
 
-% DRAFT (Dec 15): results/reframe/tree_edges_contexts (markov_lean.tree_edges_contexts): Haiku's own labels on its
-% 2,114 one-goal proofs, same trees, pairs and classifier in every run.
+% DRAFT (Dec 15): results/reframe/tree_edges_contexts_de (markov_lean.tree_edges_contexts --set de): Haiku's own
+% labels on the 2,000 proofs with all five contexts, same trees, pairs and classifier in every run;
+% results/reframe/tree_edges_contexts is the same analysis for A to C on all 2,114 one-goal proofs.
 \paragraph{Does the tree result need whole-proof context?} It does. We repeat the analysis with Haiku's own labels on
-the 2{,}114 proofs it labelled in three contexts (same trees, reference pairs and classifier;
-Figure~\ref{fig:progression}C, lower rows). Reading whole proofs, Haiku's tree edges give 0.682 [0.651, 0.715]
-(calibrated 0.749 [0.683, 0.816]), as the consensus does. Labelling one goal at a time, the same judge gives 0.918
-[0.869, 0.970] with the statement shown (calibrated 0.943 [0.837, 1.048]) and 0.964 [0.911, 1.026] with it hidden
-(calibrated 0.961 [0.856, 1.063]); against the goal-preserving null, the whole-proof labels sit at 0.915 [0.893,
-0.936] and the hidden-statement labels at 1.003 [0.977, 1.028]. The tree result therefore describes how a judge that
-reads the whole proof labels it: it carries a goal's area to the goals that goal produces. Context D, which shows a judge
-only the previous, current and next goal, tests whether this much local context is enough.
+the 2{,}000 proofs it labelled in all five contexts (same trees, reference pairs and classifier;
+Figure~\ref{fig:progression}C, lower rows). Whole-proof labels give tree edges a calibrated ratio of 0.728 [0.660,
+0.803], as the consensus does; one-goal labels give 0.939 [0.831, 1.051] with the statement and 0.973 [0.869,
+1.098] without (0.749, 0.943 and 0.961 on all 2{,}114 proofs). Neighbouring goals (D) give 0.928 [0.833, 1.040]
+and cited lemma names (E) 0.950 [0.849, 1.055]. A judge that reads the whole proof carries a goal's area to the
+goals it produces; the nearest goals alone restore only a small part of this.
 
 \begin{figure*}[t]
   \centering

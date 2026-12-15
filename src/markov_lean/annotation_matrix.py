@@ -70,15 +70,14 @@ REPRO = Path("data/repro")
 DEFAULT_OUT = "results/reframe/annotation_matrix"
 PARTS = ("matrix", "families", "projects", "classifier")
 CONTEXTS = {"A": "whole proof", "As": "whole proof, steps shuffled", "B": "one goal, statement shown",
-            "C": "one goal, names hidden"}
+            "C": "one goal, names hidden", "D": "goal with the previous and next goal, names hidden",
+            "E": "one goal with the names of the lemmas its tactic cites, names hidden"}
 MIN_SHARED_STEPS = 30          # a pair of label sets with fewer shared steps is left out of the matrix
 MIN_SHARED_PROOFS = 20         # ... and its sequence comparison needs this many shared proofs
 ECE_BINS = 15
 FOLDER_MIN_SHARE = 0.03        # folders with fewer consensus steps are held out together
 # label sets looked for and not registered (say so in the report; add them with ``register`` or ``--add``)
 NOT_REGISTERED = {
-    "Claude (Haiku, Sonnet) in contexts B and C": "no step labels in this checkout; the claude-one-goal-results "
-                                                  "branch holds only a cost estimate and run state",
     "Nemotron step labels (any context)": "not in this checkout (Nemotron appears only in the gold-set judges)",
     "GLM and Step reading-order control (data/repro/context_control)": "12 to 22 proofs per labelling, too few "
                                                                        "for the matrix",
@@ -211,6 +210,13 @@ def default_registry() -> None:
         register(LabelSet("haiku/A-nobk", "Haiku no bookkeeping", "A", "cog",
                           _file_judge(cog, f"{HAIKU}#no_bookkeeping"), cog, gold_judge=HAIKU,
                           note="whole proof, without the instruction to give bookkeeping goals the surrounding area"))
+    ctxf = "claude_contexts/labels.parquet"
+    if (REPRO / ctxf).exists() and (REPRO / cog).exists():
+        # Claude contexts run (Dec 15): Haiku on 2,000 of the 2,114 proofs, names hidden; same universe as cog.
+        register(LabelSet("haiku/D", "Haiku", "D", "cog", _file_judge(ctxf, f"{HAIKU}#neighbours_bare"), ctxf,
+                          gold_judge=HAIKU, note="previous, current and next goal, names hidden"))
+        register(LabelSet("haiku/E", "Haiku", "E", "cog", _file_judge(ctxf, f"{HAIKU}#premises_bare"), ctxf,
+                          gold_judge=HAIKU, note="one goal and the names of the lemmas its tactic cites, names hidden"))
     register(LabelSet("expert/B", "Expert", "B", "expert",
                       lambda P: expert_rows(P["expert_labels"]), "results/calibration/expert/labels.csv",
                       sequence=False, note="sampled pairs of steps, not whole sequences"))

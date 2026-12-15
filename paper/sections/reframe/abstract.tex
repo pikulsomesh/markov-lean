@@ -3,7 +3,8 @@
 % results/reframe/annotation_matrix (consensus raw 0.71, rho_wp 0.90) and the classifier-adjusted macro; one-goal
 % contrasts from results/reframe/annotation_matrix/pairs.csv (Haiku and StepFun, same proofs); tree edges from
 % results/reframe/tree_edges/edge_types.csv (A+B calibrated 0.745); one-goal tree edges results/reframe/tree_edges_contexts
-% (Haiku calibrated 0.749 whole, 0.943 statement shown, 0.961 hidden); retrieval
+% (Haiku calibrated 0.749 whole, 0.943 statement shown, 0.961 hidden; tree_edges_contexts_de on 2,000 proofs:
+% 0.728, 0.939, 0.973, D 0.928, E 0.950); retrieval
 % results/reframe/retrieval; prover bound results/robustness/prover_bounds.
 A Lean proof is a tree of goals, and each goal can be about a different area of mathematics. On
 \resNumProofs{} proofs from Mathlib, Lean's mathematics library, we measure three things separately: diversity
@@ -14,5 +15,6 @@ apparent order is removed: the switch ratio goes from 0.71 against a shuffle to 
 similarity, and to about 1 when the same judges label one goal at a time (Claude Haiku 5.5: 0.85 whole against
 0.99 to 1.02 one goal, on the same 2{,}114 proofs; StepFun's Step 5 preview shows the same gap). In whole-proof
 labels the remaining runs sit on the edges from a goal to the goals it produces (calibrated ratio 0.75), whatever
-order the tree is printed in, but they too vanish when Haiku labels one goal at a time (0.94 to 0.96), and area
+order the tree is printed in, but they too vanish when Haiku labels one goal at a time (0.94 to 0.97). Shown
+each goal with its two neighbours, Haiku restores about half of the whole-proof runs on the trace. Area
 priors give small or no gains in lemma retrieval and proof search.
