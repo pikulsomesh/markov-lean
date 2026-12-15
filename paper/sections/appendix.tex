@@ -27,8 +27,11 @@
 
 % Moved from the Method section (Dec 9) so the main text stays within 8 pages.
 \begin{table}[t]
+  % DRAFT r20: the two cited-lemma populations named (switch rates on the 6,662 pilot proofs; the matched ratio in
+  % Section 4.4 on the 16,298 LeanDojo proofs, confound summary.json, premise_leandojo_info).
   \caption{The quantities we estimate, on the \resSwitchJudgeProofs{} Mathlib
-  proofs of 8 or more tactics (\resSwitchPremiseProofs{} for the areas of cited lemmas),
+  proofs of 8 or more tactics (for the areas of cited lemmas, switch rates on \resSwitchPremiseProofs{} and the ratio
+  at matched goal similarity on all 16{,}298 LeanDojo proofs with two or more such labels),
   averaged over the unit given; intervals are 95\% bootstrap intervals over
   % DRAFT r19: the no-order column said to hold for error-free labels; with errors Table 1 gives the band.
   proofs. The no-order values hold for error-free labels; with label errors at measured or bounded rates, labels
@@ -160,7 +163,10 @@ confident steps count, and falls for longer proofs.
   coarse rows merge codes of the Mathematics Subject Classification (MSC) into six groups (algebra and number theory: 06, 08, 11--20, 22; analysis: 26--49, 65; geometry and topology: 51--58; discrete mathematics and computer science: 05, 68, 90, 91, 94; probability and statistics: 60, 62; logic, applied and other: 00, 01, 03, 70--86, 92, 93, 97), or merge the ten most frequent disagreement pairs, before forming the consensus label (the area both judges give a step).
   % DRAFT r17: 'every step' narrowed to the steps shown (at most 48 a proof; App. judge-prompt).
   A single judge labels every step it is shown (all steps of proofs with at most 48 tactics, an even sample of 48
-  otherwise), so its rows include the steps the consensus drops. }
+  otherwise), so its rows include the steps the consensus drops.
+  % DRAFT r20: denominators named: each row's share is of its own Proofs column.
+  Each row's share is of its own proofs (the Proofs column): the proofs with two or more steps the rule keeps, so the
+  rows are not one population (1.8\% is of 1{,}873 proofs, 60.3\% of all 8{,}423). }
   \label{tab:prevalence}
   \centering\small
   \begin{tabular}{@{}lrrl@{}}
@@ -278,6 +284,9 @@ behind Figure~\ref{fig:area-moves}C and D.
 \input{appendix_drafts/gold_by_area}
 \FloatBarrier
 \input{appendix_drafts/gold_by_source}
+\FloatBarrier
+% DRAFT r20: folder-echo reanalysis (results/robustness/folder_echo), a subsection beside the name-cue check.
+\input{appendix_drafts/folder_echo}
 \FloatBarrier
 \input{appendix_drafts/goal_constants}
 \FloatBarrier

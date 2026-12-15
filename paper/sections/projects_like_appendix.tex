@@ -17,6 +17,9 @@ project has no Claude labels and is left out.
   matched ratio (adjacent steps against equally similar steps further apart in the same proof). Switching: share of proofs that change area at least once.
   Mathlib has 7{,}578 proofs rather than the 7{,}781 of the main analysis because, with nested parents dropped, some
   proofs fall below 8 tactics; everything is recomputed on them (8{,}942 switches): the ratios round to the same values and 36.3\% switch against 35.9\%.
+  % DRAFT r20: rho_wp to three decimals under both rules (results/robustness/projects_compare/projects.csv; recomputed
+  % with src/markov_lean/projects_compare.py, same values; main rule from the confound summary.json).
+  To three decimals $\rho_{\mathrm{wp}}$ is 0.897 [0.873, 0.921] here and 0.897 [0.874, 0.919] under the main rule.
   % DRAFT r19: the equal detour shares checked (results/robustness/projects_compare/projects.csv, detour_share 0.5955;
   % results/robustness/area_dynamics/summary.json, 0.5962): two computations that round alike.
   Detours are 59.55\% of these 8{,}942 switches and 59.62\% of the main analysis's 9{,}069, both 59.6\% when rounded.}
@@ -50,6 +53,59 @@ pairs of harmonic analysis with measure theory and with real functions rank seco
 PNT+ the pair of number theory and complex functions ranks fourth. Sphere packing's move from Fourier analysis to
 geometry does not show at this granularity: complex functions and number theory carry its modular forms and Fourier
 work.
+
+% DRAFT r20: new subsection: the top area pairs of each case study (results/robustness/projects_compare/bridges.csv,
+% switches counted in both directions, all proofs with two or more consensus steps; totals from the same REPORT.md,
+% section 6), the revision and toolchain of each extraction (configs/cases/*.yaml; scripts/pfr_extract.sh for PFR), and
+% what each project says it formalizes (the comment at the top of each configs/cases/*.yaml). Sorry counts: no
+% extracted tactic step of RH, Navier-Stokes or Euler is `sorry` (results/cases/*/csv/steps_compact.csv: 153,844,
+% 155,018 and 67,714 steps); sphere_packing.yaml records about 60 proofs ending in sorry, dropped.
+\subsection{Area pairs, and what each project formalizes}
+\label{app:case-pairs}
+
+% DRAFT r20: what the table holds.
+Table~\ref{tab:case-pairs} lists, for each case study with Claude labels, the three pairs of areas it switches
+between most often, counting a switch in either direction, over all its proofs with two or more consensus-labelled
+steps, with the revision and Lean version we extracted. The Riemann hypothesis project has no Claude labels; its
+walkthrough (Appendix~\ref{app:wt:rh}) uses the StepFun judge.
+
+\begin{table}[h]
+  % DRAFT r20: new table; values from results/robustness/projects_compare/bridges.csv and configs/cases/*.yaml.
+  \caption{The three area pairs each case study switches between most often (share of its switches between consensus
+  labels, the areas both Claude judges give, in both directions, over proofs with two or more such steps), and the
+  repository revision and Lean version extracted. Areas are two-digit classes of the Mathematics Subject Classification (MSC~2020): 11 number theory, 26
+  real functions, 28 measure and integration, 30 functions of a complex variable, 34 ordinary and 35 partial
+  differential equations, 42 harmonic analysis, 46 functional analysis, 54 general topology, 60 probability, 94
+  information and communication.}
+  \label{tab:case-pairs}
+  \centering\small
+  \begin{tabular}{@{}lrlll@{}}
+    \toprule
+    Project & Switches & Top three pairs & Revision & Lean \\
+    \midrule
+    PNT+ & 2{,}191 & 26--30 (24\%), 11--26 (17\%), 26--28 (13\%) & \texttt{471f10c} & v4.36.0 \\
+    Carleson & 2{,}500 & 26--28 (27\%), 28--42 (18\%), 26--54 (9\%) & \texttt{f7487cc} & v4.36.0-rc1 \\
+    Sphere packing & 617 & 26--30 (19\%), 11--30 (14\%), 26--28 (9\%) & \texttt{03cb63c} & v4.37.0-rc1 \\
+    PFR & 1{,}514 & 28--60 (23\%), 60--94 (17\%), 28--94 (16\%) & \texttt{1899ce8} & v4.37.0-rc1 \\
+    Navier--Stokes & 951 & 26--35 (39\%), 26--28 (13\%), 26--54 (13\%) & \texttt{f9e8bc5} & v4.34.0-rc2 \\
+    Euler & 464 & 26--35 (17\%), 26--34 (15\%), 28--46 (11\%) & \texttt{f9e8bc5} & v4.34.0-rc2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% DRAFT r20: what each project formalizes, as its own description says; nothing checked beyond the files.
+\paragraph{What the projects formalize.} We describe each project as its repository describes itself, in the words
+recorded in our extraction configuration; we did not check these descriptions. PNT+ proves the prime number theorem
+by the classical analytic route; Carleson's project proves Carleson's theorem on doubling metric measure spaces;
+the sphere-packing project formalizes Viazovska's sphere packing in dimension 8, with some proofs still open; PFR proves the
+polynomial Freiman--Ruzsa conjecture through entropy. The Navier--Stokes and Euler projects describe themselves as
+formalizations of finite-time blowup for those equations, free of \texttt{sorry} in their main results, and the
+Riemann hypothesis project as a readable edition of a Lean proof of the Riemann hypothesis and of the generalized
+Riemann hypothesis for Dirichlet L-functions, also free of \texttt{sorry}. We make no claim about any main theorem.
+Our data cannot count \texttt{sorry} or added axioms in the projects: the extraction records traced tactic steps
+only. None of the 153{,}844, 155{,}018 and 67{,}714 extracted steps of the Riemann hypothesis, Navier--Stokes and
+Euler projects is the tactic \texttt{sorry}, and in sphere packing about 60 proofs that end in \texttt{sorry} were
+dropped before labelling.
 
 % DRAFT: process wording removed; says why the per-judge rows are not comparable with Mathlib.
 Figure~\ref{fig:projects} gives a per-judge view: the raw ratio and $\rho_{\mathrm{wp}}$ for each project

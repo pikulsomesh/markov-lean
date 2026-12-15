@@ -14,9 +14,11 @@ the Mathematics Subject Classification (MSC 2020), and label the steps of \resNu
 mathematics library, with two large language model (LLM) judges, models that name each goal's area after reading the whole
 proof; on a strict gold set of benchmark statements they are right on \resGoldAccHaiku\% and \resGoldAccSonnet\%.
 % DRAFT r19: lead result: whole-proof labels form runs; labels made without the whole proof do not.
+% DRAFT r20: triangulated 1.02 [0.94, 1.11] removed from the abstract (its agreement filter pulls it toward 1 by
+% design, App. judge-free-agree); Section 4.2 keeps it with that caveat.
 A within-proof matched ratio, which compares adjacent steps with equally similar steps further apart in the same
 proof and falls below 1 when labels come in runs, is \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi] for
-the judges' labels but 1.02 [0.94, 1.11] on the steps where a labeller without a language model agrees, and a judge
+the judges' labels, and a judge
 of another model family gives \resOGBRhoAllBatched{} [\resOGBRhoAllBatchedLo, \resOGBRhoAllBatchedHi] reading
 \resOGBProofsUsed{} sampled proofs whole but \resOGBRhoAllOneGoalBare{} [\resOGBRhoAllOneGoalBareLo,
 \resOGBRhoAllOneGoalBareHi] labelling them one goal at a time with the theorem's name and statement hidden.
@@ -24,14 +26,20 @@ of another model family gives \resOGBRhoAllBatched{} [\resOGBRhoAllBatchedLo, \r
 In the judges' labels the runs sit on steps from a goal to the goals it produces, 0.822 [0.763, 0.886] after
 adjusting for a classifier that reads one goal, and not on the other steps, 1.017 [0.972, 1.059].
 % DRAFT r19: the no-order range called an envelope over error settings, with the means at the measured rates.
-With no order, label errors at measured rates give 0.923 to 0.946 on average (0.745 to 1.011 over all error
-settings); the one-goal comparison cannot yet separate whole-proof context from label noise, so order is not established beyond whole-proof labels.
+% DRAFT r20: the error setting behind each range named (results/error_persistence/REPORT.md, Part 3: means at the
+% central setting 0.923 to 0.946; outer quantiles over all settings 0.745 to 1.011).
+With no order, label errors at the central measured rates give means of 0.923 to 0.946 (an envelope of 0.745 to 1.011
+over all error settings); the one-goal comparison cannot yet separate whole-proof context from label noise, so order is not established beyond whole-proof labels.
 % DRAFT r19: prevalence moved after the order results; the clause on agreement with a labeller without a language
 % model left to Section 4.2 for space.
 Where both judges agree, \resSwitchJudgeHas\% [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] of proofs of 8 or more
-tactics with two such steps change area at least once, but the share runs from 1.8\% to 60\% across label rules.
+% DRAFT r20: the range said to compare rules on their own proofs (Table 5: 1,873 and 8,423 proofs).
+tactics with two such steps change area at least once, but the share runs from 1.8\% to 60\% across label rules,
+each on the proofs it keeps.
 % DRAFT (Dec 14 r16): prover results stated as a bounded null.
 % DRAFT r18: retrieval clause shortened.
 % DRAFT r19: next-area clause cut for space (Section 4.3 keeps the 50.0%); retrieval clause shortened.
-For provers our small tests give a bounded null: filtering lemma retrieval to the step's area loses 4.6 points of
-top-ten recall of cited lemmas.
+% DRAFT r20: prover sentence names the tests as small and states the exact bound (App. search: Clopper-Pearson
+% 95% upper bound on the share of problems changed, 2 of 244); 'bounded null' left to Section 4.4.
+In small tests, area priors change at most 2 of 244 competition problems in proof search (exact 95\% bound 2.9\%), and
+filtering lemma retrieval to the step's area loses 4.6 points of top-ten recall of cited lemmas.

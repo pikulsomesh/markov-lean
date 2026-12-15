@@ -75,7 +75,9 @@ with Mathlib; they are 150 of the 8{,}423 pilot proofs and 130 of the 7{,}781 he
     \quad\quad\quad\quad\quad\quad triangulated$^\ddagger$ & 2+ steps where the two agree & 5{,}567 & & Table~\ref{tab:three-ratios} \\
     \quad\quad\quad\quad\quad third judge$^\dagger$ & random subsample & 125 & 312 switches & judge replication \\
     \quad\quad\quad cited lemmas & 2+ cited-lemma steps (plain) & 6{,}662 & 29.9\% labelled & Section~\ref{sec:premises} \\
-    \quad\quad\quad shuffled order$^\dagger$ & random sample, steps shuffled & 300 & & judge-order control \\
+    % DRAFT r20: not a random sample: the first 300 of the context controls' label-stratified order (the StepFun
+    % sample's first 300; App. names-hidden-vs-batched).
+    \quad\quad\quad shuffled order$^\dagger$ & first 300, label-stratified; shuffled & 300 & & judge-order control \\
     & \quad consensus in both orders & 265 & 2{,}978 & \\
     & \quad consensus in every run & 257 & 2{,}763 & \\
     % DRAFT (Dec 14 r16): Haiku shuffled-order population added (Table 1 row).
@@ -94,6 +96,8 @@ Two pairs of counts differ by design. The 16{,}298 and 6{,}662 proofs carry two 
 the whole benchmark and over the pilot; the 32.6\% coverage beside the pilot result is over the whole benchmark,
 and the pilot's own coverage is 29.9\%. The 10{,}199 and 10{,}198 proofs use the strict variant; one of the
 10{,}199 is filed in Batteries, outside the commit metadata the import-depth analysis reads. In the shuffled-order
-control, 300 pilot proofs were relabelled; 265 have consensus steps in both reading orders, which is the
+% DRAFT r20: how the 300 proofs were drawn.
+control, 300 pilot proofs, the first 300 of the order in which the context controls draw proofs (stratified by Haiku's
+proof-level area), were relabelled; 265 have consensus steps in both reading orders, which is the
 population for the raw ratio, and 257 have consensus steps in every run, which is the population for the
 comparisons across runs.

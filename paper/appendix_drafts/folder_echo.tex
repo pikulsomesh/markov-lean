@@ -1,0 +1,29 @@
+% DRAFT r20: new subsection, for the author's wording. Every number is copied from
+% results/robustness/folder_echo/REPORT.md (python -m markov_lean.folder_echo; src/markov_lean/folder_echo.py),
+% computed from the saved labels with no API call and no new labels.
+
+% DRAFT r20: new subsection: how often step labels repeat the area of the theorem's own Mathlib folder.
+\subsection{Step labels and the theorem's own folder}
+\label{app:folder-echo}
+
+% DRAFT r20: question, definitions and result of the folder-echo reanalysis.
+The judges see the theorem's name, and a Mathlib name usually carries the namespace of the folder the theorem is filed
+in. If the judges leaned on that cue, step labels would repeat the area of that folder. We give each headline proof a
+\emph{folder area}, the MSC~2020 class that the table placing cited lemmas (\texttt{configs/premise\_msc.yaml})
+gives the theorem's own file, and call a step label a \emph{folder echo} when it equals that class. The table gives
+an area to the files of 7{,}264 of the 7{,}781 headline proofs (93.4\%; glue folders such as logic and sets have
+none), holding 86{,}068 consensus steps. Intervals are 95\% bootstrap intervals over proofs.
+
+% DRAFT r20: results.
+Consensus labels echo the folder on 68.5\% [67.4, 69.5] of these steps, Haiku's own labels on 58.5\% [57.4, 59.5]
+and Sonnet's on 62.3\% [61.3, 63.3]; if labels and folder areas were independent the rate would be about 7\%. The
+dominant area of 69.7\% [68.6, 70.8] of these proofs is the folder area, and in 49.3\% [48.2, 50.5] every consensus
+step is. Of the 8{,}890 switches in these proofs, 71.6\% [69.8, 73.4] start or end in the folder area. Giving glue
+folders an area changes every figure by less than one point.
+
+% DRAFT r20: reference from the expert's labels, and what the rate can and cannot say.
+An echo is not an error: most theorems are filed in the folder of their subject, so a right label also echoes the
+folder. A careful labeller echoes it as well. On the 285 expert items with a folder area and both labels, the
+expert's labels echo the folder on 72.6\% and the consensus on 62.1\% (unweighted over the stratified sample). The
+consensus therefore repeats the folder no more often than the expert does, and the echo rate bounds, rather than
+measures, how far the theorem's name steers the labels; a rerun with names hidden (Appendix~\ref{app:names-hidden-vs-batched}) is the direct test.

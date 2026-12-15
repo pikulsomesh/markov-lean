@@ -17,20 +17,24 @@ The two judges agree on steps at $\kappa = \resJudgeKappa$.
 On the strict set they reach \resGoldAccHaiku\% [\resGoldAccHaikuLo, \resGoldAccHaikuHi] and
 % DRAFT (Dec 14 r13): family-problem accuracy cut for space (App. third-judge).
 \resGoldAccSonnet\% [\resGoldAccSonnetLo, \resGoldAccSonnetHi] exact
-accuracy, against \resGoldMajority\% for always answering
-the majority class
+% DRAFT r20: interval method named (results/gold_by_source/judge_accuracy: bootstrap over statements; the appendix
+% gives Wilson intervals and now says so); accuracy without name cues added (results/gold_by_source/REPORT.md,
+% PutnamBench stratum: Haiku 0.90, Sonnet 0.87 on 128 statements; App. gold-by-source).
+accuracy (bootstrap over statements), against \resGoldMajority\% for always answering
+the majority class, and 90\% and 87\% on the 128 PutnamBench statements, whose names carry no area
+(Appendix~\ref{app:gold-by-source})
 % DRAFT: Fleiss kappa sentence moved to the appendix pointer for space; balanced-set accuracy cut for space (App. third-judge).
 % DRAFT r18: the judge-sample accuracies (results/gold_by_source/same_set.csv: Haiku 146/171, Sonnet 144/171), moved
 % here from the abstract, which now gives the strict set only; the two sets are not comparable (App. third-judge).
 % DRAFT r19: judge-sample accuracies left to the appendix for space.
 (other judges: Appendix~\ref{app:third-judge}).
 % DRAFT: third-judge replication of switches added (App. judge-switch-replication).
-Single switches replicate poorly across model families: judges of three other families, pooled,
 % DRAFT (Dec 14 r13): the interval's resampling unit named.
 % DRAFT (Dec 14 r15): bootstrap unit left to the appendix for space.
 % DRAFT (Dec 14 r16): the 20.2% said to pool three judges (312 judge-switch pairs on 125 proofs).
-give both Claude areas at 20.2\% [12.4, 28.8] of 312 judge-switch pairs on 125 proofs and
-80.1\% of stays (Appendix~\ref{app:judge-switch-replication}).
+% DRAFT r20: shortened for space (same numbers).
+Judges of three other families, pooled, give both Claude areas at only 20.2\% [12.4, 28.8] of 312 judge switches
+(125 proofs) and 80.1\% of stays (Appendix~\ref{app:judge-switch-replication}).
 % DRAFT for the author to rewrite (Dec 8): first expert pass, results/calibration/expert (PR 110).
 % DRAFT (clarity pass): 'expert' tied to who labelled.
 A first check against expert labels is provisional: one author, acting as the expert, labelled 301 sampled steps,
@@ -45,6 +49,9 @@ different areas.
 The expert, at a median of 3.3 seconds a step, nearly always gave a step the area of
 the theorem's statement, so this check lowers our confidence in
 the step-level counts without bounding them (Appendices~\ref{app:expert} and~\ref{app:ppi_exact}).
+% DRAFT r20: folder-echo reanalysis (results/robustness/folder_echo/REPORT.md; App. folder-echo).
+Consensus labels repeat the area of the theorem's own Mathlib folder on 68.5\% of steps, and on the expert's items
+less often than the expert does (62\% against 73\%; Appendix~\ref{app:folder-echo}).
 
 % DRAFT: heading says the labels, not the proofs, are coherent (order not yet separated from judge errors).
 % DRAFT (Dec 14): heading now names label coherence and the whole-proof context that makes it.
@@ -68,8 +75,10 @@ This primary prevalence is a property of the labels as much as of the proofs. Ac
 % DRAFT (Dec 14 r15): cut for space; detail kept in the appendix cited.
 % DRAFT (Dec 14 r16): middle rules left to Table 5 for space.
 % DRAFT r17: 'every step' narrowed to the steps the judges are shown (at most 48 a proof).
-when both judges must report a confidence of at least 0.8 to 60.3\% for Haiku alone, which labels every step it is
-shown (at most 48 a proof) of the 8{,}423 proofs (Table~\ref{tab:prevalence}).
+% DRAFT r20: each end named with its own denominator (Table 5: 1,873 proofs with two steps both judges label with
+% confidence at least 0.8; all 8,423 proofs for Haiku alone).
+when both judges must report a confidence of at least 0.8 (1{,}873 proofs) to 60.3\% for Haiku alone, which labels
+every step it is shown (at most 48 a proof), on all 8{,}423; each rule keeps its own proofs (Table~\ref{tab:prevalence}).
 % DRAFT (Dec 14 r16): latent-class prevalence (App. two-judge-model, Table two-judge) and the expert-corrected
 % adjacent rate with its exact interval (Apps. expert, ppi_exact) placed next to the headline.
 A latent-class model of both judges (each step's true area unobserved), which keeps the steps they disagree on,
@@ -78,8 +87,8 @@ adjacent switch rate, pooled over moves, from \resExpSwitchJudge{} to \resExpSwi
 0.122]; Appendix~\ref{app:ppi_exact}). A labeller that uses no language model,
 % DRAFT (Dec 14 r16): excess over chance given as points with intervals (results/robustness/rechecks/REPORT.md, part 2).
 reading the areas of the definitions a goal mentions, agrees with at least one judge switch in 7.0\% to
-10.4\% of the 7{,}781 proofs (Appendix~\ref{app:judge-free-agree}), 1.0 [0.7, 1.3] to 2.3 [2.0, 2.7] points
-more than if its switches fell at random within each proof (Appendix~\ref{app:rechecks}).
+% DRAFT r20: excess over chance left to App. rechecks for space.
+10.4\% of the 7{,}781 proofs, 1.0 to 2.3 points above chance (Appendices~\ref{app:judge-free-agree} and~\ref{app:rechecks}).
 % DRAFT (clarity pass): Figure 2B's 0.71 is the raw ratio rho of Section 3.3; the text never named it, and the Discussion's '29%' comes from it.
 % DRAFT r18: 0.162 is the shuffle's rate, 0.115 the labels' (Table switches); the sentence now says which is which.
 Shuffling each proof's own areas gives \resSwitchJudgeRateShuffle{} switches per move against the labels'
@@ -96,6 +105,10 @@ Table~\ref{tab:three-ratios} adds one control at a time. At matched goal similar
 % DRAFT: the 0.99 row is each step's own tactic name (control:tactic@all3, results/review3/confound), not a classifier.
 and each step's own tactic name 0.99 (Figure~\ref{fig:coherence}B), and dividing by the classifier's ratio leaves
 \resCoherenceCal{}.
+% DRAFT r20: triangulated value moved here from the abstract, with its caveat (results/robustness/judge_free_agree/
+% REPORT.md; App. judge-free-agree: random thinning to the same density 0.94, constant labels alone 0.975).
+Triangulated labels, kept where a labeller without a language model agrees, give 1.02 [0.94, 1.11], but the filter
+itself moves the ratio toward 1: random thinning gives 0.94 and that labeller alone 0.975 (Appendix~\ref{app:judge-free-agree}).
 % DRAFT r19: goal-tree split made a co-primary result and placed beside the headline (was the paragraph 'Where the
 % label coherence sits'; results/robustness/goal_tree/REPORT.md, classifier-adjusted values).
 Our second primary result splits these moves by the goal tree. A Lean proof is a tree of goals: each step works on
@@ -118,78 +131,11 @@ band (Figure~\ref{fig:coherence}C).
 % DRAFT (Dec 14 r15): latent-class model defined at first use.
 % DRAFT (Dec 14 r15): cut for space; detail kept in the appendix cited.
 % DRAFT (Dec 14 r16): latent-class model now defined in the prevalence paragraph above.
-The latent-class model gives 0.855 [0.842, 0.870] (Appendix~\ref{app:two-judge-model}).
+% DRAFT r20: latent-class value cut for space (App. two-judge-model keeps it).
 
 % DRAFT r19: paragraph 'Where the label coherence sits' moved up as the second primary result.
 
-% DRAFT (Dec 14): calibrated no-order null replaces the error-run simulation sentences (results/error_persistence/REPORT.md,
-% Part 3, src/markov_lean/no_order_null.py; Claude consensus, 2.5% to 97.5% quantiles over labellers and settings);
-% whole-proof context (names-hidden run: resOGB macros; App. names-hidden-vs-batched).
-% DRAFT (Dec 14 r13): no-order null given per setting (results/error_persistence/REPORT.md, Part 3, Claude consensus:
-% means over three goal-only labellers); StepFun judge named; sample counted once (1,000 / 982 / 941); one-goal
-% switch rate (nhc macros); routine-step and shuffled-order controls brought in (Apps. routine-tactics, context-free);
-% conclusion restated.
-% DRAFT (Dec 14 r14): every error setting (0.76 to 1.00), the breakdown point, accuracy at switch steps and the
-% context pull brought in from Apps. error_persistence, order_trims, gold-by-area and context-pull.
-\paragraph{Label errors and whole-proof context.} With no order effect, goal-only content and label errors at their
-% DRAFT (Dec 14 r15): error runs and off-by-one shifts defined at first use.
-measured rates (wrong labels; error runs, wrong labels on several consecutive steps; off-by-one shifts, labels that fit
-% DRAFT (Dec 14 r16): which summary each range is (means over settings; 2.5% to 97.5% quantiles,
-% results/error_persistence/REPORT.md Part 3) and that the shift rate is bounded, not measured.
-% DRAFT r18: the means over settings left to Table 1 for space.
-% DRAFT r19: the range called an envelope over settings, not one null; means at the central rates added
-% (results/error_persistence/REPORT.md, Part 3: 0.923, 0.935, 0.946).
-the goal one step earlier or later, whose rate the data only bound) give $\rho_{\mathrm{wp}}$ of 0.923 to 0.946 on
-average at the central rates and an envelope of 0.745 to 1.011 over all settings (lowest 2.5\% to highest 97.5\%
-quantile; Table~\ref{tab:three-ratios}), so errors at these rates neither require nor exclude an
-order effect
-% DRAFT (Dec 14 r15): 'the effect' replaced by label coherence.
-(Appendix~\ref{app:error_persistence}). Relabelling as few as 125 steps (0.14\% [0.10, 0.18] of labelled steps) brings 0.897 to 1.000,
-% DRAFT r18: concentration in the most coherent 5% of proofs (App. order_trims; results/robustness/order_trims/REPORT.md:
-% top 5% carry 0.170 [0.159, 0.181] of the 0.103 gap, against 0.078 for no-order labels with gold-rate errors).
-and the most coherent 5\% of proofs carry 0.170 of the 0.103 gap below 1, more than all of it (no-order labels: 0.078; Appendix~\ref{app:order_trims}). The labels are also least reliable where the coherence sits: on the
-% DRAFT r17: exact (Clopper-Pearson) intervals, as in App. rechecks (results/robustness/rechecks/REPORT.md, part 4).
-expert's sure steps the consensus is right at 0.90 [0.84, 0.94] of stays but 0.56 [0.42, 0.68] of switch endpoints,
-% DRAFT (Dec 14 r15): cut for space; detail kept in the appendix cited.
-% DRAFT (Dec 14 r16): context-pull pointer left to the appendix map for space.
-% DRAFT r17: StepFun one-goal accuracy at the same switch endpoints added beside the consensus value (exact interval;
-% results/robustness/rechecks/REPORT.md, part 4; App. rechecks).
-where StepFun's one-goal labels are right at 0.87 [0.76, 0.94] (Appendices~\ref{app:gold-by-area} and~\ref{app:rechecks}).
-% DRAFT (Dec 14 r14): StepFun sample description cut for space (the Introduction and App. names-hidden-vs-batched give it).
-For the StepFun judge, whole over names
-hidden, the ratio is \resOGBRatioAllBatchedOverOneGoalBare{} [\resOGBRatioAllBatchedOverOneGoalBareLo,
-\resOGBRatioAllBatchedOverOneGoalBareHi] (Appendix~\ref{app:names-hidden-vs-batched}). Names-hidden labels switch at 15\% [13, 16] of adjacent pairs against 6\% [6, 7] whole,
-and such errors pull $\rho_{\mathrm{wp}}$ toward 1.
-% DRAFT r19: App. context-pull brought in (results/robustness/context_pull/REPORT.md, paired differences over 238 targets).
-The judges pull a recurring goal target toward the proof's other areas, 15.5 (Sonnet) to 26.8 (Haiku) points
-more than the goal-only classifier (Appendix~\ref{app:context-pull}). On identical
-pairs, the consensus
-% DRAFT (Dec 14 r15): routine steps defined at first use (App. routine-tactics).
-% DRAFT (Dec 14 r16): routine-step value left to the appendix for space.
-ratio over the names-hidden ratio is 0.847 [0.787, 0.912] with all steps and 0.963 [0.872, 1.065] without
-steps that close a goal,
-so much of the gap sits at such steps (Appendix~\ref{app:routine-tactics}).
-% DRAFT (Dec 14 r14): shuffled reading order moved to Table 1 with Haiku's shift; 'adds little' removed.
-% DRAFT (Dec 14 r15): cut for space; detail kept in the appendix cited.
-% DRAFT r17: both appendices that hold the shuffled-order control cited.
-% DRAFT r18: the second reading-order measure (App. reading-order; results/robustness/reading_order/REPORT.md,
-% consensus row) stated beside Table 1's -0.028, with what differs between them.
-% DRAFT r19: the two like-for-like versions kept (Equation 3, main cells, 257 proofs), each with its in-order
-% reference; the reading-distance version (+0.169) left to the appendix table, which names every version.
-Shown each proof's steps shuffled, the consensus $\rho_{\mathrm{wp}}$ on 257 proofs changes by $-0.028$ [$-0.068$,
-0.013] against the production labels and by $+0.023$ [$-0.037$, 0.110] against a fresh in-order run
-(Table~\ref{tab:shuffled-variants}); on under 300 proofs this control is not decisive.
-% DRAFT (Dec 14 r13): noise-matched comparison and ratio by lag (results/robustness/noise_lag/REPORT.md).
-% DRAFT (Dec 14 r15): cut for space; detail kept in the appendix cited.
-% DRAFT (Dec 14 r16): noise share as a range over matching targets, and the consensus share at matched switch rates
-% (results/robustness/noise_lag/REPORT.md, part 1); the agreed two-call pairs added (same report, last table).
-% DRAFT r19: shortened for space (intervals and matching targets left to the appendix).
-Independent noise matched to the one-goal labels explains 45\% to 72\% of the StepFun gap and at most 1\% of the
-consensus gap (Appendix~\ref{app:noise_lag}); where two one-goal calls agree, the gap remains
-(Table~\ref{tab:three-ratios}).
-% DRAFT (Dec 14 r14): order stated as not established beyond whole-proof labels.
-% DRAFT r19: closing sentence cut for space (the abstract, the Introduction and the Conclusion paragraph state it).
-
+% DRAFT r20: float source of Table 1 and Figure 3 moved up a paragraph so both still print on page 7.
 % DRAFT (Dec 14): the comparison table asked for: three ratios with intervals, samples and what each control removes.
 % Values: resCoherence* (the confound summary named in results.tex), 0.71 and 0.96 as printed in Section 4.2 and
 % App. coherence-robustness, no-order null (results/error_persistence/REPORT.md, Part 3), resOGB* (one-goal REPORT.md).
@@ -204,9 +150,12 @@ consensus gap (Appendix~\ref{app:noise_lag}); where two one-goal calls agree, th
   where a labeller without a large language model (LLM) agrees) do not, and label errors alone span the observed value.
   Ratio: adjacent switch rate over a reference rate; brackets: 95\% bootstrap intervals over proofs (sampling only).
   % DRAFT r19: the no-order row called an envelope over settings, not one null; Delta and consensus glosses shortened for space.
-  No order: goal-only content plus label errors at measured or bounded rates; envelope over labellers and settings
-  (means; outer 2.5\% and 97.5\% quantiles). Calls agree: whole over one goal where two one-goal calls agree
-  on both steps. $\Delta$: shuffled-order minus production labels. Consensus: area both Claude judges give; StepFun: other-family judge.}
+  % DRAFT r20: the no-order row's settings named in the caption (all: weakest to strongest; central means 0.923 to 0.946).
+  No order: goal-only content plus label errors; means from weakest to strongest error setting (central:
+  0.923--0.946), outer 2.5\% and 97.5\% quantiles. Calls agree: whole over one goal where two one-goal calls agree
+  on both steps. $\Delta$: shuffled-order minus production labels.
+  % DRAFT r20: consensus gloss shortened for space.
+  Consensus: both Claude judges' area; StepFun: other-family judge.}
   \label{tab:three-ratios}
   \centering\small
   \begin{tabular}{@{}llll@{}}
@@ -223,6 +172,8 @@ consensus gap (Appendix~\ref{app:noise_lag}); where two one-goal calls agree, th
     \quad the same, Haiku alone & $+0.090$ [0.011, 0.175] & 280 proofs & the same, one judge \\
     % DRAFT (Dec 14 r16): no-order rows given as the means over settings and the 2.5% to 97.5% quantiles
     % (results/error_persistence/REPORT.md, Part 3); per-setting values left to the appendix.
+    % DRAFT r20: the setting behind each range named (results/error_persistence/REPORT.md, Part 3): means at the central
+    % setting 0.923-0.946, means over all settings 0.757-1.002, outer quantiles 0.745-1.011.
     No order, means; quantiles & 0.757--1.002; 0.745--1.011 & same pairs & what label errors alone make \\
     StepFun, whole proof, $\rho_{\mathrm{wp}}$ & \resOGBRhoAllBatched{} [\resOGBRhoAllBatchedLo, \resOGBRhoAllBatchedHi] & \resOGBSteps{} steps, \resOGBProofsUsed{} proofs & as consensus $\rho_{\mathrm{wp}}$ \\
     StepFun, one goal, names hidden & \resOGBRhoAllOneGoalBare{} [\resOGBRhoAllOneGoalBareLo, \resOGBRhoAllOneGoalBareHi] & same steps & also proof context, persistent errors \\
@@ -260,6 +211,82 @@ consensus gap (Appendix~\ref{app:noise_lag}); where two one-goal calls agree, th
   cosine-cell \resCoherenceWPCos{}); dashed: 1 (no order, error-free labels).}
   \label{fig:coherence}
 \end{figure*}
+
+% DRAFT (Dec 14): calibrated no-order null replaces the error-run simulation sentences (results/error_persistence/REPORT.md,
+% Part 3, src/markov_lean/no_order_null.py; Claude consensus, 2.5% to 97.5% quantiles over labellers and settings);
+% whole-proof context (names-hidden run: resOGB macros; App. names-hidden-vs-batched).
+% DRAFT (Dec 14 r13): no-order null given per setting (results/error_persistence/REPORT.md, Part 3, Claude consensus:
+% means over three goal-only labellers); StepFun judge named; sample counted once (1,000 / 982 / 941); one-goal
+% switch rate (nhc macros); routine-step and shuffled-order controls brought in (Apps. routine-tactics, context-free);
+% conclusion restated.
+% DRAFT (Dec 14 r14): every error setting (0.76 to 1.00), the breakdown point, accuracy at switch steps and the
+% context pull brought in from Apps. error_persistence, order_trims, gold-by-area and context-pull.
+\paragraph{Label errors and whole-proof context.} With no order effect, goal-only content and label errors at their
+% DRAFT (Dec 14 r15): error runs and off-by-one shifts defined at first use.
+measured rates (wrong labels; error runs, wrong labels on several consecutive steps; off-by-one shifts, labels that fit
+% DRAFT (Dec 14 r16): which summary each range is (means over settings; 2.5% to 97.5% quantiles,
+% results/error_persistence/REPORT.md Part 3) and that the shift rate is bounded, not measured.
+% DRAFT r18: the means over settings left to Table 1 for space.
+% DRAFT r19: the range called an envelope over settings, not one null; means at the central rates added
+% (results/error_persistence/REPORT.md, Part 3: 0.923, 0.935, 0.946).
+the goal one step earlier or later, whose rate the data only bound) give $\rho_{\mathrm{wp}}$ of 0.923 to 0.946 on
+average at the central rates and an envelope of 0.745 to 1.011 over all settings (lowest 2.5\% to highest 97.5\%
+quantile; Table~\ref{tab:three-ratios}), so errors at these rates neither require nor exclude an
+order effect
+% DRAFT (Dec 14 r15): 'the effect' replaced by label coherence.
+(Appendix~\ref{app:error_persistence}). Relabelling as few as 125 steps (0.14\% [0.10, 0.18] of labelled steps) brings 0.897 to 1.000
+% DRAFT r18: concentration in the most coherent 5% of proofs (App. order_trims; results/robustness/order_trims/REPORT.md:
+% top 5% carry 0.170 [0.159, 0.181] of the 0.103 gap, against 0.078 for no-order labels with gold-rate errors).
+% DRAFT r20: the top-5% clause cut for space (App. order_trims keeps it).
+(Appendix~\ref{app:order_trims}). The labels are also least reliable where the coherence sits: on the
+% DRAFT r17: exact (Clopper-Pearson) intervals, as in App. rechecks (results/robustness/rechecks/REPORT.md, part 4).
+expert's sure steps the consensus is right at 0.90 [0.84, 0.94] of stays but 0.56 [0.42, 0.68] of switch endpoints,
+% DRAFT (Dec 14 r15): cut for space; detail kept in the appendix cited.
+% DRAFT (Dec 14 r16): context-pull pointer left to the appendix map for space.
+% DRAFT r17: StepFun one-goal accuracy at the same switch endpoints added beside the consensus value (exact interval;
+% results/robustness/rechecks/REPORT.md, part 4; App. rechecks).
+where StepFun's one-goal labels are right at 0.87 [0.76, 0.94] (Appendices~\ref{app:gold-by-area} and~\ref{app:rechecks}).
+% DRAFT (Dec 14 r14): StepFun sample description cut for space (the Introduction and App. names-hidden-vs-batched give it).
+% DRAFT r20: selection rule of the StepFun sample in one clause (src/markov_lean/one_goal.py via context_control.plan:
+% stratified by Haiku's proof-level area, areas with most unlabelled steps first; App. names-hidden-vs-batched).
+For the StepFun judge, on proofs drawn by Haiku's proof-level area (not at random; nearly all in 28, 11, 13 and 18), whole over names
+hidden, the ratio is \resOGBRatioAllBatchedOverOneGoalBare{} [\resOGBRatioAllBatchedOverOneGoalBareLo,
+\resOGBRatioAllBatchedOverOneGoalBareHi] (Appendix~\ref{app:names-hidden-vs-batched}). Names-hidden labels switch at 15\% [13, 16] of adjacent pairs against 6\% [6, 7] whole,
+and such errors pull $\rho_{\mathrm{wp}}$ toward 1.
+% DRAFT r19: App. context-pull brought in (results/robustness/context_pull/REPORT.md, paired differences over 238 targets).
+% DRAFT r20: context-pull sentence cut for space (App. context-pull keeps it; the appendix map points there).
+On identical
+pairs, the consensus
+% DRAFT (Dec 14 r15): routine steps defined at first use (App. routine-tactics).
+% DRAFT (Dec 14 r16): routine-step value left to the appendix for space.
+ratio over the names-hidden ratio is 0.847 [0.787, 0.912] with all steps and 0.963 [0.872, 1.065] without
+steps that close a goal,
+so much of the gap sits at such steps (Appendix~\ref{app:routine-tactics}).
+% DRAFT (Dec 14 r14): shuffled reading order moved to Table 1 with Haiku's shift; 'adds little' removed.
+% DRAFT (Dec 14 r15): cut for space; detail kept in the appendix cited.
+% DRAFT r17: both appendices that hold the shuffled-order control cited.
+% DRAFT r18: the second reading-order measure (App. reading-order; results/robustness/reading_order/REPORT.md,
+% consensus row) stated beside Table 1's -0.028, with what differs between them.
+% DRAFT r19: the two like-for-like versions kept (Equation 3, main cells, 257 proofs), each with its in-order
+% reference; the reading-distance version (+0.169) left to the appendix table, which names every version.
+Shown each proof's steps shuffled, the consensus $\rho_{\mathrm{wp}}$ on 257 proofs changes by $-0.028$ [$-0.068$,
+0.013] against the production labels and by $+0.023$ [$-0.037$, 0.110] against a fresh in-order run
+(Table~\ref{tab:shuffled-variants}); on under 300 proofs this control is not decisive.
+% DRAFT r20: Table 1's Haiku row discussed (results/robustness/judge/shuffled_control.csv: 0.867 in order, 0.958
+% shuffled; App. reading-order reads it as Haiku using the in-order continuity, not carry-over).
+Haiku alone loses its runs when shown the steps shuffled ($+0.090$ [0.011, 0.175]), as if it leans on the proof's
+continuity; Sonnet does not (Appendix~\ref{app:reading-order}).
+% DRAFT (Dec 14 r13): noise-matched comparison and ratio by lag (results/robustness/noise_lag/REPORT.md).
+% DRAFT (Dec 14 r15): cut for space; detail kept in the appendix cited.
+% DRAFT (Dec 14 r16): noise share as a range over matching targets, and the consensus share at matched switch rates
+% (results/robustness/noise_lag/REPORT.md, part 1); the agreed two-call pairs added (same report, last table).
+% DRAFT r19: shortened for space (intervals and matching targets left to the appendix).
+% DRAFT r20: shortened for space (the agreed-calls row stays in Table 1).
+Independent noise matched to the one-goal labels explains 45\% to 72\% of the StepFun gap
+(Appendix~\ref{app:noise_lag}).
+% DRAFT (Dec 14 r14): order stated as not established beyond whole-proof labels.
+% DRAFT r19: closing sentence cut for space (the abstract, the Introduction and the Conclusion paragraph state it).
+
 
 % DRAFT: heading reframed from a home area to a dominant area per proof.
 \subsection{Each proof keeps a dominant area}
@@ -302,26 +329,14 @@ next areas no better than chains with no home that learn each proof's own areas
 % same folds (59.7%, App. suggest); held-out result on one-goal labels from branch claude/next-area-heldout (REPORT.md),
 % not yet merged, so no appendix reference.
 % DRAFT r18: the look-ahead chain's 59.7% cut for space (App. suggest keeps it); the like-for-like chain is below.
-\paragraph{The next area, given judged past areas.} With Mathlib files held out and the judges' labels for the
-steps so far, a next-area tool that pools the home-and-excursion model with a goal-only classifier ranks the
-destination of a switch among its top three areas for
-% DRAFT (Dec 14 r14): paired difference cut for space (App. suggest).
-87.2\% [86.2, 88.3] of switches. The judges labelled each step with the whole
-% DRAFT (Dec 14 r15): cut for space; detail kept in the appendix cited.
-% DRAFT r18: one figure left above, so 'this is an upper bound'.
-proof in view, including the step being predicted, so this is an upper bound (look-ahead); the tool reaches 50.0\%
-% DRAFT (Dec 14 r16): the two simple baselines of App. suggest (folds 1-4, judged labels) placed beside the 50.0%.
-% DRAFT r17: the two judged-label baselines cut: they use labels the tool does not see, so they do not compare
-% like with like (App. suggest keeps them).
-[48.8, 51.2] labelling past steps itself (Appendix~\ref{sec:suggest}). With the StepFun judge's names-hidden
-% DRAFT r17: source named (App. next-area-heldout, switch top-3 by file); the goal-text figure said to tag the
-% visible goal of the predicted step rather than forecast.
-% DRAFT r18: 'the chain' now 'a first-order chain' (the look-ahead chain above was cut).
-labels of past steps, which do not look ahead, a first-order chain ranks the destination in its top three for 49.5\% [46.1,
-% DRAFT r18: proof-mix baseline added (Table next-area-heldout, switch top-3 by file; results/robustness/
-% next_area_heldout/REPORT.md, "proof home" row: 0.650 [0.625, 0.673]).
-52.8] of switches in those labels, the proof's mix of past areas for 65.0\% [62.5, 67.3], and a classifier of the
-visible goal, which tags rather than forecasts, for 66.7\% [63.6, 69.9] (Appendix~\ref{app:next-area-heldout}).
+% DRAFT r20: paragraph shortened for space: one sentence per labelling; the goal-text classifier's 66.7% left to
+% App. next-area-heldout (same numbers otherwise).
+\paragraph{The next area.} With Mathlib files held out, a next-area tool that pools the home-and-excursion model with
+a goal-only classifier ranks the destination of a switch among its top three areas for 87.2\% [86.2, 88.3] of
+switches given the judges' labels of past steps, an upper bound because those labels look ahead, and for 50.0\%
+[48.8, 51.2] labelling past steps itself (Appendix~\ref{sec:suggest}). With the StepFun judge's names-hidden labels of
+past steps, a first-order chain does so for 49.5\% [46.1, 52.8] of switches and the proof's mix of past areas for
+65.0\% [62.5, 67.3] (Appendix~\ref{app:next-area-heldout}).
 % DRAFT: switch-timing AUROC sentence cut for space (Apps. dynamics and suggest).
 
 
@@ -402,8 +417,11 @@ and lowers recall@10 by 4.6 [4.0, 5.4] points (Appendix~\ref{app:retrieval}).
 \resSearchExpansions{} expansions) changed at most 2 of 244 miniF2F problems, \resSearchStatementErrorsMiniF{} of
 whose statements Lean rejects, and, with Claude Haiku 5.5 proposing tactics, \resHSOnlyLm{} of \resHSGoals{} lemmas from
 % DRAFT r18: the Riemann hypothesis project said in a clause (App. case studies).
-five of the six case studies and a Lean project built around statements of the Riemann hypothesis; paired 95\% intervals (on 2 and 1 discordant cases)
-end at \resSearchGainHiMiniF{} points of solve rate and \resHSGainHi{} on the lemmas (Appendix~\ref{sec:search}).
+five of the six case studies and a Lean project built around statements of the Riemann hypothesis;
+% DRAFT r20: one set of bounds: the exact (Clopper-Pearson) 95% upper bounds of App. search (2 of 244: 2.9%; 1 of
+% 1,032: 0.5%, scipy.stats.beta from the counts) replace the bootstrap upper ends (+2.0, +0.1), which rest on 2 and 1
+% discordant cases.
+exact (Clopper--Pearson) 95\% upper bounds on the share of cases a prior changes are 2.9\% and 0.5\% (Appendix~\ref{sec:search}).
 % DRAFT r19: soft bonus given as in Table retrieval (+0.2 [-0.1, +0.5], BM25 with popularity); '+0.5' was the upper
 % end; the 1,172 steps named as the steps just before a switch (results/robustness/retrieval_check/REPORT.md).
 A soft bonus for the step's area changes recall@10 by $+0.2$ [$-0.1$, 0.5] points over all 15{,}322 retrieval steps
@@ -412,10 +430,10 @@ and by $+1.5$ [0.4, 2.7] on the 1{,}172 steps just before a switch (Appendix~\re
 % at 100 on true post-switch steps; tool-predicted +0.9 [0.3, 1.6]; permuted tables +0.9).
 % DRAFT r19: retriever and steps named for each move-bonus figure (results/robustness/move_bonus/REPORT.md: BM25 with
 % popularity, 1,801 post-switch steps; plain BM25 +5.4: App. suggest).
-Knowing a switch's timing and areas, a bonus for lemmas cited after past moves of the same kind adds $+9.9$ [7.4,
-12.3] points of recall@100 to BM25 with popularity on the 1{,}801 steps right after a switch ($+5.4$ to plain BM25;
-Appendix~\ref{sec:suggest}); predicting all three leaves $+0.9$ [0.3, 1.6], as do permuted move
-tables (Appendix~\ref{app:move-bonus}).
+% DRAFT r20: shortened for space (plain-BM25 figure left to App. suggest).
+Given a switch's true timing and areas, a bonus for lemmas cited after past moves of the same kind adds $+9.9$ [7.4,
+12.3] points of recall@100 on the 1{,}801 steps right after a switch; predicting all three leaves $+0.9$ [0.3, 1.6],
+as do permuted move tables (Appendix~\ref{app:move-bonus}).
 % DRAFT r18: what the 22.1% is a share of (App. retrieval).
 These bound one prior weight, one quantized prover and BM25 on traced Mathlib theorems (22.1\% of the names that
 steps cite).
@@ -442,8 +460,11 @@ We compare the six case studies with Mathlib under one rule: the Claude consensu
 nested tactic blocks (a tactic with its own tactic proof) counted once, and proofs of 8 or more tactics, the
 threshold of the Mathlib sample (Figure~\ref{fig:projects-like}). The matched
 % DRAFT (Dec 14): 'case studies' for 'research projects'.
-ratio is 0.83 to 0.93 in the case studies against 0.90 [0.87, 0.92] in
-the 7{,}578 Mathlib proofs under the same rule, with its whole interval below 1 in every
+% DRAFT r20: Mathlib's value to three decimals under both rules (results/robustness/projects_compare/projects.csv:
+% 0.8971 [0.8732, 0.9209] on 7,578 proofs; recomputed from src/markov_lean/projects_compare.py, same values; main rule
+% 0.897 [0.874, 0.919], confound summary.json).
+ratio is 0.83 to 0.93 in the case studies against 0.897 [0.873, 0.921] in
+the 7{,}578 Mathlib proofs under the same rule (0.897 [0.874, 0.919] under the main rule), with its whole interval below 1 in every
 % DRAFT r19: every case-study value lies inside Mathlib's no-order envelope (Table 1), as Figure 4 shows.
 case study but sphere packing and every value inside Mathlib's no-order envelope. Research proofs differ in how many areas they touch, not in how
 long they stay: 67\% to 80\% of human-written research proofs and 48\% to
@@ -452,7 +473,8 @@ long they stay: 67\% to 80\% of human-written research proofs and 48\% to
 % DRAFT (Dec 14 r13): length-bin clause cut for space (App. projects-like).
 % DRAFT: Carleson lasting-move example cut for space (App. projects-like).
 In every case study, as in Mathlib, detours are rarer than in
-shuffled order (Appendix~\ref{app:projects-like}).
+% DRAFT r20: pointer to the area pairs and project descriptions (App. case-pairs).
+shuffled order (Appendix~\ref{app:projects-like}, with top area pairs and what each formalizes).
 % DRAFT (Dec 14 r14): paragraph break removed for space.
 % DRAFT: AI-versus-human comparison cut to one sentence; details in App. Q.
 % DRAFT (clarity pass): says why 0.067 is a floor (1 in 15 ways to pick the two AI projects).
