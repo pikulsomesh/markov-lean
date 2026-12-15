@@ -7,7 +7,7 @@
 # Nothing is committed. The prompt is read from the dispatch event file by the script, never from a step's env or
 # script text (GitHub prints both in the log), and the log shows only lengths. The answer (answer.md) and the run
 # details (meta.json: model, ref sha, characters sent, tokens, seconds) are uploaded as the artifact read-<tag>,
-# kept for 3 days.
+# kept for 1 day; whoever dispatched it downloads it and then deletes the run.
 #
 # The TeX install and the build are the same as in paper-build.yml. The paper is built from `ref`; the script
 # comes from the commit this workflow runs at, so `ref` may be any branch, tag or sha.
@@ -122,4 +122,4 @@ jobs:
             read-out/answer.md
             read-out/meta.json
           if-no-files-found: error
-          retention-days: 3
+          retention-days: 1
