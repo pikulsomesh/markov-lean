@@ -58,7 +58,13 @@ each) and measured how the measures change. The switch-timing asymmetry, $D(+1) 
 0.0062] for the consensus, $-0.0016$ [$-0.0043$, 0.0009] for Haiku and $-0.0000$ [$-0.0027$, 0.0028] for Sonnet, and
 it changes by about 0.0002 to 0.0003 per percentage point of labels moved. If correctly placed labels gave a
 symmetric profile, these intervals would leave open up to 20\% of consensus labels one step early or 10\% one step
-late (Haiku 4\% and 18\%, Sonnet 12\% and 12\%). That assumption holds only roughly: the classifier's own labels,
+late (Haiku 4\% and 18\%, Sonnet 12\% and 12\%).
+% DRAFT r19: the point estimate used by the no-order null (App. error_persistence) stated here, where it comes from:
+% asymmetry 0.0014 over its slope, 0.00031 per point moved early (results/robustness/label_alignment/REPORT.md;
+% src/markov_lean/no_order_null.py, shift_point; the 4.6% is "position": 0.046 in results/error_persistence/summary.json).
+The consensus asymmetry divided by its change per point of labels moved early, 0.00031, gives a point estimate of
+4.6\% of labels one step early and none late; this is the shift of the central setting of the no-order null in
+Appendix~\ref{app:error_persistence}. That assumption holds only roughly: the classifier's own labels,
 aligned by construction, give an asymmetry of 0.0092 [0.0038, 0.0152]. The per-step preference is less sensitive,
 with interval half-widths equal to 8 to 19 points of moved labels.
 

@@ -129,13 +129,54 @@ of steps and agrees with the consensus on 60.8\% of them (Cohen's $\kappa$
 Appendix~\ref{app:goal-constants}, which reads the area of the definitions a goal mentions and gives its own ratio.
 
 % DRAFT: denominators per judge.
-\paragraph{Shuffled-order control by judge.} On the control proofs with steps labelled in every run, 257 for the
-consensus, 280 for Haiku and 300 for Sonnet,
-with the matching of the main analysis, the matched ratio of labels made with
-the steps shuffled minus that of labels made in order is $-0.028$ [$-0.068$,
-0.013] for the consensus, $+0.000$ [$-0.061$, 0.065] for Sonnet and $+0.090$
-[0.011, 0.175] for Haiku. Against a fresh in-order run instead of the production labels, the consensus difference is
-$+0.023$ [$-0.037$, 0.110].
+% DRAFT r19: every version of the shuffled-order control gathered in one table (Table shuffled-variants), each with
+% what it compares (results/robustness/judge/shuffled_control.csv; results/robustness/reading_order/REPORT.md;
+% context-control macros resCtl*), so -0.028, +0.023 and +0.169 are no longer read as one quantity.
+\paragraph{Shuffled-order control by judge.} Table~\ref{tab:shuffled-variants} gathers every version of this control.
+% DRAFT r19: the first two blocks named as one estimand with two in-order references.
+The first two blocks use Equation~\ref{eq:within-proof} with the cells of the main analysis, on the steps labelled in
+every run (257 control proofs for the consensus, 280 for Haiku and 300 for Sonnet), and differ only in the in-order
+labels subtracted: the production labels, or a fresh in-order run of the same proofs. For the consensus the
+difference, shuffled minus in order, is $-0.028$ [$-0.068$, 0.013] against the production labels and $+0.023$
+[$-0.037$, 0.110] against the fresh run; Haiku's is $+0.090$ [0.011, 0.175] and $+0.082$ [0.003, 0.164], and
+Sonnet's is near 0 in both.
+% DRAFT r19: the reading-order version named as a different estimand on other steps and cells.
+The third block is the reading-order test of Appendix~\ref{app:reading-order}, a different estimand: the shuffled
+labels' ratio in proof order with the judge's reading distance held fixed, minus Equation~\ref{eq:within-proof} on
+the fresh in-order run, with cells fitted on the 300 control proofs and each run's own labelled steps; for the
+consensus it is $+0.169$ [$-0.048$, 0.390], from 0.82 to 0.99.
+
+\begin{table}[h]
+  % DRAFT r19: new table; values from the files named in the comment above.
+  \caption{Every version of the shuffled-order control (300 relabelled Mathlib proofs; 95\% bootstrap intervals over
+  proofs, paired within a block). Labels: consensus (the area both Claude judges give) or one judge's. Blocks 1 and 2:
+  the within-proof matched ratio $\rho_{\mathrm{wp}}$ compares adjacent steps with steps as similar further apart
+  (Equation~\ref{eq:within-proof}, cells of the main analysis), on the steps labelled in every run. Block 3:
+  proof-order ratio at fixed reading distance in the shuffled labels against $\rho_{\mathrm{wp}}$ of the fresh
+  in-order run, cells fitted on the control proofs, each run's own steps (Appendix~\ref{app:reading-order}). Block 4:
+  the raw ratio $\rho$ and the cross-proof matched ratio $\rho_{\mathrm{cm}}$ on the 265 proofs with consensus steps in
+  both orders (Appendix~\ref{app:context-free}); no paired interval was computed for them.}
+  \label{tab:shuffled-variants}
+  \centering\small
+  \begin{tabular}{@{}llrrrl@{}}
+    \toprule
+    In-order reference & Labels & Proofs & In order & Shuffled & Shuffled $-$ in order \\
+    \midrule
+    1. Production labels & consensus & 257 & 0.943 & 0.914 & $-0.028$ [$-0.068$, 0.013] \\
+    & Haiku & 280 & 0.867 & 0.958 & $+0.090$ [0.011, 0.175] \\
+    & Sonnet & 300 & 0.912 & 0.912 & $+0.000$ [$-0.061$, 0.065] \\
+    2. Fresh in-order run & consensus & 257 & 0.891 & 0.914 & $+0.023$ [$-0.037$, 0.110] \\
+    & Haiku & 280 & 0.875 & 0.958 & $+0.082$ [0.003, 0.164] \\
+    & Sonnet & 300 & 0.918 & 0.912 & $-0.006$ [$-0.067$, 0.052] \\
+    3. Fresh run, reading distance fixed & consensus & 271 & 0.82 & 0.99 & $+0.169$ [$-0.048$, 0.390] \\
+    & Haiku & 280 & 0.83 & 0.98 & $+0.153$ [0.052, 0.252] \\
+    & Sonnet & 300 & 0.91 & 0.91 & $+0.001$ [$-0.070$, 0.074] \\
+    4. Fresh run, raw $\rho$ & consensus & \resCtlProofs{} & \resCtlOrdered{} & \resCtlShuffled{} & -- \\
+    \quad and $\rho_{\mathrm{cm}}$ & consensus & \resCtlProofs{} & \resCtlMatchedOrdered{} & \resCtlMatchedShuffled{} & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 % DRAFT: reading of the control corrected: the production-label comparison excludes a shift as large as the order effect.
 Haiku's labels are partly shaped by the order in
 % DRAFT (Dec 14 r15): wording: label coherence, not an established order effect.
@@ -199,15 +240,16 @@ why Equation~\ref{eq:within-proof} compares pairs only within a proof
 order makes the runs, both judges labelled 300 sampled proofs again with the steps in shuffled order and their
 positions hidden; \resCtlProofs{} of them (\resCtlSteps{} steps) keep two or more steps both judges label alike in both orders. The raw ratio is \resCtlOrdered{} [\resCtlOrderedLo,
 \resCtlOrderedHi] for the labels made in order and \resCtlShuffled{}
-[\resCtlShuffledLo, \resCtlShuffledHi] for the shuffled ones; matched within
-proof, the two give \resCtlMatchedOrdered{} and \resCtlMatchedShuffled{}
+% DRAFT r19: 'matched within proof' corrected: these two values are matched across proofs (rho_cm), not by Equation 3.
+[\resCtlShuffledLo, \resCtlShuffledHi] for the shuffled ones; matched across
+proofs ($\rho_{\mathrm{cm}}$, Equation~\ref{eq:content-matched}), the two give \resCtlMatchedOrdered{} and \resCtlMatchedShuffled{}
 [\resCtlMatchedShuffledLo, \resCtlMatchedShuffledHi].
 % DRAFT: the matched values above use the cross-proof reweighting, not Equation 3; the Equation 3 version added.
-These matched values compare a fresh in-order run with the shuffled run under the cross-proof reweighting
-$\rho_{\mathrm{cm}}$, not Equation~\ref{eq:within-proof}. With Equation~\ref{eq:within-proof}, on the 257 proofs
+% DRAFT r19: the in-order run named for each value; the reading-distance version pointed to Table shuffled-variants.
+Both compare the fresh in-order run with the shuffled run. With Equation~\ref{eq:within-proof}, on the 257 proofs
 with consensus steps in every run, the shuffled-minus-in-order difference is $-0.028$ [$-0.068$, 0.013] against the
-production labels and $+0.023$ [$-0.037$, 0.110] against the fresh in-order run (paragraph \emph{Shuffled-order
-control by judge} above). A shuffled-order
+production labels and $+0.023$ [$-0.037$, 0.110] against the fresh in-order run; the version with the reading
+distance held fixed, $+0.169$, is another estimand (Table~\ref{tab:shuffled-variants}). A shuffled-order
 % DRAFT (Dec 14 r15): wording: label coherence, not an established order effect.
 ratio near 1 would mean that the coherence comes from the judges' context,
 and one near the in-order value that it comes from the goals.

@@ -413,8 +413,9 @@ def _home_panel(ax, sim: pd.DataFrame, detours: dict | None = None, max_lag: int
         ax.plot(k + dx, y, ls=ls, marker=mk, color=c, ms=3.5 if role == "context" else 4, lw=1.3, label=lab,
                 mfc=c if role == "result" else "white", mew=1.0)
         out[col] = np.round(y, 4).tolist()
-    ax.set_xlabel("Labelled steps later")
-    ax.set_ylabel("Same area as now")
+    # axis words follow the caption: the share of steps in the area of the step k labelled steps earlier
+    ax.set_xlabel(r"Lag $k$ (labelled steps)")
+    ax.set_ylabel(r"Same area as $k$ earlier")
     ax.set_xticks(range(1, max_lag + 1))
     if cache is not None:
         ax.set_ylim(0.77, 1.0)  # zoomed: every curve lies in 0.79 to 0.90; the legend sits above them
@@ -587,16 +588,21 @@ def _coh_value(S: dict, key: str) -> tuple[float, float, float] | None:
 
 
 def _forest(ax, rows: list[tuple[str, str, tuple, str]], ref: float | None = None,
-            head_x: float = -1.0) -> list[float]:
-    """Grouped forest plot: group headings as bold tick labels, rows indented under them."""
+            head_x: float = -1.0, group_refs: dict[str, float] | None = None) -> list[float]:
+    """Grouped forest plot: group headings as bold tick labels, rows indented under them.
+
+    ``ref`` is drawn as a dotted line over every group except those in ``group_refs``, whose rows are drawn
+    against their own reference value (a group matched on other cells has another pooled value)."""
     labels, ys, y = [], [], 0.0
     heads = []
     prev = None
+    span: dict[str, list[float]] = {}
     for g, lab, v, role in rows:
         if g != prev:
             heads.append((y, g))
             y -= 1.0
             prev = g
+        span.setdefault(g, []).append(y)  # the y of each row in the group, below its heading
         c, mk = style.ROLE[role]
         if role == "secondary":  # open red triangles: the light red alone is too faint at print size
             c = style.HERO
@@ -613,8 +619,14 @@ def _forest(ax, rows: list[tuple[str, str, tuple, str]], ref: float | None = Non
         ax.text(head_x, yy, g, transform=ax.get_yaxis_transform(), ha="left", va="center",
                 fontsize=style.TICK_PT, fontweight="bold")
     ax.axvline(1.0, **style.REFERENCE_LINE)
-    if ref is not None:
-        ax.axvline(ref, color=style.HERO, lw=0.8, ls=":", alpha=0.8)
+    group_refs = {g: r for g, r in (group_refs or {}).items() if r is not None and g in span}
+    dotted = {"color": style.HERO, "lw": 0.8, "ls": ":", "alpha": 0.8}
+    if ref is not None and not group_refs:
+        ax.axvline(ref, **dotted)
+    elif ref is not None:
+        # the shared reference spans the other groups; each listed group gets its own short line
+        for g, yy in span.items():  # from the group's heading down to half a row below its last row
+            ax.vlines(group_refs.get(g, ref), min(yy) - 0.5, max(yy) + 1.5, **dotted)
     ax.set_ylim(y + 0.4, 0.6)
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
@@ -671,7 +683,11 @@ def fig_coherence(S: dict, raw: tuple[float, float, float] | None = None):
     axB.set_xticks([0.7, 0.8, 0.9, 1.0], ["0.7", "", "0.9", "1.0"])
     axB.set_xlabel("Switch ratio")
     rowsC = [(g, lab, _coh_value(S, k), role) for g, lab, k, role in COHERENCE_ROWS]
-    _forest(axC, rowsC, ref=head[0] if head else None, head_x=-(5.78 - 4.62) / 0.82)
+    # the proof-length rows use cosine cells, so their reference is the pooled cosine-cell value, not the
+    # all-three-measures headline drawn for the other rows
+    cos = _coh_value(S, "matched:consensus")
+    _forest(axC, rowsC, ref=head[0] if head else None, head_x=-(5.78 - 4.62) / 0.82,
+            group_refs={"Proof length": cos[0] if cos else None})
     axC.set_xlim(0.72, 1.04)
     axC.set_xticks([0.8, 0.9, 1.0], ["0.8", "0.9", "1.0"])
     axC.set_xlabel(r"Matched ratio $\rho_{\mathrm{wp}}$")

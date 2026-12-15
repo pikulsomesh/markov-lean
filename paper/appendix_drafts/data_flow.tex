@@ -47,11 +47,16 @@ with Mathlib; they are 150 of the 8{,}423 pilot proofs and 130 of the 7{,}781 he
     % results/robustness/noise_lag REPORT.md files).
     \quad\quad\quad each judge alone$^\ddagger$ & a matched adjacent pair, own labels & 8{,}133 & 57{,}031 pairs & per-judge $\rho_{\mathrm{wp}}$ \\
     \quad\quad\quad constant labeller$^\ddagger$ & 2+ steps it labels & 7{,}886 & & judge-free ratio \\
-    \quad\quad\quad StepFun sample$^\ddagger$ & random sample & 1{,}000 & & context test \\
+    % DRAFT r19: sampling described as drawn (one_goal.py -> context_control.plan -> ollama_judge.stratified_sample):
+    % the first 1,000 of the context controls' order, stratified by Haiku's proof label; not a random sample.
+    \quad\quad\quad StepFun sample$^\ddagger$ & first 1{,}000, label-stratified order & 1{,}000 & & context test \\
     & \quad labelled whole and one goal at a time & 982 & 15{,}258 & Table~\ref{tab:three-ratios} \\
     & \quad also consensus-labelled & 941 & 11{,}701 & noise matching \\
     & \quad second one-goal call (names shown) & 306 & 4{,}840 & \\
     & \quad\quad both calls agree, matched pairs & 259 & 1{,}770 pairs & Table~\ref{tab:three-ratios} \\
+    % DRAFT r19: coarse-areas row moved above the consensus subtree and its filter reworded: it is not a subset of
+    % the consensus proofs (agreeing on a group keeps more steps, so 8,185 > 7,926; App. prevalence table).
+    \quad\quad\quad coarse areas$^\dagger$ & 2+ steps agreed on one of 6 groups & 8{,}185 & & Table~\ref{tab:prevalence} \\
     \quad\quad\quad consensus & 1+ consensus steps & 7{,}926 & 91{,}195 & \\
     \quad\quad\quad\quad Headline & 2+ consensus steps & 7{,}781 & 91{,}050 & all main results \\
     & \quad moves; switches & & 83{,}269; 9{,}069 & \\
@@ -69,7 +74,6 @@ with Mathlib; they are 150 of the 8{,}423 pilot proofs and 130 of the 7{,}781 he
     \quad\quad\quad\quad\quad with constant labels$^\ddagger$ & 2+ steps with both labels & 7{,}312 & & judge-free agreement \\
     \quad\quad\quad\quad\quad\quad triangulated$^\ddagger$ & 2+ steps where the two agree & 5{,}567 & & Table~\ref{tab:three-ratios} \\
     \quad\quad\quad\quad\quad third judge$^\dagger$ & random subsample & 125 & 312 switches & judge replication \\
-    \quad\quad\quad coarse areas$^\dagger$ & 2+ consensus steps, 6 groups & 8{,}185 & & Table~\ref{tab:prevalence} \\
     \quad\quad\quad cited lemmas & 2+ cited-lemma steps (plain) & 6{,}662 & 29.9\% labelled & Section~\ref{sec:premises} \\
     \quad\quad\quad shuffled order$^\dagger$ & random sample, steps shuffled & 300 & & judge-order control \\
     & \quad consensus in both orders & 265 & 2{,}978 & \\
