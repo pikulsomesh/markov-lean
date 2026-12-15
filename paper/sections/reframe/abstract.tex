@@ -1,31 +1,24 @@
-% DRAFT (Dec 15 reframe): whole abstract new, for the author's wording. Built on the audit outline (diversity,
-% coherence, transitions as three quantities). Numbers: prevalence macro; progression from
-% results/reframe/annotation_matrix (consensus raw 0.71, rho_wp 0.90) and the classifier-adjusted macro; one-goal
-% contrasts from results/reframe/annotation_matrix/pairs.csv (Haiku and StepFun, same proofs); tree edges from
-% results/reframe/tree_edges/edge_types.csv (A+B calibrated 0.745); one-goal tree edges results/reframe/tree_edges_contexts
-% (Haiku calibrated 0.749 whole, 0.943 statement shown, 0.961 hidden; tree_edges_contexts_de on 2,000 proofs:
-% 0.728, 0.939, 0.973, D 0.928, E 0.950); retrieval
-% results/reframe/retrieval; prover bound results/robustness/prover_bounds.
-% DRAFT r23: prevalence range by label rule (7.0% LLM-free-confirmed to 60.3% Haiku alone, same sources as
-% Section 4); "calibrated" and the print-order clause removed.
-% DRAFT r24: abstract rewritten so every term is defined or dropped (Lean, goal, area, LLM, judge, switch ratio,
-% area prior); prevalence range named by its rule at each end (2.0% no-LLM labeller with matching codes,
-% results/robustness/judge_free_agree; 60.3% Haiku alone); trace ratio set against the central no-order setting
-% (results/error_persistence/no_order_null.csv); tree edges against the permutation null (0.746,
-% results/reframe/tree_edges) and the tree no-order range (0.816 to 1.015, results/reframe/tree_no_order).
-In the Lean proof assistant, a proof is a tree of goals, the propositions still to be proved, and each goal can be
-about a different area, its top-level class in the Mathematics Subject Classification. On \resNumProofs{} proofs
-from Mathlib, Lean's mathematics library, we measure three things separately: diversity (does a proof involve
-several areas), coherence (do neighbouring goals share an area more often than equally similar goals further apart)
-and transitions (where in the proof a goal's area changes). Where two large language model (LLM) judges, models
-that read whole proofs, agree, \resSwitchJudgeHas\% of proofs change area at least once; other label rules give
-2\% (switches that a labeller using no LLM confirms with the same area) to 60\% (one judge alone). Coherence
-shrinks as each source of apparent order is removed: the ratio of adjacent to reference switch rates goes from 0.71
-against a shuffle to \resCoherenceWP{} at matched goal similarity, against 0.92 to 0.95 from label errors at
-measured rates with no order, and to about 1 when the same judges label one goal at a time (Claude Haiku 5.5: 0.85
-whole against 0.99 to 1.02 one goal, on the same 2{,}114 proofs; StepFun's Step 5 preview shows the same gap). In
-whole-proof labels the remaining runs sit on the edges from a goal to the goals it produces: their ratio, 0.68, is
-below both a permutation of labels among goals at the same tree depth (0.75) and label errors with no order (0.82
-to 1.02). Adjusted for a classifier that reads one goal, it is 0.75 in whole-proof labels and 0.94 to 0.97 when
-Haiku labels one goal at a time. Shown each goal with its two neighbours, Haiku restores about half of the
-whole-proof runs on the trace. Area information gives small or no gains in lemma retrieval and proof search.
+% DRAFT (reframe-labelling): whole abstract new, leading with the labelling lesson. Numbers and sources:
+% Haiku whole against one goal, results/reframe/annotation_matrix/REPORT.md (haiku/A against haiku/B and haiku/C,
+% 2,114 proofs); contexts D and E, Section 4 (annotation_matrix/pairs.csv); 0.71 shuffle ratio and \resCoherenceWP
+% (macros in snapshot/results_macros.tex); 0.92 to 0.95 central no-order setting
+% (results/error_persistence/no_order_null.csv); tree edges 0.680, free shuffle 0.999 and goal-preserving
+% permutation 0.746 (results/reframe/tree_edges/REPORT.md); tree no-order central 0.936 to 0.960
+% (results/reframe/tree_no_order/REPORT.md); prevalence range 2.0% (results/robustness/judge_free_agree) to 60.3%
+% (Haiku alone, Table prevalence).
+% DRAFT (reframe-labelling): for his wording
+When a large language model (LLM) labels each step of a sequence, order in its labels is usually measured against
+a shuffle of the same sequence. We show on one domain that what the labeller is shown changes that order, and that a
+shuffle overstates it. In the Lean proof assistant, a proof is a tree of goals, the propositions still to be proved.
+We label each goal's area, its top-level class in the Mathematics Subject Classification, in \resNumProofs{} proofs
+from Mathlib, Lean's mathematics library, with LLM judges, models that read the proof, and vary what a judge reads
+with judge and proofs held fixed. The within-proof matched ratio compares adjacent steps with equally similar steps
+further apart in the same proof; it is 1 without order and below 1 when areas come in runs. For Claude Haiku 5.5 on
+the same 2{,}114 proofs it is 0.855 [0.826, 0.880] when the judge reads the whole proof, and 0.989 [0.950, 1.027]
+and 1.019 [0.978, 1.063] when it reads one goal with or without the theorem's statement; the two neighbouring goals
+restore about half of this gap and the names of cited lemmas none. Labels that two judges agree on look more ordered
+against a shuffle (0.71) than at matched goal similarity (\resCoherenceWP{}), where label errors at measured rates
+with no order give 0.92 to 0.95. On edges of the goal tree, from a goal to the goals it produces, the ratio is 0.680, against 0.999 for
+a free shuffle, 0.746 for a permutation that keeps the goals and 0.936 to 0.960 for label errors with no order. How
+many proofs change area is not identified: 2.0\% to 60.3\% change area at least once, by label rule. Area labels
+give little or no gain in lemma retrieval and proof search.

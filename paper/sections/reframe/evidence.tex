@@ -3,21 +3,19 @@
 \section{What the evidence supports}
 \label{sec:discussion}
 
-% DRAFT r24: both paragraphs shortened for space; each end of the prevalence range named by its rule and the
-% lowest subset share acknowledged; the no-order statement split into the central setting and the measured ranges.
-\paragraph{What we claim.} Lean proofs in Mathlib move between areas of mathematics: 2\% (switches a labeller using
-no LLM confirms with the same code) to 60\% (one judge alone) of proofs of 8 or more tactics change area, 1.8\% on
-the strictest subset, and two thirds or more in human-written research projects. A proof keeps a dominant area and
-leaves it mostly on short detours. Whole-proof labels put adjacent steps in one area more often than one-goal labels
-with the statement hidden, for all three judges compared on the same proofs (with the statement shown, only Haiku's
-contrast excludes 1), and these runs sit on goal-tree edges; the same judge reading one goal at a time puts none
-there.
+% DRAFT (reframe-labelling): for his wording
+\paragraph{What we claim.} What an LLM judge reads changes the order of its step labels: for all three judges
+compared on the same proofs, whole-proof labels put adjacent steps in one area more often than one-goal labels with
+the statement hidden (with it shown, only Haiku's contrast excludes 1), and the runs sit on goal-tree edges, where
+Haiku reading one goal puts none. A shuffle overstates this order: matching takes the consensus ratio from 0.71 to
+\resCoherenceWP{}.
 
-\paragraph{What we do not claim.} We do not claim that proofs are coherent in area beyond what whole-proof labels
-show: one-goal labels have no runs, and label errors over their measured ranges span the observed trace ratio
-(0.92 to 0.95 at the measured rates). Nor do we claim that context reveals rather than repeats a goal's area, that
-area labels help provers (Section~\ref{sec:premises}), or that the judges' switch labels, the least reliable part of
-the data (Section~\ref{sec:reliability}), are correct.
+% DRAFT (reframe-labelling): for his wording
+\paragraph{What we do not claim.} We claim no prevalence: 2.0\% (switches a labeller using no LLM confirms with the
+same codes) to 60.3\% (one judge alone) of proofs change area, a range the data cannot narrow without step-level
+ground truth. Nor do we claim coherence beyond whole-proof labels, that context reveals rather than
+repeats a goal's area, that all judges respond alike (D and E use Haiku only), that area labels help
+provers, or that switch labels are correct.
 
 % DRAFT r24: limitations shortened for space; the one-goal sample's stratification and its reweighted contrast
 % added (results/reframe/population_hygiene/REPORT.md part 2).
@@ -35,7 +33,7 @@ ratio is 0.70 [0.55, 0.84] with the statement and 0.75 [0.68, 0.83] without (App
 The matched ratio covers 44.5\% of adjacent pairs, which switch more than the rest (0.129 against 0.093). Steps
 that no rule links to a parent goal form no tree edge (Appendix~\ref{app:goal_tree}).
 
-% DRAFT r24: conclusion shortened for space.
-\paragraph{Conclusion.} Diversity is real and larger outside Mathlib; coherence, along the trace and along the goal
-tree, depends on what the labeller reads: judges given the whole proof follow the goal tree, and Haiku given one
-goal does not. Studies that label proof steps with language models should report the labeller's context.
+% DRAFT (reframe-labelling): for his wording
+\paragraph{Conclusion.} What a language model reads can set much of the order in its step labels, and a shuffle
+counts item similarity and context as order. Studies of language-model step labels should report what the labeller
+reads and use references that keep item similarity.

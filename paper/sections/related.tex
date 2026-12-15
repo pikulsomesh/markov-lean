@@ -1,6 +1,44 @@
 \section{Related work}
 \label{sec:related}
 
+% DRAFT (reframe-labelling): paragraph order changed so the labelling and runs paragraphs come first; their
+% wording is unchanged.
+\paragraph{LLMs as judges and inference from their labels.}
+LLMs now annotate text at scale \citep{gilardi2023chatgpt,ziems2024can}, and
+their known failures as judges include position bias, preference for their
+own outputs, and agreement with humans that varies by task
+\citep{zheng2023judging,wang2024large,panickssery2024llm,bavaresco2025llms}.
+% DRAFT: other-family judges no longer counted here (five run, three kept, Section 3).
+Panels of judges from several model families reduce one family's bias
+\citep{verga2024replacing}, which motivates our checks with judges from other
+families (Section~\ref{sec:method}), and we report chance-corrected agreement
+\citep{cohen1960coefficient,fleiss1971measuring}. Prediction-powered
+inference and design-based supervised learning turn model labels plus a small
+gold sample into valid intervals for population quantities
+\citep{angelopoulos2023prediction,egami2023using}. They need gold labels drawn
+from the same population as the model labels. Our gold set checks benchmark
+statements, not steps inside library proofs (Section~\ref{sec:method}), so it
+cannot anchor such a correction.
+% DRAFT: expert correction called provisional.
+A first sample of expert-labelled steps
+(Appendix~\ref{app:expert}) gives a first, provisional correction for the switch rate.
+
+\paragraph{Runs, segmentation and local coherence.}
+Whether labels come in runs is an old question. The runs test counts them against
+random order \citep{wald1940test}, text segmentation places topic boundaries
+where similarity between neighbouring blocks dips \citep{hearst1997texttiling}
+and scores boundaries by whether positions $k$ apart share a segment
+\citep{beeferman1999statistical,pevzner2002critique}, and entity-grid models
+test coherence against shuffled sentence orders \citep{barzilay2008modeling}.
+Psychologists score clusters and switches in verbal-fluency lists the same way
+\citep{troyer1997clustering,hills2012optimal}. A confound runs through this
+literature: neighbouring units look alike, so similarity alone produces
+runs. Source code is more repetitive than natural language, and much of the
+repetition is local \citep{hindle2012naturalness,tu2014localness}. A shuffle therefore overstates
+coherence, which is why our main statistic compares adjacent steps with
+equally similar steps further apart in the same proof
+(Section~\ref{sec:coherence-def}).
+
 \paragraph{Neural theorem proving in Lean.}
 Language-model provers either generate one tactic at a time and search the
 resulting tree, or write a whole proof and repair it with compiler feedback.
@@ -50,42 +88,6 @@ compares AI-written Lean libraries with Mathlib's top-level areas
 \citep{asher2026census}. These works label or connect whole statements,
 problems and libraries. We label every step of a proof and study the order of
 the labels.
-
-\paragraph{Runs, segmentation and local coherence.}
-Whether labels come in runs is an old question. The runs test counts them against
-random order \citep{wald1940test}, text segmentation places topic boundaries
-where similarity between neighbouring blocks dips \citep{hearst1997texttiling}
-and scores boundaries by whether positions $k$ apart share a segment
-\citep{beeferman1999statistical,pevzner2002critique}, and entity-grid models
-test coherence against shuffled sentence orders \citep{barzilay2008modeling}.
-Psychologists score clusters and switches in verbal-fluency lists the same way
-\citep{troyer1997clustering,hills2012optimal}. A confound runs through this
-literature: neighbouring units look alike, so similarity alone produces
-runs. Source code is more repetitive than natural language, and much of the
-repetition is local \citep{hindle2012naturalness,tu2014localness}. A shuffle therefore overstates
-coherence, which is why our main statistic compares adjacent steps with
-equally similar steps further apart in the same proof
-(Section~\ref{sec:coherence-def}).
-
-\paragraph{LLMs as judges and inference from their labels.}
-LLMs now annotate text at scale \citep{gilardi2023chatgpt,ziems2024can}, and
-their known failures as judges include position bias, preference for their
-own outputs, and agreement with humans that varies by task
-\citep{zheng2023judging,wang2024large,panickssery2024llm,bavaresco2025llms}.
-% DRAFT: other-family judges no longer counted here (five run, three kept, Section 3).
-Panels of judges from several model families reduce one family's bias
-\citep{verga2024replacing}, which motivates our checks with judges from other
-families (Section~\ref{sec:method}), and we report chance-corrected agreement
-\citep{cohen1960coefficient,fleiss1971measuring}. Prediction-powered
-inference and design-based supervised learning turn model labels plus a small
-gold sample into valid intervals for population quantities
-\citep{angelopoulos2023prediction,egami2023using}. They need gold labels drawn
-from the same population as the model labels. Our gold set checks benchmark
-statements, not steps inside library proofs (Section~\ref{sec:method}), so it
-cannot anchor such a correction.
-% DRAFT: expert correction called provisional.
-A first sample of expert-labelled steps
-(Appendix~\ref{app:expert}) gives a first, provisional correction for the switch rate.
 Further related work, including Markov state models (MSMs), which model
 jumps between clusters of goal states, is in
 Appendix~\ref{app:related}.
