@@ -1,0 +1,1208 @@
+{
+"version": 1,
+"mode": "blind",
+"seed": 2,
+"shown": "goal before the step only; no theorem name, no statement, no tactic, no judge label; random order",
+"items": [
+{
+"item": "b001",
+"proof_id": "leandojo:Composition.sigma_pi_composition_eq_iff",
+"step": 8,
+"goal": "𝕜 : Type u_1\nE : Type u_2\nF : Type u_3\nG : Type u_4\nH✝ : Type u_5\ninst✝⁸ : NontriviallyNormedField 𝕜\ninst✝⁷ : NormedAddCommGroup E\ninst✝⁶ : NormedSpace 𝕜 E\ninst✝⁵ : NormedAddCommGroup F\ninst✝⁴ : NormedSpace 𝕜 F\ninst✝³ : NormedAddCommGroup G\ninst✝² : NormedSpace 𝕜 G\ninst✝¹ : NormedAddCommGroup H✝\ninst✝ : NormedSpace 𝕜 H✝\nn : ℕ\na : Composition n\nb : (i : Fin a.length) → Composition (a.blocksFun i)\na' : Composition n\nb' : (i : Fin a'.length) → Composition (a'.blocksFun i)\nH : (ofFn fun i => (b i).blocks) = ofFn fun i => (b' i).blocks\n⊢ a = a'"
+},
+{
+"item": "b002",
+"proof_id": "leandojo:MeasureTheory.progMeasurable_min_stopping_time",
+"step": 3,
+"goal": "Ω : Type u_1\nβ : Type u_2\nι : Type u_3\nm : MeasurableSpace Ω\ninst✝⁷ : LinearOrder ι\ninst✝⁶ : MeasurableSpace ι\ninst✝⁵ : TopologicalSpace ι\ninst✝⁴ : OrderTopology ι\ninst✝³ : SecondCountableTopology ι\ninst✝² : BorelSpace ι\ninst✝¹ : TopologicalSpace β\nu : ι → Ω → β\nτ : Ω → ι\nf : Filtration ι m\ninst✝ : MetrizableSpace ι\nhτ : IsStoppingTime f τ\ni : ι\nm_prod : MeasurableSpace (↑(Set.Iic i) × Ω) := Subtype.instMeasurableSpace.prod (↑f i)\nm_set : (t : Set (↑(Set.Iic i) × Ω)) → MeasurableSpace ↑t := fun x => Subtype.instMeasurableSpace\n⊢ StronglyMeasurable fun p => (fun i ω => min i (τ ω)) (↑p.1) p.2"
+},
+{
+"item": "b003",
+"proof_id": "leandojo:EuclideanGeometry.eq_of_dist_eq_of_dist_eq_of_mem_of_finrank_eq_two",
+"step": 36,
+"goal": "case intro.intro.intro.intro\nV : Type u_1\nP : Type u_2\ninst✝⁴ : NormedAddCommGroup V\ninst✝³ : InnerProductSpace ℝ V\ninst✝² : MetricSpace P\ninst✝¹ : NormedAddTorsor V P\ns : AffineSubspace ℝ P\ninst✝ : FiniteDimensional ℝ ↥s.direction\nhd : finrank ℝ ↥s.direction = 2\nc₁ c₂ p₁ p₂ p : P\nhc₁s : c₁ ∈ s\nhc₂s : c₂ ∈ s\nhp₁s : p₁ ∈ s\nhp₂s : p₂ ∈ s\nhps : p ∈ s\nr₁ r₂ : ℝ\nhc : c₁ ≠ c₂\nhp : p₁ ≠ p₂\nhp₁c₁ : dist p₁ c₁ = r₁\nhp₂c₁ : dist p₂ c₁ = r₁\nhpc₁ : dist p c₁ = r₁\nhp₁c₂ : dist p₁ c₂ = r₂\nhp₂c₂ : dist p₂ c₂ = r₂\nhpc₂ : dist p c₂ = r₂\nho : ⟪c₂ -ᵥ c₁, p₂ -ᵥ p₁⟫_ℝ = 0\nhop : ⟪c₂ -ᵥ c₁, p -ᵥ p₁⟫_ℝ = 0\nb : Fin 2 → V := ![c₂ -ᵥ c₁, p₂ -ᵥ p₁]\nhb : LinearIndependent ℝ b\nhbs : Submodule.span ℝ (Set.range b) = s.direction\nv : V\nhr : Set.range b = {c₂ -ᵥ c₁, p₂ -ᵥ p₁}\nt₁ t₂ : ℝ\nhv : v = t₁ • (c₂ -ᵥ c₁) + t₂ • (p₂ -ᵥ p₁)\n⊢ ∃ t₁ t₂, v = t₁ • (c₂ -ᵥ c₁) + t₂ • (p₂ -ᵥ p₁)"
+},
+{
+"item": "b004",
+"proof_id": "leandojo:Real.continuousOn_tan_Ioo",
+"step": 13,
+"goal": "case intro.inr\nx : ℝ\nhx_gt : ¬-(π / 2) ≥ x\nhx_lt : x < π / 2\nr : ℤ\nhxr_eq : x = (2 * ↑r + 1) * π / 2\nh : r < 0\nhr_le : r ≤ -1\n⊢ 2 * ↑r + 1 ≤ -1"
+},
+{
+"item": "b005",
+"proof_id": "leandojo:Path.trans_range",
+"step": 31,
+"goal": "case neg\nX : Type u_1\nY : Type u_2\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\nx✝ y z : X\nι : Type u_3\nγ : Path x✝ y\na b c : X\nγ₁ : Path a b\nγ₂ : Path b c\nx : X\nt : ℝ\nht0 : 0 ≤ t\nht1 : t ≤ 1\nhxt : γ₂ ⟨t, ⋯⟩ = x\nh : ¬t = 0\n⊢ x ∈\n    range\n      ⇑{ toFun := (fun t => if t ≤ 1 / 2 then γ₁.extend (2 * t) else γ₂.extend (2 * t - 1)) ∘ Subtype.val,\n          continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }"
+},
+{
+"item": "b006",
+"proof_id": "leandojo:Polynomial.degree_list_sum_le",
+"step": 10,
+"goal": "case neg\nR : Type u\nι : Type w\ns : Finset ι\nS : Type u_1\ninst✝ : Semiring S\nl : List S[X]\nh : ¬l.sum = 0\n⊢ ↑(List.foldr max ⊥ (List.map natDegree l)) = ↑(List.foldr max 0 (List.map natDegree l))"
+},
+{
+"item": "b007",
+"proof_id": "leandojo:padicValRat.le_padicValRat_add_of_le",
+"step": 14,
+"goal": "p : ℕ\nhp : Fact (Nat.Prime p)\nq r : ℚ\nhqr : q + r ≠ 0\nh : multiplicity (↑p) (q.num * ↑r.den) ≤ multiplicity (↑p) (r.num * ↑q.den)\nhq : ¬q = 0\nhr : ¬r = 0\nhqn : q.num ≠ 0\nhqd : ↑q.den ≠ 0\nhrn : r.num ≠ 0\nhrd : ↑r.den ≠ 0\nhqreq : q + r = (q.num * ↑r.den + ↑q.den * r.num) /. (↑q.den * ↑r.den)\nhqrd : q.num * ↑r.den + ↑q.den * r.num ≠ 0\n⊢ multiplicity ↑p ↑q.den + multiplicity (↑p) (q.num * ↑r.den) ≤\n    multiplicity ↑p ↑q.den + multiplicity (↑p) (r.num * ↑q.den)"
+},
+{
+"item": "b008",
+"proof_id": "leandojo:lucas_primality",
+"step": 2,
+"goal": "p : ℕ\na : ZMod p\nha : a ^ (p - 1) = 1\nhd : ∀ (q : ℕ), Nat.Prime q → q ∣ p - 1 → a ^ ((p - 1) / q) ≠ 1\nh0 : p ≠ 0\nh1 : p ≠ 1\n⊢ Nat.Prime p"
+},
+{
+"item": "b009",
+"proof_id": "leandojo:integral_bilinear_hasLineDerivAt_right_eq_neg_left_of_integrable",
+"step": 15,
+"goal": "E : Type u_1\nF : Type u_2\nG : Type u_3\nW : Type u_4\ninst✝¹¹ : NormedAddCommGroup E\ninst✝¹⁰ : NormedSpace ℝ E\ninst✝⁹ : NormedAddCommGroup F\ninst✝⁸ : NormedSpace ℝ F\ninst✝⁷ : NormedAddCommGroup G\ninst✝⁶ : NormedSpace ℝ G\ninst✝⁵ : NormedAddCommGroup W\ninst✝⁴ : NormedSpace ℝ W\ninst✝³ : MeasurableSpace E\ninst✝² : BorelSpace E\nμ : Measure E\ninst✝¹ : FiniteDimensional ℝ E\ninst✝ : μ.IsAddHaarMeasure\nf f' : E → F\ng g' : E → G\nB : F →L[ℝ] G →L[ℝ] W\nhf'g : Integrable (fun x => (B (f' x)) (g x)) μ\nhfg' : Integrable (fun x => (B (f x)) (g' x)) μ\nhfg : Integrable (fun x => (B (f x)) (g x)) μ\nhW : CompleteSpace W\nhf : ∀ (x : E), HasLineDerivAt ℝ f (f' x) x 0\nhg : ∀ (x : E), HasLineDerivAt ℝ g (g' x) x 0\nHf' : ∀ (x : E), f' x = 0\nx : E\n⊢ g' x = 0"
+},
+{
+"item": "b010",
+"proof_id": "leandojo:smul_singleton_mem_nhds_of_sigmaCompact",
+"step": 14,
+"goal": "G : Type u_1\nX : Type u_2\ninst✝⁹ : TopologicalSpace G\ninst✝⁸ : TopologicalSpace X\ninst✝⁷ : Group G\ninst✝⁶ : TopologicalGroup G\ninst✝⁵ : MulAction G X\ninst✝⁴ : SigmaCompactSpace G\ninst✝³ : BaireSpace X\ninst✝² : T2Space X\ninst✝¹ : ContinuousSMul G X\ninst✝ : IsPretransitive G X\nU : Set G\nhU : U ∈ 𝓝 1\nx : X\nV : Set G\nV_mem : V ∈ 𝓝 1\nV_closed : IsClosed V\nV_symm : V⁻¹ = V\nVU : V * V ⊆ U\ns : Set G\ns_count : s.Countable\nhs : ⋃ g ∈ s, g • V = univ\nK : ℕ → Set G := compactCovering G\nF : ℕ × ↑s → Set X := fun p => (K p.1 ∩ ↑p.2 • V) • {x}\nthis : Nonempty X\n⊢ ∃ i, (interior (F i)).Nonempty"
+},
+{
+"item": "b011",
+"proof_id": "leandojo:UniformSpace.Completion.mem_uniformity_dist",
+"step": 16,
+"goal": "case refine_2\nα : Type u\nβ : Type v\ninst✝ : PseudoMetricSpace α\ns : Set (Completion α × Completion α)\nhs : s ∈ 𝓤 (Completion α)\nt : Set (Completion α × Completion α)\nht : t ∈ 𝓤 (Completion α)\ntclosed : IsClosed t\nts : t ⊆ s\nA : {x | (↑α x.1, ↑α x.2) ∈ t} ∈ 𝓤 α\nε : ℝ\nεpos : ε > 0\nhε : ∀ {a b : α}, dist a b < ε → (a, b) ∈ {x | (↑α x.1, ↑α x.2) ∈ t}\nx✝ y✝ : Completion α\nhxy : dist x✝ y✝ < ε\nx y : α\n⊢ ε ≤ dist (↑α x) (↑α y) ∨ (↑α x, ↑α y) ∈ t"
+},
+{
+"item": "b012",
+"proof_id": "leandojo:VectorFourier.hasFDerivAt_fourierIntegral",
+"step": 10,
+"goal": "E : Type u_1\ninst✝⁸ : NormedAddCommGroup E\ninst✝⁷ : NormedSpace ℂ E\nV : Type u_2\nW : Type u_3\ninst✝⁶ : NormedAddCommGroup V\ninst✝⁵ : NormedSpace ℝ V\ninst✝⁴ : NormedAddCommGroup W\ninst✝³ : NormedSpace ℝ W\nL : V →L[ℝ] W →L[ℝ] ℝ\nf : V → E\ninst✝² : MeasurableSpace V\ninst✝¹ : BorelSpace V\ninst✝ : SecondCountableTopology V\nμ : Measure V\nhf : Integrable f μ\nhf' : Integrable (fun v => ‖v‖ * ‖f v‖) μ\nw : W\nF : W → V → E := fun w' v => 𝐞 (-(L v) w') • f v\nF' : W → V → W →L[ℝ] E := fun w' v => 𝐞 (-(L v) w') • fourierSMulRight L f v\nB : V → ℝ := fun v => 2 * π * ‖L‖ * ‖v‖ * ‖f v‖\nw' : W\n⊢ Continuous fun p => (L.toLinearMap₂ p.1) p.2"
+},
+{
+"item": "b013",
+"proof_id": "leandojo:Nat.properDivisors_eq_singleton_one_iff_prime",
+"step": 5,
+"goal": "n : ℕ\nh : properDivisors 1 = {1}\n⊢ 2 ≤ 1"
+},
+{
+"item": "b014",
+"proof_id": "leandojo:MeasureTheory.integral_divergence_of_hasFDerivWithinAt_off_countable_aux₂",
+"step": 28,
+"goal": "case refine_1\nE : Type u\ninst✝² : NormedAddCommGroup E\ninst✝¹ : NormedSpace ℝ E\ninst✝ : CompleteSpace E\nn : ℕ\nI : Box (Fin (n + 1))\nf : (Fin (n + 1) → ℝ) → Fin (n + 1) → E\nf' : (Fin (n + 1) → ℝ) → (Fin (n + 1) → ℝ) →L[ℝ] Fin (n + 1) → E\ns : Set (Fin (n + 1) → ℝ)\nhs : s.Countable\nHc : ContinuousOn f (Box.Icc I)\nHd : ∀ x ∈ Box.Ioo I \\ s, HasFDerivAt f (f' x) x\nHi : IntegrableOn (fun x => ∑ i : Fin (n + 1), (f' x) (e i) i) (Box.Icc I) volume\nJ : ℕ →o Box (Fin (n + 1))\nhJ_sub : ∀ (n_1 : ℕ), Box.Icc (J n_1) ⊆ Box.Ioo I\nhJl : ∀ (x : Fin (n + 1)), Tendsto (fun i => (Box.lower ∘ ⇑J) i x) atTop (𝓝 (I.lower x))\nhJu : ∀ (x : Fin (n + 1)), Tendsto (fun i => (Box.upper ∘ ⇑J) i x) atTop (𝓝 (I.upper x))\nhJ_sub' : ∀ (k : ℕ), Box.Icc (J k) ⊆ Set.univ.pi fun\n  ... [truncated] ...\n.Icc (J k)) volume\nHJ_eq :\n  ∀ (k : ℕ),\n    ∫ (x : Fin (n + 1) → ℝ) in Box.Icc (J k), ∑ i : Fin (n + 1), (f' x) (e i) i =\n      ∑ i : Fin (n + 1),\n        ((∫ (x : Fin n → ℝ) in Box.Icc ((J k).face i), f (i.insertNth ((J k).upper i) x) i) -\n          ∫ (x : Fin n → ℝ) in Box.Icc ((J k).face i), f (i.insertNth ((J k).lower i) x) i)\nthis :\n  ∀ (i : Fin (n + 1)) (c : ℕ → ℝ) (d : ℝ),\n    (∀ (k : ℕ), c k ∈ Set.Icc (I.lower i) (I.upper i)) →\n      Tendsto c atTop (𝓝 d) →\n        Tendsto (fun k => ∫ (x : Fin n → ℝ) in Box.Icc ((J k).face i), f (i.insertNth (c k) x) i) atTop\n          (𝓝 (∫ (x : Fin n → ℝ) in Box.Icc (I.face i), f (i.insertNth d x) i))\ni : Fin (n + 1)\nx✝ : i ∈ Finset.univ\n⊢ ∀ (k : ℕ), (J k).lower i ∈ Set.Icc (I.lower i) (I.upper i)"
+},
+{
+"item": "b015",
+"proof_id": "leandojo:Ordinal.mul_principal_add_is_principal_add",
+"step": 10,
+"goal": "case inr.inr.intro.intro\na b : Ordinal.{u}\nhb₁ : b ≠ 1\nhb : Principal (fun x x_1 => x + x_1) b\nh✝ : 0 < a\nhb₁' : 1 ≤ b\nc d : Ordinal.{u}\nhd : ∃ c' < b, d < a * c'\nx : Ordinal.{u}\nhx : x < b\nhx' : c < a * x\n⊢ ∃ c' < b, (fun x x_1 => x + x_1) c d < a * c'"
+},
+{
+"item": "b016",
+"proof_id": "leandojo:integral_comp_abs",
+"step": 17,
+"goal": "case h.e'_5\nf : ℝ → ℝ\neq : ∫ (x : ℝ) in Ioi 0, f |x| = ∫ (x : ℝ) in Ioi 0, f x\nhf : IntegrableOn (fun x => f |x|) (Ioi 0) volume\nint_Iic : IntegrableOn (fun x => f |x|) (Iic 0) volume\nx✝ : ℝ\nhx : x✝ ∈ Iic 0\n⊢ f |x✝| = f (-x✝)"
+},
+{
+"item": "b017",
+"proof_id": "leandojo:HomogeneousLocalization.Away.eventually_smul_mem",
+"step": 8,
+"goal": "case pos\nι : Type u_1\nR : Type u_2\nA : Type u_3\ninst✝⁵ : AddCommMonoid ι\ninst✝⁴ : DecidableEq ι\ninst✝³ : CommRing R\ninst✝² : CommRing A\ninst✝¹ : Algebra R A\n𝒜 : ι → Submodule R A\ninst✝ : GradedAlgebra 𝒜\nx : Submonoid A\nf : A\nm : ι\nhf : f ∈ 𝒜 m\nz : Away 𝒜 f\nk : ℕ\nhk : f ^ k = den z\nk' : ℕ\nhk' : k ≤ k'\nhfk : f ^ k = 0\n⊢ ∃ x ∈ 𝒜 (k' • m), (algebraMap A (at Submonoid.powers f)) x = f ^ k' • val z"
+},
+{
+"item": "b018",
+"proof_id": "leandojo:Ideal.subset_union_prime",
+"step": 31,
+"goal": "case neg.inr.intro\nR✝ : Type u\nι : Type u_1\ninst✝¹ : CommSemiring R✝\nI✝ J K L : Ideal R✝\nR : Type u\ninst✝ : CommRing R\ns : Finset ι\nf : ι → Ideal R\na b : ι\nhp : ∀ i ∈ s, i ≠ a → i ≠ b → (f i).IsPrime\nI : Ideal R\nh : ↑I ⊆ ⋃ i ∈ ↑s, ↑(f i)\nhas : a ∉ s\nhbs : b ∉ s\ni : ι\nhis : i ∈ s\n⊢ ∃ i ∈ s, I ≤ f i"
+},
+{
+"item": "b019",
+"proof_id": "leandojo:exists_subalgebra_of_fg",
+"step": 9,
+"goal": "case intro.intro.convert_3\nR : Type u\nS : Type v\nA : Type w\nB : Type u₁\nC : Type u_1\ninst✝⁶ : CommSemiring A\ninst✝⁵ : CommSemiring B\ninst✝⁴ : Semiring C\ninst✝³ : Algebra A B\ninst✝² : Algebra B C\ninst✝¹ : Algebra A C\ninst✝ : IsScalarTower A B C\nx : Finset C\nhx : Algebra.adjoin A ↑x = ⊤\ny : Finset C\nhy : span B ↑y = ⊤\nf : C → C → B\nhf : ∀ (x : C), ∑ i ∈ y, f x i • i = x\ns : Finset B := image₂ f (x ∪ y * y) y\nhxy : ∀ xi ∈ x, xi ∈ span ↥(Algebra.adjoin A ↑s) ↑(insert 1 y)\nhyy :\n  span ↥(Algebra.adjoin A ↑s) ↑(insert 1 y) * span ↥(Algebra.adjoin A ↑s) ↑(insert 1 y) ≤\n    span ↥(Algebra.adjoin A ↑s) ↑(insert 1 y)\n⊢ restrictScalars A (span ↥(Algebra.adjoin A ↑s) ↑(insert 1 y)) = restrictScalars A ⊤"
+},
+{
+"item": "b020",
+"proof_id": "leandojo:Affine.Triangle.eq_orthocenter_of_forall_mem_altitude",
+"step": 7,
+"goal": "V : Type u_1\nP : Type u_2\ninst✝³ : NormedAddCommGroup V\ninst✝² : InnerProductSpace ℝ V\ninst✝¹ : MetricSpace P\ninst✝ : NormedAddTorsor V P\nt : Triangle ℝ P\ni₁ i₂ : Fin 3\np : P\nh₁₂ : i₁ ≠ i₂\ni₃ : Fin 3\nh₂ : p ∈ mongePlane t i₃ i₁\nh₁ : p ∈ mongePlane t i₃ i₂\nh₂₃ : i₂ ≠ i₃\nh₁₃ : i₁ ≠ i₃\n⊢ ∀ (i : Fin 3), i₃ ≠ i → p ∈ mongePlane t i₃ i"
+},
+{
+"item": "b021",
+"proof_id": "leandojo:ProbabilityTheory.sum_prob_mem_Ioc_le",
+"step": 8,
+"goal": "Ω : Type u_1\ninst✝¹ : MeasureSpace Ω\ninst✝ : IsProbabilityMeasure ℙ\nX : Ω → ℝ\nhint : Integrable X ℙ\nhnonneg : 0 ≤ X\nK N : ℕ\nhKN : K ≤ N\nρ : Measure ℝ := Measure.map X ℙ\nthis : IsProbabilityMeasure ρ\n⊢ ∑ j ∈ range K, ∑ i ∈ Ico j N, ∫ (x : ℝ) in ↑i..↑(i + 1), 1 ∂ρ =\n    ∑ i ∈ range N, ∑ j ∈ range (min (i + 1) K), ∫ (x : ℝ) in ↑i..↑(i + 1), 1 ∂ρ"
+},
+{
+"item": "b022",
+"proof_id": "leandojo:MeasureTheory.Measure.iInf_rat_gt_prod_Iic",
+"step": 5,
+"goal": "case h.e_6.h.e_a.h.refine_1\nα : Type u_1\nβ : Type u_2\nmα : MeasurableSpace α\nmβ : MeasurableSpace β\nκ : ↥(kernel α (β × ℝ))\nν : ↥(kernel α β)\nf : α × β → ℚ → ℝ\nρ : Measure (α × ℝ)\ninst✝ : IsFiniteMeasure ρ\ns : Set α\nhs : MeasurableSet s\nt : ℚ\nx : ℝ\nh : ∀ (a : ℚ), t < a → x ≤ ↑a\n⊢ x ≤ ↑t"
+},
+{
+"item": "b023",
+"proof_id": "leandojo:AlgebraicGeometry.StructureSheaf.normalize_finite_fraction_representation",
+"step": 46,
+"goal": "case refine_3.hv\nR : Type u\ninst✝ : CommRing R\nU : Opens ↑(PrimeSpectrum.Top R)\ns : ↑((structureSheaf R).val.obj { unop := U })\nι : Type u_1\nt : Finset ι\na h : ι → R\niDh : (i : ι) → PrimeSpectrum.basicOpen (h i) ⟶ U\nh_cover : U ≤ ⨆ i ∈ t, PrimeSpectrum.basicOpen (h i)\nhs : ∀ (i : ι), const R (a i) (h i) (PrimeSpectrum.basicOpen (h i)) ⋯ = ((structureSheaf R).val.map (iDh i).op) s\nfractions_eq :\n  ∀ (i j : ι),\n    IsLocalization.mk' (Localization.Away (h i * h j)) (a i * h j) ⟨h i * h j, ⋯⟩ =\n      IsLocalization.mk' (Localization.Away (h i * h j)) (h i * a j) ⟨h i * h j, ⋯⟩\nexists_power : ∀ (i j : ι), ∃ n, a i * h j * (h i * h j) ^ n = h i * a j * (h i * h j) ^ n\nn : ι × ι → ℕ := fun p => ⋯.choose\nn_spec : ∀ (p : ι × ι), a p.1 * h p.2 * (h p.1 * h p.2) ^ ⋯.choose = h p.1 * a p.2 * (h p.1 * h p.2) ^ ⋯.choose\nN : ℕ := (t ×ˢ t).sup n\nbasic_opens_eq : ∀ (i : ι), PrimeSpectrum.basicOpen (h i ^ (N + 1)) = PrimeSpectrum.basicOpen (h i)\ni : ι\na✝ : i ∈ t\n⊢ ∀ x ∈ PrimeSpectrum.basicOpen (h i ^ (N + 1)), h i ∈ x.asIdeal.primeCompl"
+},
+{
+"item": "b024",
+"proof_id": "leandojo:ProbabilityTheory.lintegral_gammaPDF_eq_one",
+"step": 7,
+"goal": "case hf\na r : ℝ\nha : 0 < a\nhr : 0 < r\nleftSide : ∫⁻ (x : ℝ) in Iio 0, gammaPDF a r x = 0\nrightSide :\n  ∫⁻ (x : ℝ) in Ici 0, gammaPDF a r x =\n    ∫⁻ (x : ℝ) in Ici 0, ENNReal.ofReal (r ^ a / Gamma a * x ^ (a - 1) * rexp (-(r * x)))\n⊢ ∀ᵐ (x : ℝ), x ∈ Ici 0 → 0 x ≤ r ^ a / Gamma a * x ^ (a - 1) * rexp (-(r * x))"
+},
+{
+"item": "b025",
+"proof_id": "leandojo:AkraBazziRecurrence.GrowsPolynomially.eventually_zero_of_frequently_zero",
+"step": 6,
+"goal": "case lb\nf : ℝ → ℝ\nhf✝ : GrowsPolynomially f\nhf' : ∀ (a : ℝ), ∃ b ≥ a, f b = 0\nc₁ : ℝ\nhc₁_mem : c₁ > 0\nc₂ : ℝ\nhc₂_mem : c₂ > 0\nhf : ∀ᶠ (x : ℝ) in atTop, ∀ u ∈ Set.Icc (1 / 2 * x) x, f u ∈ Set.Icc (c₁ * f x) (c₂ * f x)\nx : ℝ\nhx : ∀ (y : ℝ), x ≤ y → ∀ u ∈ Set.Icc (1 / 2 * y) y, f u ∈ Set.Icc (c₁ * f y) (c₂ * f y)\nhx_pos : 0 < x\nx₀ : ℝ\nhx₀_ge : x₀ ≥ max x 1\nhx₀ : f x₀ = 0\nx₀_pos : 0 < x₀\nhmain : ∀ (m : ℕ) (z : ℝ), x ≤ z → z ∈ Set.Icc (2 ^ (-↑m - 1) * x₀) (2 ^ (-↑m) * x₀) → f z = 0\n⊢ 2 ^ (-↑⌊-logb 2 (x / x₀)⌋₊ - 1) * x₀ ≤ x\n\ncase ub\nf : ℝ → ℝ\nhf✝ : GrowsPolynomially f\nhf' : ∀ (a : ℝ), ∃ b ≥ a, f b = 0\nc₁ : ℝ\nhc₁_mem : c₁ > 0\nc₂ : ℝ\nhc₂_mem : c₂ > 0\nhf : ∀ᶠ (x : ℝ) in atTop, ∀ u ∈ Set.Icc (1 / 2 * x) x, f u ∈ Set.Icc (c₁ * f x) (c₂ * f x)\nx : ℝ\nhx : ∀ (y : ℝ), x ≤ y → ∀ u ∈ Set.Icc (1 / 2 * y) y, f u ∈ Set.Icc (c₁ * f y) (c₂ * f y)\nhx_pos : 0 < x\nx₀ : ℝ\nhx₀_ge : x₀ ≥ max x 1\nhx₀ : f x₀ = 0\nx₀_pos : 0 < x₀\nhmain : ∀ (m : ℕ) (z : ℝ), x ≤ z → z ∈ Set.Icc (2 ^ (-↑m - 1) * x₀) (2 ^ (-↑m) * x₀) → f z = 0\n⊢ x ≤ 2 ^ (-↑⌊-logb 2 (x / x₀)⌋₊) * x₀"
+},
+{
+"item": "b026",
+"proof_id": "leandojo:CategoryTheory.isVanKampenColimit_extendCofan",
+"step": 3,
+"goal": "J : Type v'\ninst✝⁵ : Category.{u', v'} J\nC : Type u\ninst✝⁴ : Category.{v, u} C\nK : Type u_1\ninst✝³ : Category.{?u.306842, u_1} K\nD : Type u_2\ninst✝² : Category.{?u.306849, u_2} D\nn : ℕ\nf : Fin (n + 1) → C\nc₁ : Cofan fun i => f i.succ\nc₂ : BinaryCofan (f 0) c₁.pt\nt₁ : IsVanKampenColimit c₁\nt₂ : IsVanKampenColimit c₂\ninst✝¹ : ∀ {Z : C} (i : Z ⟶ c₂.pt), HasPullback c₂.inr i\ninst✝ : HasFiniteCoproducts C\nF : Discrete (Fin (n + 1)) ⥤ C\nc : Cocone F\nα : F ⟶ Discrete.functor f\ni : c.pt ⟶ (extendCofan c₁ c₂).pt\ne : α ≫ (extendCofan c₁ c₂).ι = c.ι ≫ (Functor.const (Discrete (Fin (n + 1)))).map i\nhα : NatTrans.Equifibered α\nHc : IsColimit c\nj : Fin (n + 1)\n⊢ IsPullback (c.ι.app { as := j }) (α.app { as := j }) i ((extendCofan c₁ c₂).ι.app { as := j })"
+},
+{
+"item": "b027",
+"proof_id": "leandojo:ProbabilityTheory.IndepFun.integrable_right_of_integrable_mul",
+"step": 0,
+"goal": "Ω : Type u_1\nmΩ : MeasurableSpace Ω\nμ : Measure Ω\nf g : Ω → ℝ≥0∞\nX✝ Y✝ : Ω → ℝ\nβ : Type u_2\ninst✝² : MeasurableSpace β\nX Y : Ω → β\ninst✝¹ : NormedDivisionRing β\ninst✝ : BorelSpace β\nhXY : IndepFun X Y μ\nh'XY : Integrable (X * Y) μ\nhX : AEStronglyMeasurable X μ\nhY : AEStronglyMeasurable Y μ\nh'X : ¬X =ᶠ[ae μ] 0\n⊢ Integrable Y μ"
+},
+{
+"item": "b028",
+"proof_id": "leandojo:SimpleGraph.incMatrix_transpose_mul_diag",
+"step": 1,
+"goal": "R : Type u_1\nα : Type u_2\nG : SimpleGraph α\ninst✝³ : Fintype (Sym2 α)\ninst✝² : NonAssocSemiring R\na b : α\ne : Sym2 α\ninst✝¹ : Fintype α\ninst✝ : Decidable (e ∈ G.edgeSet)\n⊢ ↑(filter (fun x => e ∈ G.incidenceSet x) univ).card = if e ∈ G.edgeSet then 2 else 0"
+},
+{
+"item": "b029",
+"proof_id": "leandojo:round_le",
+"step": 4,
+"goal": "case inr.h\nF : Type u_1\nα : Type u_2\nβ : Type u_3\ninst✝¹ : LinearOrderedRing α\ninst✝ : FloorRing α\nx : α\nz : ℤ\nhx : x < ↑z\n⊢ 1 - fract x ≤ |x - ↑z|"
+},
+{
+"item": "b030",
+"proof_id": "leandojo:NormedAddGroupHom.ker_completion",
+"step": 5,
+"goal": "case intro.intro\nG : Type u_1\ninst✝² : SeminormedAddCommGroup G\nH : Type u_2\ninst✝¹ : SeminormedAddCommGroup H\nK : Type u_3\ninst✝ : SeminormedAddCommGroup K\nf : NormedAddGroupHom G H\nC : ℝ\nh : f.SurjectiveOnWith f.range C\nhatg : Completion G\nhatg_in : f.completion hatg = 0\nε : ℝ\nε_pos : 0 < ε\nC' : ℝ\nC'_pos : C' > 0\nhC' : f.SurjectiveOnWith f.range C'\n⊢ ∃ b ∈ ↑(toCompl.comp (incl f.ker)).range, ‖hatg - b‖ < ε"
+},
+{
+"item": "b031",
+"proof_id": "leandojo:MeasureTheory.lintegral_comp_eq_lintegral_meas_le_mul",
+"step": 19,
+"goal": "case h\nα : Type u_1\ninst✝ : MeasurableSpace α\nf : α → ℝ\ng : ℝ → ℝ\ns : Set α\nμ : Measure α\nf_nn : 0 ≤ᶠ[ae μ] f\nf_mble : AEMeasurable f μ\ng_intble : ∀ t > 0, IntervalIntegrable g volume 0 t\ng_nn : ∀ᵐ (t : ℝ) ∂volume.restrict (Ioi 0), 0 ≤ g t\nG : ℝ → ℝ\nG_mble : Measurable G\nG_nn : 0 ≤ G\ng_eq_G : g =ᶠ[ae (volume.restrict (Ioi 0))] G\ng_eq_G_on : ∀ (t : ℝ), g =ᶠ[ae (volume.restrict (Ioc 0 t))] G\nG_intble : ∀ t > 0, IntervalIntegrable G volume 0 t\nF : α → ℝ\nF_mble : Measurable F\nF_nn : 0 ≤ F\nf_eq_F : f =ᶠ[ae μ] F\nt : ℝ\nht : g t = G t\n⊢ μ {a | t ≤ f a} * ENNReal.ofReal (g t) = μ {a | t ≤ F a} * ENNReal.ofReal (G t)"
+},
+{
+"item": "b032",
+"proof_id": "leandojo:MeasureTheory.SeparableSpace.exists_measurable_partition_diam_le",
+"step": 12,
+"goal": "case pos.refine_2.h\nι : Type u_1\nΩ : Type u_2\ninst✝³ : PseudoMetricSpace Ω\ninst✝² : SeparableSpace Ω\ninst✝¹ : MeasurableSpace Ω\ninst✝ : OpensMeasurableSpace Ω\nε : ℝ\nε_pos : 0 < ε\nX_emp : IsEmpty Ω\n⊢ univ = ∅"
+},
+{
+"item": "b033",
+"proof_id": "leandojo:Hindman.exists_idempotent_ultrafilter_le_FP",
+"step": 12,
+"goal": "case refine_2.htn\nM : Type u_1\ninst✝ : Semigroup M\na : Stream' M\nS : Set (Ultrafilter M) := ⋂ n, {U | ∀ᶠ (m : M) in ↑U, m ∈ FP (Stream'.drop n a)}\nn : ℕ\n⊢ {U | ∀ᶠ (m : M) in ↑U, m ∈ FP (Stream'.drop n a)}.Nonempty"
+},
+{
+"item": "b034",
+"proof_id": "leandojo:Ordinal.exists_fundamental_sequence",
+"step": 14,
+"goal": "case intro.intro.intro.intro.intro.refine_3\nα : Type u_1\nr✝ : α → α → Prop\na : Ordinal.{u}\nι : Type u\nf : ι → Ordinal.{u}\nhf : lsub f = a\nhι : #ι = a.cof\nr : ι → ι → Prop\nwo : IsWellOrder ι r\nhr : (#ι).ord = type r\nthis✝ : IsWellOrder ι r\nr' : ↑{i | ∀ (j : ι), r j i → f j < f i} → ↑{i | ∀ (j : ι), r j i → f j < f i} → Prop :=\n  Subrel r {i | ∀ (j : ι), r j i → f j < f i}\nhrr' : r' ↪r r := Subrel.relEmbedding r {i | ∀ (j : ι), r j i → f j < f i}\nthis : IsWellOrder (↑{i | ∀ (j : ι), r j i → f j < f i}) r'\n⊢ ∀ (i : ι), f i < (type r').blsub fun i x => f ↑(enum r' i x)"
+},
+{
+"item": "b035",
+"proof_id": "leandojo:CategoryTheory.IsVanKampenColimit.map_reflective",
+"step": 14,
+"goal": "J : Type v'\ninst✝⁹ : Category.{u', v'} J\nC : Type u\ninst✝⁸ : Category.{v, u} C\nK : Type u_1\ninst✝⁷ : Category.{?u.207386, u_1} K\nD : Type u_2\ninst✝⁶ : Category.{u_3, u_2} D\ninst✝⁵ : HasColimitsOfShape J C\nGl : C ⥤ D\nGr : D ⥤ C\nadj : Gl ⊣ Gr\ninst✝⁴ : Gr.Full\ninst✝³ : Gr.Faithful\nF : J ⥤ D\nc : Cocone (F ⋙ Gr)\nH : IsVanKampenColimit c\ninst✝² : ∀ (X : D) (f : X ⟶ Gl.obj c.pt), HasPullback (Gr.map f) (adj.unit.app c.pt)\ninst✝¹ : (X : D) → (f : X ⟶ Gl.obj c.pt) → PreservesLimit (cospan (Gr.map f) (adj.unit.app c.pt)) Gl\ninst✝ : (X : C) → (i : J) → (f : X ⟶ c.pt) → PreservesLimit (cospan f (c.ι.app i)) Gl\nthis✝² : PreservesLimitsOfSize.{?u.210846, ?u.210845, u_3, v, u_2, u} Gr\nthis✝¹ : PreservesColimitsOfSize.{u', v', v, u_3, u, u_2} Gl\nF' : J ⥤ D\n  ... [truncated] ...\napp (F'.toPrefunctor.1 j) ≫ α.app j\nβ : F' ⋙ Gr ⋙ Gl ≅ F' := isoWhiskerLeft F' (asIso adj.counit) ≪≫ F'.rightUnitor\nhl : IsColimit ((Cocones.precompose β.hom).obj c') := (IsColimit.precomposeHomEquiv β c').symm hc'\nhr : IsColimit (Gl.mapCocone (colimit.cocone (F' ⋙ Gr))) := isColimitOfPreserves Gl (colimit.isColimit (F' ⋙ Gr))\nthis✝ : α.app j = β.inv.app j ≫ Gl.map (Gr.map (α'.app j))\nthis :\n  f =\n    (hl.coconePointUniqueUpToIso hr).hom ≫ Gl.map (colimit.desc (F' ⋙ Gr) { pt := c.pt, ι := whiskerRight α' Gr ≫ c.ι })\n⊢ IsPullback (c'.ι.app j) (β.inv.app j ≫ Gl.map (Gr.map (α'.app j)))\n    ((hl.coconePointUniqueUpToIso hr).hom ≫\n      Gl.map (colimit.desc (F' ⋙ Gr) { pt := c.pt, ι := whiskerRight α' Gr ≫ c.ι }))\n    ((Gl.mapCocone c).ι.app j)"
+},
+{
+"item": "b036",
+"proof_id": "leandojo:Ideal.natAbs_det_equiv",
+"step": 7,
+"goal": "case neg.inr\nS : Type u_1\ninst✝⁷ : CommRing S\ninst✝⁶ : IsDomain S\ninst✝⁵ : Nontrivial S\ninst✝⁴ : IsDedekindDomain S\ninst✝³ : Module.Free ℤ S\ninst✝² : Module.Finite ℤ S\nI : Ideal S\nE : Type u_2\ninst✝¹ : EquivLike E S ↥I\ninst✝ : AddEquivClass E S ↥I\ne : E\nhI : ¬I = ⊥\nι : Type u_1 := Module.Free.ChooseBasisIndex ℤ S\nb : Basis (Module.Free.ChooseBasisIndex ℤ S) ℤ S := Module.Free.chooseBasis ℤ S\nh✝ : Nonempty ι\nthis✝ : Fintype (S ⧸ I) := I.fintypeQuotientOfFreeOfNeBot hI\nthis : DecidableEq ι := Classical.decEq ι\na : Module.Free.ChooseBasisIndex ℤ S → ℤ := smithCoeffs b I hI\n⊢ (LinearMap.det (↑ℤ (Submodule.subtype I) ∘ₗ (↑e).toIntLinearMap)).natAbs = absNorm I"
+},
+{
+"item": "b037",
+"proof_id": "leandojo:Set.inj_on_of_surj_on_of_ncard_le",
+"step": 14,
+"goal": "α : Type u_1\nβ : Type u_2\ns t✝ : Set α\nf✝ : α → β\nt : Set β\nf : (a : α) → a ∈ s → β\nhf : ∀ (a : α) (ha : a ∈ s), f a ha ∈ t\nhsurj✝ : ∀ b ∈ t, ∃ a, ∃ (ha : a ∈ s), f a ha = b\nhst : s.ncard ≤ t.ncard\na₁ : α\nha₁ : a₁ ∈ s\na₂ : α\nha₂ : a₂ ∈ s\nha₁a₂ : f a₁ ha₁ = f a₂ ha₂\nhs : autoParam s.Finite _auto✝\nf' : ↑s → ↑t := fun x => ⟨f ↑x ⋯, ⋯⟩\nhsurj : Function.Surjective f'\nthis✝ : Fintype ↑s\nthis : Fintype ↑t\nf'' : (a : α) → a ∈ s.toFinset → β := fun a h => f a ⋯\n⊢ ∀ b ∈ t.toFinset, ∃ a, ∃ (ha : a ∈ s.toFinset), f'' a ha = b"
+},
+{
+"item": "b038",
+"proof_id": "leandojo:ProbabilityTheory.kernel.Indep.indepSet_of_measurableSet",
+"step": 0,
+"goal": "α : Type u_1\nΩ : Type u_2\nι : Type u_3\n_mα : MeasurableSpace α\ns✝ t✝ : Set Ω\nS T : Set (Set Ω)\nm₁ m₂ m0 : MeasurableSpace Ω\nκ : ↥(kernel α Ω)\nμ : Measure α\nh_indep : Indep m₁ m₂ κ μ\ns t : Set Ω\nhs : MeasurableSet s\nht : MeasurableSet t\n⊢ IndepSet s t κ μ"
+},
+{
+"item": "b039",
+"proof_id": "leandojo:Ideal.subset_union_prime",
+"step": 32,
+"goal": "case neg.inr.intro.intro.intro\nR✝ : Type u\nι : Type u_1\ninst✝¹ : CommSemiring R✝\nI✝ J K L : Ideal R✝\nR : Type u\ninst✝ : CommRing R\nf : ι → Ideal R\na b : ι\nI : Ideal R\ni : ι\nt : Finset ι\nleft✝ : i ∉ t\nhp : ∀ i_1 ∈ insert i t, i_1 ≠ a → i_1 ≠ b → (f i_1).IsPrime\nh : ↑I ⊆ ⋃ i_1 ∈ ↑(insert i t), ↑(f i_1)\nhas : a ∉ insert i t\nhbs : b ∉ insert i t\nhis : i ∈ insert i t\n⊢ ∃ i_1 ∈ insert i t, I ≤ f i_1"
+},
+{
+"item": "b040",
+"proof_id": "leandojo:MeasureTheory.Measure.measure_isMulInvariant_eq_smul_of_isCompact_closure_of_innerRegularCompactLTTop",
+"step": 1,
+"goal": "G : Type u_1\ninst✝⁹ : TopologicalSpace G\ninst✝⁸ : Group G\ninst✝⁷ : TopologicalGroup G\ninst✝⁶ : MeasurableSpace G\ninst✝⁵ : BorelSpace G\ninst✝⁴ : LocallyCompactSpace G\nμ' μ : Measure G\ninst✝³ : μ.IsHaarMeasure\ninst✝² : IsFiniteMeasureOnCompacts μ'\ninst✝¹ : μ'.IsMulLeftInvariant\ninst✝ : μ.InnerRegularCompactLTTop\ns : Set G\nhs : MeasurableSet s\nh's : IsCompact (closure s)\n⊢ μ' s ≤ μ'.haarScalarFactor μ • μ s"
+},
+{
+"item": "b041",
+"proof_id": "leandojo:Ordinal.exists_fundamental_sequence",
+"step": 13,
+"goal": "case intro.intro.intro.intro.intro.refine_3\nα : Type u_1\nr✝ : α → α → Prop\na : Ordinal.{u}\nι : Type u\nf : ι → Ordinal.{u}\nhf : lsub f = a\nhι : #ι = a.cof\nr : ι → ι → Prop\nwo : IsWellOrder ι r\nhr : (#ι).ord = type r\nthis✝ : IsWellOrder ι r\nr' : ↑{i | ∀ (j : ι), r j i → f j < f i} → ↑{i | ∀ (j : ι), r j i → f j < f i} → Prop :=\n  Subrel r {i | ∀ (j : ι), r j i → f j < f i}\nhrr' : r' ↪r r := Subrel.relEmbedding r {i | ∀ (j : ι), r j i → f j < f i}\nthis : IsWellOrder (↑{i | ∀ (j : ι), r j i → f j < f i}) r'\n⊢ a ≤ (type r').blsub fun i x => f ↑(enum r' i x)"
+},
+{
+"item": "b042",
+"proof_id": "leandojo:Vitali.exists_disjoint_covering_ae",
+"step": 2,
+"goal": "α : Type u_1\nι : Type u_2\ninst✝⁴ : MetricSpace α\ninst✝³ : MeasurableSpace α\ninst✝² : OpensMeasurableSpace α\ninst✝¹ : SecondCountableTopology α\nμ : Measure α\ninst✝ : IsLocallyFiniteMeasure μ\ns : Set α\nt : Set ι\nC : ℝ≥0\nr : ι → ℝ\nc : ι → α\nB : ι → Set α\nhB : ∀ a ∈ t, B a ⊆ closedBall (c a) (r a)\nμB : ∀ a ∈ t, μ (closedBall (c a) (3 * r a)) ≤ ↑C * μ (B a)\nht : ∀ a ∈ t, (interior (B a)).Nonempty\nh't : ∀ a ∈ t, IsClosed (B a)\nhf : ∀ x ∈ s, ∀ ε > 0, ∃ a ∈ t, r a ≤ ε ∧ c a = x\nR : α → ℝ\nhR0 : ∀ (x : α), 0 < R x\nhR1 : ∀ (x : α), R x ≤ 1\nhRμ : ∀ (x : α), μ (closedBall x (20 * R x)) < ⊤\n⊢ ∃ u ⊆ t, u.Countable ∧ u.PairwiseDisjoint B ∧ μ (s \\ ⋃ a ∈ u, B a) = 0"
+},
+{
+"item": "b043",
+"proof_id": "leandojo:List.isCycle_formPerm",
+"step": 10,
+"goal": "case h.right.intro\nα : Type u_1\ninst✝ : DecidableEq α\nl' : List α\ny : α\nl : List α\ntail_ih✝ : ∀ (x : α), (x :: l).Nodup → 2 ≤ (x :: l).length → (x :: l).formPerm.IsCycle\nx : α\nhl : (x :: y :: l).Nodup\nhn : 2 ≤ (x :: y :: l).length\nw : α\nhw : (x :: y :: l).formPerm w ≠ w\nthis : w ∈ x :: y :: l\nk : Fin (x :: y :: l).length\nhk : (x :: y :: l).get k = w\n⊢ (x :: y :: l).formPerm.SameCycle x w"
+},
+{
+"item": "b044",
+"proof_id": "leandojo:CategoryTheory.Limits.Types.coequalizer_preimage_image_eq_of_preimage_eq",
+"step": 8,
+"goal": "X Y Z : Type u\nf g : X ⟶ Y\nπ : Y ⟶ Z\ne : f ≫ π = g ≫ π\nh : IsColimit (Cofork.ofπ π e)\nU : Set Y\nH : f ⁻¹' U = g ⁻¹' U\nlem : ∀ (x y : Y), CoequalizerRel f g x y → (x ∈ U ↔ y ∈ U)\n⊢ ∀ {x y : Y}, (x ∈ U ↔ y ∈ U) → (y ∈ U ↔ x ∈ U)"
+},
+{
+"item": "b045",
+"proof_id": "leandojo:exists_smooth_zero_one_of_isClosed",
+"step": 2,
+"goal": "case intro.intro\nι✝ : Type uι\nE : Type uE\ninst✝¹⁰ : NormedAddCommGroup E\ninst✝⁹ : NormedSpace ℝ E\ninst✝⁸ : FiniteDimensional ℝ E\nF : Type uF\ninst✝⁷ : NormedAddCommGroup F\ninst✝⁶ : NormedSpace ℝ F\nH : Type uH\ninst✝⁵ : TopologicalSpace H\nI : ModelWithCorners ℝ E H\nM : Type uM\ninst✝⁴ : TopologicalSpace M\ninst✝³ : ChartedSpace H M\ninst✝² : SmoothManifoldWithCorners I M\ninst✝¹ : T2Space M\ninst✝ : SigmaCompactSpace M\ns t : Set M\nhs : IsClosed s\nht : IsClosed t\nhd : Disjoint s t\nthis : ∀ x ∈ t, sᶜ ∈ 𝓝 x\nι : Type uM\nf : SmoothBumpCovering ι I M t\nhf : f.IsSubordinate fun x => sᶜ\n⊢ ∃ f, EqOn (⇑f) 0 s ∧ EqOn (⇑f) 1 t ∧ ∀ (x : M), f x ∈ Icc 0 1"
+},
+{
+"item": "b046",
+"proof_id": "leandojo:ProbabilityTheory.sum_prob_mem_Ioc_le",
+"step": 4,
+"goal": "Ω : Type u_1\ninst✝¹ : MeasureSpace Ω\ninst✝ : IsProbabilityMeasure ℙ\nX : Ω → ℝ\nhint : Integrable X ℙ\nhnonneg : 0 ≤ X\nK N : ℕ\nhKN : K ≤ N\nρ : Measure ℝ := Measure.map X ℙ\nthis : IsProbabilityMeasure ρ\n⊢ ∑ j ∈ range K, ∫ (x : ℝ) in ↑j..↑N, 1 ∂ρ = ∑ j ∈ range K, ∑ i ∈ Ico j N, ∫ (x : ℝ) in ↑i..↑(i + 1), 1 ∂ρ"
+},
+{
+"item": "b047",
+"proof_id": "leandojo:ProbabilityTheory.kernel.Indep.indepSet_of_measurableSet",
+"step": 3,
+"goal": "case refine_1.refine_2\nα : Type u_1\nΩ : Type u_2\nι : Type u_3\n_mα : MeasurableSpace α\ns✝ t✝ : Set Ω\nS T : Set (Set Ω)\nm₁ m₂ m0 : MeasurableSpace Ω\nκ : ↥(kernel α Ω)\nμ : Measure α\nh_indep : Indep m₁ m₂ κ μ\ns t : Set Ω\nhs : MeasurableSet s\nht : MeasurableSet t\ns' t' : Set Ω\nhs' : s' ∈ {s_1 | MeasurableSet s_1}\nht' : t' ∈ {s | MeasurableSet s}\n⊢ (fun u => MeasurableSet u) ∅"
+},
+{
+"item": "b048",
+"proof_id": "leandojo:Convex.strictConvex'",
+"step": 5,
+"goal": "case neg.intro\nι : Type u_1\n𝕜 : Type u_2\nE : Type u_3\ninst✝⁵ : LinearOrderedField 𝕜\ninst✝⁴ : AddCommGroup E\ninst✝³ : Module 𝕜 E\ninst✝² : TopologicalSpace E\ninst✝¹ : TopologicalAddGroup E\ninst✝ : ContinuousConstSMul 𝕜 E\ns : Set E\nhs : Convex 𝕜 s\nh : (s \\ interior s).Pairwise fun x y => ∃ c, (lineMap x y) c ∈ interior s\nx : E\nhx : x ∈ s\ny : E\nhy : y ∈ s\nhne : x ≠ y\nhx' : x ∉ interior s\nhy' : y ∉ interior s\nc : 𝕜\nhc : (lineMap x y) c ∈ interior s\n⊢ openSegment 𝕜 x y ⊆ interior s"
+},
+{
+"item": "b049",
+"proof_id": "leandojo:MeasureTheory.condexp_indicator",
+"step": 26,
+"goal": "case refine_1\nα : Type u_1\n𝕜 : Type u_2\nE : Type u_3\nm m0 : MeasurableSpace α\ninst✝² : NormedAddCommGroup E\ninst✝¹ : NormedSpace ℝ E\ninst✝ : CompleteSpace E\nμ : Measure α\nf : α → E\ns : Set α\nhf_int : Integrable f μ\nhs : MeasurableSet s\nhm : m ≤ m0\nhμm this✝ : SigmaFinite (μ.trim hm)\nthis : s.indicator (μ[f|m]) =ᶠ[ae μ] s.indicator (μ[s.indicator f + sᶜ.indicator f|m])\n⊢ s.indicator f =ᶠ[ae (μ.restrict sᶜ)] 0"
+},
+{
+"item": "b050",
+"proof_id": "leandojo:NumberField.Units.rootsOfUnity_eq_one",
+"step": 4,
+"goal": "case refine_1\nK : Type u_1\ninst✝¹ : Field K\ninst✝ : NumberField K\nk : ℕ+\nhc : (↑k).Coprime ↑(torsionOrder K)\nζ : (𝓞 K)ˣ\nh : ζ ^ ↑k = 1\n⊢ orderOf ζ ∣ ↑k"
+},
+{
+"item": "b051",
+"proof_id": "leandojo:MeasureTheory.Lp.induction_stronglyMeasurable",
+"step": 10,
+"goal": "α : Type u_1\nE' : Type u_2\nF : Type u_3\nF' : Type u_4\n𝕜 : Type u_5\np : ℝ≥0∞\ninst✝¹² : RCLike 𝕜\ninst✝¹¹ : NormedAddCommGroup E'\ninst✝¹⁰ : InnerProductSpace 𝕜 E'\ninst✝⁹ : CompleteSpace E'\ninst✝⁸ : NormedSpace ℝ E'\ninst✝⁷ : NormedAddCommGroup F\ninst✝⁶ : NormedSpace 𝕜 F\ninst✝⁵ : NormedAddCommGroup F'\ninst✝⁴ : NormedSpace 𝕜 F'\ninst✝³ : NormedSpace ℝ F'\ninst✝² : CompleteSpace F'\nm m0 : MeasurableSpace α\nμ : Measure α\ninst✝¹ : Fact (1 ≤ p)\ninst✝ : NormedSpace ℝ F\nhm : m ≤ m0\nhp_ne_top : p ≠ ⊤\nP : ↥(Lp F p μ) → Prop\nh_ind : ∀ (c : F) {s : Set α} (hs : MeasurableSet s) (hμs : μ s < ⊤), P ↑(simpleFunc.indicatorConst p ⋯ ⋯ c)\nh_add :\n  ∀ ⦃f g : α → F⦄ (hf : Memℒp f p μ) (hg : Memℒp g p μ),\n    StronglyMeasurable f →\n      StronglyMeasurable g →\n      \n  ... [truncated] ...\ng) →\n          P (Memℒp.toLp f hf) → P (Memℒp.toLp g hg) → P (Memℒp.toLp f hf + Memℒp.toLp g hg)\nh_closed : IsClosed {f | P ↑f}\nf✝ : ↥(Lp F p μ)\nhf✝ : AEStronglyMeasurable' m (↑↑f✝) μ\nf g : α → F\nhf : Memℒp f p μ\nhg : Memℒp g p μ\nhfm : AEStronglyMeasurable' m f μ\nhgm : AEStronglyMeasurable' m g μ\nh_disj : Disjoint (Function.support f) (Function.support g)\nhPf : P (Memℒp.toLp f hf)\nhPg : P (Memℒp.toLp g hg)\ns_f : Set α := Function.support (AEStronglyMeasurable'.mk f hfm)\nhs_f : MeasurableSet s_f\nhs_f_eq : s_f =ᶠ[ae μ] Function.support f\ns_g : Set α := Function.support (AEStronglyMeasurable'.mk g hgm)\nhs_g : MeasurableSet s_g\nhs_g_eq : s_g =ᶠ[ae μ] Function.support g\nh_inter_empty : s_f ∩ s_g =ᶠ[ae μ] ∅\n⊢ P (Memℒp.toLp f hf + Memℒp.toLp g hg)"
+},
+{
+"item": "b052",
+"proof_id": "leandojo:Path.trans_range",
+"step": 33,
+"goal": "case h\nX : Type u_1\nY : Type u_2\ninst✝¹ : TopologicalSpace X\ninst✝ : TopologicalSpace Y\nx✝ y z : X\nι : Type u_3\nγ : Path x✝ y\na b c : X\nγ₁ : Path a b\nγ₂ : Path b c\nx : X\nt : ℝ\nht0 : 0 ≤ t\nht1 : t ≤ 1\nhxt : γ₂ ⟨t, ⋯⟩ = x\nh : t ≠ 0\n⊢ { toFun := (fun t => if t ≤ 1 / 2 then γ₁.extend (2 * t) else γ₂.extend (2 * t - 1)) ∘ Subtype.val,\n        continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }\n      ⟨(t + 1) / 2, ⋯⟩ =\n    x"
+},
+{
+"item": "b053",
+"proof_id": "leandojo:UniformSpace.Completion.mem_uniformity_dist",
+"step": 15,
+"goal": "case refine_2\nα : Type u\nβ : Type v\ninst✝ : PseudoMetricSpace α\ns : Set (Completion α × Completion α)\nhs : s ∈ 𝓤 (Completion α)\nt : Set (Completion α × Completion α)\nht : t ∈ 𝓤 (Completion α)\ntclosed : IsClosed t\nts : t ⊆ s\nA : {x | (↑α x.1, ↑α x.2) ∈ t} ∈ 𝓤 α\nε : ℝ\nεpos : ε > 0\nhε : ∀ {a b : α}, dist a b < ε → (a, b) ∈ {x | (↑α x.1, ↑α x.2) ∈ t}\nx y : Completion α\nhxy : dist x y < ε\n⊢ ∀ (a b : α), ε ≤ dist (↑α a) (↑α b) ∨ (↑α a, ↑α b) ∈ t"
+},
+{
+"item": "b054",
+"proof_id": "leandojo:NormedAddGroupHom.ker_completion",
+"step": 4,
+"goal": "G : Type u_1\ninst✝² : SeminormedAddCommGroup G\nH : Type u_2\ninst✝¹ : SeminormedAddCommGroup H\nK : Type u_3\ninst✝ : SeminormedAddCommGroup K\nf : NormedAddGroupHom G H\nC : ℝ\nh : f.SurjectiveOnWith f.range C\nhatg : Completion G\nhatg_in : f.completion hatg = 0\nε : ℝ\nε_pos : 0 < ε\n⊢ ∃ b ∈ ↑(toCompl.comp (incl f.ker)).range, ‖hatg - b‖ < ε"
+},
+{
+"item": "b055",
+"proof_id": "leandojo:MeasureTheory.Measure.measure_isMulInvariant_eq_smul_of_isCompact_closure_of_innerRegularCompactLTTop",
+"step": 2,
+"goal": "G : Type u_1\ninst✝⁹ : TopologicalSpace G\ninst✝⁸ : Group G\ninst✝⁷ : TopologicalGroup G\ninst✝⁶ : MeasurableSpace G\ninst✝⁵ : BorelSpace G\ninst✝⁴ : LocallyCompactSpace G\nμ' μ : Measure G\ninst✝³ : μ.IsHaarMeasure\ninst✝² : IsFiniteMeasureOnCompacts μ'\ninst✝¹ : μ'.IsMulLeftInvariant\ninst✝ : μ.InnerRegularCompactLTTop\ns : Set G\nhs : MeasurableSet s\nh's : IsCompact (closure s)\nν : Measure G := μ'.haarScalarFactor μ • μ\n⊢ μ' s ≤ μ'.haarScalarFactor μ • μ s"
+},
+{
+"item": "b056",
+"proof_id": "leandojo:Finset.prod_list_map_count",
+"step": 2,
+"goal": "case cons\nι : Type u_1\nκ : Type u_2\nα : Type u_3\nβ : Type u_4\nγ : Type u_5\ns✝ s₁ s₂ : Finset α\na✝ : α\nf✝ g : α → β\ninst✝² : CommMonoid β\ninst✝¹ : DecidableEq α\nM : Type u_6\ninst✝ : CommMonoid M\nf : α → M\na : α\ns : List α\nIH : (List.map f s).prod = ∏ m ∈ s.toFinset, f m ^ count m s\n⊢ f a * ∏ m ∈ s.toFinset, f m ^ count m s = ∏ x ∈ insert a s.toFinset, f x ^ count x (a :: s)"
+},
+{
+"item": "b057",
+"proof_id": "leandojo:exists_continuous_one_zero_of_isCompact_of_isGδ",
+"step": 13,
+"goal": "X : Type u_1\ninst✝² : TopologicalSpace X\ninst✝¹ : RegularSpace X\ninst✝ : LocallyCompactSpace X\ns t : Set X\nhs : IsCompact s\nh's : IsGδ s\nht : IsClosed t\nhd : Disjoint s t\nU : ℕ → Set X\nU_open : ∀ (n : ℕ), IsOpen (U n)\nhU : s = ⋂ n, U n\nm : Set X\nm_comp : IsCompact m\nsm : s ⊆ interior m\nmt : m ⊆ tᶜ\nf : ℕ → C(X, ℝ)\nfs : ∀ (n : ℕ), EqOn (⇑(f n)) 1 s\nfm : ∀ (n : ℕ), EqOn (⇑(f n)) 0 (U n ∩ interior m)ᶜ\n_hf : ∀ (n : ℕ), HasCompactSupport ⇑(f n)\nf_range : ∀ (n : ℕ) (x : X), (f n) x ∈ Icc 0 1\nn : ℕ\n⊢ 0 < (fun n => 1 / 2 / 2 ^ n) n"
+},
+{
+"item": "b058",
+"proof_id": "leandojo:VectorFourier.hasFDerivAt_fourierIntegral",
+"step": 9,
+"goal": "E : Type u_1\ninst✝⁸ : NormedAddCommGroup E\ninst✝⁷ : NormedSpace ℂ E\nV : Type u_2\nW : Type u_3\ninst✝⁶ : NormedAddCommGroup V\ninst✝⁵ : NormedSpace ℝ V\ninst✝⁴ : NormedAddCommGroup W\ninst✝³ : NormedSpace ℝ W\nL : V →L[ℝ] W →L[ℝ] ℝ\nf : V → E\ninst✝² : MeasurableSpace V\ninst✝¹ : BorelSpace V\ninst✝ : SecondCountableTopology V\nμ : Measure V\nhf : Integrable f μ\nhf' : Integrable (fun v => ‖v‖ * ‖f v‖) μ\nw : W\nF : W → V → E := fun w' v => 𝐞 (-(L v) w') • f v\nF' : W → V → W →L[ℝ] E := fun w' v => 𝐞 (-(L v) w') • fourierSMulRight L f v\nB : V → ℝ := fun v => 2 * π * ‖L‖ * ‖v‖ * ‖f v‖\nh0 : ∀ (w' : W), Integrable (F w') μ\nh1 : ∀ᶠ (w' : W) in 𝓝 w, AEStronglyMeasurable (F w') μ\nh3 : AEStronglyMeasurable (F' w) μ\nh4 : ∀ᵐ (v : V) ∂μ, ∀ w' ∈ Metric.ball w 1, ‖F' w' v‖ ≤ B v\nh5 : Integrable B μ\nh6 : ∀ᵐ (v : V) ∂μ, ∀ w' ∈ Metric.ball w 1, HasFDerivAt (fun x => F x v) (F' w' v) w'\n⊢ HasFDerivAt (fourierIntegral 𝐞 μ L.toLinearMap₂ f) (fourierIntegral 𝐞 μ L.toLinearMap₂ (fourierSMulRight L f) w) w"
+},
+{
+"item": "b059",
+"proof_id": "leandojo:integral_comp_abs",
+"step": 16,
+"goal": "case h.e'_5\nf : ℝ → ℝ\neq : ∫ (x : ℝ) in Ioi 0, f |x| = ∫ (x : ℝ) in Ioi 0, f x\nhf : IntegrableOn (fun x => f |x|) (Ioi 0) volume\nint_Iic : IntegrableOn (fun x => f |x|) (Iic 0) volume\n⊢ ∫ (x : ℝ) in Iic 0, f |x| = ∫ (x : ℝ) in Iic 0, f (-x)"
+},
+{
+"item": "b060",
+"proof_id": "leandojo:Valued.closure_coe_completion_v_lt",
+"step": 2,
+"goal": "case h\nK : Type u_1\ninst✝¹ : Field K\nΓ₀ : Type u_2\ninst✝ : LinearOrderedCommGroupWithZero Γ₀\nhv : Valued K Γ₀\nγ : Γ₀ˣ\nx : hat K\nγ₀ : Γ₀ := extensionValuation x\n⊢ γ₀ ≠ 0 → (x ∈ closure (↑K '' {x | v x < ↑γ}) ↔ γ₀ < ↑γ)"
+},
+{
+"item": "b061",
+"proof_id": "leandojo:IsCyclic.card_pow_eq_one_le",
+"step": 11,
+"goal": "α : Type u\na : α\ninst✝³ : Group α\ninst✝² : DecidableEq α\ninst✝¹ : Fintype α\ninst✝ : IsCyclic α\nn : ℕ\nhn0 : 0 < n\ng : α\nhg : ∀ (x : α), x ∈ zpowers g\nm : ℕ\nhm : Fintype.card α = n.gcd (Fintype.card α) * m\nhm0 : 0 < m\n⊢ (↑(zpowers (g ^ (Fintype.card α / n.gcd (Fintype.card α))))).toFinset.card ≤ n"
+},
+{
+"item": "b062",
+"proof_id": "leandojo:round_le",
+"step": 3,
+"goal": "case inl.h\nF : Type u_1\nα : Type u_2\nβ : Type u_3\ninst✝¹ : LinearOrderedRing α\ninst✝ : FloorRing α\nx : α\nz : ℤ\nhx : ↑z ≤ x\n⊢ fract x ≤ fract x + (↑⌊x⌋ - ↑z)"
+},
+{
+"item": "b063",
+"proof_id": "leandojo:Multiset.gcd_eq_zero_iff",
+"step": 1,
+"goal": "case mp\nα : Type u_1\ninst✝¹ : CancelCommMonoidWithZero α\ninst✝ : NormalizedGCDMonoid α\ns : Multiset α\n⊢ s.gcd = 0 → ∀ x ∈ s, x = 0"
+},
+{
+"item": "b064",
+"proof_id": "leandojo:Real.continuousOn_tan_Ioo",
+"step": 14,
+"goal": "x : ℝ\nhx_gt : ¬-(π / 2) ≥ x\nhx_lt : x < π / 2\nr : ℤ\nhxr_eq : x = (2 * ↑r + 1) * π / 2\nh : r < 0\n⊢ r ≤ -1"
+},
+{
+"item": "b065",
+"proof_id": "leandojo:ProbabilityTheory.lintegral_gammaPDF_eq_one",
+"step": 8,
+"goal": "a r : ℝ\nha : 0 < a\nhr : 0 < r\nleftSide : ∫⁻ (x : ℝ) in Iio 0, gammaPDF a r x = 0\nrightSide :\n  ∫⁻ (x : ℝ) in Ici 0, gammaPDF a r x =\n    ∫⁻ (x : ℝ) in Ici 0, ENNReal.ofReal (r ^ a / Gamma a * x ^ (a - 1) * rexp (-(r * x)))\nx : ℝ\nhx : 0 ≤ x\n⊢ 0 x ≤ r ^ a / Gamma a * x ^ (a - 1) * rexp (-(r * x))"
+},
+{
+"item": "b066",
+"proof_id": "leandojo:EMetric.subset_countable_closure_of_almost_dense_set",
+"step": 15,
+"goal": "case inr.intro.intro\nα : Type u\nβ : Type v\nX : Type u_1\ninst✝ : PseudoEMetricSpace α\nx✝ y✝ z : α\nε ε₁ ε₂ : ℝ≥0∞\ns✝ t s : Set α\nhs : ∀ ε > 0, ∃ t, t.Countable ∧ s ⊆ ⋃ x ∈ t, closedBall x ε\nx₀ : α\nhx₀ : x₀ ∈ s\nT : ℕ → Set α\nhTc : ∀ (n : ℕ), (T n).Countable\nhsT : ∀ (n : ℕ), s ⊆ ⋃ x ∈ T n, closedBall x (↑n)⁻¹\nr : ℝ≥0∞\nx y : α\nhxy : y ∈ closedBall x r\nhys : y ∈ s\n⊢ ∃ y ∈ s, closedBall x r ∩ s ⊆ closedBall y (r * 2)"
+},
+{
+"item": "b067",
+"proof_id": "leandojo:MeasureTheory.tendsto_integral_meas_thickening_le",
+"step": 6,
+"goal": "ι : Type u_1\nΩ : Type u_2\ninst✝² : MeasurableSpace Ω\ninst✝¹ : PseudoMetricSpace Ω\ninst✝ : OpensMeasurableSpace Ω\nf : Ω →ᵇ ℝ\nA : Set ℝ\nA_finmeas : volume A ≠ ⊤\nμ : ProbabilityMeasure Ω\ni : ℝ\n⊢ ∀ᵐ (a : ℝ) ∂volume.restrict A, ‖↑(μ (thickening i {a_1 | a ≤ f a_1}))‖ ≤ 1 a"
+},
+{
+"item": "b068",
+"proof_id": "leandojo:MeasureTheory.laverage_add_measure",
+"step": 4,
+"goal": "case pos\nα : Type u_1\nE : Type u_2\nF : Type u_3\nm0 : MeasurableSpace α\ninst✝⁵ : NormedAddCommGroup E\ninst✝⁴ : NormedSpace ℝ E\ninst✝³ : CompleteSpace E\ninst✝² : NormedAddCommGroup F\ninst✝¹ : NormedSpace ℝ F\ninst✝ : CompleteSpace F\nμ ν : Measure α\ns t : Set α\nf g : α → ℝ≥0∞\nhμ : IsFiniteMeasure μ\nhν : IsFiniteMeasure ν\n⊢ ⨍⁻ (x : α), f x ∂(μ + ν) =\n    μ univ / (μ univ + ν univ) * ⨍⁻ (x : α), f x ∂μ + ν univ / (μ univ + ν univ) * ⨍⁻ (x : α), f x ∂ν"
+},
+{
+"item": "b069",
+"proof_id": "leandojo:ProbabilityTheory.kernel.IndepSets.indep_aux",
+"step": 6,
+"goal": "case h\nα : Type u_1\nΩ : Type u_2\nι : Type u_3\n_mα : MeasurableSpace α\nm₂ m : MeasurableSpace Ω\nκ : ↥(kernel α Ω)\nμ : Measure α\ninst✝ : IsMarkovKernel κ\np1 p2 : Set (Set Ω)\nh2 : m₂ ≤ m\nhp2 : IsPiSystem p2\nhpm2 : m₂ = generateFrom p2\nhyp : IndepSets p1 p2 κ μ\nt1 t2 : Set Ω\nht1 : t1 ∈ p1\nht1m : MeasurableSet t1\nht2m : MeasurableSet t2\nt : Set Ω\nht : MeasurableSet t\nh : ∀ᵐ (a : α) ∂μ, (κ a) (t1 ∩ t) = (κ a) t1 * (κ a) t\na : α\nha : (κ a) (t1 ∩ t) = (κ a) t1 * (κ a) t\nthis : t1 ∩ tᶜ = t1 \\ (t1 ∩ t)\n⊢ (κ a) (t1 ∩ tᶜ) = (κ a) t1 * (κ a) tᶜ"
+},
+{
+"item": "b070",
+"proof_id": "leandojo:Ideal.natAbs_det_equiv",
+"step": 6,
+"goal": "case neg.inr\nS : Type u_1\ninst✝⁷ : CommRing S\ninst✝⁶ : IsDomain S\ninst✝⁵ : Nontrivial S\ninst✝⁴ : IsDedekindDomain S\ninst✝³ : Module.Free ℤ S\ninst✝² : Module.Finite ℤ S\nI : Ideal S\nE : Type u_2\ninst✝¹ : EquivLike E S ↥I\ninst✝ : AddEquivClass E S ↥I\ne : E\nhI : ¬I = ⊥\nι : Type u_1 := Module.Free.ChooseBasisIndex ℤ S\nb : Basis (Module.Free.ChooseBasisIndex ℤ S) ℤ S := Module.Free.chooseBasis ℤ S\nh✝ : Nonempty ι\nthis✝ : Fintype (S ⧸ I) := I.fintypeQuotientOfFreeOfNeBot hI\nthis : DecidableEq ι := Classical.decEq ι\n⊢ (LinearMap.det (↑ℤ (Submodule.subtype I) ∘ₗ (↑e).toIntLinearMap)).natAbs = absNorm I"
+},
+{
+"item": "b071",
+"proof_id": "leandojo:CategoryTheory.isSeparator_coprod",
+"step": 3,
+"goal": "C : Type u₁\ninst✝³ : Category.{v₁, u₁} C\nD : Type u₂\ninst✝² : Category.{v₂, u₂} D\ninst✝¹ : HasZeroMorphisms C\nG H : C\ninst✝ : HasBinaryCoproduct G H\nh : IsSeparator (G ⨿ H)\nX Y : C\nu v : X ⟶ Y\nhuv : ∀ G_1 ∈ {G, H}, ∀ (h : G_1 ⟶ X), h ≫ u = h ≫ v\ng : G ⨿ H ⟶ X\n⊢ G ∈ {G, H}"
+},
+{
+"item": "b072",
+"proof_id": "leandojo:exists_continuous_one_zero_of_isCompact_of_isGδ",
+"step": 14,
+"goal": "X : Type u_1\ninst✝² : TopologicalSpace X\ninst✝¹ : RegularSpace X\ninst✝ : LocallyCompactSpace X\ns t : Set X\nhs : IsCompact s\nh's : IsGδ s\nht : IsClosed t\nhd : Disjoint s t\nU : ℕ → Set X\nU_open : ∀ (n : ℕ), IsOpen (U n)\nhU : s = ⋂ n, U n\nm : Set X\nm_comp : IsCompact m\nsm : s ⊆ interior m\nmt : m ⊆ tᶜ\nf : ℕ → C(X, ℝ)\nfs : ∀ (n : ℕ), EqOn (⇑(f n)) 1 s\nfm : ∀ (n : ℕ), EqOn (⇑(f n)) 0 (U n ∩ interior m)ᶜ\n_hf : ∀ (n : ℕ), HasCompactSupport ⇑(f n)\nf_range : ∀ (n : ℕ) (x : X), (f n) x ∈ Icc 0 1\nu : ℕ → ℝ\nu_pos : ∀ (i : ℕ), 0 < u i\nu_sum : Summable u\nhu : ∑' (i : ℕ), u i = 1\ng : X → ℝ := fun x => ∑' (n : ℕ), u n * (f n) x\n⊢ EqOn g 0 mᶜ"
+},
+{
+"item": "b073",
+"proof_id": "leandojo:AffineSubspace.setOf_sOppSide_eq_image2",
+"step": 9,
+"goal": "case h.mp.intro.intro.intro.intro.inr.inr.intro.intro.intro.intro\nR : Type u_1\nV : Type u_2\nV' : Type u_3\nP : Type u_4\nP' : Type u_5\ninst✝⁶ : LinearOrderedField R\ninst✝⁵ : AddCommGroup V\ninst✝⁴ : Module R V\ninst✝³ : AddTorsor V P\ninst✝² : AddCommGroup V'\ninst✝¹ : Module R V'\ninst✝ : AddTorsor V' P'\ns : AffineSubspace R P\nx p : P\nhx : x ∉ s\nhp : p ∈ s\ny : P\nhy : y ∉ s\np₂ : P\nhp₂ : p₂ ∈ s\nr₁ r₂ : R\nhr₁ : 0 < r₁\nhr₂ : 0 < r₂\nh : r₁ • (x -ᵥ p) = r₂ • (p₂ -ᵥ y)\n⊢ ∃ a < 0, ∃ b ∈ ↑s, a • (x -ᵥ p) +ᵥ b = y"
+},
+{
+"item": "b074",
+"proof_id": "leandojo:SimpleGraph.FarFromTriangleFree.lt_half",
+"step": 4,
+"goal": "α : Type u_1\nβ : Type u_2\n𝕜 : Type u_3\ninst✝⁵ : LinearOrderedField 𝕜\nG H : SimpleGraph α\nε δ : 𝕜\nn : ℕ\ns : Finset α\ninst✝⁴ : Fintype α\ninst✝³ : DecidableEq α\ninst✝² : DecidableRel G.Adj\ninst✝¹ : DecidableRel H.Adj\ninst✝ : Nonempty α\nhG : G.FarFromTriangleFree ε\nhε : 1 ≤ ε * 2\nhε₀ : 0 < ε\n⊢ ε * ↑(Fintype.card α) ^ 2 < ε * ↑(Fintype.card α) ^ 2"
+},
+{
+"item": "b075",
+"proof_id": "leandojo:Nat.properDivisors_eq_singleton_one_iff_prime",
+"step": 4,
+"goal": "n : ℕ\nh : properDivisors 0 = {1}\n⊢ 2 ≤ 0"
+},
+{
+"item": "b076",
+"proof_id": "leandojo:integral_bilinear_hasLineDerivAt_right_eq_neg_left_of_integrable",
+"step": 16,
+"goal": "E : Type u_1\nF : Type u_2\nG : Type u_3\nW : Type u_4\ninst✝¹¹ : NormedAddCommGroup E\ninst✝¹⁰ : NormedSpace ℝ E\ninst✝⁹ : NormedAddCommGroup F\ninst✝⁸ : NormedSpace ℝ F\ninst✝⁷ : NormedAddCommGroup G\ninst✝⁶ : NormedSpace ℝ G\ninst✝⁵ : NormedAddCommGroup W\ninst✝⁴ : NormedSpace ℝ W\ninst✝³ : MeasurableSpace E\ninst✝² : BorelSpace E\nμ : Measure E\ninst✝¹ : FiniteDimensional ℝ E\ninst✝ : μ.IsAddHaarMeasure\nf f' : E → F\ng g' : E → G\nv : E\nB : F →L[ℝ] G →L[ℝ] W\nhf'g : Integrable (fun x => (B (f' x)) (g x)) μ\nhfg' : Integrable (fun x => (B (f x)) (g' x)) μ\nhfg : Integrable (fun x => (B (f x)) (g x)) μ\nhf : ∀ (x : E), HasLineDerivAt ℝ f (f' x) x v\nhg : ∀ (x : E), HasLineDerivAt ℝ g (g' x) x v\nhW : CompleteSpace W\nhv : v ≠ 0\nthis : Nontrivial E\nn : ℕ := finrank ℝ E\nE' : Type := Fin (n - 1) → ℝ\n⊢ ∃ L, L v = (0, 1)"
+},
+{
+"item": "b077",
+"proof_id": "leandojo:MeasureTheory.SeparableSpace.exists_measurable_partition_diam_le",
+"step": 13,
+"goal": "case neg.intro.refine_1\nι : Type u_1\nΩ : Type u_2\ninst✝³ : PseudoMetricSpace Ω\ninst✝² : SeparableSpace Ω\ninst✝¹ : MeasurableSpace Ω\ninst✝ : OpensMeasurableSpace Ω\nε : ℝ\nε_pos : 0 < ε\nX_emp : Nonempty Ω\nxs : ℕ → Ω\nxs_dense : DenseRange xs\nhalf_ε_pos : 0 < ε / 2\nBs : ℕ → Set Ω := fun n => ball (xs n) (ε / 2)\nAs : ℕ → Set Ω := disjointed Bs\n⊢ ∀ (n : ℕ), MeasurableSet (As n)"
+},
+{
+"item": "b078",
+"proof_id": "leandojo:strictConcaveOn_log_Iio",
+"step": 2,
+"goal": "x : ℝ\nhx : x < 0\ny : ℝ\nhy : y < 0\nhxy : x ≠ y\na b : ℝ\nha : 0 < a\nhb : 0 < b\nhab : a + b = 1\n⊢ a • log x + b • log y < log (a • x + b • y)"
+},
+{
+"item": "b079",
+"proof_id": "leandojo:LinearMap.bound_of_sphere_bound",
+"step": 14,
+"goal": "𝕜 : Type u_1\ninst✝² : RCLike 𝕜\nE : Type u_2\ninst✝¹ : NormedAddCommGroup E\ninst✝ : NormedSpace 𝕜 E\nr : ℝ\nr_pos : 0 < r\nc : ℝ\nf : E →ₗ[𝕜] 𝕜\nh : ∀ z ∈ sphere 0 r, ‖f z‖ ≤ c\nz : E\nz_zero : ¬z = 0\nz₁ : E := (↑r * (↑‖z‖)⁻¹) • z\nhz₁ : z₁ = (↑r * (↑‖z‖)⁻¹) • z\nnorm_f_z₁ : ‖f z₁‖ ≤ c\nr_ne_zero : ↑r ≠ 0\n⊢ f z = ↑‖z‖ / ↑r * f z₁"
+},
+{
+"item": "b080",
+"proof_id": "leandojo:Composition.sigma_pi_composition_eq_iff",
+"step": 7,
+"goal": "𝕜 : Type u_1\nE : Type u_2\nF : Type u_3\nG : Type u_4\nH✝ : Type u_5\ninst✝⁸ : NontriviallyNormedField 𝕜\ninst✝⁷ : NormedAddCommGroup E\ninst✝⁶ : NormedSpace 𝕜 E\ninst✝⁵ : NormedAddCommGroup F\ninst✝⁴ : NormedSpace 𝕜 F\ninst✝³ : NormedAddCommGroup G\ninst✝² : NormedSpace 𝕜 G\ninst✝¹ : NormedAddCommGroup H✝\ninst✝ : NormedSpace 𝕜 H✝\nn : ℕ\nu v : (c : Composition n) × ((i : Fin c.length) → Composition (c.blocksFun i))\nH : u = v\n⊢ (ofFn fun i => (u.snd i).blocks) = ofFn fun i => (v.snd i).blocks"
+},
+{
+"item": "b081",
+"proof_id": "leandojo:LipschitzWith.integral_inv_smul_sub_mul_tendsto_integral_lineDeriv_mul'",
+"step": 1,
+"goal": "E : Type u_1\ninst✝⁷ : NormedAddCommGroup E\ninst✝⁶ : NormedSpace ℝ E\ninst✝⁵ : FiniteDimensional ℝ E\ninst✝⁴ : MeasurableSpace E\ninst✝³ : BorelSpace E\nF : Type u_2\ninst✝² : NormedAddCommGroup F\ninst✝¹ : NormedSpace ℝ F\nC D : ℝ≥0\nf g : E → ℝ\ns : Set E\nμ : Measure E\ninst✝ : μ.IsAddHaarMeasure\nhf : LipschitzWith C f\nh'f : HasCompactSupport f\nhg : Continuous g\nv : E\nK : Set E := cthickening ‖v‖ (tsupport f)\n⊢ Tendsto (fun t => ∫ (x : E), t⁻¹ • (f (x + t • v) - f x) * g x ∂μ) (𝓝[>] 0)\n    (𝓝 (∫ (x : E), lineDeriv ℝ f x v * g x ∂μ))"
+},
+{
+"item": "b082",
+"proof_id": "leandojo:Complex.GammaIntegral_ofReal",
+"step": 2,
+"goal": "s : ℝ\nthis : ∀ (r : ℝ), ↑r = ↑r\n⊢ ∫ (x : ℝ) in Ioi 0, ↑(rexp (-x)) * ↑x ^ (↑s - 1) = ↑(∫ (x : ℝ) in Ioi 0, rexp (-x) * x ^ (s - 1))"
+},
+{
+"item": "b083",
+"proof_id": "leandojo:CategoryTheory.isSeparator_coprod",
+"step": 4,
+"goal": "case refine_1.refine_2\nC : Type u₁\ninst✝³ : Category.{v₁, u₁} C\nD : Type u₂\ninst✝² : Category.{v₂, u₂} D\ninst✝¹ : HasZeroMorphisms C\nG H : C\ninst✝ : HasBinaryCoproduct G H\nh : IsSeparator (G ⨿ H)\nX Y : C\nu v : X ⟶ Y\nhuv : ∀ G_1 ∈ {G, H}, ∀ (h : G_1 ⟶ X), h ≫ u = h ≫ v\ng : G ⨿ H ⟶ X\n⊢ coprod.inr ≫ g ≫ u = coprod.inr ≫ g ≫ v"
+},
+{
+"item": "b084",
+"proof_id": "leandojo:KaehlerDifferential.range_kerCotangentToTensor",
+"step": 0,
+"goal": "R : Type u\nS : Type v\ninst✝¹⁵ : CommRing R\ninst✝¹⁴ : CommRing S\ninst✝¹³ : Algebra R S\nM : Type u_1\ninst✝¹² : AddCommGroup M\ninst✝¹¹ : Module R M\ninst✝¹⁰ : Module S M\ninst✝⁹ : IsScalarTower R S M\nA : Type u_2\nB : Type u_3\ninst✝⁸ : CommRing A\ninst✝⁷ : CommRing B\ninst✝⁶ : Algebra R A\ninst✝⁵ : Algebra R B\ninst✝⁴ : Algebra A B\ninst✝³ : Algebra S B\ninst✝² : IsScalarTower R A B\ninst✝¹ : IsScalarTower R S B\ninst✝ : SMulCommClass S A B\nh : Function.Surjective ⇑(algebraMap A B)\n⊢ LinearMap.range (kerCotangentToTensor R A B) = Submodule.restrictScalars A (LinearMap.ker (mapBaseChange R A B))"
+},
+{
+"item": "b085",
+"proof_id": "leandojo:LinearIndependent.eventually",
+"step": 8,
+"goal": "case intro.intro.intro\n𝕜 : Type u\ninst✝¹¹ : NontriviallyNormedField 𝕜\nE : Type v\ninst✝¹⁰ : NormedAddCommGroup E\ninst✝⁹ : NormedSpace 𝕜 E\nF : Type w\ninst✝⁸ : NormedAddCommGroup F\ninst✝⁷ : NormedSpace 𝕜 F\nF' : Type x\ninst✝⁶ : AddCommGroup F'\ninst✝⁵ : Module 𝕜 F'\ninst✝⁴ : TopologicalSpace F'\ninst✝³ : TopologicalAddGroup F'\ninst✝² : ContinuousSMul 𝕜 F'\ninst✝¹ : CompleteSpace 𝕜\nι : Type u_1\ninst✝ : Finite ι\nf : ι → E\nval✝ : Fintype ι\nhf : LinearMap.ker ((LinearMap.lsum 𝕜 (fun x => 𝕜) ℕ) fun i => LinearMap.id.smulRight (f i)) = ⊥\nK : ℝ≥0\nK0 : K > 0\nhK : AntilipschitzWith K ⇑((LinearMap.lsum 𝕜 (fun x => 𝕜) ℕ) fun i => LinearMap.id.smulRight (f i))\nthis : Tendsto (fun g => ∑ i : ι, ‖g i - f i‖) (𝓝 f) (𝓝 0)\ng : ι → E\nhg : ∑ i : ι, ‖g i - f i‖₊ < K⁻¹\n⊢ Function.Injective ⇑((LinearMap.lsum 𝕜 (fun x => 𝕜) ℕ) fun i => LinearMap.id.smulRight (g i))"
+},
+{
+"item": "b086",
+"proof_id": "leandojo:CategoryTheory.Limits.Types.coequalizer_preimage_image_eq_of_preimage_eq",
+"step": 9,
+"goal": "X Y Z : Type u\nf g : X ⟶ Y\nπ : Y ⟶ Z\ne : f ≫ π = g ≫ π\nh : IsColimit (Cofork.ofπ π e)\nU : Set Y\nH : f ⁻¹' U = g ⁻¹' U\nlem : ∀ (x y : Y), CoequalizerRel f g x y → (x ∈ U ↔ y ∈ U)\n⊢ ∀ {x y z : Y}, (x ∈ U ↔ y ∈ U) → (y ∈ U ↔ z ∈ U) → (x ∈ U ↔ z ∈ U)"
+},
+{
+"item": "b087",
+"proof_id": "leandojo:hasSum_one_div_pow_mul_fourier_mul_bernoulliFun",
+"step": 20,
+"goal": "case h.e'_5.h.h\nk : ℕ\nhk : 2 ≤ k\nx : ℝ\nhx : x ∈ Icc 0 1\ny : ℝ\nhy : y ∈ Ico 0 1\nB : C(𝕌, ℂ) := { toFun := ofReal' ∘ periodizedBernoulli k, continuous_toFun := ⋯ }\nstep1 : ∀ (n : ℤ), fourierCoeff (⇑B) n = -↑k ! / (2 * ↑π * I * ↑n) ^ k\nstep2 : HasSum (fun i => (-↑k ! / (2 * ↑π * I * ↑i) ^ k) • (fourier i) ↑y) (B ↑y)\nn : ℤ\n⊢ ↑k ! ≠ 0"
+},
+{
+"item": "b088",
+"proof_id": "leandojo:FiniteDimensional.of_isCompact_closedBall₀",
+"step": 1,
+"goal": "𝕜 : Type u\ninst✝¹⁰ : NontriviallyNormedField 𝕜\nE : Type v\ninst✝⁹ : NormedAddCommGroup E\ninst✝⁸ : NormedSpace 𝕜 E\nF : Type w\ninst✝⁷ : NormedAddCommGroup F\ninst✝⁶ : NormedSpace 𝕜 F\nF' : Type x\ninst✝⁵ : AddCommGroup F'\ninst✝⁴ : Module 𝕜 F'\ninst✝³ : TopologicalSpace F'\ninst✝² : TopologicalAddGroup F'\ninst✝¹ : ContinuousSMul 𝕜 F'\ninst✝ : CompleteSpace 𝕜\nr : ℝ\nrpos : 0 < r\nh : IsCompact (closedBall 0 r)\nhfin : ¬FiniteDimensional 𝕜 E\n⊢ False"
+},
+{
+"item": "b089",
+"proof_id": "leandojo:MeasureTheory.laverage_add_measure",
+"step": 5,
+"goal": "case pos\nα : Type u_1\nE : Type u_2\nF : Type u_3\nm0 : MeasurableSpace α\ninst✝⁵ : NormedAddCommGroup E\ninst✝⁴ : NormedSpace ℝ E\ninst✝³ : CompleteSpace E\ninst✝² : NormedAddCommGroup F\ninst✝¹ : NormedSpace ℝ F\ninst✝ : CompleteSpace F\nμ ν : Measure α\ns t : Set α\nf g : α → ℝ≥0∞\nhμ : IsFiniteMeasure μ\nhν : IsFiniteMeasure ν\nthis : IsFiniteMeasure μ\n⊢ ⨍⁻ (x : α), f x ∂(μ + ν) =\n    μ univ / (μ univ + ν univ) * ⨍⁻ (x : α), f x ∂μ + ν univ / (μ univ + ν univ) * ⨍⁻ (x : α), f x ∂ν"
+},
+{
+"item": "b090",
+"proof_id": "leandojo:ArithmeticFunction.sum_eq_iff_sum_smul_moebius_eq",
+"step": 3,
+"goal": "R : Type u_1\ninst✝ : AddCommGroup R\nf g : ℕ → R\nf' : ArithmeticFunction R := { toFun := fun x => if x = 0 then 0 else f x, map_zero' := ⋯ }\ng' : ArithmeticFunction R := { toFun := fun x => if x = 0 then 0 else g x, map_zero' := ⋯ }\n⊢ ↑ζ • f' = g' ↔ ∀ n > 0, ∑ x ∈ n.divisorsAntidiagonal, μ x.1 • g x.2 = f n"
+},
+{
+"item": "b091",
+"proof_id": "leandojo:card_sylow_modEq_one",
+"step": 7,
+"goal": "p : ℕ\nG : Type u_1\ninst✝² : Group G\ninst✝¹ : Fact (Nat.Prime p)\ninst✝ : Fintype (Sylow p G)\nP : Sylow p G\nthis : fixedPoints (↥↑P) (Sylow p G) = {P}\nfin : Fintype ↑(fixedPoints (↥↑P) (Sylow p G))\n⊢ card ↑(fixedPoints (↥↑P) (Sylow p G)) = 1"
+},
+{
+"item": "b092",
+"proof_id": "leandojo:AffineSubspace.setOf_sOppSide_eq_image2",
+"step": 11,
+"goal": "case h.mpr\nR : Type u_1\nV : Type u_2\nV' : Type u_3\nP : Type u_4\nP' : Type u_5\ninst✝⁶ : LinearOrderedField R\ninst✝⁵ : AddCommGroup V\ninst✝⁴ : Module R V\ninst✝³ : AddTorsor V P\ninst✝² : AddCommGroup V'\ninst✝¹ : Module R V'\ninst✝ : AddTorsor V' P'\ns : AffineSubspace R P\nx p : P\nhx : x ∉ s\nhp : p ∈ s\ny : P\n⊢ (∃ a < 0, ∃ b ∈ ↑s, a • (x -ᵥ p) +ᵥ b = y) → s.SOppSide x y"
+},
+{
+"item": "b093",
+"proof_id": "leandojo:is_ideal_adic_pow",
+"step": 3,
+"goal": "case left\nR : Type u_1\ninst✝² : CommRing R\ninst✝¹ : TopologicalSpace R\ninst✝ : TopologicalRing R\nJ : Ideal R\nh : (∀ (n : ℕ), IsOpen ↑(J ^ n)) ∧ ∀ s ∈ 𝓝 0, ∃ n, ↑(J ^ n) ⊆ s\nn : ℕ\nhn : 0 < n\nm : ℕ\n⊢ IsOpen ↑((J ^ n) ^ m)"
+},
+{
+"item": "b094",
+"proof_id": "leandojo:Rat.cast_divInt_of_ne_zero",
+"step": 15,
+"goal": "F : Type u_1\nι : Type u_2\nα : Type u_3\nβ : Type u_4\ninst✝ : DivisionRing α\np q : ℚ\na b : ℤ\nb0 : ↑b ≠ 0\nb0' : b ≠ 0\nn : ℤ\nd : ℕ\nh : d ≠ 0\nc : n.natAbs.Coprime d\ne : a /. b = { num := n, den := d, den_nz := h, reduced := c }\nd0 : ↑d = 0\ndd : ↑(a /. b).den ∣ b\n⊢ ↑d ∣ b"
+},
+{
+"item": "b095",
+"proof_id": "leandojo:MeasureTheory.tendsto_integral_meas_thickening_le",
+"step": 8,
+"goal": "ι : Type u_1\nΩ : Type u_2\ninst✝² : MeasurableSpace Ω\ninst✝¹ : PseudoMetricSpace Ω\ninst✝ : OpensMeasurableSpace Ω\nf : Ω →ᵇ ℝ\nA : Set ℝ\nA_finmeas : volume A ≠ ⊤\nμ : ProbabilityMeasure Ω\ni t : ℝ\n⊢ ↑(μ (thickening i {a | t ≤ f a})) ≤ 1"
+},
+{
+"item": "b096",
+"proof_id": "leandojo:Nat.Partrec.Code.exists_code",
+"step": 14,
+"goal": "case refine_1.prec.intro.intro\nf : ℕ →. ℕ\ncf : Code\npf : Partrec cf.eval\ncg : Code\npg : Partrec cg.eval\n⊢ ∃ c,\n    c.eval =\n      unpaired fun a n =>\n        Nat.rec (cf.eval a)\n          (fun y IH => do\n            let i ← IH\n            cg.eval (Nat.pair a (Nat.pair y i)))\n          n"
+},
+{
+"item": "b097",
+"proof_id": "leandojo:Complex.arg_mul_cos_add_sin_mul_I",
+"step": 2,
+"goal": "a x z : ℂ\nr : ℝ\nhr : 0 < r\nθ : ℝ\nhθ : θ ∈ Ioc (-π) π\n⊢ (if 0 ≤ Real.cos θ then Real.arcsin (Real.sin θ)\n    else if 0 ≤ Real.sin θ then Real.arcsin (-Real.sin θ) + π else Real.arcsin (-Real.sin θ) - π) =\n    θ"
+},
+{
+"item": "b098",
+"proof_id": "leandojo:MeasureTheory.Lp.snorm'_lim_le_liminf_snorm'",
+"step": 7,
+"goal": "α : Type u_1\nE✝ : Type u_2\nF : Type u_3\nG : Type u_4\nm m0 : MeasurableSpace α\np✝ : ℝ≥0∞\nq : ℝ\nμ ν : Measure α\ninst✝³ : NormedAddCommGroup E✝\ninst✝² : NormedAddCommGroup F\ninst✝¹ : NormedAddCommGroup G\nE : Type u_5\ninst✝ : NormedAddCommGroup E\nf : ℕ → α → E\np : ℝ\nhp_pos : 0 < p\nhf : ∀ (n : ℕ), AEStronglyMeasurable (f n) μ\nf_lim : α → E\nh_lim : ∀ᵐ (x : α) ∂μ, Tendsto (fun n => f n x) atTop (𝓝 (f_lim x))\n⊢ liminf (fun n => snorm' (f n) p μ) atTop ^ p = liminf (fun n => snorm' (f n) p μ ^ p) atTop"
+},
+{
+"item": "b099",
+"proof_id": "leandojo:StrictMonoOn.union",
+"step": 15,
+"goal": "case inl\nα : Type u_1\nβ : Type u_2\ninst✝¹ : LinearOrder α\ninst✝ : Preorder β\na : α\nf : α → β\ns t : Set α\nc : α\nh₁ : StrictMonoOn f s\nh₂ : StrictMonoOn f t\nhs : IsGreatest s c\nht : IsLeast t c\nA : ∀ x ∈ s ∪ t, x ≤ c → x ∈ s\nB : ∀ x ∈ s ∪ t, c ≤ x → x ∈ t\nx : α\nhx : x ∈ s ∪ t\ny : α\nhy : y ∈ s ∪ t\nhxy : x < y\nhxc : x < c\nxs : x ∈ s\n⊢ f x < f y"
+},
+{
+"item": "b100",
+"proof_id": "leandojo:Rat.cast_divInt_of_ne_zero",
+"step": 13,
+"goal": "case intro\nF : Type u_1\nι : Type u_2\nα : Type u_3\nβ : Type u_4\ninst✝ : DivisionRing α\np q : ℚ\na b : ℤ\nb0 : ↑b ≠ 0\nb0' : b ≠ 0\nn : ℤ\nd : ℕ\nh : d ≠ 0\nc : n.natAbs.Coprime d\ne : a /. b = { num := n, den := d, den_nz := h, reduced := c }\nd0 : ↑d = 0\ndd : ↑(a /. b).den ∣ b\nk : ℤ\nke : b = ↑d * k\nthis : ↑b = ↑d * ↑k\n⊢ False"
+},
+{
+"item": "b101",
+"proof_id": "leandojo:Estimator.improveUntilAux_spec",
+"step": 3,
+"goal": "case pos\nα : Type u_2\ninst✝² : Preorder α\nε : Type u_1\na : Thunk α\np : α → Bool\ninst✝¹ : Estimator a ε\ninst✝ : WellFoundedGT ↑(range (bound a))\ne : ε\nr : Bool\nh : p (bound a e) = true\n⊢ match\n    if True then pure e\n    else\n      match improve a e, ⋯ with\n      | none, x => Except.error (if r = true then none else some e)\n      | some e', x => improveUntilAux a p e' true with\n  | Except.error a_1 => ¬p a.get = true\n  | Except.ok e' => p (bound a e') = true"
+},
+{
+"item": "b102",
+"proof_id": "leandojo:Profinite.Nobeling.embedding",
+"step": 17,
+"goal": "case hf\nS : Profinite\na b : ↑S.toCompHaus.toTop\nh : ι S a = ι S b\nhn : ¬a = b\n⊢ False"
+},
+{
+"item": "b103",
+"proof_id": "leandojo:MeasureTheory.tendsto_of_integral_tendsto_of_monotone",
+"step": 27,
+"goal": "case h\nα : Type u_1\nE : Type u_2\nF✝ : Type u_3\n𝕜 : Type u_4\ninst✝¹¹ : NormedAddCommGroup E\ninst✝¹⁰ : NormedSpace ℝ E\nhE : CompleteSpace E\ninst✝⁹ : NontriviallyNormedField 𝕜\ninst✝⁸ : NormedSpace 𝕜 E\ninst✝⁷ : SMulCommClass ℝ 𝕜 E\ninst✝⁶ : NormedAddCommGroup F✝\ninst✝⁵ : NormedSpace ℝ F✝\ninst✝⁴ : CompleteSpace F✝\nG : Type u_5\ninst✝³ : NormedAddCommGroup G\ninst✝² : NormedSpace ℝ G\nf✝ g : α → E\nm : MeasurableSpace α\nμ✝ : Measure α\nX : Type u_6\ninst✝¹ : TopologicalSpace X\ninst✝ : FirstCountableTopology X\nμ : Measure α\nf : ℕ → α → ℝ\nF : α → ℝ\nhf_int : ∀ (n : ℕ), Integrable (f n) μ\nhF_int : Integrable F μ\nhf_tendsto : Tendsto (fun i => ∫ (a : α), f i a ∂μ) atTop (𝓝 (∫ (a : α), F a ∂μ))\nhf_mono : ∀ᵐ (a : α) ∂μ, Monotone fun i => f i a\nhf_bound : ∀ᵐ (a : α) ∂μ, ∀ (i : ℕ), f i a ≤ F a\nf' : ℕ → α → ℝ≥0∞ := fun n a => ENNReal.ofReal (f n a - f 0 a)\nF' : α → ℝ≥0∞ := fun a => ENNReal.ofReal (F a - f 0 a)\nhf'_int_eq : ∀ (i : ℕ), ∫⁻ (a : α), f' i a ∂μ = ENNReal.ofReal (∫ (a : α), f i a ∂μ - ∫ (a : α), f 0 a ∂μ)\nhF'_int_eq : ∫⁻ (a : α), F' a ∂μ = ENNReal.ofReal (∫ (a : α), F a ∂μ - ∫ (a : α), f 0 a ∂μ)\nh_tendsto : Tendsto (fun i => ∫⁻ (a : α), f' i a ∂μ) atTop (𝓝 (∫⁻ (a : α), F' a ∂μ))\na : α\nha_mono : Monotone fun i => f i a\ni j : ℕ\nhij : i ≤ j\n⊢ f i a - f 0 a ≤ f j a - f 0 a"
+},
+{
+"item": "b104",
+"proof_id": "leandojo:Complex.GammaIntegral_ofReal",
+"step": 1,
+"goal": "s : ℝ\nthis : ∀ (r : ℝ), ↑r = ↑r\n⊢ (↑s).GammaIntegral = ↑(∫ (x : ℝ) in Ioi 0, rexp (-x) * x ^ (s - 1))"
+},
+{
+"item": "b105",
+"proof_id": "leandojo:Ordinal.mul_principal_add_is_principal_add",
+"step": 9,
+"goal": "case inr.inr\na b : Ordinal.{u}\nhb₁ : b ≠ 1\nhb : Principal (fun x x_1 => x + x_1) b\nh✝ : 0 < a\nhb₁' : 1 ≤ b\nc d : Ordinal.{u}\nhc : ∃ c' < b, c < a * c'\nhd : ∃ c' < b, d < a * c'\n⊢ ∃ c' < b, (fun x x_1 => x + x_1) c d < a * c'"
+},
+{
+"item": "b106",
+"proof_id": "leandojo:hasSum_one_div_pow_mul_fourier_mul_bernoulliFun",
+"step": 18,
+"goal": "case h.e'_5.h\nk : ℕ\nhk : 2 ≤ k\nx : ℝ\nhx : x ∈ Icc 0 1\ny : ℝ\nhy : y ∈ Ico 0 1\nB : C(𝕌, ℂ) := { toFun := ofReal' ∘ periodizedBernoulli k, continuous_toFun := ⋯ }\nstep1 : ∀ (n : ℤ), fourierCoeff (⇑B) n = -↑k ! / (2 * ↑π * I * ↑n) ^ k\nstep2 : HasSum (fun i => (-↑k ! / (2 * ↑π * I * ↑i) ^ k) • (fourier i) ↑y) (B ↑y)\nn : ℤ\n⊢ (2 * ↑π * I) ^ k ≠ 0"
+},
+{
+"item": "b107",
+"proof_id": "leandojo:MeasureTheory.progMeasurable_min_stopping_time",
+"step": 5,
+"goal": "Ω : Type u_1\nβ : Type u_2\nι : Type u_3\nm : MeasurableSpace Ω\ninst✝⁷ : LinearOrder ι\ninst✝⁶ : MeasurableSpace ι\ninst✝⁵ : TopologicalSpace ι\ninst✝⁴ : OrderTopology ι\ninst✝³ : SecondCountableTopology ι\ninst✝² : BorelSpace ι\ninst✝¹ : TopologicalSpace β\nu : ι → Ω → β\nτ : Ω → ι\nf : Filtration ι m\ninst✝ : MetrizableSpace ι\nhτ : IsStoppingTime f τ\ni : ι\nm_prod : MeasurableSpace (↑(Set.Iic i) × Ω) := Subtype.instMeasurableSpace.prod (↑f i)\nm_set : (t : Set (↑(Set.Iic i) × Ω)) → MeasurableSpace ↑t := fun x => Subtype.instMeasurableSpace\ns : Set (↑(Set.Iic i) × Ω) := {p | τ p.2 ≤ i}\nhs : MeasurableSet s\n⊢ StronglyMeasurable fun p => (fun i ω => min i (τ ω)) (↑p.1) p.2"
+},
+{
+"item": "b108",
+"proof_id": "leandojo:List.prod_take_ofFn",
+"step": 11,
+"goal": "α : Type u_1\nβ : Type u_2\ninst✝ : CommMonoid α\nn : ℕ\nf : Fin n → α\ni : ℕ\nIH : (take i (ofFn f)).prod = ∏ j ∈ Finset.filter (fun j => ↑j < i) univ, f j\nh : i < n\nthis : i < (ofFn f).length\nA : Finset.filter (fun j => ↑j < i + 1) univ = Finset.filter (fun j => ↑j < i) univ ∪ {⟨i, h⟩}\n⊢ _root_.Disjoint (Finset.filter (fun j => ↑j < i) univ) {⟨i, h⟩}"
+},
+{
+"item": "b109",
+"proof_id": "leandojo:MeasureTheory.integral_divergence_of_hasFDerivWithinAt_off_countable_aux₂",
+"step": 25,
+"goal": "E : Type u\ninst✝² : NormedAddCommGroup E\ninst✝¹ : NormedSpace ℝ E\ninst✝ : CompleteSpace E\nn : ℕ\nI : Box (Fin (n + 1))\nf : (Fin (n + 1) → ℝ) → Fin (n + 1) → E\nf' : (Fin (n + 1) → ℝ) → (Fin (n + 1) → ℝ) →L[ℝ] Fin (n + 1) → E\ns : Set (Fin (n + 1) → ℝ)\nhs : s.Countable\nHc : ContinuousOn f (Box.Icc I)\nHd : ∀ x ∈ Box.Ioo I \\ s, HasFDerivAt f (f' x) x\nJ : ℕ →o Box (Fin (n + 1))\nhJ_sub : ∀ (n_1 : ℕ), Box.Icc (J n_1) ⊆ Box.Ioo I\nhJl : Tendsto (Box.lower ∘ ⇑J) atTop (𝓝 I.lower)\nhJu : Tendsto (Box.upper ∘ ⇑J) atTop (𝓝 I.upper)\nhJ_sub' : ∀ (k : ℕ), Box.Icc (J k) ⊆ Box.Icc I\nhJ_le : ∀ (k : ℕ), J k ≤ I\nHcJ : ∀ (k : ℕ), ContinuousOn f (Box.Icc (J k))\nHdJ : ∀ (k : ℕ), ∀ x ∈ Box.Icc (J k) \\ s, HasFDerivWithinAt f (f' x) (Box.Icc (J k)) x\nHiJ : ∀ (k : ℕ), IntegrableOn (fun x => ∑ i : Fin (n + 1), (f' x) (e i) i) (Box.Icc (J k)) volume\nHJ_eq :\n  ∀ (k : ℕ),\n    ∫ (x : Fin (n + 1) → ℝ) in Box.Icc (J k), ∑ i : Fin (n + 1), (f' x) (e i) i =\n      ∑ i : Fin (n + 1),\n        ((∫ (x : Fin n → ℝ) in Box.Icc ((J k).face i), f (i.insertNth ((J k).upper i) x) i) -\n          ∫ (x : Fin n → ℝ) in Box.Icc ((J k).face i), f (i.insertNth ((J k).lower i) x) i)\nHi : Integrable (fun x => ∑ i : Fin (n + 1), (f' x) (e i) i) (volume.restrict (⋃ n_1, Box.Ioo (J n_1)))\n⊢ Tendsto (fun k => ∫ (x : Fin (n + 1) → ℝ) in Box.Ioo (J k), ∑ i : Fin (n + 1), (f' x) (e i) i) atTop\n    (𝓝 (∫ (x : Fin (n + 1) → ℝ) in ⋃ n_1, Box.Ioo (J n_1), ∑ i : Fin (n + 1), (f' x) (e i) i))"
+},
+{
+"item": "b110",
+"proof_id": "leandojo:MeasureTheory.Submartingale.mul_lintegral_upcrossings_le_lintegral_pos_part",
+"step": 18,
+"goal": "case neg\nΩ : Type u_1\nι : Type u_2\nm0 : MeasurableSpace Ω\nμ : Measure Ω\na✝ b✝ : ℝ\nf : ℕ → Ω → ℝ\nN n m : ℕ\nω : Ω\nℱ : Filtration ℕ m0\ninst✝ : IsFiniteMeasure μ\na b : ℝ\nhf : Submartingale f ℱ μ\nhab : ¬a < b\n⊢ ENNReal.ofReal (b - a) * ∫⁻ (ω : Ω), upcrossings a b f ω ∂μ ≤ ⨆ N, ∫⁻ (ω : Ω), ENNReal.ofReal (f N ω - a)⁺ ∂μ"
+},
+{
+"item": "b111",
+"proof_id": "leandojo:isBigO_at_im_infty_jacobiTheta_sub_one",
+"step": 7,
+"goal": "case hb\ny : ℝ\nhy : y ≥ 1\nτ : ℂ\nhτ : τ.im = y\n⊢ 0 < π * τ.im"
+},
+{
+"item": "b112",
+"proof_id": "leandojo:SimpleGraph.incMatrix_transpose_mul_diag",
+"step": 0,
+"goal": "R : Type u_1\nα : Type u_2\nG : SimpleGraph α\ninst✝³ : Fintype (Sym2 α)\ninst✝² : NonAssocSemiring R\na b : α\ne : Sym2 α\ninst✝¹ : Fintype α\ninst✝ : Decidable (e ∈ G.edgeSet)\n⊢ ((incMatrix R G)ᵀ * incMatrix R G) e e = if e ∈ G.edgeSet then 2 else 0"
+},
+{
+"item": "b113",
+"proof_id": "leandojo:Batteries.HashMap.Imp.expand_WF.foldl",
+"step": 10,
+"goal": "α : Type u_1\nβ : Type u_2\ninst✝¹ : BEq α\ninst✝ : Hashable α\nrank : α → Nat\ni : Nat\nhead✝ : α × β\ntail✝ : List (α × β)\nih :\n  (∀ [inst : PartialEquivBEq α] [inst : LawfulHashable α], List.Pairwise (fun a b => ¬(a.fst == b.fst) = true) tail✝) →\n    (∀ (x : α × β), x ∈ tail✝ → rank x.fst = i) →\n      ∀ {target : Buckets α β},\n        target.WF →\n          (∀ (bucket : AssocList α β),\n              bucket ∈ target.val.data →\n                AssocList.All\n                  (fun k x =>\n                    rank k ≤ i ∧\n                      ∀ [inst : PartialEquivBEq α] [inst : LawfulHashable α] (x : α × β),\n                        x ∈ tail✝ → ¬(x.fst == k) = true)\n                  bucket) →\n            (List.foldl (fun d x => reinsertAux d x.fst \n  ... [truncated] ...\n AssocList.All\n        (fun k x =>\n          rank k ≤ i ∧\n            ∀ [inst : PartialEquivBEq α] [inst : LawfulHashable α],\n              ¬(head✝.fst == k) = true ∧ ∀ (a : α × β), a ∈ tail✝ → ¬(a.fst == k) = true)\n        bucket\nh :\n  AssocList.cons head✝.fst head✝.snd target.val[(mkIdx ⋯ (hash head✝.fst).toUSize).val.toNat] ∈\n    target.val.data.set (mkIdx ⋯ (hash head✝.fst).toUSize).val.toNat\n      (AssocList.cons head✝.fst head✝.snd target.val[(mkIdx ⋯ (hash head✝.fst).toUSize).val.toNat])\n⊢ AssocList.All\n    (fun k x =>\n      rank k ≤ i ∧ ∀ [inst : PartialEquivBEq α] [inst : LawfulHashable α] (x : α × β), x ∈ tail✝ → ¬(x.fst == k) = true)\n    (AssocList.cons head✝.fst head✝.snd target.val[(mkIdx ⋯ (hash head✝.fst).toUSize).val.toNat])"
+},
+{
+"item": "b114",
+"proof_id": "leandojo:Estimator.improveUntilAux_spec",
+"step": 4,
+"goal": "case neg\nα : Type u_2\ninst✝² : Preorder α\nε : Type u_1\na : Thunk α\np : α → Bool\ninst✝¹ : Estimator a ε\ninst✝ : WellFoundedGT ↑(range (bound a))\ne : ε\nr : Bool\nh : ¬p (bound a e) = true\n⊢ match\n    if p (bound a e) = true then pure e\n    else\n      match improve a e, ⋯ with\n      | none, x => Except.error (if r = true then none else some e)\n      | some e', x => improveUntilAux a p e' true with\n  | Except.error a_1 => ¬p a.get = true\n  | Except.ok e' => p (bound a e') = true"
+},
+{
+"item": "b115",
+"proof_id": "leandojo:AkraBazziRecurrence.rpow_p_mul_one_add_smoothingFn_ge",
+"step": 32,
+"goal": "α : Type u_1\ninst✝¹ : Fintype α\ninst✝ : Nonempty α\nT : ℕ → ℝ\ng : ℝ → ℝ\na b : α → ℝ\nr : α → ℕ → ℕ\nR : AkraBazziRecurrence T g a b r\ni : α\nq : ℝ → ℝ := fun x => x ^ p a b * (1 + ε x)\nh_diff_q : DifferentiableOn ℝ q (Set.Ioi 1)\nh_deriv_q : deriv q =O[atTop] fun x => x ^ (p a b - 1)\n⊢ (fun n => q ↑(r i n) - q (b i * ↑n)) =O[atTop] fun n => deriv q ↑n * (↑(r i n) - b i * ↑n)"
+},
+{
+"item": "b116",
+"proof_id": "leandojo:IsCyclic.card_pow_eq_one_le",
+"step": 9,
+"goal": "α : Type u\na : α\ninst✝³ : Group α\ninst✝² : DecidableEq α\ninst✝¹ : Fintype α\ninst✝ : IsCyclic α\nn : ℕ\nhn0 : 0 < n\ng : α\nhg : ∀ (x : α), x ∈ zpowers g\n⊢ (↑(zpowers (g ^ (Fintype.card α / n.gcd (Fintype.card α))))).toFinset.card ≤ n"
+},
+{
+"item": "b117",
+"proof_id": "leandojo:EuclideanGeometry.eq_of_dist_eq_of_dist_eq_of_mem_of_finrank_eq_two",
+"step": 37,
+"goal": "V : Type u_1\nP : Type u_2\ninst✝⁴ : NormedAddCommGroup V\ninst✝³ : InnerProductSpace ℝ V\ninst✝² : MetricSpace P\ninst✝¹ : NormedAddTorsor V P\ns : AffineSubspace ℝ P\ninst✝ : FiniteDimensional ℝ ↥s.direction\nhd : finrank ℝ ↥s.direction = 2\nc₁ c₂ p₁ p₂ p : P\nhc₁s : c₁ ∈ s\nhc₂s : c₂ ∈ s\nhp₁s : p₁ ∈ s\nhp₂s : p₂ ∈ s\nhps : p ∈ s\nr₁ r₂ : ℝ\nhc : c₁ ≠ c₂\nhp : p₁ ≠ p₂\nhp₁c₁ : dist p₁ c₁ = r₁\nhp₂c₁ : dist p₂ c₁ = r₁\nhpc₁ : dist p c₁ = r₁\nhp₁c₂ : dist p₁ c₂ = r₂\nhp₂c₂ : dist p₂ c₂ = r₂\nhpc₂ : dist p c₂ = r₂\nho : ⟪c₂ -ᵥ c₁, p₂ -ᵥ p₁⟫_ℝ = 0\nhop : ⟪c₂ -ᵥ c₁, p -ᵥ p₁⟫_ℝ = 0\nb : Fin 2 → V := ![c₂ -ᵥ c₁, p₂ -ᵥ p₁]\nhb : LinearIndependent ℝ b\nhbs : Submodule.span ℝ (Set.range b) = s.direction\nv : V\nhv : v ∈ s.direction\n⊢ Set.range b = {c₂ -ᵥ c₁, p₂ -ᵥ p₁}"
+},
+{
+"item": "b118",
+"proof_id": "leandojo:isBigO_at_im_infty_jacobiTheta_sub_one",
+"step": 8,
+"goal": "case hc\ny : ℝ\nhy : y ≥ 1\nτ : ℂ\nhτ : τ.im = y\n⊢ 0 < 1 - rexp (-π)"
+},
+{
+"item": "b119",
+"proof_id": "leandojo:CategoryTheory.GradedObject.mapBifunctor_triangle",
+"step": 7,
+"goal": "case h.h.e_a.e_a\nC₁ : Type u_1\nC₂ : Type u_2\nC₃ : Type u_3\nD : Type u_4\nI₁ : Type u_5\nI₂ : Type u_6\nI₃ : Type u_7\nJ : Type u_8\ninst✝¹⁵ : Category.{u_10, u_1} C₁\ninst✝¹⁴ : Category.{u_12, u_2} C₂\ninst✝¹³ : Category.{u_11, u_3} C₃\ninst✝¹² : Category.{u_9, u_4} D\ninst✝¹¹ : Zero I₂\ninst✝¹⁰ : DecidableEq I₂\ninst✝⁹ : HasInitial C₂\nF₁ : C₁ ⥤ C₂ ⥤ C₁\nF₂ : C₂ ⥤ C₃ ⥤ C₃\nG : C₁ ⥤ C₃ ⥤ D\nassociator : bifunctorComp₁₂ F₁ G ≅ bifunctorComp₂₃ G F₂\nX₂ : C₂\ne₁ : F₁.flip.obj X₂ ≅ 𝟭 C₁\ne₂ : F₂.obj X₂ ≅ 𝟭 C₃\ninst✝⁸ : (X₁ : C₁) → PreservesColimit (Functor.empty C₂) (F₁.obj X₁)\ninst✝⁷ : (X₃ : C₃) → PreservesColimit (Functor.empty C₂) (F₂.flip.obj X₃)\nr : I₁ × I₂ × I₃ → J\nπ : I₁ × I₃ → J\nτ : TriangleIndexData r π\nX₁ : GradedObject I₁ C₁\nX₃ : GradedObject I₃ C₃\nins\n  ... [truncated] ...\nHasGoodTrifunctor₁₂Obj F₁ G τ.ρ₁₂ X₁ ((single₀ I₂).obj X₂) X₃\ninst✝¹ : HasGoodTrifunctor₂₃Obj G F₂ τ.ρ₂₃ X₁ ((single₀ I₂).obj X₂) X₃\ninst✝ : (((mapBifunctor G I₁ I₃).obj X₁).obj X₃).HasMap π\ntriangle :\n  ∀ (X₁ : C₁) (X₃ : C₃),\n    ((associator.hom.app X₁).app X₂).app X₃ ≫ (G.obj X₁).map (e₂.hom.app X₃) = (G.map (e₁.hom.app X₁)).app X₃\nj : J\ni₁ : I₁\ni₃ : I₃\nhj : π (i₁, i₃) = j\n⊢ ((associator.hom.app (X₁ i₁)).app ((single₀ I₂).obj X₂ 0)).app (X₃ i₃) ≫\n      (G.obj (X₁ i₁)).map ((F₂.map (singleObjApplyIso 0 X₂).hom).app (X₃ i₃) ≫ e₂.hom.app (X₃ i₃)) ≫\n        ιMapBifunctorMapObj G π X₁ X₃ i₁ i₃ j ⋯ =\n    (G.map ((F₁.obj (X₁ i₁)).map (singleObjApplyIso 0 X₂).hom ≫ e₁.hom.app (X₁ i₁))).app (X₃ i₃) ≫\n      ιMapBifunctorMapObj G π X₁ X₃ i₁ i₃ j hj"
+},
+{
+"item": "b120",
+"proof_id": "leandojo:Hindman.exists_idempotent_ultrafilter_le_FP",
+"step": 11,
+"goal": "case refine_2.htn\nM : Type u_1\ninst✝ : Semigroup M\na : Stream' M\nS : Set (Ultrafilter M) := ⋂ n, {U | ∀ᶠ (m : M) in ↑U, m ∈ FP (Stream'.drop n a)}\n⊢ ∀ (i : ℕ), {U | ∀ᶠ (m : M) in ↑U, m ∈ FP (Stream'.drop i a)}.Nonempty"
+},
+{
+"item": "b121",
+"proof_id": "leandojo:continuousOn_integral_bilinear_of_locally_integrable_of_compact_support",
+"step": 4,
+"goal": "case intro.intro\nX : Type u_1\nY : Type u_2\nE : Type u_3\nF : Type u_4\ninst✝¹² : MeasurableSpace X\nG : Type u_5\n𝕜 : Type u_6\ninst✝¹¹ : TopologicalSpace X\ninst✝¹⁰ : TopologicalSpace Y\ninst✝⁹ : MeasurableSpace Y\ninst✝⁸ : OpensMeasurableSpace Y\nμ : Measure Y\ninst✝⁷ : NontriviallyNormedField 𝕜\ninst✝⁶ : NormedAddCommGroup E\ninst✝⁵ : NormedSpace ℝ E\ninst✝⁴ : NormedAddCommGroup F\ninst✝³ : NormedSpace 𝕜 F\ninst✝² : NormedAddCommGroup G\ninst✝¹ : NormedSpace 𝕜 G\ninst✝ : NormedSpace 𝕜 E\nL : F →L[𝕜] G →L[𝕜] E\nf : X → Y → G\ns : Set X\nk : Set Y\ng : Y → F\nhk : IsCompact k\nhf : ContinuousOn (uncurry f) (s ×ˢ univ)\nhfs : ∀ (p : X) (x : Y), p ∈ s → x ∉ k → f p x = 0\nhg : IntegrableOn g k μ\nA : ∀ p ∈ s, Continuous (f p)\nq : X\nhq : q ∈ s\nε : ℝ\nεpos : ε > 0\nδ : ℝ\nδpos : 0 < δ\nhδ : ∫ (x : Y) in k, ‖L‖ * ‖g x‖ * δ ∂μ < ε\n⊢ ∀ᶠ (x : X) in 𝓝[s] q, dist (∫ (y : Y), (L (g y)) (f x y) ∂μ) (∫ (y : Y), (L (g y)) (f q y) ∂μ) < ε"
+},
+{
+"item": "b122",
+"proof_id": "leandojo:IsPrimitiveRoot.norm_pow_sub_one_eq_prime_pow_of_ne_zero",
+"step": 3,
+"goal": "case pos\np n : ℕ+\nA : Type w\nB : Type z\nK : Type u\nL : Type v\nC : Type w\ninst✝⁶ : CommRing A\ninst✝⁵ : CommRing B\ninst✝⁴ : Algebra A B\ninst✝³ : IsCyclotomicExtension {n} A B\ninst✝² : Field L\nζ : L\nhζ✝ : IsPrimitiveRoot ζ ↑n\ninst✝¹ : Field K\ninst✝ : Algebra K L\nk s : ℕ\nhζ : IsPrimitiveRoot ζ ↑(p ^ (k + 1))\nhpri : Fact (Nat.Prime ↑p)\nhcycl : IsCyclotomicExtension {p ^ (k + 1)} K L\nhirr : Irreducible (cyclotomic (↑(p ^ (k + 1))) K)\nhk : k ≠ 0\nhtwo : p ^ (k - s + 1) = 2\nhp : p = 2\nhs : s = k\n⊢ (Algebra.norm K) (ζ ^ ↑p ^ s - 1) = ↑↑p ^ ↑p ^ s"
+},
+{
+"item": "b123",
+"proof_id": "leandojo:CompHaus.epi_iff_surjective",
+"step": 17,
+"goal": "case mp.intro.intro.intro.intro\nX Y : CompHaus\nf : X ⟶ Y\ny : (forget CompHaus).obj Y\nhy : ∀ (a : (forget CompHaus).obj X), f a ≠ y\nhf : Epi f\nC : Set ((forget CompHaus).obj Y) := Set.range ⇑f\nhC : IsClosed C\nD : Set ↑Y.toTop := {y}\nhD : IsClosed D\nhCD : Disjoint C D\nφ : C((forget CompHaus).obj Y, ℝ)\nhφ0 : Set.EqOn (⇑φ) 0 C\nhφ1 : Set.EqOn (⇑φ) 1 D\nhφ01 : ∀ (x : (forget CompHaus).obj Y), φ x ∈ Set.Icc 0 1\nthis✝ : CompactSpace (ULift.{u, 0} ↑(Set.Icc 0 1))\nthis : T2Space (ULift.{u, 0} ↑(Set.Icc 0 1))\nZ : CompHaus := of (ULift.{u, 0} ↑(Set.Icc 0 1))\ng : Y ⟶ Z := { toFun := fun y' => { down := ⟨φ y', ⋯⟩ }, continuous_toFun := ⋯ }\nh : Y ⟶ Z := { toFun := fun x => { down := ⟨0, ⋯⟩ }, continuous_toFun := ⋯ }\nH : ↑(h y).down = ↑(g y).down\n⊢ False"
+},
+{
+"item": "b124",
+"proof_id": "leandojo:ArithmeticFunction.sum_eq_iff_sum_smul_moebius_eq",
+"step": 2,
+"goal": "R : Type u_1\ninst✝ : AddCommGroup R\nf g : ℕ → R\nf' : ArithmeticFunction R := { toFun := fun x => if x = 0 then 0 else f x, map_zero' := ⋯ }\ng' : ArithmeticFunction R := { toFun := fun x => if x = 0 then 0 else g x, map_zero' := ⋯ }\n⊢ (∀ n > 0, ∑ i ∈ n.divisors, f i = g n) ↔ ∀ n > 0, ∑ x ∈ n.divisorsAntidiagonal, μ x.1 • g x.2 = f n"
+},
+{
+"item": "b125",
+"proof_id": "leandojo:Real.cos_bound",
+"step": 8,
+"goal": "x : ℝ\nhx : |x| ≤ 1\n⊢ Complex.abs (cexp (↑x * I) - ∑ m ∈ range 4, (↑x * I) ^ m / ↑m.factorial) / 2 +\n      Complex.abs (cexp (-↑x * I) - ∑ m ∈ range 4, (-↑x * I) ^ m / ↑m.factorial) / 2 ≤\n    Complex.abs (↑x * I) ^ 4 * (↑(Nat.succ 4) * (↑(Nat.factorial 4) * ↑4)⁻¹) / 2 +\n      Complex.abs (-↑x * I) ^ 4 * (↑(Nat.succ 4) * (↑(Nat.factorial 4) * ↑4)⁻¹) / 2"
+},
+{
+"item": "b126",
+"proof_id": "leandojo:MeasureTheory.snorm_one_condexp_le_snorm",
+"step": 1,
+"goal": "case pos\nα : Type u_1\nm m0 : MeasurableSpace α\nμ : Measure α\nf : α → ℝ\nhf : Integrable f μ\n⊢ snorm (μ[f|m]) 1 μ ≤ snorm f 1 μ\n\ncase neg\nα : Type u_1\nm m0 : MeasurableSpace α\nμ : Measure α\nf : α → ℝ\nhf : ¬Integrable f μ\n⊢ snorm (μ[f|m]) 1 μ ≤ snorm f 1 μ"
+},
+{
+"item": "b127",
+"proof_id": "leandojo:CategoryTheory.IsVanKampenColimit.map_reflective",
+"step": 15,
+"goal": "J : Type v'\ninst✝⁹ : Category.{u', v'} J\nC : Type u\ninst✝⁸ : Category.{v, u} C\nK : Type u_1\ninst✝⁷ : Category.{?u.207386, u_1} K\nD : Type u_2\ninst✝⁶ : Category.{u_3, u_2} D\ninst✝⁵ : HasColimitsOfShape J C\nGl : C ⥤ D\nGr : D ⥤ C\nadj : Gl ⊣ Gr\ninst✝⁴ : Gr.Full\ninst✝³ : Gr.Faithful\nF : J ⥤ D\nc : Cocone (F ⋙ Gr)\nH : IsVanKampenColimit c\ninst✝² : ∀ (X : D) (f : X ⟶ Gl.obj c.pt), HasPullback (Gr.map f) (adj.unit.app c.pt)\ninst✝¹ : (X : D) → (f : X ⟶ Gl.obj c.pt) → PreservesLimit (cospan (Gr.map f) (adj.unit.app c.pt)) Gl\ninst✝ : (X : C) → (i : J) → (f : X ⟶ c.pt) → PreservesLimit (cospan f (c.ι.app i)) Gl\nthis✝ : PreservesLimitsOfSize.{?u.210846, ?u.210845, u_3, v, u_2, u} Gr\nthis : PreservesColimitsOfSize.{u', v', v, u_3, u, u_2} Gl\nF' : J ⥤ D\nc' : Cocone F'\nα : F' ⟶ (F ⋙ Gr) ⋙ Gl\nf : c'.pt ⟶ (Gl.mapCocone c).pt\nh : α ≫ (Gl.mapCocone c).ι = c'.ι ≫ (Functor.const J).map f\nhα : NatTrans.Equifibered α\nhc' : IsColimit c'\nj : J\nα' : F' ⟶ F := α ≫ (F.associator Gr Gl).hom ≫ whiskerLeft F adj.counit ≫ F.rightUnitor.hom\nhα' : NatTrans.Equifibered α'\n⊢ ∀ (j : J), Gl.map (Gr.map (α'.app j)) = adj.counit.app (F'.toPrefunctor.1 j) ≫ α.app j"
+},
+{
+"item": "b128",
+"proof_id": "leandojo:AlgebraicGeometry.sourceAffineLocally_respectsIso",
+"step": 2,
+"goal": "case h₁\nP : {R S : Type u} → [inst : CommRing R] → [inst_1 : CommRing S] → (R →+* S) → Prop\nh₁ : RingHom.RespectsIso P\nX Y Z : Scheme\ne : X ≅ Y\nf : Y ⟶ Z\ninst✝ : IsAffine Z\nH : sourceAffineLocally P f\nU : ↑X.affineOpens\n⊢ P (Scheme.Γ.map (X.ofRestrict ⋯ ≫ e.hom ≫ f).op)"
+},
+{
+"item": "b129",
+"proof_id": "leandojo:LinearMap.bound_of_sphere_bound",
+"step": 16,
+"goal": "𝕜 : Type u_1\ninst✝² : RCLike 𝕜\nE : Type u_2\ninst✝¹ : NormedAddCommGroup E\ninst✝ : NormedSpace 𝕜 E\nr : ℝ\nr_pos : 0 < r\nc : ℝ\nf : E →ₗ[𝕜] 𝕜\nh : ∀ z ∈ sphere 0 r, ‖f z‖ ≤ c\nz : E\nz_zero : ¬z = 0\nz₁ : E := (↑r * (↑‖z‖)⁻¹) • z\nhz₁ : z₁ = (↑r * (↑‖z‖)⁻¹) • z\nnorm_f_z₁ : ‖f z₁‖ ≤ c\nr_ne_zero : ↑r ≠ 0\n⊢ ↑‖z‖ ≠ 0"
+},
+{
+"item": "b130",
+"proof_id": "leandojo:ContinuousLinearMap.norm_adjoint_comp_self",
+"step": 8,
+"goal": "𝕜 : Type u_1\nE : Type u_2\nF : Type u_3\nG : Type u_4\ninst✝⁹ : RCLike 𝕜\ninst✝⁸ : NormedAddCommGroup E\ninst✝⁷ : NormedAddCommGroup F\ninst✝⁶ : NormedAddCommGroup G\ninst✝⁵ : InnerProductSpace 𝕜 E\ninst✝⁴ : InnerProductSpace 𝕜 F\ninst✝³ : InnerProductSpace 𝕜 G\ninst✝² : CompleteSpace E\ninst✝¹ : CompleteSpace G\ninst✝ : CompleteSpace F\nA : E →L[𝕜] F\nx : E\nthis : re ⟪((adjoint A).comp A) x, x⟫_𝕜 ≤ ‖(adjoint A).comp A‖ * ‖x‖ * ‖x‖\n⊢ √(‖(adjoint A).comp A‖ * ‖x‖ * ‖x‖) = √‖(adjoint A).comp A‖ * ‖x‖"
+},
+{
+"item": "b131",
+"proof_id": "leandojo:ProbabilityTheory.IndepFun.integrable_right_of_integrable_mul",
+"step": 1,
+"goal": "Ω : Type u_1\nmΩ : MeasurableSpace Ω\nμ : Measure Ω\nf g : Ω → ℝ≥0∞\nX✝ Y✝ : Ω → ℝ\nβ : Type u_2\ninst✝² : MeasurableSpace β\nX Y : Ω → β\ninst✝¹ : NormedDivisionRing β\ninst✝ : BorelSpace β\nhXY : IndepFun X Y μ\nh'XY : Integrable (X * Y) μ\nhX : AEStronglyMeasurable X μ\nhY : AEStronglyMeasurable Y μ\nh'X : ¬X =ᶠ[ae μ] 0\n⊢ HasFiniteIntegral Y μ"
+},
+{
+"item": "b132",
+"proof_id": "leandojo:LinearIndependent.eventually",
+"step": 9,
+"goal": "case intro.intro.intro\n𝕜 : Type u\ninst✝¹¹ : NontriviallyNormedField 𝕜\nE : Type v\ninst✝¹⁰ : NormedAddCommGroup E\ninst✝⁹ : NormedSpace 𝕜 E\nF : Type w\ninst✝⁸ : NormedAddCommGroup F\ninst✝⁷ : NormedSpace 𝕜 F\nF' : Type x\ninst✝⁶ : AddCommGroup F'\ninst✝⁵ : Module 𝕜 F'\ninst✝⁴ : TopologicalSpace F'\ninst✝³ : TopologicalAddGroup F'\ninst✝² : ContinuousSMul 𝕜 F'\ninst✝¹ : CompleteSpace 𝕜\nι : Type u_1\ninst✝ : Finite ι\nf : ι → E\nval✝ : Fintype ι\nhf : LinearMap.ker ((LinearMap.lsum 𝕜 (fun x => 𝕜) ℕ) fun i => LinearMap.id.smulRight (f i)) = ⊥\nK : ℝ≥0\nK0 : K > 0\nhK : AntilipschitzWith K ⇑((LinearMap.lsum 𝕜 (fun x => 𝕜) ℕ) fun i => LinearMap.id.smulRight (f i))\nthis : Tendsto (fun g => ∑ i : ι, ‖g i - f i‖) (𝓝 f) (𝓝 0)\ng : ι → E\nhg : ∑ i : ι, ‖g i - f i‖₊ < K⁻¹\nv u : ι → 𝕜\n⊢ dist\n      ((⇑((LinearMap.lsum 𝕜 (fun x => 𝕜) ℕ) fun i => LinearMap.id.smulRight (g i)) -\n          ⇑((LinearMap.lsum 𝕜 (fun x => 𝕜) ℕ) fun i => LinearMap.id.smulRight (f i)))\n        v)\n      ((⇑((LinearMap.lsum 𝕜 (fun x => 𝕜) ℕ) fun i => LinearMap.id.smulRight (g i)) -\n          ⇑((LinearMap.lsum 𝕜 (fun x => 𝕜) ℕ) fun i => LinearMap.id.smulRight (f i)))\n        u) ≤\n    ↑(∑ i : ι, ‖g i - f i‖₊) * dist v u"
+},
+{
+"item": "b133",
+"proof_id": "leandojo:ProbabilityTheory.kernel.IndepSets.indep_aux",
+"step": 5,
+"goal": "case h\nα : Type u_1\nΩ : Type u_2\nι : Type u_3\n_mα : MeasurableSpace α\nm₂ m : MeasurableSpace Ω\nκ : ↥(kernel α Ω)\nμ : Measure α\ninst✝ : IsMarkovKernel κ\np1 p2 : Set (Set Ω)\nh2 : m₂ ≤ m\nhp2 : IsPiSystem p2\nhpm2 : m₂ = generateFrom p2\nhyp : IndepSets p1 p2 κ μ\nt1 t2 : Set Ω\nht1 : t1 ∈ p1\nht1m : MeasurableSet t1\nht2m : MeasurableSet t2\nt : Set Ω\nht : MeasurableSet t\nh : ∀ᵐ (a : α) ∂μ, (κ a) (t1 ∩ t) = (κ a) t1 * (κ a) t\na : α\nha : (κ a) (t1 ∩ t) = (κ a) t1 * (κ a) t\n⊢ (κ a) (t1 ∩ tᶜ) = (κ a) t1 * (κ a) tᶜ"
+},
+{
+"item": "b134",
+"proof_id": "leandojo:List.prod_take_ofFn",
+"step": 19,
+"goal": "α : Type u_1\nβ : Type u_2\ninst✝ : CommMonoid α\nn : ℕ\nf : Fin n → α\ni : ℕ\nIH : (take i (ofFn f)).prod = ∏ j ∈ Finset.filter (fun j => ↑j < i) univ, f j\nh : ¬i < n\nA : take i (ofFn f) = take i.succ (ofFn f)\nj : Fin n\n⊢ (↑j < i.succ) = (↑j < i)"
+},
+{
+"item": "b135",
+"proof_id": "leandojo:IsPrimitiveRoot.norm_pow_sub_one_eq_prime_pow_of_ne_zero",
+"step": 2,
+"goal": "case pos\np n : ℕ+\nA : Type w\nB : Type z\nK : Type u\nL : Type v\nC : Type w\ninst✝⁶ : CommRing A\ninst✝⁵ : CommRing B\ninst✝⁴ : Algebra A B\ninst✝³ : IsCyclotomicExtension {n} A B\ninst✝² : Field L\nζ : L\nhζ✝ : IsPrimitiveRoot ζ ↑n\ninst✝¹ : Field K\ninst✝ : Algebra K L\nk s : ℕ\nhζ : IsPrimitiveRoot ζ ↑(p ^ (k + 1))\nhpri : Fact (Nat.Prime ↑p)\nhcycl : IsCyclotomicExtension {p ^ (k + 1)} K L\nhirr : Irreducible (cyclotomic (↑(p ^ (k + 1))) K)\nhs : s ≤ k\nhk : k ≠ 0\nhtwo : p ^ (k - s + 1) = 2\nhp : p = 2\n⊢ (Algebra.norm K) (ζ ^ ↑p ^ s - 1) = ↑↑p ^ ↑p ^ s"
+},
+{
+"item": "b136",
+"proof_id": "leandojo:List.isCycle_formPerm",
+"step": 11,
+"goal": "case h\nα : Type u_1\ninst✝ : DecidableEq α\nl' : List α\ny : α\nl : List α\ntail_ih✝ : ∀ (x : α), (x :: l).Nodup → 2 ≤ (x :: l).length → (x :: l).formPerm.IsCycle\nx : α\nhl : (x :: y :: l).Nodup\nhn : 2 ≤ (x :: y :: l).length\nw : α\nhw : (x :: y :: l).formPerm w ≠ w\nthis : w ∈ x :: y :: l\nk : Fin (x :: y :: l).length\nhk : (x :: y :: l).get k = w\n⊢ ((x :: y :: l).formPerm ^ ↑↑k) x = w"
+},
+{
+"item": "b137",
+"proof_id": "leandojo:Complex.Gamma_integrand_deriv_integrable_B",
+"step": 11,
+"goal": "case left\ns : ℂ\nhs : 0 < s.re\nY : ℝ\nhY : 0 ≤ Y\nthis : (fun x => ↑(rexp (-x)) * (s * ↑x ^ (s - 1))) = fun x => s * (↑(rexp (-x)) * ↑x ^ (s - 1))\n⊢ ContinuousOn (fun x => ↑x ^ (s - 1)) (Ioc 0 Y)"
+},
+{
+"item": "b138",
+"proof_id": "leandojo:SimpleGraph.FarFromTriangleFree.lt_half",
+"step": 3,
+"goal": "α : Type u_1\nβ : Type u_2\n𝕜 : Type u_3\ninst✝⁵ : LinearOrderedField 𝕜\nG H : SimpleGraph α\nε δ : 𝕜\nn : ℕ\ns : Finset α\ninst✝⁴ : Fintype α\ninst✝³ : DecidableEq α\ninst✝² : DecidableRel G.Adj\ninst✝¹ : DecidableRel H.Adj\ninst✝ : Nonempty α\nhG : G.FarFromTriangleFree ε\nhε : 2⁻¹ ≤ ε\nhε₀ : 0 < ε\n⊢ ε * ↑(Fintype.card α) ^ 2 < ε * ↑(Fintype.card α) ^ 2"
+},
+{
+"item": "b139",
+"proof_id": "leandojo:PicardLindelof.FunSpace.dist_next_apply_le_of_le",
+"step": 5,
+"goal": "E : Type u_1\ninst✝² : NormedAddCommGroup E\ninst✝¹ : NormedSpace ℝ E\nv : PicardLindelof E\nf : v.FunSpace\ninst✝ : CompleteSpace E\nf₁ f₂ : v.FunSpace\nn : ℕ\nd : ℝ\nt : ↑(Icc v.tMin v.tMax)\nh : ∀ (t : ↑(Icc v.tMin v.tMax)), ‖f₁.toFun t - f₂.toFun t‖ ≤ (↑v.L * |↑t - ↑v.t₀|) ^ n / ↑n ! * d\nτ : ℝ\nhτ : τ ∈ Ioc (min ↑v.t₀ ↑t) (max ↑v.t₀ ↑t)\n⊢ (↑v.L * |↑(v.proj τ) - ↑v.t₀|) ^ n / ↑n ! * d = (↑v.L * |τ - ↑v.t₀|) ^ n / ↑n ! * d"
+},
+{
+"item": "b140",
+"proof_id": "leandojo:KaehlerDifferential.range_kerCotangentToTensor",
+"step": 1,
+"goal": "case h\nR : Type u\nS : Type v\ninst✝¹⁵ : CommRing R\ninst✝¹⁴ : CommRing S\ninst✝¹³ : Algebra R S\nM : Type u_1\ninst✝¹² : AddCommGroup M\ninst✝¹¹ : Module R M\ninst✝¹⁰ : Module S M\ninst✝⁹ : IsScalarTower R S M\nA : Type u_2\nB : Type u_3\ninst✝⁸ : CommRing A\ninst✝⁷ : CommRing B\ninst✝⁶ : Algebra R A\ninst✝⁵ : Algebra R B\ninst✝⁴ : Algebra A B\ninst✝³ : Algebra S B\ninst✝² : IsScalarTower R A B\ninst✝¹ : IsScalarTower R S B\ninst✝ : SMulCommClass S A B\nh : Function.Surjective ⇑(algebraMap A B)\nx : B ⊗[A] Ω[A⁄R]\n⊢ x ∈ LinearMap.range (kerCotangentToTensor R A B) ↔\n    x ∈ Submodule.restrictScalars A (LinearMap.ker (mapBaseChange R A B))"
+},
+{
+"item": "b141",
+"proof_id": "leandojo:MeasureTheory.upperCrossingTime_bound_eq",
+"step": 3,
+"goal": "case pos\nΩ : Type u_1\nι : Type u_2\nm0 : MeasurableSpace Ω\nμ : Measure Ω\na b : ℝ\nf✝ : ℕ → Ω → ℝ\nN✝ n m : ℕ\nω✝ : Ω\nf : ℕ → Ω → ℝ\nN : ℕ\nω : Ω\nhab : a < b\nhN' : N < Nat.find ⋯\nhmono : StrictMonoOn (fun n => upperCrossingTime a b f N n ω) (Set.Iic (Nat.find ⋯).pred)\n⊢ N ≤ upperCrossingTime a b f N N ω"
+},
+{
+"item": "b142",
+"proof_id": "leandojo:exists_smooth_zero_one_of_isClosed",
+"step": 0,
+"goal": "ι : Type uι\nE : Type uE\ninst✝¹⁰ : NormedAddCommGroup E\ninst✝⁹ : NormedSpace ℝ E\ninst✝⁸ : FiniteDimensional ℝ E\nF : Type uF\ninst✝⁷ : NormedAddCommGroup F\ninst✝⁶ : NormedSpace ℝ F\nH : Type uH\ninst✝⁵ : TopologicalSpace H\nI : ModelWithCorners ℝ E H\nM : Type uM\ninst✝⁴ : TopologicalSpace M\ninst✝³ : ChartedSpace H M\ninst✝² : SmoothManifoldWithCorners I M\ninst✝¹ : T2Space M\ninst✝ : SigmaCompactSpace M\ns t : Set M\nhs : IsClosed s\nht : IsClosed t\nhd : Disjoint s t\n⊢ ∃ f, EqOn (⇑f) 0 s ∧ EqOn (⇑f) 1 t ∧ ∀ (x : M), f x ∈ Icc 0 1"
+},
+{
+"item": "b143",
+"proof_id": "leandojo:Array.SatisfiesM_anyM_iff_exists",
+"step": 15,
+"goal": "case inr\nm : Type → Type u_1\nα : Type u_2\ninst✝¹ : Monad m\ninst✝ : LawfulMonad m\np : α → m Bool\nas : Array α\nstart stop : Nat\nq : Fin as.size → Prop\nhp : ∀ (i : Fin as.size), start ≤ ↑i → ↑i < stop → SatisfiesM (fun x => x = true ↔ q i) (p as[i])\nhstart : min stop as.size ≤ start\n⊢ false = true ↔ ∃ i, start ≤ ↑i ∧ ↑i < stop ∧ q i"
+},
+{
+"item": "b144",
+"proof_id": "leandojo:CategoryTheory.GradedObject.mapBifunctor_triangle",
+"step": 8,
+"goal": "case h.h.e_a.e_a\nC₁ : Type u_1\nC₂ : Type u_2\nC₃ : Type u_3\nD : Type u_4\nI₁ : Type u_5\nI₂ : Type u_6\nI₃ : Type u_7\nJ : Type u_8\ninst✝¹⁵ : Category.{u_10, u_1} C₁\ninst✝¹⁴ : Category.{u_12, u_2} C₂\ninst✝¹³ : Category.{u_11, u_3} C₃\ninst✝¹² : Category.{u_9, u_4} D\ninst✝¹¹ : Zero I₂\ninst✝¹⁰ : DecidableEq I₂\ninst✝⁹ : HasInitial C₂\nF₁ : C₁ ⥤ C₂ ⥤ C₁\nF₂ : C₂ ⥤ C₃ ⥤ C₃\nG : C₁ ⥤ C₃ ⥤ D\nassociator : bifunctorComp₁₂ F₁ G ≅ bifunctorComp₂₃ G F₂\nX₂ : C₂\ne₁ : F₁.flip.obj X₂ ≅ 𝟭 C₁\ne₂ : F₂.obj X₂ ≅ 𝟭 C₃\ninst✝⁸ : (X₁ : C₁) → PreservesColimit (Functor.empty C₂) (F₁.obj X₁)\ninst✝⁷ : (X₃ : C₃) → PreservesColimit (Functor.empty C₂) (F₂.flip.obj X₃)\nr : I₁ × I₂ × I₃ → J\nπ : I₁ × I₃ → J\nτ : TriangleIndexData r π\nX₁ : GradedObject I₁ C₁\nX₃ : GradedObject I₃ C₃\nins\n  ... [truncated] ...\n\ninst✝ : (((mapBifunctor G I₁ I₃).obj X₁).obj X₃).HasMap π\ntriangle :\n  ∀ (X₁ : C₁) (X₃ : C₃),\n    ((associator.hom.app X₁).app X₂).app X₃ ≫ (G.obj X₁).map (e₂.hom.app X₃) = (G.map (e₁.hom.app X₁)).app X₃\nj : J\ni₁ : I₁\ni₃ : I₃\nhj : π (i₁, i₃) = j\n⊢ ((((associator.hom.app (X₁ i₁)).app ((single₀ I₂).obj X₂ 0)).app (X₃ i₃) ≫\n          (G.obj (X₁ i₁)).map ((F₂.map (singleObjApplyIso 0 X₂).hom).app (X₃ i₃))) ≫\n        (G.obj (X₁ i₁)).map (e₂.hom.app (X₃ i₃))) ≫\n      ιMapBifunctorMapObj G π X₁ X₃ i₁ i₃ j ⋯ =\n    (((G.map ((F₁.obj (X₁ i₁)).map (singleObjApplyIso 0 X₂).hom)).app (X₃ i₃) ≫\n          ((associator.hom.app (X₁ i₁)).app X₂).app (X₃ i₃)) ≫\n        (G.obj (X₁ i₁)).map (e₂.hom.app (X₃ i₃))) ≫\n      ιMapBifunctorMapObj G π X₁ X₃ i₁ i₃ j hj"
+},
+{
+"item": "b145",
+"proof_id": "leandojo:Profinite.Nobeling.embedding",
+"step": 18,
+"goal": "case hf.intro.intro\nS : Profinite\na b : ↑S.toCompHaus.toTop\nh : ι S a = ι S b\nhn : ¬a = b\nC : Set ↑S.toCompHaus.toTop\nhC : IsClopen C\nhh : a ∈ C ∧ b ∈ Cᶜ\n⊢ False"
+},
+{
+"item": "b146",
+"proof_id": "leandojo:HomogeneousLocalization.Away.eventually_smul_mem",
+"step": 9,
+"goal": "case pos\nι : Type u_1\nR : Type u_2\nA : Type u_3\ninst✝⁵ : AddCommMonoid ι\ninst✝⁴ : DecidableEq ι\ninst✝³ : CommRing R\ninst✝² : CommRing A\ninst✝¹ : Algebra R A\n𝒜 : ι → Submodule R A\ninst✝ : GradedAlgebra 𝒜\nx : Submonoid A\nf : A\nm : ι\nhf : f ∈ 𝒜 m\nz : Away 𝒜 f\nk : ℕ\nhk : f ^ k = den z\nk' : ℕ\nhk' : k ≤ k'\nhfk : f ^ k = 0\n⊢ (algebraMap A (at Submonoid.powers f)) 0 = f ^ k' • val z"
+},
+{
+"item": "b147",
+"proof_id": "leandojo:MeasureTheory.ae_eq_zero_of_forall_dual_of_isSeparable",
+"step": 8,
+"goal": "case h\nα : Type u_1\nE : Type u_2\n𝕜 : Type u_3\nm : MeasurableSpace α\nμ : Measure α\ninst✝² : RCLike 𝕜\ninst✝¹ : NormedAddCommGroup E\ninst✝ : NormedSpace 𝕜 E\nt : Set E\nf : α → E\nhf : ∀ (c : Dual 𝕜 E), (fun x => c (f x)) =ᶠ[ae μ] 0\nh't : ∀ᵐ (x : α) ∂μ, f x ∈ t\nd : Set E\nd_count : d.Countable\nhd : t ⊆ closure d\nthis : Encodable ↑d\ns : ↑d → E →L[𝕜] 𝕜\nhs : ∀ (x : ↑d), ‖s x‖ ≤ 1 ∧ (s x) ↑x = ↑‖↑x‖\nA : ∀ a ∈ t, (∀ (x : ↑d), (s x) a = 0) → a = 0\nhfs : ∀ (y : ↑d), ∀ᵐ (x : α) ∂μ, (s y) (f x) = 0\nhf' : ∀ᵐ (x : α) ∂μ, ∀ (y : ↑d), (s y) (f x) = 0\nx : α\nhx : ∀ (y : ↑d), (s y) (f x) = 0\nh'x : f x ∈ t\n⊢ f x = 0 x"
+},
+{
+"item": "b148",
+"proof_id": "leandojo:NumberField.Units.rootsOfUnity_eq_one",
+"step": 3,
+"goal": "K : Type u_1\ninst✝¹ : Field K\ninst✝ : NumberField K\nk : ℕ+\nhc : (↑k).Coprime ↑(torsionOrder K)\nζ : (𝓞 K)ˣ\nh : ζ = 1\n⊢ ζ ^ ↑k = 1"
+},
+{
+"item": "b149",
+"proof_id": "leandojo:padicValRat.le_padicValRat_add_of_le",
+"step": 13,
+"goal": "p : ℕ\nhp : Fact (Nat.Prime p)\nq r : ℚ\nhqr : q + r ≠ 0\nh : multiplicity (↑p) (q.num * ↑r.den) ≤ multiplicity (↑p) (r.num * ↑q.den)\nhq : ¬q = 0\nhr : ¬r = 0\nhqn : q.num ≠ 0\nhqd : ↑q.den ≠ 0\nhrn : r.num ≠ 0\nhrd : ↑r.den ≠ 0\nhqreq : q + r = (q.num * ↑r.den + ↑q.den * r.num) /. (↑q.den * ↑r.den)\nhqrd : q.num * ↑r.den + ↑q.den * r.num ≠ 0\n⊢ multiplicity ↑p ↑q.den + multiplicity (↑p) (q.num * ↑r.den) ≤ multiplicity (↑p) (↑q.den * r.num * ↑q.den)"
+},
+{
+"item": "b150",
+"proof_id": "leandojo:AkraBazziRecurrence.GrowsPolynomially.eventually_zero_of_frequently_zero",
+"step": 4,
+"goal": "case h.intro.intro\nf : ℝ → ℝ\nhf✝ : GrowsPolynomially f\nhf' : ∀ (a : ℝ), ∃ b ≥ a, f b = 0\nc₁ : ℝ\nhc₁_mem : c₁ > 0\nc₂ : ℝ\nhc₂_mem : c₂ > 0\nhf : ∀ᶠ (x : ℝ) in atTop, ∀ u ∈ Set.Icc (1 / 2 * x) x, f u ∈ Set.Icc (c₁ * f x) (c₂ * f x)\nx : ℝ\nhx : ∀ (y : ℝ), x ≤ y → ∀ u ∈ Set.Icc (1 / 2 * y) y, f u ∈ Set.Icc (c₁ * f y) (c₂ * f y)\nhx_pos : 0 < x\nx₀ : ℝ\nhx₀_ge : x₀ ≥ max x 1\nhx₀ : f x₀ = 0\n⊢ f x = 0"
+},
+{
+"item": "b151",
+"proof_id": "leandojo:StrictMonoOn.union",
+"step": 14,
+"goal": "case inl\nα : Type u_1\nβ : Type u_2\ninst✝¹ : LinearOrder α\ninst✝ : Preorder β\na : α\nf : α → β\ns t : Set α\nc : α\nh₁ : StrictMonoOn f s\nh₂ : StrictMonoOn f t\nhs : IsGreatest s c\nht : IsLeast t c\nA : ∀ x ∈ s ∪ t, x ≤ c → x ∈ s\nB : ∀ x ∈ s ∪ t, c ≤ x → x ∈ t\nx : α\nhx : x ∈ s ∪ t\ny : α\nhy : y ∈ s ∪ t\nhxy : x < y\nhxc : x < c\n⊢ f x < f y"
+},
+{
+"item": "b152",
+"proof_id": "leandojo:Nat.Partrec.Code.exists_code",
+"step": 13,
+"goal": "case refine_1.prec.intro\nf g✝ : ℕ →. ℕ\npg : Partrec g✝\nhg : ∃ c, c.eval = g✝\ncf : Code\npf : Partrec cf.eval\n⊢ ∃ c,\n    c.eval =\n      unpaired fun a n =>\n        Nat.rec (cf.eval a)\n          (fun y IH => do\n            let i ← IH\n            g✝ (Nat.pair a (Nat.pair y i)))\n          n"
+},
+{
+"item": "b153",
+"proof_id": "leandojo:FiniteDimensional.of_isCompact_closedBall₀",
+"step": 2,
+"goal": "case intro.intro.intro.intro\n𝕜 : Type u\ninst✝¹⁰ : NontriviallyNormedField 𝕜\nE : Type v\ninst✝⁹ : NormedAddCommGroup E\ninst✝⁸ : NormedSpace 𝕜 E\nF : Type w\ninst✝⁷ : NormedAddCommGroup F\ninst✝⁶ : NormedSpace 𝕜 F\nF' : Type x\ninst✝⁵ : AddCommGroup F'\ninst✝⁴ : Module 𝕜 F'\ninst✝³ : TopologicalSpace F'\ninst✝² : TopologicalAddGroup F'\ninst✝¹ : ContinuousSMul 𝕜 F'\ninst✝ : CompleteSpace 𝕜\nr : ℝ\nrpos : 0 < r\nh : IsCompact (closedBall 0 r)\nhfin : ¬FiniteDimensional 𝕜 E\nR : ℝ\nf : ℕ → E\nRgt : 1 < R\nfle : ∀ (n : ℕ), ‖f n‖ ≤ R\nlef : Pairwise fun m n => 1 ≤ ‖f m - f n‖\n⊢ False"
+},
+{
+"item": "b154",
+"proof_id": "leandojo:MeasureTheory.tendsto_of_integral_tendsto_of_monotone",
+"step": 25,
+"goal": "α : Type u_1\nE : Type u_2\nF✝ : Type u_3\n𝕜 : Type u_4\ninst✝¹¹ : NormedAddCommGroup E\ninst✝¹⁰ : NormedSpace ℝ E\nhE : CompleteSpace E\ninst✝⁹ : NontriviallyNormedField 𝕜\ninst✝⁸ : NormedSpace 𝕜 E\ninst✝⁷ : SMulCommClass ℝ 𝕜 E\ninst✝⁶ : NormedAddCommGroup F✝\ninst✝⁵ : NormedSpace ℝ F✝\ninst✝⁴ : CompleteSpace F✝\nG : Type u_5\ninst✝³ : NormedAddCommGroup G\ninst✝² : NormedSpace ℝ G\nf✝ g : α → E\nm : MeasurableSpace α\nμ✝ : Measure α\nX : Type u_6\ninst✝¹ : TopologicalSpace X\ninst✝ : FirstCountableTopology X\nμ : Measure α\nf : ℕ → α → ℝ\nF : α → ℝ\nhf_int : ∀ (n : ℕ), Integrable (f n) μ\nhF_int : Integrable F μ\nhf_tendsto : Tendsto (fun i => ∫ (a : α), f i a ∂μ) atTop (𝓝 (∫ (a : α), F a ∂μ))\nhf_mono : ∀ᵐ (a : α) ∂μ, Monotone fun i => f i a\nhf_bound : ∀ᵐ (a : α) ∂μ, ∀ (i : ℕ), f i a ≤ F a\nf' : ℕ → α → ℝ≥0∞ := fun n a => ENNReal.ofReal (f n a - f 0 a)\nF' : α → ℝ≥0∞ := fun a => ENNReal.ofReal (F a - f 0 a)\nhf'_int_eq : ∀ (i : ℕ), ∫⁻ (a : α), f' i a ∂μ = ENNReal.ofReal (∫ (a : α), f i a ∂μ - ∫ (a : α), f 0 a ∂μ)\nhF'_int_eq : ∫⁻ (a : α), F' a ∂μ = ENNReal.ofReal (∫ (a : α), F a ∂μ - ∫ (a : α), f 0 a ∂μ)\nh_tendsto : Tendsto (fun i => ∫⁻ (a : α), f' i a ∂μ) atTop (𝓝 (∫⁻ (a : α), F' a ∂μ))\n⊢ ∀ᵐ (a : α) ∂μ, Monotone fun i => f' i a"
+},
+{
+"item": "b155",
+"proof_id": "leandojo:MeasureTheory.condexp_indicator",
+"step": 23,
+"goal": "case neg\nα : Type u_1\n𝕜 : Type u_2\nE : Type u_3\nm m0 : MeasurableSpace α\ninst✝² : NormedAddCommGroup E\ninst✝¹ : NormedSpace ℝ E\ninst✝ : CompleteSpace E\nμ : Measure α\nf : α → E\ns : Set α\nhf_int : Integrable f μ\nhs : MeasurableSet s\nhm : m ≤ m0\nhμm this✝¹ : SigmaFinite (μ.trim hm)\nthis✝ : s.indicator (μ[f|m]) =ᶠ[ae μ] s.indicator (μ[s.indicator f + sᶜ.indicator f|m])\nthis : sᶜ.indicator (μ[sᶜ.indicator f|m]) =ᶠ[ae μ] μ[sᶜ.indicator f|m]\nx : α\nhx : sᶜ.indicator (μ[sᶜ.indicator f|m]) x = (μ[sᶜ.indicator f|m]) x\nhxs : x ∉ s\n⊢ s.indicator (μ[sᶜ.indicator f|m]) x = s.indicator (sᶜ.indicator (μ[sᶜ.indicator f|m])) x"
+},
+{
+"item": "b156",
+"proof_id": "leandojo:Multiset.gcd_eq_zero_iff",
+"step": 2,
+"goal": "case mp\nα : Type u_1\ninst✝¹ : CancelCommMonoidWithZero α\ninst✝ : NormalizedGCDMonoid α\ns : Multiset α\nh : s.gcd = 0\nx : α\nhx : x ∈ s\n⊢ x = 0"
+},
+{
+"item": "b157",
+"proof_id": "leandojo:MeasureTheory.upperCrossingTime_bound_eq",
+"step": 8,
+"goal": "case neg\nΩ : Type u_1\nι : Type u_2\nm0 : MeasurableSpace Ω\nμ : Measure Ω\na b : ℝ\nf✝ : ℕ → Ω → ℝ\nN✝ n m : ℕ\nω✝ : Ω\nf : ℕ → Ω → ℝ\nN : ℕ\nω : Ω\nhab : a < b\nhN' : Nat.find ⋯ ≤ N\n⊢ upperCrossingTime a b f N N ω = N"
+},
+{
+"item": "b158",
+"proof_id": "leandojo:EuclideanGeometry.dist_mul_of_eq_angle_of_dist_mul",
+"step": 13,
+"goal": "V : Type u_1\nP : Type u_2\ninst✝³ : NormedAddCommGroup V\ninst✝² : InnerProductSpace ℝ V\ninst✝¹ : MetricSpace P\ninst✝ : NormedAddTorsor V P\na b c a' b' c' : P\nr : ℝ\nh : ∠ a' b' c' = ∠ a b c\nhab : dist a' b' = r * dist a b\nhcb : dist c' b' = r * dist c b\nh' : dist a' c' ^ 2 = (r * dist a c) ^ 2\nhab₁ : ¬a = b\n⊢ 0 ≤ r * dist a b"
+},
+{
+"item": "b159",
+"proof_id": "leandojo:Convex.strictConvex'",
+"step": 4,
+"goal": "case neg\nι : Type u_1\n𝕜 : Type u_2\nE : Type u_3\ninst✝⁵ : LinearOrderedField 𝕜\ninst✝⁴ : AddCommGroup E\ninst✝³ : Module 𝕜 E\ninst✝² : TopologicalSpace E\ninst✝¹ : TopologicalAddGroup E\ninst✝ : ContinuousConstSMul 𝕜 E\ns : Set E\nhs : Convex 𝕜 s\nh : (s \\ interior s).Pairwise fun x y => ∃ c, (lineMap x y) c ∈ interior s\nx : E\nhx : x ∈ s\ny : E\nhy : y ∈ s\nhne : x ≠ y\nhx' : x ∉ interior s\nhy' : y ∉ interior s\n⊢ openSegment 𝕜 x y ⊆ interior s"
+},
+{
+"item": "b160",
+"proof_id": "leandojo:CategoryTheory.isVanKampenColimit_extendCofan",
+"step": 2,
+"goal": "J : Type v'\ninst✝⁵ : Category.{u', v'} J\nC : Type u\ninst✝⁴ : Category.{v, u} C\nK : Type u_1\ninst✝³ : Category.{?u.306842, u_1} K\nD : Type u_2\ninst✝² : Category.{?u.306849, u_2} D\nn : ℕ\nf : Fin (n + 1) → C\nc₁ : Cofan fun i => f i.succ\nc₂ : BinaryCofan (f 0) c₁.pt\nt₁ : IsVanKampenColimit c₁\nt₂ : IsVanKampenColimit c₂\ninst✝¹ : ∀ {Z : C} (i : Z ⟶ c₂.pt), HasPullback c₂.inr i\ninst✝ : HasFiniteCoproducts C\nF : Discrete (Fin (n + 1)) ⥤ C\nc : Cocone F\nα : F ⟶ Discrete.functor f\ni : c.pt ⟶ (extendCofan c₁ c₂).pt\ne : α ≫ (extendCofan c₁ c₂).ι = c.ι ≫ (Functor.const (Discrete (Fin (n + 1)))).map i\nhα : NatTrans.Equifibered α\n⊢ Nonempty (IsColimit c) →\n    ∀ (j : Discrete (Fin (n + 1))), IsPullback (c.ι.app j) (α.app j) i ((extendCofan c₁ c₂).ι.app j)"
+},
+{
+"item": "b161",
+"proof_id": "leandojo:card_sylow_modEq_one",
+"step": 8,
+"goal": "p : ℕ\nG : Type u_1\ninst✝² : Group G\ninst✝¹ : Fact (Nat.Prime p)\ninst✝ : Fintype (Sylow p G)\nP : Sylow p G\nthis✝ : fixedPoints (↥↑P) (Sylow p G) = {P}\nfin : Fintype ↑(fixedPoints (↥↑P) (Sylow p G))\nthis : card ↑(fixedPoints (↥↑P) (Sylow p G)) = 1\n⊢ card ↑(fixedPoints (↥↑P) (Sylow p G)) ≡ 1 [MOD p]"
+},
+{
+"item": "b162",
+"proof_id": "leandojo:MeasureTheory.Lp.snorm'_lim_le_liminf_snorm'",
+"step": 5,
+"goal": "α : Type u_1\nE✝ : Type u_2\nF : Type u_3\nG : Type u_4\nm m0 : MeasurableSpace α\np✝ : ℝ≥0∞\nq : ℝ\nμ ν : Measure α\ninst✝³ : NormedAddCommGroup E✝\ninst✝² : NormedAddCommGroup F\ninst✝¹ : NormedAddCommGroup G\nE : Type u_5\ninst✝ : NormedAddCommGroup E\nf : ℕ → α → E\np : ℝ\nhp_pos : 0 < p\nhf : ∀ (n : ℕ), AEStronglyMeasurable (f n) μ\nf_lim : α → E\nh_lim : ∀ᵐ (x : α) ∂μ, Tendsto (fun n => f n x) atTop (𝓝 (f_lim x))\nh_pow_liminf : liminf (fun n => snorm' (f n) p μ) atTop ^ p = liminf (fun n => snorm' (f n) p μ ^ p) atTop\n⊢ liminf (fun n => ∫⁻ (a : α), ↑‖f n a‖₊ ^ p ∂μ) atTop = liminf (fun n => snorm' (f n) p μ ^ p) atTop"
+},
+{
+"item": "b163",
+"proof_id": "leandojo:Complex.Gamma_integrand_deriv_integrable_B",
+"step": 10,
+"goal": "case left\ns : ℂ\nhs : 0 < s.re\nY : ℝ\nhY : 0 ≤ Y\nthis : (fun x => ↑(rexp (-x)) * (s * ↑x ^ (s - 1))) = fun x => s * (↑(rexp (-x)) * ↑x ^ (s - 1))\n⊢ ContinuousOn (fun x => ↑(rexp (-x)) * ↑x ^ (s - 1)) (Ioc 0 Y)"
+},
+{
+"item": "b164",
+"proof_id": "leandojo:LipschitzWith.integral_inv_smul_sub_mul_tendsto_integral_lineDeriv_mul'",
+"step": 2,
+"goal": "E : Type u_1\ninst✝⁷ : NormedAddCommGroup E\ninst✝⁶ : NormedSpace ℝ E\ninst✝⁵ : FiniteDimensional ℝ E\ninst✝⁴ : MeasurableSpace E\ninst✝³ : BorelSpace E\nF : Type u_2\ninst✝² : NormedAddCommGroup F\ninst✝¹ : NormedSpace ℝ F\nC D : ℝ≥0\nf g : E → ℝ\ns : Set E\nμ : Measure E\ninst✝ : μ.IsAddHaarMeasure\nhf : LipschitzWith C f\nh'f : HasCompactSupport f\nhg : Continuous g\nv : E\nK : Set E := cthickening ‖v‖ (tsupport f)\nK_compact : IsCompact K\n⊢ Tendsto (fun t => ∫ (x : E), t⁻¹ • (f (x + t • v) - f x) * g x ∂μ) (𝓝[>] 0)\n    (𝓝 (∫ (x : E), lineDeriv ℝ f x v * g x ∂μ))"
+},
+{
+"item": "b165",
+"proof_id": "leandojo:MeasureTheory.Lp.induction_stronglyMeasurable",
+"step": 9,
+"goal": "α : Type u_1\nE' : Type u_2\nF : Type u_3\nF' : Type u_4\n𝕜 : Type u_5\np : ℝ≥0∞\ninst✝¹² : RCLike 𝕜\ninst✝¹¹ : NormedAddCommGroup E'\ninst✝¹⁰ : InnerProductSpace 𝕜 E'\ninst✝⁹ : CompleteSpace E'\ninst✝⁸ : NormedSpace ℝ E'\ninst✝⁷ : NormedAddCommGroup F\ninst✝⁶ : NormedSpace 𝕜 F\ninst✝⁵ : NormedAddCommGroup F'\ninst✝⁴ : NormedSpace 𝕜 F'\ninst✝³ : NormedSpace ℝ F'\ninst✝² : CompleteSpace F'\nm m0 : MeasurableSpace α\nμ : Measure α\ninst✝¹ : Fact (1 ≤ p)\ninst✝ : NormedSpace ℝ F\nhm : m ≤ m0\nhp_ne_top : p ≠ ⊤\nP : ↥(Lp F p μ) → Prop\nh_ind : ∀ (c : F) {s : Set α} (hs : MeasurableSet s) (hμs : μ s < ⊤), P ↑(simpleFunc.indicatorConst p ⋯ ⋯ c)\nh_add :\n  ∀ ⦃f g : α → F⦄ (hf : Memℒp f p μ) (hg : Memℒp g p μ),\n    StronglyMeasurable f →\n      StronglyMeasurable g →\n      \n  ... [truncated] ...\nunction.support f) (Function.support g) →\n          P (Memℒp.toLp f hf) → P (Memℒp.toLp g hg) → P (Memℒp.toLp f hf + Memℒp.toLp g hg)\nh_closed : IsClosed {f | P ↑f}\nf✝ : ↥(Lp F p μ)\nhf✝ : AEStronglyMeasurable' m (↑↑f✝) μ\nf g : α → F\nhf : Memℒp f p μ\nhg : Memℒp g p μ\nhfm : AEStronglyMeasurable' m f μ\nhgm : AEStronglyMeasurable' m g μ\nh_disj : Disjoint (Function.support f) (Function.support g)\nhPf : P (Memℒp.toLp f hf)\nhPg : P (Memℒp.toLp g hg)\ns_f : Set α := Function.support (AEStronglyMeasurable'.mk f hfm)\nhs_f : MeasurableSet s_f\nhs_f_eq : s_f =ᶠ[ae μ] Function.support f\ns_g : Set α := Function.support (AEStronglyMeasurable'.mk g hgm)\nhs_g : MeasurableSet s_g\nhs_g_eq : s_g =ᶠ[ae μ] Function.support g\n⊢ P (Memℒp.toLp f hf + Memℒp.toLp g hg)"
+},
+{
+"item": "b166",
+"proof_id": "leandojo:CompHaus.epi_iff_surjective",
+"step": 16,
+"goal": "case mp.intro.intro.intro.intro\nX Y : CompHaus\nf : X ⟶ Y\ny : (forget CompHaus).obj Y\nhy : ∀ (a : (forget CompHaus).obj X), f a ≠ y\nhf : Epi f\nC : Set ((forget CompHaus).obj Y) := Set.range ⇑f\nhC : IsClosed C\nD : Set ↑Y.toTop := {y}\nhD : IsClosed D\nhCD : Disjoint C D\nφ : C((forget CompHaus).obj Y, ℝ)\nhφ0 : Set.EqOn (⇑φ) 0 C\nhφ1 : Set.EqOn (⇑φ) 1 D\nhφ01 : ∀ (x : (forget CompHaus).obj Y), φ x ∈ Set.Icc 0 1\nthis✝ : CompactSpace (ULift.{u, 0} ↑(Set.Icc 0 1))\nthis : T2Space (ULift.{u, 0} ↑(Set.Icc 0 1))\nZ : CompHaus := of (ULift.{u, 0} ↑(Set.Icc 0 1))\ng : Y ⟶ Z := { toFun := fun y' => { down := ⟨φ y', ⋯⟩ }, continuous_toFun := ⋯ }\nh : Y ⟶ Z := { toFun := fun x => { down := ⟨0, ⋯⟩ }, continuous_toFun := ⋯ }\nH : h = g\n⊢ False"
+},
+{
+"item": "b167",
+"proof_id": "leandojo:AlgebraicGeometry.StructureSheaf.normalize_finite_fraction_representation",
+"step": 45,
+"goal": "case h.e'_3\nR : Type u\ninst✝ : CommRing R\nU : Opens ↑(PrimeSpectrum.Top R)\ns : ↑((structureSheaf R).val.obj { unop := U })\nι : Type u_1\nt : Finset ι\na h : ι → R\niDh : (i : ι) → PrimeSpectrum.basicOpen (h i) ⟶ U\nh_cover : U ≤ ⨆ i ∈ t, PrimeSpectrum.basicOpen (h i)\nhs : ∀ (i : ι), const R (a i) (h i) (PrimeSpectrum.basicOpen (h i)) ⋯ = ((structureSheaf R).val.map (iDh i).op) s\nfractions_eq :\n  ∀ (i j : ι),\n    IsLocalization.mk' (Localization.Away (h i * h j)) (a i * h j) ⟨h i * h j, ⋯⟩ =\n      IsLocalization.mk' (Localization.Away (h i * h j)) (h i * a j) ⟨h i * h j, ⋯⟩\nexists_power : ∀ (i j : ι), ∃ n, a i * h j * (h i * h j) ^ n = h i * a j * (h i * h j) ^ n\nn : ι × ι → ℕ := fun p => ⋯.choose\nn_spec : ∀ (p : ι × ι), a p.1 * h p.2 * (h p.1 * h p.2) ^ ⋯.choose = h p.1 * a p.2 * (h p.1 * h p.2) ^ ⋯.choose\nN : ℕ := (t ×ˢ t).sup n\nbasic_opens_eq : ∀ (i : ι), PrimeSpectrum.basicOpen (h i ^ (N + 1)) = PrimeSpectrum.basicOpen (h i)\ni : ι\nhi : i ∈ t\nj : ι\nhj : j ∈ t\nn_le_N : n (i, j) ≤ N\nk : ℕ\nhk : n (i, j) + k = N\n⊢ h i ^ ⋯.choose * h i ^ k * h i * (a j * (h j ^ ⋯.choose * h j ^ k)) =\n    h i * a j * (h i ^ ⋯.choose * h j ^ ⋯.choose) * (h i ^ k * h j ^ k)"
+},
+{
+"item": "b168",
+"proof_id": "leandojo:EuclideanGeometry.dist_mul_of_eq_angle_of_dist_mul",
+"step": 11,
+"goal": "case neg\nV : Type u_1\nP : Type u_2\ninst✝³ : NormedAddCommGroup V\ninst✝² : InnerProductSpace ℝ V\ninst✝¹ : MetricSpace P\ninst✝ : NormedAddTorsor V P\na b c a' b' c' : P\nr : ℝ\nh : ∠ a' b' c' = ∠ a b c\nhab : dist a' b' = r * dist a b\nhcb : dist c' b' = r * dist c b\nh' : dist a' c' ^ 2 = (r * dist a c) ^ 2\nhab₁ : ¬a = b\nh1 : 0 ≤ r * dist a b\n⊢ dist a' c' = r * dist a c"
+},
+{
+"item": "b169",
+"proof_id": "leandojo:QuaternionGroup.orderOf_xa",
+"step": 5,
+"goal": "case hnot\nn : ℕ\ninst✝ : NeZero n\ni : ZMod (2 * n)\nthis : Fact (Nat.Prime 2)\nh : a ↑n = 1\n⊢ False"
+},
+{
+"item": "b170",
+"proof_id": "leandojo:Finset.prod_list_map_count",
+"step": 1,
+"goal": "case cons\nι : Type u_1\nκ : Type u_2\nα : Type u_3\nβ : Type u_4\nγ : Type u_5\ns✝ s₁ s₂ : Finset α\na✝ : α\nf✝ g : α → β\ninst✝² : CommMonoid β\ninst✝¹ : DecidableEq α\nM : Type u_6\ninst✝ : CommMonoid M\nf : α → M\na : α\ns : List α\nIH : (List.map f s).prod = ∏ m ∈ s.toFinset, f m ^ count m s\n⊢ (List.map f (a :: s)).prod = ∏ m ∈ (a :: s).toFinset, f m ^ count m (a :: s)"
+},
+{
+"item": "b171",
+"proof_id": "leandojo:MeasureTheory.Measure.iInf_rat_gt_prod_Iic",
+"step": 8,
+"goal": "case h\nα : Type u_1\nβ : Type u_2\nmα : MeasurableSpace α\nmβ : MeasurableSpace β\nκ : ↥(kernel α (β × ℝ))\nν : ↥(kernel α β)\nf : α × β → ℚ → ℝ\nρ : Measure (α × ℝ)\ninst✝ : IsFiniteMeasure ρ\ns : Set α\nhs : MeasurableSet s\nt : ℚ\n⊢ ∀ (i : { r' // t < r' }), MeasurableSet (s ×ˢ Iic ↑↑i)"
+},
+{
+"item": "b172",
+"proof_id": "leandojo:exists_subalgebra_of_fg",
+"step": 10,
+"goal": "case intro.intro.convert_3\nR : Type u\nS : Type v\nA : Type w\nB : Type u₁\nC : Type u_1\ninst✝⁶ : CommSemiring A\ninst✝⁵ : CommSemiring B\ninst✝⁴ : Semiring C\ninst✝³ : Algebra A B\ninst✝² : Algebra B C\ninst✝¹ : Algebra A C\ninst✝ : IsScalarTower A B C\nx : Finset C\nhx : Algebra.adjoin A ↑x = ⊤\ny : Finset C\nhy : span B ↑y = ⊤\nf : C → C → B\nhf : ∀ (x : C), ∑ i ∈ y, f x i • i = x\ns : Finset B := image₂ f (x ∪ y * y) y\nhxy : ∀ xi ∈ x, xi ∈ span ↥(Algebra.adjoin A ↑s) ↑(insert 1 y)\nhyy :\n  span ↥(Algebra.adjoin A ↑s) ↑(insert 1 y) * span ↥(Algebra.adjoin A ↑s) ↑(insert 1 y) ≤\n    span ↥(Algebra.adjoin A ↑s) ↑(insert 1 y)\n⊢ ↑(Submonoid.closure ↑x) ⊆ ↑(restrictScalars A (span ↥(Algebra.adjoin A ↑s) ↑(insert 1 y)))"
+},
+{
+"item": "b173",
+"proof_id": "leandojo:Polynomial.degree_list_sum_le",
+"step": 9,
+"goal": "R : Type u\nι : Type w\ns : Finset ι\nS : Type u_1\ninst✝ : Semiring S\nl : List S[X]\nh : ¬l.sum = 0\nthis : (List.map natDegree l).maximum = ↑(List.foldr max 0 (List.map natDegree l))\n⊢ ↑l.sum.natDegree ≤ ↑(List.foldr max 0 (List.map natDegree l))"
+},
+{
+"item": "b174",
+"proof_id": "leandojo:MeasureTheory.ae_eq_zero_of_forall_dual_of_isSeparable",
+"step": 7,
+"goal": "case intro.intro\nα : Type u_1\nE : Type u_2\n𝕜 : Type u_3\nm : MeasurableSpace α\nμ : Measure α\ninst✝² : RCLike 𝕜\ninst✝¹ : NormedAddCommGroup E\ninst✝ : NormedSpace 𝕜 E\nt : Set E\nf : α → E\nhf : ∀ (c : Dual 𝕜 E), (fun x => c (f x)) =ᶠ[ae μ] 0\nh't : ∀ᵐ (x : α) ∂μ, f x ∈ t\nd : Set E\nd_count : d.Countable\nhd : t ⊆ closure d\nthis : Encodable ↑d\ns : ↑d → E →L[𝕜] 𝕜\nhs : ∀ (x : ↑d), ‖s x‖ ≤ 1 ∧ (s x) ↑x = ↑‖↑x‖\nA : ∀ a ∈ t, (∀ (x : ↑d), (s x) a = 0) → a = 0\nhfs : ∀ (y : ↑d), ∀ᵐ (x : α) ∂μ, (s y) (f x) = 0\nhf' : ∀ᵐ (x : α) ∂μ, ∀ (y : ↑d), (s y) (f x) = 0\n⊢ f =ᶠ[ae μ] 0"
+},
+{
+"item": "b175",
+"proof_id": "leandojo:Valued.closure_coe_completion_v_lt",
+"step": 1,
+"goal": "case h\nK : Type u_1\ninst✝¹ : Field K\nΓ₀ : Type u_2\ninst✝ : LinearOrderedCommGroupWithZero Γ₀\nhv : Valued K Γ₀\nγ : Γ₀ˣ\nx : hat K\n⊢ x ∈ closure (↑K '' {x | v x < ↑γ}) ↔ x ∈ {x | extensionValuation x < ↑γ}"
+},
+{
+"item": "b176",
+"proof_id": "leandojo:Complex.arg_mul_cos_add_sin_mul_I",
+"step": 3,
+"goal": "case pos\na x z : ℂ\nr : ℝ\nhr : 0 < r\nθ : ℝ\nhθ : θ ∈ Ioc (-π) π\nh₁ : θ ∈ Icc (-(π / 2)) (π / 2)\n⊢ (if 0 ≤ Real.cos θ then Real.arcsin (Real.sin θ)\n    else if 0 ≤ Real.sin θ then Real.arcsin (-Real.sin θ) + π else Real.arcsin (-Real.sin θ) - π) =\n    θ"
+},
+{
+"item": "b177",
+"proof_id": "leandojo:MeasureTheory.lintegral_comp_eq_lintegral_meas_le_mul",
+"step": 20,
+"goal": "case h\nα : Type u_1\ninst✝ : MeasurableSpace α\nf : α → ℝ\ng : ℝ → ℝ\ns : Set α\nμ : Measure α\nf_nn : 0 ≤ᶠ[ae μ] f\nf_mble : AEMeasurable f μ\ng_intble : ∀ t > 0, IntervalIntegrable g volume 0 t\ng_nn : ∀ᵐ (t : ℝ) ∂volume.restrict (Ioi 0), 0 ≤ g t\nG : ℝ → ℝ\nG_mble : Measurable G\nG_nn : 0 ≤ G\ng_eq_G : g =ᶠ[ae (volume.restrict (Ioi 0))] G\ng_eq_G_on : ∀ (t : ℝ), g =ᶠ[ae (volume.restrict (Ioc 0 t))] G\nG_intble : ∀ t > 0, IntervalIntegrable G volume 0 t\nF : α → ℝ\nF_mble : Measurable F\nF_nn : 0 ≤ F\nf_eq_F : f =ᶠ[ae μ] F\nt : ℝ\nht : g t = G t\n⊢ μ {a | t ≤ f a} * ENNReal.ofReal (G t) = μ {a | t ≤ F a} * ENNReal.ofReal (G t)"
+},
+{
+"item": "b178",
+"proof_id": "leandojo:Batteries.HashMap.Imp.expand_WF.foldl",
+"step": 11,
+"goal": "α : Type u_1\nβ : Type u_2\ninst✝¹ : BEq α\ninst✝ : Hashable α\nrank : α → Nat\ni : Nat\nhead✝ : α × β\ntail✝ : List (α × β)\nih :\n  (∀ [inst : PartialEquivBEq α] [inst : LawfulHashable α], List.Pairwise (fun a b => ¬(a.fst == b.fst) = true) tail✝) →\n    (∀ (x : α × β), x ∈ tail✝ → rank x.fst = i) →\n      ∀ {target : Buckets α β},\n        target.WF →\n          (∀ (bucket : AssocList α β),\n              bucket ∈ target.val.data →\n                AssocList.All\n                  (fun k x =>\n                    rank k ≤ i ∧\n                      ∀ [inst : PartialEquivBEq α] [inst : LawfulHashable α] (x : α × β),\n                        x ∈ tail✝ → ¬(x.fst == k) = true)\n                  bucket) →\n            (List.foldl (fun d x => reinsertAux d x.fst \n  ... [truncated] ...\n k ≤ i ∧\n            ∀ [inst : PartialEquivBEq α] [inst : LawfulHashable α],\n              ¬(head✝.fst == k) = true ∧ ∀ (a : α × β), a ∈ tail✝ → ¬(a.fst == k) = true)\n        bucket\nh :\n  AssocList.cons head✝.fst head✝.snd target.val[(mkIdx ⋯ (hash head✝.fst).toUSize).val.toNat] ∈\n    target.val.data.set (mkIdx ⋯ (hash head✝.fst).toUSize).val.toNat\n      (AssocList.cons head✝.fst head✝.snd target.val[(mkIdx ⋯ (hash head✝.fst).toUSize).val.toNat])\nx✝¹ : α × β\nx✝ : x✝¹ ∈ (AssocList.cons head✝.fst head✝.snd target.val[(mkIdx ⋯ (hash head✝.fst).toUSize).val.toNat]).toList\n⊢ rank (head✝.fst, head✝.snd).fst ≤ i ∧\n    ∀ [inst : PartialEquivBEq α] [inst : LawfulHashable α] (x : α × β),\n      x ∈ tail✝ → ¬(x.fst == (head✝.fst, head✝.snd).fst) = true"
+},
+{
+"item": "b179",
+"proof_id": "leandojo:Vitali.exists_disjoint_covering_ae",
+"step": 7,
+"goal": "case intro.intro.intro\nα : Type u_1\nι : Type u_2\ninst✝⁴ : MetricSpace α\ninst✝³ : MeasurableSpace α\ninst✝² : OpensMeasurableSpace α\ninst✝¹ : SecondCountableTopology α\nμ : Measure α\ninst✝ : IsLocallyFiniteMeasure μ\ns : Set α\nt : Set ι\nC : ℝ≥0\nr : ι → ℝ\nc : ι → α\nB : ι → Set α\nhB : ∀ a ∈ t, B a ⊆ closedBall (c a) (r a)\nμB : ∀ a ∈ t, μ (closedBall (c a) (3 * r a)) ≤ ↑C * μ (B a)\nht : ∀ a ∈ t, (interior (B a)).Nonempty\nh't : ∀ a ∈ t, IsClosed (B a)\nhf : ∀ x ∈ s, ∀ ε > 0, ∃ a ∈ t, r a ≤ ε ∧ c a = x\nR : α → ℝ\nhR0 : ∀ (x : α), 0 < R x\nhR1 : ∀ (x : α), R x ≤ 1\nhRμ : ∀ (x : α), μ (closedBall x (20 * R x)) < ⊤\nt' : Set ι := {a | a ∈ t ∧ r a ≤ R (c a)}\nu : Set ι\nut' : u ⊆ t'\nu_disj : u.PairwiseDisjoint B\nhu : ∀ a ∈ t', ∃ b ∈ u, (B a ∩ B b).Nonempty ∧ r a ≤ 2 * r b\nut : u ⊆ t\nu_count : u.Countable\n⊢ μ (s \\ ⋃ a ∈ u, B a) = 0"
+},
+{
+"item": "b180",
+"proof_id": "leandojo:QuaternionGroup.orderOf_xa",
+"step": 6,
+"goal": "case hnot\nn : ℕ\ninst✝ : NeZero n\ni : ZMod (2 * n)\nthis : Fact (Nat.Prime 2)\nh' : ↑n = 0\n⊢ False"
+},
+{
+"item": "b181",
+"proof_id": "leandojo:PicardLindelof.FunSpace.dist_next_apply_le_of_le",
+"step": 7,
+"goal": "E : Type u_1\ninst✝² : NormedAddCommGroup E\ninst✝¹ : NormedSpace ℝ E\nv : PicardLindelof E\nf : v.FunSpace\ninst✝ : CompleteSpace E\nf₁ f₂ : v.FunSpace\nn : ℕ\nd : ℝ\nt : ↑(Icc v.tMin v.tMax)\nh : ∀ (t : ↑(Icc v.tMin v.tMax)), ‖f₁.toFun t - f₂.toFun t‖ ≤ (↑v.L * |↑t - ↑v.t₀|) ^ n / ↑n ! * d\n⊢ Continuous fun τ => ↑v.L * ((↑v.L * |τ - ↑v.t₀|) ^ n / ↑n ! * d)"
+},
+{
+"item": "b182",
+"proof_id": "leandojo:Array.SatisfiesM_anyM_iff_exists",
+"step": 13,
+"goal": "case inr\nm : Type → Type u_1\nα : Type u_2\ninst✝¹ : Monad m\ninst✝ : LawfulMonad m\np : α → m Bool\nas : Array α\nstart stop : Nat\nq : Fin as.size → Prop\nhp : ∀ (i : Fin as.size), start ≤ ↑i → ↑i < stop → SatisfiesM (fun x => x = true ↔ q i) (p as[i])\nhstart : min stop as.size ≤ start\n⊢ SatisfiesM (fun res => res = true ↔ ∃ i, start ≤ ↑i ∧ ↑i < stop ∧ q i) (anyM p as start stop)"
+},
+{
+"item": "b183",
+"proof_id": "leandojo:Real.cos_bound",
+"step": 9,
+"goal": "case h₁.hab\nx : ℝ\nhx : |x| ≤ 1\n⊢ Complex.abs (cexp (↑x * I) - ∑ m ∈ range 4, (↑x * I) ^ m / ↑m.factorial) ≤\n    Complex.abs (↑x * I) ^ 4 * (↑(Nat.succ 4) * (↑(Nat.factorial 4) * ↑4)⁻¹)"
+},
+{
+"item": "b184",
+"proof_id": "leandojo:LieModule.weight_vector_multiplication",
+"step": 19,
+"goal": "case h\nK : Type u_1\nR : Type u_2\nL : Type u_3\nM : Type u_4\ninst✝¹⁹ : CommRing R\ninst✝¹⁸ : LieRing L\ninst✝¹⁷ : LieAlgebra R L\ninst✝¹⁶ : LieAlgebra.IsNilpotent R L\ninst✝¹⁵ : AddCommGroup M\ninst✝¹⁴ : Module R M\ninst✝¹³ : LieRingModule L M\ninst✝¹² : LieModule R L M\nM₁ : Type u_5\nM₂ : Type u_6\nM₃ : Type u_7\ninst✝¹¹ : AddCommGroup M₁\ninst✝¹⁰ : Module R M₁\ninst✝⁹ : LieRingModule L M₁\ninst✝⁸ : LieModule R L M₁\ninst✝⁷ : AddCommGroup M₂\ninst✝⁶ : Module R M₂\ninst✝⁵ : LieRingModule L M₂\ninst✝⁴ : LieModule R L M₂\ninst✝³ : AddCommGroup M₃\ninst✝² : Module R M₃\ninst✝¹ : LieRingModule L M₃\ninst✝ : LieModule R L M₃\ng : M₁ ⊗[R] M₂ →ₗ⁅R,L⁆ M₃\nχ₁ χ₂ : R\nx : L\nt : ↥𝕎(M₁, χ₁, x) ⊗[R] ↥𝕎(M₂, χ₂, x)\nF : Module.End R M₃ := (toEnd R L M₃) x - (χ₁ + χ₂) • 1\nm₁ : M₁\nm₂ : M₂\nf₁ : Module.End R (M₁ ⊗[R] M₂) := LinearMap.rTensor M₂ ((toEnd R L M₁) x - χ₁ • 1)\nf₂ : Module.End R (M₁ ⊗[R] M₂) := LinearMap.lTensor M₁ ((toEnd R L M₂) x - χ₂ • 1)\nh_comm_square : F ∘ₗ ↑g = ↑g ∘ₗ (f₁ + f₂)\nk₁ : ℕ\nhk₁ : (((toEnd R L M₁) x - χ₁ • 1) ^ k₁) m₁ = 0\nk₂ : ℕ\nhk₂ : (((toEnd R L M₂) x - χ₂ • 1) ^ k₂) m₂ = 0\nhf₁ : (f₁ ^ k₁) (m₁ ⊗ₜ[R] m₂) = 0\nhf₂ : (f₂ ^ k₂) (m₁ ⊗ₜ[R] m₂) = 0\nhf_comm : Commute f₁ f₂\n⊢ ((f₁ + f₂) ^ (k₁ + k₂ - 1)) (m₁ ⊗ₜ[R] m₂) = 0"
+},
+{
+"item": "b185",
+"proof_id": "leandojo:MeasureTheory.snorm_one_condexp_le_snorm",
+"step": 2,
+"goal": "case pos\nα : Type u_1\nm m0 : MeasurableSpace α\nμ : Measure α\nf : α → ℝ\nhf : Integrable f μ\n⊢ snorm (μ[f|m]) 1 μ ≤ snorm f 1 μ"
+},
+{
+"item": "b186",
+"proof_id": "leandojo:MeasureTheory.Measure.ae_eq_image_of_ae_eq_comap",
+"step": 1,
+"goal": "α : Type u_1\nβ✝ : Type u_2\nγ : Type u_3\nδ : Type u_4\nι : Type u_5\nR : Type u_6\nR' : Type u_7\nm0 : MeasurableSpace α\ninst✝² : MeasurableSpace β✝\ninst✝¹ : MeasurableSpace γ\nμ✝ μ₁ μ₂ μ₃ ν ν' ν₁ ν₂ : Measure α\ns✝ s' t✝ : Set α\nf✝ : α → β✝\nβ : Type u_8\ninst✝ : MeasurableSpace α\nmβ : MeasurableSpace β\nf : α → β\nμ : Measure β\nhfi : Injective f\nhf : ∀ (s : Set α), MeasurableSet s → NullMeasurableSet (f '' s) μ\ns t : Set α\nhst : (comap f μ) {a | ¬s a = t a} = 0\n⊢ μ {a | ¬(f '' s) a = (f '' t) a} = 0"
+},
+{
+"item": "b187",
+"proof_id": "leandojo:is_ideal_adic_pow",
+"step": 2,
+"goal": "case left\nR : Type u_1\ninst✝² : CommRing R\ninst✝¹ : TopologicalSpace R\ninst✝ : TopologicalRing R\nJ : Ideal R\nh : (∀ (n : ℕ), IsOpen ↑(J ^ n)) ∧ ∀ s ∈ 𝓝 0, ∃ n, ↑(J ^ n) ⊆ s\nn : ℕ\nhn : 0 < n\n⊢ ∀ (n_1 : ℕ), IsOpen ↑((J ^ n) ^ n_1)"
+},
+{
+"item": "b188",
+"proof_id": "leandojo:AkraBazziRecurrence.rpow_p_mul_one_add_smoothingFn_ge",
+"step": 33,
+"goal": "α : Type u_1\ninst✝¹ : Fintype α\ninst✝ : Nonempty α\nT : ℕ → ℝ\ng : ℝ → ℝ\na b : α → ℝ\nr : α → ℕ → ℕ\nR : AkraBazziRecurrence T g a b r\ni : α\nq : ℝ → ℝ := fun x => x ^ p a b * (1 + ε x)\nh_diff_q : DifferentiableOn ℝ q (Set.Ioi 1)\nh_deriv_q : deriv q =O[atTop] fun x => x ^ (p a b - 1)\n⊢ (fun n => deriv q ↑n * (↑(r i n) - b i * ↑n)) =o[atTop] fun n => deriv q ↑n * (↑n / log ↑n ^ 2)"
+},
+{
+"item": "b189",
+"proof_id": "leandojo:strictConcaveOn_log_Iio",
+"step": 1,
+"goal": "⊢ ∀ ⦃x : ℝ⦄,\n    x ∈ Iio 0 →\n      ∀ ⦃y : ℝ⦄,\n        y ∈ Iio 0 → x ≠ y → ∀ ⦃a b : ℝ⦄, 0 < a → 0 < b → a + b = 1 → a • log x + b • log y < log (a • x + b • y)"
+},
+{
+"item": "b190",
+"proof_id": "leandojo:smul_singleton_mem_nhds_of_sigmaCompact",
+"step": 15,
+"goal": "G : Type u_1\nX : Type u_2\ninst✝⁹ : TopologicalSpace G\ninst✝⁸ : TopologicalSpace X\ninst✝⁷ : Group G\ninst✝⁶ : TopologicalGroup G\ninst✝⁵ : MulAction G X\ninst✝⁴ : SigmaCompactSpace G\ninst✝³ : BaireSpace X\ninst✝² : T2Space X\ninst✝¹ : ContinuousSMul G X\ninst✝ : IsPretransitive G X\nU : Set G\nhU : U ∈ 𝓝 1\nx : X\nV : Set G\nV_mem : V ∈ 𝓝 1\nV_closed : IsClosed V\nV_symm : V⁻¹ = V\nVU : V * V ⊆ U\ns : Set G\ns_count : s.Countable\nhs : ⋃ g ∈ s, g • V = univ\nK : ℕ → Set G := compactCovering G\nF : ℕ × ↑s → Set X := fun p => (K p.1 ∩ ↑p.2 • V) • {x}\nthis✝ : Nonempty X\nthis : Encodable ↑s\n⊢ ∃ i, (interior (F i)).Nonempty"
+},
+{
+"item": "b191",
+"proof_id": "leandojo:AlgebraicGeometry.sourceAffineLocally_respectsIso",
+"step": 1,
+"goal": "case h₁\nP : {R S : Type u} → [inst : CommRing R] → [inst_1 : CommRing S] → (R →+* S) → Prop\nh₁ : RingHom.RespectsIso P\n⊢ ∀ {X Y Z : Scheme} (e : X ≅ Y) (f : Y ⟶ Z) [inst : IsAffine Z],\n    sourceAffineLocally P f → sourceAffineLocally P (e.hom ≫ f)"
+},
+{
+"item": "b192",
+"proof_id": "leandojo:lucas_primality",
+"step": 3,
+"goal": "p : ℕ\na : ZMod p\nha : a ^ (p - 1) = 1\nhd : ∀ (q : ℕ), Nat.Prime q → q ∣ p - 1 → a ^ ((p - 1) / q) ≠ 1\nh0 : p ≠ 0\nh1 : p ≠ 1\nhp1 : 1 < p\n⊢ Nat.Prime p"
+},
+{
+"item": "b193",
+"proof_id": "leandojo:MeasureTheory.Measure.ae_eq_image_of_ae_eq_comap",
+"step": 0,
+"goal": "α : Type u_1\nβ✝ : Type u_2\nγ : Type u_3\nδ : Type u_4\nι : Type u_5\nR : Type u_6\nR' : Type u_7\nm0 : MeasurableSpace α\ninst✝² : MeasurableSpace β✝\ninst✝¹ : MeasurableSpace γ\nμ✝ μ₁ μ₂ μ₃ ν ν' ν₁ ν₂ : Measure α\ns✝ s' t✝ : Set α\nf✝ : α → β✝\nβ : Type u_8\ninst✝ : MeasurableSpace α\nmβ : MeasurableSpace β\nf : α → β\nμ : Measure β\nhfi : Injective f\nhf : ∀ (s : Set α), MeasurableSet s → NullMeasurableSet (f '' s) μ\ns t : Set α\nhst : s =ᶠ[ae (comap f μ)] t\n⊢ f '' s =ᶠ[ae μ] f '' t"
+},
+{
+"item": "b194",
+"proof_id": "leandojo:Affine.Triangle.eq_orthocenter_of_forall_mem_altitude",
+"step": 4,
+"goal": "case intro.intro\nV : Type u_1\nP : Type u_2\ninst✝³ : NormedAddCommGroup V\ninst✝² : InnerProductSpace ℝ V\ninst✝¹ : MetricSpace P\ninst✝ : NormedAddTorsor V P\nt : Triangle ℝ P\ni₁ i₂ : Fin 3\np : P\nh₁₂ : i₁ ≠ i₂\ni₃ : Fin 3\nh₂ : p ∈ mongePlane t i₃ i₁\nh₁ : p ∈ mongePlane t i₃ i₂\nh₂₃ : i₂ ≠ i₃\nh₁₃ : i₁ ≠ i₃\nha : ∀ (i : Fin 3), i₃ ≠ i → p ∈ mongePlane t i₃ i\n⊢ p = mongePoint t"
+},
+{
+"item": "b195",
+"proof_id": "leandojo:Set.inj_on_of_surj_on_of_ncard_le",
+"step": 15,
+"goal": "α : Type u_1\nβ : Type u_2\ns t✝ : Set α\nf✝ : α → β\nt : Set β\nf : (a : α) → a ∈ s → β\nhf : ∀ (a : α) (ha : a ∈ s), f a ha ∈ t\nhsurj✝ : ∀ b ∈ t, ∃ a, ∃ (ha : a ∈ s), f a ha = b\nhst : s.ncard ≤ t.ncard\na₁ : α\nha₁ : a₁ ∈ s\na₂ : α\nha₂ : a₂ ∈ s\nha₁a₂ : f a₁ ha₁ = f a₂ ha₂\nhs : autoParam s.Finite _auto✝\nf' : ↑s → ↑t := fun x => ⟨f ↑x ⋯, ⋯⟩\nhsurj : Function.Surjective f'\nthis✝ : Fintype ↑s\nthis : Fintype ↑t\nf'' : (a : α) → a ∈ s.toFinset → β := fun a h => f a ⋯\n⊢ s.toFinset.card ≤ t.toFinset.card"
+},
+{
+"item": "b196",
+"proof_id": "leandojo:ContinuousLinearMap.norm_adjoint_comp_self",
+"step": 7,
+"goal": "𝕜 : Type u_1\nE : Type u_2\nF : Type u_3\nG : Type u_4\ninst✝⁹ : RCLike 𝕜\ninst✝⁸ : NormedAddCommGroup E\ninst✝⁷ : NormedAddCommGroup F\ninst✝⁶ : NormedAddCommGroup G\ninst✝⁵ : InnerProductSpace 𝕜 E\ninst✝⁴ : InnerProductSpace 𝕜 F\ninst✝³ : InnerProductSpace 𝕜 G\ninst✝² : CompleteSpace E\ninst✝¹ : CompleteSpace G\ninst✝ : CompleteSpace F\nA : E →L[𝕜] F\nx : E\nthis : re ⟪((adjoint A).comp A) x, x⟫_𝕜 ≤ ‖(adjoint A).comp A‖ * ‖x‖ * ‖x‖\n⊢ ‖A x‖ = √(re ⟪((adjoint A).comp A) x, x⟫_𝕜)"
+},
+{
+"item": "b197",
+"proof_id": "leandojo:MeasureTheory.Submartingale.mul_lintegral_upcrossings_le_lintegral_pos_part",
+"step": 20,
+"goal": "case neg\nΩ : Type u_1\nι : Type u_2\nm0 : MeasurableSpace Ω\nμ : Measure Ω\na✝ b✝ : ℝ\nf : ℕ → Ω → ℝ\nN n m : ℕ\nω : Ω\nℱ : Filtration ℕ m0\ninst✝ : IsFiniteMeasure μ\na b : ℝ\nhf : Submartingale f ℱ μ\nhab : b - a ≤ 0\n⊢ 0 ≤ ⨆ N, ∫⁻ (ω : Ω), ENNReal.ofReal (f N ω - a)⁺ ∂μ"
+},
+{
+"item": "b198",
+"proof_id": "leandojo:continuousOn_integral_bilinear_of_locally_integrable_of_compact_support",
+"step": 5,
+"goal": "case intro.intro.intro.intro\nX : Type u_1\nY : Type u_2\nE : Type u_3\nF : Type u_4\ninst✝¹² : MeasurableSpace X\nG : Type u_5\n𝕜 : Type u_6\ninst✝¹¹ : TopologicalSpace X\ninst✝¹⁰ : TopologicalSpace Y\ninst✝⁹ : MeasurableSpace Y\ninst✝⁸ : OpensMeasurableSpace Y\nμ : Measure Y\ninst✝⁷ : NontriviallyNormedField 𝕜\ninst✝⁶ : NormedAddCommGroup E\ninst✝⁵ : NormedSpace ℝ E\ninst✝⁴ : NormedAddCommGroup F\ninst✝³ : NormedSpace 𝕜 F\ninst✝² : NormedAddCommGroup G\ninst✝¹ : NormedSpace 𝕜 G\ninst✝ : NormedSpace 𝕜 E\nL : F →L[𝕜] G →L[𝕜] E\nf : X → Y → G\ns : Set X\nk : Set Y\ng : Y → F\nhk : IsCompact k\nhf : ContinuousOn (uncurry f) (s ×ˢ univ)\nhfs : ∀ (p : X) (x : Y), p ∈ s → x ∉ k → f p x = 0\nhg : IntegrableOn g k μ\nA : ∀ p ∈ s, Continuous (f p)\nq : X\nhq : q ∈ s\nε : ℝ\nεpos : ε > 0\nδ : ℝ\nδpos : 0 < δ\nhδ : ∫ (x : Y) in k, ‖L‖ * ‖g x‖ * δ ∂μ < ε\nv : Set X\nv_mem : v ∈ 𝓝[s] q\nhv : ∀ p ∈ v, ∀ x ∈ k, dist (f p x) (f q x) < δ\n⊢ ∀ᶠ (x : X) in 𝓝[s] q, dist (∫ (y : Y), (L (g y)) (f x y) ∂μ) (∫ (y : Y), (L (g y)) (f q y) ∂μ) < ε"
+},
+{
+"item": "b199",
+"proof_id": "leandojo:EMetric.subset_countable_closure_of_almost_dense_set",
+"step": 16,
+"goal": "case inr.intro.intro\nα : Type u\nβ : Type v\nX : Type u_1\ninst✝ : PseudoEMetricSpace α\nx✝ y✝ z✝ : α\nε ε₁ ε₂ : ℝ≥0∞\ns✝ t s : Set α\nhs : ∀ ε > 0, ∃ t, t.Countable ∧ s ⊆ ⋃ x ∈ t, closedBall x ε\nx₀ : α\nhx₀ : x₀ ∈ s\nT : ℕ → Set α\nhTc : ∀ (n : ℕ), (T n).Countable\nhsT : ∀ (n : ℕ), s ⊆ ⋃ x ∈ T n, closedBall x (↑n)⁻¹\nr : ℝ≥0∞\nx y : α\nhxy : y ∈ closedBall x r\nhys : y ∈ s\nz : α\nhz : z ∈ closedBall x r ∩ s\n⊢ z ∈ closedBall y (r * 2)"
+},
+{
+"item": "b200",
+"proof_id": "leandojo:LieModule.weight_vector_multiplication",
+"step": 14,
+"goal": "case intro\nK : Type u_1\nR : Type u_2\nL : Type u_3\nM : Type u_4\ninst✝¹⁹ : CommRing R\ninst✝¹⁸ : LieRing L\ninst✝¹⁷ : LieAlgebra R L\ninst✝¹⁶ : LieAlgebra.IsNilpotent R L\ninst✝¹⁵ : AddCommGroup M\ninst✝¹⁴ : Module R M\ninst✝¹³ : LieRingModule L M\ninst✝¹² : LieModule R L M\nM₁ : Type u_5\nM₂ : Type u_6\nM₃ : Type u_7\ninst✝¹¹ : AddCommGroup M₁\ninst✝¹⁰ : Module R M₁\ninst✝⁹ : LieRingModule L M₁\ninst✝⁸ : LieModule R L M₁\ninst✝⁷ : AddCommGroup M₂\ninst✝⁶ : Module R M₂\ninst✝⁵ : LieRingModule L M₂\ninst✝⁴ : LieModule R L M₂\ninst✝³ : AddCommGroup M₃\ninst✝² : Module R M₃\ninst✝¹ : LieRingModule L M₃\ninst✝ : LieModule R L M₃\ng : M₁ ⊗[R] M₂ →ₗ⁅R,L⁆ M₃\nχ₁ χ₂ : R\nx : L\nt : ↥𝕎(M₁, χ₁, x) ⊗[R] ↥𝕎(M₂, χ₂, x)\nF : Module.End R M₃ := (toEnd R L M₃) x - (χ₁ + χ₂) • 1\nm₁ : M₁\nm₂ : M₂\nf₁ : Module.End R (M₁ ⊗[R] M₂) := LinearMap.rTensor M₂ ((toEnd R L M₁) x - χ₁ • 1)\nf₂ : Module.End R (M₁ ⊗[R] M₂) := LinearMap.lTensor M₁ ((toEnd R L M₂) x - χ₂ • 1)\nh_comm_square : F ∘ₗ ↑g = ↑g ∘ₗ (f₁ + f₂)\nhm₂ : ∃ k, (((toEnd R L M₂) x - χ₂ • 1) ^ k) m₂ = 0\nk₁ : ℕ\nhk₁ : (((toEnd R L M₁) x - χ₁ • 1) ^ k₁) m₁ = 0\n⊢ ∃ k, ((f₁ + f₂) ^ k) (m₁ ⊗ₜ[R] m₂) = 0"
+}
+]
+}
