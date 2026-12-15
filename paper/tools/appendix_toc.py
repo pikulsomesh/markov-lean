@@ -30,10 +30,16 @@ GROUPS = {
 # Section labels are always listed; a subsection is listed only if it is a key here.
 SUPPORTS = {
     "app:repro": r"data, code and the source of every number",
+    # DRAFT r17: every appendix subsection the main text cites is now listed (A.1, A.2, C.3, C.5, C.6, G.1, V.1, X.3).
+    "app:judge-prompt": r"the judges' prompt, Sec.~\ref{sec:discussion}",
+    "app:data-flow": r"the population behind each count",
     "app:area-chord": r"prevalence and switch rates, Sec.~\ref{sec:switches}",
     "app:confound": r"$\rho_{\mathrm{wp}}$, Sec.~\ref{sec:coherence-def}",
     "app:review-checks": r"Table~\ref{tab:three-ratios}, Sec.~\ref{sec:switches}",
-    "app:spec-resampling": r"resampling files and folders, Sec.~\ref{sec:switches}",
+    "app:spec-resampling": r"resampling units; shuffled order by judge, Sec.~\ref{sec:switches}",
+    "app:order_trims": r"relabelling 125 steps, Sec.~\ref{sec:switches}",
+    "app:noise_lag": r"noise and the one-goal gap, Sec.~\ref{sec:switches}",
+    "app:rechecks": r"judge-free chance level, StepFun goal tree, Sec.~\ref{sec:switches}",
     "app:context-free": r"goal-only labellers, shuffled order, Sec.~\ref{sec:switches}",
     "app:error_persistence": r"no-order rows of Table~\ref{tab:three-ratios}",
     "app:goal_focus": r"where label coherence sits, Sec.~\ref{sec:switches}",
@@ -44,6 +50,7 @@ SUPPORTS = {
     "app:third-judge": r"judge choice and the StepFun judge, Sec.~\ref{sec:method}",
     "app:judge-switch-replication": r"single switches replicate poorly, Sec.~\ref{sec:data}",
     "app:judge-families": r"judges of other families, Sec.~\ref{sec:data}",
+    "app:gold-by-area": r"accuracy at switches and stays, Sec.~\ref{sec:switches}",
     "app:goal-constants": r"a judge-free labeller, Sec.~\ref{sec:switches}",
     "app:judge-free-agree": r"judge-free agreement with switches, Sec.~\ref{sec:switches}",  # r14: "floor" dropped
     "app:expert": r"expert check, Sec.~\ref{sec:data}",
@@ -58,14 +65,17 @@ SUPPORTS = {
     "app:retrieval": r"area filters in retrieval, Sec.~\ref{sec:premises}",
     "app:projects": r"case studies, Sec.~\ref{sec:projects}",
     "app:projects-like": r"Figure~\ref{fig:projects-like}, Sec.~\ref{sec:projects}",
-    "app:walkthroughs": r"detours in case studies, Sec.~\ref{sec:home}",
+    "app:walkthroughs": r"case studies, Sec.~\ref{sec:projects}",
     "app:msm": r"a label-free check; no main-text claim",
-    "sec:search": r"area priors in search, Sec.~\ref{sec:discussion}",
-    "app:search-paths": r"area priors in search, Sec.~\ref{sec:discussion}",
+    # DRAFT r17: the prover results now sit in Sec. 4.4, and the walkthroughs support the case studies of Sec. 4.5.
+    "sec:search": r"provers, Sec.~\ref{sec:premises}",
+    "app:search-paths": r"background to the provers, Sec.~\ref{sec:premises}",
     "sec:suggest": r"next-area prediction, Sec.~\ref{sec:home}",
+    "app:next-area-heldout": r"next area from one-goal labels, Sec.~\ref{sec:home}",
     "app:move-bonus": r"move bonus, Sec.~\ref{sec:premises}",
     "app:embed": r"no main-text claim",
-    "app:formal": r"Proposition~\ref{prop:noise}, Sec.~\ref{sec:coherence-def}",
+    "app:formal": r"definitions behind Sec.~\ref{sec:coherence-def}",
+    "app:formal-noise": r"Proposition~\ref{prop:noise}, Sec.~\ref{sec:coherence-def}",
     "app:lean": r"no main-text claim",
     "app:related": r"Sec.~\ref{sec:related}",
 }

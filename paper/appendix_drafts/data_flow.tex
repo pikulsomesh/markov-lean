@@ -39,7 +39,9 @@ with Mathlib; they are 150 of the 8{,}423 pilot proofs and 130 of the 7{,}781 he
     Benchmark, all splits & every traced proof & 61{,}544 & 259{,}580 & cited-lemma checks \\
     \quad training split & random split, train & 59{,}557 & 250{,}814 & \\
     \quad\quad Pilot & 8+ tactic steps (all such proofs) & 8{,}423 & 128{,}559 & judges' input, Table~\ref{tab:data} \\
-    \quad\quad\quad labelled steps & both judges, $\leq$48 steps a proof & 8{,}423 & 125{,}469 & label variants \\
+    % DRAFT r17: the either-judge count (Sonnet labelled one step Haiku did not; results/data_flow/rebuilt.json,
+    % sonnet_steps 125,470) listed beside the both-judges count, so the two numbers in the text have one source.
+    \quad\quad\quad labelled steps & either judge; both, $\leq$48 steps a proof & 8{,}423 & 125{,}470; 125{,}469 & label variants \\
     % DRAFT (Dec 14 r16): populations of the per-judge ratios, the constant labeller and the StepFun sample
     % (the confound run, results/goal-constants, results/robustness/judge_free_agree,
     % results/robustness/noise_lag REPORT.md files).
@@ -54,7 +56,10 @@ with Mathlib; they are 150 of the 8{,}423 pilot proofs and 130 of the 7{,}781 he
     \quad\quad\quad\quad Headline & 2+ consensus steps & 7{,}781 & 91{,}050 & all main results \\
     & \quad moves; switches & & 83{,}269; 9{,}069 & \\
     \quad\quad\quad\quad\quad length bands & 12+, 16+, 24+, 32+ tactic steps & 4{,}112 to 510 & & Table~\ref{tab:prevalence} \\
-    \quad\quad\quad\quad\quad confident steps & 2+ steps, both confidences $\geq 0.7$ & 3{,}437 & & Section~\ref{sec:switches} \\
+    % DRAFT r17: confidence rows point where each is used: 0.7 in Table 5, 0.8 quoted in Section 4.2
+    % (counts.csv head_bothconf0.7, head_bothconf0.8).
+    \quad\quad\quad\quad\quad confident steps & 2+ steps, both confidences $\geq 0.7$ & 3{,}437 & & Table~\ref{tab:prevalence} \\
+    \quad\quad\quad\quad\quad confident steps & 2+ steps, both confidences $\geq 0.8$ & 1{,}873 & & Section~\ref{sec:switches} \\
     \quad\quad\quad\quad\quad file metadata & file in commit metadata (4{,}447 files) & 7{,}651 & & lemma history \\
     \quad\quad\quad\quad\quad held-out folds & file hashed into folds 1--4 of 5 & 6{,}227 & 66{,}366 moves & next-area models \\
     \quad\quad\quad\quad\quad\quad retrieval$^\dagger$ & a step cites a lemma in the corpus & 4{,}889 & 15{,}322 & retrieval \\

@@ -635,10 +635,30 @@ def gap_rows(res: dict) -> pd.DataFrame:
     return t
 
 
-def draw(tab: pd.DataFrame, out: Path, name: str = "projects") -> list[Path]:
+NO_ORDER_NULL = Path("results/error_persistence/no_order_null.csv")
+NO_ORDER_SETTINGS = ("central", "drawn", "strongest", "weakest")
+
+
+def no_order_band(path: Path = NO_ORDER_NULL) -> tuple[float, float] | None:
+    """Mathlib's no-order range for rho_wp (Table 1 of the paper): the lowest 2.5% and highest 97.5% quantile of
+    the Claude-consensus null over the three goal-only labellers and the four error settings
+    (``markov_lean.no_order_null``).  None when the file is missing."""
+    if not Path(path).exists():
+        return None
+    n = pd.read_csv(path)
+    n = n[(n["group"] == "claude") & n["setting"].isin(NO_ORDER_SETTINGS)]
+    if not len(n):
+        return None
+    return float(n["rho_all_q025"].min()), float(n["rho_all_q975"].max())
+
+
+def draw(tab: pd.DataFrame, out: Path, name: str = "projects", band: tuple[float, float] | None = None) -> list[Path]:
     """Figure: (A) rho_wp and (B) the share of proofs that switch, one row per project.  Rows are grouped by
     who wrote them (Mathlib, human projects, AI projects) with a gap between groups; each group is labelled in the
-    empty left of B, whose axis runs over the whole 0-100% range so the labels cover no point."""
+    empty left of B, whose axis runs over the whole 0-100% range so the labels cover no point.  ``band`` (default:
+    :func:`no_order_band`) is shaded in A as the range rho_wp takes with no order and Mathlib's label errors."""
+    if band is None:
+        band = no_order_band()
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -677,6 +697,10 @@ def draw(tab: pd.DataFrame, out: Path, name: str = "projects") -> list[Path]:
                 ax.axhline(g, color=style.COLORS["gray_light"], lw=0.6)
             ax.tick_params(axis="y", length=0)
         axA, axB = axes
+        if band is not None:
+            axA.axvspan(band[0], band[1], color=style.COLORS["gray_bg"], lw=0, zorder=0)
+            axA.text(band[0], ys[0] + 0.55, " no order, label errors", ha="left", va="center",
+                     fontsize=style.TICK_PT, color=style.COLORS["gray_dark"])
         axA.axvline(1.0, **style.REFERENCE_LINE)
         axA.text(1.0, ys[0] + 0.55, " 1 = no runs", ha="left", va="center", fontsize=style.TICK_PT,
                  color=style.COLORS["gray_dark"])
