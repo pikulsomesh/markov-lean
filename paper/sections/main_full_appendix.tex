@@ -1,7 +1,86 @@
-% DRAFT r27: new appendix subsections. The first says how the proof of Figure 2A was chosen; the second keeps the
+% DRAFT r27: new appendix subsections. The first says how the proof of the goal-tree figure was chosen; the second keeps the
 % r26 text of the main-text Sections 3 to 5 and the limitations paragraph, unchanged, so that every statistic the
 % main text cut stays in the paper. Labels of the main text were removed from the copies.
-\subsection{The proof drawn in Figure 2A}
+\subsection{Figures and table of the earlier main text}
+\label{app:main-figures}
+% DRAFT rebuild v1 (Dec 16): the goal-tree figure, the reading-context figure and the reading-context table moved here
+% from the main text unchanged, with their labels, so that the appendix's references to them still hold. Section 5
+% of the main text summarises them (Figure 3B).
+The main text gives the reading-context contrasts in short form (Section~\ref{sec:switches} and
+Figure~\ref{fig:reliability}B). Figure~\ref{fig:tree-view} shows one proof as its goal tree, the prevalence of the
+research repositories and Mathlib under each Claude judge, and how the reading context moves prevalence;
+Figure~\ref{fig:progression} and Table~\ref{tab:contexts} give the order statistics for every judge and context.
+
+% DRAFT
+\paragraph{One proof as a tree.} Figure~\ref{fig:tree-view}A shows how a switch sits in the tree. The sphere-packing
+lemma \texttt{volume\_ball\_ratio\_tendsto\_nhds\_one''} rewrites a limit and applies a companion lemma with
+\texttt{convert}, which leaves two side goals. The consensus labels the three goals before the split measure and
+integration (28) and all eight goals after it real functions (26): the proof switches once in the trace but on two
+tree edges, both out of the step that split the goal, as the statement about volumes becomes bounds on real numbers.
+Appendix~\ref{app:walkthroughs} walks through one switching proof of each repository step by step.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_tree_view.pdf}
+  % DRAFT r28: panel A's proof is picked by the fixed rule in tree_view_figure.pick_proof; B from projects.csv and
+  % mathlib_judges.csv; C from pairs.csv (paired differences on the proofs both label sets share). Contexts named.
+  \caption{Areas change along the goal tree, research repositories change area in more proofs than Mathlib, and how
+  many proofs change depends on what the labeller reads. (A) One sphere-packing proof as its goal tree, each goal
+  coloured by its consensus area (code in the node) beside its tactic; the step \texttt{convert} produces two goals,
+  and both move from measure and integration (28) to real functions (26). The proof is picked by a fixed rule
+  (Appendix~\ref{app:tree-view-proof}). (B) Share of proofs of 8 or more tactics that change area at least once,
+  under the consensus and each Claude judge alone; a judge alone keeps more proofs with two labelled steps than the
+  consensus (8{,}191 Mathlib proofs against 7{,}578). Navier--Stokes and Euler are two parts of one AI-written
+  repository. (C) Change in that share on the same Mathlib proofs when a judge reads another context instead of the
+  \cWhole, markers as in Figure~\ref{fig:overview}C: Haiku on 2{,}114 proofs (the 2{,}000-proof sample and 114 expert-sample proofs; 2{,}000 for \cNbr{} and \cLem), Sonnet
+  on 445, the StepFun judge on 982 (\cGoal) and 269 (\cStmt). Lines: 95\% bootstrap intervals over proofs (paired in
+  C).}
+  \label{fig:tree-view}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_progression.pdf}
+  % DRAFT r28: two rows of two panels; contexts named with the markers of Figures 1 and 2; panel A's no-order
+  % ranges drawn as bars under the rho_wp row; panel D's dotted line named; r29: the expert-chosen sure-pair subset left to
+% the appendix. r32: panel A's dark bar is shift_joint's joint no-order range; panel B's markers dodged apart.
+  \caption{Reading the whole proof lowers the switch ratio and reading one goal does not; the runs lie on
+  goal-tree edges. Switch ratio: switch rate of adjacent steps over that of equally similar steps further apart in
+  the same proof; 1 (dashed) is no order, below 1 means runs. (A) Mathlib consensus labels against each proof's
+  shuffle, as $\rho_{\mathrm{wp}}$, and divided by a goal-only classifier's $\rho_{\mathrm{wp}}$; bars under the
+  $\rho_{\mathrm{wp}}$ row: no-order range at the error and shift rates the labels allow, if trace pairs off the goal
+  tree carry no order (dark, 0.934 to 0.992), and over all error settings (light, 0.745 to 1.011). (B)
+  $\rho_{\mathrm{wp}}$ of one judge reading the \cWhole{} (circles) and another context, on the proofs both label
+  sets share (counts in Table~\ref{tab:contexts}). (C) Classifier-adjusted ratio by goal-tree relation for the
+  consensus labels, and on Haiku's tree edges in each context on 2{,}000 proofs. (D) Mathlib adjacent switch rate of the consensus labels
+  (dotted line), and corrected with the expert's blind labels of the goal alone on all 100 sampled pairs. Lines: 95\% bootstrap intervals over
+  proofs; exact 95\% intervals in D.}
+  \label{fig:progression}
+\end{figure*}
+
+% DRAFT r28: the one main-text table, generated with Figure 3; placed here so that it floats near Section switches.
+\begin{table*}[t]
+  \centering
+  \caption{The reading context sets the order: each judge's $\rho_{\mathrm{wp}}$ (1 is no order, below 1 means runs)
+  is lowest when it reads the \cWhole{} and near 1 when it reads one goal. Each row is one sample of Mathlib proofs,
+  and every value is on the proofs that the row's label sets share; -- marks a context that judge did not read on
+  that sample. $^{\ast}$Classifier-adjusted ratio on goal-tree edges (tree). 95\% bootstrap intervals over proofs; the paired
+  ratios of \cWhole{} over \cGoal{} are 0.838 [0.798, 0.882] for Haiku, 0.876 [0.791, 0.970] for Sonnet and
+  0.853 [0.792, 0.919] for the StepFun judge (Appendix~\ref{app:claude-one-goal}).}
+  \label{tab:contexts}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lrlllll@{}}
+    \toprule
+    Judge & Proofs & \cWhole & \cStmt & \cGoal & \cNbr & \cLem \\
+    \midrule
+    \input{figures/tab_contexts.tex}
+  \end{tabular}
+\end{table*}
+
+\FloatBarrier
+
+\subsection{The proof drawn in the goal-tree figure}
 \label{app:tree-view-proof}
 % DRAFT
 Figure~\ref{fig:tree-view}A draws one proof of the sphere-packing project, chosen by a fixed rule in

@@ -43,7 +43,8 @@ def test_no_order_bars_match_results_and_caption():
     rng = pf.no_order_ranges()
     lo, hi = rng["joint"]
     assert 0 < lo < hi < 1.2 and rng["envelope"][0] < lo
-    cap = Path("paper/sections/reframe/prevalence.tex")
+    # DRAFT rebuild v1: the progression figure and its caption moved to the appendix (app:main-figures).
+    cap = Path("paper/sections/main_full_appendix.tex")
     if not cap.exists():
         pytest.skip("caption file not present")
     text = cap.read_text()
