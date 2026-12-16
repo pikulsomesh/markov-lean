@@ -95,7 +95,7 @@ more than 48 tactics shows an even sample of 48 steps. Goal states longer than
 start and the target at the end, and tactics are cut at 400 characters. The
 answer must follow a JSON schema in which the step labels come before the
 whole-proof label. The judges from other model families get the same system
-prompt, user message and schema through hosted inference endpoints. The
+prompt, user message and schema through NVIDIA's hosted API. The
 system prompt, with the list of codes elided, is:
 {\small
 \begin{verbatim}
@@ -146,6 +146,42 @@ State after the last shown step:
 \end{verbatim}}
 
 
+% DRAFT feedback: new paragraph and table, the exact model identifier of every judge, read from the code
+% (configs/judge.yaml; src/markov_lean/judge_checks.py, gold_by_area.py, nim_judge.py, ollama_judge.py).
+\paragraph{Models and endpoints.} Table~\ref{tab:judge-models} lists every judge with the model identifier the code
+sends and the API that served it. The two Claude judges ran through the Anthropic Message Batches API, both on whole
+proofs and one goal per request. The other hosted judges ran through NVIDIA's hosted API, an OpenAI-compatible
+endpoint (\texttt{integrate.api.nvidia.com/v1}), with one model pinned per label set; the small local judge ran
+through Ollama on a local computer. Both of these request temperature 0, and 0.3 on a retry after an answer that
+does not parse. The code records the identifiers below and no finer version.
+
+\begin{table}[h]
+  \caption{Judges, their model identifiers as sent by the code, the API that served them, and where they enter the
+  paper. Anthropic batches: the Anthropic Message Batches API; NVIDIA hosted: NVIDIA's hosted API. Gold: the 533
+  strict gold statements, the 171-problem judge sample or the 158-problem vote (Appendix~\ref{app:third-judge}).
+  Nemotron at 120B (Super), 550B (Ultra) and 30B (Lightning) parameters.}
+  \label{tab:judge-models}
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Judge & Model identifier & API & Used for \\
+    \midrule
+    Claude Haiku 5.5 & \texttt{claude-haiku-5-5} & Anthropic batches & Mathlib A to E; gold \\
+    Claude Sonnet 5.5 & \texttt{claude-sonnet-5-5} & Anthropic batches & Mathlib A to C; gold \\
+    StepFun Step 5 preview & \texttt{stepfun-ai/step-5-preview} & NVIDIA hosted & Mathlib subsets; gold \\
+    Nemotron 3.5 Super & \texttt{nvidia/nemotron-3.5-super-vl-120b-a12b} & NVIDIA hosted & Mathlib subsets; gold \\
+    GLM 5.3 Flash & \texttt{z-ai/glm-5.3-flash} & NVIDIA hosted & Mathlib subsets; gold \\
+    MiniMax M3.1 Flash & \texttt{minimaxai/minimax-m3.1-flash} & NVIDIA hosted & gold \\
+    Mistral Large 4 & \texttt{mistralai/mistral-large-4-1t-a52b} & NVIDIA hosted & gold vote \\
+    Nemotron 3 Ultra & \texttt{nvidia/nemotron-3-ultra-550b-a55b} & NVIDIA hosted & gold by area \\
+    Nemotron 3.5 Lightning & \texttt{nvidia/nemotron-3.5-lightning-30b-a3b} & NVIDIA hosted & gold by area \\
+    Kimi K3.1 Pro & \texttt{moonshotai/kimi-k3.1-pro} & NVIDIA hosted & gold by area \\
+    Qwen 2.5 7B & \texttt{qwen2.5:7b-instruct} & Ollama, local & reading-order control \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 \FloatBarrier
 \input{appendix_drafts/data_flow}
 % DRAFT r24: no float barrier here; Table data-flow already sits in this appendix, and the barrier left a blank page.
@@ -166,6 +202,24 @@ rest (Appendix~\ref{app:ts-clusters}; 11.1\%). Merging before the consensus give
 groups (8{,}185 proofs) and 0.874 [0.832, 0.917] for the two clusters (12.1\% of 8{,}361 proofs). Coarser areas make
 switches rarer but leave adjacent labels about as much more alike than far ones
 (\texttt{results/robustness/grouped\_ratio}).
+
+% DRAFT feedback: new paragraph, Mathlib API layering against areas (results/robustness/grouped_ratio/REPORT.md,
+% api_idioms rows and the switches table; code src/markov_lean/grouped_ratio.py).
+\paragraph{Library idioms.} Mathlib's layering places some interfaces in one MSC class whatever the mathematics they
+serve: filters in 54 (general topology), measures in 28 (measure and integration) and finite sets in 05
+(combinatorics). A real-analysis argument written through filters can therefore switch between 26 (real functions),
+28 and 54 without changing subject, and similarly for the algebra codes 12 (field theory), 13 (commutative algebra)
+and 16 (associative rings). Of the 9{,}069 switches between consecutive labelled steps of the headline consensus,
+2{,}060 (22.7\%) lie inside \{26, 28, 54\} and 136 (1.5\%) inside \{12, 13, 16\}, 2{,}196 (24.2\%) in all. Merging
+the two groups, other codes unchanged, before the consensus is formed leaves 7{,}913 proofs with two or more labelled
+steps, of which 30.6\% change area, and gives $\rho_{\mathrm{wp}} = 0.880$ [0.853, 0.906] on 39{,}639 of 87{,}759
+adjacent pairs (45.2\%). Merging after the consensus, on the headline steps and matched pairs, gives 30.3\% and 0.882
+[0.856, 0.909], against 35.9\% and 0.897 [0.874, 0.919] with full codes. The six coarse groups of
+Table~\ref{tab:prevalence}, which put 26 and 28 in analysis and 12, 13 and 16 in algebra but keep 54 with geometry
+and topology, give 23.5\% and 0.902 [0.870, 0.933] before the consensus.
+Merging the library-idiom groups removes about a quarter of the switches and a sixth of the switching proofs, and
+moves $\rho_{\mathrm{wp}}$ by less than its interval; it does not separate the remaining switches into subject and
+idiom.
 
 % DRAFT r22: placement [!ht] so the table follows its text and page 22 is not left near empty.
 \begin{table}[!ht]

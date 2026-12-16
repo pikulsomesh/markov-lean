@@ -11,8 +11,11 @@
   \caption{Outside Mathlib and downstream. Research projects: areas both
   % DRAFT r23: consensus spelled out in the caption.
   Claude judges give, proofs of 8 or more tactics.
-  Retrieval: recall@10 of BM25 with a popularity prior on 15{,}322 steps, and paired changes in points. Provers:
-  exact 95\% upper bounds on the share of problems an area prior changes.}
+  % DRAFT mixed: BM25 and recall@10 explained where first used; the prover bound named as the upper end of a
+  % two-sided exact interval (App. search).
+  Retrieval: recall@10 (share of cited lemmas in the top ten) of BM25, a bag-of-words ranking, with a popularity
+  prior on 15{,}322 steps, and paired changes in points. Provers: upper ends of exact 95\% intervals for the share
+  of problems an area prior changes.}
   \label{tab:downstream}
   \small
   \setlength{\tabcolsep}{3pt}
@@ -35,12 +38,14 @@
 % DRAFT r24: row says which areas get the bonus (results/reframe/retrieval/REPORT.md, boost_cross).
     \quad Bonus for areas other than the step's & $-3.3$ [$-3.7$, $-3.0$] \\
     \multicolumn{2}{@{}l}{\emph{Provers, share of problems changed}} \\
-    \quad miniF2F, 212 problems & at most 2.6\% to 3.4\% \\
+% DRAFT mixed: 212 of the 244 miniF2F problems are those whose statements Lean accepts (App. search).
+    \quad miniF2F, 212 of 244 problems & at most 2.6\% to 3.4\% \\
     \quad research lemmas, 402 & at most 1.4\% \\
     \bottomrule
   \end{tabular}
 \end{table}
 
+% DRAFT feedback: leave-one-project-out range left to Appendix projects-like for space.
 \paragraph{Research formalizations.} We apply the same consensus labels and rules (proofs of 8 or more tactics,
 nested blocks counted once) to six projects outside Mathlib: four written by people (the prime number theorem and
 beyond, PNT+; Carleson's theorem; sphere packing in dimension 8; the polynomial Freiman--Ruzsa conjecture, PFR) and
@@ -50,34 +55,36 @@ two written mostly by an AI system (Navier--Stokes and Euler, from one revision 
 project). More of their proofs change area (Table~\ref{tab:downstream}): 67\% to 80\% (human-written) and 48\% to
 55\% (AI-written), against 36.3\% [35.2, 37.4] of 7{,}578 Mathlib proofs under the same rules (Section~\ref{sec:switches} keeps nested blocks' parent steps: 35.9\%). Coherence looks the same: $\rho_{\mathrm{wp}}$ ranges from 0.83 to 0.93 across projects, inside
 % DRAFT r23: one name for the no-order range.
-Mathlib's no-order range, and the pooled value moves between 0.855 and 0.889 when any one project is left out
-(Figure~\ref{fig:projects-like} in Appendix~\ref{app:projects-like}). Projects differ in how often their proofs move,
+Mathlib's no-order range (Figure~\ref{fig:projects-like} in Appendix~\ref{app:projects-like}). Projects differ in how often their proofs move,
 not in how their labels cluster.
 % DRAFT r24: what was checked in the open-problem repositories (results/reframe/sorry_scan/REPORT.md); their Lean
 % sources are not in this repository, only the traced steps.
-For the Navier--Stokes, Euler and Riemann hypothesis repositories, which describe their main results as free of
-\texttt{sorry}, we checked only that no traced tactic contains the literal word \texttt{sorry}; we did not check
-their sources, axioms or main theorems (Appendix~\ref{app:projects-like}).
+% DRAFT mixed: sorry explained at first use.
+% DRAFT feedback: shortened for space.
+For three repositories that describe their main results as free of \texttt{sorry} (Lean's placeholder for a missing
+proof) we checked only that no traced tactic is \texttt{sorry}, not their sources, axioms or main theorems
+(Appendix~\ref{app:projects-like}).
 
 \paragraph{Cited lemmas mix areas.}
 \label{sec:premises}
-Premise areas, the areas of the lemmas a step cites, show no runs: their within-proof ratio is 1.02 [1.00, 1.04]
-on 16{,}298 LeanDojo proofs, though they agree with the judges on only 60\% of steps, and noise of that size alone
-could put them near 1 (Appendix~\ref{app:context-free}). Limiting retrieval to lemmas from the goal's own area would
-% DRAFT r23: clause on dropped citations cut for space (Appendix lemma-kinds gives it).
-exclude a cited lemma on 33.1\% [31.9, 34.4] of the steps that cite a lemma placed exactly in a Mathlib folder
-(Appendix~\ref{app:lemma-kinds}).
+% DRAFT feedback: shortened for space.
+Premise areas show no runs (within-proof ratio 1.02 [1.00, 1.04] on 16{,}298 LeanDojo proofs), though they agree with
+the judges on only 60\% of steps, and noise of that size alone could put them near 1
+(Appendix~\ref{app:context-free}). Limiting retrieval to the goal's own area would exclude a cited lemma on 33.1\%
+[31.9, 34.4] of the steps that cite a lemma placed exactly in a Mathlib folder (Appendix~\ref{app:lemma-kinds}).
 
 % DRAFT r24: retrieval and prover paragraphs shortened for space; values left to Table 3 and the appendices.
 \paragraph{Retrieval.} BM25, a bag-of-words ranking of the 61{,}540 Mathlib lemmas by the goal's text, with a prior
 on how often each lemma is cited, finds 28.6\% of cited lemmas among its top ten (recall@10) on 15{,}322 steps.
-Filtering to the step's area costs 4.6 [4.0, 5.4] points, and 3.9 to 5.0 for three other retrievers; a soft bonus
+Filtering to the step's area costs 4.6 [4.0, 5.4] points (3.9 to 5.0 for three other retrievers); a soft bonus
 for the step's area gains $+1.5$ [0.4, 2.7] only on steps just before a switch, 2.6 [1.6, 3.7] more than a bonus for
 a random area of the proof (Table~\ref{tab:downstream}; Appendix~\ref{app:retrieval}). The step's area comes from
 judges that read the tactic text, which can name the cited lemma, and steps before a switch are found with the next
 step's label, so these gains are upper bounds.
 
+% DRAFT mixed: the 212 problems named as those whose statements Lean accepts; the bound called the upper end of an
+% exact two-sided interval (App. search).
 \paragraph{Provers.} Area priors, which reweight candidate tactics in best-first search by the area of the goal each
-leads to, changed at most 2 of 212 miniF2F problems (a 4-bit DeepSeek-Prover-V1.5-RL, one seed) and, with Claude Haiku 5.5
-proposing tactics, at most 1 of 402 research lemmas; the exact 95\% upper bounds on the share changed are 2.6\% to
-3.4\% and 1.4\% (Appendix~\ref{sec:search}), for one prior weight and one quantized prover.
+leads to, changed at most 2 of the 212 miniF2F problems whose statements Lean accepts (a 4-bit DeepSeek-Prover-V1.5-RL, one seed) and, with Claude Haiku 5.5
+proposing tactics, at most 1 of 402 research lemmas: no detectable effect in a small experiment (one prior weight;
+upper ends of exact 95\% intervals 2.6\% to 3.4\% and 1.4\%; Appendix~\ref{sec:search}).
