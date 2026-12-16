@@ -34,6 +34,11 @@ ARMS = {
                         "kwargs": {"model_dir": "results/pilot3/classifier_prior", "lam": 0.3}},
     "area_l0.3": {"factory": "markov_lean.prior_loader:build_area_prior",
                   "kwargs": {"msm_dir": "results/pilot3/msm", "lam": 0.3}},
+    # stronger prior weight: the same priors with lam 1.0 (the 0.3 arms changed at most 1 of 402 lemmas)
+    "classifier_l1.0": {"factory": "markov_lean.prior_loader:build_classifier_prior",
+                        "kwargs": {"model_dir": "results/pilot3/classifier_prior", "lam": 1.0}},
+    "area_l1.0": {"factory": "markov_lean.prior_loader:build_area_prior",
+                  "kwargs": {"msm_dir": "results/pilot3/msm", "lam": 1.0}},
 }
 
 
