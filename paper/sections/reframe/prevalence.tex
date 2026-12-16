@@ -5,6 +5,8 @@
 % REPORT.md; potentials across corpora, same. "Lean v4.34 to v4.37" of v13 dropped: no source in the repository.
 % DRAFT rebuild v2 (Dec 16): the open-problem caveat stated here (moved from the abstract); order bound stated;
 % transfer scoped for training size; linarith and #print axioms glossed.
+% DRAFT rebuild v3 (Dec 16): "size may explain part of the gap" replaced by the size-matched transfer
+% (results/rebuild/context_structure/REPORT.md section 3, summary.json transfer.groups human).
 \section{Research repositories}
 \label{sec:projects}
 \label{sec:cases}
@@ -34,22 +36,19 @@ system mostly wrote; a seventh, on the Riemann hypothesis, has StepFun labels on
 that no traced tactic contains \texttt{sorry}, Lean's placeholder for a missing proof; we did not run
 \texttt{\#print axioms}, Lean's command that lists the axioms a theorem depends on, or check their claims about these
 problems, and treat them only as corpora of proof steps. ``Human-written'' and ``AI-written'' are the repositories'
-own descriptions; with both AI-written parts from one repository, a group difference may reflect that repository.
+own descriptions; with both AI-written parts from one repository, group differences may reflect it.
 
 % DRAFT rebuild v2: linarith glossed; nested-block counting now in Table~\ref{tab:proofsets}.
 \paragraph{More proofs change area.} Under the consensus, 67.4\% to 80.4\% of the proofs in the human-written
 repositories change area, 48.4\% and 54.6\% in the Navier--Stokes and Euler parts, and 36.3\% [35.2, 37.4] of
 Mathlib's 7{,}578 proofs under the same counting (Figure~\ref{fig:repositories}A). The gap is not one of proof length: within bins of tactic count a repository
 switches in more proofs than Mathlib in 23 of 24 bins, and with either Claude judge alone 74\% to 93\% of each
-repository's proofs switch (Appendix~\ref{app:projects-like}). Many of these switches are short excursions, for
-instance where \texttt{linarith}, a tactic for linear arithmetic, closes a side inequality (Appendix~\ref{app:walkthroughs}).
+repository's proofs switch (Appendix~\ref{app:projects-like}).
 
 % DRAFT
 % DRAFT rebuild v2: compressed; scoped to the size of difference we can detect.
-\paragraph{The same order within proofs.} Figure~\ref{fig:repositories}B asks how switches are ordered, not how often
-they occur: each repository's $\rho_{\mathrm{wp}}$ over Mathlib's, with Mathlib's steps in extractor order (0.862
-[0.839, 0.885]) as the repositories are traced. Pooled over the six the ratio is 1.009 [0.972, 1.047] (human-written
-four 1.012 [0.975, 1.050], AI-written parts 0.983 [0.909, 1.067]), and no repository's interval excludes 1
+\paragraph{The same order within proofs.} Figure~\ref{fig:repositories}B gives each repository's $\rho_{\mathrm{wp}}$ over Mathlib's, with Mathlib's steps in extractor order (0.862
+[0.839, 0.885]) as the repositories are traced. Pooled over the six the ratio is 1.009 [0.972, 1.047], and no repository's interval excludes 1
 (Appendix~\ref{app:repo-order-compare}): within a proof we detect no difference in order from Mathlib larger than
 about 5\%.
 
@@ -58,10 +57,9 @@ about 5\%.
 predicts the area a switch goes to, by log loss in bits per switch, using either Mathlib's matrix (7{,}779
 consensus-labelled proofs) or one estimated on the other five repositories (leave one project out). Mathlib's
 log loss minus the other's is $-0.40$ [$-0.53$, $-0.23$] bits for the human-written repositories (Mathlib predicts
-better, though its matrix is estimated from more switches than the leave-one-out matrix, so size may explain part of
-the gap), whose potentials also rank the shared areas like Mathlib's (rank correlation 0.75 [0.58, 0.88] over 13
+better, and still does by $-0.35$ [$-0.50$, $-0.16$] bits when subsampled to the leave-one-out matrix's number of
+switches), whose potentials also rank the shared areas like Mathlib's (rank correlation 0.75 [0.58, 0.88] over 13
 areas). For the AI-written parts it is $+1.42$ [$+1.04$, $+1.84$] bits, mostly because their switches enter areas
-that no Mathlib consensus label uses (33\% of Navier--Stokes moves and 17\% of Euler's touch one), and because each part is scored by a matrix that
-includes the other part of the same repository. With those steps dropped the difference is $-0.10$ [$-0.40$, $+0.23$]
-bits, and their potentials rank with Mathlib's at 0.14 [$-0.27$, 0.64] over only 6 areas
+that no Mathlib consensus label uses, and because each part is scored by a matrix that includes the other part of its repository. With those steps dropped the difference is $-0.10$ [$-0.40$, $+0.23$]
+bits, and their potentials rank with Mathlib's at 0.14 [$-0.27$, 0.64] over 6 areas
 (Figure~\ref{fig:repositories}C; Appendix~\ref{app:transfer}).

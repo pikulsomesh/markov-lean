@@ -39,18 +39,19 @@ order, these areas form an \emph{area sequence} (Figure~\ref{fig:overview}), and
 
 % DRAFT rebuild v2: Haiku named; "orders its labels" replaced by what the ratio shows; "human-written" added;
 % the general contribution and the negative downstream result stated.
+% DRAFT rebuild v3 (Dec 16): structure scoped to whole-proof labels; one-goal labels change direction and order
+% (results/rebuild/context_structure/REPORT.md).
 % DRAFT
 We label goals with LLM judges, so the measurement cannot be separated from the labeller. We ask three questions, one for each contribution. \emph{How can area
 switches be measured?} Consecutive goals share most of their text, so any labeller produces runs of one area, and a
 comparison with shuffled steps overstates order; we compare adjacent steps with equally similar distant steps of the
 same proof, and we report how much each result depends on the labelling rule (Sections~\ref{sec:method}
-and~\ref{sec:reliability}). \emph{What structure do the switches have?} Under the labels of two Claude judges on
+and~\ref{sec:reliability}). \emph{What structure do the switches have?} Under the whole-proof labels of two Claude judges on
 Mathlib, Lean's community library \citep{mathlib2020}, switches concentrate on few destinations and have a preferred
-direction, a proof keeps its own mix of areas while order beyond a shuffle reaches only a few steps, a few analysis
-areas carry much of the traffic, and human-written research repositories differ from Mathlib in how often they switch
+direction, a proof keeps its own mix of areas while order beyond a shuffle reaches only a few steps, and human-written research repositories differ from Mathlib in how often they switch
 more than in where (Sections~\ref{sec:transitions} and~\ref{sec:projects}). \emph{How sensitive is the measurement
 to what the labeller reads?} Claude Haiku's labels show runs beyond goal similarity when it reads the whole proof,
-and none when it reads one goal (Section~\ref{sec:switches}).
+and none when it reads one goal, which also changes the direction of switches but not where they arrive (Section~\ref{sec:switches}).
 
 % DRAFT
 The lesson for machine learning is general: for any sequence that an LLM labels item by item, compare neighbours
@@ -73,5 +74,4 @@ also break the similarity of neighbours. Lean provers and premise retrievers rea
 (Appendix~\ref{app:related}).
 
 % DRAFT
-We release the step labels in every reading context, the goal tree of each proof and code that recomputes every
-number in the paper.
+We release the step labels in every reading context, the goal tree of each proof and code that recomputes every number.

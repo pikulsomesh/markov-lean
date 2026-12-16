@@ -362,6 +362,61 @@ behind Figure~\ref{fig:area-moves}C and D.
 \input{appendix_drafts/proof_view_step}
 % DRAFT r34: the same one-step request with Claude Haiku (paid run of Dec 16), a subsection next to it.
 \input{appendix_drafts/haiku_proof_view}
+% DRAFT rebuild v3 (Dec 16): the same whole-proof request without the proof-level label (paid run of Dec 16), a
+% subsection next to the one-label-per-request run. Sources: design src/markov_lean/claude_one_goal.py
+% (NO_PROOF_LABEL_DESIGN); labels and cost data/repro/claude_no_proof_label (labels.parquet, summary.json,
+% state.json); numbers results/reframe/haiku_no_proof_label/REPORT.md, views.csv and pairs.csv, written by
+% PYTHONPATH=src python -m markov_lean.haiku_no_proof_label_compare --out results/reframe/haiku_no_proof_label
+% --n-boot 2000 --seed 0 (no API call). The production and goal rows differ from Table haiku-proof-view in the
+% third digit at most because one step of the second call is missing (27,868 steps here, 27,869 there).
+\subsection{Claude Haiku with the whole proof shown and no proof-level label}
+\label{app:haiku-no-proof-label}
+
+% DRAFT
+\paragraph{Design.} Every \cWhole{} request of the main runs also asks for one area for the whole proof, after the
+step labels (Appendix~\ref{app:judge-prompt}). If that request pulled the step labels toward one area, it, and not
+answering every step in one request, could produce the order of the \cWhole{} labels. This run sends Claude Haiku~5.5
+the \cWhole{} request for the 2{,}000 proofs of its one-goal runs (Appendix~\ref{app:claude-one-goal}), twice per
+proof, with the production system prompt minus two lines, the line on bookkeeping goals and the line that asks for
+the proof's area, and an output schema without the proof-level field. It therefore differs from the \cWhole{} request
+without the bookkeeping line (Appendix~\ref{app:haiku-proof-view}) only in not asking for the proof's area. The run
+took 4{,}000 requests and cost \$1.89 at the batch price. We compare its labels on the 1{,}826 proofs that the
+one-label-per-request run labelled in full, on the 27{,}868 steps that all six labellings of
+Table~\ref{tab:haiku-no-proof-label} share; intervals are 95\% percentile intervals from 2{,}000 bootstrap resamples
+of proofs.
+
+% DRAFT
+\paragraph{Result.} Without the proof-level label, $\rho_{\mathrm{wp}}$ is 0.854 [0.825, 0.884], against 0.857
+[0.827, 0.888] for the production prompt (paired ratio 0.997 [0.962, 1.033]) and 0.864 [0.835, 0.893] for the
+request that differs only in the proof-level label (0.988 [0.958, 1.021]). The second call gives the same value
+(ratio 1.000 [0.972, 1.031]) and agrees with the first on 89.1\% [88.3, 90.0] of steps (Cohen's $\kappa$ 0.876
+[0.866, 0.885]). The labels switch in about as many proofs as the production labels (58.2\% against 59.8\%,
+difference $-1.6$ [$-3.3$, 0.1] points), against 40.4\% with one label per request and 41.2\% under \cGoal.
+Asking for the proof's area therefore produces neither the order nor the amount of switching of the \cWhole{} labels;
+both go with answering every step of a proof in one request, the one feature these labels share with the production
+labels and not with the one-label-per-request labels ($\rho_{\mathrm{wp}}$ ratio 0.942 [0.889, 0.995]) or the
+\cGoal{} labels (0.835 [0.792, 0.880]).
+
+\begin{table}[h]
+  \caption{Claude Haiku~5.5's labels of the same 27{,}868 steps in 1{,}826 Mathlib proofs under six requests.
+  Switch share: share of proofs with at least one area change. $\rho_{\mathrm{wp}}$: within-proof matched ratio (1
+  means no order). No label / row: paired ratio of the $\rho_{\mathrm{wp}}$ of the first row to the row's. In
+  brackets: 95\% percentile intervals from 2{,}000 bootstrap resamples of proofs.}
+  \label{tab:haiku-no-proof-label}
+  \centering\small
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Request & Switch share & $\rho_{\mathrm{wp}}$ & No label / row \\
+    \midrule
+    \cWhole, no proof-level label & 0.582 [0.560, 0.604] & 0.854 [0.825, 0.884] & \\
+    \cWhole, no proof-level label, second call & 0.566 [0.544, 0.589] & 0.854 [0.822, 0.884] & 1.000 [0.972, 1.031] \\
+    \cWhole, no bookkeeping line & 0.590 [0.567, 0.613] & 0.864 [0.835, 0.893] & 0.988 [0.958, 1.021] \\
+    \cWhole, production prompt & 0.598 [0.576, 0.620] & 0.857 [0.827, 0.888] & 0.997 [0.962, 1.033] \\
+    Whole proof, one label per request & 0.404 [0.382, 0.427] & 0.907 [0.869, 0.951] & 0.942 [0.889, 0.995] \\
+    \cGoal & 0.412 [0.391, 0.435] & 1.023 [0.983, 1.067] & 0.835 [0.792, 0.880] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 \input{appendix_drafts/haiku_noise}
 \input{appendix_drafts/paired_stats}
 \input{appendix_drafts/adjacent_far}
@@ -404,6 +459,10 @@ behind Figure~\ref{fig:area-moves}C and D.
 \input{appendix_drafts/judge_stability}
 \FloatBarrier
 \input{appendix_drafts/transfer}
+\FloatBarrier
+% DRAFT rebuild v3 (Dec 16): the transition structure under each reading context, the goal-only classifier control,
+% size-matched transfer and random switch removal (results/rebuild/context_structure), a subsection of Appendix K.
+\input{appendix_drafts/context_structure}
 \FloatBarrier
 \input{appendix_drafts/move_triggers}
 \FloatBarrier

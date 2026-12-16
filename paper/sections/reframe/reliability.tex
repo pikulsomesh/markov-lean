@@ -63,13 +63,10 @@ where switches are (Appendix~\ref{app:two-judge-model}). None of these counts is
 % DRAFT
 \paragraph{A model of both judges.} To keep every step we fit the latent-class model of \citet{dawid1979maximum}, in
 the restricted form of \citet{hovy2013mace}, by expectation maximisation on all steps either judge labelled. It
-assumes one unobserved true area per step, a probability of naming it that depends on the judge and the area (and
-otherwise a fallback distribution per judge), and errors independent across steps given the true areas. Under these assumptions Haiku is right on 84.0\% of steps and Sonnet on 87.8\%,
-and the model gives Sonnet's code on 56.8\% of disagreement steps. Keeping the agreed codes, it adds a switch to 1{,}603
+assumes one unobserved true area per step, a probability of naming it that depends on the judge and the area, and errors independent across steps given the true areas. Under these assumptions Haiku is right on 84.0\% of steps and Sonnet on 87.8\%. Keeping the agreed codes, it adds a switch to 1{,}603
 consensus proofs and removes none, and finds a switch in 56.5\% of the 7{,}781 proofs, [55.4, 57.6] with the fit
 held fixed. With two judges the model is weakly identified: refits from the six best optima
-range from 54.9\% to 61.3\% (Appendix~\ref{app:two-judge-model}). Adding three judges from other model families as raters changes 5.1\% of the
-picks. The model does not supply ground truth. A third judge, on 1{,}248 judgements of disagreement steps in 90
+range from 54.9\% to 61.3\% (Appendix~\ref{app:two-judge-model}). The model does not supply ground truth. A third judge, on 1{,}248 judgements of disagreement steps in 90
 proofs, gives the model's pick in 36.1\% [28.0, 44.0] of them and neither Claude code in 29.9\% [22.3, 37.9], against
 78.4\% agreement with the consensus on steps where the Claude judges agree.
 
@@ -95,5 +92,5 @@ certain part of the measurement.
 % DRAFT
 \paragraph{Repeat calls and goal text.} Haiku repeats its \cStmt{} labels on 95.5\% of steps, and two whole-proof
 runs agree on 85.1\%. A classifier that sees only the goal matches the consensus on 74.3\% of steps with Mathlib
-files held out (Appendix~\ref{app:context-free}): most of an area label is in the goal's own text. We therefore read prevalence as a property of
+files held out (Appendix~\ref{app:context-free}): most of an area label is in the goal's text. We therefore read prevalence as a property of
 each rule and compare order only against equally similar pairs.

@@ -8,20 +8,23 @@
 % negative downstream result stated; labelling rule, judge agreement, destinations, shuffle and transfer wording
 % scoped as the cold read asks; the "did not check" caveat on the open-problem repositories moved to Section 6.
 % Numbers unchanged.
+% DRAFT rebuild v3 (Dec 16): structure scoped to whole-proof labels (results/rebuild/context_structure/REPORT.md:
+% potentials of one-goal labels correlate 0.02 to 0.35 with whole-proof ones); transfer now holds at matched size
+% (same REPORT, section 3), so "smaller" dropped; "research" and three other words cut; length kept at or under v2.
 % DRAFT
-Each goal of a proof in the Lean proof assistant can concern a different area of mathematics, but no Lean file
-records which. Large language model (LLM) judges label each step of \resNumProofs{} proofs from Mathlib, Lean's
+Each goal of a proof in the Lean proof assistant can concern a different area of mathematics, which no Lean file
+records. Large language model (LLM) judges label each step of \resNumProofs{} proofs from Mathlib, Lean's
 community library, with a Mathematics Subject Classification (MSC) area. For machine learning, we contribute two
-tools for any LLM-labelled sequence: a within-proof matched ratio, which compares adjacent steps with equally
-similar distant steps, and the reading context (what the labeller sees per request) as a variable to set and report.
-Under two Claude judges, switches concentrate on few destinations (effectively 8.3 per area) and have a direction (a
-potential over areas explains 74\% of their asymmetry); each proof keeps its own mix of areas, but areas predict
-those ahead beyond a within-proof shuffle for only about three steps. Which areas receive switches is positively
-rank-correlated across five judges (0.30 to 0.97); how areas group is not. The labelling rule (agreed steps, a
-latent-class model or one judge) moves the share of proofs that change area from 35.9\% to 61.2\% on the same
-proofs, and Claude Haiku's matched ratio is 0.855 [0.826, 0.880] when it reads the whole proof but 0.989 [0.950,
-1.027] when it reads one goal. Human-written research repositories on the prime number theorem, Carleson's theorem,
-sphere packing and the polynomial Freiman--Ruzsa conjecture change area in more proofs than Mathlib (67\% to 80\%
-against 36\%), and Mathlib's switch matrix predicts their switches better than a matrix from the other, smaller
-repositories. We also label repositories on the Riemann hypothesis and on Navier--Stokes and Euler blowup. Area
-information did not improve proof search or premise retrieval in our tests.
+tools for any LLM-labelled sequence: a within-proof matched ratio comparing adjacent steps with equally similar
+distant ones, and the reading context (what the labeller sees per request) as a variable to set and report.
+In two Claude judges' whole-proof labels, switches concentrate on few destinations (effectively 8.3 per area) and
+have a direction (a potential over areas explains 74\% of their asymmetry) that one-goal labels lose; each
+proof keeps its own mix of areas, but areas predict those ahead beyond a within-proof shuffle for only about three
+steps. Which areas receive switches is positively rank-correlated across five judges (0.30 to 0.97); how areas group
+is not. The labelling rule (agreed steps, a latent-class model or one judge) moves the share of proofs changing area
+from 35.9\% to 61.2\% on the same proofs, and Claude Haiku's matched ratio is 0.855 [0.826, 0.880] when it reads
+the whole proof but 0.989 [0.950, 1.027] when it reads one goal. Human-written repositories on the prime number
+theorem, Carleson's theorem, sphere packing and the polynomial Freiman--Ruzsa conjecture change area in more proofs
+than Mathlib (67\% to 80\% against 36\%), and Mathlib's switch matrix predicts their switches better than one from
+the other repositories. We also label repositories on the Riemann hypothesis and Navier--Stokes and Euler blowup.
+Area labels did not improve proof search or premise retrieval in our tests.

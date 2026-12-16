@@ -5,6 +5,10 @@
 % DRAFT rebuild v2 (Dec 16): terms glossed (Hodge decomposition, potential's zero, relaxation time, endpoint share,
 % betweenness paths, spectral clustering); direction stated as entering and leaving; shuffle-only caveat on order
 % information; persistence bounded by the ten lags measured. Numbers unchanged.
+% DRAFT rebuild v3 (Dec 16): scoped to whole-proof labels (direction, concentration, short-range order change with the
+% reading context, results/rebuild/context_structure/REPORT.md section 1); arrival shares across contexts added; the
+% one-goal remark on order information now the goal-only classifier's 0.26 bits (same REPORT, section 2); relaxation
+% time, betweenness and groups paragraphs shortened for length.
 \section{The structure of area transitions}
 \label{sec:transitions}
 
@@ -14,17 +18,18 @@ or more consensus-labelled steps, 80{,}708 moves, of which 11.1\% are switches. 
 0.5\% of labelled steps (22 areas). $N(a\to b)$ counts moves from area $a$ to area $b$; the \emph{transition matrix}
 has rows $P_{ab} = N(a\to b)/\sum_c N(a\to c)$, and the \emph{switch matrix} $Q$ is the same with the stays left out
 (Figure~\ref{fig:transitions}A). Intervals are 95\% bootstrap intervals over proofs with 10 shuffles per resample.
+% DRAFT v3
+All of this describes whole-proof labels. Their direction, concentration and short-range order change when the judge
+reads one goal (Section~\ref{sec:switches}); which areas receive switches holds across reading contexts and judges.
 
 % DRAFT
 \paragraph{Switches are concentrated.} A switch out of an area has an \emph{effective number of destinations}, two to
 the power of the entropy of where it goes, of 8.3 [8.0, 8.5]. Switches out of probability (60) go to
-measure and integration (28) in 69\% of cases; from functional analysis (46), complex functions (30) and sequences
-and series (40), 42\% to 44\% go to real functions (26). The
+measure and integration (28) in 69\% of cases. The
 \emph{order information}, the mutual information between the areas of consecutive steps minus its value under the
 shuffle control, is 0.32 [0.31, 0.34] bits per move: the current area says more about the next one than the proof's
-own mix of areas does, though only against the shuffle: a labeller that reads one goal already produces most of
-the order a shuffle detects (Section~\ref{sec:switches}). It is above zero for every corpus and judge we have, from 0.13 [0.09, 0.17] (GLM, AI-written
-repositories) to 0.72 [0.69, 0.74] (Haiku, human-written) (Appendix~\ref{app:ts-order}).
+own mix of areas does, though a goal-only classifier's labels already carry 0.26 bits
+(Section~\ref{sec:switches}). It is above zero for every corpus and judge we have (0.13 to 0.72; Appendix~\ref{app:ts-order}).
 
 % DRAFT
 \paragraph{Switches have a direction.} The \emph{irreversibility}, the net flow $\sum_{a<b}|N(a\to b)-N(b\to a)|$ as a share of
@@ -35,8 +40,7 @@ $\phi_b-\phi_a$ approximates $\log N(a\to b)/N(b\to a)$, by weighted least squar
 least 20 switches, with the switch-weighted mean of the potentials at 0. This is the gradient part of a Hodge
 decomposition \citep{jiang2011statistical}, which splits pairwise flows into a part explained by one score per area
 and a circular remainder. The potential explains
-74\% [66, 82] of the pairwise asymmetry (Figure~\ref{fig:transitions}B), and its rank correlation with the ratio of
-an area's share of proof ends to its share of proof starts is 0.81. Switches enter logic (03, $\phi = 0.21$
+74\% [66, 82] of the pairwise asymmetry (Figure~\ref{fig:transitions}B). Switches enter logic (03, $\phi = 0.21$
 [0.14, 0.28]), order and lattices (06, 0.18), real functions (26, 0.16) and number theory (11, 0.12) more often than
 they leave them, and leave probability (60, $-0.44$ [$-0.55$, $-0.34$]), algebraic geometry (14, $-0.34$), category theory (18, $-0.20$), commutative algebra (13, $-0.19$) and
 measure and integration (28, $-0.14$; Appendix~\ref{app:ts-direction}) more often than they enter them.
@@ -49,12 +53,11 @@ total-variation distance. A first-order chain fitted to the same moves predicts 
 lag 1 to 0.455 at lag 10; the observed distance falls only to 0.735 [0.722, 0.748], close to the shuffle control
 (0.750). It lies above the shuffle for the first three lags and at or slightly below it from the fourth
 (Appendix~\ref{app:home-nulls}). So a proof does not drift toward the library's mix of areas; it stays among its own
-areas for at least the ten labelled steps we measure, and only the next few steps depend on the order. The chain's slowest decay, a \emph{relaxation time}
-$-1/\ln|\lambda_2|$ of 67 [47, 102] labelled steps (with $\lambda_2$ its second-largest eigenvalue modulus, the moves
-over which its memory of the start shrinks by a factor $e$), comes from a few sticky areas: runs in computer science
-(68), category theory and nonassociative rings (17) last 39 to 69 labelled steps on average, against 3 to 6 in real
-functions, sequences and series, and probability (Appendix~\ref{app:ts-mixing}). A first-order chain over areas therefore describes
-these labels poorly.
+areas for at least the ten labelled steps we measure, and only the next few steps depend on the order. The chain's
+\emph{relaxation time}, the moves over which its memory of the start shrinks by a factor $e$, is 67 [47, 102]
+labelled steps, set by a few sticky areas: runs in computer science (68), category theory and nonassociative rings
+(17) last 39 to 69 labelled steps on average, against 3 to 6 in real functions, sequences and series, and probability
+(Appendix~\ref{app:ts-mixing}). A first-order chain over areas fits these labels poorly.
 
 % DRAFT
 \paragraph{Hubs and bridges.} Counting each switch at both its ends, so that the shares sum to 100\%, three
@@ -75,15 +78,15 @@ a group, against 41.8\% inside the five sections of the MSC itself, with which t
 (adjusted Rand index, ARI, 0.35, where 0 is chance and 1 is identical). The shuffled proofs give the same two groups
 (ARI 1.00, modularity 0.251), so the split records which areas appear together in a proof, not the order of a
 proof's phases. The split depends
-on the judge. Against the consensus, Haiku's labels give ARI 0.65 [0.65, 1.00] and Sonnet's 1.00 [0.65, 1.00] on
-Mathlib, but of the 26 comparisons that involve a judge from another family (StepFun, Nemotron or GLM), whose
-Mathlib samples hold only 104 to 127 proofs, 2 have an ARI interval above 0 (medians $-0.03$ to 0.18 by corpus;
-Appendix~\ref{app:judge-stability}). We therefore treat the two groups as a description of the Claude labels, not as
+on the judge: against the consensus, Haiku's labels give ARI 0.65 [0.65, 1.00] and Sonnet's 1.00 [0.65, 1.00], but
+of the 26 comparisons that involve a judge from another family, 2 have an ARI interval above 0 (medians $-0.03$ to
+0.18 by corpus; Appendix~\ref{app:judge-stability}). We therefore treat the two groups as a description of the Claude labels, not as
 a property of Mathlib.
 
 % DRAFT
-\paragraph{What holds across judges.} Which areas receive switches is the most stable result: for every one of the 35
-pairs of label sets compared on shared proofs and steps, across Mathlib and the repositories, the rank correlation of
-the areas' shares of switch arrivals is positive, with an interval above 0, from 0.30 [0.01, 0.60] to 0.97. Potentials agree among
-the Claude labels on Mathlib (rank correlation 0.90 [0.77, 0.98] between consensus and Haiku, 0.90 [0.78, 0.97]
+\paragraph{What holds across judges and contexts.} Which areas receive switches is the most stable result: for every
+one of the 35 pairs of label sets compared on shared proofs and steps, across Mathlib and the repositories, the rank
+correlation of the areas' shares of switch arrivals is positive, with an interval above 0, from 0.30 [0.01, 0.60] to
+0.97, and between Haiku's \cWhole{} labels and each other context it is 0.70 to 0.98. Potentials agree among
+the Claude whole-proof labels on Mathlib (rank correlation 0.90 [0.77, 0.98] between consensus and Haiku, 0.90 [0.78, 0.97]
 with Sonnet, 0.64 [0.50, 0.76] between Haiku and Sonnet); the other judges' Mathlib samples are too small to fit them.

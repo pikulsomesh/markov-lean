@@ -65,8 +65,7 @@ The two Claude judges agree at Cohen's $\kappa = \resJudgeKappa$ (agreement corr
 27.3\% of the steps both label. A \emph{labelling rule} says what to do with those steps. The \emph{consensus} keeps
 a step only where both Claude judges give the same area; a single judge keeps every step; a latent-class model
 resolves each disagreement (Section~\ref{sec:reliability}). Sections~\ref{sec:transitions} and~\ref{sec:projects}
-use the consensus unless they say otherwise: on the steps it keeps both judges agree, and judges from other families
-give the same area on 78.4\% of them.
+use the consensus unless they say otherwise.
 
 \subsection{Switches and how we compare them}
 \label{sec:coherence-def}
@@ -108,6 +107,5 @@ cross-fitted over Mathlib files) on the same pairs; it is 1 if the judge's label
 labeller that reads one goal. Computed on tree edges against pairs 3 to 10 tree edges apart, the same ratio says whether
 areas persist along the tree. Independent label errors pull $\rho_{\mathrm{wp}}$ toward 1
 (Proposition~\ref{prop:noise}, Appendix~\ref{app:formal}), and errors repeated on neighbouring steps pull it below 1.
-Intervals are 95\% percentile bootstraps over proofs and cover proof sampling, not judge or prompt choice; where a
-count is small we give an \emph{exact} (Clopper--Pearson) binomial interval \citep{clopper1934use} (Appendix~\ref{app:ppi_exact}). Every analysis
+Intervals are 95\% percentile bootstraps over proofs and cover proof sampling, not judge or prompt choice; for small counts we give an \emph{exact} (Clopper--Pearson) binomial interval \citep{clopper1934use} (Appendix~\ref{app:ppi_exact}). Every analysis
 is descriptive (Appendix Table~\ref{tab:estimands}).
