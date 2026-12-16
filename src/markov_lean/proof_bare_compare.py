@@ -29,6 +29,7 @@ is incomplete, every output is marked PARTIAL.  Outputs in ``--out``: ``summary.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import dataclasses
 import json
 import subprocess
@@ -126,20 +127,28 @@ def label_sets(model: str, folders: dict[str, Path | None], nh_labels: Path) -> 
     return sets
 
 
-def views_on_common_steps(data: AM.Data, keys: list[str], B: int, seed: int, log=print) -> tuple[list[dict], int]:
-    """``annotation_matrix.single`` (switch prevalence and ``rho_wp`` with proof-bootstrap intervals) of each
-    labelling on the steps every labelling in ``keys`` labelled."""
+@contextlib.contextmanager
+def common_steps(data: AM.Data, keys: list[str]):
+    """Within the block, each labelling in ``keys`` keeps only the steps every one of them labelled; yields the
+    number of such steps and restores the columns afterwards."""
     st = data.st
     common = st[keys].notna().all(axis=1)
     saved = {k: st[k].copy() for k in keys}
     try:
         for k in keys:
             st[k] = st[k].where(common, None)
-        rows = [AM.single(data, next(ls for ls in data.sets if ls.key == k), B, seed, log) for k in keys]
+        yield int(common.sum())
     finally:
         for k, v in saved.items():
             st[k] = v
-    return rows, int(common.sum())
+
+
+def views_on_common_steps(data: AM.Data, keys: list[str], B: int, seed: int, log=print) -> tuple[list[dict], int]:
+    """``annotation_matrix.single`` (switch prevalence and ``rho_wp`` with proof-bootstrap intervals) of each
+    labelling on the steps every labelling in ``keys`` labelled."""
+    with common_steps(data, keys) as n:
+        rows = [AM.single(data, next(ls for ls in data.sets if ls.key == k), B, seed, log) for k in keys]
+    return rows, n
 
 
 def compare(data: AM.Data, B: int, seed: int, log=print) -> dict:

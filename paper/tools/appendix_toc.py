@@ -36,6 +36,8 @@ SUPPORTS = {
     "app:label-alignment": r"off-by-one labels, Sec.~\ref{sec:switches}",
     "app:paired-stats": r"paired tree contrasts and shift curve, Sec.~\ref{sec:switches}",
     "app:proof-view-step": r"one step per request, Sec.~\ref{sec:switches}",
+    # DRAFT r34: the Haiku one-step-per-request run, a subsection next to app:proof-view-step.
+    "app:haiku-proof-view": r"one step per request, Haiku, Sec.~\ref{sec:switches}",
     "app:reading-order": r"copying along the reading order, Sec.~\ref{sec:switches}",
     "app:repo-order-compare": r"repositories against Mathlib, Sec.~\ref{sec:cases}",
     "app:rerun-blocks": r"measured one-step shifts, Sec.~\ref{sec:switches}",
@@ -159,6 +161,7 @@ SHORT = {
     "app:paired-stats": r"Paired tree contrasts and the shift curve",
     "app:rechecks": r"Four further checks",
     "app:routine-tactics": r"The headline without routine tactics or classes 03, 06 and 68",
+    "app:haiku-proof-view": r"Haiku with the whole proof shown, one step per request",
 }
 
 INPUT = re.compile(
