@@ -12,22 +12,48 @@ Each proof is a sequence of goal states $\state_0,\dots,\state_n$, where $\state
 tactic $t$, from the \texttt{random} training split of LeanDojo Benchmark 4, which records each goal and tactic of a
 Mathlib proof \citep{yang2023leandojo}; this ordered list is the \emph{trace}. Most traced proofs are too short to
 change area, so we keep the \resNumProofs{} proofs with at least 8 tactics (\resNumSteps{} steps;
-Table~\ref{tab:data}). A step works on one goal and leaves new ones, so a proof is a tree of goals that the trace
-writes down in one order. We recover the tree from the printed goals: a step's goal is linked to the latest step that
-created the identical goal, or failing that to a step that added it as a hypothesis or created a goal with the same
-target; 8.7\% of the steps after a proof's first, mostly goals made inside terms, stay unlinked (Appendix~\ref{app:goal_tree}). A \emph{tree
+Appendix Table~\ref{tab:data}); Table~\ref{tab:proofsets} lists the subsets the main text uses. A step works on one goal and leaves new ones, so a proof is a tree of goals that the trace
+writes down in one order. We recover the tree by matching printed goals to
+the step that created them; 8.7\% of the steps after a proof's first, mostly goals made inside terms, stay unlinked
+(Appendix~\ref{app:goal_tree}). A \emph{tree
 edge} joins a step to the step that works on a goal it produced. Research repositories are traced with our own
 extractor, which lists the tactics of a \texttt{have} block right after it (\emph{extractor order}) and counts nested
 tactic blocks once (Appendix~\ref{app:projects-like}).
 
 \subsection{Area labels}
+% DRAFT rebuild v2: one place for the Mathlib proof sets of the main text and why each differs (sizes from
+% results/rebuild/fig_reliability_context/panel_a.json, results/robustness/transition_structure/REPORT.md,
+% results/rebuild/transfer/REPORT.md, results/reframe/annotation_matrix/pairs.csv, results/reframe/haiku_proof_view
+% and results/rebuild/judge_stability/REPORT.md).
+\begin{table}[t]
+  \caption{The Mathlib proof sets of the main text, all within the \resNumProofs{} labelled proofs.}
+  \label{tab:proofsets}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}rl@{}}
+    \toprule
+    Proofs & Selection; where used \\
+    \midrule
+    8{,}423 & 2+ labelled steps; agreement, latent-class fit \\
+    7{,}781 & 2+ consensus steps; prevalence by rule \\
+    7{,}578 & nested blocks once, then 8+ tactics; Sec.~\ref{sec:transitions}, \ref{sec:projects} \\
+    7{,}779 & as 7{,}578, no second length filter; transfer \\
+    2{,}114 & area-stratified sample; three reading contexts \\
+    2{,}000 & of the 2{,}114; two more contexts, tree edges \\
+    1{,}826 & of the 2{,}114; one label per request \\
+    445; 982 & one-goal samples of Sonnet; StepFun judge \\
+    104--127 & other-family judges' Mathlib samples \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 % DRAFT
 Each judge assigns a two-digit MSC 2020 code to each step (48 evenly spaced steps in the few longer proofs). The prompt
 asks for the area of the goal's mathematics, not of the tactic, and gives \emph{bookkeeping goals}, such as
 introducing variables or splitting a conjunction, the area of the surrounding argument
 (Appendix~\ref{app:judge-prompt}). The main judges are Claude Haiku~5.5 and Claude Sonnet~5.5
 (\texttt{claude-haiku-5-5}, \texttt{claude-sonnet-5-5}); StepFun's \texttt{step-5-preview} (the StepFun judge) and,
-on smaller samples, a Nemotron and a GLM judge label from other model families. All were queried in
+on smaller samples, NVIDIA's \texttt{nemotron-3.5-super-vl-120b-a12b} (Nemotron) and Z.ai's \texttt{glm-5.3-flash}
+(GLM) label from other model families. All were queried in
 November and December 2026. What a judge reads in one request, its \emph{reading context}, is a variable we set with
 judge and proofs held fixed (Figure~\ref{fig:overview}C). In the \cWhole{} context a judge gets one request per proof
 and answers with every step's label; these are the main labels. In the four other contexts it gets one request per
@@ -40,7 +66,7 @@ The two Claude judges agree at Cohen's $\kappa = \resJudgeKappa$ (agreement corr
 a step only where both Claude judges give the same area; a single judge keeps every step; a latent-class model
 resolves each disagreement (Section~\ref{sec:reliability}). Sections~\ref{sec:transitions} and~\ref{sec:projects}
 use the consensus unless they say otherwise: on the steps it keeps both judges agree, and judges from other families
-give the same area on 78.4\% of them. Section~\ref{sec:reliability} reports what changes under the other rules.
+give the same area on 78.4\% of them.
 
 \subsection{Switches and how we compare them}
 \label{sec:coherence-def}
@@ -78,10 +104,10 @@ It is 1 when whether two steps share an area depends only on how similar their g
 steps switch less than equally similar distant ones; it covers the 44.5\% of adjacent pairs that have such a distant
 partner (Appendix~\ref{app:noise_lag}). The \emph{classifier-adjusted} ratio divides a judge's $\rho_{\mathrm{wp}}$
 by that of a goal-only classifier (a linear model on TF-IDF features of one goal, trained on the judges' labels and
-cross-fitted over Mathlib files) on the same pairs; it is 1 if the judge orders its labels no more than a labeller
-that reads one goal. Computed on tree edges against pairs 3 to 10 tree edges apart, the same ratio says whether
+cross-fitted over Mathlib files) on the same pairs; it is 1 if the judge's labels show no more order than those of a
+labeller that reads one goal. Computed on tree edges against pairs 3 to 10 tree edges apart, the same ratio says whether
 areas persist along the tree. Independent label errors pull $\rho_{\mathrm{wp}}$ toward 1
 (Proposition~\ref{prop:noise}, Appendix~\ref{app:formal}), and errors repeated on neighbouring steps pull it below 1.
 Intervals are 95\% percentile bootstraps over proofs and cover proof sampling, not judge or prompt choice; where a
-count is small we give an \emph{exact} interval from an exact binomial test (Appendix~\ref{app:ppi_exact}). Every
-analysis is descriptive (Table~\ref{tab:estimands}).
+count is small we give an \emph{exact} (Clopper--Pearson) binomial interval \citep{clopper1934use} (Appendix~\ref{app:ppi_exact}). Every analysis
+is descriptive (Appendix Table~\ref{tab:estimands}).

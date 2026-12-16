@@ -45,14 +45,14 @@ JUDGE_2 = ["28", "28", "26", "26", "28", "11", "54"]
 CONTEXTS = [(k, v[0]) for k, v in style.READING_CONTEXTS.items()]
 
 W, H = style.TEXT_WIDTH, 2.22
-Y0 = 0.40                               # nothing is drawn below this; the figure is H - Y0 tall
+Y0 = 0.89                               # nothing is drawn below this; the figure is H - Y0 tall (one note line)
 FS, FS_SMALL, FS_HEAD = 7.5, 6.5, 8       # body, notes, panel headers (pt)
 CELL, GAP = 0.128, 0.020                # strip cells (inches)
 STRIP_Y = 1.24                          # bottom of the strip, the same in every panel (continuity)
 HEAD_Y = H - 0.06
 INK, MUTED = style.COLORS["gray_dark"], style.COLORS["gray"]
 NOTE = style.COLORS["gray_dark"]           # explanatory notes: dark gray, regular weight
-NOTE_Y = 0.98                           # top of the explanatory notes under each panel
+NOTE_Y = 1.03                           # top of the explanatory notes under each panel
 LW = 0.75                               # arrow stem (pt), as in Points of View "Arrows"
 
 
@@ -133,7 +133,8 @@ def fig_overview(summary: Path | None = CONFOUND):
         text(x + 0.16, HEAD_Y - 0.025, title, size=FS_HEAD, fontweight="bold", va="top")
 
     def note(x, s):
-        text(x, NOTE_Y, s, size=FS_SMALL, color=NOTE, va="top", linespacing=1.2)
+        # one short line per panel; the caption carries the explanation
+        text(x, NOTE_Y, s, size=FS_SMALL, color=NOTE, va="top")
 
     def marker(x, y, key, ms=4.0):
         _, mk, col, filled = style.READING_CONTEXTS[key]
@@ -169,7 +170,7 @@ def fig_overview(summary: Path | None = CONFOUND):
     text(XA + 0.17, 1.56, "goal before each\ntactic, in trace order", size=FS_SMALL, color=NOTE, linespacing=1.1)
     for i in range(n):
         cell(XA + i * (CELL + GAP), STRIP_Y, label=f"$s_{i}$")
-    note(XA, "Goal: what is left to\nprove. Tactic: a command\nthat turns one goal\ninto new goals.")
+    note(XA, "Goal: what is left to prove")
 
     # ------------------------------------------------------------------ B: the goal tree
     header(XB, "B", "Goal tree")
@@ -180,7 +181,7 @@ def fig_overview(summary: Path | None = CONFOUND):
         ax.plot([xa, xb], [ya, yb], color=style.COLORS["gray_light"], lw=0.8, zorder=1)
     for t, (x, y) in enumerate(pos):
         node(x, y, f"$s_{t}$")
-    note(XB, "Edge: a goal to the\ngoals its tactic\nproduces. The trace\nis one way to write\nthe tree down.")
+    note(XB, "Edge: goal \u2192 subgoal")
 
     # ------------------------------------------------------------------ C: what the labeller reads
     header(XC, "C", "Label each goal")
@@ -188,21 +189,31 @@ def fig_overview(summary: Path | None = CONFOUND):
     focus = 3
     c_cell, c_gap = 0.072, 0.012
     rows = {}
+    # what one request shows besides goals: the theorem's statement (an extra cell before the goals, "S") or the
+    # names of the lemmas the tactic cites (an extra cell after them, "L"), so the five rows all differ
+    extra = {"B": "before", "E": "after"}
     for r, (key, name) in enumerate(CONTEXTS):
         y = 1.68 - r * 0.15
-        marker(XC + 0.04, y + c_cell / 2, key)
+        marker(XC + 0.03, y + c_cell / 2, key)
         read = {"A": set(range(n)), "B": {focus}, "C": {focus}, "D": {focus - 1, focus, focus + 1},
                 "E": {focus}}[key]
-        x0 = XC + 0.11
+        x0 = XC + 0.19
         for i in range(n):
             on = i in read
             ax.add_patch(Rectangle((x0 + i * (c_cell + c_gap), y), c_cell, c_cell,
                                    facecolor=style.COLORS["gray_dark"] if on else "white",
                                    edgecolor=MUTED if on else style.COLORS["gray_light"], lw=0.5))
-        text(x0 + n * (c_cell + c_gap) + 0.04, y + c_cell / 2, name, size=6, color=INK)
+        x_end = x0 + n * (c_cell + c_gap)
+        if key in extra:
+            xs = x0 - c_cell - 0.03 if extra[key] == "before" else x_end + 0.018
+            ax.add_patch(Rectangle((xs, y), c_cell, c_cell, facecolor=style.COLORS["blue"], edgecolor="none"))
+            text(xs + c_cell / 2, y + c_cell / 2, "S" if extra[key] == "before" else "L", size=5, color="white",
+                 ha="center", fontweight="bold")
+            if extra[key] == "after":
+                x_end += c_cell + 0.03
+        text(x_end + 0.04, y + c_cell / 2, name, size=6, color=INK)
         rows[key] = y + c_cell / 2
-    note(XC, "Each goal gets one area, a two-digit\nMSC 2020 class (28, 26, 54). Every\nrequest shows the tactic; "
-             "statement:\nthe theorem's name and statement;\nlemmas: the lemmas the tactic cites.")
+    note(XC, "One two-digit MSC 2020 class per goal")
 
     # ------------------------------------------------------------------ D: ordered area sequences (the fork)
     header(XD, "D", "Area sequences")
@@ -214,8 +225,7 @@ def fig_overview(summary: Path | None = CONFOUND):
             cell(XD + i * (CELL + GAP), y, code)
         arrow(XC + 1.44, rows[key], XD - 0.05, y + CELL / 2, color=INK, lw=0.9,
               rad=0.0 if key == "A" else 0.12)
-    note(XD, "The labels in trace order.\nOne proof gives a different\nsequence under each reading\ncontext "
-             "(two of five drawn).")
+    note(XD, "One proof, two sequences")
 
     # ------------------------------------------------------------------ E: transition statistics
     header(XE, "E", "Transitions")
@@ -243,8 +253,7 @@ def fig_overview(summary: Path | None = CONFOUND):
         v, lo, hi = hl
         text(XE, 1.26, "Mathlib consensus, $\\rho_{\\mathrm{wp}}$:", size=FS_SMALL, color=NOTE)
         text(XE, 1.12, f"{v:.2f} [{lo:.2f}, {hi:.2f}]", size=FS_SMALL, color=style.HERO, fontweight="bold")
-    note(XE, "Switch matrix, direction,\npersistence, hubs; $\\rho_{\\mathrm{wp}}$:\nadjacent against equally\n"
-             "similar far pairs (1: no\norder; below 1: runs).")
+    note(XE, "$\\rho_{\\mathrm{wp}}$ below 1: runs of one area")
 
     # ------------------------------------------------------------------ arrows between stages
     for x0, x1 in ((XA + 1.10, XB - 0.06), (XB + 0.80, XC - 0.06)):

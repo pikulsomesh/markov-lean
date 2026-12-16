@@ -35,6 +35,10 @@ from pathlib import Path
 from . import style
 
 PROJECTS_CSV = Path("results/reframe/annotation_matrix/projects.csv")
+POOLED_CSV = Path("results/reframe/annotation_matrix/projects_pooled.csv")
+POOL_MEMBERS = {"pool_human": ["pnt", "carleson", "sphere_packing", "pfr"], "pool_ai": ["navier_stokes", "euler"],
+                "pool_all": ["pnt", "carleson", "sphere_packing", "pfr", "navier_stokes", "euler"]}
+N_BOOT_POOL, SEED_POOL = 1000, 0
 ORDER_CSV = Path("results/reframe/repo_order_compare/contrasts.csv")
 POOLS_CSV = Path("results/rebuild/fig_repositories/repo_order_pools/contrasts.csv")
 TRANSFER_CSV = Path("results/rebuild/transfer/differences.csv")
@@ -87,6 +91,41 @@ def prevalence(path: Path = PROJECTS_CSV) -> dict:
         out[r["project"]] = {"value": float(r["prevalence"]), "lo": lo, "hi": hi, "n": int(r["proofs"]),
                              "source": str(path),
                              "field": f"project={r['project']}, labels=consensus: prevalence, prevalence_ci, proofs"}
+    return out
+
+
+def pooled_prevalence(A: dict, pooled_csv: Path = POOLED_CSV, n_boot: int = N_BOOT_POOL,
+                      seed: int = SEED_POOL) -> dict:
+    """Panel A's pooled rows: the share of the pooled proofs that change area, from each repository's count of
+    proofs with a switch (prevalence times proofs in ``projects.csv``), with a 95% percentile bootstrap over the
+    pooled proofs (each resample redraws the pooled proofs with replacement, so its share is binomial).  The
+    six-repository pool must reproduce ``projects_pooled.csv`` (pool 'research projects', nothing dropped): the
+    same share, and an interval within 0.005 of it."""
+    import numpy as np
+
+    rng = np.random.default_rng(seed)
+    out = {}
+    for pool, members in POOL_MEMBERS.items():
+        k = n = 0
+        for m in members:
+            km = A[m]["value"] * A[m]["n"]
+            if abs(km - round(km)) > 1e-6:
+                raise ValueError(f"{m}: prevalence times proofs is not a whole number of proofs")
+            k += round(km)
+            n += A[m]["n"]
+        draws = rng.binomial(n, k / n, size=n_boot) / n
+        lo, hi = (float(x) for x in np.percentile(draws, [2.5, 97.5]))
+        out[pool] = {"value": k / n, "lo": lo, "hi": hi, "n": n, "source": str(PROJECTS_CSV),
+                     "field": f"labels=consensus, projects {'+'.join(members)}: sum of prevalence*proofs over sum "
+                              f"of proofs; 95% percentile bootstrap over pooled proofs ({n_boot} resamples, seed "
+                              f"{seed})"}
+    if pooled_csv.exists():
+        ref = [r for r in _rows(pooled_csv) if r["pool"] == "research projects" and r["dropped"] == "none"][0]
+        lo, hi = _ci(ref["prevalence_ci"])
+        a = out["pool_all"]
+        if int(ref["proofs"]) != a["n"] or abs(float(ref["prevalence"]) - a["value"]) > 1e-9 \
+                or abs(lo - a["lo"]) > 0.005 or abs(hi - a["hi"]) > 0.005:
+            raise ValueError(f"pooled prevalence does not reproduce {pooled_csv}")
     return out
 
 
@@ -179,7 +218,7 @@ def draw(A: dict, B: dict, C: dict):
         for k, r in B.items():
             _err(ax, r["value"], y[k], r["lo"], r["hi"], GS[GROUP[k]])
         ax.set_xlabel(r"Matched ratio $\rho_{\mathrm{wp}}$ / Mathlib", fontsize=9)
-        ax.text(1.0, y["mathlib"], "reference", ha="center", va="center", fontsize=6.5,
+        ax.text(1.0, y["mathlib"], "Mathlib = 1", ha="center", va="center", fontsize=6.5,
                 color=style.COLORS["gray_dark"], bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.8})
 
         # C: Mathlib's switch matrix minus leave-one-project-out, switch-destination log loss (bits)
@@ -190,7 +229,7 @@ def draw(A: dict, B: dict, C: dict):
             for k, r in C[run].items():
                 _err(ax, r["value"], y[k] + off, r["lo"], r["hi"], GS[GROUP[k]], filled=filled, ms=4)
         ax.set_xlabel("Mathlib − leave-one-out log loss (bits)", fontsize=9)
-        ax.text(0.0, y["mathlib"], "model source", ha="center", va="center", fontsize=6.5,
+        ax.text(0.0, y["mathlib"], "0: equal", ha="center", va="center", fontsize=6.5,
                 color=style.COLORS["gray_dark"], bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.8})
         gray = style.COLORS["gray_dark"]
         handles = [Line2D([], [], marker=GS[g]["marker"], color=GS[g]["color"], ls="")
@@ -222,6 +261,7 @@ def values(A: dict, B: dict, C: dict) -> list[dict]:
 
 def build(pdf_stem: Path = PDF_STEM, png_dir: Path = PNG_DIR) -> dict:
     A, B, C = prevalence(), matched(), transfer()
+    A.update(pooled_prevalence(A))
     fig = draw(A, B, C)
     style.save(fig, pdf_stem, png=False)
     png_dir.mkdir(parents=True, exist_ok=True)

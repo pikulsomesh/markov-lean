@@ -4,20 +4,24 @@
 % results/rebuild/fig_reliability_context/panel_a.json (common set of 7,781 proofs); reading context,
 % results/reframe/annotation_matrix/pairs.csv (2,114 proofs); repositories, results/reframe/annotation_matrix/
 % projects.csv and results/rebuild/transfer/REPORT.md. Repository claims about open problems are their own.
+% DRAFT rebuild v2 (Dec 16): Lean and Mathlib glossed; the general contribution for machine learning and the
+% negative downstream result stated; labelling rule, judge agreement, destinations, shuffle and transfer wording
+% scoped as the cold read asks; the "did not check" caveat on the open-problem repositories moved to Section 6.
+% Numbers unchanged.
 % DRAFT
-A Lean proof is a tree of goals, and each goal can concern a different area of mathematics, but no Lean file records
-which. We ask how to measure and describe the mathematical structure of formal proofs when the area of every step
-must itself be inferred. Large language model (LLM) judges label each step of \resNumProofs{} Mathlib proofs with a
-Mathematics Subject Classification (MSC) area, and we study the resulting ordered area sequences. Under two Claude
-judges' labels, switches between areas are far from uniform: they have a direction (a potential over areas explains
-74\% of the asymmetry between opposite moves), proofs keep their own mix of areas for many steps while the order of
-steps matters for only about three steps, and three analysis areas account for 43\% of switch endpoints. Which areas
-receive switches agrees across five judges; how areas group does not. The measurement depends on what the labeller
-reads. How the two judges' disagreements are resolved moves the share of proofs that change area from 35.9\% to
-61.2\% on the same proofs, and adjacent steps switch less than equally similar distant steps when Claude Haiku reads
-the whole proof (ratio 0.855 [0.826, 0.880]) but not when it reads one goal (0.989 [0.950, 1.027]). Human-written
-research repositories on the prime number theorem, Carleson's theorem, sphere packing and the polynomial
-Freiman--Ruzsa conjecture change area in more proofs than Mathlib (67\% to 80\% against 36\%), and Mathlib's switch
-matrix predicts where their switches go better than
-the other repositories' matrices do. We also label repositories on the Riemann hypothesis and on Navier--Stokes
-and Euler blowup, whose claims about these problems we did not check.
+Each goal of a proof in the Lean proof assistant can concern a different area of mathematics, but no Lean file
+records which. Large language model (LLM) judges label each step of \resNumProofs{} proofs from Mathlib, Lean's
+community library, with a Mathematics Subject Classification (MSC) area. For machine learning, we contribute two
+tools for any LLM-labelled sequence: a within-proof matched ratio, which compares adjacent steps with equally
+similar distant steps, and the reading context (what the labeller sees per request) as a variable to set and report.
+Under two Claude judges, switches concentrate on few destinations (effectively 8.3 per area) and have a direction (a
+potential over areas explains 74\% of their asymmetry); each proof keeps its own mix of areas, but areas predict
+those ahead beyond a within-proof shuffle for only about three steps. Which areas receive switches is positively
+rank-correlated across five judges (0.30 to 0.97); how areas group is not. The labelling rule (agreed steps, a
+latent-class model or one judge) moves the share of proofs that change area from 35.9\% to 61.2\% on the same
+proofs, and Claude Haiku's matched ratio is 0.855 [0.826, 0.880] when it reads the whole proof but 0.989 [0.950,
+1.027] when it reads one goal. Human-written research repositories on the prime number theorem, Carleson's theorem,
+sphere packing and the polynomial Freiman--Ruzsa conjecture change area in more proofs than Mathlib (67\% to 80\%
+against 36\%), and Mathlib's switch matrix predicts their switches better than a matrix from the other, smaller
+repositories. We also label repositories on the Riemann hypothesis and on Navier--Stokes and Euler blowup. Area
+information did not improve proof search or premise retrieval in our tests.

@@ -5,7 +5,7 @@ import pytest
 
 from markov_lean import fig_repositories as fr
 
-INPUTS = (fr.PROJECTS_CSV, fr.ORDER_CSV, fr.POOLS_CSV, fr.TRANSFER_CSV)
+INPUTS = (fr.PROJECTS_CSV, fr.ORDER_CSV, fr.POOLS_CSV, fr.TRANSFER_CSV, fr.POOLED_CSV)
 need_inputs = pytest.mark.skipif(not all(p.exists() for p in INPUTS), reason="result files not present")
 
 
@@ -42,4 +42,17 @@ def test_build_writes_pdf_png_and_sources(tmp_path):
     assert (tmp_path / "fig_repositories.pdf").exists()
     assert (tmp_path / "png" / "fig_repositories.png").exists()
     written = json.loads((tmp_path / "png" / "fig_repositories.json").read_text())
-    assert len(written["points"]) == len(vals["points"]) == 7 + 9 + 2 * 8
+    # Panel A: Mathlib, six repositories and three pooled prevalences; B: 9 ratios; C: 8 per run.
+    assert len(written["points"]) == len(vals["points"]) == 7 + 3 + 9 + 2 * 8
+
+
+@need_inputs
+def test_pooled_prevalence_reproduces_the_pooled_table():
+    """The pooled rows of panel A are computed from the per-repository counts; the all-six pool must match
+    projects_pooled.csv (the function raises otherwise)."""
+    A = fr.prevalence()
+    pooled = fr.pooled_prevalence(A)
+    assert set(pooled) == set(fr.POOL_MEMBERS)
+    for r in pooled.values():
+        assert r["lo"] <= r["value"] <= r["hi"]
+    assert round(100 * pooled["pool_all"]["value"], 1) == 65.9

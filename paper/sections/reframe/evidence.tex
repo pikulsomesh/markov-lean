@@ -2,6 +2,8 @@
 % results/rebuild/retrieval/REPORT.md (Recall@10, BM25 and BM25 + popularity); Markov state model, Appendix msm
 % (macros resMacroNMI, resFolderNMI); proof search, results/mac_overnight_b64 (macros resSearch*) and
 % results/robustness/prover_bounds/summary.json (exact bounds); research lemmas, numbers/haiku-search.tex.
+% DRAFT rebuild v2 (Dec 16): terms glossed (Markov state model, macrostate, best-first search, lemma popularity,
+% miniF2F); Appendix T named as an appendix; conclusion scoped (whole-proof labels, positive correlation).
 \section{Limitations and conclusion}
 \label{sec:discussion}
 
@@ -10,35 +12,33 @@
 context, checked against other rules, judges and contexts, not against true areas.
 The share of proofs that change area is not identified (35.9\% to 61.2\% on the same 7{,}781 proofs); the expert
 checks rest on one author who knew the study's aims; and the latent-class model resolves disagreements under
-assumptions that two judges cannot test. MSC classes mix subject with library idiom: Mathlib puts filters in general
+assumptions that two judges cannot check. MSC classes mix subject with library idiom: Mathlib puts filters in general
 topology and measures in measure and integration, so some switches are between interfaces rather than fields, and
 merging such codes removes a quarter (24.2\%) of the consensus switches (Appendix~\ref{app:area-chord}). Every
 request shows the tactic text, which names cited lemmas, and the judges may have seen Mathlib in training. The
-reading-context samples are stratified by area, and \cNbr{} and \cLem{} use Haiku only. The research repositories are single
-revisions, two of them parts of one repository, and the Riemann hypothesis repository has one judge.
+reading-context samples are stratified by area, and \cNbr{} and \cLem{} use Haiku only.
 
 % DRAFT
 \paragraph{Area labels downstream.}
 \label{sec:premises}
-The uses we tried for the structure are weak. A Markov state model fitted to goal text without
-labels puts 86\% to 98\% of steps in one macrostate over 12 settings and matches the judges' areas at a normalised
+The uses we tried for the structure are weak. A Markov state model (a Markov chain over clusters of goal
+text, whose slowly mixing groups of clusters are \emph{macrostates}) fitted without labels puts 86\% to 98\% of steps in one macrostate over 12 settings and matches the judges' areas at a normalised
 mutual information (NMI) of \resMacroNMI{}, against \resFolderNMI{} for Mathlib's folders
 (Appendix~\ref{app:msm}). In premise retrieval with BM25, a term-matching ranker, restricting candidates to the
 goal's area lowers Recall@10 (the share of cited lemmas among the top ten) by 5.0 [4.4, 5.6] points; reranking with
 the switch matrix changes it by +0.1 [$-0.1$, $+0.2$] points over all steps and by +1.7 [+0.6, +2.8] points with BM25
-plus lemma popularity on the steps before a switch, a subset defined by the next step's label, which a prover does not
-know (Appendix~\ref{app:retrieval-recall}). Area priors in best-first proof search solve \resSearchAreaMiniF\% and
-\resSearchClassifierMiniF\% of \resSearchProblemsMiniF{} miniF2F problems against \resSearchBaseMiniF\% without
-them, with exact 95\% upper bounds on the gain of 3.4\% of the 212 problems that elaborate and 1.4\% of the research
+plus lemma popularity (how often a lemma is cited) on the steps before a switch, a subset defined by the next step's label, which a prover does not
+know (Appendix~\ref{app:retrieval-recall}). Area priors in best-first proof search, which always expands the most promising open goal, solve
+\resSearchAreaMiniF\% and \resSearchClassifierMiniF\% of \resSearchProblemsMiniF{} problems of miniF2F, a benchmark of
+competition problems \citep{zheng2022minif2f}, against \resSearchBaseMiniF\% without
+them, with exact 95\% upper bounds on the gain of 3.4\% of the 212 problems that Lean accepts as stated and 1.4\% of the research
 lemmas where the prior can act; on \resHSGoals{} research lemmas they solve \resHSClsRate\% against \resHSLmRate\%
-(Section~\ref{sec:search}).
+(Appendix~\ref{sec:search}).
 
 % DRAFT
-\paragraph{Conclusion.} We asked how to measure the mathematical structure of formal proofs when the area of each step
-must be inferred. Against a shuffle of their own steps, Mathlib's area sequences show
-concentrated, directed switches whose order matters over a few steps, while each proof keeps its own mix of areas.
-Where switches go holds across five judges and carries over to human-written research repositories; how areas group
-does not. The labeller is part of the instrument: how many proofs change area depends on the labelling rule, and
-whether switches come in runs depends on whether the judge reads the whole proof. Whether Lean proofs
-wander across mathematics depends on who reads them, so a report of such structure should name the judge, rule and
-context.
+% DRAFT rebuild v2: shortened; the first sentence of v1 removed.
+\paragraph{Conclusion.} Against a shuffle of their own steps, Mathlib's whole-proof area sequences show
+concentrated, directed switches whose order matters over a few steps, partly because the judge reads the whole proof.
+Which areas receive switches is positively rank-correlated across five judges, and Mathlib's switch matrix predicts
+human-written repositories' switches; how areas group is not stable across judges. How many proofs change area depends on the labelling rule, and whether switches come in runs on what the
+judge reads, so a report of such structure should name the judge, rule and context.

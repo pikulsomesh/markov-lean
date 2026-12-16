@@ -2,6 +2,9 @@
 % results/robustness/transition_structure/REPORT.md and summary.json (Mathlib consensus, 7,578 proofs, 80,708 moves);
 % Figure 2 data, results/rebuild/fig_transitions/fig_transitions.json; across judges, results/rebuild/judge_stability/
 % REPORT.md (paired common sets); lag-2 bound, results/robustness/home_nulls (Appendix home-nulls).
+% DRAFT rebuild v2 (Dec 16): terms glossed (Hodge decomposition, potential's zero, relaxation time, endpoint share,
+% betweenness paths, spectral clustering); direction stated as entering and leaving; shuffle-only caveat on order
+% information; persistence bounded by the ten lags measured. Numbers unchanged.
 \section{The structure of area transitions}
 \label{sec:transitions}
 
@@ -19,23 +22,24 @@ measure and integration (28) in 69\% of cases; from functional analysis (46), co
 and series (40), 42\% to 44\% go to real functions (26). The
 \emph{order information}, the mutual information between the areas of consecutive steps minus its value under the
 shuffle control, is 0.32 [0.31, 0.34] bits per move: the current area says more about the next one than the proof's
-own mix of areas does. It is above zero for every corpus and judge we have, from 0.13 [0.09, 0.17] (GLM, AI-written
+own mix of areas does, though only against the shuffle: a labeller that reads one goal already produces most of
+the order a shuffle detects (Section~\ref{sec:switches}). It is above zero for every corpus and judge we have, from 0.13 [0.09, 0.17] (GLM, AI-written
 repositories) to 0.72 [0.69, 0.74] (Haiku, human-written) (Appendix~\ref{app:ts-order}).
 
 % DRAFT
-\paragraph{Switches have a direction.} A process without a preferred direction makes as many moves from $a$ to $b$
-as from $b$ to $a$ on average. The \emph{irreversibility}, the net flow $\sum_{a<b}|N(a\to b)-N(b\to a)|$ as a share of
+\paragraph{Switches have a direction.} The \emph{irreversibility}, the net flow $\sum_{a<b}|N(a\to b)-N(b\to a)|$ as a share of
 all switches, is 0.127 [0.118, 0.138], and 0.094 [0.083, 0.104] after subtracting its value under the shuffle
 control, which also has some net flow by chance. It stays above the shuffle in every corpus and judge (smallest lower
 end 0.018). To summarise the direction by area we fit a \emph{potential} $\phi_a$ to each area so that
 $\phi_b-\phi_a$ approximates $\log N(a\to b)/N(b\to a)$, by weighted least squares over the 83 pairs of areas with at
-least 20 switches; this is the gradient part of a Hodge decomposition of the pairwise flows. The potential explains
+least 20 switches, with the switch-weighted mean of the potentials at 0. This is the gradient part of a Hodge
+decomposition \citep{jiang2011statistical}, which splits pairwise flows into a part explained by one score per area
+and a circular remainder. The potential explains
 74\% [66, 82] of the pairwise asymmetry (Figure~\ref{fig:transitions}B), and its rank correlation with the ratio of
-an area's share of proof ends to its share of proof starts is 0.81. Proofs move toward logic (03, $\phi = 0.21$
-[0.14, 0.28]), order and lattices (06, 0.18), real functions (26, 0.16) and number theory (11, 0.12), and away from
-probability (60, $-0.44$ [$-0.55$, $-0.34$]; proofs end in it 0.42 times as often as they start in it), algebraic
-geometry (14, $-0.34$), category theory (18, $-0.20$), commutative algebra (13, $-0.19$) and measure and integration
-(28, $-0.14$; Appendix~\ref{app:ts-direction}).
+an area's share of proof ends to its share of proof starts is 0.81. Switches enter logic (03, $\phi = 0.21$
+[0.14, 0.28]), order and lattices (06, 0.18), real functions (26, 0.16) and number theory (11, 0.12) more often than
+they leave them, and leave probability (60, $-0.44$ [$-0.55$, $-0.34$]), algebraic geometry (14, $-0.34$), category theory (18, $-0.20$), commutative algebra (13, $-0.19$) and
+measure and integration (28, $-0.14$; Appendix~\ref{app:ts-direction}) more often than they enter them.
 
 % DRAFT
 \paragraph{A proof keeps its mix of areas, not their order.}
@@ -43,27 +47,28 @@ geometry (14, $-0.34$), category theory (18, $-0.20$), commutative algebra (13, 
 Figure~\ref{fig:transitions}C compares the area $k$ labelled steps ahead with the overall mix of areas by
 total-variation distance. A first-order chain fitted to the same moves predicts that the distance falls from 0.824 at
 lag 1 to 0.455 at lag 10; the observed distance falls only to 0.735 [0.722, 0.748], close to the shuffle control
-(0.750). It lies above the shuffle for the first three lags and at or slightly below it from the fourth. Measured as the share of
-steps in the earlier step's area, the shuffle comes within 0.022 of the observed share from lag 2 on
+(0.750). It lies above the shuffle for the first three lags and at or slightly below it from the fourth
 (Appendix~\ref{app:home-nulls}). So a proof does not drift toward the library's mix of areas; it stays among its own
-areas for its whole length, and only the next few steps depend on the order. The slowest decay of the chain, a
-\emph{relaxation time} of 67 [47, 102] labelled steps, comes from a few sticky areas: a run in computer science (68)
-lasts 69 labelled steps on average, in category theory 43 and in nonassociative rings (17) 39, against 3 to 6 in real
+areas for at least the ten labelled steps we measure, and only the next few steps depend on the order. The chain's slowest decay, a \emph{relaxation time}
+$-1/\ln|\lambda_2|$ of 67 [47, 102] labelled steps (with $\lambda_2$ its second-largest eigenvalue modulus, the moves
+over which its memory of the start shrinks by a factor $e$), comes from a few sticky areas: runs in computer science
+(68), category theory and nonassociative rings (17) last 39 to 69 labelled steps on average, against 3 to 6 in real
 functions, sequences and series, and probability (Appendix~\ref{app:ts-mixing}). A first-order chain over areas therefore describes
 these labels poorly.
 
 % DRAFT
-\paragraph{Hubs and bridges.} Three analysis areas account for 43\% of switch endpoints: real functions (16.6\%),
+\paragraph{Hubs and bridges.} Counting each switch at both its ends, so that the shares sum to 100\%, three
+analysis areas account for 43\% of switch endpoints: real functions (16.6\%),
 measure and integration (13.9\%) and general topology (54, 12.4\%). The \emph{betweenness} of an area, the share of
-most-probable switch paths between two other areas that pass through it, singles out a different set
+most-probable switch paths (those that maximise the product of switch-matrix entries) between two other areas,
+over all ordered pairs, that pass through it, singles out a different set
 (Figure~\ref{fig:transitions}D): real functions (0.138), then number theory (0.107) and linear algebra (15, 0.095),
-which carry fewer switches (8.0\% and 4.1\%) but lie on many routes between algebraic and analytic areas
-(Appendix~\ref{app:ts-hubs}).
+which carry fewer switches (8.0\% and 4.1\%; Appendix~\ref{app:ts-hubs}).
 
 % DRAFT
 \paragraph{Groups of areas, under the Claude labels only.}
 \label{sec:groups}
-Spectral clustering of the symmetric switch counts, with the number of groups chosen by \emph{modularity} (the share
+Spectral clustering \citep{vonluxburg2007tutorial} of the symmetric switch counts, with the number of groups chosen by \emph{modularity} (the share
 of switches inside groups minus the share expected from each area's total), splits the core areas into an analysis
 group \{26, 28, 30, 40, 46, 54, 60\} and the rest (modularity 0.264). Under these labels 77.2\% of switches stay inside
 a group, against 41.8\% inside the five sections of the MSC itself, with which the split agrees only in part
@@ -72,16 +77,13 @@ a group, against 41.8\% inside the five sections of the MSC itself, with which t
 proof's phases. The split depends
 on the judge. Against the consensus, Haiku's labels give ARI 0.65 [0.65, 1.00] and Sonnet's 1.00 [0.65, 1.00] on
 Mathlib, but of the 26 comparisons that involve a judge from another family (StepFun, Nemotron or GLM), whose
-Mathlib samples hold only 104 to 127 proofs, 2 have an ARI interval above 0, with median ARI 0.09 on Mathlib, 0.18 on human-written
-and $-0.03$ on AI-written repositories; on the AI-written repositories even the Claude pairs give a median of 0.03
-(Appendix~\ref{app:judge-stability}). We therefore treat the two groups as a description of the Claude labels, not as
+Mathlib samples hold only 104 to 127 proofs, 2 have an ARI interval above 0 (medians $-0.03$ to 0.18 by corpus;
+Appendix~\ref{app:judge-stability}). We therefore treat the two groups as a description of the Claude labels, not as
 a property of Mathlib.
 
 % DRAFT
 \paragraph{What holds across judges.} Which areas receive switches is the most stable result: for every one of the 35
 pairs of label sets compared on shared proofs and steps, across Mathlib and the repositories, the rank correlation of
-the areas' shares of switch arrivals has an interval above 0, from 0.30 [0.01, 0.60] to 0.97. Potentials agree among
+the areas' shares of switch arrivals is positive, with an interval above 0, from 0.30 [0.01, 0.60] to 0.97. Potentials agree among
 the Claude labels on Mathlib (rank correlation 0.90 [0.77, 0.98] between consensus and Haiku, 0.90 [0.78, 0.97]
 with Sonnet, 0.64 [0.50, 0.76] between Haiku and Sonnet); the other judges' Mathlib samples are too small to fit them.
-Where switches go, their direction under the Claude judges and positive order information for every judge are the
-structure we report; the grouping is not.

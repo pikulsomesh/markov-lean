@@ -4,13 +4,14 @@
 % results/reframe/haiku_proof_view (one step per request, 1,826 proofs); results/review3/confound/summary.json
 % (consensus raw and matched ratios); results/error_persistence and shift_joint (no-order ranges);
 % results/reframe/paired_stats and tree_null_ratio (goal tree). The tables of v13 are in Appendix main-figures.
+% DRAFT rebuild v2 (Dec 16): Haiku's whole-proof 0.855 named apart from the latent-class 0.855; tree heading scoped.
 \section{What the labeller reads}
 \label{sec:switches}
 
 % DRAFT
 Is the order of Section~\ref{sec:transitions} a property of the proofs or of how the labels were made? A judge that
 reads the whole proof labels all goals in one answer, each next to its neighbours; a judge that reads one goal cannot.
-We compare the two on the same proofs, so that a difference cannot come from the proofs.
+We compare the two on the same proofs.
 
 % DRAFT
 \paragraph{A shuffle overstates order.} The consensus labels switch at 0.71 of the rate of a shuffle of each proof's
@@ -23,47 +24,45 @@ and~\ref{app:shift-joint}). So the consensus labels keep order beyond label erro
 under every one.
 
 % DRAFT
-\paragraph{The reading context.} On the same 2{,}114 Mathlib proofs, Haiku's $\rho_{\mathrm{wp}}$ is 0.855 [0.826,
-0.880] when it reads the \cWhole, 0.989 [0.950, 1.027] in \cStmt{} and 1.019 [0.978, 1.063] in \cGoal{}
+\paragraph{The reading context.} On the same 2{,}114 Mathlib proofs, Haiku's whole-proof $\rho_{\mathrm{wp}}$ is 0.855
+[0.826, 0.880] when it reads the \cWhole{} (a different proof set and labelling from the latent-class 0.855 of
+Section~\ref{sec:reliability}), 0.989 [0.950, 1.027] in \cStmt{} and 1.019 [0.978, 1.063] in \cGoal{}
 (Figure~\ref{fig:reliability}B); the paired ratios of \cWhole{} over the two one-goal contexts are 0.864 [0.825,
 0.908] and 0.838 [0.798, 0.882]. On 2{,}000 of these proofs, two neighbouring goals (\cNbr, 0.941 [0.913, 0.972])
 close about half of the gap and cited lemma names (\cLem, 1.000 [0.962, 1.040]) none. The other judges move the same
 way: Sonnet's paired ratio of \cWhole{} over \cGoal{} is 0.876 [0.791, 0.970] on 445 proofs and the StepFun judge's
-0.853 [0.792, 0.919] on 982 (Appendix~\ref{app:claude-one-goal}; the full table is in
-Appendix~\ref{app:main-figures}). The ratio falls for different reasons. Haiku's whole-proof labels switch more than
-its \cStmt{} labels at both distances, and more at distant pairs (+6.3 [4.8, 7.9] points adjacent, +9.9 [8.3, 11.6]
-distant), while the StepFun judge's whole-proof labels switch less, most at adjacent pairs
-(Appendix~\ref{app:adjacent-far}). Noise added to whole-proof labels until they switch as often as one-goal labels
-explains none of Haiku's gap and 45\% to 72\% of the StepFun judge's (Appendix~\ref{app:haiku-noise}). The context
-also moves prevalence, in a direction that differs by judge: Haiku's and Sonnet's labels switch in 13 to 19 points
-fewer proofs when they read one goal, the StepFun judge's in 17 to 21 points more.
+0.853 [0.792, 0.919] on 982 (Appendix~\ref{app:claude-one-goal}). The ratio falls for different reasons: Haiku's whole-proof labels switch more
+than its \cStmt{} labels, more at distant pairs (+6.3 [4.8, 7.9] points adjacent, +9.9 [8.3, 11.6] distant), while
+the StepFun judge's switch less, most at adjacent pairs (Appendix~\ref{app:adjacent-far}); noise added to whole-proof
+labels until they switch as often as one-goal labels explains none of Haiku's gap and 45\% to 72\% of the StepFun
+judge's (Appendix~\ref{app:haiku-noise}). Reading one goal also moves prevalence: Haiku's and Sonnet's labels switch
+in 13 to 19 points fewer proofs, the StepFun judge's in 17 to 21 points more.
 
 % DRAFT
-\paragraph{Two readings.} The contrast has two readings, and both may hold. On the first, the context tells the judge
-something true: a goal that introduces a variable or splits a conjunction has no area of its own, and the goals
-around it show which argument it serves. On the second, the labels depend on each other because the judge writes them
-in one answer. Plain copying of the label just written is not the mechanism: shown the steps in a random order, no
-judge carries an area along its reading order (Appendix~\ref{app:reading-order}). Asking Haiku for one step's label
-per request with the whole proof in view separates the two. On 1{,}826 proofs this gives $\rho_{\mathrm{wp}} = 0.907$
-[0.869, 0.951], between its whole-proof labels (paired ratio 1.059 [1.002, 1.123]) and its \cGoal{} labels (0.888
-[0.838, 0.942]), so both readings contribute (Appendix~\ref{app:haiku-proof-view}).
+% DRAFT rebuild v2: compressed for length.
+\paragraph{Two readings.} On one reading, the context tells the judge something true: a goal that introduces a
+variable or splits a conjunction has no area of its own, and its neighbours show which argument it serves. On the
+other, the labels depend on each other because the judge writes them in one answer, though not by plain copying:
+shown the steps in a random order, no judge carries an area along its reading order
+(Appendix~\ref{app:reading-order}). Asking Haiku for one step's label per request with the whole proof in view
+separates the two. On 1{,}826 proofs this gives $\rho_{\mathrm{wp}} = 0.907$ [0.869, 0.951], between its whole-proof
+labels (paired ratio 1.059 [1.002, 1.123]) and its \cGoal{} labels (0.888 [0.838, 0.942]), so both readings
+contribute (Appendix~\ref{app:haiku-proof-view}).
 
-% DRAFT
-\paragraph{Runs lie along the goal tree.}
+% DRAFT rebuild v2: heading names depth and similarity; sibling and non-tree rates moved to the appendix for length.
+\paragraph{Tree edges switch less, mostly through depth and similarity.}
 \label{sec:tree}
-Under the consensus, tree edges switch area at half the rate of trace neighbours that are not tree edges (0.087
-against 0.171 per pair). Against pairs 3 to 10 tree edges apart in the same proof and similarity cell, the consensus
+Against pairs 3 to 10 tree edges apart in the same proof and similarity cell, the consensus
 tree-edge ratio is 0.680 [0.652, 0.709], and 0.745 classifier-adjusted; against a permutation of labels within tree
 depth and similarity bin it is 0.911 [0.893, 0.930], so most of the gap to distant pairs is what depth and similarity
-give (Appendices~\ref{app:tree-null-ratio} and~\ref{app:goal_tree}). Siblings, two goals produced by one step, sit at
-the classifier's own level (1.003). These runs need the whole proof: on 2{,}000 proofs, Haiku's classifier-adjusted
+give (Appendices~\ref{app:tree-null-ratio} and~\ref{app:goal_tree}). These runs need the whole proof: on 2{,}000 proofs, Haiku's classifier-adjusted
 tree-edge ratio is 0.728 [0.660, 0.803] for its \cWhole{} labels (26{,}151 edges; Figure~\ref{fig:reliability}B),
-0.75 to 0.78 times its value in each one-goal context, with every paired interval below 1 (over \cGoal{} 0.747
-[0.650, 0.854], over \cNbr{} 0.784 [0.688, 0.896]; Appendix~\ref{app:paired-stats}). This tree-edge ratio is a different quantity
-from the whole-proof $\rho_{\mathrm{wp}}$ of 0.855 and is not comparable with it.
+0.75 to 0.78 times its value in each one-goal context, with every paired interval below 1
+(Appendix~\ref{app:paired-stats}). This tree-edge ratio is a different quantity
+from Haiku's whole-proof $\rho_{\mathrm{wp}}$ and is not comparable with it.
 
 % DRAFT
 \paragraph{What this means for the structure.} The order information and direction of Section~\ref{sec:transitions}
-come from whole-proof labels, the only labels we have for every Mathlib proof. Measured against the shuffle control, they
-cannot come from a proof's mix of areas alone, but could come in part from how a whole-proof judge writes neighbouring
-labels. Where switches go rests on counts, not order, and is the least exposed to this.
+come from whole-proof labels, the only labels we have for every Mathlib proof. Against the shuffle control they cannot
+come from a proof's mix of areas alone, but could come in part from how a whole-proof judge writes neighbouring labels;
+where switches go rests on counts, not order, and is the least exposed.

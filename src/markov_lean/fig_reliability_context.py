@@ -274,9 +274,12 @@ def panel_c(ppi: Path = PPI, blind: Path = BLIND) -> dict:
 # --------------------------------------------------------------------------- drawing
 
 
-def _point(ax, x, y, ci, color, marker="o", mfc=None, ms=4.5, lw=1.2):
+def _point(ax, x, y, ci, color, marker="o", mfc=None, ms=4.5, lw=1.2, cap=2.2):
+    """A point with its interval drawn as a line with end caps, so the interval shows even where the marker is wider
+    than it."""
     if ci is not None:
         ax.plot(ci, [y, y], color=color, lw=lw, solid_capstyle="butt", zorder=2)
+        ax.plot(ci, [y, y], ls="", marker="|", color=color, ms=2 * cap + 1, mew=lw, zorder=2)
     ax.plot([x], [y], marker, color=color, mfc=mfc or color, ms=ms, zorder=3, ls="")
 
 
@@ -289,15 +292,22 @@ def draw(A: dict, B: list[dict], C: dict):
         fig = plt.figure(figsize=(style.TEXT_WIDTH, 2.6), layout="constrained")
         gs = fig.add_gridspec(1, 3, width_ratios=[1.05, 1.0, 0.9])
         axA = fig.add_subplot(gs[0])
-        axB = fig.add_subplot(gs[1])
+        gb = gs[1].subgridspec(2, 1, height_ratios=[2.5, 1.0])
+        axB1 = fig.add_subplot(gb[0])
+        axB2 = fig.add_subplot(gb[1])
         gc = gs[2].subgridspec(2, 1, height_ratios=[1.0, 1.0])
         axC1 = fig.add_subplot(gc[0])
         axC2 = fig.add_subplot(gc[1])
 
-        # A: prevalence by labelling rule on one proof set
+        # A: prevalence by labelling rule on one proof set; the latent-class row gets extra room for its note
         ax = axA
         rows = A["rows"]
-        ys = list(range(len(rows)))[::-1]
+        gap = {"ds": 0.55}
+        ys, yv = [], 0.0
+        for r in rows[::-1]:
+            ys.append(yv)
+            yv += 1.0 + gap.get(r["rule"], 0.0)
+        ys = ys[::-1]
         col = {"consensus": red, "ds": blue, "haiku": dark, "sonnet": dark}
         mk = {"consensus": "o", "ds": "s", "haiku": "^", "sonnet": "v"}
         for y, r in zip(ys, rows):
@@ -308,45 +318,51 @@ def draw(A: dict, B: list[dict], C: dict):
             _point(ax, v, y, [100 * x for x in r["ci"]], col[r["rule"]], mk[r["rule"]])
             hi = 100 * max(r["ci"][1], r.get("range", r["ci"])[1])
             ax.text(hi + 1.0, y, f"{v:.1f}", ha="left", va="center", fontsize=7.5, color=col[r["rule"]])
-        yd = ys[[r["rule"] for r in rows].index("ds")]
+        rd = [r for r in rows if r["rule"] == "ds"][0]
+        yd = ys[rows.index(rd)]
         of = A["other_family"]
-        ax.text(0.02, yd - 0.3, f"3 other-family judges added:\n{100 * of['share_of_picks_changed']:.1f}% of "
-                f"picks on disagreement\nsteps change", transform=ax.get_yaxis_transform(), fontsize=small,
-                color=dark, va="top", ha="left", linespacing=1.1)
+        ax.text(100 * rd["value"], yd - 0.32, f"3 other-family raters added: {100 * of['share_of_picks_changed']:.1f}%"
+                f"\nof picks on disagreement steps change", fontsize=small, color=blue, va="top", ha="right",
+                linespacing=1.1)
         ax.set_yticks(ys, [r["label"] for r in rows])
-        ax.set_ylim(-0.75, len(rows) - 0.35)
+        ax.set_ylim(-0.6, ys[0] + 0.6)
         ax.set_xlim(20, 70)
         ax.set_xticks([20, 30, 40, 50, 60, 70])
         ax.set_xlabel("Proofs that change area (%)")
         ax.set_title(f"{A['n']:,} Mathlib proofs", fontsize=8, loc="left")
         ax.tick_params(axis="y", length=0, labelsize=7.5)
 
-        # B: rho_wp by reading context, then the tree-edge ratio set apart
-        ax = axB
+        # B top: Haiku's rho_wp by reading context; B bottom, its own axis: the tree-edge ratio, another quantity
         rho = [r for r in B if r["quantity"] == "rho_wp"]
         tree = [r for r in B if r["quantity"] != "rho_wp"]
-        ys_r = [len(rho) - 1 - k + 1.4 for k in range(len(rho))]
-        ys_t = [0.0]
+        ax = axB1
+        ys_r = list(range(len(rho)))[::-1]
         for y, r in zip(ys_r, rho):
             _, m, c, filled = style.READING_CONTEXTS[r["key"]]
             _point(ax, r["value"], y, r["ci"], c, m, mfc=c if filled else "white")
-            ax.text(r["ci"][1] + 0.008, y, f"{r['value']:.3f}", ha="left", va="center", fontsize=7, color=c)
-        for y, r in zip(ys_t, tree):
-            _, m, c, filled = style.READING_CONTEXTS["A"]
-            _point(ax, r["value"], y, r["ci"], c, "D", mfc="white")
-            ax.text(r["ci"][1] + 0.008, y, f"{r['value']:.3f}", ha="left", va="center", fontsize=7, color=c)
-        ax.axhline(0.7, color=style.COLORS["gray_light"], lw=0.6)
+            ax.text(r["ci"][1] + 0.01, y, f"{r['value']:.3f}", ha="left", va="center", fontsize=7, color=c)
         ax.axvline(1, **style.REFERENCE_LINE)
-        ax.set_yticks(ys_r + ys_t, [r["label"] for r in rho] + ["Tree edges,\nwhole proof"])
-        ax.text(0.0, ys_r[0] + 0.55, rf"Haiku $\rho_{{\mathrm{{wp}}}}$, {rho[0]['n']:,} proofs", fontsize=small,
-                color=dark, transform=ax.get_yaxis_transform(), va="center")
-        ax.text(0.0, ys_t[0] + 0.42, f"Classifier-adjusted, {tree[0]['n']:,} proofs",
-                fontsize=small, color=dark, transform=ax.get_yaxis_transform(), va="center")
-        ax.set_ylim(-0.5, ys_r[0] + 0.8)
+        ax.set_yticks(ys_r, [r["label"] for r in rho])
+        ax.set_ylim(-0.6, len(rho) - 0.4)
         ax.set_xlim(0.6, 1.15)
         ax.set_xticks([0.6, 0.7, 0.8, 0.9, 1.0, 1.1])
-        ax.set_xlabel("Ratio (1 = no order)")
+        ax.set_xlabel(r"Haiku's $\rho_{\mathrm{wp}}$ (1 = no order)", fontsize=8, labelpad=1)
+        ax.set_title(f"same {rho[0]['n']:,} proofs", fontsize=small, loc="left", color=dark)
         ax.tick_params(axis="y", length=0, labelsize=7.5)
+        ax.tick_params(axis="x", labelsize=7)
+        ax = axB2
+        for r in tree:
+            _, m, c, filled = style.READING_CONTEXTS["A"]
+            _point(ax, r["value"], 0, r["ci"], c, "D", mfc="white")
+            ax.text(r["ci"][1] + 0.01, 0, f"{r['value']:.3f}", ha="left", va="center", fontsize=7, color=c)
+        ax.axvline(1, **style.REFERENCE_LINE)
+        ax.set_yticks([0], [f"whole proof,\n{tree[0]['n']:,} proofs"])
+        ax.set_ylim(-0.6, 0.6)
+        ax.set_xlim(0.6, 1.15)
+        ax.set_xticks([0.6, 0.7, 0.8, 0.9, 1.0, 1.1])
+        ax.set_xlabel("Classifier-adjusted tree-edge ratio", fontsize=8, labelpad=1)
+        ax.tick_params(axis="y", length=0, labelsize=7)
+        ax.tick_params(axis="x", labelsize=7)
 
         # C: expert against judges; top: adjacent switch rate, bottom: agreement with the consensus area
         ax = axC1
@@ -359,11 +375,11 @@ def draw(A: dict, B: list[dict], C: dict):
                 va="center", ha="left")
         for y, r in zip(ys, exp):
             _point(ax, r["value"], y, r["ci"], blue, "s", mfc=blue if r["key"] == "expert_blind" else "white", ms=4)
-            ax.text(r["ci"][1] + 0.004, y, f"{r['value']:.3f} (n={r['n']})", fontsize=small, color=blue,
+            ax.text(r["ci"][1] + 0.006, y, f"{r['value']:.3f} (n={r['n']})", fontsize=small, color=blue,
                     va="center", ha="left")
         ax.set_yticks(ys, [r["short"] for r in exp])
         ax.set_ylim(-0.6, len(exp) - 0.1)
-        ax.set_xlim(0, 0.2)
+        ax.set_xlim(0, 0.22)
         ax.set_xticks([0, 0.05, 0.10, 0.15, 0.20], ["0", "", "0.1", "", "0.2"])
         ax.set_xlabel("Adjacent switch rate", fontsize=8, labelpad=1)
         ax.tick_params(axis="both", labelsize=7)
@@ -373,8 +389,8 @@ def draw(A: dict, B: list[dict], C: dict):
         ag = [r for r in C["agreement"] if r["key"] != "confirm"]
         ys = list(range(len(ag)))[::-1]
         for y, r in zip(ys, ag):
-            _point(ax, r["value"], y, r["ci"], blue, "s", ms=4)
-            ax.text(r["ci"][1] + 0.02, y, f"{100 * r['value']:.0f}% (n={r['n']})", fontsize=small, color=blue,
+            _point(ax, r["value"], y, r["ci"], blue, "s", ms=3.5)
+            ax.text(r["ci"][1] + 0.03, y, f"{100 * r['value']:.0f}% (n={r['n']})", fontsize=small, color=blue,
                     va="center", ha="left")
         ax.set_yticks(ys, [r["short"] for r in ag])
         ax.set_ylim(-0.6, len(ag) - 0.4)
@@ -385,7 +401,7 @@ def draw(A: dict, B: list[dict], C: dict):
         ax.tick_params(axis="y", length=0)
         ax.spines["right"].set_visible(False)
 
-        style.panel_labels([axA, axB, axC1], xs=[-0.36, -0.5, -0.34], y=1.03)
+        style.panel_labels([axA, axB1, axC1], xs=[-0.36, -0.62, -0.34], y=1.03)
     return fig
 
 

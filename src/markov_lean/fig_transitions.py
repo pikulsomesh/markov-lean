@@ -51,6 +51,16 @@ N_BOOT, N_BOOT_CLUSTER, N_SHUFFLE, SEED = 1000, 200, 10, 0
 TOL = 1e-9
 LABEL_PT = 6.5          # tick labels of the 22 areas (the densest text in the figure)
 N_TOP_SHARE, N_TOP_BETWEEN = 4, 3    # panel D labels: top areas by switch share and by betweenness
+MIN_LABEL_SHARE = 3.5   # panel D also labels every area with at least this share of switch endpoints (%)
+PRINT_SHARE = 0.30      # panel A prints the share in cells of at least this value
+# areas the main text names by potential (Section 4); panel B sets their names in bold
+NAMED_AREAS = ("03", "06", "26", "11", "60", "14", "18", "13", "28")
+# group names: the grouping is spectral clustering of the Claude consensus labels, which judges of other families
+# do not reproduce, so the figure names it as the Claude labels' grouping rather than as a property of Mathlib
+GROUP_HEADER = "Claude-label groups:"
+GROUP_NAMES = {"Analysis side": "analysis", "Algebra side": "other areas"}
+# panel D label offsets in points (default (3, 2)), set by eye so that no two labels overlap
+D_OFFSETS = {"13": (-10, 1), "06": (-10, -7), "03": (4, 0), "12": (4, -4), "05": (-10, 0), "46": (4, -7)}
 
 
 class ReproductionError(RuntimeError):
@@ -118,9 +128,11 @@ def switch_matrix(N: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return ts.row_norm(off), off.sum(1)
 
 
-def label_set(table: pd.DataFrame, n_share: int = N_TOP_SHARE, n_between: int = N_TOP_BETWEEN) -> list:
+def label_set(table: pd.DataFrame, n_share: int = N_TOP_SHARE, n_between: int = N_TOP_BETWEEN,
+              min_share: float = MIN_LABEL_SHARE) -> list:
     top = list(table.nlargest(n_share, "switch_share")["area"])
     top += [a for a in table.nlargest(n_between, "betweenness")["area"] if a not in top]
+    top += [a for a in table.loc[100 * table["switch_share"] >= min_share, "area"] if a not in top]
     return top
 
 
@@ -162,6 +174,8 @@ def _ax(fig, l, b, w, h):
 
 
 def draw(d: dict, pdf_stem: str | Path, png: str | Path | None = None, colour_checks: str | Path | None = None):
+    import matplotlib
+    import matplotlib.patches
     import matplotlib.pyplot as plt
     from matplotlib.colors import LogNorm
 
@@ -182,8 +196,15 @@ def draw(d: dict, pdf_stem: str | Path, png: str | Path | None = None, colour_ch
         M = np.ma.masked_array(Q, mask=np.eye(K, dtype=bool))
         cmap = style.seq_cmap()
         cmap = cmap.with_extremes(bad="white", under=cmap(0.0))
-        im = axA.imshow(np.ma.masked_where(np.eye(K, dtype=bool), np.maximum(M.filled(1), 1e-4)), cmap=cmap,
-                        norm=LogNorm(vmin=1e-3, vmax=1), aspect="equal", interpolation="nearest")
+        im = axA.imshow(np.ma.masked_where(np.eye(K, dtype=bool) | (Q <= 0), np.maximum(M.filled(1), 1e-4)),
+                        cmap=cmap, norm=LogNorm(vmin=1e-3, vmax=1), aspect="equal", interpolation="nearest")
+        # cells with no switch at all: a flat grey under the colour map (the colour map's own low end is lighter)
+        none = np.where((Q <= 0) & ~np.eye(K, dtype=bool), 1.0, np.nan)
+        axA.imshow(none, cmap=matplotlib.colors.ListedColormap([style.COLORS["gray_light"]]), vmin=0, vmax=1,
+                   aspect="equal", interpolation="nearest", zorder=0)
+        for i, j in zip(*np.nonzero(Q >= PRINT_SHARE)):
+            axA.text(j, i, f"{100 * Q[i, j]:.0f}", ha="center", va="center", fontsize=4.6, color="white",
+                     zorder=4)
         axA.set_yticks(range(K), lab, fontsize=LABEL_PT)
         axA.set_xticks(range(K), d["areas"], rotation=90, fontsize=LABEL_PT)
         axA.tick_params(length=1.5, pad=1)
@@ -192,7 +213,9 @@ def draw(d: dict, pdf_stem: str | Path, png: str | Path | None = None, colour_ch
         for e in np.asarray(d["A"]["cluster_boundaries_after_row"]) + 0.5:
             axA.axhline(e, color="black", lw=1.0)
             axA.axvline(e, color="black", lw=1.0)
-        for g, name in enumerate(d["cluster_names"]):
+        gnames = [GROUP_NAMES.get(n, n) for n in d["cluster_names"]]
+        axA.text(-0.9, -0.9, GROUP_HEADER, ha="right", va="bottom", fontsize=7, color=style.COLORS["gray_dark"])
+        for g, name in enumerate(gnames):
             idx = np.flatnonzero(cl == g)
             axA.text(idx.mean(), -0.9, name, ha="center", va="bottom", fontsize=7.5, color=roles[g][0],
                      fontweight="bold")
@@ -211,13 +234,21 @@ def draw(d: dict, pdf_stem: str | Path, png: str | Path | None = None, colour_ch
         cb = fig.colorbar(im, cax=cax, extend="min")
         cb.set_ticks([1e-3, 1e-2, 1e-1, 1], labels=["0.1%", "1%", "10%", "100%"], fontsize=LABEL_PT)
         cb.ax.minorticks_off()
-        cb.set_label("Share of the row's switches", fontsize=7, labelpad=2)
+        # Label above the bar, so that it is not read as the y label of panel B.
+        fig.text((a_l + cell * K + 0.44) / W, (a_b + cell * K - 0.3) / H, "Share of\nrow's\nswitches",
+                 fontsize=LABEL_PT, va="bottom", ha="left", linespacing=1.0)
         cb.outline.set_linewidth(0.5)
+        gx = a_l + cell * K + 0.44
+        fig.patches.append(matplotlib.patches.Rectangle((gx / W, (a_b + 0.06) / H), 0.07 / W, 0.07 / H,
+                                                        transform=fig.transFigure, facecolor=style.COLORS["gray_light"],
+                                                        edgecolor="none"))
+        fig.text((gx + 0.1) / W, (a_b + 0.095) / H, "none\nobserved", fontsize=LABEL_PT, va="center", ha="left",
+                 linespacing=1.0)
         # ---------------------------------------------------------------- B: potentials
         axB = _ax(fig, 5.62, a_b, W - 5.62 - 0.15, cell * K)
         phi, lo, hi = (np.asarray(d["B"][k], float) for k in ("phi", "phi_lo", "phi_hi"))
         y = np.arange(K)
-        for g, name in enumerate(d["cluster_names"]):
+        for g, name in enumerate(gnames):
             col, mk = roles[g]
             sel = cl == g
             axB.errorbar(phi[sel], y[sel], xerr=[phi[sel] - lo[sel], hi[sel] - phi[sel]], fmt=mk, color=col,
@@ -225,9 +256,12 @@ def draw(d: dict, pdf_stem: str | Path, png: str | Path | None = None, colour_ch
         axB.axvline(0, **style.REFERENCE_LINE)
         axB.set_ylim(K - 0.5, -0.5)
         axB.set_yticks(y, lab, fontsize=LABEL_PT)
+        for t, a in zip(axB.get_yticklabels(), d["areas"]):
+            if a in NAMED_AREAS:
+                t.set_fontweight("bold")
         axB.tick_params(axis="y", length=1.5, pad=1)
         axB.tick_params(axis="x", labelsize=7)
-        axB.set_xlabel("Potential (log-odds units)", fontsize=8, labelpad=2)
+        axB.set_xlabel("Potential (ln odds; weighted mean 0)", fontsize=8, labelpad=2)
         for e in np.asarray(d["A"]["cluster_boundaries_after_row"]) + 0.5:
             axB.axhline(e, color=style.COLORS["gray_light"], lw=0.6)
         r2, (r2lo, r2hi) = d["B"]["share_of_asymmetry_explained"], d["B"]["share_of_asymmetry_explained_ci"]
@@ -252,13 +286,15 @@ def draw(d: dict, pdf_stem: str | Path, png: str | Path | None = None, colour_ch
         D = d["D"]
         axD = _ax(fig, 4.15, 0.42, W - 4.15 - 0.21, 1.32)
         x, yb = np.asarray(D["switch_share_percent"], float), np.asarray(D["betweenness"], float)
-        for g, name in enumerate(d["cluster_names"]):
+        for g, name in enumerate(gnames):
             col, mk = roles[g]
             sel = cl == g
-            axD.scatter(x[sel], yb[sel], marker=mk, color=col, s=16, lw=0, label=name, zorder=3)
+            axD.scatter(x[sel], yb[sel], marker=mk, color=col, s=16, lw=0,
+                        label=f"{name[0].upper()}{name[1:]} (Claude-label group)" if g == 0 else name[0].upper() + name[1:],
+                        zorder=3)
         for a in D["labelled"]:
             i = d["areas"].index(a)
-            axD.annotate(a, (x[i], yb[i]), fontsize=7, xytext=(3, 2), textcoords="offset points")
+            axD.annotate(a, (x[i], yb[i]), fontsize=7, xytext=D_OFFSETS.get(a, (3, 2)), textcoords="offset points")
         axD.set_xlim(0, None)
         axD.set_ylim(-0.006, None)
         axD.tick_params(labelsize=7)

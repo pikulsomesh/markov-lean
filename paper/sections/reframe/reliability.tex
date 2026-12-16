@@ -8,18 +8,20 @@
   \includegraphics[width=\textwidth]{figures/fig_transitions.pdf}
   % DRAFT rebuild v1: src/markov_lean/fig_transitions.py, checked against results/robustness/transition_structure
   % (reproduction_check in results/rebuild/fig_transitions/fig_transitions.json).
+  % DRAFT rebuild v2: zero cells, potential's zero, grouping, named areas and betweenness paths stated.
   \caption{Under the consensus labels, Mathlib's area switches have a preferred direction, a short memory of order,
   and a few analysis areas at their centre. Mathlib, consensus labels, 7{,}578 proofs of 8 or more tactics, 22 core
   areas (each at least 0.5\% of labelled steps). (A) Where switches go: each row gives the share of that area's
-  switches that go to each column (log scale; staying in the area is left out), and the column on the right counts
-  them. Rows and columns are ordered by group and then by potential; the lines separate the two groups that spectral
-  clustering finds under these labels, a grouping that judges of other families do not reproduce (Section~\ref{sec:groups}).
-  (B) Potential of each area with its 95\% interval: proofs switch from lower to higher potential more often than
-  back. (C) Total-variation distance between the area $k$ labelled steps ahead and the overall mix of areas,
+  switches that go to each column (log scale, cells of 30\% or more printed; grey: none observed; staying in the area
+  is left out), and the column on the right counts them. Rows and columns are ordered by group and then by
+  potential; the lines separate the two groups that spectral clustering \citep{vonluxburg2007tutorial} finds under
+  the Claude labels, a grouping that judges of other families do not reproduce (Section~\ref{sec:groups}). (B)
+  Potential of each area with its 95\% interval, in natural-log odds with the switch-weighted mean of the areas at 0:
+  proofs switch from lower to higher potential more often than back; bold, the areas Section~\ref{sec:transitions}
+  names. (C) Total-variation distance between the area $k$ labelled steps ahead and the overall mix of areas,
   averaged over steps (0: the current area says nothing about step $k$ ahead): observed with 95\% band, predicted by
   a first-order chain fitted to the same moves, and with each proof's steps shuffled. (D) Share of switch endpoints
-  at each area against its betweenness, the share of most-probable switch paths between two other areas that pass
-  through it. Intervals: 1{,}000 bootstrap resamples of proofs.}
+  (each switch counted at both ends) at each area against its betweenness (Section~\ref{sec:transitions}). Intervals: 1{,}000 bootstrap resamples of proofs.}
   \label{fig:transitions}
 \end{figure*}
 
@@ -36,17 +38,19 @@ between labelling rules, a model that resolves the judges' disagreements, an exp
   \includegraphics[width=\textwidth]{figures/fig_reliability_context.pdf}
   % DRAFT rebuild v1: every plotted value and its source field is in results/rebuild/fig_reliability_context/
   % fig_reliability_context.json.
+  % DRAFT rebuild v2: panel B splits the three rho_wp values from the tree-edge ratio; interval kinds named.
   \caption{How many proofs change area depends on the labelling rule, and whether the changes come in runs depends on
   what the judge reads. (A) Share of the 7{,}781 Mathlib proofs with two or more consensus-labelled steps that
   change area at least once, under four labelling rules on the same proofs. Latent-class model: line, 95\% interval
   with the fitted model held fixed; light bar, range over refits from near-equal optima (a range over fits, not a
-  confidence interval). (B) Haiku's $\rho_{\mathrm{wp}}$ (Equation~\ref{eq:within-proof}) on the same 2{,}114 proofs
-  when it reads the \cWhole, the \cStmt{} or the \cGoal, and the classifier-adjusted ratio on goal-tree edges of its
-  \cWhole{} labels (2{,}000 proofs); 1 (dashed) is no order, below 1 means runs. (C) Top: adjacent switch rate of the
-  consensus labels (dotted) and the rate corrected with an expert's labels, first pass (goal, tactic and statement
-  shown; 75 pairs) and blind pass (goal alone; 100 pairs), exact 95\% intervals. Bottom: share of the expert's blind
-  labels that equal the consensus where the judges stay in one area and at a judge switch (Wilson 95\% intervals).
-  Lines in A and B: 95\% percentile bootstrap intervals over proofs.}
+  confidence interval). (B) Top: Haiku's $\rho_{\mathrm{wp}}$ (Equation~\ref{eq:within-proof}) on the same 2{,}114
+  proofs when it reads the \cWhole, the \cStmt{} or the \cGoal; 1 (dashed) is no order, below 1 means runs. Bottom,
+  a different quantity: the classifier-adjusted ratio on goal-tree edges of its \cWhole{} labels (2{,}000 proofs).
+  (C) Top: adjacent switch rate of the consensus labels (dotted) and the rate corrected with an expert's labels,
+  first pass (goal, tactic and statement shown; 75 pairs) and blind pass (goal alone; 100 pairs), exact
+  (Clopper--Pearson) 95\% intervals. Bottom: share of the expert's blind labels that equal the consensus where the
+  judges stay in one area and at a judge switch, with Wilson score 95\% intervals \citep{wilson1927probable}, which
+  stay inside 0 to 1 for small counts. Lines in A and B: 95\% percentile bootstrap intervals over proofs.}
   \label{fig:reliability}
 \end{figure*}
 
@@ -59,23 +63,21 @@ where switches are (Appendix~\ref{app:two-judge-model}). None of these counts is
 % DRAFT
 \paragraph{A model of both judges.} To keep every step we fit the latent-class model of \citet{dawid1979maximum}, in
 the restricted form of \citet{hovy2013mace}, by expectation maximisation on all steps either judge labelled. It
-assumes that each step has one unobserved true area; that each judge names it with a probability that depends on the
-judge and the area, and otherwise draws from a fallback distribution of its own; and that errors are independent
-across steps given the true areas. Under these assumptions Haiku is right on 84.0\% of steps and Sonnet on 87.8\%,
+assumes one unobserved true area per step, a probability of naming it that depends on the judge and the area (and
+otherwise a fallback distribution per judge), and errors independent across steps given the true areas. Under these assumptions Haiku is right on 84.0\% of steps and Sonnet on 87.8\%,
 and the model gives Sonnet's code on 56.8\% of disagreement steps. Keeping the agreed codes, it adds a switch to 1{,}603
 consensus proofs and removes none, and finds a switch in 56.5\% of the 7{,}781 proofs, [55.4, 57.6] with the fit
-held fixed. With two judges the model is weakly identified: optima within
-13.1 log-likelihood units of each other send 56.8\% and 59.8\% of disagreements to Sonnet, and refits from the six best
-optima range from 54.9\% to 61.3\%. Adding three judges from other model families as raters changes 5.1\% of the
+held fixed. With two judges the model is weakly identified: refits from the six best optima
+range from 54.9\% to 61.3\% (Appendix~\ref{app:two-judge-model}). Adding three judges from other model families as raters changes 5.1\% of the
 picks. The model does not supply ground truth. A third judge, on 1{,}248 judgements of disagreement steps in 90
 proofs, gives the model's pick in 36.1\% [28.0, 44.0] of them and neither Claude code in 29.9\% [22.3, 37.9], against
-78.4\% agreement with the consensus on steps where the Claude judges agree. Single picks at disagreement steps stay
-uncertain; quantities pooled over many steps move much less.
+78.4\% agreement with the consensus on steps where the Claude judges agree.
 
+% DRAFT rebuild v2: the latent-class 0.855 named apart from Haiku's whole-proof 0.855.
 % DRAFT
 \paragraph{Order is less sensitive than prevalence.} Every rule that keeps all steps puts Mathlib's
-$\rho_{\mathrm{wp}}$ between 0.845 and 0.869, with the model at 0.855 [0.842, 0.870] and the consensus at 0.895
-[0.873, 0.917] on the same similarity cells (Appendix~\ref{app:two-judge-model}; the main consensus analysis gives
+$\rho_{\mathrm{wp}}$ on all \resNumProofs{} proofs between 0.845 and 0.869, with the latent-class ratio at 0.855 [0.842,
+0.870] and the consensus at 0.895 [0.873, 0.917] on the same similarity cells (Appendix~\ref{app:two-judge-model}; the main consensus analysis gives
 \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi]). Prevalence nearly doubles across the same rules.
 
 % DRAFT
