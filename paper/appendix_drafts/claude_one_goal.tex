@@ -53,7 +53,9 @@ They do enter the shares of proofs that change area, which Appendix~\ref{app:pop
   \caption{The Claude runs one goal at a time and in \cNbr{} and \cLem. Trace: the within-proof matched ratio
   $\rho_{\mathrm{wp}}$ (adjacent steps against far steps of the same proof with equally similar goals) of each label
   set on the proofs shown, and the paired ratio of the whole-proof value to the
-  other context's (below 1: fewer switches in whole-proof labels). Tree edges: the matched ratio of goal-tree edges
+  other context's (below 1: in whole-proof labels adjacent pairs switch less often relative to far pairs; for Haiku
+  and Sonnet whole-proof labels switch more often at both distances, most at far pairs, and for the StepFun judge
+  less often at both, most at adjacent pairs, Appendix~\ref{app:adjacent-far}). Tree edges: the matched ratio of goal-tree edges
   (a step and a step that works on a goal it produced) against pairs 3 to 10 tree edges apart, divided by the
   ratio of a classifier that reads one goal on the same pairs (classifier-adjusted). 95\% bootstrap intervals over proofs
   (tree edges: 500 resamples).}
@@ -93,9 +95,14 @@ $\kappa = 0.706$). Of the 2{,}114 proofs, 58.3\% change area in Haiku's whole-pr
 of Sonnet's 445, 57.1\%, 44.3\% and 40.2\%. On the 2{,}000 proofs, \cNbr{} gives 59.5\% and \cLem{} 42.4\%, against 59.8\% whole.
 \cNbr{} sits 0.078 [0.024, 0.130] below \cGoal{} in $\rho_{\mathrm{wp}}$ and \cLem{} 0.019 [$-0.031$, 0.067] below \cGoal.
 
-\paragraph{Reading.} Whole-proof labels have fewer adjacent switches than one-goal labels of the same judge on the
-same steps for Haiku in both contexts and for Sonnet with the statement hidden; for Sonnet with the statement shown
-the interval includes 1. The repeat moves the one-goal ratios by 0.022 (\cStmt) and 0.034 (\cGoal), less than the gap to the
+% DRAFT r32: the lower ratio told apart from fewer switches (results/reframe/adjacent_far/REPORT.md).
+\paragraph{Reading.} Whole-proof labels have a lower $\rho_{\mathrm{wp}}$ than one-goal labels of the same judge on
+the same steps for Haiku in both contexts and for Sonnet with the statement hidden; for Sonnet with the statement
+shown the interval includes 1. The lower ratio does not come from fewer switches: Haiku's whole-proof labels switch
+more often than its \cStmt{} labels at matched adjacent pairs (by 6.3 [4.8, 7.9] percentage points) and more again
+at far pairs (by 9.9 [8.3, 11.6]), and Sonnet's likewise (7.4 [4.8, 10.0] and 9.1 [6.6, 11.7]), so the ratio falls
+because far pairs switch more; the StepFun judge's whole-proof labels switch less often at both distances, most at
+adjacent pairs (Appendix~\ref{app:adjacent-far}). The repeat moves the one-goal ratios by 0.022 (\cStmt) and 0.034 (\cGoal), less than the gap to the
 whole-proof labels. Each run covers one draw of proofs and one prompt; the intervals cover proof sampling only.
 
 % DRAFT r24: new subsection, wording is the author's to rewrite. Source: results/reframe/population_hygiene/REPORT.md
@@ -104,13 +111,21 @@ whole-proof labels. Each run covers one draw of proofs and one prompt; the inter
 \subsection{Population checks on the one-goal sample and the long proofs}
 \label{app:population-checks}
 
-\paragraph{Two-step proofs.} The Haiku one-goal run holds 2{,}114 proofs; the 114 outside the 2{,}000 of the context
-run hold the expert sample's steps, at most two one-goal labels each. Table~\ref{tab:population-checks} gives the share
-of proofs that change area on both populations, with all three label sets read on the steps that have one-goal
-labels. Dropping the 114 proofs raises each share by 0.9 to 1.5 points and leaves the whole-minus-one-goal
-% DRAFT mixed: which population the main text uses for which number, stated.
-differences within their intervals. The main text gives these shares on the 2{,}000 proofs, and Haiku's
-$\rho_{\mathrm{wp}}$ in the \cWhole, \cStmt{} and \cGoal{} contexts on the 2{,}114.
+% DRAFT r32: which proofs the 2,114 and the 2,000 are, from data/repro/claude_one_goal, data/repro/claude_contexts
+% and data/expert/items.json and design.csv (150 expert proofs, 36 inside the 2,000; strata A1/F1 are judge switches).
+\paragraph{Two-step proofs.} The Haiku one-goal run holds 2{,}114 proofs: the 2{,}000 proofs of the context run (the
+first 2{,}000 of the label-stratified order) and 114 proofs that come from the expert sample alone. The expert sample
+of the first pass (Appendix~\ref{app:expert}) draws 152 pairs of steps from 150 proofs with judge switches
+over-sampled: in 48 of its pairs the two steps carry different consensus areas (24 adjacent, 24 far), against
+10.9\% of adjacent pairs in the population. Of its 150 proofs, 36 lie inside the 2{,}000 and 114 outside; each of these 114 holds one sampled pair,
+two expert steps and so two one-goal labels, and in 38 of the 114 pairs the consensus areas differ. Table~\ref{tab:population-checks}
+gives the share of proofs that change area on both populations, with all three label sets read on the steps that
+have one-goal labels. Dropping the 114 proofs raises each share by 0.9 to 1.5 points and leaves the
+whole-minus-one-goal differences within their intervals. Figure~\ref{fig:tree-view}C gives the changes on the
+2{,}114 proofs for \cStmt{} and \cGoal{} (15.0 and 18.7 points below \cWhole) and on the 2{,}000 for \cNbr{} and
+\cLem, which were run on the 2{,}000 only; Appendix~\ref{app:main-full} gives the shares on the 2{,}000. Haiku's
+$\rho_{\mathrm{wp}}$ in the \cWhole, \cStmt{} and \cGoal{} contexts is given on the 2{,}114, and equals its value on
+the 2{,}000 to the third decimal, because a two-step proof holds no matched pair.
 
 \paragraph{Sample design and reweighting.} The order behind the 2{,}000 proofs allocates shown steps across the 41
 proof-label areas of the pilot proofs with two or more shown steps, so it is not proportional to proof area: five
