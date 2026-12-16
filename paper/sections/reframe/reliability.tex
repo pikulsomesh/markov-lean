@@ -6,9 +6,11 @@
 % 1b, 3, 5; results/gold_by_source; expert: results/calibration/expert).
 \begin{table}[t]
   \centering
+  % DRAFT r24: caption gives gold accuracy before the 13-label correction and the vote's 158 problems.
   \caption{Reliability checks on the area labels. Accuracy against gold areas is a check on statements; the other
-  rows are on proof steps. 95\% bootstrap intervals (exact binomial for the expert's switches). Repeat: statement
-  shown; hidden.}
+  rows are on proof steps. 95\% bootstrap intervals (exact for the expert's rows). Gold accuracy is after correcting
+  13 labels (88.8\% and 87.5\% on the 546 before). Vote: the 158 problems all seven judges labelled. Repeat:
+  statement shown; hidden.}
   \label{tab:reliability}
   \small
   \setlength{\tabcolsep}{3pt}
@@ -18,12 +20,17 @@
     \midrule
     Haiku, gold accuracy & \resGoldAccHaiku\% [\resGoldAccHaikuLo, \resGoldAccHaikuHi] & \resGoldStrict{} statements \\
     Sonnet, gold accuracy & \resGoldAccSonnet\% [\resGoldAccSonnetLo, \resGoldAccSonnetHi] & same \\
+% DRAFT r24: name-free gold accuracy, PutnamBench (results/gold_by_source/REPORT.md, tags stratum).
+    \quad PutnamBench only & 90\%; 87\% & 128 problems \\
     Most common area & \resGoldMajority\% & same \\
     Seven judges, vote & 89.6\% [84.5, 94.0] & 158 problems \\
-    \quad one family left out & 88.3\% to 90.2\% & same \\
+% DRAFT r24: "family" worded as developer, as in the text.
+    \quad one developer out & 88.3\% to 90.2\% & same \\
     \quad errors shared (Fleiss $\kappa$) & 0.65 [0.51, 0.76] & same \\
     Consensus vs expert ($\kappa$) & \resExpKappa{} (77\% agree) & 301 steps \\
     \quad expert splits a switch & 6 of 23 [10, 48]\% & 23 switches \\
+% DRAFT r24: expert-corrected adjacent switch rate (results/robustness/ppi_exact/REPORT.md).
+    \quad switch rate & 4.6\% [1.1, 12.2] & judges: 10.9\% \\
 % DRAFT r23: rows shortened so the table fits its column (it was 39pt too wide).
     Haiku one goal, repeat ($\kappa$) & 0.947; 0.952 & 2{,}114 proofs \\
     Haiku whole, rerun ($\kappa$) & 0.807 & 300 proofs \\
@@ -33,35 +40,32 @@
   \end{tabular}
 \end{table}
 
-\paragraph{Accuracy against fixed answers.} Table~\ref{tab:reliability} collects the checks. On the strict gold set, statements whose area is fixed by their source,
-Haiku reaches \resGoldAccHaiku\% [\resGoldAccHaikuLo, \resGoldAccHaikuHi] and Sonnet \resGoldAccSonnet\%
-[\resGoldAccSonnetLo, \resGoldAccSonnetHi] exact accuracy, against \resGoldMajority\% for always answering the most
-common area; the two agree on steps at $\kappa = \resJudgeKappa$ (Appendix~\ref{app:gold-by-source}). Seven judges
-from six model families, voting, reach 89.6\% [84.5, 94.0] on 158 gold problems, and 88.3\% to 90.2\% with any one
-family left out. Their errors are not independent: the Fleiss $\kappa$ of their right-or-wrong indicators is 0.65
-[0.51, 0.76], so a problem one judge misses is a problem most miss, and adding judges from other families buys
-little accuracy (Appendix~\ref{app:third-judge}).
+% DRAFT r24: paragraph shortened for space (values left to Table 1); accuracy before the 13-label correction and on
+% the name-free PutnamBench subset added (App. gold-by-source); judges counted by developer; 158 against 171 explained.
+\paragraph{Accuracy against fixed answers.} On the strict gold set, statements whose area is fixed by their source,
+Haiku and Sonnet reach \resGoldAccHaiku\% [\resGoldAccHaikuLo, \resGoldAccHaikuHi] and \resGoldAccSonnet\%
+[\resGoldAccSonnetLo, \resGoldAccSonnetHi] exact accuracy (\resGoldMajority\% for always naming the most common
+area); 88.8\% and 87.5\% on the 546 problems before 13 mislabelled exercises were corrected; and 90\% [83, 94] and
+87\% [80, 92] on the 128 PutnamBench statements, whose names carry no area (Appendix~\ref{app:gold-by-source}).
+Seven judges from six developers, voting, reach 89.6\% [84.5, 94.0] on the 158 problems all of them labelled (a
+Mistral Large 4 judge stopped after 158 of 171 and saved no Mathlib labels, so it enters only this vote). Their
+errors fall on the same problems, so more judges buy little accuracy (Table~\ref{tab:reliability};
+Appendix~\ref{app:third-judge}).
 
-\paragraph{Agreement with an expert.} One author, acting as the expert, labelled 301 sampled steps from the goal and
-the theorem's statement, without seeing a judge label. The consensus agrees on 77\% of steps ($\kappa =
-\resExpKappa$), but the expert gives different areas to both sides of only 6 of 23 sampled judge switches (exact
-interval [10, 48]\%). The expert nearly always gave a step the area of the theorem's statement, so this check lowers
-our confidence in step-level switch counts without bounding them (Appendix~\ref{app:expert}).
+% DRAFT r24: how the sample was drawn, the corrected switch rate against the judges' and what the check cannot
+% settle (App. expert; results/calibration/expert and results/robustness/ppi_exact).
+\paragraph{Agreement with an expert.} One author, acting as the expert, labelled 301 of 303 steps (47 marked
+unsure) drawn from pairs of consensus-labelled steps, with judge switches over-sampled (24 of 9{,}069 adjacent
+switches, 52 of 74{,}200 stays). Each step was shown with its goal, tactic and the theorem's statement and no judge
+label, at a median of 3.3 seconds a step. The consensus agrees on 77\% of steps ($\kappa = \resExpKappa$), but the
+expert splits only 6 of 23 judge switches, and the expert's adjacent switch rate, weighted to the population, is
+0.046 [0.011, 0.122] against the judges' 0.109, an interval that includes 0.109. The expert mostly labelled the
+theorem's area rather than the goal's, so this check cannot settle how many proofs change area
+(Appendix~\ref{app:expert}).
 
-\paragraph{Stability.} Asked again, Haiku repeats its one-goal labels on 95.5\% of steps ($\kappa = 0.947$, statement
-shown) and 95.9\% ($\kappa = 0.952$, names hidden), and the two runs' ratios differ by 0.02 and 0.03. Two
-whole-proof runs of Haiku agree on 85.1\% of steps ($\kappa = 0.807$, 300 proofs) and their ratios differ by 0.014
-% DRAFT r23: repeat agreement no longer used to rule out noise; it bounds run-to-run sampling only.
-[$-0.048$, 0.079]. Repeats bound sampling noise between runs, not how much noisier one-goal labels are than
-whole-proof ones; Section~\ref{sec:switches} tests that.
-
-\paragraph{What the goal text alone carries.} A classifier that sees only a step's goal, trained across folds that
-hold out whole Mathlib files, matches the consensus on 74.3\% [73.5, 75.1] of steps (macro-F1, the mean of per-area F1 scores,
-% DRAFT r23: macro-F1 defined at first use; the calibration error moved to App. context-free for space.
-0.445), and on 57.8\% when a whole top-level folder is held out
-(Appendix~\ref{app:context-free}). Most of an area label is in the goal itself; the part that is not is where the
-judges' reading of the proof enters.
-
-% DRAFT: one-sentence consequence for the rest of the paper.
-These checks shape the rest of the paper: every comparison of reading contexts below holds the judge and the proofs
-fixed, and every ratio is read against the range that label errors alone produce.
+% DRAFT r24: stability and goal-text paragraphs merged and shortened for space (values in Table 1).
+\paragraph{Stability and goal text.} Haiku repeats its one-goal labels on 95.5\% and 95.9\% of steps, and two
+whole-proof runs agree on 85.1\%; repeats bound noise between runs, not how much noisier one-goal labels are
+(Section~\ref{sec:switches} tests that). A classifier that sees only a step's goal matches the consensus on 74.3\%
+of steps with Mathlib files held out and 57.8\% with folders held out (Appendix~\ref{app:context-free}): most of an
+area label is in the goal itself.

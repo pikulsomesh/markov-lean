@@ -29,7 +29,7 @@ GROUPS = {
 # DRAFT (Dec 14 r13): appendix map: what each appendix supports in the main text.
 # Section labels are always listed; a subsection is listed only if it is a key here.
 SUPPORTS = {
-    "app:repro": r"data, code and the source of every number",
+    "app:repro": r"data, code and the source of every number, Sec.~\ref{sec:data}",
     # DRAFT r17: every appendix subsection the main text cites is now listed (A.1, A.2, C.3, C.5, C.6, G.1, V.1, X.3).
     "app:judge-prompt": r"the judges' prompt, Sec.~\ref{sec:discussion}",
     "app:data-flow": r"the population behind each count",
@@ -37,28 +37,33 @@ SUPPORTS = {
     "app:confound": r"$\rho_{\mathrm{wp}}$, Sec.~\ref{sec:coherence-def}",
     "app:review-checks": r"Table~\ref{tab:three-ratios}, Sec.~\ref{sec:switches}",
     "app:spec-resampling": r"resampling units; shuffled order by judge, Sec.~\ref{sec:switches}",
-    "app:order_trims": r"relabelling 125 steps, Sec.~\ref{sec:switches}",
+    # DRAFT r24: the relabelling sentence left Section switches; pointer now names the use that still holds.
+    "app:order_trims": r"per-area error profiles, App.~\ref{app:error_persistence}",
     "app:noise_lag": r"noise and the one-goal gap, Sec.~\ref{sec:switches}",
     "app:rechecks": r"judge-free chance level, StepFun goal tree, Sec.~\ref{sec:switches}",
-    "app:context-free": r"goal-only labellers, shuffled order, Sec.~\ref{sec:switches}",
-    "app:error_persistence": r"no-order rows of Table~\ref{tab:three-ratios}",
+    "app:context-free": r"goal-only labellers, Secs.~\ref{sec:reliability} and~\ref{sec:switches}",
+    # DRAFT r24: pointers checked against where the main text cites each appendix (sections/reframe/*.tex).
+    "app:error_persistence": r"no-order range, Sec.~\ref{sec:switches} and Table~\ref{tab:three-ratios}",
     "app:goal_focus": r"where label coherence sits, Sec.~\ref{sec:switches}",
-    "app:goal_tree": r"goal tree, Sec.~\ref{sec:switches}",
+    "app:goal_tree": r"goal tree, Sec.~\ref{sec:tree}",
+    "app:tree-no-order": r"no-order range for tree edges, Sec.~\ref{sec:tree}",
     "app:routine-tactics": r"routine steps removed, Sec.~\ref{sec:switches}",
     "app:names-hidden-vs-batched": r"StepFun rows of Table~\ref{tab:three-ratios}",
     "app:claude-one-goal": r"Claude one-goal and context D, E rows, Secs.~\ref{sec:switches} and~\ref{sec:tree}",
+    # DRAFT r24: new subsection with the population checks.
+    "app:population-checks": r"reweighting, long proofs, Secs.~\ref{sec:switches} and~\ref{sec:discussion}",
     "app:two-judge-model": r"steps the judges disagree on, Sec.~\ref{sec:switches}",
-    "app:third-judge": r"judge choice and the StepFun judge, Sec.~\ref{sec:method}",
-    "app:judge-switch-replication": r"single switches replicate poorly, Sec.~\ref{sec:data}",
-    "app:judge-families": r"judges of other families, Sec.~\ref{sec:data}",
+    "app:third-judge": r"judge choice and the StepFun judge, Secs.~\ref{sec:data} and~\ref{sec:reliability}",
+    "app:judge-switch-replication": r"single switches replicate poorly, Sec.~\ref{sec:reliability}",
+    "app:judge-families": r"judges from other developers, Sec.~\ref{sec:reliability}",
     "app:gold-by-area": r"accuracy at switches and stays, Sec.~\ref{sec:switches}",
     # DRAFT r20: two subsections the main text now cites.
-    "app:gold-by-source": r"accuracy without name cues, Sec.~\ref{sec:data}",
-    "app:folder-echo": r"labels and the theorem's folder, Sec.~\ref{sec:data}",
+    "app:gold-by-source": r"accuracy without name cues, Sec.~\ref{sec:reliability}",
+    "app:folder-echo": r"labels and the theorem's folder, Sec.~\ref{sec:reliability}",
     "app:goal-constants": r"a judge-free labeller, Sec.~\ref{sec:switches}",
     "app:judge-free-agree": r"judge-free agreement with switches, Sec.~\ref{sec:switches}",  # r14: "floor" dropped
-    "app:expert": r"expert check, Sec.~\ref{sec:data}",
-    "app:ppi_exact": r"expert-corrected switch rate, Sec.~\ref{sec:switches}",
+    "app:expert": r"expert check, Sec.~\ref{sec:reliability}",
+    "app:ppi_exact": r"expert-corrected switch rate, Sec.~\ref{sec:reliability}",
     "app:dynamics": r"detours and dominant area, Sec.~\ref{sec:home}",
     "app:home-model": r"home-and-excursion model, Sec.~\ref{sec:home}",
     "app:home-nulls": r"Figure~\ref{fig:area-moves}D, Sec.~\ref{sec:home}",

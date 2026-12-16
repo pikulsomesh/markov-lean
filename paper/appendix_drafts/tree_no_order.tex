@@ -1,0 +1,47 @@
+% DRAFT r24: new subsection, for the author's wording. Every number is copied from
+% results/reframe/tree_no_order/REPORT.md (src/markov_lean/tree_no_order.py, 1000 replicates per labeller and
+% setting, seed 0), computed from the saved consensus labels with no API call.
+\subsection{A no-order range for goal-tree relations}
+\label{app:tree-no-order}
+
+% DRAFT r24: new paragraph: what the simulation does.
+The no-order range of Appendix~\ref{app:error_persistence} is a range of the trace ratio $\rho_{\mathrm{wp}}$. We
+apply the same simulation to the relations of the goal tree: labels with no order effect (the three goal-only
+labellers of that appendix, on the consensus-labelled steps of the real proofs), then runs of label errors and
+off-by-one shifts along the trace at the measured rates (error share 0.097, range 0.065 to 0.185; continuation of an
+error run 0.039, range 0 to 0.144; off-by-one shift 0.046, open up to 0.202). Each replicate is read with the same
+trees, pairs and goal-similarity cells as Table~\ref{tab:goal-tree}; 1{,}000 replicates per labeller and setting.
+Table~\ref{tab:tree-no-order} gives the ranges.
+
+\begin{table}[h]
+  \centering
+  \small
+  % DRAFT r24: new table.
+  \caption{Goal-tree ratios with no order effect, from label errors at measured rates. Central: the measured point
+  rates (means over the three labellers that see one goal); drawn: rates drawn uniformly over their measured ranges (lowest
+  2.5\% to highest 97.5\% quantile of the replicates); full range: lowest 2.5\% to highest 97.5\% quantile over the
+  labellers and the weakest, central, strongest and drawn settings. Observed: consensus labels, the areas both Claude judges give, on 7{,}781 proofs
+  (intervals in Table~\ref{tab:goal-tree} and Section~\ref{sec:tree}).}
+  \label{tab:tree-no-order}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lllll}
+    \toprule
+    Relation & Observed & Central & Drawn & Full range \\
+    \midrule
+    Tree edges & 0.680 & 0.936--0.960 & 0.846--0.989 & 0.816--1.015 \\
+    Siblings & 0.909 & 0.968--0.999 & 0.928--1.018 & 0.922--1.031 \\
+    Trace pair, not an edge & 0.984 & 0.947--0.964 & 0.835--0.991 & 0.798--1.012 \\
+    Trace, $\rho_{\mathrm{wp}}$ & 0.897 & 0.922--0.946 & 0.784--0.984 & 0.744--1.013 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% DRAFT r24: new paragraph: what the table shows and what it does not model.
+Errors at the measured rates move tree edges less than they move the trace: no drawn replicate reaches the observed
+tree-edge ratio, and the strongest setting stays above 0.816. The goal-only labellers alone, with no errors, already give
+tree edges 0.912 to 0.998, since a goal and the goals it produces look alike beyond the similarity cells. Siblings
+(0.909) also lie below their drawn range, though their classifier-adjusted ratio is 1.003; trace pairs that are not
+tree edges lie inside theirs. The
+simulation lays errors along the trace, the order a whole-proof judge reads; error runs that follow the tree, a
+judge carrying an area from a goal to the goals it produces, are not modelled and are the alternative this table
+cannot exclude.

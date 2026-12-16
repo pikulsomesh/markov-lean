@@ -810,7 +810,8 @@ def draw(S: dict, out: Path) -> None:
             if r.get("classifier_rho_ci"):
                 _err(ax, k + 0.14, r["classifier_rho"], r["classifier_rho_ci"], "control", ms=4, mfc="white")
         ax.axhline(1, **style.REFERENCE_LINE)
-        ax.set_xticks(range(len(keys)), ["cont.", "split", "sib.", "same\nbranch", "diff.\nbranch", "trace,\nnot tree"])
+        ax.set_xticks(range(len(keys)),
+                      ["cont.", "split", "sib.", "branch,\n2-10", "diff.\nbranch", "trace,\nnot tree"])
         ax.set_ylabel(r"matched ratio $\rho$")
         ax.set_xlim(-0.5, len(keys) - 0.5)
         ax.legend([Line2D([], [], marker="o", color=style.HERO, ls=""),
@@ -844,7 +845,9 @@ def draw(S: dict, out: Path) -> None:
             r = lin[h]
             _err(ax, k, r["rho"], r["rho_ci"], "baseline")
         ax.axhline(1, **style.REFERENCE_LINE)
-        ax.set_xticks(range(len(LINEARISATIONS)), ["trace", "author\nDFS", "DFS\nlargest", "BFS", "random\ntopo."])
+        # r24: plain names; "largest subtree first" is depth-first with the largest child subtree visited first
+        ax.set_xticks(range(len(LINEARISATIONS)),
+                      ["trace", "inferred\nauthor", "largest\nsubtree\nfirst", "breadth\nfirst", "random"])
         ax.set_ylabel(r"$\rho_{\mathrm{wp}}$ of the order")
         ax.set_xlim(-0.5, len(LINEARISATIONS) - 0.5)
         # D: strata
