@@ -1,57 +1,96 @@
-% DRAFT r28: Section 4 as three short paragraphs; the table of reliability checks moved to Appendix main-full
-% (Table reliability), with the expert pass marked on each row. Numbers: results/reframe/annotation_matrix (REPORT.md
-% parts 1-3, 5), results/gold_by_source, results/calibration/expert (first pass), results/reframe/blind_check
-% (second, blind pass), data/repro/claude_one_goal.
-\section{How reliable are the step labels?}
+% DRAFT rebuild v1 (Dec 16): Section 3 promotes Appendix F.14 (two-judge latent-class model,
+% results/robustness/two_judge) and the expert and repeat-call checks of v13. Figure 3 (results/rebuild/
+% fig_reliability_context, made by src/markov_lean/fig_reliability_context.py) is read on the common set of 7,781
+% Mathlib proofs with two or more consensus-labelled steps (panel_a.json, common_set). Figure 2 is set at the head of
+% this section in the source so that it is numbered before Figure 3.
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_transitions.pdf}
+  % DRAFT rebuild v1: src/markov_lean/fig_transitions.py, checked against results/robustness/transition_structure
+  % (reproduction_check in results/rebuild/fig_transitions/fig_transitions.json).
+  % DRAFT rebuild v2: zero cells, potential's zero, grouping, named areas and betweenness paths stated.
+  \caption{Under the consensus labels, Mathlib's area switches have a preferred direction, a short memory of order,
+  and a few analysis areas at their centre. Mathlib, consensus labels, 7{,}578 proofs of 8 or more tactics, 22 core
+  areas (each at least 0.5\% of labelled steps). (A) Where switches go: each row gives the share of that area's
+  switches that go to each column (log scale, cells of 30\% or more printed; grey: none observed; staying in the area
+  is left out), and the column on the right counts them. Rows and columns are ordered by group and then by
+  potential; the lines separate the two groups that spectral clustering \citep{vonluxburg2007tutorial} finds under
+  the Claude labels, a grouping that judges of other families do not reproduce (Section~\ref{sec:groups}). (B)
+  Potential of each area with its 95\% interval, in natural-log odds with the switch-weighted mean of the areas at 0:
+  proofs switch from lower to higher potential more often than back; bold, the areas Section~\ref{sec:transitions}
+  names. (C) Total-variation distance between the area $k$ labelled steps ahead and the overall mix of areas,
+  averaged over steps (0: the current area says nothing about step $k$ ahead): observed with 95\% band, predicted by
+  a first-order chain fitted to the same moves, and with each proof's steps shuffled. (D) Share of switch endpoints
+  (each switch counted at both ends) at each area against its betweenness (Section~\ref{sec:transitions}). Intervals: 1{,}000 bootstrap resamples of proofs.}
+  \label{fig:transitions}
+\end{figure*}
+
+\section{How reliable are the labels?}
 \label{sec:reliability}
-% DRAFT r27: Figure 2 is set here in the source so that it lands on page 4, beside Section 5.
+\label{sec:prev-mathlib}
+
+% DRAFT
+No step has a known true area, so before reading structure into the labels we combine four checks: agreement
+between labelling rules, a model that resolves the judges' disagreements, an expert's step labels, and repeated calls.
+
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_tree_view.pdf}
-  % DRAFT r28: panel A's proof is picked by the fixed rule in tree_view_figure.pick_proof; B from projects.csv and
-  % mathlib_judges.csv; C from pairs.csv (paired differences on the proofs both label sets share). Contexts named.
-  \caption{Areas change along the goal tree, research repositories change area in more proofs than Mathlib, and how
-  many proofs change depends on what the labeller reads. (A) One sphere-packing proof as its goal tree, each goal
-  coloured by its consensus area (code in the node) beside its tactic; the step \texttt{convert} produces two goals,
-  and both move from measure and integration (28) to real functions (26). The proof is picked by a fixed rule
-  (Appendix~\ref{app:tree-view-proof}). (B) Share of proofs of 8 or more tactics that change area at least once,
-  under the consensus and each Claude judge alone; a judge alone keeps more proofs with two labelled steps than the
-  consensus (8{,}191 Mathlib proofs against 7{,}578). Navier--Stokes and Euler are two parts of one AI-written
-  repository. (C) Change in that share on the same Mathlib proofs when a judge reads another context instead of the
-  \cWhole, markers as in Figure~\ref{fig:overview}C: Haiku on 2{,}114 proofs (the 2{,}000-proof sample and 114 expert-sample proofs; 2{,}000 for \cNbr{} and \cLem), Sonnet
-  on 445, the StepFun judge on 982 (\cGoal) and 269 (\cStmt). Lines: 95\% bootstrap intervals over proofs (paired in
-  C).}
-  \label{fig:tree-view}
+  \includegraphics[width=\textwidth]{figures/fig_reliability_context.pdf}
+  % DRAFT rebuild v1: every plotted value and its source field is in results/rebuild/fig_reliability_context/
+  % fig_reliability_context.json.
+  % DRAFT rebuild v2: panel B splits the three rho_wp values from the tree-edge ratio; interval kinds named.
+  \caption{How many proofs change area depends on the labelling rule, and whether the changes come in runs depends on
+  what the judge reads. (A) Share of the 7{,}781 Mathlib proofs with two or more consensus-labelled steps that
+  change area at least once, under four labelling rules on the same proofs. Latent-class model: line, 95\% interval
+  with the fitted model held fixed; light bar, range over refits from near-equal optima (a range over fits, not a
+  confidence interval). (B) Top: Haiku's $\rho_{\mathrm{wp}}$ (Equation~\ref{eq:within-proof}) on the same 2{,}114
+  proofs when it reads the \cWhole, the \cStmt{} or the \cGoal; 1 (dashed) is no order, below 1 means runs. Bottom,
+  a different quantity: the classifier-adjusted ratio on goal-tree edges of its \cWhole{} labels (2{,}000 proofs).
+  (C) Top: adjacent switch rate of the consensus labels (dotted) and the rate corrected with an expert's labels,
+  first pass (goal, tactic and statement shown; 75 pairs) and blind pass (goal alone; 100 pairs), exact
+  (Clopper--Pearson) 95\% intervals. Bottom: share of the expert's blind labels that equal the consensus where the
+  judges stay in one area and at a judge switch, with Wilson score 95\% intervals \citep{wilson1927probable}, which
+  stay inside 0 to 1 for small counts. Lines in A and B: 95\% percentile bootstrap intervals over proofs.}
+  \label{fig:reliability}
 \end{figure*}
 
 % DRAFT
-\paragraph{Statements.} On the 533 gold statements, Haiku and Sonnet name the gold area for 91.0\% and 89.7\%, against
-\resGoldMajority\% for always naming the most common area (Appendix~\ref{app:gold-by-source}). Seven judges from six
-developers make their errors on the same problems, so a vote of all seven gains little; Table~\ref{tab:reliability}
-in Appendix~\ref{app:main-full} gives every check. Gold statements are not steps, so these rates do not carry over to
-steps without more evidence.
+\paragraph{Labelling rules.} On the same 7{,}781 proofs, the consensus finds a switch in 35.9\% [34.8, 37.0],
+Sonnet alone in 55.4\% [54.3, 56.5] and Haiku alone in 61.2\% [60.1, 62.3] (Figure~\ref{fig:reliability}A). The
+consensus is low because it drops every disagreement step, and disagreements sit at the boundary between two areas,
+where switches are (Appendix~\ref{app:two-judge-model}). None of these counts is the true one.
 
 % DRAFT
-\paragraph{Steps.} One author, acting as the expert and knowing the study's aims, labelled steps with no judge label
-shown, in two passes and with no second rater. In the first pass the expert saw goal, tactic and statement and mostly
-labelled the theorem's area; its corrected adjacent switch rate is 0.046, exact interval [0.011, 0.122]
-(Appendix~\ref{app:expert}). The second, blind pass showed the goal alone, without the tactic that the one-goal contexts add. There the
-expert agrees with the consensus on 80\% of steps where the judges stay in one area and on 37\% of steps at a judge
-switch, and the corrected adjacent switch rate is 0.051, exact interval [0.011, 0.131], against the judges' 0.109
-(Figure~\ref{fig:progression}D; Appendix~\ref{app:expert-blind}). The blind rate is 0.47 of the judges', and the
-expert gives the two ends of a judge switch different areas at 7 of 50 switches (14\%; the 37\% counts steps); both intervals include the judges' rate, and both rest on one rater.
+\paragraph{A model of both judges.} To keep every step we fit the latent-class model of \citet{dawid1979maximum}, in
+the restricted form of \citet{hovy2013mace}, by expectation maximisation on all steps either judge labelled. It
+assumes one unobserved true area per step, a probability of naming it that depends on the judge and the area, and errors independent across steps given the true areas. Under these assumptions Haiku is right on 84.0\% of steps and Sonnet on 87.8\%. Keeping the agreed codes, it adds a switch to 1{,}603
+consensus proofs and removes none, and finds a switch in 56.5\% of the 7{,}781 proofs, [55.4, 57.6] with the fit
+held fixed. With two judges the model is weakly identified: refits from the six best optima
+range from 54.9\% to 61.3\% (Appendix~\ref{app:two-judge-model}). The model does not supply ground truth. A third judge, on 1{,}248 judgements of disagreement steps in 90
+proofs, gives the model's pick in 36.1\% [28.0, 44.0] of them and neither Claude code in 29.9\% [22.3, 37.9], against
+78.4\% agreement with the consensus on steps where the Claude judges agree.
+
+% DRAFT rebuild v2: the latent-class 0.855 named apart from Haiku's whole-proof 0.855.
+% DRAFT
+\paragraph{Order is less sensitive than prevalence.} Every rule that keeps all steps puts Mathlib's
+$\rho_{\mathrm{wp}}$ on all \resNumProofs{} proofs between 0.845 and 0.869, with the latent-class ratio at 0.855 [0.842,
+0.870] and the consensus at 0.895 [0.873, 0.917] on the same similarity cells (Appendix~\ref{app:two-judge-model}; the main consensus analysis gives
+\resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi]). Prevalence nearly doubles across the same rules.
 
 % DRAFT
-\paragraph{Stability and goal text.} Haiku repeats its \cStmt{} labels on 95.5\% of steps, and two whole-proof runs
-agree on 85.1\%; this bounds noise between runs only. A classifier that sees only a step's goal matches the consensus
-on 74.3\% of steps with Mathlib files held out (Appendix~\ref{app:context-free}): most of an area label is in the goal
-itself, which is why a judge that reads one goal can still produce runs where consecutive goals look alike.
+\paragraph{Expert labels.} On 533 statements whose metadata names one MSC class, Haiku and Sonnet name it for 91.0\%
+and 89.7\%, against \resGoldMajority\% for always naming the most common area; seven judges from six developers err on
+the same problems (Appendix~\ref{app:gold-by-source}). Statements are not steps, so one author, acting as the expert
+and knowing the study's aims, labelled steps with no judge label shown, in two passes and with no second rater
+(Figure~\ref{fig:reliability}C). Corrected with the expert's labels, the adjacent switch rate is 0.046, exact
+interval [0.011, 0.122], in the first pass (goal, tactic and statement shown) and 0.051 [0.011, 0.131] in the blind pass (goal alone), against the judges' 0.109; both intervals include the
+judges' rate. In the blind pass the expert agrees with the consensus on 80\% [71.1, 86.7] of steps where the judges stay
+and on 37\% [28.2, 46.8] of steps at a judge switch, and gives the two ends of a judge switch different areas at 7 of 50
+switches (Appendices~\ref{app:expert} and~\ref{app:expert-blind}). Whether a single switch is right is the least
+certain part of the measurement.
 
-% DRAFT r28: what the checks allow, and how the later sections use them.
-\paragraph{What these checks allow.} The judges name the area of a theorem statement well, repeat themselves, and
-agree with each other on most steps; whether a single switch between two steps is right is uncertain, and one rater
-cannot settle it. We therefore read the share of proofs that change area as a property of each labelling rule
-(Section~\ref{sec:projects}), and study order with paired contrasts that hold the judge, the prompt and the proofs
-fixed and change only what the judge reads (Section~\ref{sec:switches}). A difference between two contexts on the
-same proofs cannot come from the proofs, though it can come from how the judge errs in each context, which the
-no-order range addresses.
+% DRAFT
+\paragraph{Repeat calls and goal text.} Haiku repeats its \cStmt{} labels on 95.5\% of steps, and two whole-proof
+runs agree on 85.1\%. A classifier that sees only the goal matches the consensus on 74.3\% of steps with Mathlib
+files held out (Appendix~\ref{app:context-free}): most of an area label is in the goal's text. We therefore read prevalence as a property of
+each rule and compare order only against equally similar pairs.

@@ -1,0 +1,148 @@
+% DRAFT for the author's wording. Not \input from main.tex.
+% DRAFT Every number is copied from results/rebuild/judge_stability/REPORT.md and summary.json
+% DRAFT (python -m markov_lean.judge_transition_stability, src/markov_lean/judge_transition_stability.py), computed
+% DRAFT from existing labels with no API call. Figure: paper/figures/judge_stability.pdf from the same run.
+% DRAFT Judge named StepFun (not Step), as in the judge-families draft, to avoid a clash with proof step.
+
+% DRAFT
+\subsection{Does the transition structure survive a change of judge?}
+\label{app:judge-stability}
+
+% DRAFT
+\paragraph{Question.} A step's \emph{area} is the top-level (two-digit) class of the Mathematics Subject
+Classification (MSC~2020) that a large language model (LLM) judge gives its goal, and a \emph{switch} is a pair of
+consecutive labelled steps of one proof in two different areas. The structure of the switches (which areas
+proofs move into, where they go when they leave an area, and which areas form clusters) was described for one
+judge at a time. The judges hosted on NVIDIA's application programming interface (API) labelled only samples of
+the research projects, so an earlier comparison across judges also compared different proofs. Here every
+comparison is paired: two judges, the same proofs, the same steps.
+
+% DRAFT
+\paragraph{Common sets.} For two judges in one corpus we keep the proofs of 8 or more tactics, the steps that
+both judges labelled, and the proofs with 2 or more such steps. The Claude \emph{consensus} is the set of steps
+where Haiku and Sonnet give the same code, so on the steps both labelled it equals each of them by construction;
+for Haiku or Sonnet against the consensus we therefore keep the same proofs and let each judge keep its own
+labelled steps (proof-matched), which measures what dropping the disagreeing steps does. Judges: the consensus,
+Haiku, Sonnet, and three NVIDIA-hosted judges (Nemotron, StepFun and GLM), each reading the whole proof. Corpora:
+Mathlib, the human-written research projects pooled, and the projects written by artificial intelligence (AI-written)
+pooled. Of 45 possible pairs,
+35 have 100 or more common proofs and are computed; the other 10 all involve GLM, which labelled 95 Mathlib
+proofs of 8 or more tactics and 39 human-written ones.
+
+% DRAFT
+\paragraph{Metrics.} On each common set we compute, for each judge: the \emph{potential} of each area (a
+least-squares, or Hodge, ordering from the log-odds of switching $a\to b$ rather than $b\to a$, fitted on the
+area pairs with 20 or more switches under both judges; high for areas that proofs move into); each area's share
+of switch arrivals; the 10 most frequent switch pairs $a\to b$; the most frequent destination of each source
+area; the spectral partition of the \emph{shared core} areas (0.5\% or more of the labelled steps under both
+judges) into two clusters; and the switch matrix $Q$ (where a proof goes when it leaves an area). We compare the
+two judges by the Pearson and Spearman correlations of the potentials, the Spearman correlation of the arrival
+shares, the Jaccard overlap of the top 10 switch pairs, the share of source areas with the same top destination,
+the adjusted Rand index (ARI; 1 for the same partition, 0 for agreement expected by chance) of the two
+partitions, and the Jensen--Shannon divergence (JSD, in bits; 0 for identical distributions) between the two
+judges' rows of $Q$, averaged over source areas with 20 or more switches out under both judges and weighted by
+those switches. As a reference for the JSD we split the common proofs at random into two halves 200 times and
+compute the same divergence between the halves under one judge; with half the proofs on each side this
+reference is larger than the sampling divergence of the full set. Intervals are 95\% intervals from 1{,}000
+bootstrap resamples of proofs, the same resample for both judges (200 for the partitions).
+
+% DRAFT
+\begin{table*}[t]
+  \centering
+  \caption{Agreement of two judges on the same proofs and steps (Haiku and Sonnet against the consensus: the
+  same proofs, each judge on its own labelled steps). Spearman correlations of the area potentials and of the
+  areas' shares of switch arrivals, adjusted Rand index (ARI) of the two-cluster partitions, and
+  Jensen--Shannon divergence (JSD) of the switch-matrix rows with its
+  split-half reference (JSD between two random halves of the proofs under one judge: median over 200 splits,
+  mean of the two judges). 95\% intervals from a paired
+  bootstrap of proofs. n/a: no area pair or no source area with 20 or more switches under both judges. Every
+  pair, with Pearson correlations, the Jaccard overlap of the 10 most frequent switch pairs, top-destination
+  agreement, coverage and prevalence:
+  \texttt{results/rebuild/judge\_stability/REPORT.md}.}
+  \label{tab:judge-stability}
+  \scriptsize
+  \begin{tabular}{lrccccc}
+    \toprule
+    Judges & Proofs & Spearman, potentials & Spearman, arrivals & ARI & JSD & Split halves \\
+    \midrule
+    \multicolumn{7}{l}{\emph{Mathlib}} \\
+    consensus, Haiku & 7{,}578 & 0.90 [0.77, 0.98] & 0.95 [0.93, 0.97] & 0.65 [0.65, 1.00] & 0.062 [0.056, 0.068] & 0.040 \\
+    consensus, Sonnet & 7{,}578 & 0.90 [0.78, 0.97] & 0.97 [0.95, 0.99] & 1.00 [0.65, 1.00] & 0.031 [0.027, 0.035] & 0.041 \\
+    Haiku, Sonnet & 8{,}191 & 0.64 [0.50, 0.76] & 0.94 [0.91, 0.96] & 0.65 [0.65, 1.00] & 0.078 [0.072, 0.084] & 0.033 \\
+    consensus, Nemotron & 124 & n/a & 0.64 [0.37, 0.85] & 0.09 [$-$0.05, 0.44] & 0.452 [0.245, 0.771] & 0.377 \\
+    consensus, StepFun & 104 & n/a & 0.59 [0.18, 0.91] & $-$0.03 [$-$0.06, 0.44] & n/a & n/a \\
+    \midrule
+    \multicolumn{7}{l}{\emph{Human-written projects}} \\
+    consensus, Haiku & 2{,}096 & 0.84 [0.70, 0.94] & 0.94 [0.89, 0.96] & 0.35 [0.20, 1.00] & 0.066 [0.059, 0.073] & 0.031 \\
+    consensus, Sonnet & 2{,}096 & 0.97 [0.90, 1.00] & 0.96 [0.93, 0.98] & 1.00 [0.35, 1.00] & 0.023 [0.019, 0.028] & 0.031 \\
+    Haiku, Sonnet & 2{,}167 & 0.84 [0.59, 0.98] & 0.88 [0.83, 0.92] & 0.35 [0.20, 1.00] & 0.076 [0.069, 0.084] & 0.028 \\
+    consensus, Nemotron & 758 & 0.93 [0.43, 1.00] & 0.81 [0.69, 0.90] & 0.04 [$-$0.08, 0.67] & 0.248 [0.219, 0.280] & 0.078 \\
+    consensus, StepFun & 527 & 0.89 [0.48, 1.00] & 0.82 [0.67, 0.91] & 0.34 [$-$0.02, 1.00] & 0.166 [0.128, 0.216] & 0.138 \\
+    Nemotron, StepFun & 539 & 0.14 [$-$0.42, 0.68] & 0.52 [0.36, 0.69] & 0.18 [$-$0.10, 0.67] & 0.410 [0.361, 0.460] & 0.121 \\
+    \midrule
+    \multicolumn{7}{l}{\emph{AI-written projects}} \\
+    consensus, Haiku & 734 & 0.81 [0.36, 1.00] & 0.93 [0.82, 0.99] & 0.03 [$-$0.09, 0.68] & 0.086 [0.071, 0.102] & 0.067 \\
+    consensus, Sonnet & 734 & 0.62 [0.03, 1.00] & 0.97 [0.86, 1.00] & 0.03 [$-$0.10, 1.00] & 0.037 [0.027, 0.048] & 0.058 \\
+    Haiku, Sonnet & 820 & 0.67 [0.18, 1.00] & 0.87 [0.75, 0.97] & 0.23 [$-$0.10, 0.70] & 0.105 [0.089, 0.122] & 0.076 \\
+    consensus, Nemotron & 734 & 0.89 [0.19, 1.00] & 0.30 [0.01, 0.60] & $-$0.12 [$-$0.12, 0.56] & 0.457 [0.402, 0.513] & 0.076 \\
+    consensus, StepFun & 612 & 0.21 [$-$0.71, 0.79] & 0.95 [0.81, 1.00] & $-$0.11 [$-$0.13, 0.60] & 0.130 [0.093, 0.172] & 0.115 \\
+    consensus, GLM & 498 & n/a & 0.91 [0.71, 1.00] & 0.07 [$-$0.13, 0.60] & 0.105 [0.026, 0.208] & 0.178 \\
+    Nemotron, StepFun & 684 & 0.86 [0.25, 1.00] & 0.67 [0.56, 0.79] & 0.14 [$-$0.11, 0.36] & 0.499 [0.459, 0.542] & 0.099 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+% DRAFT
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/judge_stability.pdf}
+  \caption{Transition structure under two judges on the same proofs and steps. (A) Area potentials under one
+  judge against another (dashed: equal potentials) for Haiku and Sonnet on Mathlib and for the consensus and
+  Nemotron on the human-written and AI-written projects. (B) Spearman correlation of the potentials and adjusted
+  Rand index (ARI) of the two-cluster partitions with 95\% paired-bootstrap intervals, for Haiku against Sonnet
+  and every judge against the consensus (no potential where no area pair has 20 or more switches under both
+  judges). (C) Jensen--Shannon divergence (JSD) between the two judges' switch-matrix rows (filled, with 95\%
+  intervals) and between two random halves of the proofs under one judge (open, mean of the two judges'
+  medians).}
+  \label{fig:judge-stability}
+\end{figure*}
+
+% DRAFT
+\paragraph{What agrees across judges.} Which areas receive switches agrees under every pair: the Spearman
+correlation of the areas' shares of switch arrivals has an interval above 0 for all 35 pairs, from 0.30 [0.01,
+0.60] (consensus and Nemotron, AI-written projects) to 0.97 (consensus and Sonnet on Mathlib, and on the
+AI-written projects). The direction of switching (the potentials) agrees among the Claude judges on Mathlib
+(Spearman 0.90 [0.77, 0.98] and 0.90 [0.78, 0.97] for the consensus against Haiku and Sonnet, 0.64 [0.50,
+0.76] for Haiku against Sonnet) and between the consensus and the NVIDIA-hosted judges on the human-written
+projects (0.93 [0.43, 1.00] with Nemotron, 0.89 [0.48, 1.00] with StepFun), with wide intervals because only 6
+to 8 areas have a potential there. Among the Claude judges the switch matrices are close: the JSD between the
+consensus and Sonnet (0.031 [0.027, 0.035] on Mathlib, 0.023 [0.019, 0.028] on the human-written projects) is
+below both split-half references, while the JSD between Haiku and Sonnet (0.078 [0.072, 0.084] on Mathlib against
+split-half references of 0.032 and 0.034) and between the consensus and Haiku (0.062 [0.056, 0.068] against 0.048
+and 0.031) lies above them.
+
+% DRAFT
+\paragraph{What depends on the judge.} The two-cluster partition does not survive a change of judge outside the
+Claude judges on Mathlib. On Mathlib the ARI is 0.65 [0.65, 1.00] for the consensus against Haiku and 1.00
+[0.65, 1.00] against Sonnet; on the human-written projects 0.35 [0.20, 1.00] and 1.00 [0.35, 1.00]; on the
+AI-written projects 0.03 for both. Of the 26 pairs with an NVIDIA-hosted judge, 2 (both on the human-written
+projects) have an ARI interval above 0, and the median ARI is 0.09 (Mathlib), 0.18 (human-written) and $-$0.03
+(AI-written). Where a proof goes when it leaves an area also changes with the judge family: the JSD between a
+Claude judge and an NVIDIA-hosted judge on the research projects ranges from 0.105 [0.026, 0.208] (consensus and
+GLM, AI-written) to 0.457 [0.402, 0.513] (consensus and Nemotron, AI-written), and for Nemotron on the
+AI-written projects none of the 10 most frequent switch pairs is shared with the consensus (Jaccard 0.00 [0.00,
+0.18]). The potentials of two NVIDIA-hosted judges can disagree (Nemotron and StepFun on the human-written
+projects: 0.14 [$-$0.42, 0.68]), as can those of the consensus and StepFun on the AI-written projects (0.21
+[$-$0.71, 0.79]). How often proofs switch depends on the judge as well: on the same human-written proofs and
+steps, 84.0\% [80.9, 87.0] of the proofs switch under Haiku and 44.5\% [40.3, 48.5] under StepFun; on the
+AI-written projects 73.9\% [70.5, 77.3] under Haiku and 15.5\% [12.6, 18.4] under GLM. On Mathlib, keeping only
+the consensus steps lowers the share of switching proofs from 61.6\% [60.5, 62.7] (Haiku) to 36.3\% [35.2,
+37.4] on the same 7{,}578 proofs.
+
+% DRAFT
+\paragraph{Data not available.} The NVIDIA-hosted judges labelled Mathlib only in a whole-proof pilot (124 common
+proofs with the consensus for Nemotron, 104 for StepFun, 92 for GLM), too few for potentials (no area pair with
+20 or more switches under both judges); labels of Mathlib in other reading contexts were not used. No
+NVIDIA-hosted judge labelled the polynomial Freiman--Ruzsa (PFR) project, GLM labelled 39 human-written proofs of 8 or more tactics, and the
+Riemann hypothesis project has labels from StepFun only (1{,}636 proofs with 2 or more labelled steps) and none
+from the Claude judges, so no pair can be formed there.

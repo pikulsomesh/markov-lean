@@ -47,7 +47,8 @@ the consensus is formed.  ``idioms_after``: the same groups merged after the two
 proofs and one set of resamples, so contrasts between them are paired.  The repositories and Mathlib share no
 proofs; a repository-over-Mathlib ratio (or difference) is formed resample by resample from independent resamples of
 each side.  The six repositories are pooled as in ``annotation_matrix.pooled`` (sum of adjacent switches over the sum
-of matched far expectations, each repository resampled on its own).
+of matched far expectations, each repository resampled on its own); the four human-written and the two AI-written repositories are also pooled
+apart in the same way (``pooled_human``, ``pooled_ai``).
 
 Outputs in ``--out``: ``REPORT.md``, ``summary.json``, ``rho.csv`` (one row per labelling and table) and
 ``contrasts.csv`` (each table against each Mathlib view).
@@ -73,6 +74,8 @@ VIEW_NAMES = {"trace": "Mathlib, trace order (LeanDojo)",
               "author_same_steps": "Mathlib, author order, same steps",
               "author_extractor": "Mathlib, author order, extractor rule",
               "trace_extractor_steps": "Mathlib, trace order, extractor rule's steps"}
+POOL_NAMES = {"pooled": "Six repositories pooled", "pooled_human": "Human-written repositories pooled",
+              "pooled_ai": "AI-written repositories pooled"}
 LABELLINGS = ["msc2", "idioms_before", "idioms_after"]
 DEFAULT_STEPS = "data/repro/pilot_steps.parquet"
 DEFAULT_LABELS = "data/repro/pilot_judge_labels.parquet"
@@ -341,20 +344,27 @@ def run(steps=DEFAULT_STEPS, labels=DEFAULT_LABELS, out=DEFAULT_OUT, cases_root=
             p = parts(st, repo_proofs[name], M_cache[mk])
             res[name] = {**p, **summarise(p["A"], p["F"], W_rep[name]), "proofs": len(repo_proofs[name])}
             log(f"  {name}: rho_wp {res[name]['rho']:.3f} {res[name]['ci']}")
-        # pooled six
-        A0 = sum(res[n]["A"].sum() for n in repos)
-        F0 = sum(res[n]["F"].sum() for n in repos)
-        Ab = sum(W_rep[n] @ res[n]["A"] for n in repos)
-        Fb = sum(W_rep[n] @ res[n]["F"] for n in repos)
-        res["pooled"] = {"rho": float(A0 / F0), "ci": interval(Ab / Fb), "_boot": Ab / Fb,
-                         "proofs": int(sum(len(repo_proofs[n]) for n in repos)),
-                         "adjacent_matched": int(sum(res[n]["adjacent_matched"] for n in repos)),
-                         "adjacent_pairs": int(sum(res[n]["adjacent_pairs"] for n in repos))}
+        # pooled six, and the human-written and AI-written repositories pooled apart (same resamples)
+        pools = {"pooled": list(repos),
+                 "pooled_human": [n for n in repos if PC.AUTHORSHIP.get(n) == "human"],
+                 "pooled_ai": [n for n in repos if PC.AUTHORSHIP.get(n) == "AI"]}
+        for key, members in pools.items():
+            if not members:
+                continue
+            A0 = sum(res[n]["A"].sum() for n in members)
+            F0 = sum(res[n]["F"].sum() for n in members)
+            Ab = sum(W_rep[n] @ res[n]["A"] for n in members)
+            Fb = sum(W_rep[n] @ res[n]["F"] for n in members)
+            res[key] = {"rho": float(A0 / F0), "ci": interval(Ab / Fb), "_boot": Ab / Fb,
+                        "proofs": int(sum(len(repo_proofs[n]) for n in members)),
+                        "adjacent_matched": int(sum(res[n]["adjacent_matched"] for n in members)),
+                        "adjacent_pairs": int(sum(res[n]["adjacent_pairs"] for n in members))}
+        pool_keys = [k for k in pools if k in res]
         # contrasts
         con: dict = {}
         for base in MATHLIB_VIEWS:
             b0, v0 = res[base]["_boot"], res[base]["rho"]
-            for t in MATHLIB_VIEWS + list(repos) + ["pooled"]:
+            for t in MATHLIB_VIEWS + list(repos) + pool_keys:
                 if t == base:
                     continue
                 c = contrast(res[t]["_boot"], res[t]["rho"], b0, v0)
@@ -366,7 +376,7 @@ def run(steps=DEFAULT_STEPS, labels=DEFAULT_LABELS, out=DEFAULT_OUT, cases_root=
                     "difference_lo": c["difference_ci"][0], "difference_hi": c["difference_ci"][1]})
         for t, r in res.items():
             rows.append({"labelling": labelling, "table": t,
-                         "name": VIEW_NAMES.get(t, PC.NAMES.get(t, "Six repositories pooled")),
+                         "name": VIEW_NAMES.get(t, PC.NAMES.get(t, POOL_NAMES.get(t, t))),
                          "proofs": r.get("proofs"), "proofs_with_pairs": r.get("proofs_with_pairs"),
                          "labelled_steps": r.get("labelled_steps"), "adjacent_pairs": r.get("adjacent_pairs"),
                          "adjacent_matched": r.get("adjacent_matched"), "coverage": r.get("coverage"),
@@ -428,7 +438,7 @@ def markdown(S: dict) -> str:
             c2 = d["contrasts"].get(f"{t}|author_extractor")
             s1 = f"{c1['ratio']:.3f} {_ci(c1['ratio_ci'])}" if c1 else "1"
             s2 = f"{c2['ratio']:.3f} {_ci(c2['ratio_ci'])}" if c2 else "1"
-            L.append(f"| {VIEW_NAMES.get(t, PC.NAMES.get(t, 'Six repositories pooled'))} | {r.get('proofs')} | "
+            L.append(f"| {VIEW_NAMES.get(t, PC.NAMES.get(t, POOL_NAMES.get(t, t)))} | {r.get('proofs')} | "
                      f"{r.get('adjacent_matched')} | {r['rho']:.3f} {_ci(r['ci'])} | {s1} | {s2} |")
         L.append("")
     return "\n".join(L) + "\n"

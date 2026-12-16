@@ -211,3 +211,38 @@ def test_trim_drops_whole_proofs_from_the_unsubmitted_rest(tmp_path):
     assert dropped and all(u[5] not in dropped for u in new[20:])
     assert all(u[5] in dropped for u in units[20:] if u not in new)  # only whole proofs are dropped
     assert st["halted"] is None and C.projection(st, new)["usd"] <= 8.0
+
+
+def _np_answer(r):
+    text = r["params"]["messages"][0]["content"]
+    steps = [int(x.split("]")[0]) for x in text.split("[step ")[1:]]
+    data = {"steps": [{"step": s, "msc": "11", "confidence": 0.9} for s in steps]}
+    msg = {"stop_reason": "end_turn", "content": [{"type": "text", "text": json.dumps(data)}],
+           "usage": {"input_tokens": 1000, "output_tokens": 500}}
+    return {"custom_id": r["custom_id"], "result": {"type": "succeeded", "message": msg}}
+
+
+def test_no_proof_label_asks_every_step_and_no_proof_area(tmp_path):
+    import pandas as pd
+    proofs, _ = _proofs()
+    cfg = J.load_config(str(J.DEFAULT_CONFIG))
+    by_id = C.proof_index(proofs, [])
+    units = C.plan_units(proofs, [], C.NO_PROOF_LABEL_DESIGN)
+    assert len(units) == 2 * len(proofs) and {u[3] for u in units} == {C.NO_PL}
+    r = C.request_for(units[0], by_id, cfg)["params"]
+    assert r["system"] == C.SYSTEM_NO_PROOF_LABEL
+    assert P.WHOLE_PROOF_LINE not in r["system"] and "proof_msc" not in json.dumps(
+        r["output_config"]["format"]["schema"])
+    assert C.judge_name("claude-haiku-5-5", C.NO_PL, 2) == "claude-haiku-5-5#no_proof_label_r2"
+    assert C.NO_PROOF_LABEL_DESIGN["max_usd"] == 16.0
+    client = SimpleNamespace(messages=SimpleNamespace(batches=FakeBatches(_np_answer)))
+    reqs = [C.request_for(u, by_id, cfg) for u in units]
+    bid = client.messages.batches.create(reqs).id
+    shown = {pid: [s.step for s in p.steps] for pid, p in by_id.items()}
+    got = C.collect_batch(client, {"id": bid, "model": "claude-haiku-5-5"}, {u[0]: u for u in units}, cfg,
+                          tmp_path, shown, by_id)
+    assert got["issues"] == 0
+    df = pd.read_parquet(tmp_path / "batches" / f"{bid}.parquet")
+    assert set(df["judge"]) == {"claude-haiku-5-5#no_proof_label", "claude-haiku-5-5#no_proof_label_r2"}
+    n_steps = sum(len(p.steps) for p in proofs)
+    assert len(df) == 2 * n_steps
