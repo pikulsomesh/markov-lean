@@ -45,8 +45,8 @@ repository's proofs switch (Appendix~\ref{app:projects-like}). Many of these swi
 instance where \texttt{linarith} closes a side inequality (Appendix~\ref{app:walkthroughs}).
 
 % DRAFT
-\paragraph{The same order within proofs.} How often proofs switch and how switches are ordered are different
-questions. Figure~\ref{fig:repositories}B gives the second: each repository's $\rho_{\mathrm{wp}}$ divided by
+\paragraph{The same order within proofs.} Figure~\ref{fig:repositories}B asks how switches are ordered, not how
+often they occur: each repository's $\rho_{\mathrm{wp}}$ divided by
 Mathlib's, with Mathlib's steps put in extractor order (0.862 [0.839, 0.885]) to match how the repositories are
 traced. Pooled over the six, the ratio is 1.009 [0.972, 1.047], for the human-written four 1.012 [0.975, 1.050] and for
 the two AI-written parts 0.983 [0.909, 1.067], and no single repository's interval excludes 1
@@ -56,12 +56,11 @@ order their switches about as Mathlib does.
 % DRAFT
 \paragraph{Mathlib's switch matrix transfers to human-written repositories.} We score how well a switch matrix
 predicts the area a switch goes to, by log loss in bits per switch, using either Mathlib's matrix (7{,}779
-consensus-labelled proofs) or one estimated on the other five repositories (leave one project out). For the
-human-written repositories Mathlib's matrix is better by 0.40 bits [0.23, 0.53], and its potentials rank the shared
-areas like Mathlib's (rank correlation 0.75 [0.58, 0.88] over 13 areas). For the AI-written parts it is worse by 1.42
-bits [1.04, 1.84], mostly because their switches enter areas that no Mathlib consensus label uses (in 33\% of
-Navier--Stokes moves and 17\% of Euler's touch such an area), and because each part is scored by a matrix that
+consensus-labelled proofs) or one estimated on the other five repositories (leave one project out). Mathlib's
+log loss minus the other's is $-0.40$ [$-0.53$, $-0.23$] bits for the human-written repositories (Mathlib predicts
+better), whose potentials also rank the shared areas like Mathlib's (rank correlation 0.75 [0.58, 0.88] over 13
+areas). For the AI-written parts it is $+1.42$ [$+1.04$, $+1.84$] bits, mostly because their switches enter areas
+that no Mathlib consensus label uses (33\% of Navier--Stokes moves and 17\% of Euler's touch one), and because each part is scored by a matrix that
 includes the other part of the same repository. With those steps dropped the difference is $-0.10$ [$-0.40$, $+0.23$]
 bits, and their potentials rank with Mathlib's at 0.14 [$-0.27$, 0.64] over only 6 areas
-(Figure~\ref{fig:repositories}C; Appendix~\ref{app:transfer}). For the AI-written parts, the evidence does not separate the two
-matrices once those areas are removed.
+(Figure~\ref{fig:repositories}C; Appendix~\ref{app:transfer}).
