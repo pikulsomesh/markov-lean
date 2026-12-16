@@ -18,12 +18,13 @@ of them on the StepFun judge's proofs): the no-order reference is near 1 but dep
 
 % DRAFT
 \paragraph{Errors without order.} Our error rates come from gold statements, not steps, so we treat them as assumed.
-Labels with no order and errors at these rates give a $\rho_{\mathrm{wp}}$ of 0.963 to 0.989, and 0.923 to 0.946 if
-4.6\% of labels are shifted by one step, a share inferred from the timing of switches. Two identical Haiku calls
-imply 7.5\% [3.3, 11.7] of labels one step off per call (Appendix~\ref{app:rerun-blocks}), which includes both. The low end
-reaches the observed \resCoherenceWP{} at 7.3\% shifted labels and the whole range at 10.1\%, and over all error
-settings the range is 0.745 to 1.011. So whether the consensus labels keep order beyond label errors is not identified
-(Appendices~\ref{app:error_persistence}, \ref{app:label-alignment} and~\ref{app:paired-stats}).
+Labels with no order and errors at these rates give a $\rho_{\mathrm{wp}}$ of 0.963 to 0.989. Two identical Haiku calls
+imply 7.5\% [3.3, 11.7] of one judge's labels one step off per call, but the consensus keeps a step only where both
+judges agree, and its labels differ between the two runs on 0.9\% [0.5, 1.6] of steps. Error rates that leave trace
+pairs off the goal tree at their observed ratio put the consensus's shifted share at 1.5\% [0.1, 4.6] and give a
+no-order range of 0.934 to 0.992, 0.067 [0.030, 0.103] above the observed \resCoherenceWP{}. Over all error settings the range is 0.745 to 1.011. So the consensus labels keep order
+beyond label errors if trace pairs off the goal tree carry no order of their own; error runs that follow the goal
+tree are not excluded (Appendices~\ref{app:error_persistence}, \ref{app:rerun-blocks} and~\ref{app:shift-joint}).
 
 % DRAFT
 \paragraph{The reading context.} The largest factor is what the labeller reads (Table~\ref{tab:contexts};
@@ -34,9 +35,7 @@ smaller gap whose \cStmt{} interval includes 1. The ratio falls for different re
 whole-proof labels switch more at both distances and most at far pairs (Haiku against \cStmt: adjacent +6.3 [4.8,
 7.9] and far +9.9 [8.3, 11.6] points), while the StepFun judge's switch less, most at adjacent pairs
 (Appendix~\ref{app:adjacent-far}). Noise added to whole-proof labels until they switch as often as one-goal labels explains none of
-Haiku's gap, because its whole-proof labels already switch more often, but 45\% to 72\% of the StepFun judge's; noise
-the size of the disagreement between two identical Haiku calls explains 22\% to 35\%
-(Appendices~\ref{app:noise_lag} and~\ref{app:haiku-noise}). Shown
+Haiku's gap and 45\% to 72\% of the StepFun judge's (Appendices~\ref{app:noise_lag} and~\ref{app:haiku-noise}). Shown
 the steps in random order, Haiku's $\rho_{\mathrm{wp}}$ rises by 0.090 [0.011, 0.175] and Sonnet's does not move
 (+0.000 [$-$0.061, 0.065]; Table~\ref{tab:shuffled-variants}).
 
