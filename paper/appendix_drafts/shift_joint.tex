@@ -1,0 +1,118 @@
+\subsection{The share of labels one step off: three estimates and the no-order range they allow together}
+\label{app:shift-joint}
+
+% DRAFT r31: new subsection, wording is the author's to rewrite. Sources: code src/markov_lean/shift_joint.py
+% (reuses rerun_blocks.load_calls, boundary_estimates and boundary_injection, no_order_null.shift_labels,
+% trace_pinned.weights and wquantile); inputs data/repro (the two calls of rerun_blocks), the drawn replicates
+% results/reframe/tree_no_order/reps.csv.gz and results/reframe/trace_pinned/extra_reps.csv.gz, the switch-timing
+% asymmetry results/robustness/label_alignment/summary.json and the shift grid results/reframe/paired_stats/
+% shift_ranges.csv; numbers results/reframe/shift_joint/REPORT.md, summary.json, readings.csv, rerun_parts.csv.
+% CPU only, no API call:  PYTHONPATH=src python -m markov_lean.shift_joint --out results/reframe/shift_joint
+\paragraph{Three estimates of three quantities.} A label is \emph{one step off} (shifted) when the label meant for
+step $i$ is written at step $i-1$ or $i+1$; the no-order simulation of Appendix~\ref{app:error_persistence} lays such
+shifts, with label errors, over labels that have no order, and asks what $\rho_{\mathrm{wp}}$ they give. The paper
+has three estimates of the shifted share. (i) The switch-timing asymmetry of the consensus labels
+(Appendix~\ref{app:label-alignment}) reads as 4.6\% of labels one step early, with an interval from $-10.8$\% to
+20.2\%; it concerns the whole shifted share of the consensus labels and assumes that aligned labels give a symmetric
+profile. (ii) Two identical Haiku calls (Appendix~\ref{app:rerun-blocks}) give 7.5\% [3.3, 11.7] per call; this
+concerns only the part of one judge's shifting that changes from one call to the next, and it counts a step that the
+two calls give to different sides of an area boundary as a shift, so it bounds that part from above. (iii) Keeping
+the no-order replicates whose ratio on trace-adjacent pairs that are not goal-tree edges (here \emph{F pairs}) falls
+inside the observed interval, 0.984 [0.963, 1.006], leaves a shifted share of at most 4.9\% (97.5\% quantile;
+Appendix~\ref{app:tree-no-order}, Table~\ref{tab:trace-pinned}); this assumes that F pairs carry no order of their
+own. Estimates (i) and (iii) concern the same quantity and agree: 4.6\% lies inside the range that (iii) leaves.
+Estimate (ii) concerns a different one, and the rest of this subsection asks how much of it reaches the consensus.
+All intervals are 95\% percentile intervals from 2{,}000 bootstrap resamples of proofs (seed 0) unless stated.
+
+\paragraph{What reaches the consensus.} The consensus label of a step is the area that Haiku and Sonnet both give in
+one run. A shift that one judge makes and the other does not turns the step into a disagreement between the judges,
+and the step leaves the consensus; only a shift that both judges make at the same step stays. On the 300 proofs that
+both judges labelled twice with the identical request, we compare the two calls of each judge and the consensus labels
+of the two runs (on the 3{,}506 steps with a consensus label in both runs). We split each label set's disagreement
+steps into four kinds: a \emph{displaced boundary} is a single disagreeing step whose two labels are the areas of its
+two neighbours, on which both calls agree and which differ (the pattern a shift leaves); a \emph{lone flip} is a single
+step where one call alone departs from two agreeing neighbours of one area; \emph{other single steps}; and
+\emph{blocks} of two or more consecutive disagreeing steps. Besides the boundary estimator of
+Appendix~\ref{app:rerun-blocks}, the displaced boundaries give a second per-call share: their count over twice the
+count that one unit of shifted share in one call adds, measured by moving known shares of each call's labels
+(Table~\ref{tab:shift-joint}, top). Every displaced boundary counts as a shift there, and in synthetic proofs with 8\%
+of labels shifted per call this estimate gives about 11\%, so it too bounds the call-to-call part from above.
+
+\begin{table}[h]
+  % DRAFT r31: values from results/reframe/shift_joint/REPORT.md and summary.json.
+  \caption{Top: two identical whole-proof calls on 300 proofs, by label set. Disagreement: share of steps whose two
+  labels differ; the next four columns: share of the disagreement steps of each kind (counts in parentheses); last two
+  columns: share of labels one step off per call (shift), from the boundary estimator of Appendix~\ref{app:rerun-blocks}
+  (pooled reference at distances 2 to 5) and from the displaced boundaries alone. Consensus: run 1 against run 2 on the
+  3{,}506 steps of 292 proofs with a consensus label in both runs. Bottom: no-order $\rho_{\mathrm{wp}}$ of the 9{,}000
+  drawn replicates (three labellers that see one goal, error rates and shift share drawn over their measured ranges),
+  weighted by each reading; shift share and no-order $\rho_{\mathrm{wp}}$ as 2.5\%, 50\% and 97.5\% quantiles; gap: no-order
+  minus observed $\rho_{\mathrm{wp}}$ (0.897 [0.874, 0.919]), with a 95\% interval from the weighted replicates and a
+  normal draw for the observed value. F: trace-adjacent pairs that are not goal-tree edges. Haiku interval: 3.3\% to
+  11.7\%. The drawn ranges of the shift share (uniform up to 20.2\% early or 10.3\% late, one direction per replicate)
+  act as a prior, so the weighted shift quantiles depend on them.}
+  \label{tab:shift-joint}
+  \centering\small
+  \begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    Labels & Disagreement & Displaced & Lone flip & Other single & Block & Shift, boundary & Shift, displaced \\
+    \midrule
+    Haiku & 14.9\% [12.9, 17.0] & 5.9\% (45) & 16.1\% (124) & 17.8\% (137) & 60.2\% (463) & 7.5\% [3.3, 11.7] & 8.3\% [5.8, 11.1] \\
+    Sonnet & 9.7\% [8.0, 11.5] & 7.8\% (39) & 18.2\% (91) & 19.6\% (98) & 54.4\% (272) & 4.6\% [1.3, 7.8] & 6.0\% [4.1, 8.0] \\
+    Consensus & 0.9\% [0.5, 1.6] & 6.1\% (2) & 27.3\% (9) & 21.2\% (7) & 45.5\% (15) & 0.1\% [$-1.2$, 1.6] & 0.5\% [0.0, 1.2] \\
+    \bottomrule
+  \end{tabular}
+
+  \medskip
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Reading (weights on the drawn replicates) & Effective $n$ & Shift share & No-order $\rho_{\mathrm{wp}}$ & Gap \\
+    \midrule
+    None & 9{,}000 & 0.3 / 6.8 / 19.2\% & 0.800 to 0.978 & $-0.002$ [$-0.098$, 0.083] \\
+    Switch-timing asymmetry & 7{,}324 & 0.2 / 5.2 / 17.1\% & 0.816 to 0.982 & 0.010 [$-0.082$, 0.089] \\
+    Shift share at most 4.9\%, error rates free & 3{,}238 & 0.1 / 2.4 / 4.8\% & 0.874 to 0.988 & 0.040 [$-0.026$, 0.096] \\
+    Shift share in the Haiku interval, error rates free & 4{,}927 & 3.5 / 7.1 / 11.1\% & 0.835 to 0.952 & 0.000 [$-0.064$, 0.061] \\
+    F ratio inside its interval (Table~\ref{tab:trace-pinned}) & 1{,}399 & 0.1 / 1.6 / 4.9\% & 0.936 to 0.993 & 0.066 [0.031, 0.103] \\
+    F likelihood & 1{,}307 & 0.1 / 1.5 / 4.8\% & 0.933 to 0.992 & 0.067 [0.029, 0.103] \\
+    F likelihood $\times$ timing asymmetry (joint) & 1{,}242 & 0.1 / 1.5 / 4.6\% & 0.934 to 0.992 & 0.067 [0.030, 0.103] \\
+    F likelihood, shift share in the Haiku interval & 302 & 3.4 / 4.0 / 6.2\% & 0.924 to 0.972 & 0.054 [0.021, 0.085] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{The two calls and the consensus.} Haiku's two calls disagree on 14.9\% of steps and Sonnet's on 9.7\%,
+but the consensus labels of the two runs differ on 0.9\% [0.5, 1.6] of the steps that have one in both runs. Of
+Haiku's 769 disagreement steps, 33 (4.3\% [2.2, 7.1]) keep a consensus label in both runs, and so do 2 of its 45
+displaced boundaries. Most of the call-to-call disagreement lies in blocks (60.2\% [54.0, 66.0] of Haiku's
+disagreement steps) and lone or other single steps (33.9\%); displaced boundaries are 5.9\% [4.0, 8.0]. Read as
+shifts, they give 8.3\% [5.8, 11.1] per Haiku call, close to the boundary estimator's 7.5\%. The consensus labels'
+own call-to-call shifting is 0.1\% [$-1.2$, 1.6] (boundary estimator) or 0.5\% [0.0, 1.2] (displaced boundaries), and
+two judges shifting independently at their per-call shares would both shift the same step the same way on 0.17\%
+[0.04, 0.35] of labels. So the 7.5\% is the size of one judge's call-to-call shifting and not an estimate of the
+consensus labels' shifted share; that part of shifting barely reaches the consensus. A shift that both judges make in
+every call, fixed by the request, is invisible to two calls; estimates (i) and (iii) are the ones that bear on it.
+
+\paragraph{The no-order range at the jointly supported share.} Weighting the drawn replicates by the likelihood of the
+observed F ratio and of the observed timing asymmetry (Table~\ref{tab:shift-joint}, bottom, joint row) puts the
+consensus labels' shifted share at 1.5\% with a 95\% range of 0.1\% to 4.6\%, below the 7.3\% at which the low end of
+the no-order range at central error rates reaches 0.90 (Appendix~\ref{app:paired-stats}). At these weights the
+no-order $\rho_{\mathrm{wp}}$ runs from 0.934 to 0.992, the observed 0.897 [0.874, 0.919] lies below it, and the gap is
+0.067 [0.030, 0.103]; each of the three labellers gives a gap interval above 0 (0.063 [0.026, 0.098] to 0.070 [0.032,
+0.105]). At the central error rates alone, shifted shares from 0 to 4.6\% give 0.923 to 0.989 (means over the three
+labellers), just above the observed interval's upper end. What separates the observed value from the no-order range is
+the restriction of the error rates by the F pairs, not the shift share alone: with the shift share held at or below
+4.9\% and the error rates left free, the range is 0.874 to 0.988, which contains the observed value (11\% of the
+replicates are at or below it). Imposing the Haiku two-call interval on the consensus shift share, which the paragraph
+above argues against, gives 0.835 to 0.952 with the error rates free, which contains the observed value, and 0.924 to
+0.972 with the F likelihood, which does not.
+
+\paragraph{Reading.} Once each estimate is read as what it measures, the three are compatible: the label restriction
+bounds the consensus labels' shifted share, the timing asymmetry agrees with it, and together they put it below about
+5\%; the two calls bound one judge's call-to-call shifting, most of which the consensus removes. Under the label restriction, label
+errors and shifts laid along the printed trace at the rates that the labels allow do not reach the observed
+$\rho_{\mathrm{wp}}$, which lies 0.067 [0.030, 0.103] below them. This rests on two conditions. F pairs must carry no
+order of their own; if an order effect lowered them, the labels would carry less error and the no-order range would
+sit closer to 1. And error runs that follow the goal tree, a judge carrying an area from a goal to the goals it
+produces, are not modelled; they would lower tree edges and the trace ratio without lowering F pairs, so this reading
+does not exclude them. Without the restriction of the error rates by F pairs, the measured error ranges leave
+$\rho_{\mathrm{wp}}$ with no order anywhere from 0.874 to 0.988 even at shifted shares below 4.9\%.
