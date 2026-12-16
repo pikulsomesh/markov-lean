@@ -15,7 +15,7 @@ change area, so we keep the \resNumProofs{} proofs with at least 8 tactics (\res
 Table~\ref{tab:data}). A step works on one goal and leaves new ones, so a proof is a tree of goals that the trace
 writes down in one order. We recover the tree from the printed goals: a step's goal is linked to the latest step that
 created the identical goal, or failing that to a step that added it as a hypothesis or created a goal with the same
-target; 8.7\% of steps, mostly goals made inside terms, stay unlinked (Appendix~\ref{app:goal_tree}). A \emph{tree
+target; 8.7\% of the steps after a proof's first, mostly goals made inside terms, stay unlinked (Appendix~\ref{app:goal_tree}). A \emph{tree
 edge} joins a step to the step that works on a goal it produced. Research repositories are traced with our own
 extractor, which lists the tactics of a \texttt{have} block right after it (\emph{extractor order}) and counts nested
 tactic blocks once (Appendix~\ref{app:projects-like}).
