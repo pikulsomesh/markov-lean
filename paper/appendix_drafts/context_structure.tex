@@ -1,0 +1,135 @@
+% DRAFT (Dec 16): new subsection, not \input anywhere yet. Every number comes from
+% results/rebuild/context_structure/REPORT.md and summary.json, written by
+% PYTHONPATH=src python -m markov_lean.context_structure --cases-root <case-labels checkout>/results
+%   --out results/rebuild/context_structure --figure paper/figures/context_structure
+% (src/markov_lean/context_structure.py). Labels: data/repro/pilot_judge_labels.parquet (whole proof, consensus),
+% data/repro/claude_one_goal, claude_contexts and claude_proof_view (Haiku reading contexts); research projects from
+% the case-labels branch (transfer only). 1,000 paired bootstrap resamples of proofs, seed 0; 200 random splits;
+% 5 within-proof shuffles; 50 Mathlib subsamples; 200 removal draws per rate. No API call.
+% Reproduction check: on the 7,578 consensus proofs the module gives 8.28 effective destinations, 0.321 bits of
+% order information and irreversibility 0.127, as Section 4.
+\subsection{Transition structure under each reading context}
+\label{app:context-structure}
+
+% DRAFT: design.
+Section~\ref{sec:transitions} describes the structure of whole-proof consensus labels, and
+Section~\ref{sec:switches} shows that the reading context changes how labels switch. Here we recompute the
+structure of Section~\ref{sec:transitions} from Claude Haiku's labels of the same Mathlib proofs in each reading
+context and compare it, on the same proofs and the same steps, with Haiku's \cWhole{} labels and with the consensus.
+An \emph{area} is a top-level code of the Mathematics Subject Classification (MSC); a \emph{switch} is a change of
+area between consecutive labelled steps. For each pair of labellings we keep the steps both labelled, in proofs of 8
+or more tactics with two or more such steps. Potentials are compared over the areas with at least 0.5\% of the steps
+under both labellings, fitted on the area pairs with 20 or more switches under both (the same pairs in every
+resample). The \emph{Jensen-Shannon divergence} (JSD, in bits) compares the rows of the two switch matrices, weighted
+by their switches, over source areas with 20 or more switches under both. As its reference we split the proofs into
+two random halves and subtract the JSD between the reference labelling on the two halves from the JSD between the
+other labelling on one half and the reference on the other (averaged over both directions and 200 splits), so
+both terms have the same sample sizes and a value near 0 means the destinations differ no more than sampling makes
+them. Intervals are 95\% bias-corrected percentile intervals from 1{,}000 bootstrap resamples of proofs, the same
+resamples for both labellings of a pair. Besides the one-goal contexts we include two yardsticks: the same one-goal
+requests sent a second time, and Claude Sonnet's \cWhole{} labels of the same steps.
+
+\begin{table*}[t]
+  \caption{Transition structure of Haiku's labels in each reading context against its \cWhole{} labels of the same
+  steps (Mathlib). Switches: \cWhole{} / other. $r_\phi$: Spearman correlation of the potentials. Arrivals: Spearman
+  correlation of the areas' shares of switch arrivals. JSD excess: matched-halves Jensen-Shannon divergence of the
+  switch-matrix rows minus its within-\cWhole{} value. $\Delta$: other minus \cWhole, for the effective number of
+  destinations ($D$) and the order information ($I$, bits per move). In brackets: 95\% intervals from 1{,}000 paired
+  bootstrap resamples of proofs. One label per request: the whole proof shown, one step's label asked per request. No bookkeeping line: \cWhole{} without the instruction to give bookkeeping goals the surrounding area. \cGoal, again: the same \cGoal{} requests sent a second time, compared with \cGoal.}
+  \label{tab:context-structure}
+  \centering\small
+  \providecommand{\ctxci}[2]{\begin{tabular}[t]{@{}c@{}}#1\\{\scriptsize #2}\end{tabular}}
+  \begin{tabular}{lrrccccc}
+    \toprule
+    Other labelling & Proofs & Switches & $r_\phi$ & Arrivals & JSD excess & $\Delta D$ & $\Delta I$ \\
+    \midrule
+    \cStmt & 2{,}065 & 5{,}636 / 4{,}268 & \ctxci{0.35}{[$-$0.12, 0.74]} & \ctxci{0.74}{[0.66, 0.82]} & \ctxci{0.097}{[0.075, 0.119]} & \ctxci{$-$1.56}{[$-$1.94, $-$1.20]} & \ctxci{$-$0.275}{[$-$0.305, $-$0.246]} \\
+    \cGoal & 2{,}065 & 5{,}636 / 3{,}982 & \ctxci{0.22}{[$-$0.22, 0.65]} & \ctxci{0.71}{[0.63, 0.79]} & \ctxci{0.118}{[0.094, 0.136]} & \ctxci{$-$1.33}{[$-$1.73, $-$0.91]} & \ctxci{$-$0.267}{[$-$0.296, $-$0.240]} \\
+    \cLem & 1{,}959 & 5{,}601 / 4{,}187 & \ctxci{0.52}{[0.03, 0.95]} & \ctxci{0.70}{[0.60, 0.78]} & \ctxci{0.112}{[0.091, 0.131]} & \ctxci{$-$1.08}{[$-$1.51, $-$0.66]} & \ctxci{$-$0.270}{[$-$0.301, $-$0.243]} \\
+    \cNbr & 1{,}959 & 5{,}601 / 6{,}213 & \ctxci{0.29}{[$-$0.15, 0.69]} & \ctxci{0.94}{[0.87, 0.99]} & \ctxci{0.024}{[0.008, 0.038]} & \ctxci{$-$0.05}{[$-$0.38, 0.27]} & \ctxci{$-$0.233}{[$-$0.261, $-$0.207]} \\
+    One label per request & 1{,}787 & 5{,}162 / 3{,}492 & \ctxci{0.02}{[$-$0.48, 0.49]} & \ctxci{0.72}{[0.62, 0.83]} & \ctxci{0.099}{[0.078, 0.120]} & \ctxci{$-$1.07}{[$-$1.48, $-$0.68]} & \ctxci{$-$0.259}{[$-$0.288, $-$0.229]} \\
+    No bookkeeping line & 1{,}959 & 5{,}601 / 6{,}061 & \ctxci{0.87}{[0.59, 1.00]} & \ctxci{0.98}{[0.95, 1.00]} & \ctxci{0.000}{[$-$0.012, 0.009]} & \ctxci{0.29}{[0.06, 0.53]} & \ctxci{$-$0.023}{[$-$0.046, 0.000]} \\
+    \midrule
+    \multicolumn{8}{l}{\emph{Yardsticks}} \\
+    \cGoal, again & 2{,}065 & 3{,}982 / 3{,}958 & \ctxci{0.91}{[0.50, 1.00]} & \ctxci{0.99}{[0.96, 1.00]} & \ctxci{$-$0.001}{[$-$0.009, 0.007]} & \ctxci{0.03}{[$-$0.11, 0.16]} & \ctxci{0.005}{[$-$0.007, 0.017]} \\
+    Sonnet, \cWhole & 2{,}072 & 6{,}124 / 5{,}259 & \ctxci{0.55}{[0.22, 0.84]} & \ctxci{0.85}{[0.79, 0.90]} & \ctxci{0.071}{[0.053, 0.089]} & \ctxci{$-$0.45}{[$-$0.78, $-$0.14]} & \ctxci{$-$0.031}{[$-$0.058, $-$0.006]} \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+% DRAFT: what holds and what does not.
+\paragraph{Which areas receive switches holds; direction, concentration and order do not.} The areas' shares of
+switch arrivals keep their ranking in every context (rank correlation 0.70 to 0.98 with the \cWhole{} labels,
+Table~\ref{tab:context-structure}), and every one-goal context keeps measure and integration (28) as an area proofs
+leave ($\phi = -0.11$ under \cWhole{} and $-0.12$ under \cStmt, $-0.10$ and $-0.12$ under \cGoal). Real functions
+(26) stay an area proofs enter under \cStmt{} and \cGoal{} but not with one label per request ($+0.10$ against
+$-0.01$). The rest moves with the context. The potentials of the one-goal contexts correlate with the
+\cWhole{} potentials at 0.02 to 0.52, with intervals that include 0 for every context except \cLem, below Sonnet's
+\cWhole{} labels of the same steps (0.55 [0.22, 0.84]) and far below a repeat of the same one-goal requests (0.91
+[0.50, 1.00]); commutative algebra (13) and functional analysis (46), clear sources under \cWhole{} ($-0.18$ and
+$-0.22$ against \cStmt), have potentials near 0 when Haiku reads one goal. Switch destinations differ beyond sampling
+(JSD excess 0.097 to 0.118) and become more concentrated: 1.1 to 1.6 fewer effective destinations. Order information
+falls by 0.23 to 0.28 bits per move, from 0.381 [0.351, 0.408] bits under \cWhole{} to 0.106 [0.088, 0.124] under
+\cStmt{} and 0.114 [0.095, 0.133] under \cGoal, and the irreversibility in excess of the shuffle falls from 0.055
+[0.042, 0.068] to 0.015 [0.002, 0.028] under \cGoal. The analysis hubs lose weight: real functions, measure and
+integration and general topology (26, 28, 54) hold 42.8\% of switch endpoints under \cWhole{} and 31.9\% under \cGoal,
+while number theory (11) gains 2.6 [1.1, 4.2] points. The one-label-per-request run, which shows the whole proof,
+behaves like the one-goal contexts on every one of these quantities, and dropping the bookkeeping line from the
+\cWhole{} prompt changes none of them much (JSD excess 0.000 [$-$0.012, 0.009]), so the structure follows from
+writing all labels of a proof in one answer more than from seeing the proof. \cNbr{} sits between: its destinations
+are close to the \cWhole{} ones (JSD excess 0.024 [0.008, 0.038]), its order information is not. Against the
+consensus labels of the same steps the picture is the same (order information lower by 0.14 to 0.19 bits in every
+other context).
+
+% DRAFT: mixing.
+\paragraph{Mixing.} The observed minus shuffled distance to the proof's mix of areas is 0.076 [0.068, 0.083] at lag
+1 under \cWhole{} on the 1{,}787 proofs all four labellings share, and 0.017 to 0.020 under \cStmt, \cGoal{} and one
+label per request; from lag 4 on it is within 0.012 of 0 in every context (Figure~\ref{fig:context-structure}B). That
+a proof keeps its mix of areas and not their order (Section~\ref{sec:home}) therefore holds in every context; what
+the context changes is how much the next one to three steps depend on the order.
+
+% DRAFT: classifier control.
+\paragraph{Order against the goal-only classifier.} The goal-only classifier (a linear support vector machine, SVM,
+on term frequency-inverse document frequency, TF-IDF, features of the goal's Lean tokens, trained on consensus labels
+and cross-fitted by Mathlib file; accuracy 0.743 against the consensus) labels each goal alone, so its order
+information is what consecutive goals that look alike give. On the 7{,}578 consensus proofs its order information is
+0.257 [0.243, 0.272] bits per move against the consensus's 0.321 [0.304, 0.338], a difference of 0.064 [0.045,
+0.084] bits; its irreversibility excess is 0.065 [0.053, 0.079] against 0.092 [0.082, 0.102], a difference of 0.027
+[0.010, 0.042]. So about a fifth of the order information and about 30\% of the irreversibility excess of
+Section~\ref{sec:transitions} remain beyond this control. The classifier is a strict control: it gives near-copies of a goal the same label every
+time and switches rarely (5{,}265 switches on the steps where the consensus has 8{,}942), so its order information
+exceeds that of Haiku's own one-goal labels (0.290 [0.264, 0.319] against 0.114 [0.095, 0.133] on the same steps).
+Haiku's \cWhole{} labels keep 0.121 [0.086, 0.155] bits more than the classifier, but their irreversibility excess
+does not exceed the classifier's ($-0.018$ [$-0.043$, 0.007]).
+
+% DRAFT: transfer at matched size.
+\paragraph{Transfer at matched size.} Mathlib's switch matrix is estimated from 8{,}987 switches, each
+leave-one-project-out (LOPO) matrix from 4{,}810 to 6{,}756. With Mathlib subsampled by proof to the switch count of
+each LOPO training set (50 subsamples), Mathlib still predicts the switch destinations of the human-written projects
+better than LOPO: $-0.35$ [$-0.50$, $-0.16$] bits per switch, against $-0.40$ [$-0.54$, $-0.24$] with all of
+Mathlib (range over subsamples $-0.40$ to $-0.26$). Matching the training size moves the gap by 0.05 [$-0.01$, 0.14] bits.
+On the AI-written projects LOPO stays better (1.38 [1.02, 1.78] bits).
+
+% DRAFT: label-error sensitivity.
+\paragraph{Fewer switches.} The blind expert gives different areas at the two ends of 7 of 50 judge switches
+(Section~\ref{sec:reliability}). As a sensitivity analysis, not a correction, we remove each consensus switch at
+random with probability 0.5, 0.7 or 0.86 (the implied share of judge switches the expert does not confirm), count it
+as a stay and recompute, 200 times per rate. Random removal assumes that label errors are unrelated to area: it keeps
+the expected proportions of the counts and so tests only how much each quantity rests on the number of switches.
+Endpoint shares do not move (at a rate of 0.86, real functions 16.7\% [15.3, 17.8] against 16.6\% in the full data,
+measure and integration 13.9\% [12.6, 15.2] against 14.0\%). The effective number of destinations falls from 8.28
+to 7.32 [6.92, 7.72], a small-sample bias of the entropy. The potentials are the most fragile: their correlation with
+the full-data potentials is 0.87 [0.61, 0.96] (Spearman) at a rate of 0.5 and 0.52 [0.13, 0.84] at 0.86, where 1{,}252
+switches remain and only 14 area pairs keep 20 or more; the share of asymmetry explained falls from 0.74 to 0.37
+[0.24, 0.52]. If judge switches are mostly errors and the errors are unrelated to area, the hubs and destination
+shares stand, and the direction rests on far fewer switches than its count suggests.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics{figures/context_structure.pdf}
+  \caption{(A) Potentials of Haiku's \cWhole{} and \cGoal{} labels of the same steps (2{,}065 Mathlib proofs; areas
+  with 0.5\% or more of the steps under both, fitted on the 30 area pairs with 20 or more switches under both). The
+  dashed line is equality. (B) Distance from the proof's mix of areas $k$ labelled steps on, observed minus shuffled,
+  for four labellings of the same 1{,}787 proofs and steps; bands are 95\% bootstrap intervals.}
+  \label{fig:context-structure}
+\end{figure}
