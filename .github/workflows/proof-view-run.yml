@@ -13,11 +13,18 @@
 # that finds the run complete does nothing. If the last pass ends with work left and this workflow is on main, it starts
 # the workflow again (at most eight rounds). Once nothing is left it only reports: the labels are on the results branch.
 # The pilot steps and the Claude labels used to draw the sample come from the mac-results branch (never committed).
+#
+# Input view=proof_bare runs the leakage test of the proof view instead (markov_lean.one_goal --view proof_bare): the
+# same proofs, steps, prompt, decoding and repeats, with every tactic hidden and every name in the goals that could
+# cite Mathlib replaced by a placeholder, so the judge reads only the sequence of goals. Its progress and labels go to
+# the results branch proof-bare-labels (judges ...@pv1#proof_bare_r0 and _r1), in their own concurrency group, so it
+# runs beside the proof view. Input repeats=1 asks each step once (repeat 0 only). A push to a branch named
+# proof-bare-run/<anything> starts it with the defaults.
 name: Proof view, one step per call (free NVIDIA judge)
 
 on:
   push:
-    branches: ["proof-view-run/**"]
+    branches: ["proof-view-run/**", "proof-bare-run/**"]
   workflow_dispatch:
     inputs:
       proofs:
@@ -32,13 +39,21 @@ on:
       workers:
         description: "requests in flight at once (each answer takes minutes, so this sets the pace; --rpm still caps it)"
         default: "8"
+      view:
+        description: "proof: whole proof shown; proof_bare: tactics and Mathlib names hidden (results on proof-bare-labels)"
+        type: choice
+        options: [proof, proof_bare]
+        default: proof
+      repeats:
+        description: "times each step is asked: 2 (repeats 0 and 1, as the proof view) or 1 (repeat 0 only)"
+        default: "2"
 
 permissions:
   contents: write
   actions: write
 
 concurrency:
-  group: proof-view-run
+  group: ${{ (inputs.view == 'proof_bare' || startsWith(github.ref_name, 'proof-bare-run/')) && 'proof-bare-run' || 'proof-view-run' }}
   cancel-in-progress: false
 
 defaults:
@@ -48,10 +63,11 @@ defaults:
 env:
   PYTHONUNBUFFERED: "1"
   PROOFS: ${{ inputs.proofs || '1000' }}
-  VIEW: proof
+  VIEW: ${{ (inputs.view == 'proof_bare' || startsWith(github.ref_name, 'proof-bare-run/')) && 'proof_bare' || 'proof' }}
+  REPEATS: ${{ inputs.repeats || '2' }}
   MODEL: ${{ inputs.model || 'stepfun-ai/step-5-preview' }}
   ROUND: ${{ inputs.round || '1' }}
-  RESULTS_BRANCH: proof-view-labels
+  RESULTS_BRANCH: ${{ (inputs.view == 'proof_bare' || startsWith(github.ref_name, 'proof-bare-run/')) && 'proof-bare-labels' || 'proof-view-labels' }}
   MINUTES: "320"
   RPM: "15"
   WORKERS: ${{ inputs.workers || '8' }}
@@ -77,7 +93,8 @@ jobs:
       - name: Settings
         run: |
           [[ "$PROOFS" =~ ^[0-9]+$ ]] || { echo "::error ::proofs must be a number"; exit 1; }
-          [ "$VIEW" = proof ] || { echo "::error ::this workflow runs the proof view only"; exit 1; }
+          [ "$VIEW" = proof ] || [ "$VIEW" = proof_bare ] || { echo "::error ::this workflow runs the proof views only"; exit 1; }
+          [ "$REPEATS" = 1 ] || [ "$REPEATS" = 2 ] || { echo "::error ::repeats must be 1 or 2"; exit 1; }
           [[ "$MODEL" =~ ^[A-Za-z0-9._/:-]+$ ]] || { echo "::error ::bad model name"; exit 1; }
           OUT=$(python -c 'import sys; from markov_lean.one_goal import default_out; print(default_out(sys.argv[1], sys.argv[2]))' "$MODEL" "$VIEW")
           echo "OUT=$OUT" >> "$GITHUB_ENV"
@@ -99,7 +116,7 @@ jobs:
         id: done
         run: |
           python -m markov_lean.one_goal estimate --steps "$STEPS" --labels "$LABELS" --model "$MODEL" --view "$VIEW" \
-            --proofs "$PROOFS" --out "$OUT" | tee estimate.txt
+            --repeats "$REPEATS" --proofs "$PROOFS" --out "$OUT" | tee estimate.txt
           if grep -q ": 0 requests to send" estimate.txt; then echo "done=1" >> "$GITHUB_OUTPUT"; else echo "done=0" >> "$GITHUB_OUTPUT"; fi
       - name: Label (stops before the time limit)
         if: steps.done.outputs.done != '1'
@@ -113,7 +130,7 @@ jobs:
             [ "$left" -gt 300 ] || break
             retry=(); [ "$attempt" = 2 ] && retry=(--retry-failed)
             timeout --signal=INT --kill-after=60 "$left" python -m markov_lean.one_goal label --steps "$STEPS" \
-              --labels "$LABELS" --model "$MODEL" --view "$VIEW" --proofs "$PROOFS" --rpm "$RPM" \
+              --labels "$LABELS" --model "$MODEL" --view "$VIEW" --repeats "$REPEATS" --proofs "$PROOFS" --rpm "$RPM" \
               --workers "$WORKERS" --timeout 300 --out "$OUT" "${retry[@]}" || echo "::warning ::label stopped (pass ${{ matrix.pass }}, attempt $attempt)"
           done
       - name: Export
@@ -138,13 +155,13 @@ jobs:
           rm -rf "${wt:?}/$OUT" && mkdir -p "$wt/$(dirname "$OUT")" && cp -r "$OUT" "$wt/$OUT"
           cd "$wt"
           git add -f "$OUT"
-          git commit -q -m "Proof view, one step per call ($MODEL): pass ${{ matrix.pass }} of run ${{ github.run_id }}" || { echo "no change"; exit 0; }
+          git commit -q -m "Proof view ($VIEW), one step per call ($MODEL): pass ${{ matrix.pass }} of run ${{ github.run_id }}" || { echo "no change"; exit 0; }
           for i in 1 2 3 4 5; do git push -q origin "save:$RESULTS_BRANCH" && exit 0; sleep $((i * 15)); done
           echo "::error ::could not push to $RESULTS_BRANCH; the artifact below still holds this pass"; exit 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: proof-view-pass-${{ matrix.pass }}
+          name: ${{ env.VIEW }}-pass-${{ matrix.pass }}
           path: ${{ env.OUT }}
           if-no-files-found: ignore
           retention-days: 14
@@ -170,7 +187,7 @@ jobs:
           mkdir -p "$OUT"
           git fetch --quiet --depth 1 origin "$RESULTS_BRANCH" && git archive FETCH_HEAD -- "$OUT" | tar -x || true
           python -m markov_lean.one_goal estimate --steps "$STEPS" --labels "$LABELS" --model "$MODEL" --view "$VIEW" \
-            --proofs "$PROOFS" --out "$OUT" | tee estimate.txt
+            --repeats "$REPEATS" --proofs "$PROOFS" --out "$OUT" | tee estimate.txt
           python -m markov_lean.one_goal status --out "$OUT" | tee -a "$GITHUB_STEP_SUMMARY" || true
           if ! grep -q ": 0 requests to send" estimate.txt; then
             [[ "$ROUND" =~ ^[0-9]+$ ]] || ROUND=1
@@ -179,7 +196,7 @@ jobs:
             fi
             echo "Work left: starting round $((ROUND + 1)) on main." | tee -a "$GITHUB_STEP_SUMMARY"
             gh workflow run proof-view-run.yml --ref main -f proofs="$PROOFS" -f model="$MODEL" \
-              -f round="$((ROUND + 1))" -f workers="$WORKERS" \
+              -f round="$((ROUND + 1))" -f workers="$WORKERS" -f view="$VIEW" -f repeats="$REPEATS" \
               || echo "::warning ::could not restart (the workflow must be on main); push the run branch again"
           else
             echo "Complete: labels, echo.parquet and the progress log are on $RESULTS_BRANCH under $OUT." | tee -a "$GITHUB_STEP_SUMMARY"

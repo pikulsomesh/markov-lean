@@ -1,0 +1,125 @@
+# Free-model read of the paper PDF (scripts/pdf_read.py): build paper/main.pdf at a given ref, turn it into
+# text and send it, with a prompt given at dispatch time, to one free NVIDIA-hosted model in a single request.
+#
+# By hand only (Actions > Run workflow, or `gh workflow run pdf-read.yml -f prompt_b64="$(base64 -w0 prompt.md)"`).
+# Needs the repository secret NVIDIA_API_KEY; the NVIDIA API is free and no other key is read.
+#
+# Nothing is committed. The prompt is read from the dispatch event file by the script, never from a step's env or
+# script text (GitHub prints both in the log), and the log shows only lengths. The answer (answer.md) and the run
+# details (meta.json: model, ref sha, characters sent, tokens, seconds) are uploaded as the artifact read-<tag>,
+# kept for 1 day; whoever dispatched it downloads it and then deletes the run.
+#
+# The TeX install and the build are the same as in paper-build.yml. The paper is built from `ref`; the script
+# comes from the commit this workflow runs at, so `ref` may be any branch, tag or sha.
+name: Paper PDF read-through (free NVIDIA model)
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "git ref whose paper to build"
+        default: "main"
+      model:
+        description: "NVIDIA model id (stepfun-ai/step-5-preview or nvidia/nemotron-3.5-super-vl-120b-a12b)"
+        default: "stepfun-ai/step-5-preview"
+      prompt_b64:
+        description: "the prompt, base64-encoded (base64 -w0 prompt.md)"
+        required: true
+      max_chars:
+        description: "characters of paper text to send (the start is kept)"
+        default: "300000"
+      tag:
+        description: "short label for the artifact name: letters, digits and dashes"
+        default: "read"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pdf-read-${{ inputs.tag }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PYTHONUNBUFFERED: "1"
+  PAPER_REF: ${{ inputs.ref }}
+  MODEL: ${{ inputs.model }}
+  MAX_CHARS: ${{ inputs.max_chars }}
+  TAG: ${{ inputs.tag }}
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check inputs
+        run: |
+          [[ "$TAG" =~ ^[A-Za-z0-9-]{1,40}$ ]] || { echo "::error ::tag must be 1 to 40 letters, digits or dashes"; exit 1; }
+          [[ "$MAX_CHARS" =~ ^[1-9][0-9]{0,7}$ ]] || { echo "::error ::max_chars must be a positive whole number"; exit 1; }
+          [[ "$MODEL" =~ ^[A-Za-z0-9._/:-]+$ ]] || { echo "::error ::bad model id"; exit 1; }
+          [[ "$PAPER_REF" =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "::error ::bad ref"; exit 1; }
+          n=$(jq -r '.inputs.prompt_b64 // "" | length' "$GITHUB_EVENT_PATH")
+          [ "$n" -gt 0 ] || { echo "::error ::prompt_b64 is empty"; exit 1; }
+          echo "prompt_b64: ${n} characters; model ${MODEL}; ref ${PAPER_REF}; max_chars ${MAX_CHARS}; tag ${TAG}"
+
+      - uses: actions/checkout@v4
+
+      - name: Check out the paper ref
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          path: paper-src
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      # Same packages as paper-build.yml.
+      - name: Install TeX Live and poppler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-extra texlive-fonts-recommended latexmk poppler-utils
+
+      - name: Build paper/main.pdf
+        working-directory: paper-src
+        run: |
+          rm -f paper/main.pdf   # force a fresh build; the committed PDF is not touched in git
+          make -C paper
+
+      - name: PDF to text
+        run: |
+          pdftotext -layout paper-src/paper/main.pdf paper.txt
+          echo "paper.txt: $(wc -c < paper.txt) bytes, $(wc -l < paper.txt) lines"
+          echo "PAPER_SHA=$(git -C paper-src rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - run: pip install -e .
+
+      - name: Key present?
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          [ -n "$NVIDIA_API_KEY" ] || { echo "::error ::the repository secret NVIDIA_API_KEY is not set; nothing sent"; exit 1; }
+
+      # The script reads the prompt from $GITHUB_EVENT_PATH and prints only lengths.
+      - name: Read-through
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          python scripts/pdf_read.py --paper paper.txt --model "$MODEL" --max-chars "$MAX_CHARS" --tag "$TAG" \
+            --ref "$PAPER_REF" --sha "$PAPER_SHA" --out-dir read-out
+
+      - name: Upload answer and run details
+        uses: actions/upload-artifact@v4
+        with:
+          name: read-${{ inputs.tag }}
+          path: |
+            read-out/answer.md
+            read-out/meta.json
+          if-no-files-found: error
+          retention-days: 1
