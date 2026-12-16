@@ -1,0 +1,108 @@
+% DRAFT for the authors' wording. Not yet \input by main.tex; the paper loop decides where it goes.
+% DRAFT: every number comes from results/rebuild/transfer/ (REPORT.md, summary.json, prediction.csv,
+% DRAFT: differences.csv, potential_spearman.csv, deviations.csv), made by
+% DRAFT:   python -m markov_lean.transfer --out results/rebuild/transfer
+% DRAFT: from existing labels only (no API call). Intervals: 95% bias-corrected percentile intervals from 1,000
+% DRAFT: bootstrap resamples of proofs. Lines marked (reading) interpret the numbers and are not tested claims.
+\subsection{Do Mathlib's area transitions transfer to research projects?}
+\label{app:transfer}
+
+% DRAFT: terms, defined again here because this subsection may be read alone.
+An \emph{area} is the two-digit code of the Mathematics Subject Classification (MSC 2020) that a judge gives to a
+proof step's goal; we use the consensus label (the steps where the two Claude judges, Haiku~5.5 and Sonnet~5.5,
+give the same code). A \emph{move} is a pair of consecutive labelled steps of one proof and a \emph{switch} is a move
+between two different areas. The move matrix $P$ has entries $P_{ab}$, the share of moves out of area $a$ that go
+to $b$; the switch matrix $Q$ drops the diagonal of $P$ and renormalises each row, so $Q_{ab}$ is where a proof
+goes when it leaves $a$. We estimate $P$ and $Q$ on the 7{,}779 consensus-labelled Mathlib proofs of the pilot
+sample and ask how well they predict the next area in the research projects (proofs of eight or more tactics): the
+prime number theorem project (PNT+), Carleson's theorem, sphere packing and the polynomial Freiman--Ruzsa
+conjecture (PFR), written by people, and the Navier--Stokes and Euler projects, written by AI systems.
+
+% DRAFT: models and scores.
+We compare Mathlib's $P$ and $Q$ with three baselines. \emph{Leave one project out} (LOPO) estimates the same
+matrices on the five other research projects, never on the project scored. The \emph{destination frequency}
+predicts each area's share of arrivals in Mathlib whatever the current area (for switches, the share of switch
+arrivals with the current area removed). \emph{Uniform} spreads the probability over the 63 MSC codes (62 for
+switches). Every model adds one to every cell over the 63 codes before normalising (add-one smoothing), so an area
+a training corpus never shows still gets a small probability. We score the \emph{log loss}, the mean of
+$-\log_2$ of the probability a model gives the area that comes next (bits per move; uniform gives 5.98 bits, and
+5.95 for switches), and top-1 and top-3 accuracy. Intervals redraw the proofs of every corpus at once and
+re-estimate every model.
+
+% DRAFT: headline, human-written projects.
+On the human-written projects, Mathlib's $Q$ gives the destination of a switch a log loss of 3.91 [3.80, 4.06]
+bits, against 4.31 [4.18, 4.45] for LOPO and 4.23 [4.12, 4.34] for the destination frequency
+(Table~\ref{tab:transfer}). Mathlib minus LOPO is $-0.40$ [$-0.53$, $-0.23$] bits and Mathlib minus the frequency
+$-0.31$ [$-0.40$, $-0.22$]: Mathlib's switch structure predicts where a human-written research proof goes next
+better than the other projects do, and better than knowing only which areas are common. The gain is in the
+probabilities more than in the ranking: top-3 accuracy is 53.5\% [49.7, 57.2] for Mathlib's $Q$, 46.6\% [44.3, 48.9]
+for LOPO and 56.5\% [54.8, 58.2] for the frequency (Mathlib minus frequency $-3.0$ [$-6.4$, $+0.5$] points). Over all
+moves, stays included, Mathlib's $P$ gives 1.78 [1.71, 1.85] bits per move against 2.08 [2.01, 2.16] for LOPO.
+
+% DRAFT: AI-written projects and the areas Mathlib lacks.
+On the AI-written projects the order reverses: Mathlib's $Q$ gives 5.16 [4.86, 5.47] bits per switch, LOPO 3.74
+[3.47, 4.03], and Mathlib minus the frequency is $+0.00$ [$-0.15$, $+0.16$]. Much of this gap comes from areas
+Mathlib's consensus labels never use: 33\% of Navier--Stokes moves touch partial differential equations (35),
+integral equations (45), differential geometry (53) or fluid mechanics (76), 17\% of Euler moves touch 35 or 76,
+and 27\% of PFR moves touch information theory (94); no move of PNT+, Carleson or sphere packing does. Add-one
+smoothing gives these areas a small probability under every Mathlib-based model, and LOPO a larger one when
+another project uses them. When we drop the project steps in areas Mathlib does not use, Mathlib minus LOPO on
+switches becomes $-0.10$ [$-0.40$, $+0.23$] bits for the AI-written projects and $-0.46$ [$-0.62$, $-0.31$] for the
+human-written ones. LOPO for Navier--Stokes includes Euler and the reverse, two projects on fluid equations, so
+LOPO has the missing areas and Mathlib does not (reading). With smoothing of 0.1 instead of 1 per cell, Mathlib
+minus LOPO on switches is $-0.51$ [$-0.68$, $-0.30$] bits (human-written) and $+2.06$ [$+1.61$, $+2.54$] (AI-written).
+
+\begin{table*}[t]
+\centering
+% DRAFT: rows generated from results/rebuild/transfer/prediction.csv and differences.csv (run = consensus).
+\caption{Predicting the destination of a switch in research projects (proofs of eight or more tactics) with the
+switch matrix estimated on Mathlib, on the other projects (LOPO) or as Mathlib's destination frequency. Log loss in
+bits per switch (uniform: 5.95); the last two columns are paired differences (negative: Mathlib better). Switches
+scored: 6{,}110 human-written (PNT+ 1{,}943, Carleson 2{,}279, sphere packing 519, PFR 1{,}369) and 979 AI-written
+(Navier--Stokes 646, Euler 333). 95\% intervals from 1{,}000 bootstrap resamples of proofs. All moves, top-1 and top-3 accuracy are in
+\texttt{results/rebuild/transfer/REPORT.md}.}
+\label{tab:transfer}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Corpus & Mathlib & LOPO & Frequency & Mathlib $-$ LOPO & Mathlib $-$ frequency\\
+\midrule
+Human-written, pooled & 3.91 [3.80, 4.06] & 4.31 [4.18, 4.45] & 4.23 [4.12, 4.34] & $-$0.40 [$-$0.53, $-$0.23] & $-$0.31 [$-$0.40, $-$0.22]\\
+AI-written, pooled & 5.16 [4.86, 5.47] & 3.74 [3.47, 4.03] & 5.16 [4.92, 5.43] & $+$1.42 [$+$1.04, $+$1.84] & $+$0.00 [$-$0.15, $+$0.16]\\
+\midrule
+PNT+ & 3.20 [3.07, 3.33] & 3.42 [3.25, 3.60] & 3.52 [3.41, 3.62] & $-$0.22 [$-$0.40, $-$0.06] & $-$0.32 [$-$0.42, $-$0.23]\\
+Carleson & 3.62 [3.39, 3.89] & 3.68 [3.48, 3.88] & 3.75 [3.59, 3.93] & $-$0.06 [$-$0.32, $+$0.26] & $-$0.13 [$-$0.28, $+$0.08]\\
+Sphere packing & 3.74 [3.46, 4.03] & 3.98 [3.60, 4.39] & 4.01 [3.85, 4.20] & $-$0.24 [$-$0.55, $+$0.06] & $-$0.28 [$-$0.47, $-$0.05]\\
+PFR & 5.48 [5.23, 5.71] & 6.75 [6.63, 6.86] & 6.10 [5.85, 6.36] & $-$1.27 [$-$1.55, $-$1.00] & $-$0.63 [$-$0.81, $-$0.44]\\
+Navier--Stokes & 5.26 [4.88, 5.60] & 3.57 [3.26, 3.89] & 5.18 [4.86, 5.50] & $+$1.69 [$+$1.34, $+$2.09] & $+$0.08 [$-$0.08, $+$0.24]\\
+Euler & 4.98 [4.45, 5.54] & 4.08 [3.65, 4.54] & 5.12 [4.67, 5.60] & $+$0.89 [$+$0.28, $+$1.57] & $-$0.15 [$-$0.40, $+$0.15]\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% DRAFT: direction (potentials).
+The \emph{potential} of an area is the least-squares fit $\phi$ with $\phi_b - \phi_a \approx \log(N_{ab}/N_{ba})$
+over area pairs with 20 or more switches, $N_{ab}$ counting switches from $a$ to $b$; a high potential marks an area
+proofs flow into. On the areas both corpora use often (0.5\% or more of labelled steps), the Spearman rank
+correlation between Mathlib's potentials and the human-written projects' is 0.75 [0.58, 0.88] (13 areas), and with
+the AI-written projects' 0.14 [$-0.27$, 0.64] (6 areas). Over the four human-written projects it ranges from 0.33
+[0.01, 0.65] (sphere packing, 8 areas) to 0.75 [0.41, 0.97] (Carleson, 9 areas). With six or fewer areas a rank correlation is coarse.
+
+% DRAFT: where projects differ (Jensen-Shannon divergence).
+To find where projects leave Mathlib's pattern we compare, for each source area with 20 or more switches out of it
+in both corpora, the destination distributions by the Jensen--Shannon divergence (JSD, in bits: 0 for the same
+distribution, 1 for disjoint ones), minus a floor, the mean JSD of two samples of the same sizes drawn from
+Mathlib's own distribution. The largest excesses are in PFR, where switches out of group theory (20) go to
+information theory in 39\% of cases against none in Mathlib (JSD 0.67 [0.58, 0.77], floor 0.05) and switches out
+of measure and integration (28) go to probability (60) in 44\% against 9\% (JSD 0.60 [0.55, 0.66], floor 0.02). In
+PNT+, switches out of number theory (11) go to real functions (26) in 68\% against 21\% (JSD 0.38 [0.32, 0.44]); in
+Navier--Stokes, 42\% of switches out of real functions (26) go to partial differential equations, and in Euler
+28\% go to ordinary differential equations (34), against none in Mathlib. These are the subjects of the projects, so a project's own topic, not a different way of
+moving between areas, is the likeliest source of the deviations (reading).
+
+% DRAFT: the mixed Riemann hypothesis project, only under the StepFun judge.
+The mixed Riemann hypothesis (RH) project has no Claude labels. Under the StepFun judge's labels of the projects
+(PFR has none and is left out; Mathlib still under the Claude consensus, so the comparison also crosses judges), Mathlib's $Q$ gives RH switches
+4.47 [4.21, 4.77] bits against 5.60 [5.28, 5.92] for LOPO (difference $-1.13$ [$-1.53$, $-0.73$]), and Mathlib minus
+LOPO is $-0.04$ [$-0.36$, $+0.29$] for the human-written and $+1.04$ [$+0.73$, $+1.37$] for the AI-written projects,
+the same direction as under the consensus (reading).
