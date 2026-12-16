@@ -116,15 +116,13 @@ def tree_relations(path: Path = TREE, ctx_path: Path = TREE_CTX) -> list[dict]:
 
 def expert_rates(path: Path = BLIND) -> list[dict]:
     """The judges' adjacent switch rate (consensus, all Mathlib moves) and the rate corrected with one expert's
-    labels of the goal alone (the second, blind expert pass): all sampled pairs, and the pairs with no step the
-    expert marked unsure, a subset the expert chose (exact intervals)."""
+    labels of the goal alone (the second, blind expert pass), on all sampled pairs (exact interval). The pairs with no
+    step marked unsure are a subset the expert chose, so they are left to the appendix."""
     S = json.loads(path.read_text())
     return [
         {"label": "Judges\n(consensus)", "value": float(S["judge_switch_rate"]), "ci": None},
         {"label": "Expert,\ngoal alone", "value": float(S["corrected"]["rate"]),
          "ci": tuple(S["corrected"]["exact_ci"])},
-        {"label": "Expert, pairs\nmarked sure", "value": float(S["corrected_sure_only"]["rate"]),
-         "ci": tuple(S["corrected_sure_only"]["exact_ci"]), "chosen": True},
     ]
 
 
