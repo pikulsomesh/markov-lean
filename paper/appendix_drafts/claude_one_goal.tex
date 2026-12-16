@@ -41,12 +41,19 @@ the request counts are in \texttt{data/\allowbreak{}repro/\allowbreak{}claude\_o
 \texttt{data/\allowbreak{}repro/\allowbreak{}claude\_contexts}.
 
 % DRAFT r23: why 2,114 and 2,000 give the same ratios.
-\paragraph{Two populations.} The 114 two-step proofs hold no pair of steps 3 or more apart, so they add no matched
-pair to $\rho_{\mathrm{wp}}$, and the ratios on 2{,}114 and on 2{,}000 proofs agree to the third decimal (\cGoal:
-1.019 on both; \cStmt: 0.989 and 0.990).
+% DRAFT r33: tree edges told apart (results/reframe/tree_edges_contexts{,_de}/haiku_A/summary.json: 33,234 and
+% 30,535 labelled steps, 28,429 and 26,151 tree edges; results/reframe/paired_stats/REPORT.md Part 1, set abc: A on
+% the 26,209 tree edges shared with B and C, 0.728 [0.664, 0.799]).
+\paragraph{Two populations.} The 114 proofs outside the 2{,}000 carry one-goal labels on two steps each, which hold no
+pair of steps 3 or more apart, so they add no matched pair to $\rho_{\mathrm{wp}}$, and the ratios on 2{,}114 and on
+2{,}000 proofs agree to the third decimal (\cGoal: 1.019 on both; \cStmt: 0.989 and 0.990). The \cWhole{} tree-edge
+value on the 2{,}114 proofs (0.749 in Table~\ref{tab:claude-one-goal}, against 0.728 on the 2{,}000 in
+Table~\ref{tab:contexts}) differs because that run keeps Haiku's whole-proof labels on every step of the 114 proofs
+(28{,}429 tree edges against 26{,}151); on the steps that carry one-goal labels the 2{,}114 proofs give 0.728 [0.664,
+0.799] (Appendix~\ref{app:paired-stats}).
 % DRAFT r24: the shares of proofs that change area are now given on both populations; the main text uses the 2,000
 % (Appendix population-checks).
-They do enter the shares of proofs that change area, which Appendix~\ref{app:population-checks} gives on both.
+The 114 proofs do enter the shares of proofs that change area, which Appendix~\ref{app:population-checks} gives on both.
 
 % DRAFT r23: table of the main estimates; every value from the files named in the comment at the top.
 \begin{table}[h]
@@ -125,7 +132,7 @@ whole-minus-one-goal differences within their intervals. Figure~\ref{fig:tree-vi
 2{,}114 proofs for \cStmt{} and \cGoal{} (15.0 and 18.7 points below \cWhole) and on the 2{,}000 for \cNbr{} and
 \cLem, which were run on the 2{,}000 only; Appendix~\ref{app:main-full} gives the shares on the 2{,}000. Haiku's
 $\rho_{\mathrm{wp}}$ in the \cWhole, \cStmt{} and \cGoal{} contexts is given on the 2{,}114, and equals its value on
-the 2{,}000 to the third decimal, because a two-step proof holds no matched pair.
+the 2{,}000 to the third decimal, because two labelled steps hold no matched pair.
 
 \paragraph{Sample design and reweighting.} The order behind the 2{,}000 proofs allocates shown steps across the 41
 proof-label areas of the pilot proofs with two or more shown steps, so it is not proportional to proof area: five

@@ -44,9 +44,9 @@ SUPPORTS = {
     "app:wt:rh": r"Riemann hypothesis walkthrough, Sec.~\ref{sec:cases}",
     "app:repro": r"data, code and the source of every number, Sec.~\ref{sec:data}",
     # DRAFT r17: every appendix subsection the main text cites is now listed (A.1, A.2, C.3, C.5, C.6, G.1, V.1, X.3).
-    "app:judge-prompt": r"the judges' prompt, Sec.~\ref{sec:discussion}",
+    "app:judge-prompt": r"the judges' prompt, Sec.~\ref{sec:method}",
     "app:data-flow": r"the population behind each count",
-    "app:area-chord": r"prevalence and switch rates, Sec.~\ref{sec:switches}",
+    "app:area-chord": r"prevalence and merged codes, Secs.~\ref{sec:projects} and~\ref{sec:discussion}",
     "app:confound": r"$\rho_{\mathrm{wp}}$, Sec.~\ref{sec:coherence-def}",
     "app:review-checks": r"Table~\ref{tab:three-ratios}, Sec.~\ref{sec:switches}",
     "app:spec-resampling": r"resampling units; shuffled order by judge, Sec.~\ref{sec:switches}",
@@ -62,21 +62,21 @@ SUPPORTS = {
     "app:tree-no-order": r"no-order range for tree edges, Sec.~\ref{sec:tree}",
     "app:routine-tactics": r"routine steps removed, Sec.~\ref{sec:switches}",
     "app:names-hidden-vs-batched": r"StepFun rows of Table~\ref{tab:three-ratios}",
-    "app:claude-one-goal": r"Claude context rows, Sec.~\ref{sec:switches}",
+    "app:claude-one-goal": r"Claude rows of Table~\ref{tab:contexts}, Sec.~\ref{sec:switches}",
     # DRAFT r24: new subsection with the population checks.
     "app:population-checks": r"reweighting, long proofs, Secs.~\ref{sec:switches} and~\ref{sec:discussion}",
     "app:two-judge-model": r"steps the judges disagree on, Sec.~\ref{sec:switches}",
-    "app:third-judge": r"judge choice and the StepFun judge, Secs.~\ref{sec:data} and~\ref{sec:reliability}",
+    "app:third-judge": r"judge choice and the StepFun judge, Secs.~\ref{sec:method} and~\ref{sec:reliability}",
     "app:judge-switch-replication": r"single switches replicate poorly, Sec.~\ref{sec:reliability}",
     "app:judge-families": r"judges from other developers, Sec.~\ref{sec:reliability}",
     "app:gold-by-area": r"accuracy at switches and stays, Sec.~\ref{sec:switches}",
     # DRAFT r20: two subsections the main text now cites.
     "app:gold-by-source": r"accuracy without name cues, Sec.~\ref{sec:reliability}",
     "app:folder-echo": r"labels and the theorem's folder, Sec.~\ref{sec:reliability}",
-    "app:goal-constants": r"a judge-free labeller, Sec.~\ref{sec:switches}",
+    "app:goal-constants": r"a judge-free labeller, Sec.~\ref{sec:prev-mathlib}",
     "app:judge-free-agree": r"judge-free agreement with switches, Sec.~\ref{sec:switches}",  # r14: "floor" dropped
     "app:expert": r"expert check, Sec.~\ref{sec:reliability}",
-    "app:ppi_exact": r"expert-corrected switch rate, Sec.~\ref{sec:reliability}",
+    "app:ppi_exact": r"exact intervals, expert-corrected rate, Secs.~\ref{sec:coherence-def} and~\ref{sec:reliability}",
     "app:dynamics": r"detours and dominant area, Sec.~\ref{sec:home}",
     "app:home-model": r"home-and-excursion model, Sec.~\ref{sec:home}",
     "app:home-nulls": r"Figure~\ref{fig:area-moves}D, Sec.~\ref{sec:home}",
@@ -86,7 +86,7 @@ SUPPORTS = {
     "app:lemma-history": r"background to Sec.~\ref{sec:premises}",
     "app:retrieval": r"area filters in retrieval, Sec.~\ref{sec:premises}",
     "app:projects": r"case studies, Sec.~\ref{sec:projects}",
-    "app:projects-like": r"Figure~\ref{fig:projects-like}, Sec.~\ref{sec:projects}",
+    "app:projects-like": r"Figure~\ref{fig:projects-like}, Sec.~\ref{sec:cases}",
     "app:case-pairs": r"area pairs and what each project proves, Sec.~\ref{sec:projects}",
     "app:walkthroughs": r"case studies, Sec.~\ref{sec:projects}",
     # DRAFT r22: the main text cites this appendix (Sec. 4.2 label-free switch share; Sec. 4.4 MSM prior).
@@ -105,8 +105,10 @@ SUPPORTS = {
     # DRAFT r27: subsections that hold text moved out of the main body, and the Figure 2A proof.
     "app:related-main": r"related work in full, Sec.~\ref{sec:related}",
     "app:tree-view-proof": r"Figure~\ref{fig:tree-view}A, Sec.~\ref{sec:projects}",
-    "app:main-full": r"full text of Secs.~\ref{sec:reliability} and~\ref{sec:switches}",
+    "app:main-full": r"full text of Secs.~\ref{sec:reliability} to~\ref{sec:discussion}",
     "app:downstream": r"retrieval and proof search, Sec.~\ref{sec:premises}",
+    # r33: entries checked against where sections/reframe/*.tex cites each label (judge-prompt, area-chord,
+    # claude-one-goal, third-judge, goal-constants, ppi_exact, projects-like, main-full corrected).
     # r31: every appendix subsection is listed, including those the main text reaches only through their section.
     "app:order_sim": r"persistent errors without order, Sec.~\ref{sec:switches}",
     "app:coherence-robustness": r"ratio across label sources and codes, Sec.~\ref{sec:switches}",
