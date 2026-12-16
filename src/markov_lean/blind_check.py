@@ -115,7 +115,12 @@ def corrected_rate(pairs: pd.DataFrame, N: dict[str, int], sure_only: bool = Fal
     for h in x:
         idx = rng.integers(0, len(x[h]), size=(B, len(x[h])))
         boot += w[h] * x[h][idx].mean(axis=1)
-    return {"n": {h: int(len(v)) for h, v in x.items()},
+    from .ppi_exact import intervals
+
+    iv = intervals([w["A1"], w["A0"]], [int(x["A1"].sum()), int(x["A0"].sum())], [len(x["A1"]), len(x["A0"])],
+                   seed=seed)
+    return {"n": {h: int(len(v)) for h, v in x.items()}, "x": {h: int(v.sum()) for h, v in x.items()},
+            "exact_ci": [float(v) for v in iv["exact"]], "jeffreys_ci": [float(v) for v in iv["jeffreys"]],
             "confirm_A1": [float(x["A1"].mean()), wilson(x["A1"].sum(), len(x["A1"]))],
             "switch_in_A0": [float(x["A0"].mean()), wilson(x["A0"].sum(), len(x["A0"]))],
             "rate": float(est), "ci": [float(np.quantile(boot, 0.025)), float(np.quantile(boot, 0.975))]}
@@ -174,8 +179,9 @@ def report(res: dict) -> str:
         lines.append(f"- {title} (A1 {r['n']['A1']}, A0 {r['n']['A0']} pairs): judge switches the expert also "
                      f"labels a switch {_fmt(r['confirm_A1'][0])} {_ci(r['confirm_A1'][1])}; judge stays the "
                      f"expert labels a switch {_fmt(r['switch_in_A0'][0])} {_ci(r['switch_in_A0'][1])}; "
-                     f"corrected switch rate {_fmt(r['rate'])} {_ci(r['ci'])} against the judges' "
-                     f"{_fmt(res['judge_switch_rate'])}.")
+                     f"corrected switch rate {_fmt(r['rate'])}, exact interval {_ci(r['exact_ci'])} (Jeffreys "
+                     f"{_ci(r['jeffreys_ci'])}; bootstrap {_ci(r['ci'])}, which under-covers when a stratum has few "
+                     f"switches) against the judges' {_fmt(res['judge_switch_rate'])}.")
     lines += ["", "Labels from one expert with the goal alone carry their own error, so the corrected rate is the "
               "rate this labeller would give, not a true rate. Pairs with a can't-tell are left out.", ""]
     return "\n".join(lines)

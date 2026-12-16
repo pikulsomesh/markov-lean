@@ -1,0 +1,120 @@
+{
+ "seed": 0,
+ "n_boot": 1000,
+ "rows": [
+  {
+   "variant": "headline",
+   "description": "unlinked steps hung under their trace predecessor (the paper's)",
+   "relation": "tree edges (A and B)",
+   "pairs": 74470,
+   "switches": 6462,
+   "switch_rate": 0.08677319726064187,
+   "switch_rate_ci": [
+    0.08300007955168173,
+    0.09039826638175749
+   ],
+   "proofs_with_pair": 7662,
+   "matched_pairs": 25695,
+   "coverage": 0.34503827044447427,
+   "far_rate_matched": 0.13750613626366565,
+   "rho": 0.6795500658313229,
+   "rho_ci": [
+    0.6526855660796097,
+    0.7089066182089443
+   ],
+   "classifier_rho": 0.911617403135077,
+   "classifier_rho_ci": [
+    0.8689864658555452,
+    0.9558825332630901
+   ],
+   "calibrated": 0.7454334060476816,
+   "calibrated_ci": [
+    0.6999694096762923,
+    0.7942645415345847
+   ],
+   "proofs": 7781,
+   "labelled_steps": 91050,
+   "reference_pairs": 424305,
+   "unlinked_labelled_steps": 7214
+  },
+  {
+   "variant": "drop_proofs",
+   "description": "proofs with any unlinked step left out",
+   "relation": "tree edges (A and B)",
+   "pairs": 36058,
+   "switches": 2873,
+   "switch_rate": 0.07967718675467303,
+   "switch_rate_ci": [
+    0.07475426388687924,
+    0.08439194107702101
+   ],
+   "proofs_with_pair": 4009,
+   "matched_pairs": 10785,
+   "coverage": 0.29910144766764657,
+   "far_rate_matched": 0.11747588628953884,
+   "rho": 0.7087734762767284,
+   "rho_ci": [
+    0.6576977241211968,
+    0.7576860048978628
+   ],
+   "classifier_rho": 0.8811633055589958,
+   "classifier_rho_ci": [
+    0.8181175946866567,
+    0.9454858970278791
+   ],
+   "calibrated": 0.8043610892615347,
+   "calibrated_ci": [
+    0.7277324115260965,
+    0.8883171797895498
+   ],
+   "proofs": 4048,
+   "labelled_steps": 40647,
+   "reference_pairs": 146142,
+   "unlinked_labelled_steps": 0
+  },
+  {
+   "variant": "unlinked_roots",
+   "description": "unlinked steps start trees of their own",
+   "relation": "tree edges (A and B)",
+   "pairs": 74470,
+   "switches": 6462,
+   "switch_rate": 0.08677319726064187,
+   "switch_rate_ci": [
+    0.08300007955168173,
+    0.09039826638175749
+   ],
+   "proofs_with_pair": 7662,
+   "matched_pairs": 22928,
+   "coverage": 0.3078823687390896,
+   "far_rate_matched": 0.13284527570628143,
+   "rho": 0.6976645353089698,
+   "rho_ci": [
+    0.6673711967759293,
+    0.7283760159885685
+   ],
+   "classifier_rho": 0.9124573258923343,
+   "classifier_rho_ci": [
+    0.8648733310770041,
+    0.9565397510119238
+   ],
+   "calibrated": 0.7645996316887382,
+   "calibrated_ci": [
+    0.7158192239315023,
+    0.8185497921209868
+   ],
+   "proofs": 7781,
+   "labelled_steps": 91050,
+   "reference_pairs": 296860,
+   "unlinked_labelled_steps": 7214
+  }
+ ],
+ "unlinked": {
+  "steps": 10467,
+  "share_of_steps_after_first": 0.08712625690883666,
+  "proofs_with_unlinked_step": 3967,
+  "proofs": 8423
+ },
+ "inputs": "Inputs: `data/repro/pilot_judge_labels.parquet`, `data/repro/pilot_steps.parquet`: 128559 tactic steps of 8423 proofs, consensus labels. 1000 proof-bootstrap resamples, seed 0. No API call.",
+ "command": "PYTHONPATH=src python -m markov_lean.unlinked_steps --labels data/repro/pilot_judge_labels.parquet --steps data/repro/pilot_steps.parquet --out results/robustness/unlinked_steps --n-boot 1000 --seed 0",
+ "seconds": 110.19914746284485
+}
