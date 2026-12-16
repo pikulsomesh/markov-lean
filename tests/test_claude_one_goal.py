@@ -194,3 +194,20 @@ def test_proof_view_collect_keeps_asked_and_echoed_step(tmp_path):
     assert (df["step"] == df["asked_step"]).all() and (df["echoed_step"] == df["asked_step"]).all()
     assert (df["shown_offset"] == 0).all()
     assert set(zip(df.proof_id, df.step)) == {(p.proof_id, s.step) for p in proofs for s in p.steps}
+
+
+def test_trim_drops_whole_proofs_from_the_unsubmitted_rest(tmp_path):
+    units = [[f"pv-h-{i:07d}", "m", "proofs", "proof_view", 1, f"p{i % 10}", i] for i in range(100)]
+    C.write_plan(tmp_path, units, {})
+    state = {"batches": [{"id": "b1", "model": "m", "start": 0, "end": 20}],
+             "collected": {"b1": {"model": "m", "requests": 20, "usd": 2.0}},
+             "halted": "projected $10.00 is over the $8.00 cap; the rest was not submitted"}
+    C.write_state(tmp_path, state)
+    assert C.trim(tmp_path, 8.0, seed=1) == 0
+    new, st = C.read_units(tmp_path), C.read_state(tmp_path)
+    assert new[:20] == units[:20]  # the submitted prefix is untouched
+    assert len(new) <= 80 and st["trimmed"]["projected_usd"] <= 8.0
+    dropped = set(st["trimmed"]["dropped_proofs"])
+    assert dropped and all(u[5] not in dropped for u in new[20:])
+    assert all(u[5] in dropped for u in units[20:] if u not in new)  # only whole proofs are dropped
+    assert st["halted"] is None and C.projection(st, new)["usd"] <= 8.0

@@ -499,6 +499,49 @@ def advance(out: Path, by_id: dict[str, J.Proof], cfg: J.JudgeConfig, client: An
     return 0
 
 
+def trim(out: Path, usd: float, seed: int = 0, echo: Callable[[str], None] = print) -> int:
+    """Fit a halted run under ``usd`` by dropping whole proofs, at random, from the requests not yet submitted.
+
+    The projection is the pilot's billed cost per request times the requests planned; the submitted prefix is kept,
+    and the rest is kept for a seeded random subset of proofs, in its original order, while the projection stays
+    within ``usd``. The dropped proofs are recorded in ``state.json``; nothing is submitted."""
+    units, state = read_units(out), read_state(out)
+    per = spent(state)
+    if len(per) != 1 or not next(iter(per.values()))["requests"]:
+        echo("trim needs one model with a collected pilot")
+        return 1
+    model, s = next(iter(per.items()))
+    cost = s["usd"] / s["requests"]
+    upto = submitted_upto(state).get(model, 0)
+    head, tail = units[:upto], units[upto:]
+    budget = int(usd / cost)
+    if len(units) <= budget:
+        echo(f"{len(units):,} requests already fit ${usd:.2f}; nothing trimmed")
+        return 0
+    by_proof: dict[str, int] = {}
+    for u in tail:
+        by_proof[u[5]] = by_proof.get(u[5], 0) + 1
+    order = sorted(by_proof)
+    random.Random(seed).shuffle(order)
+    keep, n = set(), len(head)
+    for pid in order:
+        if n + by_proof[pid] <= budget:
+            keep.add(pid)
+            n += by_proof[pid]
+    units = head + [u for u in tail if u[5] in keep]
+    dropped = sorted(set(by_proof) - keep)
+    proj = round(cost * len(units), 2)
+    state["halted"] = None
+    state["trimmed"] = {"usd_target": usd, "seed": seed, "requests": len(units), "projected_usd": proj,
+                        "dropped_proofs": dropped}
+    state["projection"] = {"per_model": {model: proj}, "usd": proj}
+    with gzip.open(out / "units.json.gz", "wt") as f:
+        json.dump(units, f)
+    write_state(out, state)
+    echo(f"Trimmed to {len(units):,} requests (projected ${proj:.2f}); {len(dropped):,} proofs dropped from the rest")
+    return 0
+
+
 # --------------------------------------------------------------------------- export and status
 
 
@@ -554,6 +597,9 @@ def main(argv: list[str] | None = None, client: Any = None, echo: Callable[[str]
         p.add_argument("--premises", default=str(DEFAULT_PREMISES))
     sub.add_parser("export")
     sub.add_parser("status")
+    t = sub.add_parser("trim")
+    t.add_argument("--usd", type=float, required=True)
+    t.add_argument("--seed", type=int, default=0)
     a = ap.parse_args(argv)
     design = DESIGNS[a.design]
     out = Path(a.out) if a.out else Path(design.get("out", DEFAULT_OUT))
@@ -563,6 +609,8 @@ def main(argv: list[str] | None = None, client: Any = None, echo: Callable[[str]
     if a.cmd == "export":
         export(out, echo)
         return 0
+    if a.cmd == "trim":
+        return trim(out, min(a.usd, design.get("max_usd", a.usd)), a.seed, echo)
     cfg = J.load_config(a.config)
     max_usd = a.max_usd if a.max_usd is not None else design.get("max_usd", DEFAULT_MAX_USD)
     max_usd = min(max_usd, design.get("max_usd", max_usd))  # never above what the author approved for the design
