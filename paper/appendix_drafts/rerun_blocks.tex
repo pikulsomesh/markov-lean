@@ -1,0 +1,116 @@
+\subsection{Two identical Haiku calls: labels one step off, blocks of disagreement and $\rho_{\mathrm{wp}}$}
+\label{app:rerun-blocks}
+
+% DRAFT r30: new subsection, wording is the author's to rewrite. Sources: code src/markov_lean/rerun_blocks.py
+% (reuses headline_checks.PairSet and wp, confound.build_matrices, no_order_null.shift_labels); labels
+% data/repro/pilot_judge_labels.parquet (call 1, haiku/A) and data/repro/context_control/claude_labels.parquet
+% (call 2, claude-haiku-5-5#ordered, haiku/A-rerun; Sonnet's two calls and the shuffled run for the consensus
+% rows); numbers results/reframe/rerun_blocks/REPORT.md, summary.json, offsets.csv, boundary.csv, runs.csv, rho.csv.
+% CPU only, no API call:  PYTHONPATH=src python -m markov_lean.rerun_blocks --out results/reframe/rerun_blocks
+\paragraph{Data and terms.} Claude Haiku labelled the 300 proofs of the shuffled-order control
+(Table~\ref{tab:shuffled-variants}) twice with the identical whole-proof request: \emph{call 1} is the production run
+and \emph{call 2} the fresh in-order run. Both calls labelled the same 5{,}166 steps. Sonnet was called twice in
+the same way, and the \emph{consensus} label of a step is the area that Haiku and Sonnet both give in the same run. A \emph{disagreement} is a step
+whose two labels differ; the calls disagree on 14.9\% [12.9, 17.0] of steps. Steps are ordered by position within the
+proof, counting only labelled steps. A \emph{run} of a call is a maximal stretch of consecutive steps with the same
+area, and an \emph{area boundary} lies between two runs. A label is \emph{one step off} (shifted) when the label
+meant for step $i$ is written at step $i-1$ or $i+1$. A \emph{switch rate} is the share of pairs of steps whose two areas differ. The \emph{within-proof matched ratio}
+$\rho_{\mathrm{wp}}$ is the switch rate of adjacent steps divided by the switch rate of steps 3 to 10 labelled positions apart in the same proof
+with equally similar goals. Appendix~\ref{app:label-alignment} infers that about 4.6\% of the consensus labels are one
+step early, and Appendix~\ref{app:paired-stats} finds that 7.3\% to 10.1\% would bring the no-order reference down to
+the observed consensus value. Here we measure the shifting that differs between two identical calls. All intervals are
+95\% percentile intervals from 2{,}000 bootstrap resamples of proofs (seed 0).
+
+\paragraph{Shifted labels at the other call's boundaries.} At a disagreement step $i$ we first asked how often call
+1's label equals call 2's label at $i-1$ or $i+1$: on 37.3\% [31.9, 42.9] of disagreement steps, against 37.6\% to
+41.1\% at offsets of 2 to 5 steps. Counting only offsets where call 2's label differs from its label at $i$ (the only
+places where a match is possible), the match rate is 0.540 [0.477, 0.607] at offset 1 and 0.514 [0.453, 0.580] at
+offsets 2 to 5. This comparison responds weakly to shifts: when we moved a known share of call 1's labels to a
+neighbour's label, the implied share rose by only 0.23 per unit moved, because a label taken from the neighbour
+usually also equals the labels 2 to 5 steps further on, so it inflates the reference as well. We therefore measure
+shifts where they are visible, at call 2's area boundaries between two runs of two or more steps. For the step $k$
+positions before the end of a run (or after its start) we take the rate at which call 1 gives the area of the next
+(previous) run. Moved labels raise this rate only at $k=1$; label noise that is merely local raises it at every small
+$k$. The excess at $k=1$ over a reference from $k=2$ to 5, summed over both sides, is the share of labels moved
+relative to the other call. We take three references: the pooled rate at $k=2$ to 5, a straight line through the
+rates at $k=2$ to 5 evaluated at $k=1$, and a within-proof permutation of the disagreement positions (call 1's wrong
+labels placed at random steps of the same proof, 200 draws), which ignores that errors cluster near boundaries and is
+therefore the most generous to shifts. We divide by the estimator's response to known moved shares (slope 0.60 and
+0.64 for the pooled reference in the two directions; the slope's own uncertainty is not propagated), average the two
+directions (call 1 against call 2's boundaries and the reverse), and halve the result, because two calls that shift
+independently at share $s$ each differ by about $2s$.
+
+\begin{table}[h]
+  % DRAFT r30: values from results/reframe/rerun_blocks/REPORT.md and summary.json.
+  \caption{Two identical whole-proof calls of Claude Haiku on 300 proofs (5{,}166 steps). Top: rate at which call 1
+  gives the area of call 2's next run, $k$ steps before the run's end, and of its previous run, $k$ steps after the
+  run's start (boundaries between runs of two or more steps; 302 steps on each side at $k=1$); the share of labels one step off per call, calibrated
+  by the estimator's response to known moved labels, for each no-shift reference. Middle: disagreements along the
+  proof against a within-proof permutation of their positions. Bottom: $\rho_{\mathrm{wp}}$ of each call and of the
+  steps where both calls agree; consensus rows on the 257 proofs and 2{,}763 steps with consensus labels in every run
+  of the shuffled-order control. 95\% bootstrap intervals over proofs.}
+  \label{tab:rerun-blocks}
+  \centering\small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \multicolumn{3}{@{}l}{\emph{Labels one step off}} \\
+    Distance $k$ & Next run's area & Previous run's area \\
+    1 & 0.126 [0.089, 0.162] & 0.149 [0.113, 0.190] \\
+    2 & 0.110 [0.065, 0.162] & 0.129 [0.085, 0.173] \\
+    3 & 0.106 [0.046, 0.171] & 0.090 [0.037, 0.154] \\
+    4 & 0.072 [0.016, 0.138] & 0.086 [0.028, 0.151] \\
+    5 & 0.068 [0.000, 0.146] & 0.160 [0.067, 0.259] \\
+    Reference at $k=1$ & \multicolumn{2}{l}{Share of labels one step off, per call} \\
+    pooled rate at $k=2$ to 5 & \multicolumn{2}{l}{7.5\% [3.3, 11.7]} \\
+    line through $k=2$ to 5 & \multicolumn{2}{l}{6.9\% [0.7, 13.3]} \\
+    within-proof permutation & \multicolumn{2}{l}{16.4\% [11.1, 22.2]} \\
+    \midrule
+    \multicolumn{3}{@{}l}{\emph{Blocks of disagreement}} \\
+    & Observed & Permutation \\
+    $P$(disagree at $i+1$ $\mid$ disagree at $i$) & 0.437 [0.371, 0.497] & 0.287 [0.230, 0.349] \\
+    Mean run length of disagreements & 1.69 [1.53, 1.87] & 1.37 [1.28, 1.49] \\
+    Share in runs of 1 / 2 / 3+ steps & 39.8\% / 23.7\% / 36.5\% & 56.7\% / 22.2\% / 21.1\% \\
+    \midrule
+    \multicolumn{3}{@{}l}{\emph{$\rho_{\mathrm{wp}}$}} \\
+    & Haiku (300 proofs) & Consensus (257 proofs) \\
+    Call 1 & 0.844 [0.787, 0.908] & 0.943 [0.822, 1.056] \\
+    Call 2 & 0.840 [0.788, 0.893] & 0.891 [0.764, 1.016] \\
+    Call 2 $-$ call 1 & $-0.004$ [$-0.061$, 0.051] & $-0.051$ [$-0.126$, $-0.004$] \\
+    Steps where both calls agree & 0.890 [0.823, 0.967] & 0.948 [0.827, 1.067] \\
+    Agreeing steps $-$ call 1 & $+0.046$ [$-0.015$, 0.113] & $+0.006$ [$-0.013$, 0.030] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{How large the shifted share is.} Table~\ref{tab:rerun-blocks} gives the rates by distance in one direction
+(call 1 against call 2's boundaries); the rate falls gradually with distance from the boundary rather than dropping
+after $k=1$, so much of the excess at $k=1$ is local noise rather than shifting. With the pooled reference, the excess is
+6.3\% [$-1.0$, 13.5] of labels in this direction and 12.6\% [6.0, 19.1] in the reverse one, before calibration. After
+calibration, the share of labels one step off per call is 7.5\% [3.3, 11.7] with the pooled reference and 6.9\% [0.7,
+13.3] with the line; the permutation reference gives 16.4\% [11.1, 22.2] but credits the ordinary clustering of
+errors near boundaries to shifts. At 7.5\% per call, shifts would account for about a quarter (24\%) of the steps on
+which the two calls disagree. Three limits apply. A boundary step that two calls simply give to different sides
+produces the same pattern as a shift, so these figures bound the call-to-call part of shifting from above. A shift that
+both calls make the same way is invisible here, so the shared part of shifting is not measured at all. And these are
+Haiku's own labels, while the 4.6\% refers to the consensus, which keeps a step only where Haiku and Sonnet agree.
+
+\paragraph{Blocks of disagreement.} Disagreements are not scattered. Given a disagreement at step $i$, the next step
+disagrees with probability 0.437 [0.371, 0.497], against 0.287 [0.230, 0.349] if each proof's disagreements were put
+at random positions (a ratio of 1.52 [1.36, 1.72]); runs of disagreement average 1.69 [1.53, 1.87] steps against 1.37
+[1.28, 1.49], and 36.5\% [28.1, 44.5] of disagreement steps lie in runs of three or more against 21.1\%. A single
+shifted label makes a run of one step, so the long runs are stretches that the two calls give to different areas.
+
+\paragraph{What carries into $\rho_{\mathrm{wp}}$.} Haiku's own $\rho_{\mathrm{wp}}$ hardly moves between the calls
+($-0.004$ [$-0.061$, 0.051]). The consensus moves by $-0.051$ [$-0.126$, $-0.004$] on the 257 proofs of the
+shuffled-order control, although its labels differ between the runs on only 14 of the 2{,}763 steps, in 10 proofs:
+on this sample the consensus ratio rests on few switches, and a handful of changed labels shifts it by 0.05. On the
+steps where both calls agree, $\rho_{\mathrm{wp}}$ is 0.890 [0.823, 0.967] for Haiku, higher than either call by
+about 0.05 with an interval that includes 0; dropping a step also changes which steps count as adjacent, so this is
+not a clean estimate of noise-free labels.
+
+\paragraph{Reading.} The share of labels one step off that two identical calls reveal is similar to or higher than
+the assumed 4.6\% at its point values (7.5\% and 6.9\%), close to the lower end of the 7.3\% to 10.1\% that would
+explain all of the observed order, and its intervals contain both. It is not lower than 4.6\%. Because the measure
+bounds only the part of shifting that varies between calls, and from above, it neither confirms the 4.6\% nor rules
+out the larger shares; the call-to-call variation itself is dominated by blocks of several steps rather than by
+single shifted labels.
