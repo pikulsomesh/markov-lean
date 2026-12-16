@@ -1,19 +1,22 @@
 """Figure 1 of the paper: a schematic of the study (no data drawn except the headline ratio).
 
-One illustrative proof runs left to right through four stages:
+One illustrative proof runs left to right through five stages:
 
-A. Trace a Lean proof into goals: the goal before each tactic, in trace order (Mathlib and research projects).
+A. Trace a Lean proof into goals: the goal before each tactic, in trace order (Mathlib or a research repository).
 B. Recover the goal tree: each step's goal is linked to the step that produced it.
 C. Label each goal with an LLM in one of five reading contexts (what the labeller reads in one request), printed
    by name (``style.READING_CONTEXTS``): whole proof; goal + statement (one goal with the theorem's name and
    statement); goal only (both hidden); goal + neighbours (one goal with its two neighbouring goals); goal +
-   lemmas (one goal with the names of the lemmas its tactic cites).  Each goal gets a top-level MSC 2020 area.
-D. Count switches along tree edges and adjacent steps, and compare them with equally similar far pairs of the
-   same proof (the within-proof matched ratio) and with labels that have no order.
+   lemmas (one goal with the names of the lemmas its tactic cites).  Each goal gets a two-digit MSC 2020 area.
+D. The labels in trace order form an ordered area sequence.  The fork from C shows that one proof gives a
+   different sequence under each reading context (two contexts drawn: whole proof and goal only).
+E. Transition statistics of a sequence: the counts of moves between areas (stays on the diagonal, switches off
+   it), from which the switch matrix, the direction of switching, persistence and hubs are computed, and the
+   within-proof matched ratio, which compares adjacent steps with equally similar far pairs of the same proof.
 
 The proof, its tree and its codes are invented to show the stages; the one number drawn, the matched ratio of the
 consensus labels and its interval, is read from the confound run's ``summary.json``, never typed.  Drawn at print
-size (6.75 in) in the shared style; colour is always paired with the MSC code written in the node.
+size (6.75 in) in the shared style; colour is always paired with the MSC code written in the cell.
 
 ``python -m markov_lean.schematic --out paper/figures`` writes ``fig_overview.pdf``, ``.png`` and ``.json``.
 """
@@ -31,6 +34,8 @@ CONFOUND = Path(__file__).resolve().parents[2] / "results" / "review3" / "confou
 # labeller gives each.  Step 1 splits into two goals; the first branch moves from 28 to 26, the second stays.
 PARENT = [-1, 0, 1, 2, 1, 4, 4]
 AREAS = ["28", "28", "26", "26", "28", "28", "54"]
+# the same proof as a labeller reading one goal at a time might label it (invented): a different sequence
+AREAS_GOAL_ONLY = ["28", "54", "26", "26", "28", "54", "54"]
 AREA_NAMES = {"26": "real functions", "28": "measure and integration", "54": "general topology"}
 CELL_COLOR = {"26": style.COLORS["blue"], "28": style.COLORS["red"], "54": style.COLORS["gray_light"]}
 # kept for the tests and for callers of the earlier schematic: two judges' labels and their consensus
@@ -39,14 +44,15 @@ JUDGE_2 = ["28", "28", "26", "26", "28", "11", "54"]
 # the reading contexts by data key and printed name (style.READING_CONTEXTS); the figure prints names, not letters
 CONTEXTS = [(k, v[0]) for k, v in style.READING_CONTEXTS.items()]
 
-W, H = style.TEXT_WIDTH, 2.40
-Y0 = 0.24                               # nothing is drawn below this; the figure is H - Y0 tall
-FS, FS_SMALL, FS_HEAD = 8, 7, 8.5       # body, notes, panel headers (pt)
-CELL, GAP = 0.142, 0.022                # strip cells (inches)
-STRIP_Y = 1.30                          # bottom of the strip, the same in every panel (continuity)
+W, H = style.TEXT_WIDTH, 2.22
+Y0 = 0.40                               # nothing is drawn below this; the figure is H - Y0 tall
+FS, FS_SMALL, FS_HEAD = 7.5, 6.5, 8       # body, notes, panel headers (pt)
+CELL, GAP = 0.128, 0.020                # strip cells (inches)
+STRIP_Y = 1.24                          # bottom of the strip, the same in every panel (continuity)
 HEAD_Y = H - 0.06
 INK, MUTED = style.COLORS["gray_dark"], style.COLORS["gray"]
 NOTE = style.COLORS["gray_dark"]           # explanatory notes: dark gray, regular weight
+NOTE_Y = 0.98                           # top of the explanatory notes under each panel
 LW = 0.75                               # arrow stem (pt), as in Points of View "Arrows"
 
 
@@ -72,9 +78,23 @@ def _text_color(hex_color: str) -> str:
     return "white" if 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.5 else "black"
 
 
+def switches(seq: list[str]) -> int:
+    """Number of switches (consecutive labels in two different areas) of an area sequence."""
+    return sum(a != b for a, b in zip(seq, seq[1:]))
+
+
+def move_counts(seq: list[str], order: list[str]) -> list[list[int]]:
+    """Counts of moves from each area (rows) to each area (columns) along an area sequence."""
+    k = {a: i for i, a in enumerate(order)}
+    M = [[0] * len(order) for _ in order]
+    for a, b in zip(seq, seq[1:]):
+        M[k[a]][k[b]] += 1
+    return M
+
+
 def fig_overview(summary: Path | None = CONFOUND):
     import matplotlib.pyplot as plt
-    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
+    from matplotlib.patches import Circle, FancyArrowPatch, Rectangle
 
     fig = plt.figure(figsize=(W, H - Y0))
     ax = fig.add_axes([0, 0, 1, 1])
@@ -94,33 +114,33 @@ def fig_overview(summary: Path | None = CONFOUND):
         ax.add_patch(a)
         return a
 
-    def cell(x, y, code=None, w=CELL, h=CELL, on=True, label=True):
+    def cell(x, y, code=None, w=CELL, h=CELL, label=None):
         if code is None:
-            ax.add_patch(Rectangle((x, y), w, h, facecolor="white" if on else style.COLORS["gray_bg"],
-                                   edgecolor=MUTED if on else style.COLORS["gray_light"], lw=0.6))
+            ax.add_patch(Rectangle((x, y), w, h, facecolor="white", edgecolor=MUTED, lw=0.6))
+            if label:
+                text(x + w / 2, y + h / 2, label, size=5.6, ha="center")
             return
         c = CELL_COLOR[code]
         ax.add_patch(Rectangle((x, y), w, h, facecolor=c, edgecolor="white", lw=0.4))
-        if label:
-            text(x + w / 2, y + h / 2, code, size=5.6, color=_text_color(c), ha="center", fontweight="bold")
+        text(x + w / 2, y + h / 2, code, size=5.4, color=_text_color(c), ha="center", fontweight="bold")
 
-    def node(x, y, code=None, name=None, r=0.085):
-        from matplotlib.patches import Circle
-        if code is None:
-            ax.add_patch(Circle((x, y), r, facecolor="white", edgecolor=MUTED, lw=0.7, zorder=3))
-            if name:
-                text(x, y, name, size=6, ha="center", zorder=4)
-            return
-        c = CELL_COLOR[code]
-        ax.add_patch(Circle((x, y), r, facecolor=c, edgecolor="white", lw=0.6, zorder=3))
-        text(x, y, code, size=5.8, ha="center", color=_text_color(c), fontweight="bold", zorder=4)
+    def node(x, y, name, r=0.072):
+        ax.add_patch(Circle((x, y), r, facecolor="white", edgecolor=MUTED, lw=0.7, zorder=3))
+        text(x, y, name, size=5.6, ha="center", zorder=4)
 
     def header(x, letter, title):
         text(x, HEAD_Y, letter, size=style.LETTER_PT, fontweight="bold", va="top")
-        text(x + 0.17, HEAD_Y - 0.03, title, size=FS_HEAD, fontweight="bold", va="top")
+        text(x + 0.16, HEAD_Y - 0.025, title, size=FS_HEAD, fontweight="bold", va="top")
+
+    def note(x, s):
+        text(x, NOTE_Y, s, size=FS_SMALL, color=NOTE, va="top", linespacing=1.2)
+
+    def marker(x, y, key, ms=4.0):
+        _, mk, col, filled = style.READING_CONTEXTS[key]
+        ax.plot(x, y, mk, color=col, mfc=col if filled else "white", ms=ms if mk != "D" else ms - 0.4, mew=0.9,
+                clip_on=False)
 
     n = len(PARENT)
-    # tree layout shared by panels B and D: depth down, leaves across (x in units of one leaf gap)
     kids = {i: [t for t in range(n) if PARENT[t] == i] for i in range(n)}
     depth = [0] * n
     for t in range(1, n):
@@ -139,95 +159,104 @@ def fig_overview(summary: Path | None = CONFOUND):
 
     walk(0)
 
-    def tree(x0, y0, dx, dy, coloured):
-        pos = [(x0 + tx[t] * dx, y0 - depth[t] * dy) for t in range(n)]
-        for t in range(1, n):
-            (xa, ya), (xb, yb) = pos[PARENT[t]], pos[t]
-            sw = coloured and AREAS[t] != AREAS[PARENT[t]]
-            ax.plot([xa, xb], [ya, yb], color=INK if sw else style.COLORS["gray_light"], lw=2.0 if sw else 0.8,
-                    zorder=1, solid_capstyle="round")
-        for t, (x, y) in enumerate(pos):
-            node(x, y, AREAS[t] if coloured else None, None if coloured else f"$s_{t}$")
-        return pos
-
-    XA, XB, XC, XD = 0.02, 1.62, 3.02, 5.02
-    TOP, DX, DY = 1.98, 0.28, 0.25        # root of the drawn trees, leaf gap and level gap (inches)
-    NOTE_Y = 0.98                           # top of the explanatory notes under each panel
+    XA, XB, XC, XD, XE = 0.012, 1.31, 2.26, 4.02, 5.33
+    ymid = 1.50                         # height of the arrows between stages
 
     # ------------------------------------------------------------------ A: trace a proof into goals
-    header(XA, "A", "Trace a proof")
-    for k, (lab, sub) in enumerate((("Mathlib", "library"), ("Research", "projects"))):
-        bx = XA + 0.06 + k * 0.74
-        for j in range(3):
-            ax.add_patch(FancyBboxPatch((bx + 0.04 * j, 1.86 - 0.035 * j), 0.22, 0.24,
-                                        boxstyle="round,pad=0,rounding_size=0.025", facecolor="white",
-                                        edgecolor=MUTED, lw=0.6, zorder=3 + j))
-        for r in range(3):
-            ax.plot([bx + 0.12, bx + 0.23], [1.97 - 0.055 * r] * 2, color=style.COLORS["gray_light"], lw=0.9,
-                    zorder=6, solid_capstyle="butt")
-        text(bx + 0.32, 1.94, f"{lab}\n{sub}", size=FS_SMALL, linespacing=1.1)
-    arrow(XA + 0.25, 1.74, XA + 0.25, STRIP_Y + CELL + 0.05)
-    text(XA + 0.33, 1.58, "goal before each tactic,\nin trace order", size=FS_SMALL, color=NOTE,
-         linespacing=1.1)
+    header(XA, "A", "Trace a Lean proof")
+    text(XA, 1.86, "Mathlib or a research\nrepository", size=FS_SMALL, color=NOTE, linespacing=1.1)
+    arrow(XA + 0.10, 1.70, XA + 0.10, STRIP_Y + CELL + 0.04)
+    text(XA + 0.17, 1.56, "goal before each\ntactic, in trace order", size=FS_SMALL, color=NOTE, linespacing=1.1)
     for i in range(n):
-        x = XA + i * (CELL + GAP)
-        cell(x, STRIP_Y)
-        text(x + CELL / 2, STRIP_Y + CELL / 2, f"$s_{i}$", size=6.3, ha="center")
-    text(XA, NOTE_Y, "Goal: what is left to prove.\nTactic: a command that turns\none goal into new goals.",
-         size=FS_SMALL, color=NOTE, va="top", linespacing=1.25)
+        cell(XA + i * (CELL + GAP), STRIP_Y, label=f"$s_{i}$")
+    note(XA, "Goal: what is left to\nprove. Tactic: a command\nthat turns one goal\ninto new goals.")
 
     # ------------------------------------------------------------------ B: the goal tree
-    header(XB, "B", "Recover the tree")
-    tree(XB + 0.20, TOP, DX, DY, coloured=False)
-    text(XB, NOTE_Y, "Edge: a goal to the goals\nits tactic produces. The trace\nis one way to write it down.",
-         size=FS_SMALL, color=NOTE, va="top", linespacing=1.25)
+    header(XB, "B", "Goal tree")
+    DX, DY, TOP = 0.25, 0.20, 1.90
+    pos = [(XB + 0.12 + tx[t] * DX, TOP - depth[t] * DY) for t in range(n)]
+    for t in range(1, n):
+        (xa, ya), (xb, yb) = pos[PARENT[t]], pos[t]
+        ax.plot([xa, xb], [ya, yb], color=style.COLORS["gray_light"], lw=0.8, zorder=1)
+    for t, (x, y) in enumerate(pos):
+        node(x, y, f"$s_{t}$")
+    note(XB, "Edge: a goal to the\ngoals its tactic\nproduces. The trace\nis one way to write\nthe tree down.")
 
     # ------------------------------------------------------------------ C: what the labeller reads
     header(XC, "C", "Label each goal")
-    text(XC, 2.04, "What an LLM reads per request:", size=FS_SMALL, color=NOTE)
+    text(XC, 1.88, "What the LLM reads per request:", size=FS_SMALL, color=NOTE)
     focus = 3
-    c_cell, c_gap = 0.085, 0.014
+    c_cell, c_gap = 0.072, 0.012
+    rows = {}
     for r, (key, name) in enumerate(CONTEXTS):
-        y = 1.78 - r * 0.17
-        _, mk, col, filled = style.READING_CONTEXTS[key]
-        ax.plot(XC + 0.05, y + c_cell / 2, mk, color=col, mfc=col if filled else "white", ms=4.2 if mk != "D" else 3.8,
-                mew=0.9, clip_on=False)
+        y = 1.68 - r * 0.15
+        marker(XC + 0.04, y + c_cell / 2, key)
         read = {"A": set(range(n)), "B": {focus}, "C": {focus}, "D": {focus - 1, focus, focus + 1},
                 "E": {focus}}[key]
-        x0 = XC + 0.13
+        x0 = XC + 0.11
         for i in range(n):
             on = i in read
             ax.add_patch(Rectangle((x0 + i * (c_cell + c_gap), y), c_cell, c_cell,
                                    facecolor=style.COLORS["gray_dark"] if on else "white",
                                    edgecolor=MUTED if on else style.COLORS["gray_light"], lw=0.5))
-        text(x0 + n * (c_cell + c_gap) + 0.05, y + c_cell / 2, name, size=6, color=INK)
-    text(XC, NOTE_Y, "Each goal gets one area, a top-\nlevel MSC 2020 class (28, 26).\nStatement: the theorem's"
-         " name\nand statement; lemmas: the\nnames of the lemmas it cites.", size=FS_SMALL, color=NOTE, va="top",
-         linespacing=1.25)
+        text(x0 + n * (c_cell + c_gap) + 0.04, y + c_cell / 2, name, size=6, color=INK)
+        rows[key] = y + c_cell / 2
+    note(XC, "Each goal gets one area, a two-digit\nMSC 2020 class (28, 26, 54). Every\nrequest shows the tactic; "
+             "statement:\nthe theorem's name and statement;\nlemmas: the lemmas the tactic cites.")
 
-    # ------------------------------------------------------------------ D: count switches
-    header(XD, "D", "Count switches")
-    tree(XD + 0.12, TOP, DX, DY, coloured=True)
-    text(XD + 1.05, 1.90, "thick edge:\narea changes", size=FS_SMALL, color=NOTE, linespacing=1.1, va="top")
+    # ------------------------------------------------------------------ D: ordered area sequences (the fork)
+    header(XD, "D", "Area sequences")
+    seqs = (("A", AREAS, 1.70), ("C", AREAS_GOAL_ONLY, 1.30))
+    for key, seq, y in seqs:
+        marker(XD + 0.04, y + 0.17, key, ms=3.6)
+        text(XD + 0.11, y + 0.17, f"{style.context_name(key)}: {switches(seq)} switches", size=6, color=INK)
+        for i, code in enumerate(seq):
+            cell(XD + i * (CELL + GAP), y, code)
+        arrow(XC + 1.44, rows[key], XD - 0.05, y + CELL / 2, color=INK, lw=0.9,
+              rad=0.0 if key == "A" else 0.12)
+    note(XD, "The labels in trace order.\nOne proof gives a different\nsequence under each reading\ncontext "
+             "(two of five drawn).")
+
+    # ------------------------------------------------------------------ E: transition statistics
+    header(XE, "E", "Transitions")
+    order = ["28", "26", "54"]
+    M = move_counts(AREAS, order)
+    m = 0.145
+    mx, my = XE + 0.30, 1.86
+    text(mx + 1.5 * m, my + 0.08, "to", size=6, color=NOTE, ha="center")
+    text(mx - 0.22, my - 1.5 * m, "from", size=6, color=NOTE, ha="center", rotation=90)
+    for j, a in enumerate(order):
+        text(mx + (j + 0.5) * m, my - 3 * m - 0.07, a, size=5.6, ha="center", color=INK)
+        text(mx - 0.07, my - (j + 0.5) * m, a, size=5.6, ha="center", color=INK)
+    vmax = max(max(r) for r in M)
+    for i in range(len(order)):
+        for j in range(len(order)):
+            v = M[i][j]
+            face = "white" if v == 0 else (style.COLORS["gray_bg"] if i == j else style.COLORS["red_light"])
+            ax.add_patch(Rectangle((mx + j * m, my - (i + 1) * m), m, m, facecolor=face, edgecolor=MUTED, lw=0.5))
+            if v:
+                text(mx + (j + 0.5) * m, my - (i + 0.5) * m, str(v), size=5.6, ha="center", color=INK)
+    text(mx + 3 * m + 0.06, my - 0.03, "diagonal:\nstays;\noff it:\nswitches", size=FS_SMALL, color=NOTE,
+         va="top", linespacing=1.1)
     hl = headline(summary)
     if hl is not None:
         v, lo, hi = hl
-        text(XD + 1.05, 1.47, "Mathlib, $\\rho_{\\mathrm{wp}}$:", size=FS_SMALL, color=NOTE, va="center")
-        text(XD + 1.05, 1.33, f"{v:.2f} [{lo:.2f}, {hi:.2f}]", size=FS_SMALL, color=style.HERO,
-             fontweight="bold", va="center")
-    text(XD, NOTE_Y - 0.08, r"$\rho_{\mathrm{wp}}$ = $\dfrac{\mathrm{switch\ rate,\ adjacent\ steps}}"
-         r"{\mathrm{same,\ equally\ similar\ far\ pairs}}$", size=FS_SMALL, va="center")
-    text(XD, NOTE_Y - 0.28, "1: no order; below 1: runs. Also\ncompared with labels that have\nerrors but no order.",
-         size=FS_SMALL, color=NOTE, va="top", linespacing=1.2)
+        text(XE, 1.26, "Mathlib consensus, $\\rho_{\\mathrm{wp}}$:", size=FS_SMALL, color=NOTE)
+        text(XE, 1.12, f"{v:.2f} [{lo:.2f}, {hi:.2f}]", size=FS_SMALL, color=style.HERO, fontweight="bold")
+    note(XE, "Switch matrix, direction,\npersistence, hubs; $\\rho_{\\mathrm{wp}}$:\nadjacent against equally\n"
+             "similar far pairs (1: no\norder; below 1: runs).")
 
     # ------------------------------------------------------------------ arrows between stages
-    ymid = 1.62
-    for x0, x1 in ((XA + 1.44, XB - 0.06), (XB + 1.12, XC - 0.06), (XC + 1.82, XD - 0.06)):
+    for x0, x1 in ((XA + 1.10, XB - 0.06), (XB + 0.80, XC - 0.06)):
         arrow(x0, ymid, x1, ymid, color=INK, lw=1.0)
+    arrow(XD + 1.18, ymid, XE - 0.05, ymid, color=INK, lw=1.0)
 
     fig.meta = {
-        "illustrative_proof": {"parent": PARENT, "areas": AREAS, "area_names": AREA_NAMES,
-                               "contexts": [f"{a}: {b}" for a, b in CONTEXTS]},
+        "illustrative_proof": {"parent": PARENT, "areas": AREAS, "areas_goal_only": AREAS_GOAL_ONLY,
+                               "area_names": AREA_NAMES,
+                               "contexts": [f"{a}: {b}" for a, b in CONTEXTS],
+                               "switches": {"whole proof": switches(AREAS), "goal only": switches(AREAS_GOAL_ONLY)},
+                               "move_counts_whole_proof": {"order": order, "counts": M}},
         "headline_matched_ratio": list(hl) if hl else None,
         "headline_source": str(summary) if hl else None,
     }
@@ -235,7 +264,16 @@ def fig_overview(summary: Path | None = CONFOUND):
 
 
 def save(fig, out: Path, name: str = "fig_overview", checks: Path | None = None) -> list[Path]:
-    paths = style.save(fig, Path(out) / name)
+    # The schematic is drawn on one axes that spans the figure, so it is saved at its exact size (6.75 in wide)
+    # rather than with style.save's tight bounding box, which adds a margin and would make it wider than the text.
+    import matplotlib
+
+    stem = Path(out) / name
+    stem.parent.mkdir(parents=True, exist_ok=True)
+    paths = [stem.with_suffix(".pdf"), stem.with_suffix(".png")]
+    with matplotlib.rc_context({**style.rc(), "savefig.bbox": "standard"}):
+        fig.savefig(paths[0])
+        fig.savefig(paths[1], dpi=300)
     meta = dict(fig.meta)
     if meta.get("headline_source"):
         meta["headline_source"] = str(Path(meta["headline_source"]).relative_to(CONFOUND.parents[3])) \
