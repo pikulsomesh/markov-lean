@@ -4,10 +4,10 @@ One illustrative proof runs left to right through four stages:
 
 A. Trace a Lean proof into goals: the goal before each tactic, in trace order (Mathlib and research projects).
 B. Recover the goal tree: each step's goal is linked to the step that produced it.
-C. Label each goal with an LLM in one of five reading contexts (what the labeller reads in one request): A the
-   whole proof; B one goal with the theorem's name and statement; C one goal with both hidden; D one goal with
-   its two neighbouring goals; E one goal with the names of the lemmas its tactic cites.  Each goal gets a
-   top-level MSC 2020 area.
+C. Label each goal with an LLM in one of five reading contexts (what the labeller reads in one request), printed
+   by name (``style.READING_CONTEXTS``): whole proof; goal + statement (one goal with the theorem's name and
+   statement); goal only (both hidden); goal + neighbours (one goal with its two neighbouring goals); goal +
+   lemmas (one goal with the names of the lemmas its tactic cites).  Each goal gets a top-level MSC 2020 area.
 D. Count switches along tree edges and adjacent steps, and compare them with equally similar far pairs of the
    same proof (the within-proof matched ratio) and with labels that have no order.
 
@@ -36,8 +36,8 @@ CELL_COLOR = {"26": style.COLORS["blue"], "28": style.COLORS["red"], "54": style
 # kept for the tests and for callers of the earlier schematic: two judges' labels and their consensus
 JUDGE_1 = ["28", "28", "26", "26", "28", "28", "54"]
 JUDGE_2 = ["28", "28", "26", "26", "28", "11", "54"]
-CONTEXTS = [("A", "whole proof"), ("B", "one goal + statement"), ("C", "one goal, statement hidden"),
-            ("D", "goal + two neighbours"), ("E", "goal + cited lemma names")]
+# the reading contexts by data key and printed name (style.READING_CONTEXTS); the figure prints names, not letters
+CONTEXTS = [(k, v[0]) for k, v in style.READING_CONTEXTS.items()]
 
 W, H = style.TEXT_WIDTH, 2.40
 Y0 = 0.24                               # nothing is drawn below this; the figure is H - Y0 tall
@@ -187,11 +187,13 @@ def fig_overview(summary: Path | None = CONFOUND):
     text(XC, 2.04, "What an LLM reads per request:", size=FS_SMALL, color=NOTE)
     focus = 3
     c_cell, c_gap = 0.085, 0.014
-    for r, (letter, name) in enumerate(CONTEXTS):
+    for r, (key, name) in enumerate(CONTEXTS):
         y = 1.78 - r * 0.17
-        text(XC, y + c_cell / 2, letter, size=FS_SMALL, fontweight="bold")
+        _, mk, col, filled = style.READING_CONTEXTS[key]
+        ax.plot(XC + 0.05, y + c_cell / 2, mk, color=col, mfc=col if filled else "white", ms=4.2 if mk != "D" else 3.8,
+                mew=0.9, clip_on=False)
         read = {"A": set(range(n)), "B": {focus}, "C": {focus}, "D": {focus - 1, focus, focus + 1},
-                "E": {focus}}[letter]
+                "E": {focus}}[key]
         x0 = XC + 0.13
         for i in range(n):
             on = i in read
@@ -200,7 +202,8 @@ def fig_overview(summary: Path | None = CONFOUND):
                                    edgecolor=MUTED if on else style.COLORS["gray_light"], lw=0.5))
         text(x0 + n * (c_cell + c_gap) + 0.05, y + c_cell / 2, name, size=6, color=INK)
     text(XC, NOTE_Y, "Each goal gets one area, a top-\nlevel MSC 2020 class (28, 26).\nStatement: the theorem's"
-         " name\nand statement.", size=FS_SMALL, color=NOTE, va="top", linespacing=1.25)
+         " name\nand statement; lemmas: the\nnames of the lemmas it cites.", size=FS_SMALL, color=NOTE, va="top",
+         linespacing=1.25)
 
     # ------------------------------------------------------------------ D: count switches
     header(XD, "D", "Count switches")
@@ -214,7 +217,7 @@ def fig_overview(summary: Path | None = CONFOUND):
              fontweight="bold", va="center")
     text(XD, NOTE_Y - 0.08, r"$\rho_{\mathrm{wp}}$ = $\dfrac{\mathrm{switch\ rate,\ adjacent\ steps}}"
          r"{\mathrm{same,\ equally\ similar\ far\ pairs}}$", size=FS_SMALL, va="center")
-    text(XD, NOTE_Y - 0.28, "1: no order; below 1: runs. Read\nagainst errors with no order.",
+    text(XD, NOTE_Y - 0.28, "1: no order; below 1: runs. Also\ncompared with labels that have\nerrors but no order.",
          size=FS_SMALL, color=NOTE, va="top", linespacing=1.2)
 
     # ------------------------------------------------------------------ arrows between stages

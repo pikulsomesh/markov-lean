@@ -16,6 +16,46 @@ first word of its tactic.
 % DRAFT
 The main text gives these results in short form around Figures~\ref{fig:tree-view} and~\ref{fig:progression}. The
 paragraphs below are the full account, with every check and interval.
+\begin{table}[t]
+  \centering
+  % DRAFT r24: caption gives gold accuracy before the 13-label correction and the vote's 158 problems.
+  % DRAFT mixed: the 13 problems described as leaving the strict set, as App. gold-by-source says.
+  % DRAFT r27: caption leads with the takeaway.
+  % DRAFT r28: moved from the main text; each expert row names its pass (first: goal, tactic and statement shown;
+  % second: the goal alone, blind).
+  \caption{The judges name statement areas well and repeat their labels; on steps, an expert reading one goal puts
+  the switch rate lower, with an interval that includes the judges' rate. Accuracy against gold areas is a check on
+  statements; the other rows are on proof steps. 95\% bootstrap intervals (exact for the expert's rate rows). Gold
+  accuracy is on 533 problems, after 13 that both judges got wrong moved to a label naming a group of classes (88.8\%
+  and 87.5\% on all 546). Vote: the 158 problems all seven judges labelled. Expert, first pass: goal, tactic and
+  statement shown; second pass: the goal alone. Repeat: \cStmt; \cGoal.}
+  \label{tab:reliability}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Check & Value [95\%] & On \\
+    \midrule
+    Haiku, gold accuracy & \resGoldAccHaiku\% [\resGoldAccHaikuLo, \resGoldAccHaikuHi] & \resGoldStrict{} statements \\
+    Sonnet, gold accuracy & \resGoldAccSonnet\% [\resGoldAccSonnetLo, \resGoldAccSonnetHi] & same \\
+% DRAFT feedback: PutnamBench and most-common-area rows left to the text for space.
+    Seven judges, vote & 89.6\% [84.5, 94.0] & 158 problems \\
+% DRAFT r24: "family" worded as developer, as in the text.
+    \quad one developer out & 88.3\% to 90.2\% & same \\
+    \quad errors shared (Fleiss $\kappa$) & 0.65 [0.51, 0.76] & same \\
+    Expert, first pass ($\kappa$) & \resExpKappa{} (77\% agree) & 301 steps \\
+    \quad splits a switch & 6 of 23 [10, 48]\% & 23 switches \\
+    \quad rate & 4.6\% [1.1, 12.2] & judges: 10.9\% \\
+% DRAFT blind: goal-only expert pass (results/reframe/blind_check/REPORT.md); exact interval.
+    Expert, second pass: rate & 5.1\% [1.1, 13.1] & judges: 10.9\% \\
+% DRAFT r23: rows shortened so the table fits its column (it was 39pt too wide).
+    Haiku one goal, repeat ($\kappa$) & 0.947; 0.952 & 2{,}114 proofs \\
+    Haiku \cWhole, rerun ($\kappa$) & 0.807 & 300 proofs \\
+    Goal classifier, file held out & 74.3\% [73.5, 75.1] & all steps \\
+    \quad folder held out & 57.8\% [56.7, 58.9] & all steps \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 % DRAFT r24: paragraph shortened for space (values left to Table 1); accuracy before the 13-label correction and on
 % the name-free PutnamBench subset added (App. gold-by-source); judges counted by developer; 158 against 171 explained.
 % DRAFT mixed: the 13 relabelled problems described as leaving the strict set (App. gold-by-source).
@@ -107,8 +147,8 @@ Rates that leave trace neighbours off the goal tree at their observed 0.984 give
 % (App. routine-tactics, sample B; Table claude-one-goal); contexts D and E (annotation_matrix/pairs.csv).
 \paragraph{Labeller context.} The largest remaining factor is what the labeller reads
 (Figure~\ref{fig:progression}B). Claude Haiku 5.5, on the same 2{,}114 proofs, gives $\rho_{\mathrm{wp}} = 0.855$
-[0.826, 0.880] reading whole proofs, 0.989 [0.950, 1.027] one goal at a time with the statement and 1.019 [0.978,
-1.063] without; whole over one goal is 0.864 [0.825, 0.908] and 0.838 [0.798, 0.882].
+[0.826, 0.880] in the \cWhole{} context, 0.989 [0.950, 1.027] in \cStmt{} and 1.019 [0.978,
+1.063] in \cGoal; whole over one goal is 0.864 [0.825, 0.908] and 0.838 [0.798, 0.882].
 % DRAFT feedback: the sample's skew moved here from the limitations, with effective sample size defined
 % (results/reframe/population_hygiene/REPORT.md part 2); propensity weighting added
 % (results/robustness/propensity_ratio/REPORT.md: A/B 0.802 and 0.825, A/C 0.814 and 0.828).
@@ -130,9 +170,9 @@ matching target, and 0 to 1\% for the consensus (Appendix~\ref{app:noise_lag}). 
 Dropping the prompt's
 instruction to give bookkeeping goals (introducing variables, splitting conjunctions) the surrounding area leaves Haiku's whole-proof $\rho_{\mathrm{wp}}$ unchanged
 (with over without, 0.993 [0.961, 1.028]). On the 2{,}000 proofs Haiku gives 0.941 [0.913, 0.972]
-with each goal's two neighbours (D) and 1.000 [0.962, 1.040] with one goal and its cited lemma names (E), against
-0.854 whole and 1.019 one goal: nearby goals produce about half of the whole-proof runs (D is 0.078 [0.024, 0.130]
-below C) and lemma names none. A neighbouring goal can show a goal's area or invite the judge to repeat it; these
+in \cNbr{} and 1.000 [0.962, 1.040] in \cLem, against
+0.854 in the \cWhole{} context and 1.019 in \cGoal: nearby goals produce about half of the whole-proof runs
+(\cNbr{} is 0.078 [0.024, 0.130] below \cGoal) and lemma names none. A neighbouring goal can show a goal's area or invite the judge to repeat it; these
 data do not separate the two.
 
 % DRAFT r24: paragraph shortened for space (the next-area tool sentence left to its appendices).
@@ -234,8 +274,8 @@ it produces are not simulated.
 \paragraph{Does the tree result need whole-proof context?} In Haiku's labels it does. With Haiku's own labels on the 2{,}000 proofs it
 labelled in all five contexts (same trees, reference pairs and classifier; Figure~\ref{fig:progression}C, lower
 rows), whole-proof labels give tree edges a classifier-adjusted ratio of 0.728 [0.660, 0.803]; one-goal labels give
-0.939 [0.831, 1.051] with the statement and 0.973 [0.869, 1.098] without, neighbouring goals (D) 0.928 [0.833,
-1.040] and cited lemma names (E) 0.950 [0.849, 1.055]; these intervals are per context, not paired.
+0.939 [0.831, 1.051] in \cStmt{} and 0.973 [0.869, 1.098] in \cGoal, and \cNbr{} 0.928 [0.833,
+1.040] and \cLem{} 0.950 [0.849, 1.055]; these intervals are per context, not paired.
 
 \begin{figure*}[t]
   \centering

@@ -49,7 +49,7 @@ SUPPORTS = {
     "app:tree-no-order": r"no-order range for tree edges, Sec.~\ref{sec:tree}",
     "app:routine-tactics": r"routine steps removed, Sec.~\ref{sec:switches}",
     "app:names-hidden-vs-batched": r"StepFun rows of Table~\ref{tab:three-ratios}",
-    "app:claude-one-goal": r"Claude one-goal and context D, E rows, Secs.~\ref{sec:switches} and~\ref{sec:tree}",
+    "app:claude-one-goal": r"Claude one-goal, neighbours and lemmas rows, Secs.~\ref{sec:switches} and~\ref{sec:tree}",
     # DRAFT r24: new subsection with the population checks.
     "app:population-checks": r"reweighting, long proofs, Secs.~\ref{sec:switches} and~\ref{sec:discussion}",
     "app:two-judge-model": r"steps the judges disagree on, Sec.~\ref{sec:switches}",

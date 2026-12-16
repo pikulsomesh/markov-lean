@@ -1,13 +1,26 @@
-% DRAFT r27: related work cut to one paragraph; the former Section 2 is Appendix related-main, expanded there.
+% DRAFT r28: related work as three short paragraphs; each strand in full in Appendix related.
 \section{Related work}
 \label{sec:related}
-% DRAFT
-LLMs annotate text at scale \citep{gilardi2023chatgpt,ziems2024can}, with known biases as judges
-\citep{zheng2023judging,panickssery2024llm}; corrections from a small gold sample need gold drawn from the labelled
-population \citep{angelopoulos2023prediction,egami2023using}, which step labels lack. Runs tests, text segmentation and
-coherence models score order against shuffles \citep{wald1940test,hearst1997texttiling,barzilay2008modeling}, and
-source code repeats itself locally \citep{hindle2012naturalness,tu2014localness}, so a shuffle overstates order. Lean
-provers and premise retrievers read goals as text and have no notion of area
-\citep{yang2023leandojo,xin2025deepseekproverv15,mikula2024magnushammer}. Work that maps mathematics labels papers,
-problems or libraries with MSC classes \citep{schubotz2020automsc,li2025msc180,asher2026census}; we label every step
-of a proof and study the order of the labels. Appendix~\ref{app:related} covers each strand in full.
+% DRAFT r28
+\paragraph{LLMs as labellers.} LLMs annotate text at scale, often as well as crowd workers
+\citep{gilardi2023chatgpt,ziems2024can}, and as judges they carry known biases, such as favouring their own outputs
+or the first of two answers \citep{zheng2023judging,panickssery2024llm}; judges from one family also tend to agree
+with each other \citep{awuni2026whojudges}. Corrections of LLM labels with a small set of human labels need that
+set to be drawn from the labelled population \citep{angelopoulos2023prediction,egami2023using}. For proof steps no
+such gold exists, which is why we compare reading contexts on the same steps rather than correct one label set.
+
+% DRAFT r28
+\paragraph{Order in sequences.} Runs tests compare a sequence with its shuffles \citep{wald1940test}, text
+segmentation places topic boundaries where neighbouring blocks share few words \citep{hearst1997texttiling}, and
+coherence models are scored on telling an original order from a permuted one \citep{barzilay2008modeling}. Source
+code is repetitive and locally so \citep{hindle2012naturalness,tu2014localness}. In such data a shuffle breaks the
+similarity of neighbours as well as any order, so it overstates order; we compare neighbours with equally similar
+pairs of the same proof instead.
+
+% DRAFT r28
+\paragraph{Mapping formal mathematics.} Provers and premise retrievers for Lean read goals as text and use no notion
+of area \citep{yang2023leandojo,xin2025deepseekproverv15,mikula2024magnushammer}. Studies of formal libraries measure
+dependencies, proof style and maintenance \citep{blanchette2015mining,aspinall2016metrics,baanen2026growing}, and MSC
+classes are assigned to papers \citep{schubotz2020automsc}, benchmark problems \citep{li2025msc180} and whole Lean
+libraries \citep{asher2026census}. These works label statements, problems or libraries; we label every step of a
+proof and study the order of the labels. Appendix~\ref{app:related} covers each strand in full.

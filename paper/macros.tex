@@ -34,3 +34,11 @@
 % for two such figures set side by side as panels A and B of one float.
 \newcommand{\lettered}[2]{\begin{minipage}[t]{3.25in}\vspace{0pt}%
   {\fontsize{12}{12}\selectfont\sffamily\bfseries #1}\\[1pt]\maybefigure{#2}{3.25in}\end{minipage}}
+% DRAFT r28: the five reading contexts by name (what an LLM labeller reads per request), set in sans serif so they
+% read as names; figures print the same names (src/markov_lean/style.py, READING_CONTEXTS).
+\newcommand{\ctx}[1]{\textsf{#1}}
+\newcommand{\cWhole}{\ctx{whole~proof}}
+\newcommand{\cStmt}{\ctx{goal~+~statement}}
+\newcommand{\cGoal}{\ctx{goal~only}}
+\newcommand{\cNbr}{\ctx{goal~+~neighbours}}
+\newcommand{\cLem}{\ctx{goal~+~lemmas}}

@@ -93,13 +93,12 @@ def context_contrasts(am: Path = AM) -> list[dict]:
 
 
 # r27: the main-text figure keeps the tree edge and the two relations that bound it; the continuation, split and
-# branch rows stay in Figure tree (Appendix goal_tree).
-TREE_ROWS = [("A+B", "Tree edge"), ("C", "Siblings"), ("F", "Trace pair, no edge")]
+# branch rows stay in Figure tree (Appendix goal_tree).  r28: consensus labels are whole-proof labels, so their rows
+# take the whole-proof circle; the relation is in the row label.
+TREE_ROWS = [("A+B", "Consensus, tree edge"), ("C", "Consensus, siblings"), ("F", "Consensus, trace pair")]
 
 
-TREE_CTX_ROWS = [("haiku_A", "Haiku edge, A", "A"), ("haiku_B", "Haiku edge, B", "B"),
-                 ("haiku_C", "Haiku edge, C", "C"), ("haiku_D", "Haiku edge, D", "D"),
-                 ("haiku_E", "Haiku edge, E", "E")]
+TREE_CTX_ROWS = [(f"haiku_{k}", f"Haiku edge, {style.context_name(k)}", k) for k in "ABCDE"]
 
 
 def tree_relations(path: Path = TREE, ctx_path: Path = TREE_CTX) -> list[dict]:
@@ -117,22 +116,21 @@ def tree_relations(path: Path = TREE, ctx_path: Path = TREE_CTX) -> list[dict]:
 
 def expert_rates(path: Path = BLIND) -> list[dict]:
     """The judges' adjacent switch rate (consensus, all Mathlib moves) and the rate corrected with one expert's
-    labels of the goal alone: all sampled pairs, and the pairs with no step the expert marked unsure (exact
-    intervals)."""
+    labels of the goal alone (the second, blind expert pass): all sampled pairs, and the pairs with no step the
+    expert marked unsure, a subset the expert chose (exact intervals)."""
     S = json.loads(path.read_text())
     return [
         {"label": "Judges\n(consensus)", "value": float(S["judge_switch_rate"]), "ci": None},
         {"label": "Expert,\ngoal alone", "value": float(S["corrected"]["rate"]),
          "ci": tuple(S["corrected"]["exact_ci"])},
-        {"label": "Expert,\nsure steps", "value": float(S["corrected_sure_only"]["rate"]),
-         "ci": tuple(S["corrected_sure_only"]["exact_ci"])},
+        {"label": "Expert, pairs\nmarked sure", "value": float(S["corrected_sure_only"]["rate"]),
+         "ci": tuple(S["corrected_sure_only"]["exact_ci"]), "chosen": True},
     ]
 
 
-def _markers(red, blue, dark, red_light):
-    # context -> (marker, colour, filled); A to C as before, D and E added for the Dec 15 Haiku run
-    return {"A": ("o", red, True), "B": ("s", blue, True), "C": ("^", dark, False),
-            "D": ("D", red_light, True), "E": ("s", blue, False)}
+def _markers():
+    # reading context -> (marker, colour, filled), the same in Figures 1 to 3 (style.READING_CONTEXTS)
+    return {k: v[1:] for k, v in style.READING_CONTEXTS.items()}
 
 
 def draw(A: list[dict], B: list[dict], C: list[dict], D: list[dict] | None = None):
@@ -140,86 +138,78 @@ def draw(A: list[dict], B: list[dict], C: list[dict], D: list[dict] | None = Non
     from matplotlib.lines import Line2D
 
     red, blue, dark = style.COLORS["red"], style.COLORS["blue"], style.COLORS["gray_dark"]
-    MK = _markers(red, blue, dark, style.COLORS["red_light"])
-    n = 4 if D else 3
+    MK = _markers()
     with style.context():
-        fig, axes = plt.subplots(1, n, figsize=(style.TEXT_WIDTH, 3.4), layout="constrained",
-                                 gridspec_kw={"width_ratios": [0.85, 1.1, 1.0, 0.7][:n]})
+        # r28: two rows of two panels, so every row label is written out in full and no text sits on a band
+        mosaic = [["A", "B"], ["C", "D" if D else "."]]
+        fig, ax_d = plt.subplot_mosaic(mosaic, figsize=(style.TEXT_WIDTH, 4.5), layout="constrained",
+                                       width_ratios=[1.0, 1.0], height_ratios=[0.8, 1.0])
+        axes = [ax_d[k] for k in ("A", "B", "C", "D") if k in ax_d]
         xlim = (0.6, 1.12)
         for ax in axes[:3]:
             ax.axvline(1, **style.REFERENCE_LINE)
             ax.set_xlim(*xlim)
-            ax.set_xticks([0.6, 0.8, 1.0])
+            ax.set_xticks([0.6, 0.7, 0.8, 0.9, 1.0, 1.1], ["0.6", "", "0.8", "", "1.0", ""])
             ax.set_xlabel("Switch ratio")
             ax.tick_params(axis="y", length=0, labelsize=8)
 
-        def band(ax, y0, y1, central_only=False):
-            if not central_only:
-                ax.fill_betweenx([y0, y1], *ENVELOPE, color=style.COLORS["gray_bg"], lw=0, zorder=0)
-            ax.fill_betweenx([y0, y1], *ENVELOPE_CENTRAL, color=style.COLORS["gray_light"], lw=0, zorder=0)
-
+        # A: the no-order ranges are ranges of rho_wp, drawn as two bars under the rho_wp row (dark: errors at the
+        # measured rates; light: all error settings), so no label or point sits on them
         ax = axes[0]
-        ys = list(range(len(A)))[::-1]
-        # the no-order range is a range of rho_wp, so the band spans only the rho_wp row
+        step = 1.4                      # rows spaced so the bars and their note sit between two rows
+        ys = [step * k for k in range(len(A))][::-1]
         y_wp = ys[ENVELOPE_ROW]
-        band(ax, y_wp - 0.42, y_wp + 0.42)
+        yb = y_wp - 0.36
+        ax.plot(ENVELOPE, [yb, yb], color=style.COLORS["gray_light"], lw=3.5, solid_capstyle="butt", zorder=0)
+        ax.plot(ENVELOPE_CENTRAL, [yb, yb], color=style.COLORS["gray"], lw=3.5, solid_capstyle="butt", zorder=1)
+        ax.text(ENVELOPE[0], yb - 0.12, "labels with errors, no order", fontsize=6.5, color=dark, va="top")
         for y, r in zip(ys, A):
             ax.errorbar(r["value"], y, xerr=[[r["value"] - r["ci"][0]], [r["ci"][1] - r["value"]]], fmt="o",
                         color=red, ms=5, capsize=0, lw=1.2)
-            ax.text(r["value"], y + 0.22, f"{r['value']:.2f}", ha="center", va="bottom", fontsize=8, color=red)
+            ax.text(r["value"], y + 0.16, f"{r['value']:.2f}", ha="center", va="bottom", fontsize=7.5, color=red)
         ax.set_yticks(ys, [r["label"] for r in A])
-        ax.set_ylim(-0.6, len(A) - 0.3)
-        ax.text(ENVELOPE[0] + 0.005, y_wp - 0.40, "no order", fontsize=7, color=style.COLORS["gray_dark"],
-                va="bottom")
+        ax.set_ylim(-0.6, ys[0] + 0.6)
 
+        # B: each judge's whole-proof rho_wp (circle) against another context on the proofs both share
         ax = axes[1]
         ys = list(range(len(B)))[::-1]
-        # r27: the consensus no-order range at measured error rates, drawn as a reference for every row
-        band(ax, -0.6, len(B) - 0.4, central_only=True)
         for y, r in zip(ys, B):
             ax.plot([r["whole"], r["one_goal"]], [y, y], color=style.COLORS["gray_light"], lw=1, zorder=1)
             ax.errorbar(r["whole"], y, xerr=[[r["whole"] - r["whole_ci"][0]], [r["whole_ci"][1] - r["whole"]]],
-                        fmt="o", color=red, ms=5, capsize=0, lw=1.2, zorder=3)
+                        fmt="o", color=red, ms=4.5, capsize=0, lw=1.1, zorder=3)
             mk, col, filled = MK[r["context"]]
             ax.errorbar(r["one_goal"], y,
                         xerr=[[r["one_goal"] - r["one_goal_ci"][0]], [r["one_goal_ci"][1] - r["one_goal"]]],
-                        fmt=mk, color=col, mfc=col if filled else "white", ms=5 if mk != "D" else 4.5, capsize=0,
-                        lw=1.2, zorder=3)
-        # r24: rows named by the context pair they compare, so no two rows share a label
-        ax.set_yticks(ys, [f"{r['judge']}, A vs {r['context']} ({r['proofs']:,})" for r in B])
+                        fmt=mk, color=col, mfc=col if filled else "white", ms=4.5 if mk != "D" else 4, capsize=0,
+                        lw=1.1, zorder=3)
+        # r28: rows named by the judge and the context compared with the whole proof; proof counts in the caption
+        ax.set_yticks(ys, [f"{r['judge']}, {style.context_name(r['context'])}" for r in B])
         ax.set_ylim(-0.6, len(B) - 0.4)
-        names = {"A": "A whole proof", "B": "B one goal", "C": "C one goal, statement hidden",
-                 "D": "D goal and two neighbours", "E": "E goal and cited lemma names"}
         fig.legend([Line2D([], [], marker=MK[c][0], color=MK[c][1], mfc=MK[c][1] if MK[c][2] else "white", ls="")
-                    for c in "ABCDE"], [names[c] for c in "ABCDE"],
-                   loc="outside upper center", ncol=5, frameon=False, fontsize=7, handletextpad=0.1,
-                   columnspacing=0.8)
+                    for c in "ABCDE"], [style.context_name(c) for c in "ABCDE"],
+                   loc="outside upper center", ncol=5, frameon=False, fontsize=7.5, handletextpad=0.1,
+                   columnspacing=1.0)
 
+        # C: classifier-adjusted ratio by goal-tree relation (consensus) and Haiku's tree edges by context
         ax = axes[2]
         ys = list(range(len(C)))[::-1]
         for y, r in zip(ys, C):
             xerr = [[r["value"] - r["ci"][0]], [r["ci"][1] - r["value"]]]
-            if "context" in r:   # Haiku's tree edges by reading context, markers as in panel B
-                mk, col, filled = MK[r["context"]]
-                ax.errorbar(r["value"], y, xerr=xerr, fmt=mk, color=col, mfc=col if filled else "white",
-                            ms=4.5 if mk != "D" else 4, capsize=0, lw=1.2)
-                continue
-            hero = r["type"] in ("A+B", "A", "B")
-            col = red if hero else dark
-            ax.errorbar(r["value"], y, xerr=xerr,
-                        fmt="o" if hero else "D", color=col, mfc=col if r["type"] != "F" else "white",
-                        ms=5 if r["type"] == "A+B" else 4, capsize=0, lw=1.2)
+            mk, col, filled = MK[r.get("context", "A")]
+            ax.errorbar(r["value"], y, xerr=xerr, fmt=mk, color=col, mfc=col if filled else "white",
+                        ms=4.5 if mk != "D" else 4, capsize=0, lw=1.1)
         n_ctx = sum("context" in r for r in C)
         if n_ctx:
             ax.axhline(n_ctx - 0.5, color=style.COLORS["gray_light"], lw=0.6)
         ax.set_yticks(ys, [r["label"] for r in C])
         ax.set_ylim(-0.6, len(C) - 0.4)
-        ax.set_xlabel("Adjusted switch ratio")
+        ax.set_xlabel("Classifier-adjusted switch ratio")
 
-        xs = [-0.78, -0.66, -0.62]
+        xs = [-0.62, -0.75, -0.75]
         if D:
             ax = axes[3]
             ys = list(range(len(D)))[::-1]
+            ax.axvline(D[0]["value"], color=style.COLORS["red_light"], lw=0.8, ls=":", zorder=0)
             for y, r in zip(ys, D):
                 judge = r["ci"] is None
                 col = red if judge else blue
@@ -227,19 +217,70 @@ def draw(A: list[dict], B: list[dict], C: list[dict], D: list[dict] | None = Non
                     ax.plot(r["value"], y, "o", color=col, ms=5)
                 else:
                     ax.errorbar(r["value"], y, xerr=[[r["value"] - r["ci"][0]], [r["ci"][1] - r["value"]]],
-                                fmt="s", color=col, ms=4.5, capsize=0, lw=1.2)
-                ax.text(max(r["value"], 0.03), y + 0.2, f"{r['value']:.3f}", ha="center", va="bottom", fontsize=7,
+                                fmt="s", color=col, mfc="white" if r.get("chosen") else col, ms=4.5, capsize=0,
+                                lw=1.1)
+                # value to the upper right of its point, clear of the axis and of the dotted line
+                ax.text(r["value"] + 0.004, y + 0.14, f"{r['value']:.3f}", ha="left", va="bottom", fontsize=7.5,
                         color=col)
-            ax.axvline(D[0]["value"], color=style.COLORS["red_light"], lw=0.8, ls=":", zorder=0)
             ax.set_yticks(ys, [r["label"] for r in D])
             ax.set_ylim(-0.6, len(D) - 0.3)
-            ax.set_xlim(-0.005, 0.15)
-            ax.set_xticks([0, 0.1], ["0", "0.1"])
-            ax.set_xlabel("Switch rate")
+            ax.set_xlim(-0.005, 0.16)
+            ax.set_xticks([0, 0.05, 0.1, 0.15], ["0", "0.05", "0.10", "0.15"])
+            ax.set_xlabel("Adjacent switch rate")
             ax.tick_params(axis="y", length=0, labelsize=8)
-            xs.append(-0.9)
-        style.panel_labels(axes, xs=xs)
+            xs.append(-0.5)
+        style.panel_labels(axes, xs=xs, y=1.02)
     return fig
+
+
+CONTEXT_COLS = "ABCDE"
+# (row label, [(context, label-set key, pair partner)]) for the table of rho_wp by judge and reading context;
+# each row is one sample of proofs, and every value is the label set's rho_wp on the proofs of that row's pair
+TABLE_ROWS = [
+    ("Haiku", [("A", "haiku/A", "haiku/B"), ("B", "haiku/B", "haiku/A"), ("C", "haiku/C", "haiku/A")]),
+    ("Haiku", [("A", "haiku/A", "haiku/D"), ("D", "haiku/D", "haiku/A"), ("E", "haiku/E", "haiku/A")]),
+    ("Sonnet", [("A", "sonnet/A", "sonnet/B"), ("B", "sonnet/B", "sonnet/A"), ("C", "sonnet/C", "sonnet/A")]),
+    ("StepFun", [("A", "step/A-nh", "step/C"), ("C", "step/C", "step/A-nh")]),
+    ("StepFun", [("A", "step/A-og", "step/B"), ("B", "step/B", "step/A-og")]),
+]
+
+
+def _fmt(v: float, ci: tuple[float, float]) -> str:
+    return f"{v:.3f} [{ci[0]:.3f}, {ci[1]:.3f}]"
+
+
+def context_table(am: Path = AM, tree: list[dict] | None = None) -> str:
+    """LaTeX rows of rho_wp by judge and reading context (Table contexts of the main text), read from pairs.csv,
+    with Haiku's classifier-adjusted tree-edge ratio by context as a last row.  No number is typed."""
+    pairs = {(r["a"], r["b"]): r for r in _rows(am / "pairs.csv")}
+
+    def rho(key: str, other: str) -> tuple[float, tuple[float, float], int]:
+        r = pairs.get((key, other))
+        side = "a"
+        if r is None:
+            r, side = pairs[(other, key)], "b"
+        return float(r[f"rho_{side}"]), _ci(r[f"rho_{side}_ci"]), int(float(r["proofs"]))
+
+    lines = []
+    for judge, cells in TABLE_ROWS:
+        vals, n = {}, None
+        for ctx, key, other in cells:
+            v, ci, n = rho(key, other)
+            vals[ctx] = _fmt(v, ci)
+        lines.append(f"{judge} & {n:,}".replace(",", "{,}") + " & "
+                     + " & ".join(vals.get(c, "--") for c in CONTEXT_COLS) + r" \\")
+    if tree:
+        t = {r["context"]: r for r in tree if "context" in r}
+        if t:
+            # the tree-edge run uses the proofs of Haiku's goal + neighbours run (tree_edges_contexts --set de)
+            n = rho("haiku/D", "haiku/A")[2]
+            lines.append(r"\midrule")
+            lines.append(r"Haiku, tree$^{\ast}$ & " + f"{n:,}".replace(",", "{,}") + " & "
+                         + " & ".join(_fmt(t[c]["value"], t[c]["ci"]) if c in t else "--" for c in CONTEXT_COLS)
+                         + r" \\")
+    # the closing rule sits in this file: a rule after \input inside a tabular is a misplaced \noalign
+    lines.append(r"\bottomrule")
+    return "\n".join(lines) + "\n"
 
 
 def build(out: Path) -> dict:
@@ -247,6 +288,10 @@ def build(out: Path) -> dict:
     D = expert_rates() if BLIND.exists() else None
     fig = draw(A, B, C, D)
     style.save(fig, out)
+    # the main text's table of rho_wp by judge and reading context, from the same files as the figure
+    (out.parent / "tab_contexts.tex").write_text(
+        "% Written by python -m markov_lean.progression_figure from results/reframe/annotation_matrix/pairs.csv and\n"
+        "% results/reframe/tree_edges_contexts_de/summary.csv. Do not edit by hand.\n" + context_table(tree=C))
     style.check(fig, out.parent / "preview" / out.name)
     vals = {"consensus": A, "context": B, "tree": C, "expert": D, "envelope": ENVELOPE,
             "envelope_central": ENVELOPE_CENTRAL, "font": style.font_in_use()}

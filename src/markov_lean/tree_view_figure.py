@@ -13,10 +13,13 @@ A. One proof from the sphere-packing project drawn as its goal tree (``goal_tree
    out of a step that created several goals, then the fewest steps, then the first by name.  The step and label
    tables come from the ``origin/mac-results`` ref through ``annotation_matrix.extract_cases`` (read-only).
 B. Share of proofs (8 or more tactics) that change area at least once, for Mathlib and each research project,
-   under the consensus and each Claude judge alone: ``results/reframe/annotation_matrix/projects.csv``.
-C. Change in that share on the same Mathlib proofs when a judge reads one goal (B, C), a goal and its two
-   neighbours (D) or a goal and its cited lemma names (E) instead of the whole proof (A), with the paired 95%
-   bootstrap interval: ``results/reframe/annotation_matrix/pairs.csv``.
+   under the consensus and each Claude judge alone: ``results/reframe/annotation_matrix/projects.csv``, and for
+   Mathlib's two judges alone ``mathlib_judges.csv`` (``annotation_matrix --mathlib-judges``).  Judges are told
+   apart by marker shapes that no reading context uses (consensus: circle, as whole-proof labels).
+C. Change in that share on the same Mathlib proofs when a judge reads goal + statement, goal only, goal +
+   neighbours or goal + lemmas instead of the whole proof, with the paired 95% bootstrap interval:
+   ``results/reframe/annotation_matrix/pairs.csv``.  Rows and markers name the reading context as
+   ``style.READING_CONTEXTS`` does, so Figures 1 to 3 print the same names with the same markers.
 
 Writes ``<out>.pdf``, ``.png`` and ``<out>.json`` with every drawn value, the chosen proof and its tactics.
 No number is typed here.
@@ -37,7 +40,7 @@ AM = Path("results/reframe/annotation_matrix")
 CASES_REF = "origin/mac-results"
 TREE_PROJECT = "sphere_packing"
 MIN_TAC, MAX_TAC = 8, 14
-LEAF_GAP = 3.0           # horizontal space between leaves of the drawn tree (room for the tactic names)
+LEAF_GAP = 5.4           # horizontal space between leaves of the drawn tree (room for the tactic names)
 AREA_NAMES = {"03": "logic", "05": "combinatorics", "11": "number theory", "15": "linear algebra",
               "20": "group theory", "26": "real functions", "28": "measure, integration",
               "30": "complex functions", "35": "PDEs", "42": "harmonic analysis", "54": "general topology",
@@ -111,6 +114,9 @@ def pick_proof(st) -> dict | None:
 
 def project_shares(am: Path = AM) -> list[dict]:
     rows = _rows(am / "projects.csv")
+    # Mathlib's per-judge rows (projects.csv keeps Mathlib's consensus row only)
+    if (am / "mathlib_judges.csv").exists():
+        rows += [r for r in _rows(am / "mathlib_judges.csv") if r["labels"] != "consensus"]
     out = []
     for key, name in PROJECT_ORDER:
         for r in rows:
@@ -174,8 +180,12 @@ def draw(T: dict | None, P: list[dict], C: list[dict]):
 
     red, blue, dark = style.COLORS["red"], style.COLORS["blue"], style.COLORS["gray_dark"]
     with style.context():
-        fig, axes = plt.subplots(1, 3, figsize=(style.TEXT_WIDTH, 3.3), layout="constrained",
-                                 gridspec_kw={"width_ratios": [1.45, 0.88, 0.92]})
+        # the tree takes the left column at full height, so every tactic name has room beside its node; the two
+        # dot plots share the right column and keep their long row labels
+        fig, ax_d = plt.subplot_mosaic([["A", "B"], ["A", "C"]], figsize=(style.TEXT_WIDTH, 4.0),
+                                       layout="constrained", width_ratios=[1.0, 1.05],
+                                       height_ratios=[1.0, 1.05])
+        axes = [ax_d["A"], ax_d["B"], ax_d["C"]]
 
         # ------------------------------------------------------------ A: one proof as a goal tree
         ax = axes[0]
@@ -196,11 +206,10 @@ def draw(T: dict | None, P: list[dict], C: list[dict]):
                 ax.text(x[t], -y[t], c, ha="center", va="center", fontsize=6.5, fontweight="bold",
                         color=_text_color(fill[c]), zorder=4)
                 tac = T["tactic"][t].split()[0] if T["tactic"][t].split() else ""
-                leaf = t not in T["parent"]
-                ax.text(x[t] + (0 if leaf else 0.45), -y[t] - (0.36 if leaf else 0), tac,
-                        ha="center" if leaf else "left", va="top" if leaf else "center", fontsize=6, color=dark,
+                # every tactic name to the right of its node, clear of the node and of the next leaf
+                ax.text(x[t] + 0.8, -y[t], tac, ha="left", va="center", fontsize=6, color=dark,
                         family="monospace", zorder=4)
-            ax.set_xlim(x.min() - 0.9, x.max() + 2.4)
+            ax.set_xlim(x.min() - 0.9, x.max() + 3.6)
             ax.set_ylim(-y.max() - 0.75, 0.5)
             handles = [Line2D([], [], marker="o", ls="", color=fill[c], ms=7) for c in codes]
             handles.append(Line2D([], [], color=dark, lw=2.2))
@@ -212,7 +221,8 @@ def draw(T: dict | None, P: list[dict], C: list[dict]):
 
         # ------------------------------------------------------------ B: share of proofs that change area
         ax = axes[1]
-        mk = {"consensus": ("o", red, True), "haiku": ("s", blue, True), "sonnet": ("^", dark, False)}
+        # judges by shapes no reading context uses; the consensus keeps the whole-proof circle
+        mk = {"consensus": ("o", red, True), "haiku": ("X", dark, True), "sonnet": ("P", style.COLORS["gray"], True)}
         names = [n for _, n in PROJECT_ORDER if any(r["name"] == n for r in P)]
         ys = {n: len(names) - 1 - k for k, n in enumerate(names)}
         off = {"consensus": 0.0, "haiku": 0.22, "sonnet": -0.22}
@@ -221,7 +231,7 @@ def draw(T: dict | None, P: list[dict], C: list[dict]):
             yy = ys[r["name"]] + off[r["labels"]]
             err = [[100 * (r["value"] - r["ci"][0])], [100 * (r["ci"][1] - r["value"])]]
             ax.errorbar(100 * r["value"], yy, xerr=err,
-                        fmt=m, color=col, mfc=col if filled else "white", ms=4.5 if r["labels"] == "consensus" else 3.5,
+                        fmt=m, color=col, mfc=col if filled else "white", ms=4.5 if r["labels"] == "consensus" else 4,
                         capsize=0, lw=1.0)
         prev = None
         for n in names:
@@ -237,27 +247,29 @@ def draw(T: dict | None, P: list[dict], C: list[dict]):
         ax.tick_params(axis="y", length=0, labelsize=8)
         ax.legend([Line2D([], [], marker=mk[k][0], color=mk[k][1], mfc=mk[k][1] if mk[k][2] else "white", ls="")
                    for k in ("consensus", "haiku", "sonnet")], ["Consensus", "Haiku", "Sonnet"],
-                  loc="lower left", frameon=False, fontsize=7, handletextpad=0.1, borderaxespad=0.1)
+                  loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncol=3, frameon=False, fontsize=7,
+                  handletextpad=0.05, columnspacing=0.6, borderaxespad=0.1)
 
         # ------------------------------------------------------------ C: what the labeller reads
         ax = axes[2]
-        cm = {"B": ("s", blue, True), "C": ("^", dark, False), "D": ("D", style.COLORS["red_light"], True),
-              "E": ("s", blue, False)}
+        cm = {k: v[1:] for k, v in style.READING_CONTEXTS.items()}
         ys = list(range(len(C)))[::-1]
         ax.axvline(0, **style.REFERENCE_LINE)
         for y, r in zip(ys, C):
             m, col, filled = cm[r["context"]]
             err = [[100 * (r["value"] - r["ci"][0])], [100 * (r["ci"][1] - r["value"])]]
-            ax.errorbar(100 * r["value"], y, xerr=err,
-                        fmt=m, color=col, mfc=col if filled else "white", ms=4.5, capsize=0, lw=1.2)
-        ax.set_yticks(ys, [f"{r['judge']}, {r['context']} vs A ({r['proofs']:,})" for r in C])
+            # caps keep a short interval visible behind its marker
+            ax.errorbar(100 * r["value"], y, xerr=err, fmt=m, color=col, mfc=col if filled else "white",
+                        ms=4 if m != "D" else 3.6, capsize=2, capthick=1.0, lw=1.0)
+        # proof counts are in the caption, so the row labels stay short enough for panel A
+        ax.set_yticks(ys, [f"{r['judge']}, {style.context_name(r['context'])}" for r in C])
         ax.set_ylim(-0.6, len(C) - 0.4)
         ax.set_xlim(-30, 30)
         ax.set_xticks([-20, 0, 20])
         ax.set_xlabel("Change from whole proof (points)")
         ax.tick_params(axis="y", length=0, labelsize=8)
 
-        style.panel_labels(axes, xs=[0.0, -0.5, -0.78])
+        style.panel_labels(axes, xs=[0.0, -0.42, -0.62], y=1.02)
     return fig
 
 
