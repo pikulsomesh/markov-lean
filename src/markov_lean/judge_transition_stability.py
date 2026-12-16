@@ -697,8 +697,13 @@ def run(mathlib_labels: str, mathlib_steps: str, mathlib_nim: str | None, cases_
             f"ARI {_fmt(r['ari_k2'])}, JSD {_fmt(r['jsd'], 3)} (split-half {_fmt(r['jsd_split_half_a'], 3)})")
         rows.append(r)
     rh = rh_inventory(cases_root, nim_root)
+    if "mathlib" in tables:
+        mt = tables["mathlib"]
+        pilot = ", ".join(f"{j} {int(mt[COL[j]].ne('').sum()):,} steps" for j in ("Nemotron", "StepFun", "GLM"))
+    else:
+        pilot = "none"
     missing = ("NVIDIA-hosted labels of Mathlib exist only for the whole-proof pilot "
-               f"({', '.join(f'{j} {int(tables['mathlib'][COL[j]].ne('').sum()):,} steps' for j in ('Nemotron', 'StepFun', 'GLM')) if 'mathlib' in tables else 'none'}); "
+               f"({pilot}); "
                "labels of Mathlib in other reading contexts are not used. No NVIDIA-hosted judge labelled PFR. "
                "GLM labelled few steps of the human-written projects. The Riemann hypothesis project has no Claude "
                "labels and, among the NVIDIA-hosted judges, labels from StepFun only.")
