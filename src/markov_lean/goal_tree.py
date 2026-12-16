@@ -226,9 +226,11 @@ def full_parents(T: pd.DataFrame) -> np.ndarray:
 
 class LabelledTree:
     """The tree contracted to labelled steps: each labelled step's parent is its nearest labelled ancestor.
-    ``rows`` are the labelled rows of proofs with two or more labelled steps, in (proof, step) order."""
+    ``rows`` are the labelled rows of proofs with two or more labelled steps, in (proof, step) order.
+    ``hang_unlinked=False`` makes every unlinked step the root of a tree of its own (a forest per proof) instead
+    of hanging it under its trace predecessor; pairs in different trees then have no tree distance."""
 
-    def __init__(self, T: pd.DataFrame, label: np.ndarray):
+    def __init__(self, T: pd.DataFrame, label: np.ndarray, hang_unlinked: bool = True):
         lab = pd.Series(np.asarray(label, dtype=object))
         ok = lab.notna().to_numpy() & (lab.astype(str).str.len() > 0).to_numpy()
         pid_all = T.proof_id.to_numpy()
@@ -240,7 +242,7 @@ class LabelledTree:
         self.P = len(self.proof_ids)
         self.y = pd.factorize(lab.to_numpy()[rows].astype(str))[0]
         par_real = T.parent.to_numpy()
-        par_full = full_parents(T)
+        par_full = full_parents(T) if hang_unlinked else par_real
         nchild = np.bincount(par_real[par_real >= 0], minlength=len(T))
         pos = np.full(len(T), -1, np.int64)
         pos[rows] = np.arange(len(rows))

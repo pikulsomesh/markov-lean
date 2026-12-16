@@ -6,9 +6,14 @@
 The headline statistic (``headline_checks``: consensus labels, ``all3`` cells, adjacent against far pairs 3 to 10
 labelled steps apart, proof bootstrap) is recomputed with the two-digit MSC codes merged into
 
-* ``coarse6``: the six coarse groups of ``coherence_checks.COARSE6`` (Table 5 of the paper), and
+* ``coarse6``: the six coarse groups of ``coherence_checks.COARSE6`` (Table 5 of the paper),
 * ``two_cluster``: the two clusters of the switch network (the analysis group 26, 28, 30, 40, 46, 54, 60 against
-  every other code; ``transition_structure``, Section 3 of its report).
+  every other code; ``transition_structure``, Section 3 of its report), and
+* ``api_idioms``: only the codes that Mathlib's API layering may tie together are merged: {26, 28, 54} (real
+  functions, measure theory, general topology: ``Filter`` lives in 54, ``Measure`` in 28) and {12, 13, 16}
+  (fields, commutative algebra, associative rings); every other code stays as it is.  For this grouping the
+  report also gives the share of all adjacent consensus switches (consecutive labelled steps of the headline's
+  two-digit consensus) that fall inside each merged group, i.e. that disappear after merging.
 
 Each grouping is applied two ways.  ``before``: codes are merged before the consensus is formed, so a step the
 judges put in two codes of one group counts as agreed (the specification curve's ``granularity`` factor).
@@ -38,6 +43,7 @@ DEFAULT_STEPS = "data/pilot3/sample_steps.parquet"
 DEFAULT_OUT = "results/robustness/grouped_ratio"
 
 ANALYSIS_CLUSTER = ("26", "28", "30", "40", "46", "54", "60")
+API_GROUPS = {"api_analysis": ("26", "28", "54"), "api_algebra": ("12", "13", "16")}
 ALL_CODES = tuple(f"{i:02d}" for i in range(100))
 
 
@@ -49,7 +55,33 @@ def group_map(name: str) -> dict | None:
         return {c: COARSE6.get(c, "logic_other") for c in ALL_CODES}
     if name == "two_cluster":
         return {c: ("analysis" if c in ANALYSIS_CLUSTER else "other") for c in ALL_CODES}
+    if name == "api_idioms":
+        mp = {c: c for c in ALL_CODES}
+        for g, cs in API_GROUPS.items():
+            mp.update({c: g for c in cs})
+        return mp
     raise ValueError(name)
+
+
+def adjacent_switches(st: pd.DataFrame, label: pd.Series) -> pd.DataFrame:
+    """Codes on both sides of every switch between consecutive labelled steps of a proof (``prevalence``'s pairs)."""
+    d = st[KEY].assign(lab=label.to_numpy(object)).dropna(subset=["lab"]).sort_values(KEY)
+    prev = d.groupby("proof_id").lab.shift()
+    sw = (d.lab != prev) & prev.notna()
+    return pd.DataFrame({"a": prev[sw].to_numpy(object), "b": d.lab[sw].to_numpy(object)})
+
+
+def within_group_switches(st: pd.DataFrame, label: pd.Series, groups: dict = API_GROUPS) -> dict:
+    """Share of the adjacent switches of ``label`` (two-digit codes) whose two codes lie in one merged group."""
+    s = adjacent_switches(st, label)
+    out = {"adjacent_switches": int(len(s))}
+    tot = 0
+    for g, cs in groups.items():
+        k = int((s.a.isin(cs) & s.b.isin(cs)).sum())
+        tot += k
+        out[g] = {"codes": list(cs), "switches": k, "share": k / len(s) if len(s) else np.nan}
+    out["merged_total"] = {"switches": tot, "share": tot / len(s) if len(s) else np.nan}
+    return out
 
 
 def prevalence(st: pd.DataFrame, label: pd.Series) -> dict:
@@ -83,7 +115,8 @@ def matched_ratio(st, label, M, *, n_boot: int, seed: int, max_lag: int = 10, fa
 
 
 VARIANTS = (("msc2", "before"), ("coarse6", "before"), ("coarse6", "headline_steps"),
-            ("two_cluster", "before"), ("two_cluster", "headline_steps"))
+            ("two_cluster", "before"), ("two_cluster", "headline_steps"),
+            ("api_idioms", "before"), ("api_idioms", "headline_steps"))
 
 
 def markdown(S: dict) -> str:
@@ -96,7 +129,30 @@ def markdown(S: dict) -> str:
                      f"({100 * r['coverage']:.1f}%) | {r['n_proofs']} |")
     lines += ["", "msc2/before is the headline (two-digit codes); it should reproduce 0.897 [0.874, 0.919] and 35.9%.",
               "coarse6: six groups of Table 5; two_cluster: analysis {26, 28, 30, 40, 46, 54, 60} against all other codes.",
+              "api_idioms: {26, 28, 54} and {12, 13, 16} merged (Mathlib API layering), other codes unchanged.",
               "before: codes merged before the consensus; headline_steps: consensus on two-digit codes, then merged.", ""]
+    w = S.get("api_within")
+    if w:
+        n = w["adjacent_switches"]
+        lines += ["## Switches inside the API-idiom groups", "",
+                  f"Of the {n} switches between consecutive labelled steps of the headline's two-digit consensus "
+                  "(the pairs behind the prevalence), these lie inside one merged group and disappear after merging:",
+                  "",
+                  "| group | codes | switches | share of all adjacent switches |", "|---|---|---|---|"]
+        for g in API_GROUPS:
+            r = w[g]
+            lines.append(f"| {g} | {', '.join(r['codes'])} | {r['switches']} | {100 * r['share']:.1f}% |")
+        t = w["merged_total"]
+        lines += [f"| both | | {t['switches']} | {100 * t['share']:.1f}% |", ""]
+        rows = {(r["grouping"], r["how"]): r for r in S["rows"]}
+        base, api, c6 = rows.get(("msc2", "before")), rows.get(("api_idioms", "headline_steps")), \
+            rows.get(("coarse6", "headline_steps"))
+        if base and api and c6:
+            lines += [f"Reading: on the headline steps, merging the two API-idiom groups lowers the share of proofs "
+                      f"that change area from {100 * base['share_with_switch']:.1f}% to "
+                      f"{100 * api['share_with_switch']:.1f}% (coarse6: {100 * c6['share_with_switch']:.1f}%), and the "
+                      f"matched ratio moves from {base['ratio']:.3f} to {api['ratio']:.3f} "
+                      f"[{api['lo']:.3f}, {api['hi']:.3f}] (coarse6: {c6['ratio']:.3f}).", ""]
     return "\n".join(lines)
 
 
@@ -119,7 +175,10 @@ def run(labels=DEFAULT_LABELS, steps=DEFAULT_STEPS, out=DEFAULT_OUT, *, n_boot: 
         log(f"  {grouping}/{how}: prevalence {r['share_with_switch']:.4f} of {r['proofs']}, "
             f"ratio {r['ratio']:.4f} [{r['lo']:.4f}, {r['hi']:.4f}]")
         rows.append(r)
-    S = {"seed": seed, "n_boot": n_boot, "analysis_cluster": list(ANALYSIS_CLUSTER), "rows": rows,
+    w = within_group_switches(st, grouped_label(p, "msc2", "before"))
+    log(f"  api_idioms: {w['merged_total']['share']:.4f} of {w['adjacent_switches']} adjacent switches inside a group")
+    S = {"seed": seed, "n_boot": n_boot, "analysis_cluster": list(ANALYSIS_CLUSTER),
+         "api_groups": {g: list(cs) for g, cs in API_GROUPS.items()}, "api_within": w, "rows": rows,
          "inputs": (f"Inputs: `{labels}`, `{steps}`: {len(st)} steps of {st.proof_id.nunique()} proofs. Headline "
                     f"specification (consensus, all3 cells, far lags 3-10), {n_boot} proof-bootstrap resamples, "
                     f"seed {seed}. No API call."),
