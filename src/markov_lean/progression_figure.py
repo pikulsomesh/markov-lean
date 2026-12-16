@@ -16,6 +16,11 @@ Reads only committed result files (no API call, no labels recomputed):
   calibrated tree-edge ratio of Haiku's labels in five reading contexts (A to E) on the same 2,000 proofs;
 * ``results/reframe/blind_check/summary.json`` (``markov_lean.blind_check``): the judges' adjacent switch rate and
   the rate corrected with one expert's labels of the goal alone (exact 95% intervals).
+* ``results/reframe/shift_joint/summary.json`` (``markov_lean.shift_joint``): panel A's dark bar, the no-order
+  rho_wp range (2.5% to 97.5%) at the error and shift rates the labels allow (the reading "label restriction
+  (likelihood) times switch-timing asymmetry", key ``joint.readings.joint.trace``);
+* ``results/error_persistence/summary.json`` (``markov_lean.error_persistence``): panel A's light bar, the no-order
+  rho_wp range over all error settings (key ``no_order_null.envelope.claude``, ``rho_lo`` to ``rho_hi``).
 
 Writes ``<out>.pdf`` and ``.png`` and a ``<out>.json`` with every plotted value and interval, so a number in the
 caption or text can be checked against what was drawn.
@@ -25,6 +30,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 from pathlib import Path
 
 from . import style
@@ -34,11 +40,23 @@ CONFOUND = Path("results/review3/confound/summary.json")
 TREE = Path("results/reframe/tree_edges/edge_types.csv")
 TREE_CTX = Path("results/reframe/tree_edges_contexts_de/summary.csv")
 BLIND = Path("results/reframe/blind_check/summary.json")
-ENVELOPE = (0.745, 1.011)   # no-order envelope of the consensus rho_wp: results/error_persistence/REPORT.md, Part 3
-# r24: the central setting (measured point rates) drawn darker inside the full range: means of the three goal-only
-# labellers, results/error_persistence/no_order_null.csv (claude, central: 0.923, 0.935, 0.946)
-ENVELOPE_CENTRAL = (0.923, 0.946)
+# r32: both no-order bars of panel A are read from result files, never typed.  Light: the envelope of the consensus
+# rho_wp over all error settings.  Dark: the no-order range at the error and shift rates the labels allow, if trace
+# pairs off the goal tree carry no order (shift_joint's joint reading, as in the main text).
+ERROR_PERSISTENCE = Path("results/error_persistence/summary.json")
+SHIFT_JOINT = Path("results/reframe/shift_joint/summary.json")
 ENVELOPE_ROW = 1             # the row of panel A that the envelope applies to (consensus_steps: the rho_wp row)
+
+
+def no_order_ranges(ep: Path = ERROR_PERSISTENCE, sj: Path = SHIFT_JOINT) -> dict:
+    """Panel A's two no-order ranges of the consensus rho_wp: ``envelope`` (all error settings) and ``joint`` (error
+    and shift rates the labels allow), each a (low, high) pair with its source file and key."""
+    env = json.loads(ep.read_text())["no_order_null"]["envelope"]["claude"]
+    trace = json.loads(sj.read_text())["joint"]["readings"]["joint"]["trace"]   # [2.5%, median, 97.5%]
+    return {"envelope": (float(env["rho_lo"]), float(env["rho_hi"])),
+            "envelope_source": f"{ep}: no_order_null.envelope.claude.rho_lo/rho_hi",
+            "joint": (float(trace[0]), float(trace[2])),
+            "joint_source": f"{sj}: joint.readings.joint.trace[0]/[2]"}
 
 
 def _ci(s: str) -> tuple[float, float]:
@@ -126,12 +144,26 @@ def expert_rates(path: Path = BLIND) -> list[dict]:
     ]
 
 
+def _hinterval(ax, x: float, y: float, ci, xlim, fmt: str, color: str, ms: float, lw: float, mfc=None) -> None:
+    """A point with its horizontal 95% interval.  An interval end outside ``xlim`` is cut at the axis edge, marked
+    with an arrowhead and labelled with its value, so no interval runs off the axis unmarked."""
+    lo, hi = ci
+    pad = 0.004
+    a, b = max(lo, xlim[0] + pad), min(hi, xlim[1] - pad)
+    ax.plot([a, b], [y, y], color=color, lw=lw, solid_capstyle="butt", zorder=2)
+    ax.plot([x], [y], fmt, color=color, mfc=mfc or color, ms=ms, zorder=3)
+    for end, cut, side in ((lo, a, "left"), (hi, b, "right")):
+        if cut != end:
+            ax.plot([cut], [y], "<" if side == "left" else ">", color=color, ms=3.5, zorder=3, clip_on=False)
+            ax.text(cut, y + 0.12, f"{end:.2f}", ha=side, va="bottom", fontsize=6.5, color=color)
+
+
 def _markers():
     # reading context -> (marker, colour, filled), the same in Figures 1 to 3 (style.READING_CONTEXTS)
     return {k: v[1:] for k, v in style.READING_CONTEXTS.items()}
 
 
-def draw(A: list[dict], B: list[dict], C: list[dict], D: list[dict] | None = None):
+def draw(A: list[dict], B: list[dict], C: list[dict], D: list[dict] | None = None, ranges: dict | None = None):
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
 
@@ -143,24 +175,31 @@ def draw(A: list[dict], B: list[dict], C: list[dict], D: list[dict] | None = Non
         fig, ax_d = plt.subplot_mosaic(mosaic, figsize=(style.TEXT_WIDTH, 4.5), layout="constrained",
                                        width_ratios=[1.0, 1.0], height_ratios=[0.8, 1.0])
         axes = [ax_d[k] for k in ("A", "B", "C", "D") if k in ax_d]
-        xlim = (0.6, 1.12)
+        ranges = ranges or no_order_ranges()
+        # r32: one switch-ratio axis for A to C, wide enough that every interval ends inside it (an interval that
+        # still would not fit is cut at the edge with an arrow and its end value written, see _hinterval)
+        his = [r["ci"][1] for r in A + C] + [r[k][1] for r in B for k in ("whole_ci", "one_goal_ci")]
+        xlim = (0.6, max(1.12, math.ceil((max(his) + 0.02) / 0.04) * 0.04))
         for ax in axes[:3]:
             ax.axvline(1, **style.REFERENCE_LINE)
             ax.set_xlim(*xlim)
-            ax.set_xticks([0.6, 0.7, 0.8, 0.9, 1.0, 1.1], ["0.6", "", "0.8", "", "1.0", ""])
+            ticks = [round(0.6 + 0.1 * k, 1) for k in range(int((xlim[1] - 0.6) / 0.1 + 1e-9) + 1)]
+            ax.set_xticks(ticks, [f"{t:.1f}" if k % 2 == 0 else "" for k, t in enumerate(ticks)])
             ax.set_xlabel("Switch ratio")
             ax.tick_params(axis="y", length=0, labelsize=8)
 
-        # A: the no-order ranges are ranges of rho_wp, drawn as two bars under the rho_wp row (dark: errors at the
-        # measured rates; light: all error settings), so no label or point sits on them
+        # A: the no-order ranges are ranges of rho_wp, drawn as two bars under the rho_wp row (dark: error and shift
+        # rates the labels allow; light: all error settings), so no label or point sits on them
         ax = axes[0]
         step = 1.4                      # rows spaced so the bars and their note sit between two rows
         ys = [step * k for k in range(len(A))][::-1]
         y_wp = ys[ENVELOPE_ROW]
         yb = y_wp - 0.36
-        ax.plot(ENVELOPE, [yb, yb], color=style.COLORS["gray_light"], lw=3.5, solid_capstyle="butt", zorder=0)
-        ax.plot(ENVELOPE_CENTRAL, [yb, yb], color=style.COLORS["gray"], lw=3.5, solid_capstyle="butt", zorder=1)
-        ax.text(ENVELOPE[0], yb - 0.12, "labels with errors, no order", fontsize=6.5, color=dark, va="top")
+        ax.plot(ranges["envelope"], [yb, yb], color=style.COLORS["gray_light"], lw=3.5, solid_capstyle="butt",
+                zorder=0)
+        ax.plot(ranges["joint"], [yb, yb], color=style.COLORS["gray"], lw=3.5, solid_capstyle="butt", zorder=1)
+        ax.text(ranges["envelope"][0], yb - 0.12, "labels with errors, no order", fontsize=6.5, color=dark, va="top",
+                bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.6}, zorder=4)   # r32: over the line at 1
         for y, r in zip(ys, A):
             ax.errorbar(r["value"], y, xerr=[[r["value"] - r["ci"][0]], [r["ci"][1] - r["value"]]], fmt="o",
                         color=red, ms=5, capsize=0, lw=1.2)
@@ -168,18 +207,19 @@ def draw(A: list[dict], B: list[dict], C: list[dict], D: list[dict] | None = Non
         ax.set_yticks(ys, [r["label"] for r in A])
         ax.set_ylim(-0.6, ys[0] + 0.6)
 
-        # B: each judge's whole-proof rho_wp (circle) against another context on the proofs both share
+        # B: each judge's whole-proof rho_wp (circle) against another context on the proofs both share.  r32: the two
+        # markers of a row are dodged apart (whole proof above, other context below) so neither interval hides the
+        # other; faint lines between rows keep each pair with its row label
         ax = axes[1]
         ys = list(range(len(B)))[::-1]
+        dy = 0.19
         for y, r in zip(ys, B):
-            ax.plot([r["whole"], r["one_goal"]], [y, y], color=style.COLORS["gray_light"], lw=1, zorder=1)
-            ax.errorbar(r["whole"], y, xerr=[[r["whole"] - r["whole_ci"][0]], [r["whole_ci"][1] - r["whole"]]],
-                        fmt="o", color=red, ms=4.5, capsize=0, lw=1.1, zorder=3)
+            _hinterval(ax, r["whole"], y + dy, r["whole_ci"], xlim, fmt="o", color=red, ms=4.5, lw=1.1)
             mk, col, filled = MK[r["context"]]
-            ax.errorbar(r["one_goal"], y,
-                        xerr=[[r["one_goal"] - r["one_goal_ci"][0]], [r["one_goal_ci"][1] - r["one_goal"]]],
-                        fmt=mk, color=col, mfc=col if filled else "white", ms=4.5 if mk != "D" else 4, capsize=0,
-                        lw=1.1, zorder=3)
+            _hinterval(ax, r["one_goal"], y - dy, r["one_goal_ci"], xlim, fmt=mk, color=col,
+                       mfc=col if filled else "white", ms=4.5 if mk != "D" else 4, lw=1.1)
+        for y in ys[:-1]:
+            ax.axhline(y - 0.5, color=style.COLORS["gray_bg"], lw=0.6, zorder=0)
         # r28: rows named by the judge and the context compared with the whole proof; proof counts in the caption
         ax.set_yticks(ys, [f"{r['judge']}, {style.context_name(r['context'])}" for r in B])
         ax.set_ylim(-0.6, len(B) - 0.4)
@@ -192,10 +232,9 @@ def draw(A: list[dict], B: list[dict], C: list[dict], D: list[dict] | None = Non
         ax = axes[2]
         ys = list(range(len(C)))[::-1]
         for y, r in zip(ys, C):
-            xerr = [[r["value"] - r["ci"][0]], [r["ci"][1] - r["value"]]]
             mk, col, filled = MK[r.get("context", "A")]
-            ax.errorbar(r["value"], y, xerr=xerr, fmt=mk, color=col, mfc=col if filled else "white",
-                        ms=4.5 if mk != "D" else 4, capsize=0, lw=1.1)
+            _hinterval(ax, r["value"], y, r["ci"], xlim, fmt=mk, color=col, mfc=col if filled else "white",
+                       ms=4.5 if mk != "D" else 4, lw=1.1)
         n_ctx = sum("context" in r for r in C)
         if n_ctx:
             ax.axhline(n_ctx - 0.5, color=style.COLORS["gray_light"], lw=0.6)
@@ -284,15 +323,17 @@ def context_table(am: Path = AM, tree: list[dict] | None = None) -> str:
 def build(out: Path) -> dict:
     A, B, C = consensus_steps(), context_contrasts(), tree_relations()
     D = expert_rates() if BLIND.exists() else None
-    fig = draw(A, B, C, D)
+    ranges = no_order_ranges()
+    fig = draw(A, B, C, D, ranges)
     style.save(fig, out)
     # the main text's table of rho_wp by judge and reading context, from the same files as the figure
     (out.parent / "tab_contexts.tex").write_text(
         "% Written by python -m markov_lean.progression_figure from results/reframe/annotation_matrix/pairs.csv and\n"
         "% results/reframe/tree_edges_contexts_de/summary.csv. Do not edit by hand.\n" + context_table(tree=C))
     style.check(fig, out.parent / "preview" / out.name)
-    vals = {"consensus": A, "context": B, "tree": C, "expert": D, "envelope": ENVELOPE,
-            "envelope_central": ENVELOPE_CENTRAL, "font": style.font_in_use()}
+    vals = {"consensus": A, "context": B, "tree": C, "expert": D, "envelope": ranges["envelope"],
+            "envelope_source": ranges["envelope_source"], "no_order_joint": ranges["joint"],
+            "no_order_joint_source": ranges["joint_source"], "font": style.font_in_use()}
     out.with_suffix(".json").write_text(json.dumps(vals, indent=1, default=list))
     return vals
 

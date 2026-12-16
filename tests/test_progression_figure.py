@@ -32,3 +32,20 @@ def test_build_writes_outputs(tmp_path):
     vals = pf.build(tmp_path / "fig")
     assert (tmp_path / "fig.pdf").exists()
     assert vals["consensus"] and vals["context"] and vals["tree"]
+
+
+def test_no_order_bars_match_results_and_caption():
+    """Panel A's two no-order bars come from the result files, and the caption prints the same values."""
+    import re
+
+    if not (pf.ERROR_PERSISTENCE.exists() and pf.SHIFT_JOINT.exists()):
+        pytest.skip("inputs not present")
+    rng = pf.no_order_ranges()
+    lo, hi = rng["joint"]
+    assert 0 < lo < hi < 1.2 and rng["envelope"][0] < lo
+    cap = Path("paper/sections/reframe/prevalence.tex")
+    if not cap.exists():
+        pytest.skip("caption file not present")
+    text = cap.read_text()
+    for shade, (a, b) in (("dark", rng["joint"]), ("light", rng["envelope"])):
+        assert re.search(rf"\({shade}, {a:.3f} to {b:.3f}\)", text), shade
