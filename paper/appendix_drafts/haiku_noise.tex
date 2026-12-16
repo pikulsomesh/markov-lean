@@ -1,0 +1,84 @@
+% DRAFT r29: new subsection, wording is the author's to rewrite. It runs the noise-matched comparison of
+% Appendix app:noise_lag (StepFun judge) on Claude Haiku's own labels. Sources: code src/markov_lean/haiku_noise.py
+% (reuses src/markov_lean/noise_lag.py: noise_config, denoise); labels data/repro/pilot_judge_labels.parquet
+% (haiku/A) and data/repro/claude_one_goal/labels.parquet (haiku/B, haiku/C, haiku/B-r2, haiku/C-r2); numbers
+% results/reframe/haiku_noise/REPORT.md, summary.json and noise.csv. CPU only, no API call:
+%   PYTHONPATH=src python -m markov_lean.haiku_noise --out results/reframe/haiku_noise
+
+\subsection{Label noise and Haiku's whole-proof against one-goal gap}
+\label{app:haiku-noise}
+
+% DRAFT r29: method, as Appendix app:noise_lag, on Haiku's labels.
+\paragraph{Method.} Appendix~\ref{app:noise_lag} asks how much of the StepFun judge's gap between whole-proof and
+one-goal labels independent label noise can explain. We repeat that analysis on Claude Haiku's own labels: the
+whole-proof labels (\cWhole) against each one-goal context (\cStmt{} and \cGoal), on the 30{,}763 steps of 2{,}114
+proofs that both labelled (Appendix~\ref{app:claude-one-goal}). A \emph{switch rate} is the share of pairs of
+labelled steps of one proof whose two areas differ, over \emph{adjacent} pairs (consecutive labelled steps) or
+\emph{far} pairs (3 to 10 labelled steps apart); $\rho_{\mathrm{wp}}$ is the adjacent switch rate divided by the
+switch rate of far pairs of the same proof with equally similar goals. We replace each whole-proof label, with
+probability $q$, by the label of a random step: any step (\emph{all steps}), a step of the same proof (\emph{same
+proof}), or the one-goal label of a step of the same proof (\emph{same proof, one-goal}; \emph{proof, one-goal} in the table). We set $q$ in closed form
+so that one statistic of the noised labels equals a target in expectation: the one-goal far or adjacent switch rate;
+the share of steps whose whole-proof and one-goal labels differ (\emph{disagreement}, which treats all of that
+difference as noise); or the share of steps on which the two calls of the same one-goal request differ
+(\emph{repeat-call disagreement}, the call-to-call instability of Haiku's one-goal labels; each call carries its own
+noise, so this target is generous). We recompute $\rho_{\mathrm{wp}}$ on 1{,}000 noise replicates and report the
+\emph{share of the gap}, $(\rho_{\mathrm{noised}} - \rho_{\mathrm{whole}})/(\rho_{\mathrm{one\,goal}} -
+\rho_{\mathrm{whole}})$. In the reverse direction, the repeat call corrects the one-goal ratio for its own noise as
+$(a - d)/(f - d)$, with $a$ and $f$ the matched adjacent and far switch rates and $d$ the repeat-call disagreement.
+Intervals are 95\% percentile intervals from 2{,}000 bootstrap resamples of proofs (seed 0). The share is a ratio of
+two estimates recomputed in each resample, so its interval can pass 100\%.
+
+% DRAFT r29: results.
+\paragraph{Results.} Haiku's whole-proof labels already switch area more often than its one-goal labels, at adjacent
+pairs (20.0\% against 15.3\% in \cStmt{} and 14.2\% in \cGoal) and at far pairs (31.2\% against 18.0\% and 17.1\%),
+so matching either switch rate adds no noise ($q = 0$) and explains 0\% of the gap (Table~\ref{tab:haiku-noise}).
+The StepFun judge's whole-proof labels switch less often than its one-goal labels (6.4\% against 14.7\% of adjacent
+pairs), and there the same matching explains 45\% to 72\% of its gap (Appendix~\ref{app:noise_lag}). Only the
+disagreement target adds noise to Haiku's labels: with draws from all steps it explains 84\% [64, 119] of the
+\cStmt{} gap and 70\% [55, 93] of the \cGoal{} gap, while raising the adjacent switch rate to 54.2\% and 55.7\%,
+far above the one-goal 15.3\% and 14.2\%. The two calls of the same one-goal request disagree on only 4.5\% [4.1,
+4.8] (\cStmt) and 4.1\% [3.7, 4.5] (\cGoal) of steps; noise of that size explains 22\% to 35\% of the gap,
+depending on the context and the source of the draws, and leaves a gap of 0.087 to 0.129. Correcting the one-goal
+labels for their repeat-call noise moves their ratios away from 1, to 0.985 and 1.027, and the gaps to 0.131 [0.071,
+0.189] and 0.172 [0.111, 0.238]. On the matched adjacent pairs whose two steps got the same area from both calls,
+the whole-proof ratio over the one-goal ratio is 0.872 [0.823, 0.925] (\cStmt) and 0.844 [0.797, 0.892] (\cGoal).
+
+% DRAFT r29: table; every value from results/reframe/haiku_noise/REPORT.md.
+\begin{table}[h]
+  \caption{Independent label noise added to Claude Haiku's whole-proof labels until one statistic matches its
+  one-goal labels, on 30{,}763 steps of 2{,}114 proofs. $\rho_{\mathrm{wp}}$: adjacent switch rate over the
+  switch rate of far pairs (3 to 10 labelled steps apart) of the same proof with equally similar goals; 1 means no
+  order once goal similarity is matched. $q$: probability that a whole-proof label is replaced by the label of a
+  random step drawn from the source shown. Share: $(\rho_{\mathrm{noised}} - \rho_{\mathrm{whole}}) /
+  (\rho_{\mathrm{one\,goal}} - \rho_{\mathrm{whole}})$, in percent. Repeat-call disagreement: share of steps on which
+  two calls of the same one-goal request differ. The six switch-rate rows (far or adjacent target, three sources)
+  all give $q = 0$ and share one row. Random labels: $q = 1$, where $\rho_{\mathrm{wp}} = 1$ in expectation. In brackets: 95\% percentile intervals from 2{,}000 bootstrap resamples of
+  proofs.}
+  \label{tab:haiku-noise}
+  \centering\footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}llrllrll@{}}
+    \toprule
+    & & \multicolumn{3}{c}{\cStmt} & \multicolumn{3}{c}{\cGoal} \\
+    \cmidrule(lr){3-5}\cmidrule(lr){6-8}
+    Target & Draws from & $q$ & $\rho_{\mathrm{wp}}$ & Share (\%) & $q$ & $\rho_{\mathrm{wp}}$ & Share (\%) \\
+    \midrule
+    \multicolumn{2}{@{}l}{Whole-proof labels, no noise} & & 0.855 [0.826, 0.882] & & & 0.855 [0.826, 0.882] & \\
+    \multicolumn{2}{@{}l}{One-goal labels} & & 0.989 [0.951, 1.028] & & & 1.019 [0.978, 1.064] & \\
+    \multicolumn{2}{@{}l}{Gap (one goal minus whole proof)} & & 0.135 [0.088, 0.180] & & & 0.165 [0.117, 0.215] & \\
+    \midrule
+    Far or adjacent switch rate & any & 0 & 0.855 [0.826, 0.882] & 0 [0, 0] & 0 & 0.855 [0.826, 0.882] & 0 [0, 0] \\
+    Disagreement & all steps & 0.300 & 0.967 [0.960, 0.974] & 84 [64, 119] & 0.316 & 0.970 [0.964, 0.977] & 70 [55, 93] \\
+    Disagreement & same proof & 0.953 & 1.000 [0.999, 1.001] & 108 [83, 153] & \multicolumn{3}{l}{not reached at $q = 1$} \\
+    Disagreement & proof, one-goal & 0.854 & 0.994 [0.988, 1.000] & 103 [79, 149] & 0.878 & 0.994 [0.989, 1.000] & 85 [66, 112] \\
+    Repeat-call disagreement & all steps & 0.051 & 0.893 [0.873, 0.914] & 29 [22, 42] & 0.047 & 0.891 [0.870, 0.912] & 22 [17, 29] \\
+    Repeat-call disagreement & same proof & 0.163 & 0.902 [0.881, 0.923] & 35 [27, 51] & 0.150 & 0.899 [0.877, 0.920] & 27 [21, 36] \\
+    Repeat-call disagreement & proof, one-goal & 0.147 & 0.897 [0.876, 0.919] & 32 [24, 46] & 0.131 & 0.893 [0.871, 0.916] & 24 [18, 31] \\
+    Random labels & any & 1 & 1 & 108 [83, 152] & 1 & 1 & 88 [69, 116] \\
+    \midrule
+    \multicolumn{2}{@{}l}{One-goal labels, corrected for repeat-call noise} & & 0.985 [0.932, 1.040] & & & 1.027 [0.971, 1.090] & \\
+    \multicolumn{2}{@{}l}{Gap after that correction} & & 0.131 [0.071, 0.189] & & & 0.172 [0.111, 0.238] & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
