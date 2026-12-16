@@ -44,6 +44,13 @@ each request shows the whole proof as the judges see it (theorem name hidden, st
 area of one target step, under prompt ``pv1``; the answer echoes the step number it labelled, and both numbers
 are kept. Judge name: ``<model>#proof_view``. It is the Claude counterpart of the free StepFun proof-view run.
 
+A fourth design, ``NO_PROOF_LABEL_DESIGN`` (``--design no_proof_label``, approved by the author on Dec 16 2026,
+capped at $16), asks ``claude-haiku-5-5`` for every step's label of the 2,000 proofs in one whole-proof request,
+twice, with the production prompt minus its bookkeeping line and minus its whole-proof line, and a schema with no
+proof-level field. It differs from ``<model>#no_bookkeeping`` only in not asking for the proof's own area, so the
+two show whether that request pulls the step labels together. Judge names: ``<model>#no_proof_label`` and
+``<model>#no_proof_label_r2``.
+
 Exit codes of ``advance``: 0 all labels collected, 10 something was submitted (save the folder, then call
 again), 3 waiting on batches, 2 stopped by the budget check.
 """
@@ -69,6 +76,7 @@ from . import proof_view as pv
 DEFAULT_OUT = Path("results") / "claude_one_goal"
 VIEWS = ("statement", "goal")
 NO_BK = "no_bookkeeping"
+NO_PL = "no_proof_label"
 PILOT = 2000
 CHUNK = 10000
 DEFAULT_MAX_USD = 68.0  # the author's approved amount (Dec 15 2026); gates the projection from billed tokens
@@ -107,16 +115,42 @@ PROOF_VIEW_DESIGN = {
         "claude-haiku-5-5": {"proofs": 2000, "repeats": 1, "expert": False, "no_bookkeeping": False},
     },
 }
-DESIGNS = {"one_goal": DEFAULT_DESIGN, "contexts": CONTEXTS_DESIGN, "proof_view": PROOF_VIEW_DESIGN}
+NO_PROOF_LABEL_DESIGN = {
+    "seed": 0,
+    "proofs": 2000,
+    "views": (NO_PL,),
+    "max_usd": 16.0,
+    "out": Path("results") / "claude_no_proof_label",
+    "prefix": "np",
+    "whole_proof_views": (NO_PL,),
+    "models": {
+        "claude-haiku-5-5": {"proofs": 2000, "repeats": 2, "expert": False, "no_bookkeeping": False},
+    },
+}
+DESIGNS = {"one_goal": DEFAULT_DESIGN, "contexts": CONTEXTS_DESIGN, "proof_view": PROOF_VIEW_DESIGN,
+           "no_proof_label": NO_PROOF_LABEL_DESIGN}
 
 SYSTEM_NO_BOOKKEEPING = J.SYSTEM_PROMPT.replace(" " + P.BOOKKEEPING_LINE, "")
 if SYSTEM_NO_BOOKKEEPING == J.SYSTEM_PROMPT:  # the production prompt changed; this copy must be redone by hand
     raise RuntimeError("production prompt no longer holds the bookkeeping line")
+SYSTEM_NO_PROOF_LABEL = SYSTEM_NO_BOOKKEEPING.replace("\n\n" + P.WHOLE_PROOF_LINE, "")
+if SYSTEM_NO_PROOF_LABEL == SYSTEM_NO_BOOKKEEPING:  # the production prompt changed; this copy must be redone by hand
+    raise RuntimeError("production prompt no longer holds the whole-proof line")
+
+
+def output_schema_no_proof_label() -> dict:
+    """``judge.output_schema`` without the proof-level code and confidence."""
+    schema = J.output_schema()
+    schema["properties"] = {"steps": schema["properties"]["steps"]}
+    schema["required"] = ["steps"]
+    return schema
 
 
 def judge_name(model: str, condition: str, repeat: int = 1) -> str:
     if condition == NO_BK:
         return f"{model}#{NO_BK}"
+    if condition == NO_PL:
+        return f"{model}#{NO_PL}" if repeat == 1 else f"{model}#{NO_PL}_r{repeat}"
     if condition in (NEIGHBOURS, PREMISES):
         base = f"{model}#{condition}_bare"
         return base if repeat == 1 else f"{base}_r{repeat}"
@@ -141,6 +175,9 @@ def plan_units(proofs: list[J.Proof], expert: list[tuple[J.Proof, int]], design:
         for view in design.get("views", VIEWS):
             for r in range(1, m["repeats"] + 1):
                 for p in proofs[: m["proofs"]]:
+                    if view in design.get("whole_proof_views", ()):  # one request per proof
+                        mine.append((model, "proofs", view, r, p.proof_id, -1))
+                        continue
                     for s in p.steps:
                         mine.append((model, "proofs", view, r, p.proof_id, s.step))
                 if m["expert"]:
@@ -206,6 +243,15 @@ def request_for(unit: list, by_id: dict[str, J.Proof], cfg: J.JudgeConfig,
             "output_config": {"effort": judge.effort,
                               "format": {"type": "json_schema", "schema": P.output_schema_proof_view()}},
         }}
+    if cond == NO_PL:
+        return {"custom_id": cid, "params": {
+            "model": model,
+            "max_tokens": judge.max_tokens,  # thinking counts toward this
+            "system": SYSTEM_NO_PROOF_LABEL,
+            "messages": [{"role": "user", "content": J.render_user(proof)}],
+            "output_config": {"effort": judge.effort,
+                              "format": {"type": "json_schema", "schema": output_schema_no_proof_label()}},
+        }}
     if cond == NO_BK:
         system, shown = SYSTEM_NO_BOOKKEEPING, proof
     elif cond == NEIGHBOURS:
@@ -233,10 +279,12 @@ def estimate(units: list[list], by_id: dict[str, J.Proof], cfg: J.JudgeConfig,
     sys_tok = {s: J._tokens(s + schema, cfg.chars_per_token) for s in (J.SYSTEM_PROMPT, SYSTEM_NO_BOOKKEEPING)}
     pv_schema = json.dumps(P.output_schema_proof_view())
     sys_tok[P.SYSTEM_PROMPT_PROOF_VIEW] = J._tokens(P.SYSTEM_PROMPT_PROOF_VIEW + pv_schema, cfg.chars_per_token)
+    sys_tok[SYSTEM_NO_PROOF_LABEL] = J._tokens(SYSTEM_NO_PROOF_LABEL + json.dumps(output_schema_no_proof_label()),
+                                               cfg.chars_per_token)
     per: dict[str, dict] = {}
     for u in units:
         r = request_for(u, by_id, cfg, premises)["params"]
-        n_steps = len(by_id[u[5]].steps) if u[3] == NO_BK else 3 if u[3] == NEIGHBOURS else 1
+        n_steps = len(by_id[u[5]].steps) if u[3] in (NO_BK, NO_PL) else 3 if u[3] == NEIGHBOURS else 1
         inp = sys_tok[r["system"]] + J._tokens(r["messages"][0]["content"], cfg.chars_per_token)
         out = min(r["max_tokens"], cfg.thinking_tokens + cfg.output_tokens_fixed + cfg.output_tokens_per_step * n_steps)
         v = per.setdefault(u[1], {"requests": 0, "input_tokens": 0, "output_tokens": 0, "usd": 0.0})
@@ -398,7 +446,7 @@ def collect_batch(client: Any, b: dict, units_by_id: dict[str, list], cfg: J.Jud
             if issue:
                 issues.append({**issue, "custom_id": cid, "true_step": step})
             continue
-        if cond == NO_BK:
+        if cond in (NO_BK, NO_PL):
             entry = {"proof_id": pid, "judge": name, "steps": shown_steps.get(pid, [])}
         elif cond == NEIGHBOURS:
             if by_id is None:
@@ -408,7 +456,14 @@ def collect_batch(client: Any, b: dict, units_by_id: dict[str, list], cfg: J.Jud
         else:
             entry = {"proof_id": pid, "judge": name, "steps": [1]}
         r, issue = J.parse_result(result, entry)
-        if cond != NO_BK:
+        if cond == NO_PL and issue and issue.get("issue") == "partial":
+            # no proof-level code was asked for, so the one "invalid" item rule_from_output counts is expected
+            detail = issue.get("detail", "")
+            if detail.startswith("1 invalid, 0 steps missing"):
+                issue = None
+            elif detail.startswith("1 invalid"):
+                issue = {**issue, "detail": "0" + detail[1:]}
+        if cond not in (NO_BK, NO_PL):
             r = [{**x, "step": int(step)} for x in r if x["step"] == pos]
             if issue and issue.get("issue") == "partial" and r:
                 issue = None  # the dropped proof-level code is expected
