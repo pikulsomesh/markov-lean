@@ -9,11 +9,24 @@ be measured. Every step is asked twice: repeat 0 with the one-goal runs' decodin
 independent draw (temperature ``REPEAT_TEMPERATURE``, another seed), so the two labels of a step can disagree for
 reasons other than server nondeterminism and can be combined.
 
+``--view proof_bare`` (``bare_target_view``) is the leakage test of the proof view: the same request, prompt,
+decoding and repeats, with two things hidden and nothing else changed. (1) Every step's tactic is replaced by
+"(not shown)", so the judge sees only the sequence of goals (the goal before each step, the statement and the state
+after the last shown step) and the target step number. (2) The theorem name is "(not shown)" as in the proof view,
+and every identifier in the goals that could cite a Mathlib lemma is replaced by ``NAME_PLACEHOLDER``: dotted names
+with a snake_case part (Mathlib's naming rule for theorems, e.g. ``Nat.Prime.two_le``, ``Finset.sum_range_succ``),
+the lemma part of a field access on a local (``hp.two_le`` -> ``hp.«name»``), any name a tactic of the proof cites
+(``bridges.cited_names``) and the theorem's own name.  Local hypothesis and variable names (``h``, ``hx``,
+``h_pos``, ``inst✝``, binder names; ``goal_constants.split_state`` and ``bridges.local_names``) are kept, and so are
+definition and type names without a snake_case part (``Nat.Prime``, ``Finset.card``, ``Real.sqrt``), which are the
+goal's own mathematics.  Judges: ``...@pv1#proof_bare_r0`` and ``#proof_bare_r1``.
+
 This module holds the request, the answer parsing and the echo table; ``one_goal`` plans, runs and exports.
 """
 from __future__ import annotations
 
 import dataclasses
+import re
 import time
 from typing import Callable
 
@@ -26,8 +39,11 @@ from . import ollama_judge as oj
 from . import prompts as P
 
 CONDITION = "proof_view"
+BARE_CONDITION = "proof_bare"
+CONDITIONS = (CONDITION, BARE_CONDITION)
 REPEATS = (0, 1)
 HIDDEN = "(not shown)"
+NAME_PLACEHOLDER = "«name»"
 
 
 def target_view(proof: J.Proof, step: int) -> P.TargetProof:
@@ -36,6 +52,111 @@ def target_view(proof: J.Proof, step: int) -> P.TargetProof:
         raise ValueError(f"step {step} is not a shown step of {proof.proof_id}")
     return P.TargetProof(proof_id=proof.proof_id, theorem=HIDDEN, statement=proof.statement, steps=list(proof.steps),
                          n_steps_total=proof.n_steps_total, target=step)
+
+
+# --------------------------------------------------------------------------- the bare view (leakage test)
+
+# a snake_case part of a declaration name: Mathlib names theorems this way (``two_le``, ``sum_range_succ``,
+# ``le_of_lt'``); definitions and types are lowerCamelCase or UpperCamelCase and have no underscore
+_LEMMA_PART = re.compile(r"^_*[a-z][\w'!?]*?[a-z0-9'!?]_+[\w'!?]*$")
+
+
+_FIELD_LABEL = re.compile(r"\s*:=")
+
+
+def _lemma_like(part: str) -> bool:
+    return bool(_LEMMA_PART.match(part))
+
+
+def _states(proof: J.Proof) -> list[str]:
+    out = [proof.statement] + [s.state_before for s in proof.steps]
+    if proof.steps:
+        out.append(proof.steps[-1].state_after)
+    return [x for x in out if x]
+
+
+def local_names(proof: J.Proof) -> set[str]:
+    """Hypothesis, variable and binder names of every goal state shown (with and without a trailing ``✝``)."""
+    from . import bridges as BR
+    from . import goal_constants as GC
+
+    local: set[str] = set()
+    for st in _states(proof):
+        local |= GC.split_state(st)[2] | BR.local_names(st)
+    return local | {n.rstrip("✝") for n in local}
+
+
+def names_to_hide(proof: J.Proof, local: set[str] | None = None) -> set[str]:
+    """Names to hide wherever they stand: the lemmas the proof's tactics cite (cited names with a snake_case part)
+    and the theorem's own name, its dotted suffixes and its last part when snake_case (local names excepted)."""
+    from . import bridges as BR
+
+    local = local_names(proof) if local is None else local
+    hide: set[str] = set()
+    for s in proof.steps:  # a definition a tactic unfolds (``simp [Function.Injective]``) is the goal's own content
+        hide.update(n for n in BR.cited_names(s.tactic, s.state_before) if any(map(_lemma_like, n.split("."))))
+    parts = [p for p in str(proof.theorem or "").split(".") if p]
+    hide.update(".".join(parts[k:]) for k in range(len(parts) - 1))   # the full name and its dotted suffixes
+    if parts and _lemma_like(parts[-1]):                               # its last part alone only when lemma-like
+        hide.add(parts[-1])
+    return {n for n in hide if n and n not in local and n.split(".")[0] not in local}
+
+
+def mask_names(text: str, hide: set[str], local: set[str]) -> str:
+    """``text`` with every name that could cite Mathlib replaced by ``NAME_PLACEHOLDER`` (see the module text)."""
+    from . import bridges as BR
+
+    def one(m: re.Match) -> str:
+        tok = m.group(0)
+        if _FIELD_LABEL.match(m.string, m.end()):
+            return tok  # a field label of a structure instance (``{ map_add' := ⋯ }``): the goal's own text
+        name = tok[len("_root_."):] if tok.startswith("_root_.") else tok
+        parts = name.split(".")
+        if parts[0] in local:
+            rest = parts[1:]
+            if any(_lemma_like(p) or p in hide for p in rest):
+                return parts[0] + "." + NAME_PLACEHOLDER
+            return tok
+        if name in hide or (len(parts) > 1 and any(_lemma_like(p) for p in parts)):
+            return NAME_PLACEHOLDER
+        return tok
+
+    # case tags (``case refine_2.intro``) name goals, not declarations: left as they are
+    return "\n".join(line if line.startswith("case ") else BR._IDENT.sub(one, line)
+                     for line in (text or "").split("\n"))
+
+
+_BARE: dict[tuple, tuple[str, list[J.Step]]] = {}   # one masking per proof, shared by its steps' requests
+
+
+def bare_proof(proof: J.Proof) -> tuple[str, list[J.Step]]:
+    """The statement and the steps of ``proof`` with every tactic hidden and the names that could cite Mathlib
+    replaced in every goal (cached: every target step of a proof shows the same text)."""
+    key = (proof.proof_id, proof.theorem, proof.statement,
+           tuple((s.step, s.tactic, s.state_before, s.state_after) for s in proof.steps))
+    if key not in _BARE:
+        local = local_names(proof)
+        hide = names_to_hide(proof, local)
+        steps = [J.Step(step=s.step, tactic=HIDDEN, state_before=mask_names(s.state_before, hide, local),
+                        state_after=mask_names(s.state_after, hide, local)) for s in proof.steps]
+        _BARE[key] = (mask_names(proof.statement, hide, local), steps)
+    return _BARE[key]
+
+
+def bare_target_view(proof: J.Proof, step: int) -> P.TargetProof:
+    """``target_view`` with every tactic hidden and the names that could cite Mathlib replaced in every goal."""
+    v = target_view(proof, step)
+    statement, steps = bare_proof(proof)
+    return dataclasses.replace(v, statement=statement, steps=list(steps))
+
+
+def view_for(condition: str) -> Callable[[J.Proof, int], P.TargetProof]:
+    """The request builder of a proof-view condition."""
+    if condition == CONDITION:
+        return target_view
+    if condition == BARE_CONDITION:
+        return bare_target_view
+    raise ValueError(f"not a proof-view condition: {condition!r}")
 
 
 def parse_answer(data: dict | None, proof: P.TargetProof, name: str) -> tuple[list[dict], dict | None]:
@@ -80,8 +201,8 @@ def label_target(client: nj.NimClient, proof: P.TargetProof, s: oj.LocalSettings
     num_predict = s.num_predict(1)
     est = oj.estimated_prompt_tokens(proof, s)
     if est > s.num_ctx - num_predict:
-        return oj.ProofResult(proof.proof_id, [], {**base, "issue": "too_long",
-                                                   "detail": f"~{est} prompt tokens > {s.num_ctx - num_predict}"}, 0, 0.0)
+        too_long = {**base, "issue": "too_long", "detail": f"~{est} prompt tokens > {s.num_ctx - num_predict}"}
+        return oj.ProofResult(proof.proof_id, [], too_long, 0, 0.0)
     best: tuple[list[dict], dict | None] | None = None
     last: dict | None = None
     tried: list[dict] = []
@@ -133,7 +254,7 @@ def echo_frame(done: dict[str, dict]) -> pd.DataFrame:
     repeat gave the echoed step when that step was the one asked (``echoed_step_msc``), and whether it matches."""
     rows = []
     for rec in done.values():
-        if rec.get("condition") != CONDITION:
+        if rec.get("condition") not in CONDITIONS:
             continue
         for r in rec["answer"].get("rows", []):
             rows.append({"proof_id": str(rec["proof_id"]), "set": rec.get("set"), "repeat": int(rec["repeat"]),
