@@ -148,3 +148,66 @@ def test_context_views_show_neighbours_and_premises():
     units = C.plan_units([proof], [], C.CONTEXTS_DESIGN)
     assert len(units) == 8 and {u[3] for u in units} == {C.NEIGHBOURS, C.PREMISES}
     assert C.judge_name("claude-haiku-5-5", C.NEIGHBOURS) == "claude-haiku-5-5#neighbours_bare"
+
+
+def _pv_answer(r, off=0):
+    text = r["params"]["messages"][0]["content"]
+    target = int(text.rsplit("label step ", 1)[1].split()[0])
+    data = {"step": target + off, "msc": "11", "confidence": 0.9}
+    msg = {"stop_reason": "end_turn", "content": [{"type": "text", "text": json.dumps(data)}],
+           "usage": {"input_tokens": 3000, "output_tokens": 300}}
+    return {"custom_id": r["custom_id"], "result": {"type": "succeeded", "message": msg}}
+
+
+def test_proof_view_request_shows_whole_proof_and_asks_one_step():
+    steps = [J.Step(step=i, tactic=f"tac{i}", state_before=f"goal {i}", state_after=f"after {i}") for i in range(4)]
+    proof = J.Proof(proof_id="p", theorem="thm_name", statement="stmt", steps=steps, n_steps_total=4)
+    cfg = J.load_config(str(J.DEFAULT_CONFIG))
+    units = C.plan_units([proof], [], C.PROOF_VIEW_DESIGN)
+    assert len(units) == 4 and {u[3] for u in units} == {C.PROOF_VIEW}
+    assert all(u[0].startswith("pv-h-") for u in units)
+    u = next(x for x in units if x[6] == 2)
+    r = C.request_for(u, {"p": proof}, cfg)["params"]
+    text = r["messages"][0]["content"]
+    assert text.count("[step ") == 4 and "thm_name" not in text and "stmt" in text
+    assert text.rstrip().endswith("label step 2 only, and write 2 in `step`.")
+    assert r["system"] == P.SYSTEM_PROMPT_PROOF_VIEW
+    assert r["output_config"]["format"]["schema"] == P.output_schema_proof_view()
+    assert C.judge_name("claude-haiku-5-5", C.PROOF_VIEW) == "claude-haiku-5-5#proof_view"
+    assert C.PROOF_VIEW_DESIGN["max_usd"] == 16.0
+
+
+def test_proof_view_collect_keeps_asked_and_echoed_step(tmp_path):
+    import pandas as pd
+    proofs, _ = _proofs()
+    cfg = J.load_config(str(J.DEFAULT_CONFIG))
+    by_id = C.proof_index(proofs, [])
+    units = C.plan_units(proofs, [], C.PROOF_VIEW_DESIGN)
+    client = SimpleNamespace(messages=SimpleNamespace(batches=FakeBatches(_pv_answer)))
+    reqs = [C.request_for(u, by_id, cfg) for u in units]
+    bid = client.messages.batches.create(reqs).id
+    got = C.collect_batch(client, {"id": bid, "model": "claude-haiku-5-5"}, {u[0]: u for u in units}, cfg,
+                          tmp_path, {}, by_id)
+    assert got["labels"] == len(units) and got["issues"] == 0
+    df = pd.read_parquet(tmp_path / "batches" / f"{bid}.parquet")
+    assert set(df["judge"]) == {"claude-haiku-5-5#proof_view"}
+    assert (df["step"] == df["asked_step"]).all() and (df["echoed_step"] == df["asked_step"]).all()
+    assert (df["shown_offset"] == 0).all()
+    assert set(zip(df.proof_id, df.step)) == {(p.proof_id, s.step) for p in proofs for s in p.steps}
+
+
+def test_trim_drops_whole_proofs_from_the_unsubmitted_rest(tmp_path):
+    units = [[f"pv-h-{i:07d}", "m", "proofs", "proof_view", 1, f"p{i % 10}", i] for i in range(100)]
+    C.write_plan(tmp_path, units, {})
+    state = {"batches": [{"id": "b1", "model": "m", "start": 0, "end": 20}],
+             "collected": {"b1": {"model": "m", "requests": 20, "usd": 2.0}},
+             "halted": "projected $10.00 is over the $8.00 cap; the rest was not submitted"}
+    C.write_state(tmp_path, state)
+    assert C.trim(tmp_path, 8.0, seed=1) == 0
+    new, st = C.read_units(tmp_path), C.read_state(tmp_path)
+    assert new[:20] == units[:20]  # the submitted prefix is untouched
+    assert len(new) <= 80 and st["trimmed"]["projected_usd"] <= 8.0
+    dropped = set(st["trimmed"]["dropped_proofs"])
+    assert dropped and all(u[5] not in dropped for u in new[20:])
+    assert all(u[5] in dropped for u in units[20:] if u not in new)  # only whole proofs are dropped
+    assert st["halted"] is None and C.projection(st, new)["usd"] <= 8.0
