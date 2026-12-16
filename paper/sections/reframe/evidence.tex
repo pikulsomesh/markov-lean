@@ -23,9 +23,7 @@ suggests, and does not show, that runs in such labels are a joint property of th
 measurements would test it elsewhere: the same paired contrast of whole-sequence and one-step requests, with judges
 from several developers; a request that shows the whole sequence but asks for one label, which separates what the
 judge sees from labelling everything in one answer; and a similarity-matched comparison like $\rho_{\mathrm{wp}}$,
-which needs a way to say how alike two states are, as Lean's printed goals do here. A topic label for each turn of a
-tutoring dialogue is one case: if the judge reads the whole transcript, runs of one topic may come from the judge as
-much as from the conversation, and the paired contrast would show how much. Other proof assistants, such as Isabelle and Coq, also print their
+which needs a way to say how alike two states are, as Lean's printed goals do here. Other proof assistants, such as Isabelle and Coq, also print their
 goals, so the analysis carries over to their libraries directly.
 
 % DRAFT
@@ -34,15 +32,16 @@ goals, so the analysis carries over to their libraries directly.
 One might expect area labels to help a prover, since a goal in one area could look for lemmas filed in that area.
 Proofs cross areas by citing lemmas from other areas, and area labels do not help a prover find them: restricting
 lemma retrieval to the goal's area lowers recall, and area priors in a small proof-search experiment change few
-problems (Appendices~\ref{app:downstream}, \ref{app:retrieval} and~\ref{sec:search}). The goal itself already carries most
-of an area label's information (Section~\ref{sec:reliability}), which may be why the label adds little.
+problems (Appendices~\ref{app:downstream}, \ref{app:retrieval} and~\ref{sec:search}).
 
 % DRAFT
+% DRAFT r28: tactic shown in every request; three sentences cut for the page limit.
 \paragraph{Limitations.} MSC classes mix subject with library idiom: Mathlib puts filters in general topology (54) and
 measures in measure and integration (28), so some switches are between interfaces, not areas, and merging such
 codes removes a quarter of the consensus switches without moving $\rho_{\mathrm{wp}}$ much
-(Appendix~\ref{app:area-chord}). The whole-proof judges see the theorem's name and the tactic text, which names
-cited lemmas, and they may have seen Mathlib in training. Independent errors pull one-goal $\rho_{\mathrm{wp}}$
+(Appendix~\ref{app:area-chord}). Every request shows the tactic text, which names
+cited lemmas, the whole-proof requests also show the theorem's name, and the judges may have seen Mathlib in
+training. Independent errors pull one-goal $\rho_{\mathrm{wp}}$
 toward 1 and can hide a small order effect. One author labelled all expert steps in both passes, knowing the study's
 aims. The 2{,}000 proofs of \cNbr{} and \cLem{} over-represent some areas. The research repositories are single
 revisions built with newer Lean than Mathlib's, two of them parts of one repository, and the Riemann hypothesis

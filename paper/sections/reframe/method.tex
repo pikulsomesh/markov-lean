@@ -20,12 +20,14 @@ that works on a goal it produced, and \emph{siblings} are two goals produced by 
 are traced the same way, with nested tactic blocks counted once (Appendix~\ref{app:projects-like}).
 
 \subsection{Labellers and reading contexts}
-% DRAFT
+% DRAFT (r28): contexts described as sent (tactic shown in every one-step request); model versions pinned.
 Each judge assigns a two-digit MSC 2020 code to each step (48 evenly spaced steps in the few longer proofs). The
 consensus leaves steps where the two Claude judges disagree unlabelled; the judges agree at Cohen's
 $\kappa = \resJudgeKappa$ (agreement corrected for chance). In the \cWhole{} context a judge gets one request per
 proof and answers with every step's label; this context gives the main labels. In the other four it gets one request
-per step, with the theorem's name and statement shown only in \cStmt. The prompt asks for the area of the goal's
+per step showing its goal and tactic, plus the statement in \cStmt{} and cited lemma names in \cLem. The judges
+are \texttt{claude-haiku-5-5}, \texttt{claude-sonnet-5-5} and \texttt{step-5-preview}, queried in November and
+December 2026. The prompt asks for the area of the goal's
 mathematics, not of the tactic, and gives \emph{bookkeeping goals}, such as introducing variables or splitting a
 conjunction, the area of the surrounding argument (Appendix~\ref{app:judge-prompt}). Haiku labelled \cNbr{} and
 \cLem{} on 2{,}000 of the 2{,}114 proofs it labelled in \cStmt{} and \cGoal. A \emph{gold set} of problems from
