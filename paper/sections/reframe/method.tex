@@ -17,7 +17,7 @@ the tree from the printed goals: a step's goal is linked to the latest step that
 failing that to a step that added it as a hypothesis or created a goal with the same target; 8.7\% of steps, mostly
 goals made inside terms, stay unlinked (Appendix~\ref{app:goal_tree}). A \emph{tree edge} joins a step to the step
 that works on a goal it produced, and \emph{siblings} are two goals produced by one step. The research repositories
-are traced the same way, with nested tactic blocks counted once (Appendix~\ref{app:projects-like}).
+are traced with our own extractor, which lists the tactics of a \texttt{have} block right after it (\emph{extractor order}) and counts nested tactic blocks once (Appendix~\ref{app:projects-like}).
 
 \subsection{Labellers and reading contexts}
 % DRAFT (r28): contexts described as sent (tactic shown in every one-step request); model versions pinned.
@@ -32,7 +32,7 @@ mathematics, not of the tactic, and gives \emph{bookkeeping goals}, such as intr
 conjunction, the area of the surrounding argument (Appendix~\ref{app:judge-prompt}). Haiku labelled \cNbr{} and
 \cLem{} on 2{,}000 of the 2{,}114 proofs it labelled in \cStmt{} and \cGoal. A \emph{gold set} of problems from
 miniF2F, PutnamBench and ProofNet whose metadata names one MSC class checks the judges on statements
-\citep{zheng2022minif2f,tsoukalas2024putnambench,azerbayev2023proofnet}, and judges from five other developers label
+\citep{zheng2022minif2f,tsoukalas2024putnambench,azerbayev2023proofnet}, and judges from six other developers label
 it too (Appendix~\ref{app:third-judge}).
 
 \subsection{Quantities}
@@ -80,7 +80,7 @@ below 1 means that position in the proof matters beyond goal similarity.
 
 % DRAFT
 Label errors also move $\rho_{\mathrm{wp}}$: errors independent across steps pull it toward 1
-(Proposition~\ref{prop:noise}), and errors repeated on neighbouring steps pull it below 1. The no-order range lays
+(Proposition~\ref{prop:noise} in Appendix~\ref{app:formal} shows this for the shuffle ratio), and errors repeated on neighbouring steps pull it below 1. The no-order range lays
 errors over labels from three labellers that read one goal, on the real proofs: wrong labels, errors that last over a
 run of steps, and \emph{off-by-one shifts}, labels that belong to the previous or next step
 (Appendix~\ref{app:error_persistence}). Intervals are 95\% percentile bootstraps over proofs and cover proof

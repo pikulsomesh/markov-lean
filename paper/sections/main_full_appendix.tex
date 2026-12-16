@@ -110,7 +110,9 @@ steps lie outside their proof's most common area.
 % DRAFT mixed: the labeller using no LLM defined at first use (App. goal-constants).
 The share depends on the label rule: from 2.0\% [1.6, 2.3] when a labeller using no LLM, which gives a goal the
 area of the Mathlib definitions it mentions (Appendix~\ref{app:goal-constants}), must see the switch with the same codes (7.0\% with any codes) to 60.3\% for Haiku alone on all \resNumProofs{} proofs (Table~\ref{tab:prevalence} in
-Appendix~\ref{app:area-chord}; Appendix~\ref{app:judge-free-agree}). On the
+Appendix~\ref{app:area-chord}; Appendix~\ref{app:judge-free-agree}). Rules that keep only confident steps also keep
+fewer proofs and go lower: 1.8\% of the 1{,}873 proofs with two or more steps on which both judges report confidence
+of at least 0.8 (Table~\ref{tab:prevalence}). On the
 same 2{,}000 proofs, Haiku's one-goal labels switch in fewer proofs than its whole-proof labels (44.2\% with the
 statement, 40.7\% without, against 59.8\%; Appendix~\ref{app:population-checks}), so prevalence is a property of the
 labels as much as of the proofs.
@@ -124,20 +126,22 @@ similarity within the proof the ratio is \resCoherenceWP{} [\resCoherenceWPLo, \
 the goal-only classifier's ratio on the same pairs \resCoherenceCal{} [\resCoherenceCalLo, \resCoherenceCalHi].
 % DRAFT r24: central setting given as the reference and the 0.745 end separately, with the parameters that set it
 % (results/error_persistence/REPORT.md Part 3 and no_order_null.csv, Claude rows).
-With no order at all and errors at the rates measured on our data (9.7\% of labels wrong, an error continuing to the
-next step with probability 0.039, 4.6\% of labels taking the next step's label), labels give 0.923 to 0.946 (the
-\emph{central setting}; means over three goal-only labellers), 52\% to 75\% of the observed gap below 1.
-% DRAFT feedback: the no-shift range stated (results/error_persistence/REPORT.md, central errors with no shift:
-% 0.963, 0.977, 0.989 for the three labellers; appendix_drafts/error_persistence.tex).
-Most of that drop comes from the shifts: without them the central errors give 0.963 to 0.989, which excludes the
-observed 0.897 [0.874, 0.919]; the shift rate is inferred from the timing of switches, not observed
-(Appendix~\ref{app:label-alignment}). Rates drawn over the bounds the data leave open give 0.786 to 0.981. The full
-\emph{no-order range}, 0.745 to 1.011, needs all three at their bounds for its low end
-(Appendix~\ref{app:error_persistence}).
-% DRAFT (trace pinned, Dec 15): error rates restricted by the trace pairs that are not goal-tree edges
-% (results/reframe/trace_pinned/REPORT.md, rule band: 1,399 of 9,000 drawn replicates kept).
-Rates that leave trace neighbours off the goal tree at their observed 0.984 give 0.936 to 0.993
-(Appendix~\ref{app:tree-no-order}).
+% DRAFT r32: rates named as the main text names them (error rates assumed from gold statements; the 4.6% shift
+% inferred from switch timing); the joint range of results/reframe/shift_joint/REPORT.md (F likelihood x timing
+% asymmetry: shifted share 1.5% [0.1, 4.6], no-order 0.934 to 0.992, gap 0.067 [0.030, 0.103]) as the main one.
+With no order at all, errors at rates assumed from the gold statements (9.7\% of labels wrong, an error continuing
+to the next step with probability 0.039) and no shifted labels give 0.963 to 0.989 (means over three goal-only
+labellers), which excludes the observed 0.897 [0.874, 0.919]. Labels one step off move this range most. Their
+share is not observed on steps: the timing of switches infers 4.6\% of consensus labels one step early, with an
+interval from $-10.8$\% to 20.2\% (Appendix~\ref{app:label-alignment}), and at that 4.6\% the assumed error rates give
+0.923 to 0.946 (the \emph{central setting}), 52\% to 75\% of the observed gap below 1. Error rates that leave trace
+pairs off the goal tree at their observed ratio, read jointly with the switch timing, put the consensus labels'
+shifted share at 1.5\% [0.1, 4.6] and give the \emph{no-order range at the error and shift rates the labels allow},
+0.934 to 0.992, 0.067 [0.030, 0.103] above the observed value (Appendix~\ref{app:shift-joint}); the off-tree pairs
+alone, without the switch timing, give 0.936 to 0.993 (Appendix~\ref{app:tree-no-order}). Rates drawn over the
+bounds the data leave open, with no such restriction, give 0.800 to 0.978 (9{,}000 drawn replicates, the three
+labellers pooled; Table~\ref{tab:shift-joint}), and the range over all error settings,
+0.745 to 1.011, needs the error share, its continuation and the shift all at their bounds for its low end (Appendix~\ref{app:error_persistence}).
 
 % DRAFT r27: Figure progression is Figure 3 of the main text.
 
@@ -184,7 +188,12 @@ excursions from it predicts held-out next areas no better than chains that learn
 
 \begin{table}[t]
   \caption{Each control moves the ratio toward 1. Ratio: adjacent switch rate over a reference; 95\% bootstrap
-  intervals over proofs (sampling only). Whole/one goal: the same judge on the same proofs.}
+  intervals over proofs (sampling only). Whole/one goal: the same judge on the same proofs. The StepFun rows use
+  2{,}000 bootstrap draws; Table~\ref{tab:contexts} gives the whole-proof row as 0.867 [0.811, 0.928] from 1{,}000
+  draws on the same steps. No-order rows: labels with no order and with label errors. Rates the labels allow: error
+  and shift rates weighted by the observed ratio of trace pairs off the goal tree and by the switch timing (2.5\% to
+  97.5\% quantiles; Appendix~\ref{app:shift-joint}); 4.6\% shifted: error rates assumed from gold statements and the
+  shift share inferred from switch timing (means over three goal-only labellers); all error settings: Appendix~\ref{app:error_persistence}.}
   \label{tab:three-ratios}
   \centering\small
   \setlength{\tabcolsep}{3pt}
@@ -198,7 +207,9 @@ excursions from it predicts held-out next areas no better than chains that learn
 % DRAFT r23: LLM-free said plainly in the row label.
     \quad where no-LLM labels agree & 1.02 [0.94, 1.11] & 5{,}567 \\
 % DRAFT r24: central setting as the reference row; the full range kept beside it.
-    No order, errors at measured rates & 0.923--0.946 & 6{,}578 \\
+% DRAFT r32: the joint range (results/reframe/shift_joint) as the reference row; 0.923-0.946 named as its setting.
+    No order, rates the labels allow & 0.934--0.992 & 6{,}578 \\
+    \quad 4.6\% shifted, assumed error rates & 0.923--0.946 & 6{,}578 \\
     \quad all error settings & 0.745--1.011 & 6{,}578 \\
     \midrule
     Haiku, whole proof & 0.855 [0.826, 0.880] & 2{,}114 \\
@@ -253,14 +264,17 @@ proof lengths (Figure~\ref{fig:tree}D).
 
 % DRAFT r24: paragraph renamed and shortened; it now holds the permutation null and the tree-edge no-order range
 % (results/reframe/tree_no_order/REPORT.md).
-% Sources (reframe-labelling): free shuffle 0.999 and observed over null 0.911 [0.894, 0.930] from
-% results/reframe/tree_edges/REPORT.md (relabel null); no-order ranges from results/reframe/tree_no_order/REPORT.md.
+% Sources (reframe-labelling): free shuffle 0.999 from results/reframe/tree_edges/REPORT.md (relabel null);
+% DRAFT r33: observed over null from results/reframe/tree_null_ratio (ratios.csv, consensus edge row: same 200
+% permutations as tree_edges, 2,000 bootstrap resamples, as in the main text; tree_edges' 1,000 give [0.894, 0.930]);
+% no-order ranges from results/reframe/tree_no_order/REPORT.md.
 % DRAFT (reframe-labelling): for his wording
 \paragraph{Three references.} A free shuffle of labels within a proof gives tree edges 0.999. Permuting labels
 within a proof among steps at the same tree depth and similarity bin keeps the goals, the tree and the area counts
 and gives 0.746 (200 permutations, middle 95\% [0.734, 0.758]), above the
-observed 0.680 every time (Figure~\ref{fig:tree}B); observed over this null is 0.911 [0.894, 0.930]. Label errors at
-the measured rates with no order give 0.936 to 0.960, and 0.816 to 1.015 over all error settings
+observed 0.680 every time (Figure~\ref{fig:tree}B); observed over this null is 0.911 [0.893, 0.930]. Label errors at
+the assumed rates, with the inferred 4.6\% of labels shifted and no order, give 0.936 to 0.960, and 0.816 to 1.015
+over all error settings
 (Appendix~\ref{app:tree-no-order}); these errors run along the trace, and errors carried from a goal to the goals
 it produces are not simulated.
 
@@ -272,7 +286,7 @@ it produces are not simulated.
 % DRAFT mixed: answer limited to Haiku's labels; the closing sentence now describes labels, not what the judge
 % does, and says the intervals are not paired.
 \paragraph{Does the tree result need whole-proof context?} In Haiku's labels it does. With Haiku's own labels on the 2{,}000 proofs it
-labelled in all five contexts (same trees, reference pairs and classifier; Figure~\ref{fig:progression}C, lower
+labelled in all five contexts (same trees and reference pairs, classifier fit the same way; Figure~\ref{fig:progression}C, lower
 rows), whole-proof labels give tree edges a classifier-adjusted ratio of 0.728 [0.660, 0.803]; one-goal labels give
 0.939 [0.831, 1.051] in \cStmt{} and 0.973 [0.869, 1.098] in \cGoal, and \cNbr{} 0.928 [0.833,
 1.040] and \cLem{} 0.950 [0.849, 1.055]; these intervals are per context, not paired.

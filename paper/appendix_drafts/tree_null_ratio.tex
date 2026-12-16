@@ -1,0 +1,102 @@
+% DRAFT r30: new subsection, wording is the author's to rewrite. Every number is copied from
+% results/reframe/tree_null_ratio/REPORT.md (summary.json, ratios.csv, contrasts.csv), computed by
+% src/markov_lean/tree_null_ratio.py (reuses goal_tree.py, tree_edges.py, goal_focus.py) from the saved labels in
+% data/repro (pilot_judge_labels.parquet, pilot_steps.parquet, claude_one_goal/, claude_contexts/), 2,000 bootstrap
+% resamples over proofs, 200 permutations, seed 0, CPU only, no API call.
+\subsection{The goal-tree ratio against its permutation baseline, and by prompt adjacency}
+\label{app:tree-null-ratio}
+
+% DRAFT r30: definitions and method.
+\paragraph{Terms.} A \emph{tree edge} joins a labelled step to its nearest labelled ancestor in the goal tree
+(Appendix~\ref{app:goal_tree}). The \emph{tree-edge ratio} is the within-proof matched ratio on tree edges: their
+rate of area switches over the rate of pairs 3 to 10 tree edges apart in the same proof and goal-similarity cell; 1
+means tree edges switch as often as distant pairs. The \emph{permutation baseline} is the tree-edge ratio expected
+when, within each proof, the area labels are shuffled among labelled steps that share a tree depth and a
+goal-similarity bin (200 permutations; goals, tree and each proof's area counts stay fixed). The
+\emph{baseline-relative ratio} is the observed tree-edge ratio divided by this baseline. A tree edge is
+\emph{prompt-adjacent} when its parent and child steps were consecutive among the steps shown to the whole-proof
+judges (an even sample of at most 48 steps of each proof, in trace order), so that the prompt put them side by side.
+
+\paragraph{Interval for the baseline-relative ratio.} The shuffles and the matching strata both stay inside one
+proof, so the permutation baseline of any resample of proofs is the resample-weighted sum of each proof's
+permutation means. Recomputing the baseline inside each bootstrap resample therefore gives the same value as
+reweighting the per-proof permutation means with the resample's weights, up to Monte Carlo error in those means. We
+use this paired form (2{,}000 resamples of proofs). The Monte Carlo standard error of the baseline is at most 0.002
+in every row of Table~\ref{tab:tree-null-ratio}, small against the interval widths.
+
+\paragraph{Samples.} Consensus labels (the area both Claude judges give) on 7{,}781 proofs, as in
+Section~\ref{sec:tree}. Claude Haiku 5.5 on the 2{,}000-proof context sample of Appendix~\ref{app:paired-stats} in
+three contexts, \cWhole{} (A), \cStmt{} (B) and \cGoal{} (C), restricted to the 30{,}535 steps labelled in all three,
+so that pairs, cells and permutation groups are identical and contrasts are paired over proofs. To separate the judge
+from the consensus rule, each Claude judge alone is also read on all pilot proofs in the \cWhole{} context.
+
+\begin{table*}[t]
+  \centering
+  \small
+  % DRAFT r30: new table.
+  \caption{Top: tree-edge ratio, permutation baseline and their ratio; the last two rows divide the \cWhole{} value
+  by the one-goal value, paired over the same 2{,}000 proofs. Bottom: tree-edge ratio on prompt-adjacent tree edges
+  and on the rest, against the same reference pairs, and the baseline-relative ratio of the second part over the
+  first. Single judges (last two rows) are on all pilot proofs. 95\% bootstrap intervals over proofs.}
+  \label{tab:tree-null-ratio}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{llll}
+    \toprule
+    Labels & Tree-edge ratio & Baseline & Observed over baseline \\
+    \midrule
+    Consensus, 7{,}781 proofs & 0.680 [0.652, 0.709] & 0.746 & 0.911 [0.893, 0.930] \\
+    Haiku, \cWhole{} (A) & 0.694 [0.660, 0.729] & 0.757 & 0.917 [0.892, 0.942] \\
+    Haiku, \cStmt{} (B) & 0.919 [0.864, 0.971] & 0.942 & 0.975 [0.949, 1.001] \\
+    Haiku, \cGoal{} (C) & 0.964 [0.904, 1.030] & 0.965 & 1.000 [0.974, 1.025] \\
+    A over B, paired & 0.755 [0.702, 0.814] & & 0.940 [0.905, 0.978] \\
+    A over C, paired & 0.719 [0.667, 0.775] & & 0.917 [0.887, 0.948] \\
+    \midrule
+    Labels & Prompt-adjacent & Not prompt-adjacent & Not adjacent over adjacent \\
+    & tree edges & tree edges & (over baseline) \\
+    \midrule
+    Consensus, 7{,}781 proofs & 0.606 [0.564, 0.649] & 0.738 [0.704, 0.775] & 1.092 [1.050, 1.137] \\
+    Haiku, \cWhole{} (A) & 0.732 [0.689, 0.778] & 0.607 [0.549, 0.668] & 1.015 [0.960, 1.069] \\
+    Haiku, \cStmt{} (B) & 0.934 [0.870, 0.995] & 0.881 [0.797, 0.970] & 0.990 [0.936, 1.046] \\
+    Haiku, \cGoal{} (C) & 0.975 [0.907, 1.056] & 0.942 [0.859, 1.031] & 1.001 [0.955, 1.048] \\
+    Haiku alone, \cWhole{} & 0.739 [0.719, 0.760] & 0.624 [0.596, 0.652] & 0.984 [0.960, 1.008] \\
+    Sonnet alone, \cWhole{} & 0.713 [0.691, 0.735] & 0.591 [0.562, 0.619] & 0.964 [0.938, 0.991] \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+% DRAFT r30: reading of the baseline-relative ratio.
+\paragraph{Against the permutation baseline.} The consensus tree-edge ratio of 0.680 is 0.911 [0.893, 0.930] of its
+permutation baseline (Table~\ref{tab:tree-null-ratio}, top). Most of the distance from 1 is therefore reproduced by
+labels that keep only each proof's area mix at each tree depth and similarity bin; the part beyond that baseline is
+about a 9\% lower switch rate on tree edges, not the 32\% that the raw ratio suggests. Haiku's \cWhole{} labels give
+the same picture (0.917 [0.892, 0.942]). In the one-goal contexts the baseline itself is close to 1 (0.942 and
+0.965), and the observed ratios sit at it (0.975 [0.949, 1.001] for \cStmt{}, 1.000 [0.974, 1.025] for \cGoal{}).
+Paired over the same proofs, the \cWhole{} baseline-relative ratio is 0.940 [0.905, 0.978] of the \cStmt{} value and
+0.917 [0.887, 0.948] of the \cGoal{} value, against 0.755 and 0.719 for the raw ratios. The baseline is not a neutral
+reference for \cWhole{} labels: on identical goals and permutation groups it drops from 0.942 and 0.965 to 0.757, so it
+keeps an association between area and tree depth that the whole-proof reading itself adds. Dividing by it removes
+part of the context effect along with any depth structure in the goals, so the baseline-relative values are the
+cautious reading and the raw values the generous one. Both say that whole-proof labels switch less on tree edges
+than one-goal labels; the size of that difference beyond the baseline is 6\% to 8\%.
+
+% DRAFT r30: reading of the prompt-adjacency split.
+\paragraph{Prompt adjacency.} Of the 74{,}470 consensus tree edges, 54{,}132 are prompt-adjacent. Tree edges that
+the prompt did not put side by side still switch less than distant pairs: 0.738 [0.704, 0.775] for consensus labels
+and 0.607 [0.549, 0.668] for Haiku's \cWhole{} labels, and their baseline-relative ratios are 0.943 [0.922, 0.965]
+and 0.928 [0.884, 0.970]. Restricting the reference pairs to pairs that are not prompt-adjacent (2\% of them are)
+changes these values by at most 0.005. Among consensus labels the effect is stronger on prompt-adjacent edges (0.606
+[0.564, 0.649]; over baseline 0.863 [0.834, 0.895]), and the non-adjacent edges' baseline-relative ratio is 1.092
+[1.050, 1.137] times the adjacent edges' value. Neither judge alone shows this: for Haiku and Sonnet on all pilot
+proofs the non-adjacent edges have the lower raw ratio, and the baseline-relative ratio of non-adjacent over adjacent
+edges is 0.984 [0.960, 1.008] and 0.964 [0.938, 0.991]. The extra weight on prompt-adjacent edges is a property of
+the consensus rule, which keeps a step only where both judges agree, rather than of either judge's reading. The
+tree result is therefore not only a result about what the prompt puts side by side. It does remain a result about
+whole-proof reading: the non-adjacent edges were still in the same prompt, and in the one-goal contexts both parts
+sit at their baselines (\cStmt{} 0.978 and 0.969, \cGoal{} 1.000 and 1.001). This split separates steps shown side by
+side from steps shown apart; it cannot separate a judge that follows the goal tree from a judge that carries an area
+across the whole proof it reads.
+
+% DRAFT r30: what this changes in the main text.
+\paragraph{Size of the tree-edge contrast.} The statement that consensus labels switch area less on tree edges holds against
+every reference here, but its size depends on the reference: 0.680 against distant pairs, 0.745 after the goal-only
+classifier adjustment, and 0.911 against the permutation baseline. The paired whole-proof against one-goal contrast stays below 1 beyond the baseline, at a smaller size.

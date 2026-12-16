@@ -13,8 +13,14 @@
   % DRAFT (Dec 14 r14): caption made to stand alone (rule stated) and shortened.
   % DRAFT r19: first sentence says what the figure shows (ratios below 1 but every one inside Mathlib's no-order
   % envelope); consensus gloss shortened for space.
+  % DRAFT r33: which no-order range the claim uses named (the shaded band is the range over all error settings,
+  % results/error_persistence/no_order_null.csv; the joint range 0.934-0.992 is results/reframe/shift_joint;
+  % repository values rho_wp_all3 of results/robustness/projects_compare/projects.csv, 8+ tactics).
   \caption{In research formalizations, as in Mathlib, adjacent labels share an area more than equally similar far
-  ones, but no more than label errors alone can produce, and more of their proofs switch at all. Consensus labels (the area both Claude judges give), nested tactic blocks counted once, proofs of 8 or more tactics (number in
+  ones, and more of their proofs switch at all. Every $\rho_{\mathrm{wp}}$ value lies inside Mathlib's no-order range over all error
+  settings (0.745 to 1.011); all but sphere packing (0.935) lie below Mathlib's no-order range at the error and
+  shift rates its labels allow (0.934 to 0.992), as Mathlib's 0.897 does, a range that holds only if trace pairs off
+  the goal tree carry no order. Consensus labels (the area both Claude judges give), nested tactic blocks counted once, proofs of 8 or more tactics (number in
   parentheses). Human-written: the prime number theorem and beyond (PNT+), Carleson's theorem, sphere packing in
   dimension 8, the polynomial Freiman--Ruzsa conjecture (PFR); AI-written: Navier--Stokes and Euler. (A) Within-proof
   % DRAFT (Dec 14 r15): the dashed line said to hold only for error-free labels (Table 1 gives the no-order range).
@@ -22,7 +28,7 @@
   % DRAFT r17: shaded band added: Mathlib's no-order range of Table 1 (results/error_persistence/no_order_null.csv).
   matched ratio $\rho_{\mathrm{wp}}$ (adjacent steps against equally similar far steps; dashed: 1, no runs, for
   % DRAFT r19: 'range' called an envelope, as in Table 1 (which says it comes from label errors); shortened.
-error-free labels; shaded: Mathlib's no-order envelope, Table~\ref{tab:three-ratios}). (B) Share of
+error-free labels; shaded: Mathlib's no-order range over all error settings, Table~\ref{tab:three-ratios}). (B) Share of
   proofs that change area. Lines: 95\% bootstrap intervals over proofs.}
   \label{fig:projects-like}
 \end{figure*}
@@ -32,8 +38,8 @@ counted once (the extractor for the research projects records a nested block bot
 child), and proofs of 8 or more tactics, the threshold the Mathlib sample was drawn with. The Riemann hypothesis
 project has no Claude labels and is left out.
 % DRAFT feedback: leave-one-project-out range moved here from Section 7 (results/reframe/annotation_matrix/REPORT.md).
-Pooled over the six projects, $\rho_{\mathrm{wp}}$ is 0.869 [0.846, 0.890], and 0.855 to 0.889 when any one project
-is left out.
+Pooled over the six projects, $\rho_{\mathrm{wp}}$ is 0.869 [0.848, 0.891] (2{,}000 bootstrap resamples;
+Appendix~\ref{app:repo-order-compare}), and 0.855 to 0.889 when any one project is left out.
 
 % DRAFT: caption explains the Mathlib count.
 \begin{table}[h]
@@ -91,14 +97,16 @@ work.
 % DRAFT r20: what the table holds.
 Table~\ref{tab:case-pairs} lists, for each case study with Claude labels, the three pairs of areas it switches
 between most often, counting a switch in either direction, over all its proofs with two or more consensus-labelled
-steps, with the revision and Lean version we extracted. The Riemann hypothesis project has no Claude labels; its
-walkthrough (Appendix~\ref{app:wt:rh}) uses the StepFun judge.
+steps, with the revision and Lean version we extracted. The Riemann hypothesis project has no Claude labels, so its
+row gives only the revision and Lean version; its walkthrough (Appendix~\ref{app:wt:rh}) uses the StepFun judge.
 
 \begin{table}[h]
   % DRAFT r20: new table; values from results/robustness/projects_compare/bridges.csv and configs/cases/*.yaml.
+  % DRAFT r34: Riemann hypothesis row from configs/cases/rh.yaml (rev, toolchain) and results/cases/rh/summary.json (rev).
   \caption{The three area pairs each case study switches between most often (share of its switches between consensus
   labels, the areas both Claude judges give, in both directions, over proofs with two or more such steps), and the
-  repository revision and Lean version extracted. Areas are two-digit classes of the Mathematics Subject Classification (MSC~2020): 11 number theory, 26
+  repository revision and Lean version extracted. The last row gives the Mathlib commit that LeanDojo Benchmark 4
+  traced (1 July 2024; Appendix~\ref{app:data-flow}); our data do not record its Lean version. Areas are two-digit classes of the Mathematics Subject Classification (MSC~2020): 11 number theory, 26
   real functions, 28 measure and integration, 30 functions of a complex variable, 34 ordinary and 35 partial
   differential equations, 42 harmonic analysis, 46 functional analysis, 54 general topology, 60 probability, 94
   information and communication.}
@@ -114,6 +122,9 @@ walkthrough (Appendix~\ref{app:wt:rh}) uses the StepFun judge.
     PFR & 1{,}514 & 28--60 (23\%), 60--94 (17\%), 28--94 (16\%) & \texttt{1899ce8} & v4.37.0-rc1 \\
     Navier--Stokes & 951 & 26--35 (39\%), 26--28 (13\%), 26--54 (13\%) & \texttt{f9e8bc5} & v4.34.0-rc2 \\
     Euler & 464 & 26--35 (17\%), 26--34 (15\%), 28--46 (11\%) & \texttt{f9e8bc5} & v4.34.0-rc2 \\
+    Riemann hypothesis & -- & no Claude labels & \texttt{88806fa} & v4.37.0-rc1 \\
+    \midrule
+    Mathlib (reference) & & & \texttt{29dcec07} & not recorded \\
     \bottomrule
   \end{tabular}
 \end{table}

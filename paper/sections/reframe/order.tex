@@ -12,55 +12,56 @@ areas, but a classifier that reads one goal gives almost the same raw ratio, so 
 consecutive goals look alike (Figure~\ref{fig:progression}A). At matched goal similarity the ratio is
 \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi], and \resCoherenceCal{} classifier-adjusted. When synthetic
 labels with a known order are laid on the real proofs and cells, $\rho_{\mathrm{wp}}$ recovers that order to within
-0.01 to 0.04, and goal-only labellers with no order and independent errors give 0.973 to 1.003, so the matching does
-not force a value of 1 (Appendix~\ref{app:confound-calibration}).
+0.01 to 0.04, and simulated labellers with no order and no errors give 0.957 to 1.003 on these proofs (0.911 for one
+of them on the StepFun judge's proofs): the no-order reference is near 1 but depends on the labeller
+(Appendices~\ref{app:confound-calibration} and~\ref{app:paired-stats}).
 
 % DRAFT
-\paragraph{Errors without order.} Labels with no order and errors at the rates measured on our data give a
-$\rho_{\mathrm{wp}}$ of 0.923 to 0.946, below 1 but above the observed \resCoherenceWP. Most of that drop below 1 comes
-from off-by-one shifts, whose 4.6\% rate is inferred from the timing of switches, not observed; without them the
-measured errors give 0.963 to 0.989. So the consensus labels are more ordered than errors at measured rates make them
-unless the inferred shifts are real, and over all error settings the range, 0.745 to 1.011, is too wide to tell
-(Appendices~\ref{app:error_persistence} and~\ref{app:label-alignment}). Keeping the steps where the two judges
-disagree, with a two-judge model, gives 0.855 [0.842, 0.870] (Appendix~\ref{app:two-judge-model}).
-
+\paragraph{Errors without order.} Our error rates come from gold statements, not steps, so we treat them as assumed.
+Labels with no order and errors at these rates give a $\rho_{\mathrm{wp}}$ of 0.963 to 0.989. Two identical Haiku calls
+imply 7.5\% [3.3, 11.7] of one judge's labels one step off per call, but the consensus keeps a step only where both
+judges agree, and its labels differ between the two runs on 0.9\% [0.5, 1.6] of steps. Error rates that leave trace
+pairs off the goal tree at their observed ratio put the consensus's shifted share at 1.5\% [0.1, 4.6] and give a
+no-order range of 0.934 to 0.992, on average 0.067 [0.030, 0.103] above the observed \resCoherenceWP{}. Over all error settings the range is 0.745 to 1.011. So the consensus labels keep order
+beyond label errors if trace pairs off the goal tree carry no order of their own; error runs that follow the goal
+tree are not excluded (Appendices~\ref{app:error_persistence}, \ref{app:rerun-blocks} and~\ref{app:shift-joint}).
 
 % DRAFT
 \paragraph{The reading context.} The largest factor is what the labeller reads (Table~\ref{tab:contexts};
 Figure~\ref{fig:progression}B). On the same 2{,}114 proofs, Haiku's $\rho_{\mathrm{wp}}$ is 0.855 in the \cWhole{}
 context and 0.989 and 1.019 in \cStmt{} and \cGoal; the paired ratios are 0.864 [0.825, 0.908] and 0.838 [0.798,
-0.882]. Two neighbouring goals restore about half of the whole-proof runs, and cited lemma names none. A neighbouring
-goal can show a goal's area or invite the judge to repeat it, and a whole-proof request also returns every label in
-one answer; these data do not separate the two. Sonnet and the StepFun judge show the same direction, Sonnet with a
-smaller gap whose \cStmt{} interval includes 1. Noise added to whole-proof labels until they switch as often as
-one-goal labels explains almost none of Haiku's gap but 45\% to 72\% of the StepFun judge's, and reweighting
-Haiku's 2{,}000 proofs to all of Mathlib keeps the direction at an effective sample size of 78
-(Appendices~\ref{app:noise_lag}, \ref{app:propensity} and~\ref{app:population-checks}). Shown the steps in random
-order, Haiku's $\rho_{\mathrm{wp}}$ rises by 0.090 [0.011, 0.175], and dropping the prompt's bookkeeping instruction
-leaves it unchanged (Appendices~\ref{app:reading-order} and~\ref{app:claude-one-goal}).
+0.882]. Two neighbouring goals close about half of the gap from \cGoal{} to \cWhole, and cited lemma names none. Sonnet and the StepFun judge show the same direction, Sonnet with a
+smaller gap whose \cStmt{} interval includes 1. The ratio falls for different reasons: Haiku's and Sonnet's
+whole-proof labels switch more at both distances and most at far pairs (Haiku against \cStmt: adjacent +6.3 [4.8,
+7.9] and far +9.9 [8.3, 11.6] points), while the StepFun judge's switch less, most at adjacent pairs
+(Appendix~\ref{app:adjacent-far}). Noise added to whole-proof labels until they switch as often as one-goal labels explains none of
+Haiku's gap and 45\% to 72\% of the StepFun judge's (Appendices~\ref{app:noise_lag} and~\ref{app:haiku-noise}).
 
-% DRAFT r28: the two readings of the context effect, in words.
+% DRAFT r29: the two readings reconciled with the random reading order (Appendix reading-order) and the first
+% one-step-per-request numbers (Haiku, results/reframe/haiku_proof_view/REPORT.md; StepFun partial). Noise: results/reframe/
+% haiku_noise; tree and no-order: results/reframe/paired_stats.
 \paragraph{Two readings.} The contrast has two readings, and both may hold. On the first, the context tells the judge
 something true: a goal that introduces a variable or splits a conjunction has no area of its own, and the goals
-around it show which argument it serves, so whole-proof labels are more accurate and the runs are real. On the
-second, the judge keeps an area it has just named because it writes all labels in one answer, so the runs belong to
-the labeller. Scrambling the order weakens the runs under either reading, so the random-order result does not
-separate them. In \cNbr{} the judge returns one label per request, so repetition within one answer cannot make its
-runs, and that context restores about half of the gap; a judge may still carry a neighbour's area over to the goal it
-labels. Separating the two fully needs step labels whose accuracy is known.
+around it show which argument it serves. On the second, the labels depend on each other because the judge writes them all
+in one answer. Plain copying of the label just written is not the mechanism: shown the steps in a random order, no
+judge carries an area along the order in which it reads (Appendix~\ref{app:reading-order}). Asking Haiku for one step's
+label per request with the whole proof in view separates the two. On 1{,}826 proofs this gives a $\rho_{\mathrm{wp}}$ of
+0.907 [0.869, 0.951], between its whole-proof labels (paired ratio 1.059 [1.002, 1.123]) and its \cGoal{} labels
+(0.888 [0.838, 0.942]), so both readings contribute. Its labels switch in 40.4\% of proofs, as \cGoal{} labels do,
+against 59.8\% for whole-proof labels (Appendices~\ref{app:haiku-proof-view} and~\ref{app:proof-view-step}). Which labels are closer to the truth at a switch needs step labels of known accuracy.
 
 % DRAFT
 \paragraph{Runs lie along the goal tree.}
 \label{sec:tree}
 Tree edges switch area at half the rate of trace neighbours that are not tree edges (0.087 against 0.171 per pair).
 Against pairs 3 to 10 tree edges apart in the same proof and similarity cell, the consensus tree-edge ratio is 0.680
-[0.652, 0.709], and 0.745 classifier-adjusted, while siblings sit at the classifier's own level (1.003) and trace
-neighbours that are not tree edges near 1 (Figure~\ref{fig:progression}C). The ratio also sits below a permutation
-of labels within tree depth and similarity bin, and below what errors at measured rates give with no order; it does
-not depend on steps that link to no parent or on the order in which the trace writes the tree down
-(Appendices~\ref{app:goal_tree} and~\ref{app:tree-no-order}). The runs need the whole proof: Haiku's own tree edges
-give 0.728 [0.660, 0.803] in the \cWhole{} context and between 0.928 and 0.973, with intervals that include 1, in the
-four one-goal contexts (Table~\ref{tab:contexts}).
+[0.652, 0.709], and 0.745 classifier-adjusted; against a permutation of labels within tree depth and similarity bin it is 0.911
+[0.893, 0.930], so most of the gap to far pairs is what depth and similarity give. Siblings sit at the classifier's own level (1.003) and trace
+neighbours that are not tree edges near 1 (Figure~\ref{fig:progression}C). Edges the prompt shows apart also switch less (0.943 [0.922, 0.965] of the permutation), and the ratio sits below
+errors with no order (Appendices~\ref{app:tree-null-ratio}, \ref{app:goal_tree} and~\ref{app:tree-no-order}). The runs need the whole proof: paired over the same
+2{,}000 proofs, Haiku's classifier-adjusted tree-edge ratio in the \cWhole{} context is 0.75 to 0.78 times that of each
+one-goal context, with every interval below 1 (over \cGoal{} 0.747 [0.650, 0.854], over \cNbr{} 0.784 [0.688,
+0.896]; Table~\ref{tab:contexts}, Appendix~\ref{app:paired-stats}).
 
 % DRAFT
 \paragraph{Beyond adjacent steps.}

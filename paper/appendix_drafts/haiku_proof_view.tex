@@ -1,0 +1,82 @@
+% DRAFT r34: new subsection, wording is the author's to rewrite. Sources: design src/markov_lean/claude_one_goal.py
+% (PROOF_VIEW_DESIGN) and src/markov_lean/proof_view.py (target_view, parse_answer); labels, cost and trim
+% data/repro/claude_proof_view (labels.parquet, summary.json, state.json, copied unchanged from
+% origin/claude-proof-view-results:results/claude_proof_view); numbers results/reframe/haiku_proof_view/REPORT.md,
+% views.csv, pairs.csv, adjacent_far.csv and tree_edges.csv, written by PYTHONPATH=src python -m
+% markov_lean.haiku_proof_view_compare --tree (2,000 bootstrap resamples of proofs, seed 0; tree edges 500). No new
+% API call.
+\subsection{Claude Haiku with the whole proof shown, one step labelled per request}
+\label{app:haiku-proof-view}
+
+% DRAFT r34: what was asked.
+\paragraph{Design.} This run repeats the request of Appendix~\ref{app:proof-view-step} with Claude Haiku 5.5: each
+request shows the whole proof, with the theorem's name hidden and its statement shown, marks one target step, asks
+for that step's area alone and asks the judge to write back the number of the step it labelled. The system prompt is
+the production prompt with the line on bookkeeping goals removed and the whole-proof line replaced by the
+one-target instruction. The proofs are the 2{,}000 proofs of Haiku's one-goal runs, without the expert steps
+(Appendix~\ref{app:claude-one-goal}). To keep the cost within budget, the run was cut to 28{,}025 requests after its
+pilot slice by dropping 174 proofs at random from the requests not yet sent (seed 20261216); it cost \$15.83 at the
+batch price. The 95 dropped proofs that the pilot slice had already touched keep 1 to 6 labelled steps each and are
+left out, so the comparison uses the 1{,}826 proofs labelled in full. Every answer wrote back the step it was asked for (0 of
+28{,}025 differ, none missing); the code keeps each label at the asked step and stores the written-back step beside
+it, so no label had to be moved or dropped. We compare these labels with Haiku's labels of the same 27{,}869 steps in
+four other requests: \cWhole{} with the production prompt (all labels in one answer), \cWhole{} without the
+bookkeeping line (the request whose prompt differs from this one only in asking for every step), \cStmt{} and
+\cGoal. Intervals are 95\% percentile bootstraps over proofs.
+
+% DRAFT r34: the two readings and what each predicts.
+\paragraph{What it separates.} If the whole-proof order comes from the context revealing each goal's area, labels
+written one per request with the whole proof in view should keep the whole-proof $\rho_{\mathrm{wp}}$; if it comes
+from the judge making its labels agree within one answer, they should move to the one-goal values. They do neither
+fully (Table~\ref{tab:haiku-proof-view}). Their $\rho_{\mathrm{wp}}$, 0.907 [0.869, 0.951], lies between the
+whole-proof and the one-goal values: the paired ratio to the production whole-proof labels is 1.059 [1.002, 1.123] and
+to the prompt-matched ones 1.051 [0.996, 1.112], while the ratios to \cStmt{} and \cGoal{} are 0.919 [0.870, 0.972]
+and 0.888 [0.838, 0.942]. The goal-tree edge ratio after the classifier calibration
+(Appendix~\ref{app:claude-one-goal}), 0.850 [0.755, 0.960], also lies between the whole-proof and one-goal values of
+the table. Both sources thus appear to contribute. On $\rho_{\mathrm{wp}}$ these labels sit nearer the whole-proof
+values: the interval of the ratio to the prompt-matched whole-proof labels includes 1, and those of the ratios to the
+one-goal labels do not.
+
+% DRAFT r34: switch levels and the adjacent-far split.
+\paragraph{Switch levels.} The amount of switching follows the request, not the context: labels written one per
+request switch area in 40.4\% [38.2, 42.7] of proofs, as \cGoal{} labels do (difference $-$0.8 [$-$2.8, 1.3] points),
+against 59.8\% [57.6, 62.0] for the production whole-proof labels. Both matched rates of
+Appendix~\ref{app:adjacent-far} fall to one-goal levels: the production whole-proof labels switch more often by 8.5
+[7.1, 10.0] points at adjacent pairs and by 10.8 [9.2, 12.5] points at far pairs. Writing all labels in one answer
+therefore makes Haiku switch more at both distances rather than making neighbouring labels agree. The labels written
+one per request agree with the one-goal labels on 83.7\% [82.6, 84.8] (\cGoal, Cohen's $\kappa$ 0.807 [0.794,
+0.819]) and 83.8\% [82.7, 84.9] (\cStmt, $\kappa$ 0.808 [0.796, 0.821]) of steps, and with the production
+whole-proof labels on 74.8\% [73.4, 76.1] ($\kappa$ 0.706 [0.691, 0.720]). The StepFun run of
+Appendix~\ref{app:proof-view-step} moved the other way on switch levels, with 30.6 [21.6, 39.6] points more proofs
+with a switch than its whole-proof labels, on the 111 proofs answered so far.
+
+% DRAFT r34: limits.
+\paragraph{What it does not separate.} The one-step request also changes what the judge has just written: it labels
+each step without its own earlier labels in view, so the contrast with \cWhole{} cannot tell agreement enforced
+within an answer from any other effect of writing many labels at once. The \cStmt{} and \cGoal{} requests keep the
+bookkeeping line that this request drops, and the production and prompt-matched whole-proof labels give the same
+$\rho_{\mathrm{wp}}$ (ratio 0.992 [0.957, 1.030]), so that line does not explain the gap. Which labels are closer to
+the truth at a switch is not addressed here.
+
+\begin{table}[h]
+  \caption{Claude Haiku 5.5's labels of the same 27{,}869 steps in 1{,}826 proofs under five requests.
+  $\rho_{\mathrm{wp}}$: within-proof matched ratio (1 means no order). One step / row: paired ratio of the
+  $\rho_{\mathrm{wp}}$ of the one-step-per-request labels to the row's. Switch share: share of proofs with at least
+  one area change. $a$, $f$: matched adjacent and far switch rates (Appendix~\ref{app:adjacent-far}). Tree edge:
+  classifier-calibrated goal-tree edge ratio on the same proofs (23{,}872 tree-edge pairs, 500 resamples). In
+  brackets: 95\% percentile intervals from 2{,}000 bootstrap resamples of proofs.}
+  \label{tab:haiku-proof-view}
+  \centering\scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lllllll@{}}
+    \toprule
+    Request & $\rho_{\mathrm{wp}}$ & One step / row & Switch share & $a$ (\%) & $f$ (\%) & Tree edge \\
+    \midrule
+    Whole proof, one step per request & 0.907 [0.869, 0.951] & & 0.404 [0.382, 0.427] & 14.1 [12.9, 15.4] & 15.6 [14.1, 17.0] & 0.850 [0.755, 0.960] \\
+    \cWhole, all labels in one answer & 0.857 [0.827, 0.888] & 1.059 [1.002, 1.123] & 0.598 [0.576, 0.620] & 22.6 [21.4, 24.0] & 26.4 [24.9, 28.0] & 0.726 [0.648, 0.809] \\
+    \cWhole, no bookkeeping line & 0.864 [0.834, 0.893] & 1.051 [0.996, 1.112] & 0.590 [0.567, 0.613] & 23.9 [22.5, 25.3] & 27.7 [26.1, 29.4] & 0.705 [0.636, 0.786] \\
+    \cStmt & 0.988 [0.948, 1.029] & 0.919 [0.870, 0.972] & 0.449 [0.428, 0.472] & 16.4 [15.0, 17.7] & 16.6 [15.1, 18.0] & 0.942 [0.825, 1.061] \\
+    \cGoal & 1.022 [0.982, 1.066] & 0.888 [0.838, 0.942] & 0.412 [0.391, 0.435] & 15.6 [14.3, 17.0] & 15.2 [13.9, 16.6] & 1.012 [0.906, 1.152] \\
+    \bottomrule
+  \end{tabular}
+\end{table}

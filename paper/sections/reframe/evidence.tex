@@ -6,33 +6,30 @@
 
 % DRAFT
 \paragraph{What we claim, and what we do not.} What an LLM judge reads changes the order of its area labels of Lean
-proof steps: for all three judges compared on the same proofs, whole-proof labels put adjacent steps in one area more
-often than one-goal labels with the statement hidden, and the runs lie on goal-tree edges, where Haiku reading one
-goal puts none. The size of the effect depends on the judge. We claim no prevalence (2.0\% to 60.3\% by rule), no
-order beyond what whole-proof labels show, and no account of whether context reveals a goal's area or the judge
-repeats itself; \cNbr{} and \cLem{} use Haiku only, and no switch label is known to be correct. Prevalence would need
-step labels from several independent experts, which we do not have; such labels, or labels from the authors of
-the proofs, would also show whether whole-proof or one-goal labels are closer to the truth at a switch.
+proof steps: for all three judges compared on the same proofs, whole-proof labels give a lower ratio of adjacent to far switches
+than one-goal labels with the statement hidden (for Haiku and Sonnet because far pairs switch more, for the StepFun
+judge because adjacent pairs switch less), and the runs lie on goal-tree edges, where Haiku's whole-proof
+ratio is 0.75 to 0.78 times its one-goal ratios. The size of the effect depends on the judge. We claim no prevalence (1.8\% to 60.3\% by rule), no
+order beyond what whole-proof labels show, and only a rough split of the gap between context and labels written together (Haiku only,
+Section~\ref{sec:switches}); \cNbr{} and \cLem{} use Haiku only, and no switch label is known to be correct. Step labels from several independent experts, which we do not have, would settle prevalence and show whether whole-proof or one-goal labels are closer to the truth at a switch.
 
 % DRAFT
 \paragraph{Beyond Lean.} A judge that reads the whole proof sees each goal next to the goals around it and labels
-them in one answer, so it can carry an area from one step to the next; a judge that reads one goal cannot. The same
+them in one answer, so its labels of nearby steps can depend on each other; a judge that reads one goal cannot. The same
 set-up arises wherever an LLM labels the steps of a sequence in one call, such as code edits, dialogue turns or the
 steps of a reasoning trace. Our evidence comes from Lean alone and from three judges, two of one family, so it
-suggests, and does not show, that runs in such labels are a joint property of the sequence and the labeller. Three
-measurements would test it elsewhere: the same paired contrast of whole-sequence and one-step requests, with judges
-from several developers; a request that shows the whole sequence but asks for one label, which separates what the
-judge sees from labelling everything in one answer; and a similarity-matched comparison like $\rho_{\mathrm{wp}}$,
-which needs a way to say how alike two states are, as Lean's printed goals do here. Other proof assistants, such as Isabelle and Coq, also print their
-goals, so the analysis carries over to their libraries directly.
+suggests, and does not show, that runs in such labels are a joint property of the sequence and the labeller. Testing
+it elsewhere needs the same paired contrast with judges from several developers, a request that shows the whole
+sequence but asks for one label, and a similarity-matched comparison like
+$\rho_{\mathrm{wp}}$, which Isabelle's and Coq's printed goals would also allow.
 
 % DRAFT
 \paragraph{Area labels downstream.}
 \label{sec:premises}
-One might expect area labels to help a prover, since a goal in one area could look for lemmas filed in that area.
 Proofs cross areas by citing lemmas from other areas, and area labels do not help a prover find them: restricting
 lemma retrieval to the goal's area lowers recall, and area priors in a small proof-search experiment change few
-problems (Appendices~\ref{app:downstream}, \ref{app:retrieval} and~\ref{sec:search}).
+problems. A bonus for lemmas cited after a switch raises recall@100 (share of cited lemmas in the top 100) on the
+next step by 9.9 [7.4, 12.3] points when the switch and new area are known and about 1 point when predicted (Appendices~\ref{app:downstream}, \ref{app:move-bonus} and~\ref{sec:search}).
 
 % DRAFT
 % DRAFT r28: tactic shown in every request; three sentences cut for the page limit.
@@ -41,12 +38,10 @@ measures in measure and integration (28), so some switches are between interface
 codes removes a quarter of the consensus switches without moving $\rho_{\mathrm{wp}}$ much
 (Appendix~\ref{app:area-chord}). Every request shows the tactic text, which names
 cited lemmas, the whole-proof requests also show the theorem's name, and the judges may have seen Mathlib in
-training. Independent errors pull one-goal $\rho_{\mathrm{wp}}$
-toward 1 and can hide a small order effect. One author labelled all expert steps in both passes, knowing the study's
-aims. The 2{,}000 proofs of \cNbr{} and \cLem{} over-represent some areas. The research repositories are single
+training. One author labelled all expert steps in both passes, knowing the study's
+aims. The context samples are stratified by area. The research repositories are single
 revisions built with newer Lean than Mathlib's, two of them parts of one repository, and the Riemann hypothesis
-repository has one judge. The labels describe the printed goals, not the ideas their authors had in mind, and a goal
-written in one area's notation can serve an argument in another. Appendix~\ref{app:main-full} gives every limitation
+repository has one judge. Appendix~\ref{app:main-full} gives every limitation
 with its numbers.
 
 % DRAFT
@@ -55,7 +50,7 @@ needs testing before it is applied to other sequences.
 \begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
   \item Report the reading context, the judge and the prompt with every label set: the context alone moved Haiku's
   $\rho_{\mathrm{wp}}$ from 0.855 to 1.019 on the same proofs.
-  \item For claims about order between steps, label each step from its own input alone, and treat runs in labels
+  \item For claims about order between steps, label each step from its own input alone, compare adjacent and far switch rates, and treat runs in labels
   made from the whole sequence as a property of the labeller until shown otherwise.
   \item Measure noise with two calls or two judges on the same steps, and carry the measured error rates into a
   no-order reference rather than comparing with 1.
@@ -67,9 +62,9 @@ needs testing before it is applied to other sequences.
 
 % DRAFT
 \paragraph{Conclusion.} We asked whether Lean proofs, labelled step by step with areas of mathematics, stay in one
-area. Under every LLM labelling rule we tried, many proofs change area, more in human-written research repositories
-than in Mathlib, but how many depends on the rule. Whether the changes come in runs depends on what the labeller reads:
-whole-proof labels put neighbouring goals, and goals linked in the goal tree, in one area, while labels of one goal at
-a time do not. For anyone who labels proof steps, or other sequences, with an LLM, the reading context is part of
-the measurement and belongs in every report of it, next to the judge and the prompt. Whether Lean proofs wander
+area. Under labelling rules that keep every labelled step, many proofs change area, more in human-written research
+repositories than in Mathlib, but how many depends on the rule. Whether the changes come in runs depends on what the labeller reads:
+whole-proof labels switch less between neighbouring goals, and goals linked in the goal tree, than between far
+goals, while labels of one goal at a time do not. For anyone who labels proof steps with an LLM, the reading context is part of
+the measurement and belongs in every report of it, with the judge and prompt. Whether Lean proofs wander
 across mathematics depends on who reads them.

@@ -1,0 +1,60 @@
+% DRAFT r30: new subsection. Numbers from results/reframe/adjacent_far/REPORT.md and contrasts.csv, written by
+% PYTHONPATH=src python -m markov_lean.adjacent_far (src/markov_lean/adjacent_far.py), which rebuilds the pairs and
+% all-three-measures cells of each label-set pair of Table contexts as src/markov_lean/annotation_matrix.py (pair)
+% does; labels data/repro/pilot_judge_labels.parquet, data/repro/claude_one_goal, data/repro/claude_contexts and
+% data/repro/error_persistence. 2,000 bootstrap resamples of proofs, seed 0. The recomputed rho_wp values match
+% Table contexts to within 0.0005. No API call.
+\subsection{Which side of the matched ratio moves with the reading context}
+\label{app:adjacent-far}
+
+% DRAFT r30: definitions and result.
+The within-proof matched ratio $\rho_{\mathrm{wp}}$ divides the switch count at adjacent labelled steps by the switch
+count expected at far pairs (3 to 10 labelled positions apart in the same proof) in the same goal-similarity cell.
+Dividing both counts by the number of matched adjacent pairs gives two rates: the \emph{matched adjacent switch rate}
+$a$, the share of matched adjacent pairs whose two labels differ, and the \emph{matched far switch rate} $f$, the
+switch share of far pairs in the same proof and cell, weighted by that stratum's adjacent pairs; then
+$\rho_{\mathrm{wp}} = a/f$ and $\log\rho_{\mathrm{wp}} = \log a - \log f$. For each pair of label sets behind
+Table~\ref{tab:contexts}, on the steps both labelled, the matched adjacent pairs are the same for the two sides, so
+the change from a one-goal context to \cWhole{} splits exactly into an adjacent part, $\log a_{\mathrm{whole}} - \log
+a_{\mathrm{one}}$, and a far part, $-(\log f_{\mathrm{whole}} - \log f_{\mathrm{one}})$ (Table~\ref{tab:adjacent-far}).
+For Claude Haiku and Claude Sonnet, whole-proof labels switch more often than one-goal labels at adjacent pairs (by
+6 to 10 percentage points against \cStmt, \cGoal{} and \cLem) and by more at far pairs (9 to 13 points), so their
+lower $\rho_{\mathrm{wp}}$ comes from the far rate rising, against an adjacent part that alone would raise it;
+against Haiku's \cNbr{} labels both rates differ by about one point and the two parts share the small drop about
+evenly. For the StepFun judge it goes the other way: whole-proof labels switch less often at both distances (by 7
+to 9 points at adjacent pairs and about 7 at far pairs), and $\rho_{\mathrm{wp}}$ is lower because the adjacent rate
+falls by more in relative terms. The total change has an interval that includes zero for Sonnet and StepFun against
+\cStmt{} ($-$0.05 [$-$0.16, 0.05] and $-$0.08 [$-$0.21, 0.05] in $\log\rho_{\mathrm{wp}}$), although each of its two
+parts does not; the unmatched rates of Appendix~\ref{app:haiku-noise} (all pairs, no cell weighting; 20.0\% and
+31.2\% for Haiku's whole-proof labels) differ in level but change in the same directions.
+
+\begin{table}[h]
+  \caption{Matched adjacent switch rate $a$ and matched far switch rate $f$ (in percent) of whole-proof (W) and
+  one-goal (O) labels of one judge on the steps both labelled, their paired differences W minus O (percentage
+  points), and the change in $\log\rho_{\mathrm{wp}}$ split into its adjacent part ($\log a_{\mathrm{W}} - \log
+  a_{\mathrm{O}}$) and far part ($-(\log f_{\mathrm{W}} - \log f_{\mathrm{O}})$), which add to $\log
+  \rho_{\mathrm{W}} - \log \rho_{\mathrm{O}}$. A negative part lowers the whole-proof $\rho_{\mathrm{wp}}$.
+  StepFun's \cGoal{} pair uses its names-hidden run and its \cStmt{} pair its one-goal run. In brackets: 95\%
+  percentile intervals from 2{,}000 bootstrap resamples of proofs, one resample set for both sides of a pair; the
+  intervals of the rates themselves are in \texttt{results/\allowbreak{}reframe/\allowbreak{}adjacent\_far}.}
+  \label{tab:adjacent-far}
+  \centering\scriptsize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}llrrrrrllll@{}}
+    \toprule
+    & & & \multicolumn{2}{c}{$a$ (\%)} & \multicolumn{2}{c}{$f$ (\%)} & \multicolumn{2}{c}{W minus O (points)} &
+    \multicolumn{2}{c}{Part of $\Delta\log\rho_{\mathrm{wp}}$} \\
+    \cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+    Judge & O context & Proofs & W & O & W & O & $a$ & $f$ & adjacent & far \\
+    \midrule
+    Haiku & \cStmt & 2{,}114 & 22.3 & 16.0 & 26.1 & 16.2 & 6.3 [4.8, 7.9] & 9.9 [8.3, 11.6] & 0.33 [0.25, 0.42] & $-$0.48 [$-$0.56, $-$0.40] \\
+    Haiku & \cGoal & 2{,}114 & 22.3 & 15.1 & 26.1 & 14.8 & 7.2 [5.7, 8.7] & 11.3 [9.7, 13.1] & 0.39 [0.31, 0.48] & $-$0.57 [$-$0.66, $-$0.48] \\
+    Haiku & \cNbr & 2{,}000 & 22.4 & 23.4 & 26.2 & 24.8 & $-$1.0 [$-$2.2, 0.2] & 1.3 [$-$0.0, 2.7] & $-$0.05 [$-$0.10, 0.01] & $-$0.05 [$-$0.11, 0.00] \\
+    Haiku & \cLem & 2{,}000 & 22.4 & 15.7 & 26.2 & 15.7 & 6.6 [5.2, 8.1] & 10.5 [8.9, 11.9] & 0.35 [0.27, 0.44] & $-$0.51 [$-$0.59, $-$0.43] \\
+    Sonnet & \cStmt & 445 & 27.9 & 20.5 & 30.2 & 21.1 & 7.4 [4.8, 10.0] & 9.1 [6.6, 11.7] & 0.31 [0.20, 0.43] & $-$0.36 [$-$0.48, $-$0.26] \\
+    Sonnet & \cGoal & 445 & 27.9 & 18.3 & 30.2 & 17.3 & 9.6 [6.4, 12.6] & 12.9 [9.5, 16.1] & 0.42 [0.27, 0.59] & $-$0.56 [$-$0.73, $-$0.40] \\
+    StepFun & \cGoal & 982 & 8.0 & 16.4 & 9.2 & 16.2 & $-$8.5 [$-$10.0, $-$7.1] & $-$7.0 [$-$8.6, $-$5.5] & $-$0.72 [$-$0.86, $-$0.60] & 0.56 [0.44, 0.71] \\
+    StepFun & \cStmt & 269 & 8.0 & 15.3 & 9.4 & 16.7 & $-$7.3 [$-$9.8, $-$4.9] & $-$7.2 [$-$10.1, $-$4.4] & $-$0.65 [$-$0.89, $-$0.43] & 0.57 [0.35, 0.80] \\
+    \bottomrule
+  \end{tabular}
+\end{table}

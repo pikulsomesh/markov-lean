@@ -1,0 +1,47 @@
+% DRAFT r29: new subsection, wording is the author's to rewrite. Partial results of a free run still under way.
+% Sources: design src/markov_lean/proof_view.py (target_view, parse_answer, echo_summary) and
+% src/markov_lean/proof_bare_compare.py; labels origin/proof-view-labels:results/one_goal/
+% stepfun-ai_step-5-preview_proof (pass 1 of run 49624921410); numbers results/reframe/proof_view_step/REPORT.md,
+% views.csv and pairs.csv (PARTIAL). Free NVIDIA endpoint; no paid API call.
+
+\subsection{The whole proof shown, one step labelled per request}
+\label{app:proof-view-step}
+
+% DRAFT r29
+\paragraph{Design.} Whole-proof labels differ from one-goal labels in two ways at once: the judge sees the other
+goals, and it writes every step's label in one answer. This run separates the two. Each request shows the whole
+proof, with the theorem's name hidden and every goal and tactic as in the whole-proof request, marks one target step,
+and asks for that step's area alone; the judge also writes back the number of the step it labelled. The judge is the
+StepFun model (\texttt{step-5-preview}) on the free NVIDIA endpoint, on the 1{,}000 statement-hidden proofs of
+Appendix~\ref{app:claude-one-goal}, each step asked twice: once at temperature 0 and once sampled, which gives the
+agreement expected from sampling alone. We compare the temperature-0 labels with the same judge's whole-proof and
+one-goal labels on the steps all three labelled, with 95\% percentile bootstrap intervals over proofs.
+
+% DRAFT r29
+\paragraph{Results on the answered requests.} The run is partial: 3{,}887 of its 32{,}454 requests are answered,
+covering 1{,}648 steps of 111 proofs in all three labellings, and the results below are on those steps. The judge wrote back the asked
+step in every answer, so these labels cannot be shifted by one step. Table~\ref{tab:proof-view-step} gives the
+results. Labels written one per request with the whole proof in view are about as ordered as one-goal labels and
+less ordered than whole-proof labels, and they switch area in almost twice as many proofs. The two temperature-0 and
+sampled answers agree on 86.6\% [82.7, 89.9] of steps, against 81.2\% [77.4, 84.7] between these labels and the
+whole-proof ones, so the whole-proof labels differ from them by more than sampling alone. At 111 proofs the ratio of
+$\rho_{\mathrm{wp}}$ between these labels and the whole-proof labels is 1.078 [0.917, 1.254], whose interval includes
+1, so this partial run does not separate the two.
+
+\begin{table}[h]
+\centering
+\caption{The StepFun judge's labels of the same 1{,}648 steps (111 proofs) under three requests, partial run.
+$\rho_{\mathrm{wp}}$: within-proof matched ratio (1 means no order). Switch share: share of proofs with at least one
+area change. 95\% bootstrap intervals over proofs.}
+\label{tab:proof-view-step}
+\small
+\begin{tabular}{lcc}
+\toprule
+Request & $\rho_{\mathrm{wp}}$ & Switch share \\
+\midrule
+Whole proof, all labels in one answer & 0.935 [0.800, 1.098] & 0.378 [0.297, 0.468] \\
+Whole proof, one step per request & 1.007 [0.899, 1.125] & 0.685 [0.595, 0.775] \\
+One goal, statement hidden & 1.136 [0.995, 1.282] & 0.577 [0.486, 0.667] \\
+\bottomrule
+\end{tabular}
+\end{table}

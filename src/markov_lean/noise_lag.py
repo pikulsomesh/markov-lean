@@ -289,15 +289,17 @@ def noisy(d, codes: np.ndarray, q: float, dist: str, rng: np.random.Generator, r
 
 
 def noise_config(d, clean: str, ref: str, W: np.ndarray, dist: str, target: str, *, reps: int, seed: int,
-                 chunk: int = 50) -> dict:
+                 chunk: int = 50, value: float | None = None) -> dict:
     """Noise added to labeller ``clean`` until ``target`` matches labeller ``ref``; ``rho_wp`` over replicates and
-    the share of the ``clean``-``ref`` gap it closes."""
+    the share of the ``clean``-``ref`` gap it closes.  ``value`` overrides the target value (default: ``ref``'s),
+    and then gets its own random stream."""
     m = Matcher(d, d.lag == 1, (d.lag >= FAR[0]) & (d.lag <= FAR[1]))
     cx, rx = d.codes[clean], d.codes[ref]
-    value = observed_stat(d, rx, target, cx)
+    given = value is not None
+    value = float(value) if given else observed_stat(d, rx, target, cx)
     source = rx if dist == "per_proof_one_goal" else cx
     q, reached = calibrate(d, cx, dist, target, value, source)
-    rng = np.random.default_rng([seed, TARGETS.index(target), DISTS.index(dist)])
+    rng = np.random.default_rng([seed, TARGETS.index(target), DISTS.index(dist)] + ([1] if given else []))
     As, Fs, stats = [], [], {"adjacent": [], "far": [], "disagreement": []}
     for start in range(0, reps, chunk):
         L = noisy(d, cx, q, dist, rng, min(chunk, reps - start), source)

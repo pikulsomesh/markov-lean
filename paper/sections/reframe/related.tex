@@ -1,11 +1,13 @@
 % DRAFT r28: related work as three short paragraphs; each strand in full in Appendix related.
 \section{Related work}
 \label{sec:related}
-% DRAFT r28
+% DRAFT r29: batch prompting and sequence effects in annotation added (sources checked on ACL Anthology and ICLR pages).
 \paragraph{LLMs as labellers.} LLMs annotate text at scale, often as well as crowd workers
 \citep{gilardi2023chatgpt,ziems2024can}, and as judges they carry known biases, such as favouring their own outputs
 or the first of two answers \citep{zheng2023judging,panickssery2024llm}; judges from one family also tend to agree
-with each other \citep{awuni2026whojudges}. Corrections of LLM labels with a small set of human labels need that
+with each other \citep{awuni2026whojudges}. Answering several inputs in one call makes each answer depend on its position and on the
+other inputs \citep{cheng2023batch,lin2024batchprompt,yuan2024batcheval}, and human annotators' labels drift over
+an annotation sequence \citep{beck2024order}. Corrections of LLM labels with a small set of human labels need that
 set to be drawn from the labelled population \citep{angelopoulos2023prediction,egami2023using}. For proof steps no
 such gold exists, which is why we compare reading contexts on the same steps rather than correct one label set.
 
