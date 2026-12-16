@@ -1,0 +1,313 @@
+% DRAFT r27: new appendix subsections. The first says how the proof of Figure 2A was chosen; the second keeps the
+% r26 text of the main-text Sections 3 to 5 and the limitations paragraph, unchanged, so that every statistic the
+% main text cut stays in the paper. Labels of the main text were removed from the copies.
+\subsection{The proof drawn in Figure 2A}
+\label{app:tree-view-proof}
+% DRAFT
+Figure~\ref{fig:tree-view}A draws one proof of the sphere-packing project, chosen by a fixed rule in
+\texttt{markov\_lean.tree\_view\_figure}, never by hand. Among the project's proofs of 8 to 14 tactics, nested
+tactic blocks counted once, whose every step has a consensus label and a goal-tree parent, it takes the proof with the
+most area switches on edges out of a step that produced several goals, then the fewest steps, then the first by name.
+The tree is rebuilt from the traced goals with the rules of Appendix~\ref{app:goal_tree}, and each node shows the
+first word of its tactic.
+
+\subsection{Reliability, coherence and the goal tree in full}
+\label{app:main-full}
+% DRAFT
+The main text gives these results in short form around Figures~\ref{fig:tree-view} and~\ref{fig:progression}. The
+paragraphs below are the full account, with every check and interval.
+\begin{table}[t]
+  \centering
+  % DRAFT r24: caption gives gold accuracy before the 13-label correction and the vote's 158 problems.
+  % DRAFT mixed: the 13 problems described as leaving the strict set, as App. gold-by-source says.
+  % DRAFT r27: caption leads with the takeaway.
+  % DRAFT r28: moved from the main text; each expert row names its pass (first: goal, tactic and statement shown;
+  % second: the goal alone, blind).
+  \caption{The judges name statement areas well and repeat their labels; on steps, an expert reading one goal puts
+  the switch rate lower, with an interval that includes the judges' rate. Accuracy against gold areas is a check on
+  statements; the other rows are on proof steps. 95\% bootstrap intervals (exact for the expert's rate rows). Gold
+  accuracy is on 533 problems, after 13 that both judges got wrong moved to a label naming a group of classes (88.8\%
+  and 87.5\% on all 546). Vote: the 158 problems all seven judges labelled. Expert, first pass: goal, tactic and
+  statement shown; second pass: the goal alone. Repeat: \cStmt; \cGoal.}
+  \label{tab:reliability}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Check & Value [95\%] & On \\
+    \midrule
+    Haiku, gold accuracy & \resGoldAccHaiku\% [\resGoldAccHaikuLo, \resGoldAccHaikuHi] & \resGoldStrict{} statements \\
+    Sonnet, gold accuracy & \resGoldAccSonnet\% [\resGoldAccSonnetLo, \resGoldAccSonnetHi] & same \\
+% DRAFT feedback: PutnamBench and most-common-area rows left to the text for space.
+    Seven judges, vote & 89.6\% [84.5, 94.0] & 158 problems \\
+% DRAFT r24: "family" worded as developer, as in the text.
+    \quad one developer out & 88.3\% to 90.2\% & same \\
+    \quad errors shared (Fleiss $\kappa$) & 0.65 [0.51, 0.76] & same \\
+    Expert, first pass ($\kappa$) & \resExpKappa{} (77\% agree) & 301 steps \\
+    \quad splits a switch & 6 of 23 [10, 48]\% & 23 switches \\
+    \quad rate & 4.6\% [1.1, 12.2] & judges: 10.9\% \\
+% DRAFT blind: goal-only expert pass (results/reframe/blind_check/REPORT.md); exact interval.
+    Expert, second pass: rate & 5.1\% [1.1, 13.1] & judges: 10.9\% \\
+% DRAFT r23: rows shortened so the table fits its column (it was 39pt too wide).
+    Haiku one goal, repeat ($\kappa$) & 0.947; 0.952 & 2{,}114 proofs \\
+    Haiku \cWhole, rerun ($\kappa$) & 0.807 & 300 proofs \\
+    Goal classifier, file held out & 74.3\% [73.5, 75.1] & all steps \\
+    \quad folder held out & 57.8\% [56.7, 58.9] & all steps \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+% DRAFT r24: paragraph shortened for space (values left to Table 1); accuracy before the 13-label correction and on
+% the name-free PutnamBench subset added (App. gold-by-source); judges counted by developer; 158 against 171 explained.
+% DRAFT mixed: the 13 relabelled problems described as leaving the strict set (App. gold-by-source).
+% DRAFT feedback: shortened for space (values in Table 1); "family label" replaced by what it is, a label naming a
+% group of classes (Table data); the Mistral note left to Appendix third-judge.
+\paragraph{Accuracy against fixed answers.} On the strict gold set, statements whose area is fixed by their source,
+Haiku and Sonnet reach \resGoldAccHaiku\% and \resGoldAccSonnet\% exact accuracy (\resGoldMajority\% for always
+naming the most common area); 88.8\% and 87.5\% on all 546 problems, 13 of which, mislabelled at the source and
+wrong for both judges, moved to a label naming a group of classes; and 90\% and 87\% on the 128 PutnamBench
+statements, whose names carry no area (Appendix~\ref{app:gold-by-source}). Seven judges from six developers, voting,
+reach 89.6\% on the 158 problems all of them labelled; their errors fall on the same problems, so more judges buy
+little accuracy (Table~\ref{tab:reliability}; Appendix~\ref{app:third-judge}).
+
+% DRAFT blind: two expert passes, statement shown and goal alone (App. expert; results/calibration/expert,
+% results/robustness/ppi_exact, results/reframe/blind_check). Labelling time left out.
+% DRAFT mixed: the first pass's far pairs named, so the step count adds up (App. expert); the goal-only rate read
+% against its interval, which includes the judges' rate, and the unsure-free subset said to be the expert's choice.
+% DRAFT feedback: single-annotator limitation stated (one author, both passes, aims known, no second rater).
+\paragraph{Agreement with an expert.} One author, acting as the expert and knowing the study's aims, labelled steps
+from consensus-labelled pairs in two passes, judge switches over-sampled, with no judge label shown; no second person
+rated them. Given goal, tactic and statement
+(301 steps from adjacent and far pairs), the expert mostly labelled the theorem's area and split 6 of 23 judge switches. Given the goal alone (200
+steps from 50 switches and 50 stays), the expert agrees with the consensus on 80\% [71, 87] of steps at stays and
+37\% [28, 47] at switch ends; the population-weighted adjacent switch rate is 0.051, exact 95\% interval [0.011,
+0.131], which includes the judges' 0.109 (0.004 [0.000, 0.090] on the 61 pairs with no step marked unsure, a subset
+the expert chose; Appendix~\ref{app:expert-blind}).
+
+% DRAFT r24: stability and goal-text paragraphs merged and shortened for space (values in Table 1).
+% DRAFT feedback: first sentence shortened for space.
+\paragraph{Stability and goal text.} Haiku repeats its one-goal labels on 95.5\% and 95.9\% of steps, and two
+whole-proof runs agree on 85.1\%; this bounds noise between runs only. A classifier that sees only a step's goal matches the consensus on 74.3\%
+of steps with Mathlib files held out and 57.8\% with folders held out (Appendix~\ref{app:context-free}): most of an
+area label is in the goal itself.
+
+% DRAFT (Dec 15 reframe): Section 4 (RQ2) assembled from the old Sections 4.2 and 4.3 with the Claude one-goal run
+% added. New numbers: Haiku and Sonnet one-goal contrasts from results/reframe/annotation_matrix/pairs.csv (same
+% proofs, same judge); the rest as in r22. For the author's wording.
+
+% DRAFT r23: prevalence given as a range on one population (stricter rule added: switches the LLM-free
+% labeller also sees, results/robustness/judge_free_agree), with what the data cannot do; table pointer fixed
+% (Table prevalence is in App. area-chord, not App. two-judge-model).
+% DRAFT r24: paragraph rewritten for space and for item order: each end of the range named by its rule
+% (2.0% no-LLM labeller with matching codes, results/robustness/judge_free_agree; 60.3% Haiku alone), subsets
+% 1.8% to 6.6% (Table prevalence), coarse groups and the latent-class model left to the appendix; one-goal contrast
+% on the 2,000 proofs without the expert's two-step proofs, and prevalence without the 170 long proofs
+% (results/reframe/population_hygiene/REPORT.md parts 1 and 3).
+% DRAFT feedback: the subsampled-proofs value, the stricter subsets and a sentence repeated in Section 8 left out for
+% space (Appendices population-checks and area-chord keep them).
+\paragraph{Diversity.} Under the consensus, \resSwitchJudgeHas\% [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] of
+the \resSwitchJudgeProofs{} proofs with two or more labelled steps change area at least once, and 10.7\% of labelled
+steps lie outside their proof's most common area.
+% DRAFT mixed: the labeller using no LLM defined at first use (App. goal-constants).
+The share depends on the label rule: from 2.0\% [1.6, 2.3] when a labeller using no LLM, which gives a goal the
+area of the Mathlib definitions it mentions (Appendix~\ref{app:goal-constants}), must see the switch with the same codes (7.0\% with any codes) to 60.3\% for Haiku alone on all \resNumProofs{} proofs (Table~\ref{tab:prevalence} in
+Appendix~\ref{app:area-chord}; Appendix~\ref{app:judge-free-agree}). On the
+same 2{,}000 proofs, Haiku's one-goal labels switch in fewer proofs than its whole-proof labels (44.2\% with the
+statement, 40.7\% without, against 59.8\%; Appendix~\ref{app:population-checks}), so prevalence is a property of the
+labels as much as of the proofs.
+% DRAFT feedback: detour sentence left to Appendix dynamics (Table switches) for space.
+
+\paragraph{Coherence, one control at a time.} Figure~\ref{fig:progression}A and Table~\ref{tab:three-ratios} add
+one control at a time. Against a shuffle of each proof's areas, the consensus labels switch at 0.71 [0.70, 0.72] of
+the shuffled rate. A goal-only classifier that reads one goal gives almost the same raw ratio
+(Appendix~\ref{app:context-free}), so this ratio mostly measures that consecutive goals look alike. At matched goal
+similarity within the proof the ratio is \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi], and divided by
+the goal-only classifier's ratio on the same pairs \resCoherenceCal{} [\resCoherenceCalLo, \resCoherenceCalHi].
+% DRAFT r24: central setting given as the reference and the 0.745 end separately, with the parameters that set it
+% (results/error_persistence/REPORT.md Part 3 and no_order_null.csv, Claude rows).
+With no order at all and errors at the rates measured on our data (9.7\% of labels wrong, an error continuing to the
+next step with probability 0.039, 4.6\% of labels taking the next step's label), labels give 0.923 to 0.946 (the
+\emph{central setting}; means over three goal-only labellers), 52\% to 75\% of the observed gap below 1.
+% DRAFT feedback: the no-shift range stated (results/error_persistence/REPORT.md, central errors with no shift:
+% 0.963, 0.977, 0.989 for the three labellers; appendix_drafts/error_persistence.tex).
+Most of that drop comes from the shifts: without them the central errors give 0.963 to 0.989, which excludes the
+observed 0.897 [0.874, 0.919]; the shift rate is inferred from the timing of switches, not observed
+(Appendix~\ref{app:label-alignment}). Rates drawn over the bounds the data leave open give 0.786 to 0.981. The full
+\emph{no-order range}, 0.745 to 1.011, needs all three at their bounds for its low end
+(Appendix~\ref{app:error_persistence}).
+% DRAFT (trace pinned, Dec 15): error rates restricted by the trace pairs that are not goal-tree edges
+% (results/reframe/trace_pinned/REPORT.md, rule band: 1,399 of 9,000 drawn replicates kept).
+Rates that leave trace neighbours off the goal tree at their observed 0.984 give 0.936 to 0.993
+(Appendix~\ref{app:tree-no-order}).
+
+% DRAFT r27: Figure progression is Figure 3 of the main text.
+
+% DRAFT r24: paragraph shortened for space. Kept: Haiku's contrasts; Sonnet's 445 proofs said to be the first 300
+% of the 2,000 plus the expert sample (Table data-flow); why noise matching differs between StepFun and the consensus
+% (App. noise_lag); Sonnet's shuffle difference beside Haiku's (Table shuffled-variants); 0.847 and 0.993 defined
+% (App. routine-tactics, sample B; Table claude-one-goal); contexts D and E (annotation_matrix/pairs.csv).
+\paragraph{Labeller context.} The largest remaining factor is what the labeller reads
+(Figure~\ref{fig:progression}B). Claude Haiku 5.5, on the same 2{,}114 proofs, gives $\rho_{\mathrm{wp}} = 0.855$
+[0.826, 0.880] in the \cWhole{} context, 0.989 [0.950, 1.027] in \cStmt{} and 1.019 [0.978,
+1.063] in \cGoal; whole over one goal is 0.864 [0.825, 0.908] and 0.838 [0.798, 0.882].
+% DRAFT feedback: the sample's skew moved here from the limitations, with effective sample size defined
+% (results/reframe/population_hygiene/REPORT.md part 2); propensity weighting added
+% (results/robustness/propensity_ratio/REPORT.md: A/B 0.802 and 0.825, A/C 0.814 and 0.828).
+The 2{,}000 proofs of the context run are not proportional to proof area (33 of 41 areas give one proof each); reweighted
+to all proofs, with an effective sample size (the number of equally weighted proofs with the same precision) of 78,
+whole over one goal is 0.70 [0.55, 0.84] with the statement (Appendix~\ref{app:population-checks}). Weighting far
+pairs by a fitted probability of being adjacent, instead of exact cells, gives 0.802 to 0.828, every interval below 1
+(Appendix~\ref{app:propensity}). StepFun shows the same gap
+(Table~\ref{tab:three-ratios}), and Sonnet, on 445 proofs (the first 300 of the 2{,}000 and the expert sample's),
+gives 0.923 whole against 0.973 and 1.054 (ratios 0.949 [0.861, 1.053] and 0.876 [0.791, 0.970]).
+% DRAFT feedback: noise sentence shortened for space; the consensus detail left to Appendix noise_lag.
+One-goal labels are noisier, which pulls $\rho_{\mathrm{wp}}$ toward 1, but noise added to StepFun's whole-proof
+labels until they switch as often as its one-goal labels explains 45\% [30, 67] to 72\% [49, 107] of its gap, by
+matching target, and 0 to 1\% for the consensus (Appendix~\ref{app:noise_lag}). Shuffling the order in which the judge reads the steps moves Haiku
+($+0.090$ [0.011, 0.175]) but not Sonnet ($+0.000$ [$-0.061$, 0.065]) or the consensus
+(Table~\ref{tab:shuffled-variants}).
+% DRAFT feedback: the closing-steps sentence left to Appendix routine-tactics for space.
+% DRAFT mixed: bookkeeping goals defined as the prompt defines them (App. judge-prompt).
+Dropping the prompt's
+instruction to give bookkeeping goals (introducing variables, splitting conjunctions) the surrounding area leaves Haiku's whole-proof $\rho_{\mathrm{wp}}$ unchanged
+(with over without, 0.993 [0.961, 1.028]). On the 2{,}000 proofs Haiku gives 0.941 [0.913, 0.972]
+in \cNbr{} and 1.000 [0.962, 1.040] in \cLem, against
+0.854 in the \cWhole{} context and 1.019 in \cGoal: nearby goals produce about half of the whole-proof runs
+(\cNbr{} is 0.078 [0.024, 0.130] below \cGoal) and lemma names none. A neighbouring goal can show a goal's area or invite the judge to repeat it; these
+data do not separate the two.
+
+% DRAFT r24: paragraph shortened for space (the next-area tool sentence left to its appendices).
+% DRAFT feedback: shortened for space; the lag-six figures stay in Appendix dynamics.
+\paragraph{Order in the sequence of areas.}
+Beyond adjacent steps, proofs keep their mix of areas, not its order: a model that gives each proof a home area and
+excursions from it predicts held-out next areas no better than chains that learn each proof's own areas
+(Appendices~\ref{app:dynamics} and~\ref{app:home-nulls}).
+
+\begin{table}[t]
+  \caption{Each control moves the ratio toward 1. Ratio: adjacent switch rate over a reference; 95\% bootstrap
+  intervals over proofs (sampling only). Whole/one goal: the same judge on the same proofs.}
+  \label{tab:three-ratios}
+  \centering\small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Labels and reference & Ratio [95\%] & Proofs \\
+    \midrule
+    Consensus, raw (shuffle) & 0.71 [0.70, 0.72] & \resSwitchJudgeProofs \\
+    Consensus, $\rho_{\mathrm{wp}}$ & \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi] & 6{,}578 \\
+    \quad over goal-only classifier & \resCoherenceCal{} [\resCoherenceCalLo, \resCoherenceCalHi] & 6{,}578 \\
+% DRAFT r23: LLM-free said plainly in the row label.
+    \quad where no-LLM labels agree & 1.02 [0.94, 1.11] & 5{,}567 \\
+% DRAFT r24: central setting as the reference row; the full range kept beside it.
+    No order, errors at measured rates & 0.923--0.946 & 6{,}578 \\
+    \quad all error settings & 0.745--1.011 & 6{,}578 \\
+    \midrule
+    Haiku, whole proof & 0.855 [0.826, 0.880] & 2{,}114 \\
+    Haiku, one goal & 0.989 [0.950, 1.027] & 2{,}114 \\
+    Haiku, one goal, no statement & 1.019 [0.978, 1.063] & 2{,}114 \\
+    Haiku, whole / one goal & 0.864 [0.825, 0.908] & 2{,}114 \\
+    StepFun, whole proof & \resOGBRhoAllBatched{} [\resOGBRhoAllBatchedLo, \resOGBRhoAllBatchedHi] & \resOGBProofsUsed \\
+    StepFun, one goal, no statement & \resOGBRhoAllOneGoalBare{} [\resOGBRhoAllOneGoalBareLo, \resOGBRhoAllOneGoalBareHi] & \resOGBProofsUsed \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% DRAFT (Dec 15 reframe): Section 5 (RQ3) new, from results/reframe/tree_edges/REPORT.md (PR 186) and, for the
+% one-goal labels, results/reframe/tree_edges_contexts/ (Haiku whole proof against Haiku one goal on the same
+% 2,114 proofs; reduced bootstrap). For the author's wording.
+
+The trace is one way of writing a tree down. We therefore ask where in the tree the coherence of
+Section~\ref{sec:switches} sits, comparing each relation with pairs 3 to 10 tree edges apart in the same proof and
+% DRAFT r24: figure pointers merged for space.
+goal-similarity cell (Figures~\ref{fig:tree}A, \ref{fig:progression}C).
+
+% DRAFT r23: fully linked proofs stated as the clean population (results/robustness/goal_tree/relations.csv);
+% the rule for unlinked steps stated as the code applies it (goal_tree.full_parents, tree_edges.pair_types);
+% "calibrated" replaced by the defined term "classifier-adjusted".
+\paragraph{Tree edges.} A tree edge joins a step and the step that works on a goal it produced; a step whose goal
+the trace does not link to a parent forms no edge. Tree edges switch area at 0.087 [0.083, 0.090] per pair, half
+the rate of trace neighbours that are not tree edges (0.171).
+% DRAFT r24: intervals now those of Appendix goal_tree (2,000 resamples, results/robustness/goal_tree/REPORT.md),
+% so the main text and Table goal-tree give one value each.
+% DRAFT mixed: the continuation and split values attached to the classifier-adjusted ratio they belong to.
+Their matched ratio is 0.680 [0.652, 0.709], 0.745
+[0.698, 0.795] classifier-adjusted (0.753 when the parent produced one goal, 0.739 when it produced several). % DRAFT feedback: unlinked-step checks (results/robustness/unlinked_steps/REPORT.md) replace the fully-linked
+% sentence, which stays in Appendix goal_tree.
+Leaving out the 3{,}733 proofs with an unlinked step gives 0.709 [0.658, 0.758] (0.804 adjusted), and making each
+unlinked step the root of its own tree 0.698 [0.667, 0.728] (0.765; Appendix~\ref{app:goal_tree}).
+% DRAFT r24: sibling intervals as in Table goal-tree; "same branch" named by its tree distance, so it is not
+% confused with Figure 2A's branch pairs or Table goal-tree's two-edge row.
+Siblings, goals produced by one step, are at 0.909 [0.874, 0.945] and 1.003 [0.933, 1.079] adjusted, the
+classifier's own level; steps adjacent in the trace that
+are not tree edges are at 0.984 [0.963, 1.006]; and pairs 2 to 10 edges apart on one branch switch 0.971 [0.940,
+1.003] times as often as pairs on different branches at the same tree distance. The tree-edge ratio is similar across subtree sizes and
+% DRAFT r23: ranges left to Figure 2D for space.
+proof lengths (Figure~\ref{fig:tree}D).
+
+% DRAFT r24: "inferred author order" named as Appendix goal_tree defines it (depth-first, nested blocks at their
+% place in the source; the traces have no source positions).
+% DRAFT feedback: shortened for space.
+\paragraph{Order of writing.} The trace ratio depends on how the tree is linearised: 0.817 [0.795, 0.839] in the
+\emph{inferred author order} (depth-first, nested blocks where the source puts them; Appendix~\ref{app:goal_tree}),
+0.897 in LeanDojo's trace, 0.909 breadth-first and 0.912 for random orders consistent with the tree
+(Figure~\ref{fig:tree}C). The tree-edge ratio, computed on the tree, does not depend on the order.
+
+% DRAFT r24: paragraph renamed and shortened; it now holds the permutation null and the tree-edge no-order range
+% (results/reframe/tree_no_order/REPORT.md).
+% Sources (reframe-labelling): free shuffle 0.999 and observed over null 0.911 [0.894, 0.930] from
+% results/reframe/tree_edges/REPORT.md (relabel null); no-order ranges from results/reframe/tree_no_order/REPORT.md.
+% DRAFT (reframe-labelling): for his wording
+\paragraph{Three references.} A free shuffle of labels within a proof gives tree edges 0.999. Permuting labels
+within a proof among steps at the same tree depth and similarity bin keeps the goals, the tree and the area counts
+and gives 0.746 (200 permutations, middle 95\% [0.734, 0.758]), above the
+observed 0.680 every time (Figure~\ref{fig:tree}B); observed over this null is 0.911 [0.894, 0.930]. Label errors at
+the measured rates with no order give 0.936 to 0.960, and 0.816 to 1.015 over all error settings
+(Appendix~\ref{app:tree-no-order}); these errors run along the trace, and errors carried from a goal to the goals
+it produces are not simulated.
+
+% DRAFT (Dec 15): results/reframe/tree_edges_contexts_de (markov_lean.tree_edges_contexts --set de): Haiku's own
+% labels on the 2,000 proofs with all five contexts, same trees, pairs and classifier in every run;
+% results/reframe/tree_edges_contexts is the same analysis for A to C on all 2,114 one-goal proofs.
+% DRAFT r24: paragraph shortened for space.
+% DRAFT feedback: the closing restatement cut for space.
+% DRAFT mixed: answer limited to Haiku's labels; the closing sentence now describes labels, not what the judge
+% does, and says the intervals are not paired.
+\paragraph{Does the tree result need whole-proof context?} In Haiku's labels it does. With Haiku's own labels on the 2{,}000 proofs it
+labelled in all five contexts (same trees, reference pairs and classifier; Figure~\ref{fig:progression}C, lower
+rows), whole-proof labels give tree edges a classifier-adjusted ratio of 0.728 [0.660, 0.803]; one-goal labels give
+0.939 [0.831, 1.051] in \cStmt{} and 0.973 [0.869, 1.098] in \cGoal, and \cNbr{} 0.928 [0.833,
+1.040] and \cLem{} 0.950 [0.849, 1.055]; these intervals are per context, not paired.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_tree_edges.pdf}
+  % DRAFT r23: caption no longer presents order-invariance of the tree-edge ratio as a finding.
+  % DRAFT r23: consensus and the goal-only classifier spelled out in the caption.
+  % DRAFT feedback: caption shortened for space; the bootstrap covers all 7,781 proofs, of which 6,578 hold a
+  % matched trace pair (Table 2).
+  \caption{Area coherence sits on goal-tree edges. Consensus labels; bootstrap over all \resSwitchJudgeProofs{}
+  proofs. (A) Matched ratio $\rho$ by relation, against pairs 3 to 10 tree edges apart in the same proof and
+  goal-similarity cell, for the judges (filled) and a goal-only classifier (open diamonds). (B) Tree-edge and trace
+  ratios against 200 permutations of labels within proof, tree depth and similarity bin. (C) $\rho_{\mathrm{wp}}$ of
+  five orders of the same trees (largest child subtree first is a depth-first order); band: the tree-edge ratio.
+  (D) Tree-edge ratio by the child's subtree size and by proof-length tertile. Dashed: 1, no order. Lines and band:
+  95\% bootstrap intervals over proofs.}
+  \label{fig:tree}
+\end{figure*}
+
+% DRAFT r24: limitations shortened for space; the one-goal sample's stratification and its reweighted contrast
+% added (results/reframe/population_hygiene/REPORT.md part 2).
+% DRAFT feedback: Mathlib API layering and the merged-code check added (results/robustness/grouped_ratio/REPORT.md,
+% api_idioms and coarse6 rows, switches table); the expert limitation states one author, both passes, no second
+% rater, aims known; the one-goal sample's skew moved to Section 5; unlinked steps point to Section 6's checks;
+% the matched-pair coverage sentence cut here, since Section 3 states it.
+\paragraph{Limitations.} Switch rates per move reflect Mathlib's proof style as much as the mathematics, and MSC
+classes mix subject with library idiom: Mathlib puts filters in 54 (general topology), measures in 28 and finite sets
+in 05, so some switches are between interfaces, not areas. Merging the codes \{26, 28, 54\} and \{12, 13, 16\}
+removes 24.2\% of the 9{,}069 adjacent consensus switches (22.7\% and 1.5\%); prevalence falls from 35.9\% to
+30.6\% and $\rho_{\mathrm{wp}}$ is 0.880 [0.853, 0.906] against 0.897; six broad groups of codes
+give 23.5\% and 0.902 [0.870, 0.933] (Appendix~\ref{app:area-chord}). The whole-proof
+judges see the theorem's name and the tactic text, which names cited lemmas; their prompt gives bookkeeping goals the
+area of the surrounding argument (Appendix~\ref{app:judge-prompt}), and they may have seen Mathlib in training.
+Independent errors pull one-goal $\rho_{\mathrm{wp}}$ toward 1 and can hide a small order effect, and the
+classifier's own errors (Proposition~\ref{prop:noise}) can make classifier-adjusted values under-correct. One author
+labelled all 501 expert steps in both passes, knowing the study's aims; no second person rated them.

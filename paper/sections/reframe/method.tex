@@ -1,97 +1,89 @@
-% DRAFT (Dec 15 reframe): Section 2 assembled from the old Method (3.1 to 3.3) and Data (4.1), reorganised around
-% the three quantities and the five reading contexts. Definitions and equations unchanged; prose for the author's
-% wording. Contexts D and E: Haiku run of Dec 15 (data/repro/claude_contexts), 2,000 of the 2,114 one-goal proofs.
-\section{Data, quantities and annotators}
+% DRAFT r28: Section 3 cut for space; definitions and equations unchanged. The goal-tree linking shares, the
+% coverage of the matched pairs and the error simulation's inputs are in Appendices goal_tree, noise_lag and
+% error_persistence, and in Appendix main-full. Reading contexts named, not lettered; exact interval defined.
+\section{Data, quantities and labellers}
 \label{sec:method}
 \label{sec:experiments}
 
-\subsection{Proofs and goals}
+\subsection{Proofs, goals and the goal tree}
 \label{sec:data}
-Each proof is a sequence of goal states $\state_0,\dots,\state_n$, where $\state_t$ is the pretty-printed goal
-before tactic $t$, from the \texttt{random} training split of LeanDojo Benchmark 4 \citep{yang2023leandojo}. Most
-traced proofs have one to four tactics, too few to change area, so we keep the \resNumProofs{} proofs with at least
-8 tactics (\resNumSteps{} steps; Table~\ref{tab:data} in Appendix~\ref{app:repro}). LeanDojo lists steps in trace
-order, which puts the tactics inside a nested \texttt{have ... := by} block after the enclosing block's steps. Each
-step also works on one goal and leaves new ones, so a proof is a tree of goals.
-% DRAFT feedback: the rule that recovers goal-tree edges stated (src/markov_lean/goal_tree.py, link_proof; shares
-% from results/robustness/goal_tree/REPORT.md).
-We recover it from the printed goals (Appendix~\ref{app:goal_tree}). A goal printed after a step and not waiting
-before it is created by that step. A step's goal is linked to the latest step that created the identical goal text
-and whose copy is not yet used (84.9\% of steps after the first); failing that, to a step that added a hypothesis
-whose type is the goal's \emph{target}, the statement after the hypotheses (the body of a \texttt{have}; 4.5\%);
-failing that, to the latest step that created a goal with the same target (1.8\%). The other 8.7\%, goals made
-inside terms such as \texttt{<;>} combinators, stay unlinked and form no tree edge. A step's premises are the lemmas it cites; its
-\emph{premise area} is the MSC class of the majority Mathlib folder of those lemmas (Appendix~\ref{app:repro}), a
-label of what the step uses rather than what its goal is about.
+% DRAFT
+Each proof is a sequence of goal states $\state_0,\dots,\state_n$, where $\state_t$ is the pretty-printed goal before
+tactic $t$, from the \texttt{random} training split of LeanDojo Benchmark 4 \citep{yang2023leandojo}; this ordered
+list of goals and tactics is the \emph{trace}. Most traced proofs have one to four tactics, too few to change area, so
+we keep the \resNumProofs{} proofs with at least 8 tactics (\resNumSteps{} steps; Table~\ref{tab:data}). A step works
+on one goal and leaves new ones, so a proof is a tree of goals, which the trace writes down in one order. We recover
+the tree from the printed goals: a step's goal is linked to the latest step that created the identical goal, or
+failing that to a step that added it as a hypothesis or created a goal with the same target; 8.7\% of steps, mostly
+goals made inside terms, stay unlinked (Appendix~\ref{app:goal_tree}). A \emph{tree edge} joins a step to the step
+that works on a goal it produced, and \emph{siblings} are two goals produced by one step. The research repositories
+are traced the same way, with nested tactic blocks counted once (Appendix~\ref{app:projects-like}).
 
-\subsection{Annotators and reading contexts}
-Two LLM judges, Claude Haiku 5.5 and Claude Sonnet 5.5, assign a two-digit MSC 2020 code to each step (48 evenly
-spaced steps in the few longer proofs). The \emph{consensus} label of a step is the code both judges give; steps
-where they disagree are left unlabelled. They agree at Cohen's $\kappa = \resJudgeKappa$ (agreement corrected for
-chance; 0 is chance, 1 perfect). We check each judge on a \emph{gold set} of \resGoldStrict{} problems from
-miniF2F, PutnamBench and ProofNet whose metadata names one MSC class
-\citep{zheng2022minif2f,tsoukalas2024putnambench,azerbayev2023proofnet}; it checks statements, not steps inside a
-library proof.
-% DRAFT r24: judges counted by developer, as in Section 3 (seven judges, six developers).
-% DRAFT mixed: the problem set named (the 171-problem judge sample of App. judges), so "five" matches Section 4;
-% the area gold set of App. gold-by-area adds a sixth developer.
-Judges from five other developers label 171 of the gold problems; three of them, Nemotron 3.5 Super, GLM 5.3 Flash and
-StepFun's Step 5 preview (the \emph{StepFun judge}), also label Mathlib subsets (Appendix~\ref{app:third-judge}).
+\subsection{Labellers and reading contexts}
+% DRAFT (r28): contexts described as sent (tactic shown in every one-step request); model versions pinned.
+Each judge assigns a two-digit MSC 2020 code to each step (48 evenly spaced steps in the few longer proofs). The
+consensus leaves steps where the two Claude judges disagree unlabelled; the judges agree at Cohen's
+$\kappa = \resJudgeKappa$ (agreement corrected for chance). In the \cWhole{} context a judge gets one request per
+proof and answers with every step's label; this context gives the main labels. In the other four it gets one request
+per step showing its goal and tactic, plus the statement in \cStmt{} and cited lemma names in \cLem. The judges
+are \texttt{claude-haiku-5-5}, \texttt{claude-sonnet-5-5} and \texttt{step-5-preview}, queried in November and
+December 2026. The prompt asks for the area of the goal's
+mathematics, not of the tactic, and gives \emph{bookkeeping goals}, such as introducing variables or splitting a
+conjunction, the area of the surrounding argument (Appendix~\ref{app:judge-prompt}). Haiku labelled \cNbr{} and
+\cLem{} on 2{,}000 of the 2{,}114 proofs it labelled in \cStmt{} and \cGoal. A \emph{gold set} of problems from
+miniF2F, PutnamBench and ProofNet whose metadata names one MSC class checks the judges on statements
+\citep{zheng2022minif2f,tsoukalas2024putnambench,azerbayev2023proofnet}, and judges from five other developers label
+it too (Appendix~\ref{app:third-judge}).
 
-% DRAFT mixed: the context list set as one paragraph, since Section 1 now defines the contexts; content unchanged.
-% DRAFT feedback: shortened for space, since Section 1 defines A to E.
-The \emph{reading contexts} A to E are those of Section~\ref{sec:intro}; A gives the main labels, D hides the
-statement, and As is A with the steps in random order. Runs in one-goal labels can come only from the goals
-themselves or from errors. Haiku labelled D and E on 2{,}000 of the proofs it labelled in B and C.
-
-\subsection{Three quantities}
+\subsection{Quantities}
 \label{sec:coherence-def}
+% DRAFT
 Let $y_{p,1},\dots,y_{p,L_p}$ be the areas of the labelled steps of proof $p$ in order and $n_{p,a}$ the number in
-area $a$. A move is a pair of consecutive labelled steps; a switch is a move between two areas.
-
-% DRAFT r24: diversity definition shortened for space.
-\emph{Diversity} is the \emph{prevalence}, the share of proofs with a switch, and the share of steps off a proof's
-most common area.
-
-\emph{Coherence.} The switch rate of $p$ and its expectation when the proof's own labels are shuffled are
+area $a$. A \emph{switch} is a pair of consecutive labelled steps in two areas, and the \emph{prevalence} is the share
+of proofs with at least one switch. The switch rate of $p$ and its expectation under a shuffle of the proof's own
+labels are
 \begin{align}
   s_p &= \tfrac{1}{L_p - 1}\textstyle\sum_{t=1}^{L_p - 1}\mathbf{1}[y_{p,t} \ne y_{p,t+1}],
   \label{eq:switch-main}\\
   \mathbb{E}_{\mathrm{shuf}}[s_p] &= 1 - \textstyle\sum_{a} \frac{n_{p,a}(n_{p,a}-1)}{L_p(L_p-1)}.
   \label{eq:shuffle-main}
 \end{align}
-The raw ratio $\rho = \bar s / \bar s_{\mathrm{shuf}}$ (bars average over proofs) is below 1 when areas come in
-runs. Because consecutive goals are near copies, we compare adjacent steps only with steps of the same proof whose
-goals are equally similar. Each pair $(t,u)$ of labelled steps at most 10 positions apart goes into a cell $c$ set
-by three similarity measures of its goals: the Jaccard similarity of the two targets (shared over all distinct tokens, five bins with one for identical targets) and the cosine distances of
-term frequency--inverse document frequency (TF-IDF) vectors of the full goals and of the targets (10 and 5
-quantiles). With $A_{pc}$ the adjacent pairs and $F_{pc}$ the pairs at least 3 apart of proof $p$ in cell $c$,
-over strata holding both,
+The raw ratio $\rho = \bar s / \bar s_{\mathrm{shuf}}$ (bars average over proofs) is below 1 when areas come in runs.
+Because consecutive goals are near copies, we compare adjacent steps only with steps of the same proof whose goals
+are equally similar. Each pair $(t,u)$ of labelled steps at most 10 positions apart goes into a cell $c$ set by three
+similarity measures of its goals: the Jaccard similarity of the two targets, the statements after the hypotheses
+(five bins), and the cosine distances of term frequency--inverse document frequency (TF-IDF) vectors of the full
+goals and of the targets (10 and 5 quantiles). With $A_{pc}$ the adjacent pairs and $F_{pc}$ the pairs at least 3
+apart of proof $p$ in cell $c$, over strata holding both,
 \begin{equation}
   \rho_{\mathrm{wp}} =
   \frac{\sum_{p,c} \sum_{(t,u)\in A_{pc}}\mathbf{1}[y_t\ne y_u]}
        {\sum_{p,c} |A_{pc}|\,\frac{1}{|F_{pc}|}\sum_{(t,u)\in F_{pc}} \mathbf{1}[y_t\ne y_u]}.
   \label{eq:within-proof}
 \end{equation}
-It is 1 when whether two steps share an area depends only on how similar their goals are. It covers the 44.5\% of
-adjacent pairs that have an equally similar far pair; excluded pairs switch less (0.093 against 0.129) and come from
-% DRAFT mixed: pointer corrected to the appendix that holds the matched-subset comparison.
-shorter proofs (Appendix~\ref{app:noise_lag}). The \emph{classifier-adjusted} ratio divides the judges'
-$\rho_{\mathrm{wp}}$ by that of a goal-only classifier (a linear model on TF-IDF features of one goal, trained on
-the judges' labels and cross-fitted over Mathlib files) on the same pairs; it is 1 if the judges order their labels
-no more than a labeller that reads one goal. Label errors also move $\rho_{\mathrm{wp}}$: errors independent across
-% DRAFT mixed: the proposition's appendix and its assumption named.
-steps and of the goal pull it toward 1 (Proposition~\ref{prop:noise}, Appendix~\ref{app:formal-noise}), errors repeated on neighbouring steps pull it below 1, so
-the no-order reference is a range.
-% DRAFT feedback: what enters the error simulation stated (appendix_drafts/error_persistence.tex, tree_no_order.tex).
-We simulate it by laying errors over labels from three labellers that read one goal, on the real proofs, at rates measured
-on our data: wrong labels independent across steps, errors that persist over a run of steps, and \emph{off-by-one
-shifts}, labels that belong to the previous or next step (Appendix~\ref{app:error_persistence}).
+% DRAFT
+It is 1 when whether two steps share an area depends only on how similar their goals are, and it covers the 44.5\% of
+adjacent pairs that have an equally similar far pair (Appendix~\ref{app:noise_lag}). The classifier-adjusted ratio
+divides the judges' $\rho_{\mathrm{wp}}$ by that of a goal-only classifier (a linear model on TF-IDF features of one
+goal, trained on the judges' labels and cross-fitted over Mathlib files) on the same pairs; it is 1 if the judges order
+their labels no more than a labeller that reads one goal. The same ratio computed on tree edges or siblings, against
+pairs 3 to 10 tree edges apart in the same proof and similarity cell, says where along the tree areas persist.
 
-\emph{Transitions.} A \emph{tree edge} joins a step to the step that works on a goal it produced: a
-\emph{continuation} when the parent produced one goal, a \emph{split} when it produced several. We compute the
-matched ratio separately for tree edges, for siblings (two goals produced by one step), for steps on one branch
-and on different branches, and for steps adjacent in the trace that are not tree edges.
+% DRAFT
+% DRAFT r28: a worked reading of the two ratios on an invented proof.
+For example, a proof whose four labelled steps read 28, 28, 26, 26 switches on one of its three moves, while a
+shuffle of the same four labels switches on two of three moves on average, so its raw ratio is one half. If the two
+goals labelled 28 are near copies, and so are the two labelled 26, any labeller that reads one goal would give the
+same pattern, and the raw ratio says nothing about the proof. $\rho_{\mathrm{wp}}$ asks a narrower question: do
+adjacent steps switch less often than steps further apart in the same proof whose goals are just as alike? A value
+below 1 means that position in the proof matters beyond goal similarity.
 
-Intervals are 95\% percentile bootstraps over proofs and cover proof sampling, not judge or prompt choice. Every
-analysis is descriptive; Table~\ref{tab:estimands} lists each quantity with its unit and reference value.
+% DRAFT
+Label errors also move $\rho_{\mathrm{wp}}$: errors independent across steps pull it toward 1
+(Proposition~\ref{prop:noise}), and errors repeated on neighbouring steps pull it below 1. The no-order range lays
+errors over labels from three labellers that read one goal, on the real proofs: wrong labels, errors that last over a
+run of steps, and \emph{off-by-one shifts}, labels that belong to the previous or next step
+(Appendix~\ref{app:error_persistence}). Intervals are 95\% percentile bootstraps over proofs and cover proof
+sampling, not judge or prompt choice. Where a count is small we give an \emph{exact} interval instead, which inverts
+an exact binomial test and so holds at any sample size (Appendix~\ref{app:ppi_exact}). Every analysis is descriptive
+(Table~\ref{tab:estimands}).

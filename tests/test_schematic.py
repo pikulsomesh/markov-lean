@@ -15,8 +15,14 @@ from markov_lean import schematic, style
 
 def test_consensus_drops_disagreements():
     assert schematic.consensus(["26", "03", "54"], ["26", "11", "54"]) == ["26", None, "54"]
-    kept = [c for c in schematic.consensus(schematic.JUDGE_1, schematic.JUDGE_2) if c]
-    assert kept.count("03") >= 1 and kept[-1] != kept[0]   # the example has a detour and a lasting move
+
+
+def test_example_tree_has_a_split_and_a_switch():
+    P, A = schematic.PARENT, schematic.AREAS
+    assert len(P) == len(A) and P[0] == -1 and all(0 <= p < t for t, p in enumerate(P) if t)
+    assert any(P.count(u) >= 2 for u in range(len(P)))                 # a step that produces two goals
+    assert any(A[t] != A[P[t]] for t in range(1, len(P)))              # an area change on a tree edge
+    assert [c for c, _ in schematic.CONTEXTS] == list("ABCDE")
 
 
 def test_overview_renders_at_text_width(tmp_path):

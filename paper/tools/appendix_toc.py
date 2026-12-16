@@ -49,7 +49,7 @@ SUPPORTS = {
     "app:tree-no-order": r"no-order range for tree edges, Sec.~\ref{sec:tree}",
     "app:routine-tactics": r"routine steps removed, Sec.~\ref{sec:switches}",
     "app:names-hidden-vs-batched": r"StepFun rows of Table~\ref{tab:three-ratios}",
-    "app:claude-one-goal": r"Claude one-goal and context D, E rows, Secs.~\ref{sec:switches} and~\ref{sec:tree}",
+    "app:claude-one-goal": r"Claude one-goal, neighbours and lemmas rows, Secs.~\ref{sec:switches} and~\ref{sec:tree}",
     # DRAFT r24: new subsection with the population checks.
     "app:population-checks": r"reweighting, long proofs, Secs.~\ref{sec:switches} and~\ref{sec:discussion}",
     "app:two-judge-model": r"steps the judges disagree on, Sec.~\ref{sec:switches}",
@@ -89,6 +89,11 @@ SUPPORTS = {
     "app:formal-noise": r"Proposition~\ref{prop:noise}, Sec.~\ref{sec:coherence-def}",
     "app:lean": r"no main-text claim",
     "app:related": r"Sec.~\ref{sec:related}",
+    # DRAFT r27: subsections that hold text moved out of the main body, and the Figure 2A proof.
+    "app:related-main": r"related work in full, Sec.~\ref{sec:related}",
+    "app:tree-view-proof": r"Figure~\ref{fig:tree-view}A, Sec.~\ref{sec:projects}",
+    "app:main-full": r"full text of Secs.~\ref{sec:reliability} and~\ref{sec:switches}",
+    "app:downstream": r"retrieval and proof search, Sec.~\ref{sec:premises}",
 }
 
 # DRAFT r18: shorter contents-page titles for the two sections whose full titles overran the line.

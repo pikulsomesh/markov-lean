@@ -826,6 +826,29 @@ def run_projects(paths: dict, B: int, seed: int, log=print) -> dict:
             "pooled": pd.DataFrame(pool_rows), "judges": pd.DataFrame(judge_rows_)}
 
 
+def mathlib_judges(paths: dict | None = None, B: int = 1000, seed: int = 0) -> pd.DataFrame:
+    """Share of Mathlib proofs (8 or more tactics, nested blocks counted once) that change area, under the consensus
+    and each Claude judge alone, with the rules and bootstrap of ``run_projects`` (which keeps Mathlib's consensus
+    row only, because its rho_wp per judge is slow).  The consensus row reproduces ``projects.csv``."""
+    from . import projects_compare as PC
+
+    paths = paths or default_paths()
+    d = PC.load_project("mathlib", Path("."), {"labels": paths["pilot_labels"], "steps": paths["pilot_steps"],
+                                               "premises": None})
+    st = PC.prepare(d["steps"], d["labels"], denest=True)
+    rows = []
+    for col in ("consensus", "haiku", "sonnet"):
+        ps = PC.ProofStats(st, col)
+        ps = ps.subset(ps.n_tactics >= PC.MIN_TACTICS)
+        a = {"ids": ps.ids, "L": ps.L, "sw": ps.switches.astype(float), "e": ps.e,
+             "off": np.array([len(q) - max(Counter(q).values()) for q in ps.seqs], float), "r": ps.r, "has": ps.has}
+        s_ = seq_summary(a, B, seed)
+        rows.append({"project": "mathlib", "name": "Mathlib", "authorship": PC.AUTHORSHIP["mathlib"], "labels": col,
+                     "proofs": s_.get("proofs"), "prevalence": s_.get("prevalence"),
+                     "prevalence_ci": s_.get("prevalence_ci")})
+    return pd.DataFrame(rows)
+
+
 # =========================================================================== part 5: classifier
 
 
@@ -1581,7 +1604,13 @@ def main(argv: list[str] | None = None) -> int:
                     help="one more label set: KEY=PATH::JUDGE_ID::DISPLAY::CONTEXT[::UNIVERSE]")
     ap.add_argument("--n-jobs", type=int, default=4)
     ap.add_argument("--redraw", action="store_true", help="only draw the figure again from the CSVs in --out")
+    ap.add_argument("--mathlib-judges", action="store_true",
+                    help="only write mathlib_judges.csv (Mathlib prevalence under the consensus and each Claude judge)")
     a = ap.parse_args(argv)
+    if a.mathlib_judges:
+        Path(a.out).mkdir(parents=True, exist_ok=True)
+        mathlib_judges(B=a.n_boot, seed=a.seed).to_csv(Path(a.out) / "mathlib_judges.csv", index=False)
+        return 0
     if a.redraw:
         redraw(a.out)
         return 0

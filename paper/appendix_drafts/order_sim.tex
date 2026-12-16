@@ -55,10 +55,10 @@ full-state labeller, 6\% [2, 13] for the soft full-state labeller and 0\% [0, 4]
 Appendix~\ref{app:confound-calibration} gave 74\% [64, 82], 14\% [8, 22] and 0\% [0, 4] in a separate run of 100 replicates
 (also seed 0, but its own simulation code, so different random draws); the two runs thus span 66\% to 74\%, 6\% to 14\%
 and 0\%, and their intervals overlap. The test is therefore liberal when labels are a near-deterministic function of the full goal. A
-goal-only null test compares the judges' $\rho_{\mathrm{wp}}$ with the distribution of $\rho_{\mathrm{wp}}$ over null
-replicates of a goal-only labeller, with p-value $(1 + \#\{\text{null} \le \text{observed}\})/(R+1)$ for $R=100$
-replicates. Against each of the three labellers with independent errors at 0.02, no null replicate reaches the
-judges' 0.897 ($p = 0.0099$, the smallest value 100 replicates can give); the null means are 0.973, 0.994 and 1.003,
+% DRAFT: the null comparison reported as where the judges' value falls among the replicates, with no p-value.
+goal-only null comparison places the judges' $\rho_{\mathrm{wp}}$ within the distribution of $\rho_{\mathrm{wp}}$ over
+$R=100$ null replicates of a goal-only labeller. Against each of the three labellers with independent errors at 0.02,
+no null replicate reaches the judges' 0.897; the null means are 0.973, 0.994 and 1.003,
 % DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
 and the judges' value lies 8.9, 11.9 and 36.2 null standard deviations below them. The null-adjusted effect, the
 judges' $\rho_{\mathrm{wp}}$ over the null mean, is 0.922 [0.894, 0.950], 0.902 [0.876, 0.929] and 0.894 [0.870,
@@ -66,7 +66,7 @@ judges' $\rho_{\mathrm{wp}}$ over the null mean, is 0.922 [0.894, 0.950], 0.902 
 cosine cells. Against nulls with persistent errors the test goes the other way: with error runs at the gold rate (all three
 labellers), or at the rate that matches the judges' far switching (full-state labeller), the null
 % DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
-$\rho_{\mathrm{wp}}$ lies below the judges' value (goal-only null test $p=1$), and the permutation test rejects in all 100
+$\rho_{\mathrm{wp}}$ lies below the judges' value in every replicate, and the permutation test rejects in all 100
 replicates. The soft full-state labeller already switches at far lags as often as the judges, so it leaves no room
 for added errors.
 

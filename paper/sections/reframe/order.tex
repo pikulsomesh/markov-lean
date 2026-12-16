@@ -1,0 +1,73 @@
+% DRAFT r28: Section 6 built around Figure 3 (src/markov_lean/progression_figure.py) and Table contexts (written by
+% the same module from results/reframe/annotation_matrix/pairs.csv and results/reframe/tree_edges_contexts_de). The
+% checks, the tree's robustness, the order of writing and the dynamics beyond adjacent steps are left to the
+% appendices named in the text (the full r26 text is Appendix main-full). Other sources: results/error_persistence;
+% the calibration results of the third robustness round; results/robustness/goal_tree; results/reframe/tree_edges.
+\section{What the labeller reads sets the order}
+\label{sec:switches}
+
+% DRAFT
+\paragraph{A shuffle overstates order.} The consensus labels switch at 0.71 of the rate of a shuffle of each proof's
+areas, but a classifier that reads one goal gives almost the same raw ratio, so this ratio mostly measures that
+consecutive goals look alike (Figure~\ref{fig:progression}A). At matched goal similarity the ratio is
+\resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi], and \resCoherenceCal{} classifier-adjusted. When synthetic
+labels with a known order are laid on the real proofs and cells, $\rho_{\mathrm{wp}}$ recovers that order to within
+0.01 to 0.04, and goal-only labellers with no order and independent errors give 0.973 to 1.003, so the matching does
+not force a value of 1 (Appendix~\ref{app:confound-calibration}).
+
+% DRAFT
+\paragraph{Errors without order.} Labels with no order and errors at the rates measured on our data give a
+$\rho_{\mathrm{wp}}$ of 0.923 to 0.946, below 1 but above the observed \resCoherenceWP. Most of that drop below 1 comes
+from off-by-one shifts, whose 4.6\% rate is inferred from the timing of switches, not observed; without them the
+measured errors give 0.963 to 0.989. So the consensus labels are more ordered than errors at measured rates make them
+unless the inferred shifts are real, and over all error settings the range, 0.745 to 1.011, is too wide to tell
+(Appendices~\ref{app:error_persistence} and~\ref{app:label-alignment}). Keeping the steps where the two judges
+disagree, with a two-judge model, gives 0.855 [0.842, 0.870] (Appendix~\ref{app:two-judge-model}).
+
+
+% DRAFT
+\paragraph{The reading context.} The largest factor is what the labeller reads (Table~\ref{tab:contexts};
+Figure~\ref{fig:progression}B). On the same 2{,}114 proofs, Haiku's $\rho_{\mathrm{wp}}$ is 0.855 in the \cWhole{}
+context and 0.989 and 1.019 in \cStmt{} and \cGoal; the paired ratios are 0.864 [0.825, 0.908] and 0.838 [0.798,
+0.882]. Two neighbouring goals restore about half of the whole-proof runs, and cited lemma names none. A neighbouring
+goal can show a goal's area or invite the judge to repeat it, and a whole-proof request also returns every label in
+one answer; these data do not separate the two. Sonnet and the StepFun judge show the same direction, Sonnet with a
+smaller gap whose \cStmt{} interval includes 1. Noise added to whole-proof labels until they switch as often as
+one-goal labels explains almost none of Haiku's gap but 45\% to 72\% of the StepFun judge's, and reweighting
+Haiku's 2{,}000 proofs to all of Mathlib keeps the direction at an effective sample size of 78
+(Appendices~\ref{app:noise_lag}, \ref{app:propensity} and~\ref{app:population-checks}). Shown the steps in random
+order, Haiku's $\rho_{\mathrm{wp}}$ rises by 0.090 [0.011, 0.175], and dropping the prompt's bookkeeping instruction
+leaves it unchanged (Appendices~\ref{app:reading-order} and~\ref{app:claude-one-goal}).
+
+% DRAFT r28: the two readings of the context effect, in words.
+\paragraph{Two readings.} The contrast has two readings, and both may hold. On the first, the context tells the judge
+something true: a goal that introduces a variable or splits a conjunction has no area of its own, and the goals
+around it show which argument it serves, so whole-proof labels are more accurate and the runs are real. On the
+second, the judge keeps an area it has just named because it writes all labels in one answer, so the runs belong to
+the labeller. Scrambling the order weakens the runs under either reading, so the random-order result does not
+separate them. In \cNbr{} the judge returns one label per request, so repetition within one answer cannot make its
+runs, and that context restores about half of the gap; a judge may still carry a neighbour's area over to the goal it
+labels. Separating the two fully needs step labels whose accuracy is known.
+
+% DRAFT
+\paragraph{Runs lie along the goal tree.}
+\label{sec:tree}
+Tree edges switch area at half the rate of trace neighbours that are not tree edges (0.087 against 0.171 per pair).
+Against pairs 3 to 10 tree edges apart in the same proof and similarity cell, the consensus tree-edge ratio is 0.680
+[0.652, 0.709], and 0.745 classifier-adjusted, while siblings sit at the classifier's own level (1.003) and trace
+neighbours that are not tree edges near 1 (Figure~\ref{fig:progression}C). The ratio also sits below a permutation
+of labels within tree depth and similarity bin, and below what errors at measured rates give with no order; it does
+not depend on steps that link to no parent or on the order in which the trace writes the tree down
+(Appendices~\ref{app:goal_tree} and~\ref{app:tree-no-order}). The runs need the whole proof: Haiku's own tree edges
+give 0.728 [0.660, 0.803] in the \cWhole{} context and between 0.928 and 0.973, with intervals that include 1, in the
+four one-goal contexts (Table~\ref{tab:contexts}).
+
+% DRAFT
+\paragraph{Beyond adjacent steps.}
+\label{sec:home}
+Proofs keep their mix of areas, not its order: six labelled steps on, a shuffle of each proof's own areas comes within
+0.022 of the observed share of steps in the earlier step's area, and a model that gives each proof a home area with
+excursions predicts held-out next areas no better than chains that learn each proof's own areas
+(Appendices~\ref{app:home-model} and~\ref{app:home-nulls}). In these labels, areas change where a step closes a side
+goal or applies a lemma (\texttt{exact}, \texttt{linarith}, \texttt{convert}), not during setup (\texttt{intro},
+\texttt{constructor}) (Appendix~\ref{app:dynamics}).

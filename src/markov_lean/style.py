@@ -41,6 +41,23 @@ HERO, CONTRAST, CONTEXT = COLORS["red"], COLORS["blue"], COLORS["gray"]
 # a role keeps its colour and marker in every figure
 ROLE = {"result": (COLORS["red"], "o"), "baseline": (COLORS["blue"], "s"), "control": (COLORS["gray_dark"], "D"),
         "secondary": (COLORS["red_light"], "^"), "context": (COLORS["gray"], "v")}
+# The five reading contexts (what an LLM labeller reads per request).  The data keep the letters A to E as keys;
+# every figure and table prints the name, never the letter, so a context is never confused with a panel letter.
+# Each context keeps one marker in every figure: (name, marker, colour, filled).
+READING_CONTEXTS = {
+    "A": ("whole proof", "o", COLORS["red"], True),
+    "B": ("goal + statement", "s", COLORS["blue"], True),
+    "C": ("goal only", "^", COLORS["gray_dark"], False),
+    "D": ("goal + neighbours", "D", COLORS["red_light"], True),
+    "E": ("goal + lemmas", "s", COLORS["blue"], False),
+}
+
+
+def context_name(key: str) -> str:
+    """The printed name of a reading context from its data key (``A`` to ``E``)."""
+    return READING_CONTEXTS[key][0]
+
+
 SANS_SERIF = ["Helvetica Neue", "Helvetica", "Arial", "Liberation Sans", "DejaVu Sans"]
 COLUMN_WIDTH = 3.25
 TEXT_WIDTH = 6.75

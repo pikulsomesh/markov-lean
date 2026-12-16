@@ -688,10 +688,9 @@ def draw(summary: dict):
         ax = axes[2]
         y = np.arange(len(fr)).astype(float)
         for yy, r in zip(y, fr):
-            sig = r["holm"] < 0.05
-            c = style.HERO if sig else style.COLORS["gray"]
+            c = style.HERO
             ax.errorbar(r["ratio"], yy, xerr=[[r["ratio"] - r["ratio_ci95"][0]], [r["ratio_ci95"][1] - r["ratio"]]],
-                        fmt="o", ms=3.2, color=c, mfc=c if sig else "white", capsize=0, elinewidth=1.0, mew=0.8)
+                        fmt="o", ms=3.2, color=c, capsize=0, elinewidth=1.0, mew=0.8)
         ax.axvline(1.0, **style.REFERENCE_LINE)
         ax.set_yticks(y, [f"{r['folder']} ({r['n_proofs']})" for r in fr])
         ax.tick_params(axis="y", length=0)
@@ -699,10 +698,7 @@ def draw(summary: dict):
         ax.set_xlabel("Switch rate / shuffle", loc="right")
         # one legend for B and C, under the panels
         hs = axes[1].get_legend_handles_labels()[0]
-        hs.append(plt.Line2D([], [], ls="", marker="o", ms=3.2, color=style.HERO, label="folder: Holm $p$ < 0.05"))
-        if any(r["holm"] >= 0.05 for r in fr):
-            hs.append(plt.Line2D([], [], ls="", marker="o", ms=3.2, color=style.COLORS["gray"], mfc="white",
-                                 label="folder: not significant"))
+        hs.append(plt.Line2D([], [], ls="", marker="o", ms=3.2, color=style.HERO, label="folder ratio, 95% interval"))
         fig.legend(handles=hs, loc="outside lower right", ncols=2, frameon=False, handlelength=2.0,
                    columnspacing=1.2)
         panel_letters(fig, axes)

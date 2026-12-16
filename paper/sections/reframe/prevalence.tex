@@ -1,0 +1,113 @@
+% DRAFT r28: Section 5 built around Figure 2 (src/markov_lean/tree_view_figure.py), with the per-repository and
+% per-judge numbers left to the figure and to Appendices projects-like, case-pairs and walkthroughs. Numbers:
+% consensus prevalence (macros; results/robustness/judge_free_agree; Table prevalence); Haiku contexts
+% (results/reframe/annotation_matrix/pairs.csv); projects (results/reframe/annotation_matrix/projects.csv and
+% projects_pooled.csv); sorry scan, results/reframe/sorry_scan/REPORT.md.
+\section{How many proofs change area?}
+\label{sec:projects}
+
+% DRAFT
+\subsection{Mathlib}
+\label{sec:prev-mathlib}
+Under the consensus, \resSwitchJudgeHas\% [\resSwitchJudgeHasLo, \resSwitchJudgeHasHi] of the
+\resSwitchJudgeProofs{} Mathlib proofs with two or more labelled steps change area at least once. The share depends
+on the labelling rule: from 2.0\% when a labeller that uses no LLM, and gives a goal the area of the Mathlib
+definitions it mentions, must see the switch with the same codes, to 60.3\% for Haiku alone
+(Appendices~\ref{app:goal-constants} and~\ref{app:area-chord}). It also depends on the reading context, in a
+direction that differs between judges (Figure~\ref{fig:tree-view}C). Haiku's and Sonnet's labels switch in 13 to 19
+points fewer proofs when they read one goal than when they read the \cWhole, the StepFun judge's in 17 to 21 points
+more. Haiku's \cNbr{} labels switch as often as its \cWhole{} labels, and its \cLem{} labels as rarely as its
+one-goal labels. Prevalence is a property of the labels as
+much as of the proofs.
+
+% DRAFT r28: why the rules disagree, in words.
+\paragraph{Why the rules disagree.} Each rule decides differently what counts as a change. The consensus drops every
+step on which the two Claude judges differ, so it keeps the steps whose area is clearest and loses many of those at
+the boundary between two areas. A judge alone keeps every step, including those it labels with little to go on. The
+labeller that uses no LLM names an area only when a goal mentions a definition filed in it, so it sees a switch only
+where the notation itself changes. None of these is the true count; they bracket it under different notions of
+what a change of area is.
+
+% DRAFT
+\paragraph{One proof as a tree.} Figure~\ref{fig:tree-view}A shows how a switch sits in the tree. The sphere-packing
+lemma \texttt{volume\_ball\_ratio\_tendsto\_nhds\_one''} rewrites a limit and applies a companion lemma with
+\texttt{convert}, which leaves two side goals. The consensus labels the three goals before the split measure and
+integration (28) and all eight goals after it real functions (26): the proof switches once in the trace but on two
+tree edges, both out of the step that split the goal, as the statement about volumes becomes bounds on real numbers.
+Appendix~\ref{app:walkthroughs} walks through one switching proof of each repository step by step.
+
+% DRAFT r27: Figure 3 is set here in the source so that it lands near Section 6.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_progression.pdf}
+  % DRAFT r28: two rows of two panels; contexts named with the markers of Figures 1 and 2; panel A's no-order
+  % ranges drawn as bars under the rho_wp row; panel D's dotted line named; the sure-pair subset drawn open.
+  \caption{Reading the whole proof puts adjacent steps in one area and reading one goal does not; the runs lie on
+  goal-tree edges. Switch ratio: switch rate of adjacent steps over that of equally similar steps further apart in
+  the same proof; 1 (dashed) is no order, below 1 means runs. (A) Mathlib consensus labels against each proof's
+  shuffle, as $\rho_{\mathrm{wp}}$, and divided by a goal-only classifier's $\rho_{\mathrm{wp}}$; bars under the
+  $\rho_{\mathrm{wp}}$ row: no-order range with errors at measured rates (dark, 0.923 to 0.946) and over all error
+  settings (light, 0.745 to 1.011). (B) $\rho_{\mathrm{wp}}$ of one judge reading the \cWhole{} (circles) and another
+  context, on the proofs both label sets share (counts as in Figure~\ref{fig:tree-view}C and
+  Table~\ref{tab:contexts}). (C) Classifier-adjusted ratio by goal-tree relation for the consensus labels, and on
+  Haiku's tree edges in each context on 2{,}000 proofs. (D) Mathlib adjacent switch rate of the consensus labels
+  (dotted line), and corrected with the expert's blind labels of the goal alone: all 100 sampled pairs, and the 61
+  pairs with no step the expert marked unsure, a subset the expert chose (open). Lines: 95\% bootstrap intervals over
+  proofs; exact 95\% intervals in D.}
+  \label{fig:progression}
+\end{figure*}
+
+% DRAFT r28: the one main-text table, generated with Figure 3; placed here so that it floats near Section switches.
+\begin{table*}[t]
+  \centering
+  \caption{The reading context sets the order: each judge's $\rho_{\mathrm{wp}}$ (1 is no order, below 1 means runs)
+  is lowest when it reads the \cWhole{} and near 1 when it reads one goal. Each row is one sample of Mathlib proofs,
+  and every value is on the proofs that the row's label sets share; -- marks a context that judge did not read on
+  that sample. $^{\ast}$Classifier-adjusted ratio on goal-tree edges (tree). 95\% bootstrap intervals over proofs; the paired
+  ratios of \cWhole{} over \cGoal{} are 0.838 [0.798, 0.882] for Haiku, 0.876 [0.791, 0.970] for Sonnet and
+  0.853 [0.792, 0.919] for the StepFun judge (Appendix~\ref{app:claude-one-goal}).}
+  \label{tab:contexts}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lrlllll@{}}
+    \toprule
+    Judge & Proofs & \cWhole & \cStmt & \cGoal & \cNbr & \cLem \\
+    \midrule
+    \input{figures/tab_contexts.tex}
+  \end{tabular}
+\end{table*}
+
+\subsection{Research repositories}
+\label{sec:cases}
+
+% DRAFT
+\paragraph{Which repositories.} We trace six research corpora as we trace Mathlib and label them with the same judges
+reading whole proofs. Four are written by people: PNT+, Carleson's theorem, sphere packing and PFR. Two are the
+Navier--Stokes and Euler parts of one revision of one repository that, by its own description, an AI system wrote
+mostly, on finite-time blowup. A seventh, on the Riemann hypothesis and its generalization to Dirichlet
+$L$-functions, has labels from the StepFun judge only. Each is used at one revision, built with Lean v4.34 to v4.37,
+while Mathlib comes from LeanDojo's older commit (Table~\ref{tab:case-pairs}). For the Navier--Stokes, Euler and
+Riemann hypothesis repositories we checked only that no traced tactic contains \texttt{sorry}, Lean's placeholder for
+a missing proof. We did not run \texttt{\#print axioms}, which lists the axioms a theorem rests on, or read their
+sources or main theorems, so we treat them as corpora of proof steps and make no claim about any open problem.
+
+% DRAFT
+\paragraph{More of their proofs change area, with Mathlib's order.} Under the consensus, 67\% to 80\% of the proofs of
+8 or more tactics in the human-written repositories change area, against 48\% and 55\% in the Navier--Stokes and
+Euler parts and 36.3\% of Mathlib's proofs under the same rule (Figure~\ref{fig:tree-view}B). This Mathlib share
+differs from the 35.9\% above only because nested tactic blocks are counted once here, which leaves 7{,}578 proofs
+with 8 or more tactics. The gap to Mathlib holds within bins of tactic count, and with either Claude judge alone 74\%
+to 93\% of each repository's proofs switch (Appendix~\ref{app:projects-like}). Within proofs the repositories are no
+more ordered than Mathlib: pooled over the six, $\rho_{\mathrm{wp}}$ is 0.869 [0.846, 0.890], against
+\resCoherenceWP{} for Mathlib.
+
+% DRAFT
+\paragraph{Where and how they switch.} The most frequent pairs of areas at a switch follow each subject
+(Table~\ref{tab:case-pairs}): real and complex functions in PNT+, real functions with measure and integration in
+Carleson's theorem, measure with probability in PFR, and real functions with partial differential equations in the
+Navier--Stokes part. Read step by step, many switches are short excursions, for instance to real functions or to
+order where \texttt{linarith} closes a side inequality, and follow the goal's notation more than a change of method
+(Appendix~\ref{app:walkthroughs}). Such excursions are part of how these proofs are written: an inequality closed by
+linear arithmetic can sit inside an argument about integrals or primes. The Riemann hypothesis repository's switches pair number theory mostly with linear
+and commutative algebra (Appendix~\ref{app:wt:rh}). A switch in these labels is therefore not always a move between
+fields of mathematics.

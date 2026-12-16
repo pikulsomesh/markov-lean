@@ -1,74 +1,57 @@
-% DRAFT (Dec 15 reframe): new Section 3 for the author's wording. Numbers: results/reframe/annotation_matrix
-% (REPORT.md parts 1-3, 5), results/gold_by_source, results/review3 (expert), data/repro/claude_one_goal.
-\section{How reliable are step labels? (RQ1)}
+% DRAFT r28: Section 4 as three short paragraphs; the table of reliability checks moved to Appendix main-full
+% (Table reliability), with the expert pass marked on each row. Numbers: results/reframe/annotation_matrix (REPORT.md
+% parts 1-3, 5), results/gold_by_source, results/calibration/expert (first pass), results/reframe/blind_check
+% (second, blind pass), data/repro/claude_one_goal.
+\section{How reliable are the step labels?}
 \label{sec:reliability}
-% DRAFT (Dec 15 reframe): summary table of the reliability checks (results/reframe/annotation_matrix REPORT parts
-% 1b, 3, 5; results/gold_by_source; expert: results/calibration/expert).
-\begin{table}[t]
+% DRAFT r27: Figure 2 is set here in the source so that it lands on page 4, beside Section 5.
+\begin{figure*}[t]
   \centering
-  % DRAFT r24: caption gives gold accuracy before the 13-label correction and the vote's 158 problems.
-  % DRAFT mixed: the 13 problems described as leaving the strict set, as App. gold-by-source says.
-  \caption{Reliability checks on the area labels. Accuracy against gold areas is a check on statements; the other
-  rows are on proof steps. 95\% bootstrap intervals (exact for the expert's rows). Gold accuracy is on 533 problems, after
-  13 that both judges got wrong moved to a label naming a group of classes (88.8\% and 87.5\% on all 546). Vote: the 158 problems all seven judges labelled. Repeat:
-  statement shown; hidden.}
-  \label{tab:reliability}
-  \small
-  \setlength{\tabcolsep}{3pt}
-  \begin{tabular}{@{}lll@{}}
-    \toprule
-    Check & Value [95\%] & On \\
-    \midrule
-    Haiku, gold accuracy & \resGoldAccHaiku\% [\resGoldAccHaikuLo, \resGoldAccHaikuHi] & \resGoldStrict{} statements \\
-    Sonnet, gold accuracy & \resGoldAccSonnet\% [\resGoldAccSonnetLo, \resGoldAccSonnetHi] & same \\
-% DRAFT feedback: PutnamBench and most-common-area rows left to the text for space.
-    Seven judges, vote & 89.6\% [84.5, 94.0] & 158 problems \\
-% DRAFT r24: "family" worded as developer, as in the text.
-    \quad one developer out & 88.3\% to 90.2\% & same \\
-    \quad errors shared (Fleiss $\kappa$) & 0.65 [0.51, 0.76] & same \\
-    Consensus vs expert ($\kappa$) & \resExpKappa{} (77\% agree) & 301 steps \\
-    \quad expert splits a switch & 6 of 23 [10, 48]\% & 23 switches \\
-% DRAFT blind: goal-only expert pass (results/reframe/blind_check/REPORT.md); exact interval.
-    Expert, goal alone: rate & 5.1\% [1.1, 13.1] & judges: 10.9\% \\
-% DRAFT r23: rows shortened so the table fits its column (it was 39pt too wide).
-    Haiku one goal, repeat ($\kappa$) & 0.947; 0.952 & 2{,}114 proofs \\
-    Haiku whole, rerun ($\kappa$) & 0.807 & 300 proofs \\
-    Goal classifier, file held out & 74.3\% [73.5, 75.1] & all steps \\
-    \quad folder held out & 57.8\% [56.7, 58.9] & all steps \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+  \includegraphics[width=\textwidth]{figures/fig_tree_view.pdf}
+  % DRAFT r28: panel A's proof is picked by the fixed rule in tree_view_figure.pick_proof; B from projects.csv and
+  % mathlib_judges.csv; C from pairs.csv (paired differences on the proofs both label sets share). Contexts named.
+  \caption{Areas change along the goal tree, research repositories change area in more proofs than Mathlib, and how
+  many proofs change depends on what the labeller reads. (A) One sphere-packing proof as its goal tree, each goal
+  coloured by its consensus area (code in the node) beside its tactic; the step \texttt{convert} produces two goals,
+  and both move from measure and integration (28) to real functions (26). The proof is picked by a fixed rule
+  (Appendix~\ref{app:tree-view-proof}). (B) Share of proofs of 8 or more tactics that change area at least once,
+  under the consensus and each Claude judge alone; a judge alone keeps more proofs with two labelled steps than the
+  consensus (8{,}191 Mathlib proofs against 7{,}578). Navier--Stokes and Euler are two parts of one AI-written
+  repository. (C) Change in that share on the same Mathlib proofs when a judge reads another context instead of the
+  \cWhole, markers as in Figure~\ref{fig:overview}C: Haiku on 2{,}114 proofs (2{,}000 for \cNbr{} and \cLem), Sonnet
+  on 445, the StepFun judge on 982 (\cGoal) and 269 (\cStmt). Lines: 95\% bootstrap intervals over proofs (paired in
+  C).}
+  \label{fig:tree-view}
+\end{figure*}
 
-% DRAFT r24: paragraph shortened for space (values left to Table 1); accuracy before the 13-label correction and on
-% the name-free PutnamBench subset added (App. gold-by-source); judges counted by developer; 158 against 171 explained.
-% DRAFT mixed: the 13 relabelled problems described as leaving the strict set (App. gold-by-source).
-% DRAFT feedback: shortened for space (values in Table 1); "family label" replaced by what it is, a label naming a
-% group of classes (Table data); the Mistral note left to Appendix third-judge.
-\paragraph{Accuracy against fixed answers.} On the strict gold set, statements whose area is fixed by their source,
-Haiku and Sonnet reach \resGoldAccHaiku\% and \resGoldAccSonnet\% exact accuracy (\resGoldMajority\% for always
-naming the most common area); 88.8\% and 87.5\% on all 546 problems, 13 of which, mislabelled at the source and
-wrong for both judges, moved to a label naming a group of classes; and 90\% and 87\% on the 128 PutnamBench
-statements, whose names carry no area (Appendix~\ref{app:gold-by-source}). Seven judges from six developers, voting,
-reach 89.6\% on the 158 problems all of them labelled; their errors fall on the same problems, so more judges buy
-little accuracy (Table~\ref{tab:reliability}; Appendix~\ref{app:third-judge}).
+% DRAFT
+\paragraph{Statements.} On the 546 gold statements, Haiku and Sonnet name the gold area for 88.8\% and 87.5\%, against
+\resGoldMajority\% for always naming the most common area (Appendix~\ref{app:gold-by-source}). Seven judges from six
+developers make their errors on the same problems, so a vote of all seven gains little; Table~\ref{tab:reliability}
+in Appendix~\ref{app:main-full} gives every check. Gold statements are not steps, so these rates do not carry over to
+steps without more evidence.
 
-% DRAFT blind: two expert passes, statement shown and goal alone (App. expert; results/calibration/expert,
-% results/robustness/ppi_exact, results/reframe/blind_check). Labelling time left out.
-% DRAFT mixed: the first pass's far pairs named, so the step count adds up (App. expert); the goal-only rate read
-% against its interval, which includes the judges' rate, and the unsure-free subset said to be the expert's choice.
-% DRAFT feedback: single-annotator limitation stated (one author, both passes, aims known, no second rater).
-\paragraph{Agreement with an expert.} One author, acting as the expert and knowing the study's aims, labelled steps
-from consensus-labelled pairs in two passes, judge switches over-sampled, with no judge label shown; no second person
-rated them. Given goal, tactic and statement
-(301 steps from adjacent and far pairs), the expert mostly labelled the theorem's area and split 6 of 23 judge switches. Given the goal alone (200
-steps from 50 switches and 50 stays), the expert agrees with the consensus on 80\% [71, 87] of steps at stays and
-37\% [28, 47] at switch ends; the population-weighted adjacent switch rate is 0.051, exact 95\% interval [0.011,
-0.131], which includes the judges' 0.109 (0.004 [0.000, 0.090] on the 61 pairs with no step marked unsure, a subset
-the expert chose; Appendix~\ref{app:expert-blind}).
+% DRAFT
+\paragraph{Steps.} One author, acting as the expert and knowing the study's aims, labelled steps with no judge label
+shown, in two passes and with no second rater. In the first pass the expert saw goal, tactic and statement and mostly
+labelled the theorem's area; its corrected adjacent switch rate is 0.046, exact interval [0.011, 0.122]
+(Appendix~\ref{app:expert}). The second, blind pass showed the goal alone, as the one-goal contexts do. There the
+expert agrees with the consensus on 80\% of steps where the judges stay in one area and on 37\% of steps at a judge
+switch, and the corrected adjacent switch rate is 0.051, exact interval [0.011, 0.131], against the judges' 0.109
+(Figure~\ref{fig:progression}D; Appendix~\ref{app:expert-blind}). Both intervals include the judges' rate, and both
+rest on one rater.
 
-% DRAFT r24: stability and goal-text paragraphs merged and shortened for space (values in Table 1).
-% DRAFT feedback: first sentence shortened for space.
-\paragraph{Stability and goal text.} Haiku repeats its one-goal labels on 95.5\% and 95.9\% of steps, and two
-whole-proof runs agree on 85.1\%; this bounds noise between runs only. A classifier that sees only a step's goal matches the consensus on 74.3\%
-of steps with Mathlib files held out and 57.8\% with folders held out (Appendix~\ref{app:context-free}): most of an
-area label is in the goal itself.
+% DRAFT
+\paragraph{Stability and goal text.} Haiku repeats its \cStmt{} labels on 95.5\% of steps, and two whole-proof runs
+agree on 85.1\%; this bounds noise between runs only. A classifier that sees only a step's goal matches the consensus
+on 74.3\% of steps with Mathlib files held out (Appendix~\ref{app:context-free}): most of an area label is in the goal
+itself, which is why a judge that reads one goal can still produce runs where consecutive goals look alike.
+
+% DRAFT r28: what the checks allow, and how the later sections use them.
+\paragraph{What these checks allow.} The judges name the area of a theorem statement well, repeat themselves, and
+agree with each other on most steps; whether a single switch between two steps is right is uncertain, and one rater
+cannot settle it. We therefore read the share of proofs that change area as a property of each labelling rule
+(Section~\ref{sec:projects}), and study order with paired contrasts that hold the judge, the prompt and the proofs
+fixed and change only what the judge reads (Section~\ref{sec:switches}). A difference between two contexts on the
+same proofs cannot come from the proofs, though it can come from how the judge errs in each context, which the
+no-order range addresses.

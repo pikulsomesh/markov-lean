@@ -22,7 +22,7 @@ Figures (``python -m markov_lean.paper_figures all --out paper/figures``):
   ``REPORT.md``.
 * ``fig_area_matrix`` (appendix).  The full area-to-area move counts behind Figure 1C and D, every area with at
   least ``min_steps`` labelled steps, log colour scale.
-* ``fig_coherence_folders`` (appendix).  The matched ratio per Mathlib folder, Holm-corrected.
+* ``fig_coherence_folders`` (appendix).  The matched ratio per Mathlib folder with 95% bootstrap intervals.
 
 Inputs are files, never typed numbers: the pilot's judge labels (``judge_labels.parquet``, consensus of the two
 Claude judges), the pilot's steps (``sample_steps.parquet``, for tactic names), the confound run's
@@ -701,7 +701,6 @@ def fig_coherence(S: dict, raw: tuple[float, float, float] | None = None):
 def fig_coherence_folders(S: dict):
     """Appendix: the matched ratio (cosine cells) per Mathlib folder, largest effect first."""
     import matplotlib.pyplot as plt
-    from matplotlib.lines import Line2D
 
     head = _coh_value(S, "matched:consensus")
     fol = sorted(S.get("folders", []), key=lambda r: r["ratio_wp"])
@@ -709,11 +708,10 @@ def fig_coherence_folders(S: dict):
     fig, ax = plt.subplots(figsize=(style.TEXT_WIDTH, 0.135 * len(fol) + 0.75), layout="constrained")
     yc = np.arange(len(fol))[::-1]
     for yy, r in zip(yc, fol):
-        sig = (r.get("holm") or 1) < 0.05
-        c = style.HERO if sig else style.COLORS["gray"]
+        c = style.HERO
         ax.errorbar(r["ratio_wp"], yy, xerr=[[r["ratio_wp"] - r["ratio_wp_ci"][0]],
                                              [r["ratio_wp_ci"][1] - r["ratio_wp"]]],
-                    fmt="o", ms=4, color=c, mfc=c if sig else "white", capsize=1.5, elinewidth=0.9, mew=0.9)
+                    fmt="o", ms=4, color=c, capsize=1.5, elinewidth=0.9, mew=0.9)
     ax.set_yticks(yc, [f"{_split_camel(r['folder'])} ({r['n_proofs_matched']:,})" for r in fol])
     ax.axvline(1.0, **style.REFERENCE_LINE)
     if head:
@@ -722,10 +720,6 @@ def fig_coherence_folders(S: dict):
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("Matched ratio, cosine cells")
-    ax.legend([Line2D([], [], marker="o", ls="", color=style.HERO, ms=4),
-               Line2D([], [], marker="o", ls="", color=style.COLORS["gray"], mfc="white", ms=4)],
-              ["Holm p < 0.05", "not significant"], loc="lower left", ncol=2,
-              frameon=False, handletextpad=0.1, borderaxespad=0.2, columnspacing=1.0)
     fig.meta = {"folders": [(r["folder"], r["ratio_wp"], r["ratio_wp_ci"], r.get("holm"), r["n_proofs_matched"])
                             for r in fol], "all_folders_cosine": head}
     return fig
