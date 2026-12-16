@@ -1,0 +1,285 @@
+{
+ "pdf": "paper/figures/fig_reliability_context.pdf",
+ "png": "results/rebuild/fig_reliability_context/fig_reliability_context.png",
+ "font": "LiberationSans-Regular",
+ "A": {
+  "rows": [
+   {
+    "rule": "consensus",
+    "label": "Consensus",
+    "value": 0.35869425523711607,
+    "ci": [
+     0.3477074132496263,
+     0.3698368103216159
+    ],
+    "n": 7781,
+    "source": "results/rebuild/fig_reliability_context/panel_a.json: common_set.consensus.value/ci/n_proofs",
+    "all_proofs": {
+     "value": 0.35869425523711607,
+     "n_proofs": 7781,
+     "ci": [
+      0.3477074132496263,
+      0.3698368103216159
+     ]
+    }
+   },
+   {
+    "rule": "ds",
+    "label": "Latent-class\nmodel",
+    "value": 0.564708906310243,
+    "ci": [
+     0.553554737870562,
+     0.5758176353582526
+    ],
+    "n": 7781,
+    "source": "results/rebuild/fig_reliability_context/panel_a.json: common_set.ds.value/ci/n_proofs; common_set.ds.range_over_refits (ci is ci_fixed_model)",
+    "all_proofs": {
+     "value": 0.5546717321619375,
+     "n_proofs": 8423,
+     "ci": [
+      0.5433930903478571,
+      0.5650065297399975
+     ],
+     "ci_fixed_model": [
+      0.5433930903478571,
+      0.5650065297399975
+     ],
+     "range_over_refits": [
+      0.5393446515493292,
+      0.6063160394158851
+     ],
+     "ci_kind": "ci_fixed_model: 95% percentile bootstrap over proofs, fitted model held fixed; range_over_refits: 2.5% to 97.5% over resamples refitted from the six best optima (two_judge's bracket, a range over fits)"
+    },
+    "range": [
+     0.5493333072310258,
+     0.6133497899575953
+    ]
+   },
+   {
+    "rule": "haiku",
+    "label": "Haiku alone",
+    "value": 0.6118750803238658,
+    "ci": [
+     0.6007474843467502,
+     0.6225912590263983
+    ],
+    "n": 7781,
+    "source": "results/rebuild/fig_reliability_context/panel_a.json: common_set.haiku.value/ci/n_proofs",
+    "all_proofs": {
+     "value": 0.6026356405081325,
+     "n_proofs": 8423,
+     "ci": [
+      0.5919506114211088,
+      0.6133266057224266
+     ]
+    }
+   },
+   {
+    "rule": "sonnet",
+    "label": "Sonnet alone",
+    "value": 0.5536563423724457,
+    "ci": [
+     0.5429487563167268,
+     0.5648267919879152
+    ],
+    "n": 7781,
+    "source": "results/rebuild/fig_reliability_context/panel_a.json: common_set.sonnet.value/ci/n_proofs",
+    "all_proofs": {
+     "value": 0.5433930903478571,
+     "n_proofs": 8423,
+     "ci": [
+      0.5324706161700107,
+      0.554081087498516
+     ]
+    }
+   }
+  ],
+  "proof_set": "Mathlib pilot proofs of 8 or more tactics with two or more consensus-labelled steps (every step that at least one Claude judge labelled, nested tactic blocks kept)",
+  "n": 7781,
+  "other_family": {
+   "share_of_picks_changed": 0.050679815603664635,
+   "disagreement_steps": 34274,
+   "proofs": 8423,
+   "source": "results/robustness/two_judge/summary.json: 1 - model.ds3_same_pick_on_disagreements"
+  },
+  "reconciliation": {
+   "haiku_every_step_all_proofs": {
+    "proofs": 8423,
+    "prevalence": 0.6026356405081325
+   },
+   "haiku_every_step_on_fig2b_proofs": {
+    "proofs": 8191,
+    "prevalence": 0.607251861799536
+   },
+   "haiku_nested_once_on_fig2b_proofs": {
+    "proofs": 8191,
+    "prevalence": 0.6067635209376144
+   },
+   "proofs_dropped_by_counting_nested_once": {
+    "proofs": 232,
+    "prevalence_every_step": 0.4396551724137931
+   },
+   "fig2b_proofs_switch_status_changed": {
+    "gain": 0,
+    "loss": 4
+   },
+   "note": "Both values are Haiku-alone prevalences of the same labels.  60.3% counts every labelled step of the 8,423 pilot proofs of 8+ tactics.  Figure 2B (annotation_matrix.mathlib_judges) first drops nested-parent steps (projects_compare.prepare(denest=True), the rule used for the research repositories), then keeps proofs that still have 8+ tactics: 8,191 proofs."
+  }
+ },
+ "B": [
+  {
+   "key": "A",
+   "label": "whole proof",
+   "value": 0.8545486434948728,
+   "ci": [
+    0.8264673927163719,
+    0.8796799549896043
+   ],
+   "n": 2114,
+   "quantity": "rho_wp",
+   "source": "results/reframe/annotation_matrix/pairs.csv: a=haiku/A,b=haiku/B rho_a, rho_a_ci, rho_proofs"
+  },
+  {
+   "key": "B",
+   "label": "goal + statement",
+   "value": 0.9893185581934588,
+   "ci": [
+    0.950469863771195,
+    1.0272999754742231
+   ],
+   "n": 2114,
+   "quantity": "rho_wp",
+   "source": "results/reframe/annotation_matrix/pairs.csv: a=haiku/A,b=haiku/B rho_b, rho_b_ci, rho_proofs"
+  },
+  {
+   "key": "C",
+   "label": "goal only",
+   "value": 1.0194799498150104,
+   "ci": [
+    0.9778022971309895,
+    1.062610706605783
+   ],
+   "n": 2114,
+   "quantity": "rho_wp",
+   "source": "results/reframe/annotation_matrix/pairs.csv: a=haiku/A,b=haiku/C rho_b, rho_b_ci, rho_proofs"
+  },
+  {
+   "key": "tree",
+   "label": "tree edges, whole proof",
+   "value": 0.7275641949523978,
+   "ci": [
+    0.6601814645766612,
+    0.8034368751224203
+   ],
+   "n": 2000,
+   "edges": 26151,
+   "quantity": "classifier-adjusted tree-edge ratio",
+   "source": "results/reframe/tree_edges_contexts_de/summary.csv: context=haiku_A calibrated, calibrated_ci, tree_edge_pairs; proofs from results/reframe/annotation_matrix/pairs.csv: a=haiku/A,b=haiku/D rho_proofs (the run uses the goal + neighbours proofs)"
+  }
+ ],
+ "C": {
+  "rates": [
+   {
+    "key": "judges",
+    "label": "Judges (consensus)",
+    "value": 0.10891208012585717,
+    "ci": null,
+    "n": 83269,
+    "n_unit": "adjacent moves",
+    "source": "results/reframe/blind_check/summary.json: judge_switch_rate; n from results/robustness/ppi_exact/summary.json: n_moves"
+   },
+   {
+    "key": "expert_first",
+    "label": "Expert, first pass",
+    "short": "Expert,\nfirst pass",
+    "value": 0.04554815314077987,
+    "ci": [
+     0.010746471647366706,
+     0.12173010727283053
+    ],
+    "n": 75,
+    "n_unit": "pairs",
+    "alt_ci": {
+     "stratified_bootstrap": [
+      0.01420592349467702,
+      0.08929138110674953
+     ],
+     "jeffreys": [
+      0.022511180396589465,
+      0.10903037161722955
+     ]
+    },
+    "source": "results/robustness/ppi_exact/summary.json: main.estimate, main.exact, sum(main.n)"
+   },
+   {
+    "key": "expert_blind",
+    "label": "Expert, blind (goal only)",
+    "short": "Expert,\nblind",
+    "value": 0.05089120801258572,
+    "ci": [
+     0.01118213110764827,
+     0.1311053520065863
+    ],
+    "n": 100,
+    "n_unit": "pairs",
+    "alt_ci": {
+     "bootstrap": [
+      0.010891208012585717,
+      0.10653472480755143
+     ],
+     "jeffreys": [
+      0.021454925096629544,
+      0.1253838746341412
+     ]
+    },
+    "source": "results/reframe/blind_check/summary.json: corrected.rate, corrected.exact_ci, sum(corrected.n)"
+   }
+  ],
+  "agreement": [
+   {
+    "key": "stays",
+    "label": "Steps where judges stay",
+    "short": "Judges\nstay",
+    "value": 0.8,
+    "ci": [
+     0.7111708336357507,
+     0.8666330671028517
+    ],
+    "n": 100,
+    "n_unit": "steps",
+    "source": "results/reframe/blind_check/summary.json: agreement.stays.consensus, agreement.stays.n (Wilson interval)"
+   },
+   {
+    "key": "switch_ends",
+    "label": "Steps at a judge switch",
+    "short": "Judge\nswitch",
+    "value": 0.37,
+    "ci": [
+     0.2818236047080924,
+     0.4677947049718467
+    ],
+    "n": 100,
+    "n_unit": "steps",
+    "source": "results/reframe/blind_check/summary.json: agreement.switch_ends.consensus, agreement.switch_ends.n (Wilson interval)"
+   },
+   {
+    "key": "confirm",
+    "label": "Judge switches the expert also switches",
+    "short": "",
+    "value": 0.14,
+    "ci": [
+     0.0695083338917044,
+     0.2618619382368978
+    ],
+    "n": 50,
+    "n_unit": "switches",
+    "source": "results/reframe/blind_check/summary.json: corrected.confirm_A1, corrected.n.A1 (Wilson interval)"
+   }
+  ]
+ },
+ "interval_notes": {
+  "A": "95% percentile bootstrap over proofs (1,000 resamples, seed 0, two_judge's weights); latent-class row: line with the fitted model held fixed, light bar the range over refits from the six best optima (two_judge's bracket, a range over fits, not a confidence interval)",
+  "B": "95% percentile bootstrap over proofs (pairs.csv; tree_edges_contexts, 500 resamples)",
+  "C": "rates: exact 95% intervals (ppi_exact inversion); the appendix's bootstrap alternative is under alt_ci of each rate (the first pass's stratified bootstrap is the one numbers/expert.tex and appendix I use); agreement: Wilson 95%"
+ }
+}
