@@ -39,6 +39,7 @@ SUPPORTS = {
     "app:reading-order": r"copying along the reading order, Sec.~\ref{sec:switches}",
     "app:repo-order-compare": r"repositories against Mathlib, Sec.~\ref{sec:cases}",
     "app:rerun-blocks": r"measured one-step shifts, Sec.~\ref{sec:switches}",
+    "app:shift-joint": r"shift share and the no-order range, Sec.~\ref{sec:switches}",
     "app:tree-null-ratio": r"tree ratio against its permutation, Sec.~\ref{sec:tree}",
     "app:wt:rh": r"Riemann hypothesis walkthrough, Sec.~\ref{sec:cases}",
     "app:repro": r"data, code and the source of every number, Sec.~\ref{sec:data}",
@@ -112,6 +113,7 @@ SUPPORTS = {
 SHORT = {
     "app:claude-one-goal": r"The Claude judges on one goal, with neighbours or lemmas",
     "app:rerun-blocks": r"Two identical Haiku calls: shifted labels and blocks",
+    "app:shift-joint": r"Labels one step off: three estimates together",
     "app:tree-null-ratio": r"The goal-tree ratio against its permutation",
     "app:paired-stats": r"Paired tree contrasts and the shift curve",
     "app:rechecks": r"Four further checks",
