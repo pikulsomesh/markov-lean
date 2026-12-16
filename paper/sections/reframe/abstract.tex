@@ -1,17 +1,17 @@
 % DRAFT r28: abstract kept short for a cold reading. Lean question first, the reader second, the research
 % repositories named with what we did not check, the labelling lesson stated as what the Lean evidence suggests.
 % Sources: Haiku whole proof and goal + statement (results/reframe/annotation_matrix/pairs.csv, 2,114 proofs); runs
-% along the goal tree (Figure 3C, results/reframe/tree_edges_contexts_de); prevalence range 2.0% to 60.3%
+% along the goal tree (Figure 3C, results/reframe/tree_edges_contexts_de); prevalence range 1.8% (confidence-0.8 rule, Table 6) to 60.3%
 % (results/robustness/judge_free_agree; Table prevalence); repositories (results/reframe/annotation_matrix/
 % projects.csv, consensus rows: 67.4% to 80.4% human-written, Mathlib 36.3%). Repository claims are their own.
 % DRAFT
 Labelled step by step with areas of mathematics, does a proof in the Lean proof assistant stay in one area or wander
 between them? No Lean file records a step's area, so a reader must name it. Our readers are large language model
 (LLM) labellers, and we control what they read per request: the whole proof, or one goal (what is left to prove)
-alone or with the theorem's statement, its neighbouring goals or its cited lemmas. On \resNumProofs{} proofs from
-Mathlib, Lean's mathematics library, Claude Haiku 5.5's labels switch less between adjacent steps than between far
+alone or with the theorem's statement, its neighbouring goals or its cited lemmas. On 2{,}114 area-stratified proofs
+from Mathlib, Lean's mathematics library, Claude Haiku 5.5's labels switch less between adjacent steps than between far
 ones when it reads the whole proof (within-proof matched ratio 0.855 [0.826, 0.880], where 1 means no order) but not
-when it reads one goal (0.989 [0.950, 1.027]), and this order follows the proof's goal tree. The share of proofs that change area ranges from 2.0\% to 60.3\% by
+when it reads one goal (0.989 [0.950, 1.027]), and this order follows the proof's goal tree. The share of proofs that change area ranges from 1.8\% to 60.3\% by
 labelling rule. Human-written research repositories on the prime number theorem, Carleson's theorem, sphere packing
 and the polynomial Freiman--Ruzsa conjecture change area in more proofs than Mathlib (67\% to 80\% against 36\%). We
 also label a Riemann hypothesis repository and one repository on Navier--Stokes and Euler blowup; their claims about
