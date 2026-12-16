@@ -1,0 +1,84 @@
+% DRAFT for the authors' wording. Not yet \input by main.tex; the paper loop decides where it goes.
+% DRAFT: every number comes from results/rebuild/retrieval/ (REPORT.md, summary.json, recall.csv, differences.csv,
+% DRAFT: tuning.csv, lambda_sweep.csv), made by
+% DRAFT:   python -m markov_lean.retrieval_recall --cache <retrieval_check cache> --out results/rebuild/retrieval
+% DRAFT: from existing data only (no API call). The cache is the one retrieval_check builds from the LeanDojo
+% DRAFT: tables; the run reproduces the committed results/robustness/retrieval_check/recall.csv to the second decimal.
+% DRAFT: Intervals: 95% percentile intervals from 2,000 bootstrap resamples of proofs; differences are paired.
+% DRAFT: Lines marked (reading) interpret the numbers and are not tested claims.
+\subsection{Does Mathlib's transition matrix help premise retrieval?}
+\label{app:retrieval-recall}
+
+% DRAFT: setting, shared with Appendix app:retrieval.
+We reuse the premise-retrieval setting of Appendix~\ref{app:retrieval}: the candidate pool is the 61{,}540 Mathlib
+theorems of the LeanDojo Benchmark~4 tables (59{,}236 filed in a folder with an area), the query is the step's goal,
+and steps are split into five folds by hashed Mathlib file, fold~0 for tuning and folds 1 to 4 (15{,}322 steps of
+4{,}889 proofs, 20{,}272 cited lemmas) for evaluation. The two base retrievers are BM25 (Okapi best matching 25) and
+BM25 plus $\gamma = 0.3$ times the lemma's log citation count in the training folds (``BM25 + popularity''; $\gamma$
+tuned on fold~0). Recall@$k$ is the share of a step's cited lemmas among the $k$ ranked highest, averaged over steps;
+the mean reciprocal rank (MRR) is the mean over steps of one over the rank of the best-ranked cited lemma. Ties are
+broken at random, in expectation.
+
+% DRAFT: the rerankers.
+An \emph{area} is the two-digit code of the Mathematics Subject Classification (MSC 2020); the step's area is the
+consensus of the two Claude judges and a lemma's area is that of its Mathlib folder. Each reranker adds to the base
+score, with the BM25 part divided by the query's top BM25 score, a term $\lambda \ln w(a, c)$, where $a$ is the step's area and $c$ the
+candidate's. The \emph{transition-aware} reranker takes $w(a, c) = P_{ac}$, the share of Mathlib moves out of $a$ that
+go to $c$ (stays included), estimated on the 7{,}779 consensus-labelled Mathlib proofs of the pilot sample with
+add-one smoothing over the 63 codes; a step in fold $f$ uses only the proofs of the other four folds. The
+\emph{destination-frequency} reranker takes $w(a, c)$ as $c$'s share of all arrivals, the same for every $a$. The
+\emph{random} reranker permutes each row of $P$ (five seeds) and uses the transition-aware reranker's $\lambda$, so
+it has the same strength with the areas scrambled. Candidates with no area get $w = 1/63$. The \emph{current-area
+filter} keeps only candidates whose area is the step's area. $\lambda$ was tuned on fold~0 over
+$\{0, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5\}$ by Recall@10: 0.02 (transition-aware) and 0 (destination frequency)
+with BM25, 0.05 and 0.02 with BM25 + popularity.
+
+\begin{table*}[t]
+\centering
+% DRAFT: rows from results/rebuild/retrieval/recall.csv and differences.csv.
+\caption{Premise recall on 15{,}322 evaluation steps (95\% intervals over proofs). The base rows give recall in
+percent and MRR as a fraction; the other rows give the paired change against the same base retriever, in percentage
+points (MRR in fractions). Switch steps (1{,}172) are those whose next step has another consensus area.}
+\label{tab:retrieval-recall}
+\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Base & Condition & Recall@10 & Recall@100 & MRR\\
+\midrule
+BM25 & base retrieval & 26.9 [25.9, 27.8] & 47.5 [46.3, 48.6] & 0.161 [0.155, 0.168]\\
+ & current-area filter & $-$5.0 [$-$5.6, $-$4.4] & $-$8.6 [$-$9.4, $-$7.7] & $-$0.030 [$-$0.034, $-$0.026]\\
+ & transition-aware & $+$0.1 [$-$0.1, $+$0.2] & $+$0.6 [$+$0.3, $+$0.9] & $+$0.001 [$+$0.001, $+$0.002]\\
+ & \quad switch steps & $+$0.7 [$+$0.0, $+$1.4] & $+$1.3 [$+$0.4, $+$2.2] & $+$0.001 [$-$0.002, $+$0.004]\\
+ & destination frequency & $+$0.0 [$+$0.0, $+$0.0] & $+$0.0 [$+$0.0, $+$0.0] & $+$0.000 [$+$0.000, $+$0.000]\\
+ & random (5 seeds) & $-$0.1 [$-$0.2, $-$0.0] & $-$0.8 [$-$1.0, $-$0.7] & $-$0.001 [$-$0.001, $-$0.000]\\
+\midrule
+BM25 + popularity & base retrieval & 28.6 [27.6, 29.5] & 53.9 [52.7, 55.0] & 0.170 [0.164, 0.176]\\
+ & current-area filter & $-$4.6 [$-$5.3, $-$4.0] & $-$10.0 [$-$10.9, $-$9.0] & $-$0.029 [$-$0.033, $-$0.025]\\
+ & transition-aware & $-$0.0 [$-$0.4, $+$0.3] & $-$1.1 [$-$1.6, $-$0.6] & $-$0.001 [$-$0.002, $+$0.001]\\
+ & \quad switch steps & $+$1.7 [$+$0.6, $+$2.8] & $+$2.3 [$+$0.3, $+$4.4] & $+$0.006 [$+$0.001, $+$0.012]\\
+ & destination frequency & $+$0.0 [$-$0.1, $+$0.2] & $-$0.5 [$-$0.7, $-$0.3] & $+$0.000 [$-$0.000, $+$0.000]\\
+ & random (5 seeds) & $-$2.3 [$-$2.5, $-$2.0] & $-$8.2 [$-$8.7, $-$7.7] & $-$0.010 [$-$0.011, $-$0.009]\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% DRAFT: results in words.
+Filtering to the current area costs 5.0 [4.4, 5.6] points of Recall@10 with BM25 and 4.6 [4.0, 5.3] with BM25 +
+popularity, as in Appendix~\ref{app:retrieval}. A soft reranker by Mathlib's transition matrix changes Recall@10 on
+all steps by $+0.1$ [$-0.1$, $+0.2$] points (BM25) and $-0.0$ [$-0.4$, $+0.3$] (BM25 + popularity), and Recall@100 by
+$+0.6$ [$+0.3$, $+0.9$] and $-1.1$ [$-1.6$, $-0.6$]. Its gains sit on the steps before a switch: $+0.7$ [$+0.0$,
+$+1.4$] and $+1.7$ [$+0.6$, $+2.8$] points of Recall@10. Against the same weight on scrambled transitions it gains
+$+0.2$ [$+0.0$, $+0.3$] (BM25) and $+2.2$ [$+1.9$, $+2.6$] (BM25 + popularity) points of Recall@10, and against the
+destination frequency it gains on switch steps with BM25 + popularity ($+1.6$ [$+0.5$, $+2.7$] points of Recall@10)
+but not on all steps ($-0.1$ [$-0.4$, $+0.2$]). So the area structure in $P$ carries some information about which
+lemmas a step cites, beyond how common each area is, but at the weights tuned on fold~0 it does not raise overall
+recall by more than a fraction of a point (reading). The tuned weights are small: at $\lambda = 0.1$ the
+transition-aware reranker's Recall@10 falls to 24.9 [24.1, 26.0] (BM25) and 26.7 [25.8, 27.7] (BM25 + popularity),
+200 resamples.
+
+% DRAFT: caveats.
+Grouping steps by whether a switch follows uses the next step's label, which a prover does not have, so the
+switch-step rows show where reranking helps and are not a condition a prover could select. The step's area is the
+consensus of judges that read the tactic text, which can name the cited lemmas. Only bag-of-words retrievers run
+here. The research projects are not scored: their cited lemmas are project lemmas or lemmas of the Mathlib version
+each project pins, and no candidate pool of those lemmas with statements is built in the repository.
