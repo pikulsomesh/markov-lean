@@ -66,6 +66,23 @@ def test_labelled_tree_contracts_unlabelled_steps():
     assert got[(1, 2)] == (2, True)                 # siblings in the contracted tree
 
 
+def test_unlinked_step_as_root_keeps_edges_and_cuts_distances():
+    # 0 -> 1 ; step 2 unlinked (hung under 1 by default) ; 2 -> 3
+    T, y = _tree([-1, 0, -1, 2], ["a", "a", "b", "b"])
+    T.loc[2, "rule"] = "none"
+    hung = gt.LabelledTree(T, y)
+    forest = gt.LabelledTree(T, y, hang_unlinked=False)
+    assert list(hung.cpar) == [-1, 0, 1, 2] and not hung.real[2]
+    assert list(forest.cpar) == [-1, 0, -1, 2]
+    def edges(LT):
+        return {(int(LT.cpar[k]), k) for k in range(4) if LT.cpar[k] >= 0 and LT.real[k]}
+
+    assert edges(hung) == edges(forest) == {(0, 1), (2, 3)}
+    d_hung = {(i, j): d for i, j, d, _ in zip(*hung.pairs())}
+    d_forest = {(i, j): d for i, j, d, _ in zip(*forest.pairs())}
+    assert d_hung[(0, 3)] == 3 and (0, 3) not in d_forest     # no tree distance across the two trees
+
+
 def test_dfs_and_random_orders_keep_metavariable_groups():
     children = [[1, 4], [2, 3], [], [], []]
     assert gt.OrderNull.dfs(children) == [0, 1, 2, 3, 4]

@@ -42,3 +42,26 @@ def test_grouping_before_and_after_consensus():
     raw = gr.prevalence(st, gr.grouped_label(p, "msc2", "before"))["share_with_switch"]
     merged = gr.prevalence(st, after)["share_with_switch"]
     assert merged <= raw or np.isnan(raw)
+
+
+def test_api_idioms_merges_two_groups_only():
+    api = gr.group_map("api_idioms")
+    assert len(api) == 100
+    assert api["26"] == api["28"] == api["54"] != api["12"]
+    assert api["12"] == api["13"] == api["16"]
+    assert api["30"] == "30" and api["05"] == "05" and api["11"] == "11"   # every other code unchanged
+    assert len(set(api.values())) == 100 - 4
+
+
+def test_within_group_switches_counts_switches_that_merging_removes():
+    st = pd.DataFrame({"proof_id": ["a"] * 5 + ["b"] * 3, "step": [0, 1, 2, 3, 4, 0, 1, 2]})
+    # a: 26 -> 28 (inside), 28 -> 05 (outside), 05 -> 54 (outside), gap, 54; b: 12 -> 16 (inside), 16 -> 30
+    lab = pd.Series(["26", "28", "05", "54", None, "12", "16", "30"], dtype=object)
+    w = gr.within_group_switches(st, lab)
+    assert w["adjacent_switches"] == 5
+    assert w["api_analysis"]["switches"] == 1 and w["api_algebra"]["switches"] == 1
+    assert w["merged_total"]["share"] == 2 / 5
+    p = pd.DataFrame({"proof_id": st.proof_id, "step": st.step, "msc_h": lab, "msc_s": lab,
+                      "conf_h": 0.9, "conf_s": 0.9})
+    merged = gr.grouped_label(p, "api_idioms", "headline_steps")
+    assert gr.adjacent_switches(st, merged).shape[0] == 5 - 2
