@@ -1,19 +1,23 @@
-% DRAFT r28: abstract kept short for a cold reading. Lean question first, the reader second, the research
-% repositories named with what we did not check, the labelling lesson stated as what the Lean evidence suggests.
-% Sources: Haiku whole proof and goal + statement (results/reframe/annotation_matrix/pairs.csv, 2,114 proofs); runs
-% along the goal tree (Figure 3C, results/reframe/tree_edges_contexts_de); prevalence range 1.8% (confidence-0.8 rule, Table 6) to 60.3%
-% (results/robustness/judge_free_agree; Table prevalence); repositories (results/reframe/annotation_matrix/
-% projects.csv, consensus rows: 67.4% to 80.4% human-written, Mathlib 36.3%). Repository claims are their own.
+% DRAFT rebuild v1 (Dec 16): abstract rebuilt around the three contributions (measurement, structure, sensitivity to
+% what the labeller reads). Sources: structure, results/robustness/transition_structure/REPORT.md (Mathlib consensus,
+% 7,578 proofs); judge dependence, results/rebuild/judge_stability/REPORT.md; labelling rules,
+% results/rebuild/fig_reliability_context/panel_a.json (common set of 7,781 proofs); reading context,
+% results/reframe/annotation_matrix/pairs.csv (2,114 proofs); repositories, results/reframe/annotation_matrix/
+% projects.csv and results/rebuild/transfer/REPORT.md. Repository claims about open problems are their own.
 % DRAFT
-Labelled step by step with areas of mathematics, does a proof in the Lean proof assistant stay in one area or wander
-between them? No Lean file records a step's area, so a reader must name it. Our readers are large language model
-(LLM) labellers, and we control what they read per request: the whole proof, or one goal (what is left to prove)
-alone or with the theorem's statement, its neighbouring goals or its cited lemmas. On 2{,}114 area-stratified proofs
-from Mathlib, Lean's mathematics library, Claude Haiku 5.5's labels switch less between adjacent steps than between far
-ones when it reads the whole proof (within-proof matched ratio 0.855 [0.826, 0.880], 1 when adjacent and far pairs switch alike) but not
-when it reads one goal (0.989 [0.950, 1.027]), and this order follows the proof's goal tree. The share of proofs that change area ranges from 1.8\% to 60.3\% by
-labelling rule. Human-written research repositories on the prime number theorem, Carleson's theorem, sphere packing
-and the polynomial Freiman--Ruzsa conjecture change area in more proofs than Mathlib (67\% to 80\% against 36\%). We
-also label a Riemann hypothesis repository and one repository on Navier--Stokes and Euler blowup; their claims about
-these open problems are their own, and we did not check them. In Lean, what the labeller reads decides how ordered
-its labels look; whether the same holds for other step-by-step labelling is untested.
+A Lean proof is a tree of goals, and each goal can concern a different area of mathematics, but no Lean file records
+which. We ask how to measure and describe the mathematical structure of formal proofs when the area of every step
+must itself be inferred. Large language model (LLM) judges label each step of \resNumProofs{} Mathlib proofs with a
+Mathematics Subject Classification (MSC) area, and we study the resulting ordered area sequences. Under two Claude
+judges' labels, switches between areas are far from uniform: they have a direction (a potential over areas explains
+74\% of the asymmetry between opposite moves), proofs keep their own mix of areas for many steps while the order of
+steps matters for only about three steps, and three analysis areas account for 43\% of switch endpoints. Which areas
+receive switches agrees across five judges; how areas group does not. The measurement depends on what the labeller
+reads. How the two judges' disagreements are resolved moves the share of proofs that change area from 35.9\% to
+61.2\% on the same proofs, and adjacent steps switch less than equally similar distant steps when Claude Haiku reads
+the whole proof (ratio 0.855 [0.826, 0.880]) but not when it reads one goal (0.989 [0.950, 1.027]). Human-written
+research repositories on the prime number theorem, Carleson's theorem, sphere packing and the polynomial
+Freiman--Ruzsa conjecture change area in more proofs than Mathlib (67\% to 80\% against 36\%), and Mathlib's switch
+matrix predicts where their switches go better than
+the other repositories' matrices do. We also label repositories on the Riemann hypothesis and on Navier--Stokes
+and Euler blowup, whose claims about these problems we did not check.

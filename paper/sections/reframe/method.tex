@@ -1,7 +1,7 @@
-% DRAFT r28: Section 3 cut for space; definitions and equations unchanged. The goal-tree linking shares, the
-% coverage of the matched pairs and the error simulation's inputs are in Appendices goal_tree, noise_lag and
-% error_persistence, and in Appendix main-full. Reading contexts named, not lettered; exact interval defined.
-\section{Data, quantities and labellers}
+% DRAFT rebuild v1 (Dec 16): Section 2 keeps the v13 definitions and equations and adds the judge configurations and
+% the shuffle control used in Section 4. Goal-tree linking: Appendix goal_tree; matched-pair coverage: Appendix
+% noise_lag; error simulation: Appendix error_persistence. Model versions pinned as in v13.
+\section{Data and method}
 \label{sec:method}
 \label{sec:experiments}
 
@@ -9,52 +9,64 @@
 \label{sec:data}
 % DRAFT
 Each proof is a sequence of goal states $\state_0,\dots,\state_n$, where $\state_t$ is the pretty-printed goal before
-tactic $t$, from the \texttt{random} training split of LeanDojo Benchmark 4 \citep{yang2023leandojo}; this ordered
-list of goals and tactics is the \emph{trace}. Most traced proofs have one to four tactics, too few to change area, so
-we keep the \resNumProofs{} proofs with at least 8 tactics (\resNumSteps{} steps; Table~\ref{tab:data}). A step works
-on one goal and leaves new ones, so a proof is a tree of goals, which the trace writes down in one order. We recover
-the tree from the printed goals: a step's goal is linked to the latest step that created the identical goal, or
-failing that to a step that added it as a hypothesis or created a goal with the same target; 8.7\% of steps, mostly
-goals made inside terms, stay unlinked (Appendix~\ref{app:goal_tree}). A \emph{tree edge} joins a step to the step
-that works on a goal it produced, and \emph{siblings} are two goals produced by one step. The research repositories
-are traced with our own extractor, which lists the tactics of a \texttt{have} block right after it (\emph{extractor order}) and counts nested tactic blocks once (Appendix~\ref{app:projects-like}).
+tactic $t$, from the \texttt{random} training split of LeanDojo Benchmark 4, which records each goal and tactic of a
+Mathlib proof \citep{yang2023leandojo}; this ordered list is the \emph{trace}. Most traced proofs are too short to
+change area, so we keep the \resNumProofs{} proofs with at least 8 tactics (\resNumSteps{} steps;
+Table~\ref{tab:data}). A step works on one goal and leaves new ones, so a proof is a tree of goals that the trace
+writes down in one order. We recover the tree from the printed goals: a step's goal is linked to the latest step that
+created the identical goal, or failing that to a step that added it as a hypothesis or created a goal with the same
+target; 8.7\% of steps, mostly goals made inside terms, stay unlinked (Appendix~\ref{app:goal_tree}). A \emph{tree
+edge} joins a step to the step that works on a goal it produced. Research repositories are traced with our own
+extractor, which lists the tactics of a \texttt{have} block right after it (\emph{extractor order}) and counts nested
+tactic blocks once (Appendix~\ref{app:projects-like}).
 
-\subsection{Labellers and reading contexts}
-% DRAFT (r28): contexts described as sent (tactic shown in every one-step request); model versions pinned.
-Each judge assigns a two-digit MSC 2020 code to each step (48 evenly spaced steps in the few longer proofs). The
-consensus leaves steps where the two Claude judges disagree unlabelled; the judges agree at Cohen's
-$\kappa = \resJudgeKappa$ (agreement corrected for chance). In the \cWhole{} context a judge gets one request per
-proof and answers with every step's label; this context gives the main labels. In the other four it gets one request
-per step showing its goal and tactic, plus the statement in \cStmt{} and cited lemma names in \cLem. The judges
-are \texttt{claude-haiku-5-5}, \texttt{claude-sonnet-5-5} and \texttt{step-5-preview}, queried in November and
-December 2026. The prompt asks for the area of the goal's
-mathematics, not of the tactic, and gives \emph{bookkeeping goals}, such as introducing variables or splitting a
-conjunction, the area of the surrounding argument (Appendix~\ref{app:judge-prompt}). Haiku labelled \cNbr{} and
-\cLem{} on 2{,}000 of the 2{,}114 proofs it labelled in \cStmt{} and \cGoal. A \emph{gold set} of problems from
-miniF2F, PutnamBench and ProofNet whose metadata names one MSC class checks the judges on statements
-\citep{zheng2022minif2f,tsoukalas2024putnambench,azerbayev2023proofnet}, and judges from six other developers label
-it too (Appendix~\ref{app:third-judge}).
+\subsection{Area labels}
+% DRAFT
+Each judge assigns a two-digit MSC 2020 code to each step (48 evenly spaced steps in the few longer proofs). The prompt
+asks for the area of the goal's mathematics, not of the tactic, and gives \emph{bookkeeping goals}, such as
+introducing variables or splitting a conjunction, the area of the surrounding argument
+(Appendix~\ref{app:judge-prompt}). The main judges are Claude Haiku~5.5 and Claude Sonnet~5.5
+(\texttt{claude-haiku-5-5}, \texttt{claude-sonnet-5-5}); StepFun's \texttt{step-5-preview} (the StepFun judge) and,
+on smaller samples, a Nemotron and a GLM judge label from other model families. All were queried in
+November and December 2026. What a judge reads in one request, its \emph{reading context}, is a variable we set with
+judge and proofs held fixed (Figure~\ref{fig:overview}C). In the \cWhole{} context a judge gets one request per proof
+and answers with every step's label; these are the main labels. In the four other contexts it gets one request per
+step showing the goal and its tactic, plus the statement in \cStmt, the two neighbouring goals in \cNbr{} and cited
+lemma names in \cLem.
 
-\subsection{Quantities}
+% DRAFT
+The two Claude judges agree at Cohen's $\kappa = \resJudgeKappa$ (agreement corrected for chance) and disagree on
+27.3\% of the steps both label. A \emph{labelling rule} says what to do with those steps. The \emph{consensus} keeps
+a step only where both Claude judges give the same area; a single judge keeps every step; a latent-class model
+resolves each disagreement (Section~\ref{sec:reliability}). Sections~\ref{sec:transitions} and~\ref{sec:projects}
+use the consensus unless they say otherwise: on the steps it keeps both judges agree, and judges from other families
+give the same area on 78.4\% of them. Section~\ref{sec:reliability} reports what changes under the other rules.
+
+\subsection{Switches and how we compare them}
 \label{sec:coherence-def}
 % DRAFT
 Let $y_{p,1},\dots,y_{p,L_p}$ be the areas of the labelled steps of proof $p$ in order and $n_{p,a}$ the number in
-area $a$. A \emph{switch} is a pair of consecutive labelled steps in two areas, and the \emph{prevalence} is the share
-of proofs with at least one switch. The switch rate of $p$ and its expectation under a shuffle of the proof's own
-labels are
+area $a$. A \emph{move} is a pair of consecutive labelled steps, a \emph{switch} a move between two areas, and the
+\emph{prevalence} is the share of proofs with at least one switch. The switch rate of $p$ and its expectation under
+a shuffle of the proof's own labels are
 \begin{align}
   s_p &= \tfrac{1}{L_p - 1}\textstyle\sum_{t=1}^{L_p - 1}\mathbf{1}[y_{p,t} \ne y_{p,t+1}],
   \label{eq:switch-main}\\
   \mathbb{E}_{\mathrm{shuf}}[s_p] &= 1 - \textstyle\sum_{a} \frac{n_{p,a}(n_{p,a}-1)}{L_p(L_p-1)}.
   \label{eq:shuffle-main}
 \end{align}
-The raw ratio $\rho = \bar s / \bar s_{\mathrm{shuf}}$ (bars average over proofs) is below 1 when areas come in runs.
-Because consecutive goals are near copies, we compare adjacent steps only with steps of the same proof whose goals
-are equally similar. Each pair $(t,u)$ of labelled steps at most 10 positions apart goes into a cell $c$ set by three
-similarity measures of its goals: the Jaccard similarity of the two targets, the statements after the hypotheses
-(five bins), and the cosine distances of term frequency--inverse document frequency (TF-IDF) vectors of the full
-goals and of the targets (10 and 5 quantiles). With $A_{pc}$ the adjacent pairs and $F_{pc}$ the pairs at least 3
-apart of proof $p$ in cell $c$, over strata holding both,
+% DRAFT
+The \emph{shuffle control} puts each proof's labelled steps in a random order: it keeps which areas a proof uses and
+how often, and loses only their order. Section~\ref{sec:transitions} reports each structural quantity together with
+its value under this control, so that what remains is carried by the order of steps. The raw ratio
+$\rho = \bar s / \bar s_{\mathrm{shuf}}$ (bars average over proofs) is below 1 when areas come in runs, but
+consecutive goals are near copies, so a labeller that reads one goal also gives runs. We therefore compare adjacent
+steps only with steps of the same proof whose goals are equally similar. Each pair $(t,u)$ of labelled steps at most
+10 positions apart goes into a cell $c$ set by three similarity measures of its goals: the Jaccard similarity of the
+two targets (the statements after the hypotheses; five bins), and the cosine distances of term frequency--inverse
+document frequency (TF-IDF) vectors of the full goals and of the targets (10 and 5 quantiles). With $A_{pc}$ the
+adjacent pairs and $F_{pc}$ the pairs at least 3 apart of proof $p$ in cell $c$, over cells holding both, the
+\emph{within-proof matched ratio} is
 \begin{equation}
   \rho_{\mathrm{wp}} =
   \frac{\sum_{p,c} \sum_{(t,u)\in A_{pc}}\mathbf{1}[y_t\ne y_u]}
@@ -62,28 +74,14 @@ apart of proof $p$ in cell $c$, over strata holding both,
   \label{eq:within-proof}
 \end{equation}
 % DRAFT
-It is 1 when whether two steps share an area depends only on how similar their goals are, and it covers the 44.5\% of
-adjacent pairs that have an equally similar far pair (Appendix~\ref{app:noise_lag}). The classifier-adjusted ratio
-divides the judges' $\rho_{\mathrm{wp}}$ by that of a goal-only classifier (a linear model on TF-IDF features of one
-goal, trained on the judges' labels and cross-fitted over Mathlib files) on the same pairs; it is 1 if the judges order
-their labels no more than a labeller that reads one goal. The same ratio computed on tree edges or siblings, against
-pairs 3 to 10 tree edges apart in the same proof and similarity cell, says where along the tree areas persist.
-
-% DRAFT
-% DRAFT r28: a worked reading of the two ratios on an invented proof.
-For example, a proof whose four labelled steps read 28, 28, 26, 26 switches on one of its three moves, while a
-shuffle of the same four labels switches on two of three moves on average, so its raw ratio is one half. If the two
-goals labelled 28 are near copies, and so are the two labelled 26, any labeller that reads one goal would give the
-same pattern, and the raw ratio says nothing about the proof. $\rho_{\mathrm{wp}}$ asks a narrower question: do
-adjacent steps switch less often than steps further apart in the same proof whose goals are just as alike? A value
-below 1 means that position in the proof matters beyond goal similarity.
-
-% DRAFT
-Label errors also move $\rho_{\mathrm{wp}}$: errors independent across steps pull it toward 1
-(Proposition~\ref{prop:noise} in Appendix~\ref{app:formal} shows this for the shuffle ratio), and errors repeated on neighbouring steps pull it below 1. The no-order range lays
-errors over labels from three labellers that read one goal, on the real proofs: wrong labels, errors that last over a
-run of steps, and \emph{off-by-one shifts}, labels that belong to the previous or next step
-(Appendix~\ref{app:error_persistence}). Intervals are 95\% percentile bootstraps over proofs and cover proof
-sampling, not judge or prompt choice. Where a count is small we give an \emph{exact} interval instead, which inverts
-an exact binomial test and so holds at any sample size (Appendix~\ref{app:ppi_exact}). Every analysis is descriptive
-(Table~\ref{tab:estimands}).
+It is 1 when whether two steps share an area depends only on how similar their goals are, and below 1 when adjacent
+steps switch less than equally similar distant ones; it covers the 44.5\% of adjacent pairs that have such a distant
+partner (Appendix~\ref{app:noise_lag}). The \emph{classifier-adjusted} ratio divides a judge's $\rho_{\mathrm{wp}}$
+by that of a goal-only classifier (a linear model on TF-IDF features of one goal, trained on the judges' labels and
+cross-fitted over Mathlib files) on the same pairs; it is 1 if the judge orders its labels no more than a labeller
+that reads one goal. Computed on tree edges against pairs 3 to 10 tree edges apart, the same ratio says whether
+areas persist along the tree. Independent label errors pull $\rho_{\mathrm{wp}}$ toward 1
+(Proposition~\ref{prop:noise}, Appendix~\ref{app:formal}), and errors repeated on neighbouring steps pull it below 1.
+Intervals are 95\% percentile bootstraps over proofs and cover proof sampling, not judge or prompt choice; where a
+count is small we give an \emph{exact} interval from an exact binomial test (Appendix~\ref{app:ppi_exact}). Every
+analysis is descriptive (Table~\ref{tab:estimands}).

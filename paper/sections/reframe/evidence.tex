@@ -1,70 +1,44 @@
-% DRAFT r28: Section 7 cut for space. The general lesson is stated as what the Lean evidence suggests, with what
-% would test it elsewhere. The downstream results are one sentence here and Appendix downstream in full; the r26
-% limitations paragraph, with every number, is in Appendix main-full.
-\section{What the evidence supports}
+% DRAFT rebuild v1 (Dec 16): Section 7, limitations, downstream results and conclusion. Downstream sources:
+% results/rebuild/retrieval/REPORT.md (Recall@10, BM25 and BM25 + popularity); Markov state model, Appendix msm
+% (macros resMacroNMI, resFolderNMI); proof search, results/mac_overnight_b64 (macros resSearch*) and
+% results/robustness/prover_bounds/summary.json (exact bounds); research lemmas, numbers/haiku-search.tex.
+\section{Limitations and conclusion}
 \label{sec:discussion}
 
 % DRAFT
-\paragraph{What we claim, and what we do not.} What an LLM judge reads changes the order of its area labels of Lean
-proof steps: for all three judges compared on the same proofs, whole-proof labels give a lower ratio of adjacent to far switches
-than one-goal labels with the statement hidden (for Haiku and Sonnet because far pairs switch more, for the StepFun
-judge because adjacent pairs switch less), and the runs lie on goal-tree edges, where Haiku's whole-proof
-ratio is 0.75 to 0.78 times its one-goal ratios. The size of the effect depends on the judge. We claim no prevalence (1.8\% to 60.3\% by rule), no
-order beyond what whole-proof labels show, and only a rough split of the gap between context and labels written together (Haiku only,
-Section~\ref{sec:switches}); \cNbr{} and \cLem{} use Haiku only, and no switch label is known to be correct. Step labels from several independent experts, which we do not have, would settle prevalence and show whether whole-proof or one-goal labels are closer to the truth at a switch.
-
-% DRAFT
-\paragraph{Beyond Lean.} A judge that reads the whole proof sees each goal next to the goals around it and labels
-them in one answer, so its labels of nearby steps can depend on each other; a judge that reads one goal cannot. The same
-set-up arises wherever an LLM labels the steps of a sequence in one call, such as code edits, dialogue turns or the
-steps of a reasoning trace. Our evidence comes from Lean alone and from three judges, two of one family, so it
-suggests, and does not show, that runs in such labels are a joint property of the sequence and the labeller. Testing
-it elsewhere needs the same paired contrast with judges from several developers, a request that shows the whole
-sequence but asks for one label, and a similarity-matched comparison like
-$\rho_{\mathrm{wp}}$, which Isabelle's and Coq's printed goals would also allow.
+\paragraph{What the labels can and cannot carry.} Every result here is a property of the labels under a stated rule and
+context, checked against other rules, judges and contexts, not against true areas.
+The share of proofs that change area is not identified (35.9\% to 61.2\% on the same 7{,}781 proofs); the expert
+checks rest on one author who knew the study's aims; and the latent-class model resolves disagreements under
+assumptions that two judges cannot test. MSC classes mix subject with library idiom: Mathlib puts filters in general
+topology and measures in measure and integration, so some switches are between interfaces rather than fields, and
+merging such codes removes a quarter (24.2\%) of the consensus switches (Appendix~\ref{app:area-chord}). Every
+request shows the tactic text, which names cited lemmas, and the judges may have seen Mathlib in training. The
+reading-context samples are stratified by area, and \cNbr{} and \cLem{} use Haiku only. The research repositories are single
+revisions, two of them parts of one repository, and the Riemann hypothesis repository has one judge.
 
 % DRAFT
 \paragraph{Area labels downstream.}
 \label{sec:premises}
-Proofs cross areas by citing lemmas from other areas, and area labels do not help a prover find them: restricting
-lemma retrieval to the goal's area lowers recall, and area priors in a small proof-search experiment change few
-problems. A bonus for lemmas cited after a switch raises recall@100 (share of cited lemmas in the top 100) on the
-next step by 9.9 [7.4, 12.3] points when the switch and new area are known and about 1 point when predicted (Appendices~\ref{app:downstream}, \ref{app:move-bonus} and~\ref{sec:search}).
+The uses we tried for the structure are weak. A Markov state model fitted to goal text without
+labels puts 86\% to 98\% of steps in one macrostate over 12 settings and matches the judges' areas at a normalised
+mutual information (NMI) of \resMacroNMI{}, against \resFolderNMI{} for Mathlib's folders
+(Appendix~\ref{app:msm}). In premise retrieval with BM25, a term-matching ranker, restricting candidates to the
+goal's area lowers Recall@10 (the share of cited lemmas among the top ten) by 5.0 [4.4, 5.6] points; reranking with
+the switch matrix changes it by +0.1 [$-0.1$, $+0.2$] points over all steps and by +1.7 [+0.6, +2.8] points with BM25
+plus lemma popularity on the steps before a switch, a subset defined by the next step's label, which a prover does not
+know (Appendix~\ref{app:retrieval-recall}). Area priors in best-first proof search solve \resSearchAreaMiniF\% and
+\resSearchClassifierMiniF\% of \resSearchProblemsMiniF{} miniF2F problems against \resSearchBaseMiniF\% without
+them, with exact 95\% upper bounds on the gain of 3.4\% of the 212 problems that elaborate and 1.4\% of the research
+lemmas where the prior can act; on \resHSGoals{} research lemmas they solve \resHSClsRate\% against \resHSLmRate\%
+(Section~\ref{sec:search}).
 
 % DRAFT
-% DRAFT r28: tactic shown in every request; three sentences cut for the page limit.
-\paragraph{Limitations.} MSC classes mix subject with library idiom: Mathlib puts filters in general topology (54) and
-measures in measure and integration (28), so some switches are between interfaces, not areas, and merging such
-codes removes a quarter of the consensus switches without moving $\rho_{\mathrm{wp}}$ much
-(Appendix~\ref{app:area-chord}). Every request shows the tactic text, which names
-cited lemmas, the whole-proof requests also show the theorem's name, and the judges may have seen Mathlib in
-training. One author labelled all expert steps in both passes, knowing the study's
-aims. The context samples are stratified by area. The research repositories are single
-revisions built with newer Lean than Mathlib's, two of them parts of one repository, and the Riemann hypothesis
-repository has one judge. Appendix~\ref{app:main-full} gives every limitation
-with its numbers.
-
-% DRAFT
-\paragraph{A protocol for labelling proof steps with LLMs.} Five practices follow from these results on Lean; each
-needs testing before it is applied to other sequences.
-\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
-  \item Report the reading context, the judge and the prompt with every label set: the context alone moved Haiku's
-  $\rho_{\mathrm{wp}}$ from 0.855 to 1.019 on the same proofs.
-  \item For claims about order between steps, label each step from its own input alone, compare adjacent and far switch rates, and treat runs in labels
-  made from the whole sequence as a property of the labeller until shown otherwise.
-  \item Measure noise with two calls or two judges on the same steps, and carry the measured error rates into a
-  no-order reference rather than comparing with 1.
-  \item Compare adjacent steps with similarity-matched pairs in the same unit, not with a shuffle: here the shuffle
-  gives 0.71 and the matched comparison \resCoherenceWP.
-  \item Check that labels align with their steps: off-by-one shifts are the error that most moves the no-order
-  reference.
-\end{enumerate}
-
-% DRAFT
-\paragraph{Conclusion.} We asked whether Lean proofs, labelled step by step with areas of mathematics, stay in one
-area. Under labelling rules that keep every labelled step, many proofs change area, more in human-written research
-repositories than in Mathlib, but how many depends on the rule. Whether the changes come in runs depends on what the labeller reads:
-whole-proof labels switch less between neighbouring goals, and goals linked in the goal tree, than between far
-goals, while labels of one goal at a time do not. For anyone who labels proof steps with an LLM, the reading context is part of
-the measurement and belongs in every report of it, with the judge and prompt. Whether Lean proofs wander
-across mathematics depends on who reads them.
+\paragraph{Conclusion.} We asked how to measure the mathematical structure of formal proofs when the area of each step
+must be inferred. Against a shuffle of their own steps, Mathlib's area sequences show
+concentrated, directed switches whose order matters over a few steps, while each proof keeps its own mix of areas.
+Where switches go holds across five judges and carries over to human-written research repositories; how areas group
+does not. The labeller is part of the instrument: how many proofs change area depends on the labelling rule, and
+whether switches come in runs depends on whether the judge reads the whole proof. Whether Lean proofs
+wander across mathematics depends on who reads them, so a report of such structure should name the judge, rule and
+context.

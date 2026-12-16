@@ -1,92 +1,66 @@
-% DRAFT r28: introduction cut so that the three figures and the one table carry the argument. Lean question first;
-% the readers, their reading contexts (by name) and the research repositories in the second paragraph; every term
-% the findings use is defined before them; findings as four short items with few numbers, each pointing to a figure.
+% DRAFT rebuild v1 (Dec 16): introduction rebuilt around the central question and the three contributions; the
+% related work is one paragraph here (label sec:related kept), in full in Appendix related. Figure 1 is drawn by
+% src/markov_lean/schematic.py at text width; its one measured number is read from results/review3/confound/summary.json.
 \section{Introduction}
 \label{sec:intro}
 
 % DRAFT
-In the Lean proof assistant \citep{demoura2021lean4}, a proof is a tree of goals, the statements still to be
-proved, built by tactics, commands that each turn a goal into new goals. Each goal can be about a different area of
-mathematics, its top-level class in the Mathematics Subject Classification (MSC 2020) \citep{msc2020}, such as 11 for
-number theory. We ask whether a Lean proof, labelled step by step with areas, stays in one area or moves between
-areas. No Lean source records a goal's area, so a reader must name it, and the answer depends on who reads.
+In the Lean proof assistant \citep{demoura2021lean4}, a proof is a tree of goals, the statements still to be proved,
+built by tactics, commands that each turn a goal into new goals. Does such a proof stay in
+one area of mathematics, and if it moves, how? We ask how to measure and describe the mathematical structure of
+formal proofs when the area of each step must itself be inferred, because no Lean source records it.
 
-% DRAFT r28: why the question matters, before the figure.
-The question matters beyond curiosity. Libraries such as Mathlib file their results by area, provers and premise
-retrievers search libraries for lemmas a goal can use, and accounts of formal mathematics often say that a proof
-draws on several fields. If proofs stay in one area, an area is a natural unit for organising a library and for
-narrowing a search; if they move between areas, and where they move, says which fields a proof connects. Labels
-made by LLMs are the only practical way to ask this of many thousands of proofs, so the question is also one about
-what such labels can show.
+% DRAFT
+Three things could be called the area of a step, and they differ. The \emph{subject} of a theorem is the area of
+its statement; it is fixed for the whole proof. The \emph{technique} of a tactic is how it acts, for instance
+rewriting or linear arithmetic, whatever the goal is about. We measure a third thing, the \emph{area of the current
+goal}: the top-level class of the Mathematics Subject Classification (MSC 2020) \citep{msc2020}, such as 11 for
+number theory or 26 for real functions, that the mathematics of the goal before a tactic belongs to. Read in proof
+order, these areas form an \emph{area sequence} (Figure~\ref{fig:overview}), and its changes are \emph{switches}.
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_overview.pdf}
-  % DRAFT r28: contexts named, not lettered (src/markov_lean/schematic.py); the proof is invented, the one number is
-  % read from the confound summary.json of the third robustness round (results directory).
-  \caption{How the study works: the same proof steps are labelled under five reading contexts, and the order of the
-  labels is measured against references that keep goal similarity. (A) A Lean proof is traced into the goal before
-  each tactic. (B) The goals form a tree: each goal is linked to the step that produced it. (C) A large language
-  model (LLM) labeller names each goal's area, a top-level MSC 2020 class, reading per request the \cWhole{}, one
-  goal with the theorem's name and statement (\cStmt), one goal with both hidden (\cGoal), one goal with its two
-  neighbouring goals (\cNbr) or one goal with the names of the lemmas its tactic cites (\cLem); the marker of each
-  context is the same in Figures~\ref{fig:tree-view} and~\ref{fig:progression}. (D) Switches, changes of area, are
-  counted along tree edges and between adjacent steps, and compared with equally similar far pairs of the same proof
-  ($\rho_{\mathrm{wp}}$) and with labels that have errors but no order. The proof, tree and areas are illustrative;
-  the one number is the measured $\rho_{\mathrm{wp}}$ of Mathlib's consensus labels.}
+  \includegraphics{figures/fig_overview.pdf}
+  % DRAFT rebuild v1: five stages, with the fork from one proof to two sequences by reading context.
+  \caption{One proof gives different area sequences depending on what the labeller reads. (A) A Lean proof is traced
+  into the goal before each tactic ($s_0$ to $s_6$). (B) The goals form a tree: each goal links to the step that
+  produced it. (C) A large language model (LLM) judge names each goal's area, a two-digit MSC 2020 class, reading per
+  request the \cWhole, one goal with the theorem's statement (\cStmt), one goal alone (\cGoal), one goal with its two
+  neighbours (\cNbr) or one goal with the names of the lemmas its tactic cites (\cLem). (D) Read in order, the labels
+  form an area sequence; here the \cWhole{} and \cGoal{} readings of the same goals switch area three and four
+  times. (E) Consecutive pairs are counted into a transition matrix (rows: area before, columns: area after) and
+  compared with equally similar distant pairs of the same proof ($\rho_{\mathrm{wp}}$, Section~\ref{sec:method}). The
+  proof, tree and areas are illustrative; the one number is the measured $\rho_{\mathrm{wp}}$ of Mathlib's consensus
+  labels.}
   \label{fig:overview}
 \end{figure*}
 
 % DRAFT
-Our readers are LLM judges. What a judge reads in one request, its \emph{reading context}, is a variable we control
-with judge and proofs held fixed (Figure~\ref{fig:overview}C): the \cWhole, \cStmt, \cGoal, \cNbr{} or \cLem. Claude
-Haiku 5.5 and Claude Sonnet 5.5 label the steps of \resNumProofs{} proofs from Mathlib, Lean's community mathematics
-library \citep{mathlib2020}, traced by LeanDojo, a tool that records each goal and tactic of a proof
-\citep{yang2023leandojo}. Haiku reads in all five contexts; Sonnet and StepFun's Step~5 preview (the StepFun judge)
-read in three. The \emph{consensus} label of a step is the area both Claude judges give it. We apply the same judges
-to human-written research repositories: the prime number theorem and beyond (PNT+), Carleson's theorem, sphere
-packing in dimension 8 and the polynomial Freiman--Ruzsa conjecture (PFR). Two more corpora are kept apart. A
-Riemann hypothesis repository has labels from the StepFun judge only, and one revision of one repository, which
-describes itself as an AI-written formalization of finite-time blowup for the Navier--Stokes and Euler equations,
-gives its Navier--Stokes and Euler parts. We use only their traced steps: what they prove about these open problems
-is their own claim, which we did not check.
+Only LLM judges can name the areas of many thousands of goals, so the measurement cannot be separated from the
+labeller. We ask three questions, one for each contribution. \emph{How can area
+switches be measured?} Consecutive goals share most of their text, so any labeller produces runs of one area, and a
+comparison with shuffled steps overstates order; we compare adjacent steps with equally similar distant steps of the
+same proof, and we report how much each result depends on the labelling rule (Sections~\ref{sec:method}
+and~\ref{sec:reliability}). \emph{What structure do the switches have?} Under the labels of two Claude judges on
+Mathlib, Lean's community library \citep{mathlib2020}, switches are far from uniform: they have a preferred
+direction, a proof keeps its own mix of areas while the order of steps matters only over a few steps, a few analysis
+areas carry much of the traffic, and research repositories differ from Mathlib in how often they switch more than in
+where (Sections~\ref{sec:transitions} and~\ref{sec:projects}). \emph{How sensitive is the measurement to what the labeller reads?} The same judge on the same proofs orders its
+labels when it reads the whole proof and does not when it reads one goal (Section~\ref{sec:switches}).
 
 % DRAFT
-Consecutive goals share most of their text, so any reader produces runs of one area. We therefore measure order with
-the \emph{within-proof matched ratio} $\rho_{\mathrm{wp}}$: the switch rate of adjacent steps over that of equally
-similar steps further apart in the same proof, 1 without order and below 1 when areas come in runs. Its
-\emph{classifier-adjusted} version divides by the same ratio for a classifier that sees one goal only, and the
-\emph{no-order range} is the $\rho_{\mathrm{wp}}$ that labels with measured kinds of error, but no order, would give
-(Section~\ref{sec:method}). The findings, with 95\% intervals from a bootstrap over proofs:
-\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
-  % DRAFT
-  \item \textbf{The reading context sets the order} (Figure~\ref{fig:progression}B; Table~\ref{tab:contexts}). For
-  Haiku on the same 2{,}114 proofs, $\rho_{\mathrm{wp}}$ is 0.855 [0.826, 0.880] in the \cWhole{} context and 0.989
-  [0.950, 1.027] in \cStmt. Neighbouring goals close about half of the gap from one goal and cited lemma names none. Sonnet and
-  the StepFun judge move in the same direction, by less or with wider intervals.
-  % DRAFT
-  \item \textbf{The runs lie along the goal tree, and only in whole-proof labels} (Figures~\ref{fig:tree-view}A
-  and~\ref{fig:progression}C): Haiku's tree edges give a classifier-adjusted ratio of 0.728 [0.660, 0.803] in the
-  \cWhole{} context, 0.75 to 0.78 times that of each one-goal context on the same proofs, with paired intervals
-  below 1.
-  % DRAFT
-  \item \textbf{Order beyond label errors depends on one assumption} (Figure~\ref{fig:progression}A): the consensus
-  $\rho_{\mathrm{wp}}$, \resCoherenceWP{}, lies below the no-order range at the error and shift rates the labels
-  allow (0.934 to 0.992) if trace pairs off the goal tree carry no order, but inside the range over all error
-  settings (0.745 to 1.011).
-  % DRAFT
-  \item \textbf{How many proofs change area is not identified} (Figure~\ref{fig:tree-view}B, C): 1.8\% to 60.3\% by
-  labelling rule, and the reading context moves the share up or down depending on the judge. The human-written
-  research repositories change area in more proofs than Mathlib.
-\end{itemize}
-% DRAFT
-In Lean, then, runs in step labels are a joint property of the proof and the labeller, and a shuffle baseline
-overstates them because neighbouring goals look alike. Lean makes both measurable, since its goals are printed and its
-goal tree can be recovered. The same set-up arises when an LLM labels code edits or the steps of a reasoning trace;
-whether the reading context matters there as it does here is untested, and Section~\ref{sec:discussion} says what
-would test it.
+\paragraph{Related work.}
+\label{sec:related}
+LLMs annotate text at scale \citep{gilardi2023chatgpt,ziems2024can}, with known biases as judges
+\citep{zheng2023judging,panickssery2024llm}, and answers given together in one call depend on each other
+\citep{cheng2023batch,lin2024batchprompt}. Latent-class models resolve disagreements between annotators without gold
+labels \citep{dawid1979maximum,hovy2013mace}. Studies of order in sequences compare with shuffles
+\citep{wald1940test} or permuted orders \citep{barzilay2008modeling}, which in repetitive data such as code
+\citep{hindle2012naturalness} also break the similarity of neighbours. Provers and premise retrievers for Lean read
+goals as text without a notion of area \citep{yang2023leandojo,mikula2024magnushammer}, and MSC classes have been
+assigned to papers \citep{schubotz2020automsc}, problems \citep{li2025msc180} and whole libraries
+\citep{asher2026census}, not to the steps of a proof. Appendix~\ref{app:related} covers each strand.
 
 % DRAFT
-% DRAFT r30: contribution list folded into one sentence for space.
-We release the step labels in all contexts, the goal tree of each proof and code that recomputes every number, and
-Section~\ref{sec:discussion} draws from these results a protocol for labelling proof steps with LLMs.
+We release the step labels in every reading context, the goal tree of each proof and code that recomputes every
+number in the paper.
