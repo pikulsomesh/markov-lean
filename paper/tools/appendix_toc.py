@@ -89,6 +89,11 @@ SUPPORTS = {
     "app:formal-noise": r"Proposition~\ref{prop:noise}, Sec.~\ref{sec:coherence-def}",
     "app:lean": r"no main-text claim",
     "app:related": r"Sec.~\ref{sec:related}",
+    # DRAFT r27: subsections that hold text moved out of the main body, and the Figure 2A proof.
+    "app:related-main": r"related work in full, Sec.~\ref{sec:related}",
+    "app:tree-view-proof": r"Figure~\ref{fig:tree-view}A, Sec.~\ref{sec:projects}",
+    "app:main-full": r"full text of Secs.~\ref{sec:reliability} and~\ref{sec:switches}",
+    "app:downstream": r"retrieval and proof search, Sec.~\ref{sec:premises}",
 }
 
 # DRAFT r18: shorter contents-page titles for the two sections whose full titles overran the line.

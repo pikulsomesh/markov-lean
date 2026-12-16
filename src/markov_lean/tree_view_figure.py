@@ -174,7 +174,7 @@ def draw(T: dict | None, P: list[dict], C: list[dict]):
 
     red, blue, dark = style.COLORS["red"], style.COLORS["blue"], style.COLORS["gray_dark"]
     with style.context():
-        fig, axes = plt.subplots(1, 3, figsize=(style.TEXT_WIDTH, 2.75), layout="constrained",
+        fig, axes = plt.subplots(1, 3, figsize=(style.TEXT_WIDTH, 3.3), layout="constrained",
                                  gridspec_kw={"width_ratios": [1.45, 0.88, 0.92]})
 
         # ------------------------------------------------------------ A: one proof as a goal tree

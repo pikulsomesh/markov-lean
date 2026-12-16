@@ -1,95 +1,86 @@
-% DRAFT mixed: introduction reframed for the mixed version. The Lean question leads (does a proof stay in one area
-% or move between areas?), the second paragraph says who reads the proofs (an LLM judge and its reading context,
-% each context defined before its letter), and the labelling lesson is the claim. Numbers as in the abstract, plus
-% Sections 3 to 7; goal-only expert pass from Section 3 and Appendix expert-blind (results/reframe/blind_check).
+% DRAFT r27: introduction cut so that the three figures carry the argument. Lean question first; the reader and the
+% research repositories in the second paragraph; findings as four short items, each pointing to a figure; numbers as
+% in r26 (Sections 4 to 6 and their sources).
 \section{Introduction}
 \label{sec:intro}
 
-% DRAFT mixed: new first paragraph; the Lean question leads (was the LLM-labelling paragraph).
+% DRAFT
 In the Lean proof assistant \citep{demoura2021lean4}, a proof is a tree of goals, the propositions still to be
-proved, built by tactics, commands that each turn a goal into new goals. Each goal can be about a different area, its
-top-level class in the Mathematics Subject Classification (MSC 2020) \citep{msc2020}, such as 11 for number
-theory. We ask whether a Lean proof, labelled step by step with areas, stays in one area or moves between
+proved, built by tactics, commands that each turn a goal into new goals. Each goal can be about a different area of
+mathematics, its top-level class in the Mathematics Subject Classification (MSC 2020) \citep{msc2020}, such as 11 for
+number theory. We ask whether a Lean proof, labelled step by step with areas, stays in one area or moves between
 areas. No Lean source records a goal's area, so a reader must name it, and the answer depends on who reads.
 
-% DRAFT mixed: second paragraph says who reads: the LLM judge and its reading context, each context defined before
-% its letter; data sentence moved here from the old second paragraph.
-Our readers are large language model (LLM) judges, models that read a proof and name areas. What a judge reads in one request, its \emph{reading
-context}, is a variable we control with judge and proofs held fixed: the whole proof (context A); one goal and its
-tactic with the theorem's name and statement (B); the same with name and statement hidden (C); one goal with the
-goals before and after it (D); or one goal with the names of the lemmas its tactic cites (E). A judge that reads one
-goal cannot carry an area from step to step; one that reads the whole proof can. Two judges, Claude Haiku 5.5 and
-Claude Sonnet 5.5, label the goal before each step (48 evenly spaced steps in longer proofs) of \resNumProofs{}
-proofs from Mathlib, Lean's community mathematics library \citep{mathlib2020}, traced by LeanDojo, a tool that lists
-each goal and tactic in order, the \emph{trace} \citep{yang2023leandojo}. Consecutive goals share most of their text,
-so any reader produces runs of one area.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_overview.pdf}
+  % DRAFT r27: new schematic (src/markov_lean/schematic.py); the proof is invented, the one number is read from
+  % results/review3/confound/summary.json.
+  \caption{How the study works: the same proof steps are labelled under five reading contexts, and the order of the
+  labels is measured against references that keep goal similarity. (A) A Lean proof is traced into the goal before
+  each tactic. (B) The goals form a tree: each goal is linked to the step that produced it. (C) A large language
+  model (LLM) labeller names each goal's area, a top-level MSC 2020 class, reading per request the whole proof (A),
+  one goal with the theorem's name and statement (B), one goal with both hidden (C), one goal with its two
+  neighbouring goals (D) or one goal with the names of the lemmas its tactic cites (E). (D) Switches, changes of area,
+  are counted along tree edges and between adjacent steps, and compared with equally similar far pairs of the same
+  proof ($\rho_{\mathrm{wp}}$) and with labels that have errors but no order. The proof, tree and areas are
+  illustrative; the one number is the measured $\rho_{\mathrm{wp}}$ of Mathlib's consensus labels.}
+  \label{fig:overview}
+\end{figure*}
 
-% DRAFT mixed: the reading-context sentence moved to the previous paragraph; the share of proofs that switch
-% defined here, since the answers below use it; otherwise as before.
-We separate three quantities (Section~\ref{sec:method}). \emph{Diversity} is whether a proof involves several
-areas; a proof switches area when two consecutive labelled steps get different areas, and the prevalence, the share
-of proofs that switch, measures it. \emph{Coherence} is whether
-neighbouring goals share an area more often than equally similar goals elsewhere in the same proof: the within-proof
-matched ratio $\rho_{\mathrm{wp}}$ compares adjacent steps with such pairs, and is 1 without order and below 1 when
-labels come in runs. \emph{Transitions} are where the area changes, along the trace or along the goal tree.
-% DRAFT mixed: the five research questions (RQ) folded into the headings of their answers, to save space.
-We ask five research questions (RQ): how reliable the labels are and how the reading context changes their order;
-how much coherence is left once goal similarity, label errors and context are accounted for, and how many proofs
-change area; where along the goal tree areas change; whether research formalizations, written by people or by AI
-systems, look like Mathlib; and whether area information helps lemma retrieval or proof search. The answers, with
-95\% intervals from a bootstrap over proofs:
+% DRAFT
+Our readers are large language model (LLM) judges. What a judge reads in one request, its \emph{reading context}, is a variable we control
+with judge and proofs held fixed (Figure~\ref{fig:overview}C). Claude Haiku 5.5 and Claude Sonnet 5.5 label up to 48
+steps of each of \resNumProofs{} proofs from Mathlib, Lean's community mathematics library \citep{mathlib2020}, traced
+by LeanDojo \citep{yang2023leandojo}. Haiku reads in all five contexts; Sonnet and StepFun's Step~5 preview (the
+StepFun judge) read in three. We apply the
+same labels to research repositories: the prime number theorem and beyond (PNT+), Carleson's theorem, sphere packing
+in dimension 8, the polynomial Freiman--Ruzsa conjecture (PFR), and two parts of one repository that describes itself
+as an AI-written formalization of finite-time blowup for the Navier--Stokes and Euler equations; a Riemann hypothesis
+repository has labels from the StepFun judge only. What each repository proves, and any claim about an open problem,
+is the repository's own; we use only its traced steps.
+
+% DRAFT
+Consecutive goals share most of their text, so any reader produces runs of one area. We therefore measure order with
+the \emph{within-proof matched ratio} $\rho_{\mathrm{wp}}$: the switch rate of adjacent steps over that of equally
+similar steps further apart in the same proof, 1 without order and below 1 when areas come in runs
+(Section~\ref{sec:method}). The findings, with 95\% intervals from a bootstrap over proofs:
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
-  % DRAFT mixed: "more than which judge it is" dropped; the effect is said to depend on the judge (Sonnet's smaller
-  % contrast, Table shuffled-variants).
-  % DRAFT feedback: the gold-accuracy clause left to Section 4 for space.
-  \item \textbf{RQ1, reliability and reading context.} The reading context changes the order of the labels. For Haiku, $\rho_{\mathrm{wp}}$ is 0.855
-  [0.826, 0.880] reading the whole proof (A) against 0.989 [0.950, 1.027] and 1.019 [0.978, 1.063] one goal at a
-  time (B, C), on the same proofs. The size of the effect depends on the judge: StepFun's Step~5 preview (the StepFun
-  judge) shows a similar A against C gap, Sonnet a smaller one, and shuffling the order of the steps moves Haiku's
-  labels but not Sonnet's (Sections~\ref{sec:reliability} and~\ref{sec:switches}).
-  % DRAFT mixed: residual coherence read against the measured error ranges, not the central setting alone; the
-  % goal-only expert pass added (Appendix expert-blind).
-  % DRAFT feedback: the measured-rate range (0.923 to 0.946) now given first; the 0.786 to 0.981 range kept.
-  \item \textbf{RQ2, coherence and prevalence.} Matching goal similarity removes most of the apparent order. The consensus labels, the areas
-  both judges
-  give, switch at 0.71 of a shuffle's rate, but $\rho_{\mathrm{wp}}$ is \resCoherenceWP{} [\resCoherenceWPLo,
-  \resCoherenceWPHi], below what label errors with no order give at the measured rates (0.923 to 0.946) and within
-  what they give over their open bounds (0.786 to 0.981). How
-  many proofs change area is not identified: from 2.0\% to 60.3\% by labelling rule, and \resSwitchJudgeHas\% under
-  the consensus. An author shown each goal alone puts
-  the adjacent switch rate at 0.051 (exact 95\% interval [0.011, 0.131], which includes the judges' 0.109;
-  Sections~\ref{sec:reliability} and~\ref{sec:switches}).
-  % DRAFT mixed: "classifier-adjusted" spelled out at first use.
-  \item \textbf{RQ3, where areas change.} In whole-proof labels the runs sit on goal-tree edges, from a goal to the goals it produces:
-  0.680 [0.652, 0.709], against 0.746 for a permutation that keeps the goals and 0.936 to 0.960 for label errors
-  with no order. Haiku's one-goal labels show no runs there (0.94 and
-  0.97 after division by the ratio of a classifier that reads one goal, intervals including 1; Section~\ref{sec:tree}).
-  \item \textbf{RQ4, beyond Mathlib.} Six research formalizations give matched ratios like Mathlib's (0.83 to 0.93) but more of
-  their proofs change area (48\% to 80\%; Section~\ref{sec:projects}).
-  % DRAFT mixed: recall@10 defined at first use; the soft-bonus detail left to Section 7.
-  \item \textbf{RQ5, retrieval and proof search.} Proofs cross areas by citing lemmas from other areas. Restricting retrieval to the goal's area
-  loses 4.6 points of recall@10, the share of cited lemmas among the top ten retrieved; in a small proof-search
-  % DRAFT r23: bound given as the range over the two priors of Table prover-bounds.
-  % DRAFT feedback: worded as no detectable effect in a small experiment.
-  experiment area priors have no detectable effect (at most 2.6\% to 3.4\% of problems; Section~\ref{sec:projects}).
+  % DRAFT
+  \item \textbf{The reading context sets the order} (Figure~\ref{fig:progression}B). For Haiku on the same 2{,}114
+  proofs, $\rho_{\mathrm{wp}}$ is 0.855 [0.826, 0.880] reading the whole proof and 0.989 [0.950, 1.027] and 1.019
+  [0.978, 1.063] reading one goal with and without the statement. Neighbouring goals restore about half of the gap and
+  cited lemma names none. Sonnet shows a smaller gap, and the StepFun judge a similar one when the statement is
+  hidden.
+  % DRAFT
+  \item \textbf{The runs lie along the goal tree, and only in whole-proof labels} (Figures~\ref{fig:tree-view}A
+  and~\ref{fig:progression}C): Haiku's tree edges give a classifier-adjusted ratio of 0.728 [0.660, 0.803] from whole
+  proofs and 0.939 and 0.973, intervals including 1, from one goal.
+  % DRAFT
+  \item \textbf{What order remains is close to what label errors give} (Figure~\ref{fig:progression}A, D). For labels
+  both Claude judges agree on, $\rho_{\mathrm{wp}}$ is \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi]: below
+  the 0.923 to 0.946 that errors at measured rates give without order, inside the 0.786 to 0.981 they give over the
+  bounds the data leave open. An expert who saw each goal alone puts the adjacent switch rate at 0.051 (exact
+  interval [0.011, 0.131]) against the judges' 0.109.
+  % DRAFT
+  \item \textbf{How many proofs change area is not identified} (Figure~\ref{fig:tree-view}B, C): 2.0\% to 60.3\% by
+  labelling rule. Research repositories switch in more proofs than Mathlib (48\% to 80\% against 36\%), and the
+  reading context moves the share up or down, depending on the judge.
 \end{itemize}
-% DRAFT mixed: closing paragraph answers the title's question with the labelling lesson.
-% DRAFT feedback: the general lesson for step-by-step LLM labelling of sequential data added, with Lean as the
-% testbed; the closing sentence on context revealing or repeating an area kept.
-So whether Lean proofs wander across mathematics depends on who reads them. The lesson concerns any LLM that labels
-sequential data step by step, such as code, proofs or reasoning traces: what the labeller reads per call decides how
-ordered the labels look, and a shuffle baseline overstates order because neighbouring states look alike. Lean makes
-both measurable, since its goals are printed, its goal tree can be recovered and the same steps can be labelled under
-each context. The share of proofs that change area is not identified without step-level ground truth, and whether
-context reveals a goal's area or the judge repeats it, the data cannot tell (Section~\ref{sec:discussion}).
+% DRAFT
+Area labels give little or no gain in lemma retrieval or proof search (Section~\ref{sec:discussion}). The lesson
+concerns any LLM that labels sequential data step by step, such as code, proofs or reasoning traces: what the labeller
+reads per call decides how ordered the labels look, and a shuffle baseline overstates order because neighbouring
+states look alike. Lean makes both measurable, since its goals are printed and its goal tree can be recovered.
 
+% DRAFT
 \paragraph{Contributions.}
-% DRAFT feedback: three items shortened and a labelling protocol added as a fourth (Section 8); no number changed.
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
-  \item Area labels for the steps of \resNumProofs{} Mathlib proofs from two LLM judges, with Haiku in five reading
-  contexts and Sonnet and the StepFun judge in three, the goal tree of each proof, and code to recompute every number.
-  \item Evidence that the reading context decides how ordered these labels look, with runs along the goal tree only
-  in whole-proof labels, and that prevalence ranges from 2.0\% to 60.3\% by labelling rule.
-  \item References for order in step labels that keep goal similarity, bounded nulls for area labels in retrieval
-  and proof search, and a protocol for labelling steps with LLMs drawn from these results.
+  \item Area labels for the steps of \resNumProofs{} Mathlib proofs and six research repositories, with Haiku in five
+  reading contexts and Sonnet and the StepFun judge in three, the goal tree of each proof, and code that recomputes
+  every number.
+  \item Evidence that the reading context decides how ordered these labels look, with runs along the goal tree only in
+  whole-proof labels, and that the share of proofs that change area ranges from 2.0\% to 60.3\% by labelling rule.
+  \item References for order in step labels that keep goal similarity and label errors, bounded nulls for area labels
+  in retrieval and proof search, and a protocol for labelling steps with LLMs drawn from these results.
 \end{itemize}

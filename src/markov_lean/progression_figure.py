@@ -143,7 +143,7 @@ def draw(A: list[dict], B: list[dict], C: list[dict], D: list[dict] | None = Non
     MK = _markers(red, blue, dark, style.COLORS["red_light"])
     n = 4 if D else 3
     with style.context():
-        fig, axes = plt.subplots(1, n, figsize=(style.TEXT_WIDTH, 2.9), layout="constrained",
+        fig, axes = plt.subplots(1, n, figsize=(style.TEXT_WIDTH, 3.4), layout="constrained",
                                  gridspec_kw={"width_ratios": [0.85, 1.1, 1.0, 0.7][:n]})
         xlim = (0.6, 1.12)
         for ax in axes[:3]:
