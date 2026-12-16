@@ -15,7 +15,7 @@ the judge repeats itself (one judge, 111 proofs, Section~\ref{sec:switches}); \c
 
 % DRAFT
 \paragraph{Beyond Lean.} A judge that reads the whole proof sees each goal next to the goals around it and labels
-them in one answer, so it can carry an area from one step to the next; a judge that reads one goal cannot. The same
+them in one answer, so its labels of nearby steps can depend on each other; a judge that reads one goal cannot. The same
 set-up arises wherever an LLM labels the steps of a sequence in one call, such as code edits, dialogue turns or the
 steps of a reasoning trace. Our evidence comes from Lean alone and from three judges, two of one family, so it
 suggests, and does not show, that runs in such labels are a joint property of the sequence and the labeller. Testing
@@ -26,7 +26,6 @@ $\rho_{\mathrm{wp}}$, which Isabelle's and Coq's printed goals would also allow.
 % DRAFT
 \paragraph{Area labels downstream.}
 \label{sec:premises}
-One might expect area labels to help a prover, since a goal in one area could look for lemmas filed in that area.
 Proofs cross areas by citing lemmas from other areas, and area labels do not help a prover find them: restricting
 lemma retrieval to the goal's area lowers recall, and area priors in a small proof-search experiment change few
 problems. A bonus for lemmas cited after a switch raises recall@100 (share of cited lemmas in the top 100) on the
@@ -51,7 +50,7 @@ needs testing before it is applied to other sequences.
 \begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
   \item Report the reading context, the judge and the prompt with every label set: the context alone moved Haiku's
   $\rho_{\mathrm{wp}}$ from 0.855 to 1.019 on the same proofs.
-  \item For claims about order between steps, label each step from its own input alone, and treat runs in labels
+  \item For claims about order between steps, label each step from its own input alone, compare adjacent and far switch rates, and treat runs in labels
   made from the whole sequence as a property of the labeller until shown otherwise.
   \item Measure noise with two calls or two judges on the same steps, and carry the measured error rates into a
   no-order reference rather than comparing with 1.
@@ -66,6 +65,6 @@ needs testing before it is applied to other sequences.
 area. Under labelling rules that keep every labelled step, many proofs change area, more in human-written research
 repositories than in Mathlib, but how many depends on the rule. Whether the changes come in runs depends on what the labeller reads:
 whole-proof labels switch less between neighbouring goals, and goals linked in the goal tree, than between far
-goals, while labels of one goal at a time do not. For anyone who labels proof steps, or other sequences, with an LLM, the reading context is part of
-the measurement and belongs in every report of it, next to the judge and the prompt. Whether Lean proofs wander
+goals, while labels of one goal at a time do not. For anyone who labels proof steps with an LLM, the reading context is part of
+the measurement and belongs in every report of it, with the judge and prompt. Whether Lean proofs wander
 across mathematics depends on who reads them.
