@@ -38,6 +38,12 @@ it in the proof, numbered 1 to 3, and only the middle label kept) and ``premises
 names of the lemmas the tactic cites, from ``data/repro/premise_labels.parquet``, added under the tactic).
 Judge names: ``<model>#neighbours_bare`` and ``<model>#premises_bare``.
 
+A third design, ``PROOF_VIEW_DESIGN`` (``--design proof_view``, capped at $16 and run only on the author's yes),
+labels the same 2,000 proofs with ``claude-haiku-5-5`` once in the ``proof`` view of ``markov_lean.proof_view``:
+each request shows the whole proof as the judges see it (theorem name hidden, statement kept) and asks for the
+area of one target step, under prompt ``pv1``; the answer echoes the step number it labelled, and both numbers
+are kept. Judge name: ``<model>#proof_view``. It is the Claude counterpart of the free StepFun proof-view run.
+
 Exit codes of ``advance``: 0 all labels collected, 10 something was submitted (save the folder, then call
 again), 3 waiting on batches, 2 stopped by the budget check.
 """
@@ -58,6 +64,7 @@ from . import judge as J
 from . import nim_context_control as ncc
 from . import one_goal as og
 from . import prompts as P
+from . import proof_view as pv
 
 DEFAULT_OUT = Path("results") / "claude_one_goal"
 VIEWS = ("statement", "goal")
@@ -67,6 +74,7 @@ CHUNK = 10000
 DEFAULT_MAX_USD = 68.0  # the author's approved amount (Dec 15 2026); gates the projection from billed tokens
 NEIGHBOURS = "neighbours"
 PREMISES = "premises"
+PROOF_VIEW = pv.CONDITION
 DEFAULT_PREMISES = Path("data") / "repro" / "premise_labels.parquet"
 
 DEFAULT_DESIGN = {
@@ -88,7 +96,18 @@ CONTEXTS_DESIGN = {
         "claude-haiku-5-5": {"proofs": 2000, "repeats": 1, "expert": False, "no_bookkeeping": False},
     },
 }
-DESIGNS = {"one_goal": DEFAULT_DESIGN, "contexts": CONTEXTS_DESIGN}
+PROOF_VIEW_DESIGN = {
+    "seed": 0,
+    "proofs": 2000,
+    "views": (PROOF_VIEW,),
+    "max_usd": 16.0,
+    "out": Path("results") / "claude_proof_view",
+    "prefix": "pv",
+    "models": {
+        "claude-haiku-5-5": {"proofs": 2000, "repeats": 1, "expert": False, "no_bookkeeping": False},
+    },
+}
+DESIGNS = {"one_goal": DEFAULT_DESIGN, "contexts": CONTEXTS_DESIGN, "proof_view": PROOF_VIEW_DESIGN}
 
 SYSTEM_NO_BOOKKEEPING = J.SYSTEM_PROMPT.replace(" " + P.BOOKKEEPING_LINE, "")
 if SYSTEM_NO_BOOKKEEPING == J.SYSTEM_PROMPT:  # the production prompt changed; this copy must be redone by hand
@@ -100,6 +119,9 @@ def judge_name(model: str, condition: str, repeat: int = 1) -> str:
         return f"{model}#{NO_BK}"
     if condition in (NEIGHBOURS, PREMISES):
         base = f"{model}#{condition}_bare"
+        return base if repeat == 1 else f"{base}_r{repeat}"
+    if condition == PROOF_VIEW:
+        base = f"{model}#{PROOF_VIEW}"
         return base if repeat == 1 else f"{base}_r{repeat}"
     base = f"{model}#one_goal" if condition == "statement" else f"{model}#one_goal_bare"
     return base if repeat == 1 else f"{base}_r{repeat}"
@@ -129,7 +151,7 @@ def plan_units(proofs: list[J.Proof], expert: list[tuple[J.Proof, int]], design:
                 mine.append((model, "proofs", NO_BK, 1, p.proof_id, -1))
         random.Random(design["seed"] * 1000 + mi).shuffle(mine)
         tag = "h" if "haiku" in model else "s" if "sonnet" in model else f"m{mi}"
-        prefix = "og" if "views" not in design else "cx"
+        prefix = design.get("prefix", "og" if "views" not in design else "cx")
         units += [[f"{prefix}-{tag}-{i:07d}", *u] for i, u in enumerate(mine)]
     return units
 
@@ -175,6 +197,15 @@ def request_for(unit: list, by_id: dict[str, J.Proof], cfg: J.JudgeConfig,
     cid, model, _set, cond, _r, pid, step = unit
     judge = next(j for j in cfg.judges if j.model == model)
     proof = by_id[pid]
+    if cond == PROOF_VIEW:
+        return {"custom_id": cid, "params": {
+            "model": model,
+            "max_tokens": judge.max_tokens,  # thinking counts toward this
+            "system": P.SYSTEM_PROMPT_PROOF_VIEW,
+            "messages": [{"role": "user", "content": P.render_user_proof_view(pv.target_view(proof, step))}],
+            "output_config": {"effort": judge.effort,
+                              "format": {"type": "json_schema", "schema": P.output_schema_proof_view()}},
+        }}
     if cond == NO_BK:
         system, shown = SYSTEM_NO_BOOKKEEPING, proof
     elif cond == NEIGHBOURS:
@@ -200,6 +231,8 @@ def estimate(units: list[list], by_id: dict[str, J.Proof], cfg: J.JudgeConfig,
     """Heuristic tokens and dollars per model at the batch price (3 characters per token: errs high)."""
     schema = json.dumps(J.output_schema())
     sys_tok = {s: J._tokens(s + schema, cfg.chars_per_token) for s in (J.SYSTEM_PROMPT, SYSTEM_NO_BOOKKEEPING)}
+    pv_schema = json.dumps(P.output_schema_proof_view())
+    sys_tok[P.SYSTEM_PROMPT_PROOF_VIEW] = J._tokens(P.SYSTEM_PROMPT_PROOF_VIEW + pv_schema, cfg.chars_per_token)
     per: dict[str, dict] = {}
     for u in units:
         r = request_for(u, by_id, cfg, premises)["params"]
@@ -314,6 +347,26 @@ def submit_range(client: Any, model: str, mine: list[list], start: int, end: int
 # --------------------------------------------------------------------------- collect
 
 
+def proof_view_rows(result: Any, proof: P.TargetProof, name: str) -> tuple[list[dict], dict | None]:
+    """One proof-view batch result as ``proof_view.parse_answer`` rows (asked and echoed step both kept)."""
+    res = J._get(result, "result")
+    base = {"proof_id": proof.proof_id, "judge": name}
+    if J._get(res, "type") != "succeeded":
+        return [], {**base, "issue": J._get(res, "type"), "detail": J._get(J._get(res, "error"), "type")}
+    message = J._get(res, "message")
+    stop = J._get(message, "stop_reason")
+    if stop == "refusal":
+        return [], {**base, "issue": "refusal", "detail": J._get(J._get(message, "stop_details"), "category")}
+    if stop == "max_tokens":
+        return [], {**base, "issue": "max_tokens", "detail": "raise max_tokens or lower effort"}
+    text = next((J._get(b, "text") for b in J._get(message, "content", []) if J._get(b, "type") == "text"), None)
+    try:
+        data = json.loads(text)
+    except (TypeError, json.JSONDecodeError):
+        return [], {**base, "issue": "bad_json", "detail": (text or "")[:200]}
+    return pv.parse_answer(data, proof, name)
+
+
 def collect_batch(client: Any, b: dict, units_by_id: dict[str, list], cfg: J.JudgeConfig, out: Path,
                   shown_steps: dict[str, list[int]], by_id: dict[str, J.Proof] | None = None) -> dict:
     """Label rows (true steps) and billed usage of one ended batch; rows go to batches/<id>.parquet."""
@@ -337,6 +390,14 @@ def collect_batch(client: Any, b: dict, units_by_id: dict[str, list], cfg: J.Jud
             tok["cache_read"] += J._get(usage, "cache_read_input_tokens", 0) or 0
         name = judge_name(model, cond, rep)
         pos = 1
+        if cond == PROOF_VIEW:
+            if by_id is None:
+                raise ValueError("the proof view needs the proofs to check the echoed step")
+            r, issue = proof_view_rows(result, pv.target_view(by_id[pid], step), name)
+            rows += r
+            if issue:
+                issues.append({**issue, "custom_id": cid, "true_step": step})
+            continue
         if cond == NO_BK:
             entry = {"proof_id": pid, "judge": name, "steps": shown_steps.get(pid, [])}
         elif cond == NEIGHBOURS:
@@ -355,6 +416,9 @@ def collect_batch(client: Any, b: dict, units_by_id: dict[str, list], cfg: J.Jud
         if issue:
             issues.append({**issue, "custom_id": cid, "true_step": step})
     df = J.labels_frame(rows)
+    if rows and "echoed_step" in rows[0]:  # proof view: keep the asked and echoed step numbers too
+        extra = pd.DataFrame(rows, columns=["asked_step", "echoed_step", "shown_offset"]).astype("Int64")
+        df = pd.concat([df, extra], axis=1)
     (out / "batches").mkdir(parents=True, exist_ok=True)
     df.to_parquet(out / "batches" / f"{b['id']}.parquet", index=False)
     if issues:
