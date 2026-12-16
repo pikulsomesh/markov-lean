@@ -19,7 +19,7 @@ $\rho_{\mathrm{wp}}$ are as in Appendix~\ref{app:goal_focus}.
 but not which step produced which goal. We link each step to its \emph{parent}, the step that produced the goal it
 works on, by matching goal text. A goal printed after step $s$ and not already waiting before $s$ is
 \emph{created} by $s$. A step's goal is linked to the most recent unused created copy of the same goal (exact
-match); failing that, to a step that added a hypothesis whose type is the step's target (the body of a
+match); failing that (4 steps), to the latest step whose printed goals show it without having created it; failing that, to a step that added a hypothesis whose type is the step's target (the body of a
 \texttt{have}); failing that, to the most recent step that created a goal with the same target. Of the 120{,}136
 steps after the first step of a proof, 84.9\% link exactly, 4.5\% through a hypothesis and 1.8\% by target only.
 The remaining 8.7\% stay unlinked: their goals are made inside terms (\texttt{(by positivity)} in an argument, a
@@ -61,6 +61,20 @@ proofs with at least one area change is 32.8\% [31.8, 33.8] along tree edges and
 trace (the headline prevalence); the difference, over paired resamples, $-3.1$ points [$-3.5$, $-2.7$], is proofs whose only switches are jumps between branches.
 Restricted to the proofs in which every goal is linked (36{,}058 tree edges), the tree ratio is 0.696 [0.648,
 0.743], classifier-adjusted 0.794 [0.718, 0.880].
+
+% DRAFT feedback: new paragraph, the unlinked steps handled two other ways (results/robustness/unlinked_steps/REPORT.md;
+% src/markov_lean/unlinked_steps.py; 1,000 resamples, seed 0).
+\paragraph{Unlinked steps.} 10{,}467 steps (8.7\% of those after a proof's first) are linked by no rule, in 3{,}967
+of the 8{,}423 proofs. They never form a tree edge, so the choice concerns only the reference pairs. Rebuilding the
+labelled tree, pairs and similarity cells for each variant, with the same cross-fitted classifier and 1{,}000
+resamples, the headline rule (unlinked steps hung under their trace predecessor for distances) gives 0.680 [0.653,
+0.709], classifier-adjusted 0.745 [0.700, 0.794]. Leaving out the 3{,}733 of the 7{,}781 proofs with any unlinked
+step gives 0.709 [0.658, 0.758], classifier-adjusted 0.804 [0.728, 0.888] (4{,}048 proofs, 36{,}058 edges); this
+differs from the 0.696 above because the cells are refitted on these proofs alone. Making each unlinked step the root
+of a tree of its own, so that a proof is a forest and pairs in different trees have no tree distance, keeps the
+74{,}470 edges, cuts the reference pairs from 424{,}305 to 296{,}860 and gives 0.698 [0.667, 0.728],
+classifier-adjusted 0.765 [0.716, 0.819]. The tree-edge ratio moves by at most 0.029, about half the width of its
+interval.
 
 \paragraph{Order of sibling goals.} The tree fixes which goal comes from which, but not the order in which
 independent goals are worked on: Lean accepts the subtrees of sibling goals in any order (using \texttt{swap},

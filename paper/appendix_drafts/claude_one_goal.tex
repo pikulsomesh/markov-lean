@@ -153,3 +153,48 @@ not tree edges 0.990 [0.968, 1.012] (0.984). The goal-similarity cells are refit
     \bottomrule
   \end{tabular}
 \end{table}
+
+% DRAFT feedback: new subsection, propensity weighting against exact similarity cells for the Haiku context contrasts.
+% Every number from results/robustness/propensity_ratio/REPORT.md (src/markov_lean/propensity_ratio.py; 2,000
+% bootstrap draws, seed 0; no API call).
+\subsection{Propensity weights instead of exact similarity cells}
+\label{app:propensity}
+
+$\rho_{\mathrm{wp}}$ compares each adjacent pair only with far pairs (3 to 10 labelled steps apart) of the same proof in
+the same cell of the three similarity measures, so adjacent pairs with no such far pair drop out. On the 2{,}114
+proofs that Haiku labelled in contexts A, B and C (30{,}763 steps labelled in all three; 28{,}649 adjacent and
+141{,}448 far pairs), exact cells keep 13{,}753 adjacent pairs (48.0\%). As an alternative we fit a logistic model of
+whether a pair is adjacent from the same similarity variables (26 features; McFadden $R^2$ 0.215; fitted
+probabilities 0.043, 0.090 and 0.835 at the 1st, 50th and 99th percentiles), and weight every far pair by the odds of
+that fitted probability, normalised within the proof (keeping 99.6\% of adjacent pairs) or within the proof and a
+coarse cell of 25 (the target Jaccard bin by the quintile of the full-goal cosine distance; 69.4\%). All three
+estimators use the same pairs and bootstrap draws, so the whole-over-one-goal ratios are paired. The propensity model
+is fitted once and not refitted inside the bootstrap, so the intervals leave out its fitting error.
+
+\begin{table}[h]
+  \caption{Haiku's whole-proof (A) over one-goal (B: statement shown; C: hidden) $\rho_{\mathrm{wp}}$ under three ways
+  of matching adjacent to far pairs, on 2{,}114 proofs. Balance: the largest absolute standardised mean difference
+  between adjacent pairs and far pairs as weighted, over the four similarity variables (0 is balanced; 0.870 with no
+  matching). 95\% bootstrap intervals over proofs.}
+  \label{tab:propensity}
+  \centering\small
+  \begin{tabular}{@{}lllll@{}}
+    \toprule
+    Matching & A over B & A over C & Adjacent pairs kept & Balance \\
+    \midrule
+    Exact cells (main text) & 0.864 [0.823, 0.907] & 0.838 [0.796, 0.881] & 48.0\% & 0.023 \\
+    Weights within proof & 0.802 [0.771, 0.831] & 0.814 [0.783, 0.845] & 99.6\% & 0.307 \\
+    Weights within proof and coarse cell & 0.825 [0.787, 0.862] & 0.828 [0.791, 0.869] & 69.4\% & 0.050 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:propensity} gives the results. Every interval lies below 1. Weights within the proof alone keep almost
+every adjacent pair but leave the adjacent pairs more similar than the weighted far pairs (largest standardised
+difference 0.31, in the full-goal cosine distance), because within one proof the far pairs often do not cover the
+adjacent pairs' similarity; the more of that extra similarity is left, the lower each context's own ratio (A: 0.770
+within proof, 0.830 within proof and coarse cell, 0.855 exact). Weights within the proof and coarse cell balance the
+variables to 0.05 or less and give 0.825 and 0.828. The whole-over-one-goal contrast thus does not depend on using
+exact cells; with exact cells it is the closest of the three to 1. These bootstrap intervals for exact cells, [0.823,
+0.907] and [0.796, 0.881], come from this analysis's 2{,}000 draws and differ slightly from those of
+Table~\ref{tab:claude-one-goal}.

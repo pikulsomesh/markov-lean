@@ -12,8 +12,15 @@ before tactic $t$, from the \texttt{random} training split of LeanDojo Benchmark
 traced proofs have one to four tactics, too few to change area, so we keep the \resNumProofs{} proofs with at least
 8 tactics (\resNumSteps{} steps; Table~\ref{tab:data} in Appendix~\ref{app:repro}). LeanDojo lists steps in trace
 order, which puts the tactics inside a nested \texttt{have ... := by} block after the enclosing block's steps. Each
-step also works on one goal and leaves new ones, so a proof is a tree of goals; we recover this tree from the goals
-before and after each tactic (Appendix~\ref{app:goal_tree}). A step's premises are the lemmas it cites; its
+step also works on one goal and leaves new ones, so a proof is a tree of goals.
+% DRAFT feedback: the rule that recovers goal-tree edges stated (src/markov_lean/goal_tree.py, link_proof; shares
+% from results/robustness/goal_tree/REPORT.md).
+We recover it from the printed goals (Appendix~\ref{app:goal_tree}). A goal printed after a step and not waiting
+before it is created by that step. A step's goal is linked to the latest step that created the identical goal text
+and whose copy is not yet used (84.9\% of steps after the first); failing that, to a step that added a hypothesis
+whose type is the goal's \emph{target}, the statement after the hypotheses (the body of a \texttt{have}; 4.5\%);
+failing that, to the latest step that created a goal with the same target (1.8\%). The other 8.7\%, goals made
+inside terms such as \texttt{<;>} combinators, stay unlinked and form no tree edge. A step's premises are the lemmas it cites; its
 \emph{premise area} is the MSC class of the majority Mathlib folder of those lemmas (Appendix~\ref{app:repro}), a
 label of what the step uses rather than what its goal is about.
 
@@ -32,13 +39,10 @@ Judges from five other developers label 171 of the gold problems; three of them,
 StepFun's Step 5 preview (the \emph{StepFun judge}), also label Mathlib subsets (Appendix~\ref{app:third-judge}).
 
 % DRAFT mixed: the context list set as one paragraph, since Section 1 now defines the contexts; content unchanged.
-The \emph{reading contexts} of Section~\ref{sec:intro} are: A, the theorem and all its steps in one request (the
-main labels); As, as A with the steps in random order; B, one goal and its tactic per request, with the theorem's
-name and statement; C, as B with name and statement hidden; D, the previous, current and next goal, statement
-hidden; and E, as C with the names of the lemmas the tactic cites.
-% DRAFT mixed: first clause cut, since Section 1 now says it.
-Runs in one-goal labels can come only from the goals themselves or from errors. Contexts D and E, labelled by Claude Haiku 5.5 on 2{,}000 of the proofs it labelled in B and C,
-separate nearby goals and lemma names from the rest of the proof.
+% DRAFT feedback: shortened for space, since Section 1 defines A to E.
+The \emph{reading contexts} A to E are those of Section~\ref{sec:intro}; A gives the main labels, D hides the
+statement, and As is A with the steps in random order. Runs in one-goal labels can come only from the goals
+themselves or from errors. Haiku labelled D and E on 2{,}000 of the proofs it labelled in B and C.
 
 \subsection{Three quantities}
 \label{sec:coherence-def}
@@ -59,8 +63,7 @@ most common area.
 The raw ratio $\rho = \bar s / \bar s_{\mathrm{shuf}}$ (bars average over proofs) is below 1 when areas come in
 runs. Because consecutive goals are near copies, we compare adjacent steps only with steps of the same proof whose
 goals are equally similar. Each pair $(t,u)$ of labelled steps at most 10 positions apart goes into a cell $c$ set
-by three similarity measures of its goals: the Jaccard similarity of the two targets (the statements after the
-hypotheses; shared over all distinct tokens, five bins with one for identical targets) and the cosine distances of
+by three similarity measures of its goals: the Jaccard similarity of the two targets (shared over all distinct tokens, five bins with one for identical targets) and the cosine distances of
 term frequency--inverse document frequency (TF-IDF) vectors of the full goals and of the targets (10 and 5
 quantiles). With $A_{pc}$ the adjacent pairs and $F_{pc}$ the pairs at least 3 apart of proof $p$ in cell $c$,
 over strata holding both,
@@ -79,8 +82,11 @@ the judges' labels and cross-fitted over Mathlib files) on the same pairs; it is
 no more than a labeller that reads one goal. Label errors also move $\rho_{\mathrm{wp}}$: errors independent across
 % DRAFT mixed: the proposition's appendix and its assumption named.
 steps and of the goal pull it toward 1 (Proposition~\ref{prop:noise}, Appendix~\ref{app:formal-noise}), errors repeated on neighbouring steps pull it below 1, so
-the no-order reference is a range, which we simulate from error rates measured on our data
-(Appendix~\ref{app:error_persistence}).
+the no-order reference is a range.
+% DRAFT feedback: what enters the error simulation stated (appendix_drafts/error_persistence.tex, tree_no_order.tex).
+We simulate it by laying errors over labels from three labellers that read one goal, on the real proofs, at rates measured
+on our data: wrong labels independent across steps, errors that persist over a run of steps, and \emph{off-by-one
+shifts}, labels that belong to the previous or next step (Appendix~\ref{app:error_persistence}).
 
 \emph{Transitions.} A \emph{tree edge} joins a step to the step that works on a goal it produced: a
 \emph{continuation} when the parent produced one goal, a \emph{split} when it produced several. We compute the

@@ -10,7 +10,7 @@
   % DRAFT mixed: the 13 problems described as leaving the strict set, as App. gold-by-source says.
   \caption{Reliability checks on the area labels. Accuracy against gold areas is a check on statements; the other
   rows are on proof steps. 95\% bootstrap intervals (exact for the expert's rows). Gold accuracy is on 533 problems, after
-  13 that both judges got wrong moved to a family label (88.8\% and 87.5\% on all 546). Vote: the 158 problems all seven judges labelled. Repeat:
+  13 that both judges got wrong moved to a label naming a group of classes (88.8\% and 87.5\% on all 546). Vote: the 158 problems all seven judges labelled. Repeat:
   statement shown; hidden.}
   \label{tab:reliability}
   \small
@@ -21,9 +21,7 @@
     \midrule
     Haiku, gold accuracy & \resGoldAccHaiku\% [\resGoldAccHaikuLo, \resGoldAccHaikuHi] & \resGoldStrict{} statements \\
     Sonnet, gold accuracy & \resGoldAccSonnet\% [\resGoldAccSonnetLo, \resGoldAccSonnetHi] & same \\
-% DRAFT r24: name-free gold accuracy, PutnamBench (results/gold_by_source/REPORT.md, tags stratum).
-    \quad PutnamBench only & 90\%; 87\% & 128 problems \\
-    Most common area & \resGoldMajority\% & same \\
+% DRAFT feedback: PutnamBench and most-common-area rows left to the text for space.
     Seven judges, vote & 89.6\% [84.5, 94.0] & 158 problems \\
 % DRAFT r24: "family" worded as developer, as in the text.
     \quad one developer out & 88.3\% to 90.2\% & same \\
@@ -44,23 +42,24 @@
 % DRAFT r24: paragraph shortened for space (values left to Table 1); accuracy before the 13-label correction and on
 % the name-free PutnamBench subset added (App. gold-by-source); judges counted by developer; 158 against 171 explained.
 % DRAFT mixed: the 13 relabelled problems described as leaving the strict set (App. gold-by-source).
+% DRAFT feedback: shortened for space (values in Table 1); "family label" replaced by what it is, a label naming a
+% group of classes (Table data); the Mistral note left to Appendix third-judge.
 \paragraph{Accuracy against fixed answers.} On the strict gold set, statements whose area is fixed by their source,
-Haiku and Sonnet reach \resGoldAccHaiku\% [\resGoldAccHaikuLo, \resGoldAccHaikuHi] and \resGoldAccSonnet\%
-[\resGoldAccSonnetLo, \resGoldAccSonnetHi] exact accuracy (\resGoldMajority\% for always naming the most common
-area); 88.8\% and 87.5\% on all 546 problems, 13 of which, mislabelled and wrong for both judges, left the
-strict set for a family label; and 90\% [83, 94] and
-87\% [80, 92] on the 128 PutnamBench statements, whose names carry no area (Appendix~\ref{app:gold-by-source}).
-Seven judges from six developers, voting, reach 89.6\% [84.5, 94.0] on the 158 problems all of them labelled (a
-Mistral Large 4 judge stopped after 158 of 171 and saved no Mathlib labels, so it enters only this vote). Their
-errors fall on the same problems, so more judges buy little accuracy (Table~\ref{tab:reliability};
-Appendix~\ref{app:third-judge}).
+Haiku and Sonnet reach \resGoldAccHaiku\% and \resGoldAccSonnet\% exact accuracy (\resGoldMajority\% for always
+naming the most common area); 88.8\% and 87.5\% on all 546 problems, 13 of which, mislabelled at the source and
+wrong for both judges, moved to a label naming a group of classes; and 90\% and 87\% on the 128 PutnamBench
+statements, whose names carry no area (Appendix~\ref{app:gold-by-source}). Seven judges from six developers, voting,
+reach 89.6\% on the 158 problems all of them labelled; their errors fall on the same problems, so more judges buy
+little accuracy (Table~\ref{tab:reliability}; Appendix~\ref{app:third-judge}).
 
 % DRAFT blind: two expert passes, statement shown and goal alone (App. expert; results/calibration/expert,
 % results/robustness/ppi_exact, results/reframe/blind_check). Labelling time left out.
 % DRAFT mixed: the first pass's far pairs named, so the step count adds up (App. expert); the goal-only rate read
 % against its interval, which includes the judges' rate, and the unsure-free subset said to be the expert's choice.
-\paragraph{Agreement with an expert.} One author, acting as the expert, labelled steps from
-consensus-labelled pairs, judge switches over-sampled, with no judge label shown. Given goal, tactic and statement
+% DRAFT feedback: single-annotator limitation stated (one author, both passes, aims known, no second rater).
+\paragraph{Agreement with an expert.} One author, acting as the expert and knowing the study's aims, labelled steps
+from consensus-labelled pairs in two passes, judge switches over-sampled, with no judge label shown; no second person
+rated them. Given goal, tactic and statement
 (301 steps from adjacent and far pairs), the expert mostly labelled the theorem's area and split 6 of 23 judge switches. Given the goal alone (200
 steps from 50 switches and 50 stays), the expert agrees with the consensus on 80\% [71, 87] of steps at stays and
 37\% [28, 47] at switch ends; the population-weighted adjacent switch rate is 0.051, exact 95\% interval [0.011,
@@ -68,8 +67,8 @@ steps from 50 switches and 50 stays), the expert agrees with the consensus on 80
 the expert chose; Appendix~\ref{app:expert-blind}).
 
 % DRAFT r24: stability and goal-text paragraphs merged and shortened for space (values in Table 1).
+% DRAFT feedback: first sentence shortened for space.
 \paragraph{Stability and goal text.} Haiku repeats its one-goal labels on 95.5\% and 95.9\% of steps, and two
-whole-proof runs agree on 85.1\%; repeats bound noise between runs, not how much noisier one-goal labels are
-(Section~\ref{sec:switches} tests that). A classifier that sees only a step's goal matches the consensus on 74.3\%
+whole-proof runs agree on 85.1\%; this bounds noise between runs only. A classifier that sees only a step's goal matches the consensus on 74.3\%
 of steps with Mathlib files held out and 57.8\% with folders held out (Appendix~\ref{app:context-free}): most of an
 area label is in the goal itself.

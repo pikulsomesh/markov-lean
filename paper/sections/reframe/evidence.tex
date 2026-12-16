@@ -5,36 +5,44 @@
 
 % DRAFT mixed: claim stated for area labels of Lean proof steps; the judge dependence named (Sonnet, shuffled
 % reading order, Table shuffled-variants); otherwise as before.
+% DRAFT feedback: the shuffle sentence moved to the protocol paragraph.
 \paragraph{What we claim.} What an LLM judge reads changes the order of its area labels of Lean proof steps: for all
 three judges compared on the same proofs, whole-proof labels put adjacent steps in one area more often than one-goal
 labels with the statement hidden (with it shown, only Haiku's contrast excludes 1), and the runs sit on goal-tree
-edges, where Haiku reading one goal puts none. The size of the effect depends on the judge. A shuffle overstates
-this order: matching takes the consensus ratio from 0.71 to \resCoherenceWP{}.
+edges, where Haiku reading one goal puts none. The size of the effect depends on the judge.
 
 % DRAFT (reframe-labelling): for his wording
 \paragraph{What we do not claim.} We claim no prevalence: 2.0\% (switches a labeller using no LLM confirms with the
-same codes) to 60.3\% (one judge alone) of proofs change area, a range the data cannot narrow without step-level
-ground truth. Nor do we claim coherence beyond whole-proof labels, that context reveals rather than
+same codes) to 60.3\% (one judge alone) of proofs change area, a range the data cannot narrow. Nor do we claim coherence beyond whole-proof labels, that context reveals rather than
 repeats a goal's area, that all judges respond alike (D and E use Haiku only), that area labels help
 provers, or that switch labels are correct.
 
 % DRAFT r24: limitations shortened for space; the one-goal sample's stratification and its reweighted contrast
 % added (results/reframe/population_hygiene/REPORT.md part 2).
+% DRAFT feedback: Mathlib API layering and the merged-code check added (results/robustness/grouped_ratio/REPORT.md,
+% api_idioms and coarse6 rows, switches table); the expert limitation states one author, both passes, no second
+% rater, aims known; the one-goal sample's skew moved to Section 5; unlinked steps point to Section 6's checks;
+% the matched-pair coverage sentence cut here, since Section 3 states it.
 \paragraph{Limitations.} Switch rates per move reflect Mathlib's proof style as much as the mathematics, and MSC
-classes mix subject with idiom: analysis written through filters can read as topology. The whole-proof judges see
-the theorem's name and the tactic text, which names cited lemmas; their prompt gives bookkeeping goals the area of
-the surrounding argument (Appendix~\ref{app:judge-prompt}), and they may have seen Mathlib in training. Independent
-errors pull one-goal $\rho_{\mathrm{wp}}$ toward 1 and can hide a small order effect, and the classifier's own
-errors (Proposition~\ref{prop:noise}) can make classifier-adjusted values under-correct. One expert, an author, labelled
-501 steps in two passes, with no second human rater.
-% DRAFT r24: the sample's design stated as the group table shows it (33 of 41 proof-label groups give one proof;
-% results/reframe/population_hygiene/REPORT.md part 2), replacing "rare areas are over-represented".
-The 2{,}000-proof one-goal sample is not proportional to proof area (33 of 41 areas give one proof); reweighted to all proofs (effective size 78), Haiku's whole over one-goal
-ratio is 0.70 [0.55, 0.84] with the statement and 0.75 [0.68, 0.83] without (Appendix~\ref{app:population-checks}).
-The matched ratio covers 44.5\% of adjacent pairs, which switch more than the rest (0.129 against 0.093). Steps
-that no rule links to a parent goal form no tree edge (Appendix~\ref{app:goal_tree}).
+classes mix subject with library idiom: Mathlib puts filters in 54 (general topology), measures in 28 and finite sets
+in 05, so some switches are between interfaces, not areas. Merging the codes \{26, 28, 54\} and \{12, 13, 16\}
+removes 24.2\% of the 9{,}069 adjacent consensus switches (22.7\% and 1.5\%); prevalence falls from 35.9\% to
+30.6\% and $\rho_{\mathrm{wp}}$ is 0.880 [0.853, 0.906] against 0.897; six broad groups of codes
+give 23.5\% and 0.902 [0.870, 0.933] (Appendix~\ref{app:area-chord}). The whole-proof
+judges see the theorem's name and the tactic text, which names cited lemmas; their prompt gives bookkeeping goals the
+area of the surrounding argument (Appendix~\ref{app:judge-prompt}), and they may have seen Mathlib in training.
+Independent errors pull one-goal $\rho_{\mathrm{wp}}$ toward 1 and can hide a small order effect, and the
+classifier's own errors (Proposition~\ref{prop:noise}) can make classifier-adjusted values under-correct. One author
+labelled all 501 expert steps in both passes, knowing the study's aims; no second person rated them.
+
+% DRAFT feedback: new paragraph, a labelling protocol drawn from the context A to E results (Sections 4 to 6).
+\paragraph{A protocol for labelling steps with LLMs.} We suggest five practices, tested only on Lean proofs. Report
+the reading context, which alone moved Haiku's $\rho_{\mathrm{wp}}$ from 0.855 to 1.019. For order between steps,
+label each step from its goal alone (context B or C): whole-proof labels carry runs along the goal tree that one-goal
+labels lack. Measure noise with two calls or two judges. Compare adjacent steps with similarity-matched pairs in the
+same unit, not with a shuffle (0.71 against \resCoherenceWP{} here). Check that labels align with their steps:
+shifts of 4.6\% of labels move the no-order reference from 0.963--0.989 to 0.923--0.946.
 
 % DRAFT mixed: conclusion answers the title's question for Lean and keeps the recommendation to Lean proofs.
-\paragraph{Conclusion.} Whether Lean proofs wander across mathematics depends on who reads them. Studies of Lean
-step labels should report what the labeller reads and use references that keep goal similarity; we tested no other
-sequences.
+% DRAFT feedback: recommendation moved to the protocol paragraph above.
+\paragraph{Conclusion.} Whether Lean proofs wander across mathematics depends on who reads them.

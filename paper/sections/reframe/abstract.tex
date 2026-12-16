@@ -6,11 +6,16 @@
 % (results/error_persistence, results/reframe/trace_pinned); prevalence range 2.0%
 % (results/robustness/judge_free_agree) to 60.3% (Haiku alone, Table prevalence).
 % DRAFT mixed: for his wording
+% DRAFT feedback: general lesson for step-by-step LLM labelling of sequential data added as the last sentence, with
+% Lean and Mathlib as the testbed; the consensus sentence now says the ratio is below the no-order range at the measured
+% error rates (0.923 to 0.946; results/error_persistence/REPORT.md) and inside the range drawn over the open
+% bounds (0.786 to 0.981), instead of "within what label errors can give"; the reading-context list and two clauses shortened to make
+% room. No number changed.
 When a proof in the Lean proof assistant is labelled step by step with areas of mathematics, does it stay in one
-area or move between areas? The labels need a reader. Ours are large language model (LLM) judges, models that read
-a proof and name areas, and we control what a judge reads in each request, its reading context: the whole proof;
-one goal, the proposition still to be proved before a step, with the theorem's name and statement; one goal with
-both hidden; one goal with its two neighbouring goals; or one goal with the names of the lemmas its step cites.
+area or move between areas? The labels need a reader. Ours are large language model (LLM) judges, and we control
+what a judge reads in each request, its reading context: the whole proof; one goal, the proposition still to be
+proved before a step, with or without the theorem's name and statement; one goal with its two neighbouring goals;
+or one goal with the names of the lemmas its step cites.
 Judges name the area, a top-level class of the Mathematics Subject Classification, of each goal in \resNumProofs{} proofs from Mathlib, Lean's mathematics library. A
 within-proof matched ratio measures order: it compares adjacent steps with equally similar steps further apart in
 the same proof, and is 1 without order and below 1 when areas come in runs. The answer depends on who reads. For
@@ -18,7 +23,11 @@ Claude Haiku 5.5 on the same 2{,}114 proofs the ratio is 0.855 [0.826, 0.880] wi
 0.989 [0.950, 1.027] and 1.019 [0.978, 1.063] for one goal with or without the statement; neighbouring goals
 restore about half of this gap and lemma names none. Two other judges show a gap in the same direction when the
 statement is hidden. Runs in whole-proof labels lie on edges of the goal tree, from a goal to the goals it produces.
-For labels both judges agree on, the ratio of \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi] is within what label
-errors with no order can give, unless adjacent steps off the goal tree carry no order. How
+For labels both judges agree on, the ratio, \resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi], is below
+what label errors with no order give at the measured rates, but inside what they give when error rates,
+including labels shifted onto a neighbouring step, vary over the bounds the data leave open. How
 many proofs change area is not identified: 2.0\% to 60.3\%, by labelling rule. Area labels give little or no gain
-in lemma retrieval and proof search.
+in lemma retrieval and proof search. The lesson concerns any LLM that labels sequential data, such as code, proofs or
+reasoning traces, step by step: what the labeller reads per call decides how ordered the labels look, and a shuffle
+baseline overstates order because neighbouring states look alike. Lean, with explicit goals and a recoverable goal
+tree, is a testbed where both can be measured precisely.

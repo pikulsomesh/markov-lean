@@ -41,18 +41,20 @@ systems, look like Mathlib; and whether area information helps lemma retrieval o
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
   % DRAFT mixed: "more than which judge it is" dropped; the effect is said to depend on the judge (Sonnet's smaller
   % contrast, Table shuffled-variants).
+  % DRAFT feedback: the gold-accuracy clause left to Section 4 for space.
   \item \textbf{RQ1, reliability and reading context.} The reading context changes the order of the labels. For Haiku, $\rho_{\mathrm{wp}}$ is 0.855
   [0.826, 0.880] reading the whole proof (A) against 0.989 [0.950, 1.027] and 1.019 [0.978, 1.063] one goal at a
   time (B, C), on the same proofs. The size of the effect depends on the judge: StepFun's Step~5 preview (the StepFun
   judge) shows a similar A against C gap, Sonnet a smaller one, and shuffling the order of the steps moves Haiku's
-  labels but not Sonnet's. Accuracy on competition statements of known area (\resGoldAccHaiku\% and \resGoldAccSonnet\%) does not
-  check steps (Sections~\ref{sec:reliability} and~\ref{sec:switches}).
+  labels but not Sonnet's (Sections~\ref{sec:reliability} and~\ref{sec:switches}).
   % DRAFT mixed: residual coherence read against the measured error ranges, not the central setting alone; the
   % goal-only expert pass added (Appendix expert-blind).
+  % DRAFT feedback: the measured-rate range (0.923 to 0.946) now given first; the 0.786 to 0.981 range kept.
   \item \textbf{RQ2, coherence and prevalence.} Matching goal similarity removes most of the apparent order. The consensus labels, the areas
   both judges
   give, switch at 0.71 of a shuffle's rate, but $\rho_{\mathrm{wp}}$ is \resCoherenceWP{} [\resCoherenceWPLo,
-  \resCoherenceWPHi], within what label errors with no order give over their measured ranges (0.786 to 0.981). How
+  \resCoherenceWPHi], below what label errors with no order give at the measured rates (0.923 to 0.946) and within
+  what they give over their open bounds (0.786 to 0.981). How
   many proofs change area is not identified: from 2.0\% to 60.3\% by labelling rule, and \resSwitchJudgeHas\% under
   the consensus. An author shown each goal alone puts
   the adjacent switch rate at 0.051 (exact 95\% interval [0.011, 0.131], which includes the judges' 0.109;
@@ -66,27 +68,28 @@ systems, look like Mathlib; and whether area information helps lemma retrieval o
   their proofs change area (48\% to 80\%; Section~\ref{sec:projects}).
   % DRAFT mixed: recall@10 defined at first use; the soft-bonus detail left to Section 7.
   \item \textbf{RQ5, retrieval and proof search.} Proofs cross areas by citing lemmas from other areas. Restricting retrieval to the goal's area
-  loses 4.6 points of recall@10, the share of cited lemmas among the top ten retrieved, and area priors
+  loses 4.6 points of recall@10, the share of cited lemmas among the top ten retrieved; in a small proof-search
   % DRAFT r23: bound given as the range over the two priors of Table prover-bounds.
-  change at most 2.6\% to 3.4\% of competition problems in proof search (Section~\ref{sec:projects}).
+  % DRAFT feedback: worded as no detectable effect in a small experiment.
+  experiment area priors have no detectable effect (at most 2.6\% to 3.4\% of problems; Section~\ref{sec:projects}).
 \end{itemize}
 % DRAFT mixed: closing paragraph answers the title's question with the labelling lesson.
-So whether Lean proofs wander across mathematics depends on who reads them: the order in step labels is largely set
-by the reading context, a shuffle counts goal similarity and context as order, and the share of proofs that change
-area is not identified without step-level ground truth. Whether context reveals a goal's area or the judge repeats
-it, the data cannot tell (Section~\ref{sec:discussion}).
+% DRAFT feedback: the general lesson for step-by-step LLM labelling of sequential data added, with Lean as the
+% testbed; the closing sentence on context revealing or repeating an area kept.
+So whether Lean proofs wander across mathematics depends on who reads them. The lesson concerns any LLM that labels
+sequential data step by step, such as code, proofs or reasoning traces: what the labeller reads per call decides how
+ordered the labels look, and a shuffle baseline overstates order because neighbouring states look alike. Lean makes
+both measurable, since its goals are printed, its goal tree can be recovered and the same steps can be labelled under
+each context. The share of proofs that change area is not identified without step-level ground truth, and whether
+context reveals a goal's area or the judge repeats it, the data cannot tell (Section~\ref{sec:discussion}).
 
 \paragraph{Contributions.}
+% DRAFT feedback: three items shortened and a labelling protocol added as a fourth (Section 8); no number changed.
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
-  % DRAFT mixed: the Lean case study first, with every judge and its contexts named.
   \item Area labels for the steps of \resNumProofs{} Mathlib proofs from two LLM judges, with Haiku in five reading
   contexts and Sonnet and the StepFun judge in three, the goal tree of each proof, and code to recompute every number.
-  % DRAFT mixed: the labelling lesson as the main claim, with the prevalence range and the goal-only expert pass.
-  \item Evidence that the reading context decides how ordered these labels look: whole-proof labels look
-  ordered, one-goal labels show little or no order, and the whole-proof runs lie along the goal tree; prevalence
-  ranges from 2.0\% to 60.3\% by labelling rule, and a goal-only expert pass does not narrow it.
-  % DRAFT mixed: references and the downstream nulls in one item.
-  \item References for order in step labels that keep goal similarity (the within-proof matched ratio, a permutation
-  that keeps the goals, and no-order ranges from measured error rates), and bounded nulls for area labels in
-  retrieval and proof search.
+  \item Evidence that the reading context decides how ordered these labels look, with runs along the goal tree only
+  in whole-proof labels, and that prevalence ranges from 2.0\% to 60.3\% by labelling rule.
+  \item References for order in step labels that keep goal similarity, bounded nulls for area labels in retrieval
+  and proof search, and a protocol for labelling steps with LLMs drawn from these results.
 \end{itemize}
