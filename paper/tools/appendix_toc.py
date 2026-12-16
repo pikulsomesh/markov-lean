@@ -29,6 +29,18 @@ GROUPS = {
 # DRAFT (Dec 14 r13): appendix map: what each appendix supports in the main text.
 # Section labels are always listed; a subsection is listed only if it is a key here.
 SUPPORTS = {
+    "app:adjacent-far": r"adjacent and far switch rates by context, Sec.~\ref{sec:switches}",
+    "app:confound-calibration": r"labeller no-order references, Sec.~\ref{sec:switches}",
+    "app:expert-blind": r"blind expert pass, Sec.~\ref{sec:reliability}",
+    "app:haiku-noise": r"noise and Haiku's context gap, Sec.~\ref{sec:switches}",
+    "app:label-alignment": r"off-by-one labels, Sec.~\ref{sec:switches}",
+    "app:paired-stats": r"paired tree contrasts and shift curve, Sec.~\ref{sec:switches}",
+    "app:proof-view-step": r"one step per request, Sec.~\ref{sec:switches}",
+    "app:reading-order": r"copying along the reading order, Sec.~\ref{sec:switches}",
+    "app:repo-order-compare": r"repositories against Mathlib, Sec.~\ref{sec:cases}",
+    "app:rerun-blocks": r"measured one-step shifts, Sec.~\ref{sec:switches}",
+    "app:tree-null-ratio": r"tree ratio against its permutation, Sec.~\ref{sec:tree}",
+    "app:wt:rh": r"Riemann hypothesis walkthrough, Sec.~\ref{sec:cases}",
     "app:repro": r"data, code and the source of every number, Sec.~\ref{sec:data}",
     # DRAFT r17: every appendix subsection the main text cites is now listed (A.1, A.2, C.3, C.5, C.6, G.1, V.1, X.3).
     "app:judge-prompt": r"the judges' prompt, Sec.~\ref{sec:discussion}",
@@ -49,7 +61,7 @@ SUPPORTS = {
     "app:tree-no-order": r"no-order range for tree edges, Sec.~\ref{sec:tree}",
     "app:routine-tactics": r"routine steps removed, Sec.~\ref{sec:switches}",
     "app:names-hidden-vs-batched": r"StepFun rows of Table~\ref{tab:three-ratios}",
-    "app:claude-one-goal": r"Claude one-goal, neighbours and lemmas rows, Secs.~\ref{sec:switches} and~\ref{sec:tree}",
+    "app:claude-one-goal": r"Claude context rows, Sec.~\ref{sec:switches}",
     # DRAFT r24: new subsection with the population checks.
     "app:population-checks": r"reweighting, long proofs, Secs.~\ref{sec:switches} and~\ref{sec:discussion}",
     "app:two-judge-model": r"steps the judges disagree on, Sec.~\ref{sec:switches}",
@@ -98,6 +110,10 @@ SUPPORTS = {
 
 # DRAFT r18: shorter contents-page titles for the two sections whose full titles overran the line.
 SHORT = {
+    "app:claude-one-goal": r"The Claude judges on one goal, with neighbours or lemmas",
+    "app:rerun-blocks": r"Two identical Haiku calls: shifted labels and blocks",
+    "app:tree-null-ratio": r"The goal-tree ratio against its permutation",
+    "app:paired-stats": r"Paired tree contrasts and the shift curve",
     "app:rechecks": r"Four further checks",
     "app:routine-tactics": r"The headline without routine tactics or classes 03, 06 and 68",
 }

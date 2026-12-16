@@ -18,8 +18,9 @@ of them on the StepFun judge's proofs): the no-order reference is near 1 but dep
 
 % DRAFT
 \paragraph{Errors without order.} Our error rates come from gold statements, not steps, so we treat them as assumed.
-Labels with no order and errors at these rates give a $\rho_{\mathrm{wp}}$ of 0.963 to 0.989, and 0.924 to 0.946 if
-4.6\% of labels are shifted by one step, a share inferred from the timing of switches and not observed. The low end
+Labels with no order and errors at these rates give a $\rho_{\mathrm{wp}}$ of 0.963 to 0.989, and 0.923 to 0.946 if
+4.6\% of labels are shifted by one step, a share inferred from the timing of switches. Two identical Haiku calls
+imply 7.5\% [3.3, 11.7] of labels one step off per call (Appendix~\ref{app:rerun-blocks}), which includes both. The low end
 reaches the observed \resCoherenceWP{} at 7.3\% shifted labels and the whole range at 10.1\%, and over all error
 settings the range is 0.745 to 1.011. So whether the consensus labels keep order beyond label errors is not identified
 (Appendices~\ref{app:error_persistence}, \ref{app:label-alignment} and~\ref{app:paired-stats}).
@@ -29,12 +30,15 @@ settings the range is 0.745 to 1.011. So whether the consensus labels keep order
 Figure~\ref{fig:progression}B). On the same 2{,}114 proofs, Haiku's $\rho_{\mathrm{wp}}$ is 0.855 in the \cWhole{}
 context and 0.989 and 1.019 in \cStmt{} and \cGoal; the paired ratios are 0.864 [0.825, 0.908] and 0.838 [0.798,
 0.882]. Two neighbouring goals restore about half of the whole-proof runs, and cited lemma names none. Sonnet and the StepFun judge show the same direction, Sonnet with a
-smaller gap whose \cStmt{} interval includes 1. Noise added to whole-proof labels until they switch as often as one-goal labels explains none of
+smaller gap whose \cStmt{} interval includes 1. The ratio falls for different reasons: Haiku's and Sonnet's
+whole-proof labels switch more at both distances and most at far pairs (Haiku against \cStmt: adjacent +6.3 [4.8,
+7.9] and far +9.9 [8.3, 11.6] points), while the StepFun judge's switch less, most at adjacent pairs
+(Appendix~\ref{app:adjacent-far}). Noise added to whole-proof labels until they switch as often as one-goal labels explains none of
 Haiku's gap, because its whole-proof labels already switch more often, but 45\% to 72\% of the StepFun judge's; noise
 the size of the disagreement between two identical Haiku calls explains 22\% to 35\%
 (Appendices~\ref{app:noise_lag} and~\ref{app:haiku-noise}). Shown
 the steps in random order, Haiku's $\rho_{\mathrm{wp}}$ rises by 0.090 [0.011, 0.175] and Sonnet's does not move
-(+0.000 [$-$0.061, 0.065]; Appendices~\ref{app:reading-order} and~\ref{app:claude-one-goal}).
+(+0.000 [$-$0.061, 0.065]; Table~\ref{tab:shuffled-variants}).
 
 % DRAFT r29: the two readings reconciled with the random reading order (Appendix reading-order) and the first
 % one-step-per-request numbers (StepFun, partial; results/reframe/proof_view_step/REPORT.md). Noise: results/reframe/
@@ -43,21 +47,20 @@ the steps in random order, Haiku's $\rho_{\mathrm{wp}}$ rises by 0.090 [0.011, 0
 something true: a goal that introduces a variable or splits a conjunction has no area of its own, and the goals
 around it show which argument it serves. On the second, the judge makes its labels agree because it writes them all
 in one answer. Plain copying of the label just written is not the mechanism: shown the steps in a random order, no
-judge carries an area along the order in which it reads (Appendix~\ref{app:reading-order}). Asked for one step's
-label with the whole proof in view, the StepFun judge gives $\rho_{\mathrm{wp}}$ 1.007 [0.899, 1.125], against 0.935
-[0.800, 1.098] for its whole-proof labels and 1.136 [0.995, 1.282] for one goal, on the 111 proofs labelled when this
-draft was written (Appendix~\ref{app:proof-view-step}); their paired ratio, 1.078 [0.917, 1.254], does not yet
-separate the readings. Which labels are closer to the truth at a switch needs step labels of known accuracy.
+judge carries an area along the order in which it reads (Appendix~\ref{app:reading-order}). Asking for one step's
+label with the whole proof in view separates the two; on the first 111 proofs the StepFun judge gives a paired ratio
+to its whole-proof labels of 1.078 [0.917, 1.254], which does not yet separate them (Appendix~\ref{app:proof-view-step}). Which labels are closer to the truth at a switch needs step labels of known accuracy.
 
 % DRAFT
 \paragraph{Runs lie along the goal tree.}
 \label{sec:tree}
 Tree edges switch area at half the rate of trace neighbours that are not tree edges (0.087 against 0.171 per pair).
 Against pairs 3 to 10 tree edges apart in the same proof and similarity cell, the consensus tree-edge ratio is 0.680
-[0.652, 0.709], and 0.745 classifier-adjusted, while siblings sit at the classifier's own level (1.003) and trace
-neighbours that are not tree edges near 1 (Figure~\ref{fig:progression}C). It also sits below a permutation within tree depth and similarity bin and below errors with no order
-(Appendices~\ref{app:goal_tree} and~\ref{app:tree-no-order}). The runs need the whole proof: paired over the same
-2{,}000 proofs, Haiku's calibrated tree-edge ratio in the \cWhole{} context is 0.75 to 0.78 times that of each
+[0.652, 0.709], and 0.745 classifier-adjusted; against a permutation of labels within tree depth and similarity bin it is 0.911
+[0.893, 0.930], so most of the gap to far pairs is what depth and similarity give. Siblings sit at the classifier's own level (1.003) and trace
+neighbours that are not tree edges near 1 (Figure~\ref{fig:progression}C). Edges the prompt shows apart also switch less (0.943 [0.922, 0.965] of the permutation), and the ratio sits below
+errors with no order (Appendices~\ref{app:tree-null-ratio}, \ref{app:goal_tree} and~\ref{app:tree-no-order}). The runs need the whole proof: paired over the same
+2{,}000 proofs, Haiku's classifier-adjusted tree-edge ratio in the \cWhole{} context is 0.75 to 0.78 times that of each
 one-goal context, with every interval below 1 (over \cGoal{} 0.747 [0.650, 0.854], over \cNbr{} 0.784 [0.688,
 0.896]; Table~\ref{tab:contexts}, Appendix~\ref{app:paired-stats}).
 

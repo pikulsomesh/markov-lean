@@ -21,12 +21,9 @@ one-goal labels. Prevalence is a property of the labels as
 much as of the proofs.
 
 % DRAFT r28: why the rules disagree, in words.
-\paragraph{Why the rules disagree.} Each rule decides differently what counts as a change. The consensus drops every
-step on which the two Claude judges differ, so it keeps the steps whose area is clearest and loses many of those at
-the boundary between two areas. A judge alone keeps every step, including those it labels with little to go on. The
-labeller that uses no LLM names an area only when a goal mentions a definition filed in it, so it sees a switch only
-where the notation itself changes. None of these is the true count; they bracket it under different notions of
-what a change of area is.
+\paragraph{Why the rules disagree.} The consensus drops steps on which the judges differ, many at the boundary
+between two areas; a judge alone keeps every step; the labeller without an LLM sees a switch only where the notation
+changes. None is the true count.
 
 % DRAFT
 \paragraph{One proof as a tree.} Figure~\ref{fig:tree-view}A shows how a switch sits in the tree. The sphere-packing
@@ -43,7 +40,7 @@ Appendix~\ref{app:walkthroughs} walks through one switching proof of each reposi
   % DRAFT r28: two rows of two panels; contexts named with the markers of Figures 1 and 2; panel A's no-order
   % ranges drawn as bars under the rho_wp row; panel D's dotted line named; r29: the expert-chosen sure-pair subset left to
 % the appendix.
-  \caption{Reading the whole proof puts adjacent steps in one area and reading one goal does not; the runs lie on
+  \caption{Reading the whole proof lowers the switch ratio and reading one goal does not; the runs lie on
   goal-tree edges. Switch ratio: switch rate of adjacent steps over that of equally similar steps further apart in
   the same proof; 1 (dashed) is no order, below 1 means runs. (A) Mathlib consensus labels against each proof's
   shuffle, as $\rho_{\mathrm{wp}}$, and divided by a goal-only classifier's $\rho_{\mathrm{wp}}$; bars under the
@@ -98,8 +95,9 @@ Euler parts and 36.3\% of Mathlib's proofs under the same rule (Figure~\ref{fig:
 differs from the 35.9\% above only because nested tactic blocks are counted once here, which leaves 7{,}578 proofs
 with 8 or more tactics and two consensus-labelled steps. The gap to Mathlib holds within bins of tactic count, and with either Claude judge alone 74\%
 to 93\% of each repository's proofs switch (Appendix~\ref{app:projects-like}). Within proofs the repositories are
-slightly more ordered than Mathlib: pooled over the six, $\rho_{\mathrm{wp}}$ is 0.869 [0.846, 0.890], against
-\resCoherenceWP{} for Mathlib, though their Lean versions and extraction differ.
+about as ordered as Mathlib once Mathlib's steps are put in their extractor's order: pooled over the six,
+$\rho_{\mathrm{wp}}$ is 0.869 [0.848, 0.891] against 0.862 [0.839, 0.885], a ratio of 1.01 [0.97, 1.05], and no
+repository's interval excludes 1 (Appendix~\ref{app:repo-order-compare}).
 
 % DRAFT
 \paragraph{Where and how they switch.} The most frequent pairs of areas at a switch follow each subject

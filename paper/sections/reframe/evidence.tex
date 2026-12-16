@@ -6,8 +6,9 @@
 
 % DRAFT
 \paragraph{What we claim, and what we do not.} What an LLM judge reads changes the order of its area labels of Lean
-proof steps: for all three judges compared on the same proofs, whole-proof labels put adjacent steps in one area more
-often than one-goal labels with the statement hidden, and the runs lie on goal-tree edges, where Haiku's whole-proof
+proof steps: for all three judges compared on the same proofs, whole-proof labels give a lower ratio of adjacent to far switches
+than one-goal labels with the statement hidden (for Haiku and Sonnet because far pairs switch more, for the StepFun
+judge because adjacent pairs switch less), and the runs lie on goal-tree edges, where Haiku's whole-proof
 ratio is 0.75 to 0.78 times its one-goal ratios. The size of the effect depends on the judge. We claim no prevalence (2.0\% to 60.3\% by rule), no
 order beyond what whole-proof labels show, and only a partial account of whether context reveals a goal's area or
 the judge repeats itself (one judge, 111 proofs, Section~\ref{sec:switches}); \cNbr{} and \cLem{} use Haiku only, and no switch label is known to be correct. Step labels from several independent experts, which we do not have, would settle prevalence and show whether whole-proof or one-goal labels are closer to the truth at a switch.
@@ -65,7 +66,7 @@ needs testing before it is applied to other sequences.
 \paragraph{Conclusion.} We asked whether Lean proofs, labelled step by step with areas of mathematics, stay in one
 area. Under every LLM labelling rule we tried, many proofs change area, more in human-written research repositories
 than in Mathlib, but how many depends on the rule. Whether the changes come in runs depends on what the labeller reads:
-whole-proof labels put neighbouring goals, and goals linked in the goal tree, in one area, while labels of one goal at
-a time do not. For anyone who labels proof steps, or other sequences, with an LLM, the reading context is part of
+whole-proof labels switch less between neighbouring goals, and goals linked in the goal tree, than between far
+goals, while labels of one goal at a time do not. For anyone who labels proof steps, or other sequences, with an LLM, the reading context is part of
 the measurement and belongs in every report of it, next to the judge and the prompt. Whether Lean proofs wander
 across mathematics depends on who reads them.
