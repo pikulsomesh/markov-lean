@@ -886,3 +886,726 @@ navier_stokes:NavierStokes.WaveInteractionBounds.bandBound_frequency,NavierStoke
 navier_stokes:NavierStokes.WaveInteractionBounds.bandBound_frequency,NavierStokes.WaveInteractionBounds.bandBound_frequency,navier_stokes,research,False,exhausted,0,1,1,0.148,,classifier_l0.3,NavierStokes/WaveInteractionBounds.lean,7,0,1,2.2178
 navier_stokes:NavierStokes.WeightedRadialPrimitive.compact_jet_eq_neg_future_on_right,NavierStokes.WeightedRadialPrimitive.compact_jet_eq_neg_future_on_right,navier_stokes,research,False,exhausted,0,13,13,43.114,,lm,NavierStokes/WeightedRadialPrimitive.lean,3,13,0,2.2225
 navier_stokes:NavierStokes.WeightedRadialPrimitive.compact_jet_eq_neg_future_on_right,NavierStokes.WeightedRadialPrimitive.compact_jet_eq_neg_future_on_right,navier_stokes,research,False,exhausted,0,13,13,3.696,,classifier_l0.3,NavierStokes/WeightedRadialPrimitive.lean,3,0,13,2.2225
+navier_stokes:NavierStokes.ActivationContinuation.expJet_uniform,NavierStokes.ActivationContinuation.expJet_uniform,navier_stokes,research,False,exhausted,0,1,1,11.958,,classifier_l1.0,NavierStokes/ActivationContinuation.lean,3,0,1,2.2225
+navier_stokes:NavierStokes.ActivationContinuation.expJet_uniform,NavierStokes.ActivationContinuation.expJet_uniform,navier_stokes,research,False,exhausted,0,1,1,0.354,,area_l1.0,NavierStokes/ActivationContinuation.lean,3,0,1,2.2225
+navier_stokes:NavierStokes.ActivationHolomorphic.regular_attach,NavierStokes.ActivationHolomorphic.regular_attach,navier_stokes,research,False,budget,0,64,124,121.965,,classifier_l1.0,NavierStokes/ActivationHolomorphic.lean,7,16,48,2.2273
+navier_stokes:NavierStokes.ActivationHolomorphic.regular_attach,NavierStokes.ActivationHolomorphic.regular_attach,navier_stokes,research,False,budget,0,64,125,82.93,,area_l1.0,NavierStokes/ActivationHolomorphic.lean,7,0,64,2.2273
+navier_stokes:NavierStokes.ActualBaseResidual.baseError_angular_continuous,NavierStokes.ActualBaseResidual.baseError_angular_continuous,navier_stokes,research,False,exhausted,0,10,10,318.164,,classifier_l1.0,NavierStokes/ActualBaseResidual.lean,3,0,10,2.2273
+navier_stokes:NavierStokes.ActualBaseResidual.baseError_angular_continuous,NavierStokes.ActualBaseResidual.baseError_angular_continuous,navier_stokes,research,False,exhausted,0,10,10,300.785,,area_l1.0,NavierStokes/ActualBaseResidual.lean,3,0,10,2.2273
+navier_stokes:NavierStokes.ActualCandidateAssembly.axis_not_active,NavierStokes.ActualCandidateAssembly.axis_not_active,navier_stokes,research,True,solved,8,11,15,9.458,"theorem axis_not_active {w : SpaceTime} (ht : w ∈ PhysicalWaveSum.preterminal)
+    (ha : PhysicalGraphBounds.radialProjection w = 0) : w ∉ ActualPolarCoverage.active := by
+  (
+    rintro hact
+    unfold ActualPolarCoverage.active at hact
+    simp_all)
+  (
+    obtain ⟨h0, h1⟩ := ha
+    have hc := hact.1
+    have hd := hact.2
+    simp_all [SlowBorelBase.cartesianChart, NominalConeAssembly.activeLeft, NominalConeAssembly.activeRight])
+  simp_all [SimilarityProfile.inner, AxisymmetricFields.profilePoint, PhysicalGraphBounds.radialProjection]
+  (
+    rcases hact with ⟨hlo, hhi⟩
+    simp_all [SimilarityProfile.X, SimilarityProfile.inner, AxisymmetricFields.profilePoint, PhysicalGraphBounds.radialProjection])
+  (
+    have hr : AxisymmetricFields.radialEnergy w.2 = 0 := by simp_all [AxisymmetricFields.radialEnergy]
+    simp_all [hr])
+  simp_all [div_nonpos_iff]
+  norm_num at hlo
+  linarith [hlo, nominal.axis.scale_pos]
+",classifier_l1.0,NavierStokes/ActualCandidateAssembly.lean,4,0,11,2.2273
+navier_stokes:NavierStokes.ActualCandidateAssembly.axis_not_active,NavierStokes.ActualCandidateAssembly.axis_not_active,navier_stokes,research,True,solved,8,14,15,10.105,"theorem axis_not_active {w : SpaceTime} (ht : w ∈ PhysicalWaveSum.preterminal)
+    (ha : PhysicalGraphBounds.radialProjection w = 0) : w ∉ ActualPolarCoverage.active := by
+  (
+    rintro hact
+    unfold ActualPolarCoverage.active at hact
+    simp_all)
+  (
+    obtain ⟨h0, h1⟩ := ha
+    have hc := hact.1
+    have hd := hact.2
+    simp_all [SlowBorelBase.cartesianChart, NominalConeAssembly.activeLeft, NominalConeAssembly.activeRight])
+  simp_all [SimilarityProfile.inner, AxisymmetricFields.profilePoint, PhysicalGraphBounds.radialProjection]
+  (
+    rcases hact with ⟨hlo, hhi⟩
+    simp_all [SimilarityProfile.X, SimilarityProfile.inner, AxisymmetricFields.profilePoint, PhysicalGraphBounds.radialProjection])
+  (
+    have hr : AxisymmetricFields.radialEnergy w.2 = 0 := by simp_all [AxisymmetricFields.radialEnergy]
+    simp_all [hr])
+  simp_all [div_nonpos_iff]
+  norm_num at hlo
+  linarith [hlo, nominal.axis.scale_pos]
+",area_l1.0,NavierStokes/ActualCandidateAssembly.lean,4,2,12,2.228
+navier_stokes:NavierStokes.ActualCurrentWaveSupport.BandAnnulus.field_axisZeroOn,NavierStokes.ActualCurrentWaveSupport.BandAnnulus.field_axisZeroOn,navier_stokes,research,False,budget,0,64,100,90.26,,classifier_l1.0,NavierStokes/ActualCurrentWaveSupport.lean,4,16,48,2.2332
+navier_stokes:NavierStokes.ActualCurrentWaveSupport.BandAnnulus.field_axisZeroOn,NavierStokes.ActualCurrentWaveSupport.BandAnnulus.field_axisZeroOn,navier_stokes,research,False,budget,0,64,104,67.857,,area_l1.0,NavierStokes/ActualCurrentWaveSupport.lean,4,5,59,2.2351
+navier_stokes:NavierStokes.ActualCycleResidualBounds.oscillation_tsupport_carrier,NavierStokes.ActualCycleResidualBounds.oscillation_tsupport_carrier,navier_stokes,research,False,exhausted,0,1,1,6.783,,classifier_l1.0,NavierStokes/ActualCycleResidualBounds.lean,5,0,1,2.2351
+navier_stokes:NavierStokes.ActualCycleResidualBounds.oscillation_tsupport_carrier,NavierStokes.ActualCycleResidualBounds.oscillation_tsupport_carrier,navier_stokes,research,False,exhausted,0,1,1,0.11,,area_l1.0,NavierStokes/ActualCycleResidualBounds.lean,5,0,1,2.2351
+navier_stokes:NavierStokes.ActualInitialization.initial_residual_uniform_of_primary,NavierStokes.ActualInitialization.initial_residual_uniform_of_primary,navier_stokes,research,False,exhausted,0,5,5,140.955,,classifier_l1.0,NavierStokes/ActualInitialization.lean,6,0,5,2.2351
+navier_stokes:NavierStokes.ActualInitialization.initial_residual_uniform_of_primary,NavierStokes.ActualInitialization.initial_residual_uniform_of_primary,navier_stokes,research,False,exhausted,0,5,5,136.113,,area_l1.0,NavierStokes/ActualInitialization.lean,6,0,5,2.2351
+navier_stokes:NavierStokes.ActualInitialization.primary_velocity_zero_outside_source,NavierStokes.ActualInitialization.primary_velocity_zero_outside_source,navier_stokes,research,False,exhausted,0,8,8,7.913,,classifier_l1.0,NavierStokes/ActualInitialization.lean,4,0,8,2.2351
+navier_stokes:NavierStokes.ActualInitialization.primary_velocity_zero_outside_source,NavierStokes.ActualInitialization.primary_velocity_zero_outside_source,navier_stokes,research,False,exhausted,0,8,8,0.5750000000000001,,area_l1.0,NavierStokes/ActualInitialization.lean,4,0,8,2.2351
+navier_stokes:NavierStokes.ActualMeanStageData.coefficient_vanishes,NavierStokes.ActualMeanStageData.coefficient_vanishes,navier_stokes,research,False,exhausted,0,4,4,11.847,,classifier_l1.0,NavierStokes/ActualMeanStageData.lean,7,0,4,2.2351
+navier_stokes:NavierStokes.ActualMeanStageData.coefficient_vanishes,NavierStokes.ActualMeanStageData.coefficient_vanishes,navier_stokes,research,False,exhausted,0,4,4,3.121,,area_l1.0,NavierStokes/ActualMeanStageData.lean,7,0,4,2.2351
+navier_stokes:NavierStokes.ActualParticularDynamics.context_linear_sum,NavierStokes.ActualParticularDynamics.context_linear_sum,navier_stokes,research,False,budget,0,64,126,144.609,,classifier_l1.0,NavierStokes/ActualParticularDynamics.lean,4,23,41,2.2456
+navier_stokes:NavierStokes.ActualParticularDynamics.context_linear_sum,NavierStokes.ActualParticularDynamics.context_linear_sum,navier_stokes,research,False,budget,0,64,128,60.377,,area_l1.0,NavierStokes/ActualParticularDynamics.lean,4,6,58,2.2482
+navier_stokes:NavierStokes.ActualParticularStageControls.controlPatch_subset_padded,NavierStokes.ActualParticularStageControls.controlPatch_subset_padded,navier_stokes,research,False,budget,0,64,116,98.054,,classifier_l1.0,NavierStokes/ActualParticularStageControls.lean,6,20,44,2.2573
+navier_stokes:NavierStokes.ActualParticularStageControls.controlPatch_subset_padded,NavierStokes.ActualParticularStageControls.controlPatch_subset_padded,navier_stokes,research,False,budget,0,64,114,39.254,,area_l1.0,NavierStokes/ActualParticularStageControls.lean,6,0,64,2.2573
+navier_stokes:NavierStokes.ActualPhysicalStageBounds.initialVelocity_decomposition,NavierStokes.ActualPhysicalStageBounds.initialVelocity_decomposition,navier_stokes,research,False,budget,0,64,144,195.199,,classifier_l1.0,NavierStokes/ActualPhysicalStageBounds.lean,2,17,47,2.265
+navier_stokes:NavierStokes.ActualPhysicalStageBounds.initialVelocity_decomposition,NavierStokes.ActualPhysicalStageBounds.initialVelocity_decomposition,navier_stokes,research,False,budget,0,64,145,146.482,,area_l1.0,NavierStokes/ActualPhysicalStageBounds.lean,2,0,64,2.265
+navier_stokes:NavierStokes.ActualPrimaryBounds.normalUpper_pos,NavierStokes.ActualPrimaryBounds.normalUpper_pos,navier_stokes,research,True,solved,2,2,4,16.541,"theorem normalUpper_pos : 0 < normalUpper := by
+  (
+    unfold normalUpper; norm_num)
+  (
+    unfold ActualSignedGeometry.powerBound; positivity)
+",classifier_l1.0,NavierStokes/ActualPrimaryBounds.lean,3,0,2,2.265
+navier_stokes:NavierStokes.ActualPrimaryBounds.normalUpper_pos,NavierStokes.ActualPrimaryBounds.normalUpper_pos,navier_stokes,research,True,solved,2,2,4,0.182,"theorem normalUpper_pos : 0 < normalUpper := by
+  (
+    unfold normalUpper; norm_num)
+  (
+    unfold ActualSignedGeometry.powerBound; positivity)
+",area_l1.0,NavierStokes/ActualPrimaryBounds.lean,3,0,2,2.265
+navier_stokes:NavierStokes.ActualPrimaryDynamics.amplitude_germ,NavierStokes.ActualPrimaryDynamics.amplitude_germ,navier_stokes,research,False,budget,0,64,119,56.699,,classifier_l1.0,NavierStokes/ActualPrimaryDynamics.lean,7,18,46,2.2702
+navier_stokes:NavierStokes.ActualPrimaryDynamics.amplitude_germ,NavierStokes.ActualPrimaryDynamics.amplitude_germ,navier_stokes,research,False,budget,0,64,120,19.316,,area_l1.0,NavierStokes/ActualPrimaryDynamics.lean,7,2,62,2.2708
+navier_stokes:NavierStokes.ActualPrimaryDynamics.copyPoint_radius_pos,NavierStokes.ActualPrimaryDynamics.copyPoint_radius_pos,navier_stokes,research,True,solved,3,5,7,12.024,"theorem copyPoint_radius_pos (j : Fin 2) (L : Label B N0) (n : ℕ)
+    (k : TorusInverse.Frequency) {x : FullPoint} (hR : 0 < x.1.1) :
+    0 < (copyPoint j L n k x).1.1 := by
+  (
+    unfold copyPoint
+    simp_all)
+  simp [nativeSlow, toAbsolute] at *
+  apply div_pos (mul_pos (Real.sqrt_pos.mpr (ChartScales.Q_pos n)) hR) (Real.sqrt_pos.mpr (ChartScales.Q_pos _))
+",classifier_l1.0,NavierStokes/ActualPrimaryDynamics.lean,3,2,3,2.2716
+navier_stokes:NavierStokes.ActualPrimaryDynamics.copyPoint_radius_pos,NavierStokes.ActualPrimaryDynamics.copyPoint_radius_pos,navier_stokes,research,True,solved,3,5,7,0.983,"theorem copyPoint_radius_pos (j : Fin 2) (L : Label B N0) (n : ℕ)
+    (k : TorusInverse.Frequency) {x : FullPoint} (hR : 0 < x.1.1) :
+    0 < (copyPoint j L n k x).1.1 := by
+  (
+    unfold copyPoint
+    simp_all)
+  simp [nativeSlow, toAbsolute] at *
+  apply div_pos (mul_pos (Real.sqrt_pos.mpr (ChartScales.Q_pos n)) hR) (Real.sqrt_pos.mpr (ChartScales.Q_pos _))
+",area_l1.0,NavierStokes/ActualPrimaryDynamics.lean,3,0,5,2.2716
+navier_stokes:NavierStokes.ActualSignedControl.PreparedChart.weight_pos,NavierStokes.ActualSignedControl.PreparedChart.weight_pos,navier_stokes,research,False,exhausted,0,1,1,5.426,,classifier_l1.0,NavierStokes/ActualSignedControl.lean,4,0,1,2.2716
+navier_stokes:NavierStokes.ActualSignedControl.PreparedChart.weight_pos,NavierStokes.ActualSignedControl.PreparedChart.weight_pos,navier_stokes,research,False,exhausted,0,1,1,0.162,,area_l1.0,NavierStokes/ActualSignedControl.lean,4,0,1,2.2716
+navier_stokes:NavierStokes.ActualSignedGeometry.nativeCutoff_zero_germ_outside_q,NavierStokes.ActualSignedGeometry.nativeCutoff_zero_germ_outside_q,navier_stokes,research,False,budget,0,64,192,103.394,,classifier_l1.0,NavierStokes/ActualSignedGeometry.lean,3,22,42,2.2803
+navier_stokes:NavierStokes.ActualSignedGeometry.nativeCutoff_zero_germ_outside_q,NavierStokes.ActualSignedGeometry.nativeCutoff_zero_germ_outside_q,navier_stokes,research,False,budget,0,64,192,64.097,,area_l1.0,NavierStokes/ActualSignedGeometry.lean,3,11,53,2.2851
+navier_stokes:NavierStokes.ActualSignedPhysicalBinding.primary_radial,NavierStokes.ActualSignedPhysicalBinding.primary_radial,navier_stokes,research,False,budget,0,64,109,109.791,,classifier_l1.0,NavierStokes/ActualSignedPhysicalBinding.lean,4,30,34,2.2965
+navier_stokes:NavierStokes.ActualSignedPhysicalBinding.primary_radial,NavierStokes.ActualSignedPhysicalBinding.primary_radial,navier_stokes,research,False,budget,0,64,107,47.291,,area_l1.0,NavierStokes/ActualSignedPhysicalBinding.lean,4,12,52,2.3005
+navier_stokes:NavierStokes.ActualWaveRegularityData.particular_geometry_smooth,NavierStokes.ActualWaveRegularityData.particular_geometry_smooth,navier_stokes,research,False,exhausted,0,11,11,88.015,,classifier_l1.0,NavierStokes/ActualWaveRegularityData.lean,8,0,11,2.3005
+navier_stokes:NavierStokes.ActualWaveRegularityData.particular_geometry_smooth,NavierStokes.ActualWaveRegularityData.particular_geometry_smooth,navier_stokes,research,False,exhausted,0,11,11,63.315,,area_l1.0,NavierStokes/ActualWaveRegularityData.lean,8,0,11,2.3005
+navier_stokes:NavierStokes.AlignedProfileSpectralCone.gluedDirection_continuousOn,NavierStokes.AlignedProfileSpectralCone.gluedDirection_continuousOn,navier_stokes,research,False,budget,0,64,124,86.371,,classifier_l1.0,NavierStokes/AlignedProfileSpectralCone.lean,8,16,48,2.3072
+navier_stokes:NavierStokes.AlignedProfileSpectralCone.gluedDirection_continuousOn,NavierStokes.AlignedProfileSpectralCone.gluedDirection_continuousOn,navier_stokes,research,False,budget,0,64,142,53.863,,area_l1.0,NavierStokes/AlignedProfileSpectralCone.lean,8,8,56,2.3099
+navier_stokes:NavierStokes.AnnularEndpoint.radius_pos_at_terminal,NavierStokes.AnnularEndpoint.radius_pos_at_terminal,navier_stokes,research,True,solved,3,4,5,7.436,"theorem radius_pos_at_terminal {x : Space} (hx : x ≠ 0) (hz : x 2 = 0) :
+    0 < radius (1, x) := by
+  unfold radius
+  (
+    unfold PhysicalGraphBounds.radialProjection
+    simp [PolarCharts.radius])
+  (
+    have h0 : x.ofLp 0 ≠ 0 ∨ x.ofLp 1 ≠ 0 := by
+      by_contra h
+      push_neg at h
+      apply hx
+      ext i
+      fin_cases i <;> simp_all
+    rcases h0 with h0 | h0
+    · have := pow_pos (abs_pos.mpr h0) 2
+      nlinarith [sq_abs (x.ofLp 0), sq_nonneg (x.ofLp 1)]
+    · have := pow_pos (abs_pos.mpr h0) 2
+      nlinarith [sq_abs (x.ofLp 1), sq_nonneg (x.ofLp 0)])
+",classifier_l1.0,NavierStokes/AnnularEndpoint.lean,3,1,3,2.3103
+navier_stokes:NavierStokes.AnnularEndpoint.radius_pos_at_terminal,NavierStokes.AnnularEndpoint.radius_pos_at_terminal,navier_stokes,research,True,solved,3,4,5,1.363,"theorem radius_pos_at_terminal {x : Space} (hx : x ≠ 0) (hz : x 2 = 0) :
+    0 < radius (1, x) := by
+  unfold radius
+  (
+    unfold PhysicalGraphBounds.radialProjection
+    simp [PolarCharts.radius])
+  (
+    have h0 : x.ofLp 0 ≠ 0 ∨ x.ofLp 1 ≠ 0 := by
+      by_contra h
+      push_neg at h
+      apply hx
+      ext i
+      fin_cases i <;> simp_all
+    rcases h0 with h0 | h0
+    · have := pow_pos (abs_pos.mpr h0) 2
+      nlinarith [sq_abs (x.ofLp 0), sq_nonneg (x.ofLp 1)]
+    · have := pow_pos (abs_pos.mpr h0) 2
+      nlinarith [sq_abs (x.ofLp 1), sq_nonneg (x.ofLp 0)])
+",area_l1.0,NavierStokes/AnnularEndpoint.lean,3,0,4,2.3103
+navier_stokes:NavierStokes.AxisJointAnalytic.radialExtension_ofReal,NavierStokes.AxisJointAnalytic.radialExtension_ofReal,navier_stokes,research,True,solved,3,7,17,12.357,"theorem radialExtension_ofReal (I : Window) {ε : ℝ} (hε : 0 < ε)
+    (A : AxisSpace I ε) {Y : ℝ} (hY : |Y| < 20) (x : ℝ) :
+    radialExtension I ε A Y (x : ℂ) = (profile I ε A (Y, x) : ℂ) := by
+  unfold radialExtension
+  simp only [profile, Complex.ofReal_tsum, Complex.ofReal_mul, Complex.ofReal_pow]
+  (
+    congr 1
+    funext n
+    rw [complexCoefficient_ofReal])
+",classifier_l1.0,NavierStokes/AxisAnalyticRadialSeries.lean,3,4,3,2.3114
+navier_stokes:NavierStokes.AxisJointAnalytic.radialExtension_ofReal,NavierStokes.AxisJointAnalytic.radialExtension_ofReal,navier_stokes,research,True,solved,3,6,15,0.645,"theorem radialExtension_ofReal (I : Window) {ε : ℝ} (hε : 0 < ε)
+    (A : AxisSpace I ε) {Y : ℝ} (hY : |Y| < 20) (x : ℝ) :
+    radialExtension I ε A Y (x : ℂ) = (profile I ε A (Y, x) : ℂ) := by
+  unfold radialExtension
+  simp only [profile, Complex.ofReal_tsum, Complex.ofReal_mul, Complex.ofReal_pow]
+  (
+    congr 1
+    funext n
+    rw [complexCoefficient_ofReal])
+",area_l1.0,NavierStokes/AxisAnalyticRadialSeries.lean,3,0,6,2.3114
+navier_stokes:NavierStokes.AxisOperators.hasDerivWithinAt_leibnizSum,NavierStokes.AxisOperators.hasDerivWithinAt_leibnizSum,navier_stokes,research,False,exhausted,0,2,2,3.967,,classifier_l1.0,NavierStokes/AxisOperators.lean,5,0,2,2.3114
+navier_stokes:NavierStokes.AxisOperators.hasDerivWithinAt_leibnizSum,NavierStokes.AxisOperators.hasDerivWithinAt_leibnizSum,navier_stokes,research,False,exhausted,0,2,2,1.086,,area_l1.0,NavierStokes/AxisOperators.lean,5,0,2,2.3114
+navier_stokes:NavierStokes.AxisSeries.bessel_contiguous,NavierStokes.AxisSeries.bessel_contiguous,navier_stokes,research,False,budget,0,64,106,79.355,,classifier_l1.0,NavierStokes/AxisSeries.lean,3,5,59,2.3129
+navier_stokes:NavierStokes.AxisSeries.bessel_contiguous,NavierStokes.AxisSeries.bessel_contiguous,navier_stokes,research,False,budget,0,64,103,62.404,,area_l1.0,NavierStokes/AxisSeries.lean,3,2,62,2.3134
+navier_stokes:NavierStokes.AxisSeries.profile_pos,NavierStokes.AxisSeries.profile_pos,navier_stokes,research,False,exhausted,0,7,7,13.401,,classifier_l1.0,NavierStokes/AxisSeries.lean,2,0,7,2.3134
+navier_stokes:NavierStokes.AxisSeries.profile_pos,NavierStokes.AxisSeries.profile_pos,navier_stokes,research,False,exhausted,0,7,7,2.984,,area_l1.0,NavierStokes/AxisSeries.lean,2,0,7,2.3134
+navier_stokes:NavierStokes.AxisWeightEstimates.coreWeight_radial_identity,NavierStokes.AxisWeightEstimates.coreWeight_radial_identity,navier_stokes,research,False,budget,0,64,85,77.121,,classifier_l1.0,NavierStokes/AxisWeightEstimates.lean,2,5,59,2.3149
+navier_stokes:NavierStokes.AxisWeightEstimates.coreWeight_radial_identity,NavierStokes.AxisWeightEstimates.coreWeight_radial_identity,navier_stokes,research,False,budget,0,64,84,66.637,,area_l1.0,NavierStokes/AxisWeightEstimates.lean,2,2,62,2.3155
+navier_stokes:NavierStokes.AxisymmetricResidual.scalarLaplacian_lift,NavierStokes.AxisymmetricResidual.scalarLaplacian_lift,navier_stokes,research,False,budget,0,64,174,93.749,,classifier_l1.0,NavierStokes/AxisymmetricResidual.lean,7,18,46,2.3204000000000002
+navier_stokes:NavierStokes.AxisymmetricResidual.scalarLaplacian_lift,NavierStokes.AxisymmetricResidual.scalarLaplacian_lift,navier_stokes,research,False,budget,0,64,162,62.296,,area_l1.0,NavierStokes/AxisymmetricResidual.lean,7,5,59,2.3218
+navier_stokes:NavierStokes.BaseExterior.nominalExteriorRadius_gt_switch,NavierStokes.BaseExterior.nominalExteriorRadius_gt_switch,navier_stokes,research,False,budget,0,64,71,20.894,,classifier_l1.0,NavierStokes/BaseExterior.lean,2,2,62,2.3224
+navier_stokes:NavierStokes.BaseExterior.nominalExteriorRadius_gt_switch,NavierStokes.BaseExterior.nominalExteriorRadius_gt_switch,navier_stokes,research,False,budget,0,64,72,8.746,,area_l1.0,NavierStokes/BaseExterior.lean,2,1,63,2.3227
+navier_stokes:NavierStokes.BasePhaseGeometry.reference_off_diagonal,NavierStokes.BasePhaseGeometry.reference_off_diagonal,navier_stokes,research,True,solved,3,8,30,36.81,"theorem reference_off_diagonal {lam c0 u L v s a b : ℝ}
+    (hc : c0 ≠ 0) (hs : s ^ 2 = PulseGrowth.slotMagnitude u L v ^ 2)
+    (ha : lam / c0 = a) (hb : lam * c0 = b) :
+    ViscousPropagator.referenceEigenvalue lam u L v / PrimaryODE.referenceProfile c0 u L v =
+        a / (1 + s ^ 2) ∧
+    ViscousPropagator.referenceEigenvalue lam u L v * PrimaryODE.referenceProfile c0 u L v = b := by
+  rw [← ha, ← hb]
+  refine ⟨?_, ?_⟩ <;> simp only [ViscousPropagator.referenceEigenvalue, PrimaryODE.referenceProfile] <;> field_simp <;> ring_nf
+  (
+    rw [hs, Real.sq_sqrt (by positivity)]; ring)
+",classifier_l1.0,NavierStokes/BasePhaseGeometry.lean,6,4,4,2.3242
+navier_stokes:NavierStokes.BasePhaseGeometry.reference_off_diagonal,NavierStokes.BasePhaseGeometry.reference_off_diagonal,navier_stokes,research,True,solved,3,8,30,2.566,"theorem reference_off_diagonal {lam c0 u L v s a b : ℝ}
+    (hc : c0 ≠ 0) (hs : s ^ 2 = PulseGrowth.slotMagnitude u L v ^ 2)
+    (ha : lam / c0 = a) (hb : lam * c0 = b) :
+    ViscousPropagator.referenceEigenvalue lam u L v / PrimaryODE.referenceProfile c0 u L v =
+        a / (1 + s ^ 2) ∧
+    ViscousPropagator.referenceEigenvalue lam u L v * PrimaryODE.referenceProfile c0 u L v = b := by
+  rw [← ha, ← hb]
+  (
+    rw [hs]; unfold ViscousPropagator.referenceEigenvalue PrimaryODE.referenceProfile; constructor <;> field_simp)
+  rw [Real.sq_sqrt (by positivity)]
+",area_l1.0,NavierStokes/BasePhaseGeometry.lean,6,0,8,2.3242
+navier_stokes:NavierStokes.BoundaryAxisJets.intervalIntegral_holomorphic,NavierStokes.BoundaryAxisJets.intervalIntegral_holomorphic,navier_stokes,research,False,exhausted,0,1,1,6.874,,classifier_l1.0,NavierStokes/BoundaryAxisJets.lean,6,0,1,2.3242
+navier_stokes:NavierStokes.BoundaryAxisJets.intervalIntegral_holomorphic,NavierStokes.BoundaryAxisJets.intervalIntegral_holomorphic,navier_stokes,research,False,exhausted,0,1,1,0.126,,area_l1.0,NavierStokes/BoundaryAxisJets.lean,6,0,1,2.3242
+navier_stokes:NavierStokes.CandidateConsequences.futureJet_periodic,NavierStokes.CandidateConsequences.futureJet_periodic,navier_stokes,research,False,exhausted,0,1,1,8.579,,classifier_l1.0,NavierStokes/CandidateConsequences.lean,7,0,1,2.3242
+navier_stokes:NavierStokes.CandidateConsequences.futureJet_periodic,NavierStokes.CandidateConsequences.futureJet_periodic,navier_stokes,research,False,exhausted,0,1,1,0.732,,area_l1.0,NavierStokes/CandidateConsequences.lean,7,0,1,2.3242
+navier_stokes:NavierStokes.CauchyRestriction.offset_ne_zero,NavierStokes.CauchyRestriction.offset_ne_zero,navier_stokes,research,True,solved,1,1,2,3.189,"theorem offset_ne_zero {δ : ℝ} (hδ : 0 < δ) (θ : ℝ) : circleMap 0 δ θ ≠ 0 := by
+  (
+    intro h
+    have h2 : ‖circleMap 0 δ θ‖ = δ := by simp [norm_circleMap_zero, abs_of_pos hδ]
+    rw [h, norm_zero] at h2
+    linarith)
+",classifier_l1.0,NavierStokes/CauchyRestriction.lean,4,0,1,2.3242
+navier_stokes:NavierStokes.CauchyRestriction.offset_ne_zero,NavierStokes.CauchyRestriction.offset_ne_zero,navier_stokes,research,True,solved,1,1,2,0.054,"theorem offset_ne_zero {δ : ℝ} (hδ : 0 < δ) (θ : ℝ) : circleMap 0 δ θ ≠ 0 := by
+  (
+    intro h
+    have h2 : ‖circleMap 0 δ θ‖ = δ := by simp [norm_circleMap_zero, abs_of_pos hδ]
+    rw [h, norm_zero] at h2
+    linarith)
+",area_l1.0,NavierStokes/CauchyRestriction.lean,4,0,1,2.3242
+navier_stokes:NavierStokes.CommonCoverClass.norm_nativeLinear_le,NavierStokes.CommonCoverClass.norm_nativeLinear_le,navier_stokes,research,False,exhausted,0,6,6,6.442,,classifier_l1.0,NavierStokes/CommonCoverClass.lean,5,0,6,2.3242
+navier_stokes:NavierStokes.CommonCoverClass.norm_nativeLinear_le,NavierStokes.CommonCoverClass.norm_nativeLinear_le,navier_stokes,research,False,exhausted,0,6,6,2.07,,area_l1.0,NavierStokes/CommonCoverClass.lean,5,0,6,2.3242
+navier_stokes:NavierStokes.CommonCoverClass.geometryCost_one_le,NavierStokes.CommonCoverClass.geometryCost_one_le,navier_stokes,research,False,exhausted,0,4,4,4.2,,classifier_l1.0,NavierStokes/CommonCoverClass.lean,2,0,4,2.3242
+navier_stokes:NavierStokes.CommonCoverClass.geometryCost_one_le,NavierStokes.CommonCoverClass.geometryCost_one_le,navier_stokes,research,False,exhausted,0,4,4,0.675,,area_l1.0,NavierStokes/CommonCoverClass.lean,2,0,4,2.3242
+navier_stokes:NavierStokes.CommonCoverSolve.LinearData.commonSolve_periodic,NavierStokes.CommonCoverSolve.LinearData.commonSolve_periodic,navier_stokes,research,False,budget,0,64,160,82.674,,classifier_l1.0,NavierStokes/CommonCoverSolve.lean,2,21,43,2.3297
+navier_stokes:NavierStokes.CommonCoverSolve.LinearData.commonSolve_periodic,NavierStokes.CommonCoverSolve.LinearData.commonSolve_periodic,navier_stokes,research,False,budget,0,64,161,49.344,,area_l1.0,NavierStokes/CommonCoverSolve.lean,2,3,61,2.331
+navier_stokes:NavierStokes.CommonCoverSolve.LinearData.localizedCopy_contDiffOn_within,NavierStokes.CommonCoverSolve.LinearData.localizedCopy_contDiffOn_within,navier_stokes,research,False,budget,0,64,83,65.376,,classifier_l1.0,NavierStokes/CommonCoverWithin.lean,8,3,61,2.3321
+navier_stokes:NavierStokes.CommonCoverSolve.LinearData.localizedCopy_contDiffOn_within,NavierStokes.CommonCoverSolve.LinearData.localizedCopy_contDiffOn_within,navier_stokes,research,False,budget,0,64,87,50.516,,area_l1.0,NavierStokes/CommonCoverWithin.lean,8,0,64,2.3321
+navier_stokes:NavierStokes.ComparatorBridge.toComparator_jet_norm,NavierStokes.ComparatorBridge.toComparator_jet_norm,navier_stokes,research,False,budget,0,64,80,73.855,,classifier_l1.0,NavierStokes/ComparatorBridge.lean,4,10,54,2.3352
+navier_stokes:NavierStokes.ComparatorBridge.toComparator_jet_norm,NavierStokes.ComparatorBridge.toComparator_jet_norm,navier_stokes,research,False,budget,0,64,82,44.753,,area_l1.0,NavierStokes/ComparatorBridge.lean,4,6,58,2.3371
+navier_stokes:NavierStokes.CorrectionInitialization.MovingInitialization.zeroMean_gr_smooth,NavierStokes.CorrectionInitialization.MovingInitialization.zeroMean_gr_smooth,navier_stokes,research,False,exhausted,0,2,2,35.043,,classifier_l1.0,NavierStokes/CorrectionInitialization.lean,3,0,2,2.3371
+navier_stokes:NavierStokes.CorrectionInitialization.MovingInitialization.zeroMean_gr_smooth,NavierStokes.CorrectionInitialization.MovingInitialization.zeroMean_gr_smooth,navier_stokes,research,False,exhausted,0,2,2,15.592,,area_l1.0,NavierStokes/CorrectionInitialization.lean,3,0,2,2.3371
+navier_stokes:NavierStokes.CorrectionInitialization.ActualPrimary.outerRawVelocity_core,NavierStokes.CorrectionInitialization.ActualPrimary.outerRawVelocity_core,navier_stokes,research,False,budget,0,64,104,71.889,,classifier_l1.0,NavierStokes/CorrectionInitialization.lean,8,9,55,2.3403
+navier_stokes:NavierStokes.CorrectionInitialization.ActualPrimary.outerRawVelocity_core,NavierStokes.CorrectionInitialization.ActualPrimary.outerRawVelocity_core,navier_stokes,research,False,budget,0,64,106,22.855,,area_l1.0,NavierStokes/CorrectionInitialization.lean,8,1,63,2.3406000000000002
+navier_stokes:NavierStokes.CorrectionInitialization.ActualPrimary.periodicGaussian_eq_on_core,NavierStokes.CorrectionInitialization.ActualPrimary.periodicGaussian_eq_on_core,navier_stokes,research,False,exhausted,0,14,14,54.359,,classifier_l1.0,NavierStokes/CorrectionInitialization.lean,3,0,14,2.3406000000000002
+navier_stokes:NavierStokes.CorrectionInitialization.ActualPrimary.periodicGaussian_eq_on_core,NavierStokes.CorrectionInitialization.ActualPrimary.periodicGaussian_eq_on_core,navier_stokes,research,False,exhausted,0,14,14,22.382,,area_l1.0,NavierStokes/CorrectionInitialization.lean,3,1,13,2.341
+navier_stokes:NavierStokes.CorrectionInitialization.ActualPrimary.nativeSlow_toAbsolute,NavierStokes.CorrectionInitialization.ActualPrimary.nativeSlow_toAbsolute,navier_stokes,research,True,solved,8,53,71,112.444,"theorem nativeSlow_toAbsolute (L : Label B N0) (x : LocalSignedRequest.Point) :
+    nativeSlow L (toAbsolute (BaseChartJets.cellBand L) x) = BaseContextAssembly.slowCoordinates x := by
+  simp only [nativeSlow, toAbsolute]
+  congr 1 <;> simp [BaseContextAssembly.slowCoordinates, ChartScales.Q]
+  simp [div_self, mul_div_assoc, mul_div_cancel_left₀]
+  rw [mul_div_assoc', mul_comm, mul_div_assoc, div_self, mul_one]
+  all_goals first | (apply ne_of_gt; apply Real.sqrt_pos.mpr; positivity) | (constructor <;> field_simp) | skip
+  simp [Real.sqrt_eq_zero', ne_of_gt, SlotColoring.dyadicQ]
+  (
+    simp [SlotColoring.dyadicQ] at *; field_simp)
+  field_simp [SlotColoring.dyadicQ]
+",classifier_l1.0,NavierStokes/CorrectionInitialization.lean,3,23,30,2.3489
+navier_stokes:NavierStokes.CorrectionInitialization.ActualPrimary.nativeSlow_toAbsolute,NavierStokes.CorrectionInitialization.ActualPrimary.nativeSlow_toAbsolute,navier_stokes,research,True,solved,8,45,63,25.495,"theorem nativeSlow_toAbsolute (L : Label B N0) (x : LocalSignedRequest.Point) :
+    nativeSlow L (toAbsolute (BaseChartJets.cellBand L) x) = BaseContextAssembly.slowCoordinates x := by
+  simp only [nativeSlow, toAbsolute]
+  congr 1 <;> simp [BaseContextAssembly.slowCoordinates, ChartScales.Q]
+  simp [div_self, mul_div_assoc, mul_div_cancel_left₀]
+  rw [mul_div_assoc', mul_comm, mul_div_assoc, div_self, mul_one]
+  all_goals first | (apply ne_of_gt; apply Real.sqrt_pos.mpr; positivity) | (constructor <;> field_simp) | skip
+  simp [Real.sqrt_eq_zero', ne_of_gt, SlotColoring.dyadicQ]
+  (
+    simp [SlotColoring.dyadicQ] at *; field_simp)
+  field_simp [SlotColoring.dyadicQ]
+",area_l1.0,NavierStokes/CorrectionInitialization.lean,3,0,45,2.3489
+navier_stokes:NavierStokes.CorrectionInitializationNoOptions.MovingInitialization.zeroMean_raw_supported,NavierStokes.CorrectionInitializationNoOptions.MovingInitialization.zeroMean_raw_supported,navier_stokes,research,False,exhausted,0,2,2,18.886,,classifier_l1.0,NavierStokes/CorrectionInitializationNoOptions.lean,7,0,2,2.3489
+navier_stokes:NavierStokes.CorrectionInitializationNoOptions.MovingInitialization.zeroMean_raw_supported,NavierStokes.CorrectionInitializationNoOptions.MovingInitialization.zeroMean_raw_supported,navier_stokes,research,False,exhausted,0,2,2,0.461,,area_l1.0,NavierStokes/CorrectionInitializationNoOptions.lean,7,0,2,2.3489
+navier_stokes:NavierStokes.CorrectionStep.streamPotential_const_mul,NavierStokes.CorrectionStep.streamPotential_const_mul,navier_stokes,research,False,budget,0,64,190,153.861,,classifier_l1.0,NavierStokes/CorrectionStep.lean,3,24,40,2.3599
+navier_stokes:NavierStokes.CorrectionStep.streamPotential_const_mul,NavierStokes.CorrectionStep.streamPotential_const_mul,navier_stokes,research,False,budget,0,64,201,96.155,,area_l1.0,NavierStokes/CorrectionStep.lean,3,4,60,2.3618
+navier_stokes:NavierStokes.CorrectionStep.bilinearCovariance_neg_left,NavierStokes.CorrectionStep.bilinearCovariance_neg_left,navier_stokes,research,True,solved,3,4,9,12.382,"omit [NormedAddCommGroup D] [NormedSpace ℝ D] in
+theorem bilinearCovariance_neg_left (u v : Oscillation D) :
+    bilinearCovariance (-u) v = -bilinearCovariance u v := by
+  (
+    unfold bilinearCovariance; simp [neg_mul, neg_neg, Finset.sum_neg_distrib])
+  (
+    ext i j; simp [angularAverage, MeasureTheory.integral_neg])
+  simp only [neg_div]
+",classifier_l1.0,NavierStokes/CorrectionStep.lean,3,0,4,2.3618
+navier_stokes:NavierStokes.CorrectionStep.bilinearCovariance_neg_left,NavierStokes.CorrectionStep.bilinearCovariance_neg_left,navier_stokes,research,True,solved,3,4,9,1.094,"omit [NormedAddCommGroup D] [NormedSpace ℝ D] in
+theorem bilinearCovariance_neg_left (u v : Oscillation D) :
+    bilinearCovariance (-u) v = -bilinearCovariance u v := by
+  (
+    unfold bilinearCovariance; simp [neg_mul, neg_neg, Finset.sum_neg_distrib])
+  (
+    ext i j; simp [angularAverage, MeasureTheory.integral_neg])
+  simp only [neg_div]
+",area_l1.0,NavierStokes/CorrectionStep.lean,3,0,4,2.3618
+navier_stokes:NavierStokes.CorrectionStep.twoWaveUpdates_cumulative,NavierStokes.CorrectionStep.twoWaveUpdates_cumulative,navier_stokes,research,False,exhausted,0,21,21,38.418,,classifier_l1.0,NavierStokes/CorrectionStep.lean,5,0,21,2.3618
+navier_stokes:NavierStokes.CorrectionStep.twoWaveUpdates_cumulative,NavierStokes.CorrectionStep.twoWaveUpdates_cumulative,navier_stokes,research,False,exhausted,0,21,21,19.9,,area_l1.0,NavierStokes/CorrectionStep.lean,5,0,21,2.3618
+navier_stokes:NavierStokes.CorrectionStep.uniform_localInput_of_coefficients,NavierStokes.CorrectionStep.uniform_localInput_of_coefficients,navier_stokes,research,False,exhausted,0,1,1,50.748,,classifier_l1.0,NavierStokes/CorrectionStep.lean,2,0,1,2.3618
+navier_stokes:NavierStokes.CorrectionStep.uniform_localInput_of_coefficients,NavierStokes.CorrectionStep.uniform_localInput_of_coefficients,navier_stokes,research,False,exhausted,0,1,1,0.17200000000000001,,area_l1.0,NavierStokes/CorrectionStep.lean,2,0,1,2.3618
+navier_stokes:NavierStokes.CurrentSignedCurl.realCylindricalPressure_periodic,NavierStokes.CurrentSignedCurl.realCylindricalPressure_periodic,navier_stokes,research,False,wall_time,0,50,134,411.796,,classifier_l1.0,NavierStokes/CurrentSignedCurl.lean,2,10,40,2.3649
+navier_stokes:NavierStokes.CurrentSignedCurl.realCylindricalPressure_periodic,NavierStokes.CurrentSignedCurl.realCylindricalPressure_periodic,navier_stokes,research,False,wall_time,0,40,107,408.534,,area_l1.0,NavierStokes/CurrentSignedCurl.lean,2,0,40,2.3649
+navier_stokes:NavierStokes.ExtendedHeatDebts.exists_normalized_C1_within_bounds,NavierStokes.ExtendedHeatDebts.exists_normalized_C1_within_bounds,navier_stokes,research,False,budget,0,64,100,54.734,,classifier_l1.0,NavierStokes/ExtendedHeatDebts.lean,2,11,53,2.368
+navier_stokes:NavierStokes.ExtendedHeatDebts.exists_normalized_C1_within_bounds,NavierStokes.ExtendedHeatDebts.exists_normalized_C1_within_bounds,navier_stokes,research,False,budget,0,64,98,24.744,,area_l1.0,NavierStokes/ExtendedHeatDebts.lean,2,3,61,2.3687
+navier_stokes:NavierStokes.ExtendedHeatedOutgoing.Witness.Pi_log_contDiffOn,NavierStokes.ExtendedHeatedOutgoing.Witness.Pi_log_contDiffOn,navier_stokes,research,False,exhausted,0,6,6,7.6690000000000005,,classifier_l1.0,NavierStokes/ExtendedHeatedOutgoing.lean,4,0,6,2.3687
+navier_stokes:NavierStokes.ExtendedHeatedOutgoing.Witness.Pi_log_contDiffOn,NavierStokes.ExtendedHeatedOutgoing.Witness.Pi_log_contDiffOn,navier_stokes,research,False,exhausted,0,6,6,1.822,,area_l1.0,NavierStokes/ExtendedHeatedOutgoing.lean,4,0,6,2.3687
+navier_stokes:NavierStokes.FinalSlowBase.leading_lowerBound,NavierStokes.FinalSlowBase.leading_lowerBound,navier_stokes,research,False,exhausted,0,1,1,3.491,,classifier_l1.0,NavierStokes/FinalSlowBase.lean,4,0,1,2.3687
+navier_stokes:NavierStokes.FinalSlowBase.leading_lowerBound,NavierStokes.FinalSlowBase.leading_lowerBound,navier_stokes,research,False,exhausted,0,1,1,0.073,,area_l1.0,NavierStokes/FinalSlowBase.lean,4,0,1,2.3687
+navier_stokes:NavierStokes.FirstOrderBaseEdge.nominal_first_axial_zero,NavierStokes.FirstOrderBaseEdge.nominal_first_axial_zero,navier_stokes,research,False,exhausted,0,1,1,4.742,,classifier_l1.0,NavierStokes/FirstOrderBaseEdge.lean,4,0,1,2.3687
+navier_stokes:NavierStokes.FirstOrderBaseEdge.nominal_first_axial_zero,NavierStokes.FirstOrderBaseEdge.nominal_first_axial_zero,navier_stokes,research,False,exhausted,0,1,1,0.063,,area_l1.0,NavierStokes/FirstOrderBaseEdge.lean,4,0,1,2.3687
+navier_stokes:NavierStokes.FiveProfileMoments.correction_tsupport,NavierStokes.FiveProfileMoments.correction_tsupport,navier_stokes,research,False,exhausted,0,10,10,9.081,,classifier_l1.0,NavierStokes/FiveProfileMoments.lean,8,0,10,2.3687
+navier_stokes:NavierStokes.FiveProfileMoments.correction_tsupport,NavierStokes.FiveProfileMoments.correction_tsupport,navier_stokes,research,False,exhausted,0,9,9,4.45,,area_l1.0,NavierStokes/FiveProfileMoments.lean,8,1,8,2.3689999999999998
+navier_stokes:NavierStokes.FiveProfileMoments.physicalMoments_positive_axis,NavierStokes.FiveProfileMoments.physicalMoments_positive_axis,navier_stokes,research,False,budget,0,64,103,66.711,,classifier_l1.0,NavierStokes/FiveProfileMoments.lean,3,13,51,2.3729
+navier_stokes:NavierStokes.FiveProfileMoments.physicalMoments_positive_axis,NavierStokes.FiveProfileMoments.physicalMoments_positive_axis,navier_stokes,research,False,budget,0,64,105,28.42,,area_l1.0,NavierStokes/FiveProfileMoments.lean,3,4,60,2.3743
+navier_stokes:NavierStokes.FourierAlias.continuous_parameter_interval,NavierStokes.FourierAlias.continuous_parameter_interval,navier_stokes,research,True,solved,1,1,2,3.234,"theorem continuous_parameter_interval {H : Type} [TopologicalSpace H]
+    [FirstCountableTopology H] [LocallyCompactSpace H] {g : H × ℝ → F}
+    (hg : Continuous g) {a b : ℝ} (hab : a ≤ b) :
+    Continuous (fun x => ∫ u in a..b, g (x, u)) := by
+  (
+    apply intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
+    exact hg)
+",classifier_l1.0,NavierStokes/FourierAlias.lean,3,0,1,2.3743
+navier_stokes:NavierStokes.FourierAlias.continuous_parameter_interval,NavierStokes.FourierAlias.continuous_parameter_interval,navier_stokes,research,True,solved,1,1,2,0.111,"theorem continuous_parameter_interval {H : Type} [TopologicalSpace H]
+    [FirstCountableTopology H] [LocallyCompactSpace H] {g : H × ℝ → F}
+    (hg : Continuous g) {a b : ℝ} (hab : a ≤ b) :
+    Continuous (fun x => ∫ u in a..b, g (x, u)) := by
+  (
+    apply intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
+    exact hg)
+",area_l1.0,NavierStokes/FourierAlias.lean,3,0,1,2.3743
+navier_stokes:NavierStokes.FourierAlias.cutoffAlias_haar_zero,NavierStokes.FourierAlias.cutoffAlias_haar_zero,navier_stokes,research,False,budget,0,64,103,41.934,,classifier_l1.0,NavierStokes/FourierAlias.lean,3,14,50,2.3781
+navier_stokes:NavierStokes.FourierAlias.cutoffAlias_haar_zero,NavierStokes.FourierAlias.cutoffAlias_haar_zero,navier_stokes,research,False,budget,0,64,100,19.365,,area_l1.0,NavierStokes/FourierAlias.lean,3,4,60,2.3792
+navier_stokes:NavierStokes.FuturePressureBounds.corrected_future_integral_eq,NavierStokes.FuturePressureBounds.corrected_future_integral_eq,navier_stokes,research,False,budget,0,64,205,109.946,,classifier_l1.0,NavierStokes/FuturePressureBounds.lean,2,22,42,2.3845
+navier_stokes:NavierStokes.FuturePressureBounds.corrected_future_integral_eq,NavierStokes.FuturePressureBounds.corrected_future_integral_eq,navier_stokes,research,False,budget,0,64,212,78.294,,area_l1.0,NavierStokes/FuturePressureBounds.lean,2,8,56,2.3868
+navier_stokes:NavierStokes.GenericEndpointExtension.extension_iteratedFDeriv,NavierStokes.GenericEndpointExtension.extension_iteratedFDeriv,navier_stokes,research,False,exhausted,0,1,1,14.876,,classifier_l1.0,NavierStokes/GenericEndpointExtension.lean,3,0,1,2.3868
+navier_stokes:NavierStokes.GenericEndpointExtension.extension_iteratedFDeriv,NavierStokes.GenericEndpointExtension.extension_iteratedFDeriv,navier_stokes,research,False,exhausted,0,1,1,0.23700000000000002,,area_l1.0,NavierStokes/GenericEndpointExtension.lean,3,0,1,2.3868
+navier_stokes:NavierStokes.GlobalBaseError.error_jetRate,NavierStokes.GlobalBaseError.error_jetRate,navier_stokes,research,False,budget,0,64,142,156.365,,classifier_l1.0,NavierStokes/GlobalBaseError.lean,8,31,33,2.3962
+navier_stokes:NavierStokes.GlobalBaseError.error_jetRate,NavierStokes.GlobalBaseError.error_jetRate,navier_stokes,research,False,budget,0,64,139,112.495,,area_l1.0,NavierStokes/GlobalBaseError.lean,8,0,64,2.3962
+navier_stokes:NavierStokes.GlobalSlowProfiles.local_mass,NavierStokes.GlobalSlowProfiles.local_mass,navier_stokes,research,False,budget,0,64,157,60.038,,classifier_l1.0,NavierStokes/GlobalSlowProfiles.lean,6,18,46,2.4009
+navier_stokes:NavierStokes.GlobalSlowProfiles.local_mass,NavierStokes.GlobalSlowProfiles.local_mass,navier_stokes,research,False,budget,0,64,161,16.149,,area_l1.0,NavierStokes/GlobalSlowProfiles.lean,6,0,64,2.4009
+navier_stokes:NavierStokes.HarmonicMeanInteraction.residualBlock_mean_update_class,NavierStokes.HarmonicMeanInteraction.residualBlock_mean_update_class,navier_stokes,research,False,budget,0,64,128,106.702,,classifier_l1.0,NavierStokes/HarmonicMeanInteraction.lean,8,38,26,2.4156
+navier_stokes:NavierStokes.HarmonicMeanInteraction.residualBlock_mean_update_class,NavierStokes.HarmonicMeanInteraction.residualBlock_mean_update_class,navier_stokes,research,False,budget,0,64,117,31.857,,area_l1.0,NavierStokes/HarmonicMeanInteraction.lean,8,0,64,2.4156
+navier_stokes:NavierStokes.HeatSwitchCone.logPi_eq_realize,NavierStokes.HeatSwitchCone.logPi_eq_realize,navier_stokes,research,False,budget,0,64,239,127.78,,classifier_l1.0,NavierStokes/HeatSwitchCone.lean,5,25,39,2.4216
+navier_stokes:NavierStokes.HeatSwitchCone.logPi_eq_realize,NavierStokes.HeatSwitchCone.logPi_eq_realize,navier_stokes,research,False,budget,0,64,240,134.392,,area_l1.0,NavierStokes/HeatSwitchCone.lean,5,6,58,2.4231
+navier_stokes:NavierStokes.HeatSwitchCone.logE_before_patch,NavierStokes.HeatSwitchCone.logE_before_patch,navier_stokes,research,False,budget,0,64,219,75.277,,classifier_l1.0,NavierStokes/HeatSwitchCone.lean,3,25,39,2.4312
+navier_stokes:NavierStokes.HeatSwitchCone.logE_before_patch,NavierStokes.HeatSwitchCone.logE_before_patch,navier_stokes,research,False,budget,0,64,220,17.896,,area_l1.0,NavierStokes/HeatSwitchCone.lean,3,0,64,2.4312
+navier_stokes:NavierStokes.HeatTailEdit.weightedKernel_integrable,NavierStokes.HeatTailEdit.weightedKernel_integrable,navier_stokes,research,False,exhausted,0,2,2,4.749,,classifier_l1.0,NavierStokes/HeatTailEdit.lean,3,0,2,2.4312
+navier_stokes:NavierStokes.HeatTailEdit.weightedKernel_integrable,NavierStokes.HeatTailEdit.weightedKernel_integrable,navier_stokes,research,False,exhausted,0,2,2,0.268,,area_l1.0,NavierStokes/HeatTailEdit.lean,3,0,2,2.4312
+navier_stokes:NavierStokes.HeatTailEdit.outgoing_angular,NavierStokes.HeatTailEdit.outgoing_angular,navier_stokes,research,False,budget,0,64,132,120.997,,classifier_l1.0,NavierStokes/HeatTailEdit.lean,7,17,47,2.4356
+navier_stokes:NavierStokes.HeatTailEdit.outgoing_angular,NavierStokes.HeatTailEdit.outgoing_angular,navier_stokes,research,False,budget,0,64,136,91.691,,area_l1.0,NavierStokes/HeatTailEdit.lean,7,10,54,2.438
+navier_stokes:NavierStokes.HeatedOutgoing.heat_differences,NavierStokes.HeatedOutgoing.heat_differences,navier_stokes,research,False,exhausted,0,2,2,6.981,,classifier_l1.0,NavierStokes/HeatedOutgoing.lean,6,0,2,2.438
+navier_stokes:NavierStokes.HeatedOutgoing.heat_differences,NavierStokes.HeatedOutgoing.heat_differences,navier_stokes,research,False,exhausted,0,2,2,3.458,,area_l1.0,NavierStokes/HeatedOutgoing.lean,6,0,2,2.438
+navier_stokes:NavierStokes.HeatedOutgoing.canonicalKernel_comp_exp,NavierStokes.HeatedOutgoing.canonicalKernel_comp_exp,navier_stokes,research,True,solved,2,2,4,4.783,"theorem canonicalKernel_comp_exp (F : Profile) (XR : ℝ) (c : ℝ → Coeff) (eta y : ℝ) :
+    |Real.exp y| • canonicalKernel F XR c eta (Real.exp y) = E F XR c (Real.exp y, eta) ^ 2 := by
+  (
+    unfold canonicalKernel E; simp [abs_of_pos (Real.exp_pos y), smul_eq_mul]; ring)
+  (
+    rw [show Real.exp y * heatE F XR (Real.exp y, eta) * patchIncrement F XR c (Real.exp y, eta) * (Real.exp y)⁻¹ * 2 = heatE F XR (Real.exp y, eta) * patchIncrement F XR c (Real.exp y, eta) * 2 * (Real.exp y * (Real.exp y)⁻¹) by ring, mul_inv_cancel₀ (Real.exp_pos y).ne']
+    rw [show Real.exp y * heatE F XR (Real.exp y, eta) ^ 2 * (Real.exp y)⁻¹ = heatE F XR (Real.exp y, eta) ^ 2 * (Real.exp y * (Real.exp y)⁻¹) by ring, show Real.exp y * patchIncrement F XR c (Real.exp y, eta) ^ 2 * (Real.exp y)⁻¹ = patchIncrement F XR c (Real.exp y, eta) ^ 2 * (Real.exp y * (Real.exp y)⁻¹) by ring, mul_inv_cancel₀ (Real.exp_pos y).ne']
+    ring)
+",classifier_l1.0,NavierStokes/HeatedOutgoing.lean,2,0,2,2.438
+navier_stokes:NavierStokes.HeatedOutgoing.canonicalKernel_comp_exp,NavierStokes.HeatedOutgoing.canonicalKernel_comp_exp,navier_stokes,research,True,solved,2,2,4,1.354,"theorem canonicalKernel_comp_exp (F : Profile) (XR : ℝ) (c : ℝ → Coeff) (eta y : ℝ) :
+    |Real.exp y| • canonicalKernel F XR c eta (Real.exp y) = E F XR c (Real.exp y, eta) ^ 2 := by
+  (
+    unfold canonicalKernel E; simp [abs_of_pos (Real.exp_pos y), smul_eq_mul]; ring)
+  (
+    rw [show Real.exp y * heatE F XR (Real.exp y, eta) * patchIncrement F XR c (Real.exp y, eta) * (Real.exp y)⁻¹ * 2 = heatE F XR (Real.exp y, eta) * patchIncrement F XR c (Real.exp y, eta) * 2 * (Real.exp y * (Real.exp y)⁻¹) by ring, mul_inv_cancel₀ (Real.exp_pos y).ne']
+    rw [show Real.exp y * heatE F XR (Real.exp y, eta) ^ 2 * (Real.exp y)⁻¹ = heatE F XR (Real.exp y, eta) ^ 2 * (Real.exp y * (Real.exp y)⁻¹) by ring, show Real.exp y * patchIncrement F XR c (Real.exp y, eta) ^ 2 * (Real.exp y)⁻¹ = patchIncrement F XR c (Real.exp y, eta) ^ 2 * (Real.exp y * (Real.exp y)⁻¹) by ring, mul_inv_cancel₀ (Real.exp_pos y).ne']
+    ring)
+",area_l1.0,NavierStokes/HeatedOutgoing.lean,2,0,2,2.438
+navier_stokes:NavierStokes.HeatedOutgoing.CompensationWitness.logE_square_integrable,NavierStokes.HeatedOutgoing.CompensationWitness.logE_square_integrable,navier_stokes,research,False,exhausted,0,1,1,3.642,,classifier_l1.0,NavierStokes/HeatedOutgoing.lean,5,0,1,2.438
+navier_stokes:NavierStokes.HeatedOutgoing.CompensationWitness.logE_square_integrable,NavierStokes.HeatedOutgoing.CompensationWitness.logE_square_integrable,navier_stokes,research,False,exhausted,0,1,1,0.057,,area_l1.0,NavierStokes/HeatedOutgoing.lean,5,0,1,2.438
+navier_stokes:NavierStokes.HeatedOutgoing.CompensationWitness.Pi_tendsto_axis,NavierStokes.HeatedOutgoing.CompensationWitness.Pi_tendsto_axis,navier_stokes,research,False,exhausted,0,1,1,4.958,,classifier_l1.0,NavierStokes/HeatedOutgoing.lean,4,0,1,2.438
+navier_stokes:NavierStokes.HeatedOutgoing.CompensationWitness.Pi_tendsto_axis,NavierStokes.HeatedOutgoing.CompensationWitness.Pi_tendsto_axis,navier_stokes,research,False,exhausted,0,1,1,0.308,,area_l1.0,NavierStokes/HeatedOutgoing.lean,4,0,1,2.438
+navier_stokes:NavierStokes.HolomorphicFamily.norm_angleIntegral_le,NavierStokes.HolomorphicFamily.norm_angleIntegral_le,navier_stokes,research,False,exhausted,0,1,1,3.026,,classifier_l1.0,NavierStokes/HolomorphicFamily.lean,3,0,1,2.438
+navier_stokes:NavierStokes.HolomorphicFamily.norm_angleIntegral_le,NavierStokes.HolomorphicFamily.norm_angleIntegral_le,navier_stokes,research,False,exhausted,0,1,1,0.28400000000000003,,area_l1.0,NavierStokes/HolomorphicFamily.lean,3,0,1,2.438
+navier_stokes:NavierStokes.InitialDyadicSource.actual_frame_regular,NavierStokes.InitialDyadicSource.actual_frame_regular,navier_stokes,research,False,exhausted,0,31,31,20.431,,classifier_l1.0,NavierStokes/InitialDyadicSource.lean,6,0,31,2.438
+navier_stokes:NavierStokes.InitialDyadicSource.actual_frame_regular,NavierStokes.InitialDyadicSource.actual_frame_regular,navier_stokes,research,False,exhausted,0,31,31,9.647,,area_l1.0,NavierStokes/InitialDyadicSource.lean,6,0,31,2.438
+navier_stokes:NavierStokes.IntegratedMeanBalances.weighted_angular_divergence_ae,NavierStokes.IntegratedMeanBalances.weighted_angular_divergence_ae,navier_stokes,research,True,solved,2,2,3,4.389,"theorem weighted_angular_divergence_ae (f : ℝ → ℝ) :
+    (fun r => r ^ 2 * radialDivergence 2 f r) =ᵐ[volume]
+      (fun r => r ^ 2 * deriv f r + 2 * (r * f r)) := by
+  (
+    refine Filter.Eventually.of_forall (fun r => ?_)
+    simp only [radialDivergence]
+    ring)
+  (
+    field_simp
+    ring)
+",classifier_l1.0,NavierStokes/IntegratedMeanBalances.lean,3,0,2,2.438
+navier_stokes:NavierStokes.IntegratedMeanBalances.weighted_angular_divergence_ae,NavierStokes.IntegratedMeanBalances.weighted_angular_divergence_ae,navier_stokes,research,True,solved,2,2,3,1.135,"theorem weighted_angular_divergence_ae (f : ℝ → ℝ) :
+    (fun r => r ^ 2 * radialDivergence 2 f r) =ᵐ[volume]
+      (fun r => r ^ 2 * deriv f r + 2 * (r * f r)) := by
+  (
+    refine Filter.Eventually.of_forall (fun r => ?_)
+    simp only [radialDivergence]
+    ring)
+  (
+    field_simp
+    ring)
+",area_l1.0,NavierStokes/IntegratedMeanBalances.lean,3,0,2,2.438
+navier_stokes:NavierStokes.IntegratedMeanBalances.weighted_angular_viscosity_ae,NavierStokes.IntegratedMeanBalances.weighted_angular_viscosity_ae,navier_stokes,research,True,solved,3,6,11,4.661,"theorem weighted_angular_viscosity_ae (f : ℝ → ℝ) :
+    (fun r => r ^ 2 * angularRadialViscosity f r) =ᵐ[volume]
+      (fun r => r ^ 2 * deriv (deriv f) r + r * deriv f r - f r) := by
+  unfold angularRadialViscosity
+  (
+    simp only [Filter.EventuallyEq]
+    filter_upwards [compl_mem_ae_iff.mpr (measure_singleton (0:ℝ))] with r hr
+    field_simp
+    ring)
+  (
+    have hr0 : r ≠ 0 := by simpa using hr
+    field_simp
+    ring)
+",classifier_l1.0,NavierStokes/IntegratedMeanBalances.lean,3,0,6,2.438
+navier_stokes:NavierStokes.IntegratedMeanBalances.weighted_angular_viscosity_ae,NavierStokes.IntegratedMeanBalances.weighted_angular_viscosity_ae,navier_stokes,research,True,solved,3,7,11,9.202,"theorem weighted_angular_viscosity_ae (f : ℝ → ℝ) :
+    (fun r => r ^ 2 * angularRadialViscosity f r) =ᵐ[volume]
+      (fun r => r ^ 2 * deriv (deriv f) r + r * deriv f r - f r) := by
+  unfold angularRadialViscosity
+  (
+    simp only [Filter.EventuallyEq]
+    filter_upwards [compl_mem_ae_iff.mpr (measure_singleton (0:ℝ))] with r hr
+    field_simp
+    ring)
+  (
+    have hr0 : r ≠ 0 := by simpa using hr
+    field_simp
+    ring)
+",area_l1.0,NavierStokes/IntegratedMeanBalances.lean,3,1,6,2.4387
+navier_stokes:NavierStokes.IntervalCopyTransport.copySolve_timeData,NavierStokes.IntervalCopyTransport.copySolve_timeData,navier_stokes,research,False,budget,0,64,140,173.534,,classifier_l1.0,NavierStokes/IntervalCopyTransport.lean,3,24,40,2.4505
+navier_stokes:NavierStokes.IntervalCopyTransport.copySolve_timeData,NavierStokes.IntervalCopyTransport.copySolve_timeData,navier_stokes,research,False,budget,0,64,127,130.773,,area_l1.0,NavierStokes/IntervalCopyTransport.lean,3,10,54,2.4555
+navier_stokes:NavierStokes.LabelSumBounds.slotSet_isCompact,NavierStokes.LabelSumBounds.slotSet_isCompact,navier_stokes,research,False,exhausted,0,4,4,10.012,,classifier_l1.0,NavierStokes/LabelSumBounds.lean,3,0,4,2.4555
+navier_stokes:NavierStokes.LabelSumBounds.slotSet_isCompact,NavierStokes.LabelSumBounds.slotSet_isCompact,navier_stokes,research,False,exhausted,0,4,4,0.787,,area_l1.0,NavierStokes/LabelSumBounds.lean,3,0,4,2.4555
+navier_stokes:NavierStokes.LeadingStressWeights.modulated_activation_shears,NavierStokes.LeadingStressWeights.modulated_activation_shears,navier_stokes,research,False,exhausted,0,9,9,11.455,,classifier_l1.0,NavierStokes/LeadingStressWeights.lean,5,0,9,2.4555
+navier_stokes:NavierStokes.LeadingStressWeights.modulated_activation_shears,NavierStokes.LeadingStressWeights.modulated_activation_shears,navier_stokes,research,False,exhausted,0,9,9,1.722,,area_l1.0,NavierStokes/LeadingStressWeights.lean,5,0,9,2.4555
+navier_stokes:NavierStokes.LeadingStressWeights.closed_shear_positive,NavierStokes.LeadingStressWeights.closed_shear_positive,navier_stokes,research,False,exhausted,0,3,3,3.535,,classifier_l1.0,NavierStokes/LeadingStressWeights.lean,4,0,3,2.4555
+navier_stokes:NavierStokes.LeadingStressWeights.closed_shear_positive,NavierStokes.LeadingStressWeights.closed_shear_positive,navier_stokes,research,False,exhausted,0,3,3,0.429,,area_l1.0,NavierStokes/LeadingStressWeights.lean,4,0,3,2.4555
+navier_stokes:NavierStokes.LinearWaveBounds.InputBounds.slowTransport_mem,NavierStokes.LinearWaveBounds.InputBounds.slowTransport_mem,navier_stokes,research,False,exhausted,0,1,1,4.521,,classifier_l1.0,NavierStokes/LinearWaveBounds.lean,7,0,1,2.4555
+navier_stokes:NavierStokes.LinearWaveBounds.InputBounds.slowTransport_mem,NavierStokes.LinearWaveBounds.InputBounds.slowTransport_mem,navier_stokes,research,False,exhausted,0,1,1,0.081,,area_l1.0,NavierStokes/LinearWaveBounds.lean,7,0,1,2.4555
+navier_stokes:NavierStokes.LocalAxisymmetricResidual.advection_velocity,NavierStokes.LocalAxisymmetricResidual.advection_velocity,navier_stokes,research,False,budget,0,64,175,185.364,,classifier_l1.0,NavierStokes/LocalAxisymmetricResidual.lean,4,21,43,2.4676
+navier_stokes:NavierStokes.LocalAxisymmetricResidual.advection_velocity,NavierStokes.LocalAxisymmetricResidual.advection_velocity,navier_stokes,research,False,budget,0,64,175,145.197,,area_l1.0,NavierStokes/LocalAxisymmetricResidual.lean,4,1,63,2.4681
+navier_stokes:NavierStokes.LocalHeatPressure.canonicalPressure_radius_integral,NavierStokes.LocalHeatPressure.canonicalPressure_radius_integral,navier_stokes,research,False,budget,0,64,88,79.95,,classifier_l1.0,NavierStokes/LocalHeatPressure.lean,5,7,57,2.4708
+navier_stokes:NavierStokes.LocalHeatPressure.canonicalPressure_radius_integral,NavierStokes.LocalHeatPressure.canonicalPressure_radius_integral,navier_stokes,research,False,budget,0,64,91,69.842,,area_l1.0,NavierStokes/LocalHeatPressure.lean,5,4,60,2.4724
+navier_stokes:NavierStokes.LocalPhysicalCopyBounds.PatchData.amplitude_contDiff,NavierStokes.LocalPhysicalCopyBounds.PatchData.amplitude_contDiff,navier_stokes,research,False,exhausted,0,1,1,5.929,,classifier_l1.0,NavierStokes/LocalPhysicalCopyBounds.lean,2,0,1,2.4724
+navier_stokes:NavierStokes.LocalPhysicalCopyBounds.PatchData.amplitude_contDiff,NavierStokes.LocalPhysicalCopyBounds.PatchData.amplitude_contDiff,navier_stokes,research,False,exhausted,0,1,1,0.192,,area_l1.0,NavierStokes/LocalPhysicalCopyBounds.lean,2,0,1,2.4724
+navier_stokes:NavierStokes.MatchingDebtBounds.driftBudget_pos,NavierStokes.MatchingDebtBounds.driftBudget_pos,navier_stokes,research,False,exhausted,0,9,9,13.04,,classifier_l1.0,NavierStokes/MatchingDebtBounds.lean,2,0,9,2.4724
+navier_stokes:NavierStokes.MatchingDebtBounds.driftBudget_pos,NavierStokes.MatchingDebtBounds.driftBudget_pos,navier_stokes,research,False,exhausted,0,9,9,3.099,,area_l1.0,NavierStokes/MatchingDebtBounds.lean,2,0,9,2.4724
+navier_stokes:NavierStokes.MeanLocalDefectBounds.deltaRadialRadial_mem,NavierStokes.MeanLocalDefectBounds.deltaRadialRadial_mem,navier_stokes,research,False,exhausted,0,1,1,3.263,,classifier_l1.0,NavierStokes/MeanLocalDefectBounds.lean,4,0,1,2.4724
+navier_stokes:NavierStokes.MeanLocalDefectBounds.deltaRadialRadial_mem,NavierStokes.MeanLocalDefectBounds.deltaRadialRadial_mem,navier_stokes,research,False,exhausted,0,1,1,0.109,,area_l1.0,NavierStokes/MeanLocalDefectBounds.lean,4,0,1,2.4724
+navier_stokes:NavierStokes.MeanRankUpdate.scaled_angular_row,NavierStokes.MeanRankUpdate.scaled_angular_row,navier_stokes,research,False,budget,0,64,123,60.688,,classifier_l1.0,NavierStokes/MeanRankUpdate.lean,5,19,45,2.4763
+navier_stokes:NavierStokes.MeanRankUpdate.scaled_angular_row,NavierStokes.MeanRankUpdate.scaled_angular_row,navier_stokes,research,False,budget,0,64,125,44.472,,area_l1.0,NavierStokes/MeanRankUpdate.lean,5,12,52,2.4788
+navier_stokes:NavierStokes.MeanStageRegularity.MovingField.divideRadius,NavierStokes.MeanStageRegularity.MovingField.divideRadius,navier_stokes,research,False,exhausted,0,1,1,2.9779999999999998,,classifier_l1.0,NavierStokes/MeanStageRegularity.lean,4,0,1,2.4788
+navier_stokes:NavierStokes.MeanStageRegularity.MovingField.divideRadius,NavierStokes.MeanStageRegularity.MovingField.divideRadius,navier_stokes,research,False,exhausted,0,1,1,0.034,,area_l1.0,NavierStokes/MeanStageRegularity.lean,4,0,1,2.4788
+navier_stokes:NavierStokes.ModulatedCone.Localized.splice_eventuallyEq,NavierStokes.ModulatedCone.Localized.splice_eventuallyEq,navier_stokes,research,False,exhausted,0,1,1,7.727,,classifier_l1.0,NavierStokes/ModulatedCone.lean,4,0,1,2.4788
+navier_stokes:NavierStokes.ModulatedCone.Localized.splice_eventuallyEq,NavierStokes.ModulatedCone.Localized.splice_eventuallyEq,navier_stokes,research,False,exhausted,0,1,1,0.094,,area_l1.0,NavierStokes/ModulatedCone.lean,4,0,1,2.4788
+navier_stokes:NavierStokes.ModulatedProfileAssembly.repairPatch_before_positive,NavierStokes.ModulatedProfileAssembly.repairPatch_before_positive,navier_stokes,research,False,budget,0,64,161,58.775,,classifier_l1.0,NavierStokes/ModulatedProfileAssembly.lean,4,25,39,2.4849
+navier_stokes:NavierStokes.ModulatedProfileAssembly.repairPatch_before_positive,NavierStokes.ModulatedProfileAssembly.repairPatch_before_positive,navier_stokes,research,False,budget,0,64,163,27.083,,area_l1.0,NavierStokes/ModulatedProfileAssembly.lean,4,10,54,2.4877000000000002
+navier_stokes:NavierStokes.NativeBandExtension.jets_zero_at_closure,NavierStokes.NativeBandExtension.jets_zero_at_closure,navier_stokes,research,False,exhausted,0,1,1,4.022,,classifier_l1.0,NavierStokes/NativeBandExtension.lean,7,0,1,2.4877000000000002
+navier_stokes:NavierStokes.NativeBandExtension.jets_zero_at_closure,NavierStokes.NativeBandExtension.jets_zero_at_closure,navier_stokes,research,False,exhausted,0,1,1,0.962,,area_l1.0,NavierStokes/NativeBandExtension.lean,7,0,1,2.4877000000000002
+navier_stokes:NavierStokes.NativeBandExtension.reference_of_closed_band,NavierStokes.NativeBandExtension.reference_of_closed_band,navier_stokes,research,False,budget,0,64,99,41.77,,classifier_l1.0,NavierStokes/NativeBandExtension.lean,6,6,58,2.4895
+navier_stokes:NavierStokes.NativeBandExtension.reference_of_closed_band,NavierStokes.NativeBandExtension.reference_of_closed_band,navier_stokes,research,False,budget,0,64,99,29.164,,area_l1.0,NavierStokes/NativeBandExtension.lean,6,4,60,2.4905
+navier_stokes:NavierStokes.NaturalEntrance.CoefficientProfile.natural_analytic,NavierStokes.NaturalEntrance.CoefficientProfile.natural_analytic,navier_stokes,research,False,exhausted,0,1,1,3.203,,classifier_l1.0,NavierStokes/NaturalAxisJointAnalytic.lean,3,0,1,2.4905
+navier_stokes:NavierStokes.NaturalEntrance.CoefficientProfile.natural_analytic,NavierStokes.NaturalEntrance.CoefficientProfile.natural_analytic,navier_stokes,research,False,exhausted,0,1,1,0.10400000000000001,,area_l1.0,NavierStokes/NaturalAxisJointAnalytic.lean,3,0,1,2.4905
+navier_stokes:NavierStokes.NaturalEntrance.coefficient_profile_le,NavierStokes.NaturalEntrance.coefficient_profile_le,navier_stokes,research,False,exhausted,0,1,1,17.378,,classifier_l1.0,NavierStokes/NaturalEntrance.lean,6,0,1,2.4905
+navier_stokes:NavierStokes.NaturalEntrance.coefficient_profile_le,NavierStokes.NaturalEntrance.coefficient_profile_le,navier_stokes,research,False,exhausted,0,1,1,0.337,,area_l1.0,NavierStokes/NaturalEntrance.lean,6,0,1,2.4905
+navier_stokes:NavierStokes.NaturalEntrance.realAmplitude_le_threshold,NavierStokes.NaturalEntrance.realAmplitude_le_threshold,navier_stokes,research,False,budget,0,64,113,65.543,,classifier_l1.0,NavierStokes/NaturalEntrance.lean,5,12,52,2.4936
+navier_stokes:NavierStokes.NaturalEntrance.realAmplitude_le_threshold,NavierStokes.NaturalEntrance.realAmplitude_le_threshold,navier_stokes,research,False,budget,0,64,115,31.207,,area_l1.0,NavierStokes/NaturalEntrance.lean,5,7,57,2.4954
+navier_stokes:NavierStokes.NominalConeAssembly.integral_log_chart,NavierStokes.NominalConeAssembly.integral_log_chart,navier_stokes,research,False,exhausted,0,1,1,4.105,,classifier_l1.0,NavierStokes/NominalConeAssembly.lean,6,0,1,2.4954
+navier_stokes:NavierStokes.NominalConeAssembly.integral_log_chart,NavierStokes.NominalConeAssembly.integral_log_chart,navier_stokes,research,False,exhausted,0,1,1,0.131,,area_l1.0,NavierStokes/NominalConeAssembly.lean,6,0,1,2.4954
+navier_stokes:NavierStokes.NominalConeAssembly.Witness.log_fields,NavierStokes.NominalConeAssembly.Witness.log_fields,navier_stokes,research,False,exhausted,0,2,2,3.064,,classifier_l1.0,NavierStokes/NominalConeAssembly.lean,7,0,2,2.4954
+navier_stokes:NavierStokes.NominalConeAssembly.Witness.log_fields,NavierStokes.NominalConeAssembly.Witness.log_fields,navier_stokes,research,False,exhausted,0,2,2,0.266,,area_l1.0,NavierStokes/NominalConeAssembly.lean,7,0,2,2.4954
+navier_stokes:NavierStokes.NominalConeAssembly.CompensatedFamily.prepared_shape_relaxed,NavierStokes.NominalConeAssembly.CompensatedFamily.prepared_shape_relaxed,navier_stokes,research,False,exhausted,0,6,6,4.965,,classifier_l1.0,NavierStokes/NominalConeAssembly.lean,5,0,6,2.4954
+navier_stokes:NavierStokes.NominalConeAssembly.CompensatedFamily.prepared_shape_relaxed,NavierStokes.NominalConeAssembly.CompensatedFamily.prepared_shape_relaxed,navier_stokes,research,False,exhausted,0,6,6,0.536,,area_l1.0,NavierStokes/NominalConeAssembly.lean,5,0,6,2.4954
+navier_stokes:NavierStokes.NominalProfile.Controls.baseU_smooth,NavierStokes.NominalProfile.Controls.baseU_smooth,navier_stokes,research,False,budget,0,64,83,63.823,,classifier_l1.0,NavierStokes/NominalProfile.lean,3,7,57,2.4979
+navier_stokes:NavierStokes.NominalProfile.Controls.baseU_smooth,NavierStokes.NominalProfile.Controls.baseU_smooth,navier_stokes,research,False,budget,0,64,81,63.965,,area_l1.0,NavierStokes/NominalProfile.lean,3,14,50,2.502
+navier_stokes:NavierStokes.NominalProfile.Controls.heated_seed_pressure,NavierStokes.NominalProfile.Controls.heated_seed_pressure,navier_stokes,research,False,budget,0,64,176,58.335,,classifier_l1.0,NavierStokes/NominalProfile.lean,4,21,43,2.5080999999999998
+navier_stokes:NavierStokes.NominalProfile.Controls.heated_seed_pressure,NavierStokes.NominalProfile.Controls.heated_seed_pressure,navier_stokes,research,False,budget,0,64,181,17.734,,area_l1.0,NavierStokes/NominalProfile.lean,4,3,61,2.509
+navier_stokes:NavierStokes.NormalScaling.projectedRhs_rescale,NavierStokes.NormalScaling.projectedRhs_rescale,navier_stokes,research,True,solved,2,2,8,8.005,"theorem projectedRhs_rescale (n nDot u Ku f : H)
+    (rate amp δ : ℝ) {s : ℝ} (hs : s ≠ 0) :
+    projectedRhs (s • n) ((s * rate) • nDot) (amp • u)
+      ((rate * amp) • Ku) ((rate * amp) • f) (rate * δ) =
+        (rate * amp) • projectedRhs n nDot u Ku f δ := by
+  (
+    unfold projectedRhs
+    simp [smul_smul, smul_add, smul_sub, mul_comm, mul_assoc, mul_left_comm])
+  (
+    have hn : ‖s • n‖ ^ 2 = s ^ 2 * ‖n‖ ^ 2 := by rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+    simp only [tangentProj, hn, real_inner_smul_left, real_inner_smul_right, smul_smul]
+    field_simp
+    module)
+",classifier_l1.0,NavierStokes/NormalScaling.lean,2,1,1,2.5095
+navier_stokes:NavierStokes.NormalScaling.projectedRhs_rescale,NavierStokes.NormalScaling.projectedRhs_rescale,navier_stokes,research,True,solved,2,2,8,1.2690000000000001,"theorem projectedRhs_rescale (n nDot u Ku f : H)
+    (rate amp δ : ℝ) {s : ℝ} (hs : s ≠ 0) :
+    projectedRhs (s • n) ((s * rate) • nDot) (amp • u)
+      ((rate * amp) • Ku) ((rate * amp) • f) (rate * δ) =
+        (rate * amp) • projectedRhs n nDot u Ku f δ := by
+  (
+    unfold projectedRhs
+    simp [smul_smul, smul_add, smul_sub, mul_comm, mul_assoc, mul_left_comm])
+  (
+    have hn : ‖s • n‖ ^ 2 = s ^ 2 * ‖n‖ ^ 2 := by rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+    simp only [tangentProj, hn, real_inner_smul_left, real_inner_smul_right, smul_smul]
+    field_simp
+    module)
+",area_l1.0,NavierStokes/NormalScaling.lean,2,0,2,2.5095
+navier_stokes:NavierStokes.OutgoingCone.clean_relaxed_margins,NavierStokes.OutgoingCone.clean_relaxed_margins,navier_stokes,research,False,exhausted,0,1,1,12.594,,classifier_l1.0,NavierStokes/OutgoingCone.lean,5,0,1,2.5095
+navier_stokes:NavierStokes.OutgoingCone.clean_relaxed_margins,NavierStokes.OutgoingCone.clean_relaxed_margins,navier_stokes,research,False,exhausted,0,1,1,0.092,,area_l1.0,NavierStokes/OutgoingCone.lean,5,0,1,2.5095
+navier_stokes:NavierStokes.OutgoingDilation.Pi_tendsto_axis,NavierStokes.OutgoingDilation.Pi_tendsto_axis,navier_stokes,research,False,budget,0,64,124,112.029,,classifier_l1.0,NavierStokes/OutgoingDilation.lean,8,19,45,2.5140000000000002
+navier_stokes:NavierStokes.OutgoingDilation.Pi_tendsto_axis,NavierStokes.OutgoingDilation.Pi_tendsto_axis,navier_stokes,research,False,budget,0,64,133,70.684,,area_l1.0,NavierStokes/OutgoingDilation.lean,8,1,63,2.5141999999999998
+navier_stokes:NavierStokes.OutgoingEntranceCone.shear_is_actual,NavierStokes.OutgoingEntranceCone.shear_is_actual,navier_stokes,research,False,budget,0,64,154,98.834,,classifier_l1.0,NavierStokes/OutgoingEntranceCone.lean,2,23,41,2.5206
+navier_stokes:NavierStokes.OutgoingEntranceCone.shear_is_actual,NavierStokes.OutgoingEntranceCone.shear_is_actual,navier_stokes,research,False,budget,0,64,156,30.828,,area_l1.0,NavierStokes/OutgoingEntranceCone.lean,2,1,63,2.5208
+navier_stokes:NavierStokes.OutgoingEntranceCone.canonical_Pi_before,NavierStokes.OutgoingEntranceCone.canonical_Pi_before,navier_stokes,research,False,budget,0,64,233,90.663,,classifier_l1.0,NavierStokes/OutgoingEntranceCone.lean,4,25,39,2.5274
+navier_stokes:NavierStokes.OutgoingEntranceCone.canonical_Pi_before,NavierStokes.OutgoingEntranceCone.canonical_Pi_before,navier_stokes,research,False,budget,0,64,229,32.292,,area_l1.0,NavierStokes/OutgoingEntranceCone.lean,4,4,60,2.5284
+navier_stokes:NavierStokes.OutgoingHistories.transportWeight_eq_core,NavierStokes.OutgoingHistories.transportWeight_eq_core,navier_stokes,research,False,budget,0,64,183,96.407,,classifier_l1.0,NavierStokes/OutgoingHistories.lean,6,25,39,2.5352
+navier_stokes:NavierStokes.OutgoingHistories.transportWeight_eq_core,NavierStokes.OutgoingHistories.transportWeight_eq_core,navier_stokes,research,False,budget,0,64,180,53.436,,area_l1.0,NavierStokes/OutgoingHistories.lean,6,4,60,2.5362
+navier_stokes:NavierStokes.OutgoingHistories.angular_source_past,NavierStokes.OutgoingHistories.angular_source_past,navier_stokes,research,False,budget,0,64,137,81.928,,classifier_l1.0,NavierStokes/OutgoingHistories.lean,4,13,51,2.54
+navier_stokes:NavierStokes.OutgoingHistories.angular_source_past,NavierStokes.OutgoingHistories.angular_source_past,navier_stokes,research,False,budget,0,64,135,60.812,,area_l1.0,NavierStokes/OutgoingHistories.lean,4,3,61,2.541
+navier_stokes:NavierStokes.OutgoingHistories.physicalM_eq_integral,NavierStokes.OutgoingHistories.physicalM_eq_integral,navier_stokes,research,False,budget,0,64,208,57.993,,classifier_l1.0,NavierStokes/OutgoingHistories.lean,4,27,37,2.5467
+navier_stokes:NavierStokes.OutgoingHistories.physicalM_eq_integral,NavierStokes.OutgoingHistories.physicalM_eq_integral,navier_stokes,research,False,budget,0,64,204,10.93,,area_l1.0,NavierStokes/OutgoingHistories.lean,4,1,63,2.5469
+navier_stokes:NavierStokes.OutgoingProfile.Profile.pressureChange_integrable,NavierStokes.OutgoingProfile.Profile.pressureChange_integrable,navier_stokes,research,False,exhausted,0,1,1,3.617,,classifier_l1.0,NavierStokes/OutgoingProfile.lean,2,0,1,2.5469
+navier_stokes:NavierStokes.OutgoingProfile.Profile.pressureChange_integrable,NavierStokes.OutgoingProfile.Profile.pressureChange_integrable,navier_stokes,research,False,exhausted,0,1,1,0.223,,area_l1.0,NavierStokes/OutgoingProfile.lean,2,0,1,2.5469
+navier_stokes:NavierStokes.OutgoingProfile.Profile.massWeight_integral_zero,NavierStokes.OutgoingProfile.Profile.massWeight_integral_zero,navier_stokes,research,False,exhausted,0,2,2,1.794,,classifier_l1.0,NavierStokes/OutgoingProfile.lean,4,0,2,2.5469
+navier_stokes:NavierStokes.OutgoingProfile.Profile.massWeight_integral_zero,NavierStokes.OutgoingProfile.Profile.massWeight_integral_zero,navier_stokes,research,False,exhausted,0,2,2,0.088,,area_l1.0,NavierStokes/OutgoingProfile.lean,4,0,2,2.5469
+navier_stokes:NavierStokes.OutgoingPulseBounds.prefixCoefficient_decay,NavierStokes.OutgoingPulseBounds.prefixCoefficient_decay,navier_stokes,research,False,budget,0,64,93,39.543,,classifier_l1.0,NavierStokes/OutgoingPulseBounds.lean,5,6,58,2.5484999999999998
+navier_stokes:NavierStokes.OutgoingPulseBounds.prefixCoefficient_decay,NavierStokes.OutgoingPulseBounds.prefixCoefficient_decay,navier_stokes,research,False,budget,0,64,96,23.091,,area_l1.0,NavierStokes/OutgoingPulseBounds.lean,5,2,62,2.5492
+navier_stokes:NavierStokes.ParametricEvenDescent.hasFDerivWithinAt_descend,NavierStokes.ParametricEvenDescent.hasFDerivWithinAt_descend,navier_stokes,research,False,exhausted,0,1,1,5.534,,classifier_l1.0,NavierStokes/ParametricEvenDescent.lean,7,0,1,2.5492
+navier_stokes:NavierStokes.ParametricEvenDescent.hasFDerivWithinAt_descend,NavierStokes.ParametricEvenDescent.hasFDerivWithinAt_descend,navier_stokes,research,False,exhausted,0,1,1,0.189,,area_l1.0,NavierStokes/ParametricEvenDescent.lean,7,0,1,2.5492
+navier_stokes:NavierStokes.ParametricHeatTail.weightedDebtJet_bound,NavierStokes.ParametricHeatTail.weightedDebtJet_bound,navier_stokes,research,False,budget,0,64,113,55.586,,classifier_l1.0,NavierStokes/ParametricHeatTail.lean,3,10,54,2.5525
+navier_stokes:NavierStokes.ParametricHeatTail.weightedDebtJet_bound,NavierStokes.ParametricHeatTail.weightedDebtJet_bound,navier_stokes,research,False,budget,0,64,112,28.831,,area_l1.0,NavierStokes/ParametricHeatTail.lean,3,3,61,2.5535
+navier_stokes:NavierStokes.ParametricTerminalCompensation.composed_solver_derivWithin_bound,NavierStokes.ParametricTerminalCompensation.composed_solver_derivWithin_bound,navier_stokes,research,True,solved,2,2,3,4.616,"theorem composed_solver_derivWithin_bound {g : Coeff → Coeff} {ε C : ℝ}
+    (hg : ContDiffOn ℝ ∞ g (Metric.ball 0 ε))
+    (hbound : ∀ v ∈ Metric.ball (0 : Coeff) ε, ‖fderiv ℝ g v‖ ≤ C)
+    {S : Set ℝ} {d : ℝ → Coeff} {η : ℝ} (huniq : UniqueDiffWithinAt ℝ S η)
+    (hd : DifferentiableWithinAt ℝ d S η) (hmem : d η ∈ Metric.ball (0 : Coeff) ε) :
+    ‖derivWithin (g ∘ d) S η‖ ≤ C * ‖derivWithin d S η‖ := by
+  have hcomp : HasDerivWithinAt (g ∘ d) (fderiv ℝ g (d η) (derivWithin d S η)) S η := by
+    have hgd : HasFDerivAt g (fderiv ℝ g (d η)) (d η) := (hg.contDiffAt (Metric.isOpen_ball.mem_nhds hmem)).differentiableAt (by simp) |>.hasFDerivAt
+    exact (hgd.comp_hasDerivWithinAt η hd.hasDerivWithinAt)
+  (
+    rw [hcomp.derivWithin huniq]
+    exact (ContinuousLinearMap.le_opNorm (fderiv ℝ g (d η)) _).trans (mul_le_mul_of_nonneg_right (hbound _ hmem) (norm_nonneg _)))
+",classifier_l1.0,NavierStokes/ParametricTerminalCompensation.lean,2,0,2,2.5535
+navier_stokes:NavierStokes.ParametricTerminalCompensation.composed_solver_derivWithin_bound,NavierStokes.ParametricTerminalCompensation.composed_solver_derivWithin_bound,navier_stokes,research,True,solved,2,2,3,1.116,"theorem composed_solver_derivWithin_bound {g : Coeff → Coeff} {ε C : ℝ}
+    (hg : ContDiffOn ℝ ∞ g (Metric.ball 0 ε))
+    (hbound : ∀ v ∈ Metric.ball (0 : Coeff) ε, ‖fderiv ℝ g v‖ ≤ C)
+    {S : Set ℝ} {d : ℝ → Coeff} {η : ℝ} (huniq : UniqueDiffWithinAt ℝ S η)
+    (hd : DifferentiableWithinAt ℝ d S η) (hmem : d η ∈ Metric.ball (0 : Coeff) ε) :
+    ‖derivWithin (g ∘ d) S η‖ ≤ C * ‖derivWithin d S η‖ := by
+  have hcomp : HasDerivWithinAt (g ∘ d) (fderiv ℝ g (d η) (derivWithin d S η)) S η := by
+    have hgd : HasFDerivAt g (fderiv ℝ g (d η)) (d η) := (hg.contDiffAt (Metric.isOpen_ball.mem_nhds hmem)).differentiableAt (by simp) |>.hasFDerivAt
+    exact (hgd.comp_hasDerivWithinAt η hd.hasDerivWithinAt)
+  (
+    rw [hcomp.derivWithin huniq]
+    exact (ContinuousLinearMap.le_opNorm (fderiv ℝ g (d η)) _).trans (mul_le_mul_of_nonneg_right (hbound _ hmem) (norm_nonneg _)))
+",area_l1.0,NavierStokes/ParametricTerminalCompensation.lean,2,0,2,2.5535
+navier_stokes:NavierStokes.ParticularCopyBounds.coefficients_localized_jets,NavierStokes.ParticularCopyBounds.coefficients_localized_jets,navier_stokes,research,False,budget,0,64,73,62.68,,classifier_l1.0,NavierStokes/ParticularCopyBounds.lean,4,1,63,2.5545
+navier_stokes:NavierStokes.ParticularCopyBounds.coefficients_localized_jets,NavierStokes.ParticularCopyBounds.coefficients_localized_jets,navier_stokes,research,False,budget,0,64,70,49.848,,area_l1.0,NavierStokes/ParticularCopyBounds.lean,4,1,63,2.5554
+navier_stokes:NavierStokes.ParticularWaveBounds.complexCopy_principal,NavierStokes.ParticularWaveBounds.complexCopy_principal,navier_stokes,research,False,budget,0,64,171,122.4,,classifier_l1.0,NavierStokes/ParticularWaveBounds.lean,6,23,41,2.5729
+navier_stokes:NavierStokes.ParticularWaveBounds.complexCopy_principal,NavierStokes.ParticularWaveBounds.complexCopy_principal,navier_stokes,research,False,budget,0,64,189,59.896,,area_l1.0,NavierStokes/ParticularWaveBounds.lean,6,6,58,2.5772
+navier_stokes:NavierStokes.PastExtension.activatedPressure_zero_germ,NavierStokes.PastExtension.activatedPressure_zero_germ,navier_stokes,research,False,budget,0,64,106,46.216,,classifier_l1.0,NavierStokes/PastExtension.lean,3,16,48,2.5809
+navier_stokes:NavierStokes.PastExtension.activatedPressure_zero_germ,NavierStokes.PastExtension.activatedPressure_zero_germ,navier_stokes,research,False,budget,0,64,98,46.63,,area_l1.0,NavierStokes/PastExtension.lean,3,16,48,2.5854
+navier_stokes:NavierStokes.PeriodicLocalization.periodize_add_lattice,NavierStokes.PeriodicLocalization.periodize_add_lattice,navier_stokes,research,False,budget,0,64,94,47.018,,classifier_l1.0,NavierStokes/PeriodicLocalization.lean,3,4,60,2.5861
+navier_stokes:NavierStokes.PeriodicLocalization.periodize_add_lattice,NavierStokes.PeriodicLocalization.periodize_add_lattice,navier_stokes,research,False,budget,0,64,93,38.218,,area_l1.0,NavierStokes/PeriodicLocalization.lean,3,2,62,2.5865
+navier_stokes:NavierStokes.PeriodicPaper.speedUnbounded_periodize,NavierStokes.PeriodicPaper.speedUnbounded_periodize,navier_stokes,research,False,budget,0,64,72,40.081,,classifier_l1.0,NavierStokes/PeriodicPaperSupport.lean,6,2,62,2.5871
+navier_stokes:NavierStokes.PeriodicPaper.speedUnbounded_periodize,NavierStokes.PeriodicPaper.speedUnbounded_periodize,navier_stokes,research,False,exhausted,0,14,14,12.418,,area_l1.0,NavierStokes/PeriodicPaperSupport.lean,6,4,10,2.5884
+navier_stokes:NavierStokes.PeriodicPhaseAssembly.carrier_germ,NavierStokes.PeriodicPhaseAssembly.carrier_germ,navier_stokes,research,True,solved,1,1,2,6.515,"omit [NormedSpace ℝ P] in
+theorem carrier_germ {Φ Ψ : P → ℝ} {x : P} (hΦ : Φ =ᶠ[𝓝 x] Ψ) (K : ℝ) :
+    HarmonicCalculus.carrier K Φ =ᶠ[𝓝 x] HarmonicCalculus.carrier K Ψ := by
+  (
+    unfold HarmonicCalculus.carrier
+    exact hΦ.mono fun y hy => by simp_all)
+",classifier_l1.0,NavierStokes/PeriodicPhaseAssembly.lean,2,0,1,2.5884
+navier_stokes:NavierStokes.PeriodicPhaseAssembly.carrier_germ,NavierStokes.PeriodicPhaseAssembly.carrier_germ,navier_stokes,research,True,solved,1,1,2,0.041,"omit [NormedSpace ℝ P] in
+theorem carrier_germ {Φ Ψ : P → ℝ} {x : P} (hΦ : Φ =ᶠ[𝓝 x] Ψ) (K : ℝ) :
+    HarmonicCalculus.carrier K Φ =ᶠ[𝓝 x] HarmonicCalculus.carrier K Ψ := by
+  (
+    unfold HarmonicCalculus.carrier
+    exact hΦ.mono fun y hy => by simp_all)
+",area_l1.0,NavierStokes/PeriodicPhaseAssembly.lean,2,0,1,2.5884
+navier_stokes:NavierStokes.PhysicalClassBounds.commonLift_mem_cylindricalDomain,NavierStokes.PhysicalClassBounds.commonLift_mem_cylindricalDomain,navier_stokes,research,False,exhausted,0,1,1,9.98,,classifier_l1.0,NavierStokes/PhysicalClassBounds.lean,7,0,1,2.5884
+navier_stokes:NavierStokes.PhysicalClassBounds.commonLift_mem_cylindricalDomain,NavierStokes.PhysicalClassBounds.commonLift_mem_cylindricalDomain,navier_stokes,research,False,exhausted,0,1,1,0.35100000000000003,,area_l1.0,NavierStokes/PhysicalClassBounds.lean,7,0,1,2.5884
+navier_stokes:NavierStokes.PhysicalCurlCovariance.vectorPotential_fullTurn,NavierStokes.PhysicalCurlCovariance.vectorPotential_fullTurn,navier_stokes,research,False,budget,0,64,135,256.974,,classifier_l1.0,NavierStokes/PhysicalCurlCovariance.lean,6,14,50,2.5949999999999998
+navier_stokes:NavierStokes.PhysicalCurlCovariance.vectorPotential_fullTurn,NavierStokes.PhysicalCurlCovariance.vectorPotential_fullTurn,navier_stokes,research,False,budget,0,64,134,200.821,,area_l1.0,NavierStokes/PhysicalCurlCovariance.lean,6,0,64,2.5949999999999998
+navier_stokes:NavierStokes.PhysicalCurlCovariance.reference_correctedWave_constructed,NavierStokes.PhysicalCurlCovariance.reference_correctedWave_constructed,navier_stokes,research,False,budget,0,64,218,76.767,,classifier_l1.0,NavierStokes/PhysicalCurlCovariance.lean,3,17,47,2.6029999999999998
+navier_stokes:NavierStokes.PhysicalCurlCovariance.reference_correctedWave_constructed,NavierStokes.PhysicalCurlCovariance.reference_correctedWave_constructed,navier_stokes,research,False,budget,0,64,214,46.617,,area_l1.0,NavierStokes/PhysicalCurlCovariance.lean,3,9,55,2.607
+navier_stokes:NavierStokes.PhysicalHeatCoordinates.diffusion_eq_ratio,NavierStokes.PhysicalHeatCoordinates.diffusion_eq_ratio,navier_stokes,research,False,budget,0,64,143,104.582,,classifier_l1.0,NavierStokes/PhysicalHeatCoordinates.lean,4,19,45,2.6114
+navier_stokes:NavierStokes.PhysicalHeatCoordinates.diffusion_eq_ratio,NavierStokes.PhysicalHeatCoordinates.diffusion_eq_ratio,navier_stokes,research,False,budget,0,64,127,93.857,,area_l1.0,NavierStokes/PhysicalHeatCoordinates.lean,4,14,50,2.6149
+navier_stokes:NavierStokes.PhysicalHeatCoordinates.eta_normalizedSection,NavierStokes.PhysicalHeatCoordinates.eta_normalizedSection,navier_stokes,research,False,budget,0,64,106,60.362,,classifier_l1.0,NavierStokes/PhysicalHeatCoordinates.lean,3,9,55,2.617
+navier_stokes:NavierStokes.PhysicalHeatCoordinates.eta_normalizedSection,NavierStokes.PhysicalHeatCoordinates.eta_normalizedSection,navier_stokes,research,False,budget,0,64,106,45.329,,area_l1.0,NavierStokes/PhysicalHeatCoordinates.lean,3,0,64,2.617
+navier_stokes:NavierStokes.PhysicalStageSupport.potentialStages_positive_support,NavierStokes.PhysicalStageSupport.potentialStages_positive_support,navier_stokes,research,False,budget,0,64,112,46.284,,classifier_l1.0,NavierStokes/PhysicalStageSupport.lean,2,11,53,2.6204
+navier_stokes:NavierStokes.PhysicalStageSupport.potentialStages_positive_support,NavierStokes.PhysicalStageSupport.potentialStages_positive_support,navier_stokes,research,False,budget,0,64,114,23.677,,area_l1.0,NavierStokes/PhysicalStageSupport.lean,2,4,60,2.6218
+navier_stokes:NavierStokes.PhysicalWaveSum.labelRegion_adjacency,NavierStokes.PhysicalWaveSum.labelRegion_adjacency,navier_stokes,research,False,exhausted,0,1,1,10.168,,classifier_l1.0,NavierStokes/PhysicalWaveSum.lean,4,0,1,2.6218
+navier_stokes:NavierStokes.PhysicalWaveSum.labelRegion_adjacency,NavierStokes.PhysicalWaveSum.labelRegion_adjacency,navier_stokes,research,False,exhausted,0,1,1,0.551,,area_l1.0,NavierStokes/PhysicalWaveSum.lean,4,0,1,2.6218
+navier_stokes:NavierStokes.PolarCharts.annulus_covered,NavierStokes.PolarCharts.annulus_covered,navier_stokes,research,False,budget,0,64,116,47.618,,classifier_l1.0,NavierStokes/PolarCharts.lean,4,10,54,2.6239
+navier_stokes:NavierStokes.PolarCharts.annulus_covered,NavierStokes.PolarCharts.annulus_covered,navier_stokes,research,False,budget,0,64,105,45.049,,area_l1.0,NavierStokes/PolarCharts.lean,4,5,59,2.6250999999999998
+navier_stokes:NavierStokes.PolarCharts.localChart_angle_difference,NavierStokes.PolarCharts.localChart_angle_difference,navier_stokes,research,False,budget,0,64,106,200.061,,classifier_l1.0,NavierStokes/PolarCharts.lean,7,10,54,2.6288
+navier_stokes:NavierStokes.PolarCharts.localChart_angle_difference,NavierStokes.PolarCharts.localChart_angle_difference,navier_stokes,research,False,budget,0,64,101,176.567,,area_l1.0,NavierStokes/PolarCharts.lean,7,3,61,2.6297
+navier_stokes:NavierStokes.PositiveAxisExistence.matrix_slice_continuous,NavierStokes.PositiveAxisExistence.matrix_slice_continuous,navier_stokes,research,False,exhausted,0,1,1,5.172,,classifier_l1.0,NavierStokes/PositiveAxisExistence.lean,2,0,1,2.6297
+navier_stokes:NavierStokes.PositiveAxisExistence.matrix_slice_continuous,NavierStokes.PositiveAxisExistence.matrix_slice_continuous,navier_stokes,research,False,exhausted,0,1,1,0.061,,area_l1.0,NavierStokes/PositiveAxisExistence.lean,2,0,1,2.6297
+navier_stokes:NavierStokes.PositiveOrderMoments.positive_integrableOn_of_compact,NavierStokes.PositiveOrderMoments.positive_integrableOn_of_compact,navier_stokes,research,False,exhausted,0,3,3,20.706,,classifier_l1.0,NavierStokes/PositiveOrderMoments.lean,5,0,3,2.6297
+navier_stokes:NavierStokes.PositiveOrderMoments.positive_integrableOn_of_compact,NavierStokes.PositiveOrderMoments.positive_integrableOn_of_compact,navier_stokes,research,False,exhausted,0,3,3,6.841,,area_l1.0,NavierStokes/PositiveOrderMoments.lean,5,0,3,2.6297
+navier_stokes:NavierStokes.PositiveRepresentatives.stableSource_open,NavierStokes.PositiveRepresentatives.stableSource_open,navier_stokes,research,False,exhausted,0,4,4,4.269,,classifier_l1.0,NavierStokes/PositiveRepresentatives.lean,5,0,4,2.6297
+navier_stokes:NavierStokes.PositiveRepresentatives.stableSource_open,NavierStokes.PositiveRepresentatives.stableSource_open,navier_stokes,research,False,exhausted,0,4,4,1.182,,area_l1.0,NavierStokes/PositiveRepresentatives.lean,5,0,4,2.6297
+navier_stokes:NavierStokes.PositiveRepresentatives.mesh_four_tendsto_zero,NavierStokes.PositiveRepresentatives.mesh_four_tendsto_zero,navier_stokes,research,False,exhausted,0,2,2,3.711,,classifier_l1.0,NavierStokes/PositiveRepresentatives.lean,4,0,2,2.6297
+navier_stokes:NavierStokes.PositiveRepresentatives.mesh_four_tendsto_zero,NavierStokes.PositiveRepresentatives.mesh_four_tendsto_zero,navier_stokes,research,False,exhausted,0,2,2,0.33,,area_l1.0,NavierStokes/PositiveRepresentatives.lean,4,0,2,2.6297
+navier_stokes:NavierStokes.PressureStream.stream_divergence_zero,NavierStokes.PressureStream.stream_divergence_zero,navier_stokes,research,False,budget,0,64,160,93.165,,classifier_l1.0,NavierStokes/PressureStream.lean,5,23,41,2.6371
+navier_stokes:NavierStokes.PressureStream.stream_divergence_zero,NavierStokes.PressureStream.stream_divergence_zero,navier_stokes,research,False,budget,0,64,165,42.318,,area_l1.0,NavierStokes/PressureStream.lean,5,2,62,2.6379
+navier_stokes:NavierStokes.PrimaryODE.FrameData.energy_bound,NavierStokes.PrimaryODE.FrameData.energy_bound,navier_stokes,research,False,budget,0,64,102,194.496,,classifier_l1.0,NavierStokes/PrimaryODE.lean,6,24,40,2.6508000000000003
+navier_stokes:NavierStokes.PrimaryODE.FrameData.energy_bound,NavierStokes.PrimaryODE.FrameData.energy_bound,navier_stokes,research,False,budget,0,64,103,158.537,,area_l1.0,NavierStokes/PrimaryODE.lean,6,15,49,2.659
+navier_stokes:NavierStokes.PrimaryPulseBounds.EnvelopeJets.restrict,NavierStokes.PrimaryPulseBounds.EnvelopeJets.restrict,navier_stokes,research,False,exhausted,0,1,1,10.988,,classifier_l1.0,NavierStokes/PrimaryPulseBounds.lean,2,0,1,2.659
+navier_stokes:NavierStokes.PrimaryPulseBounds.EnvelopeJets.restrict,NavierStokes.PrimaryPulseBounds.EnvelopeJets.restrict,navier_stokes,research,False,exhausted,0,1,1,0.07200000000000001,,area_l1.0,NavierStokes/PrimaryPulseBounds.lean,2,0,1,2.659
+navier_stokes:NavierStokes.PrimaryTargetBounds.modelVector_column,NavierStokes.PrimaryTargetBounds.modelVector_column,navier_stokes,research,False,exhausted,0,35,35,39.673,,classifier_l1.0,NavierStokes/PrimaryTargetBounds.lean,4,2,33,2.6597
+navier_stokes:NavierStokes.PrimaryTargetBounds.modelVector_column,NavierStokes.PrimaryTargetBounds.modelVector_column,navier_stokes,research,False,exhausted,0,33,33,33.105,,area_l1.0,NavierStokes/PrimaryTargetBounds.lean,4,1,32,2.6601
+navier_stokes:NavierStokes.PulseAmplitude.amplitude_clamped_equation,NavierStokes.PulseAmplitude.amplitude_clamped_equation,navier_stokes,research,False,budget,0,64,178,207.528,,classifier_l1.0,NavierStokes/PulseAmplitude.lean,7,21,43,2.6687000000000003
+navier_stokes:NavierStokes.PulseAmplitude.amplitude_clamped_equation,NavierStokes.PulseAmplitude.amplitude_clamped_equation,navier_stokes,research,False,budget,0,64,179,160.882,,area_l1.0,NavierStokes/PulseAmplitude.lean,7,2,62,2.6699
+navier_stokes:NavierStokes.PulseCone.U_radial_pulse,NavierStokes.PulseCone.U_radial_pulse,navier_stokes,research,False,budget,0,64,169,159.493,,classifier_l1.0,NavierStokes/PulseCone.lean,7,26,38,2.6792
+navier_stokes:NavierStokes.PulseCone.U_radial_pulse,NavierStokes.PulseCone.U_radial_pulse,navier_stokes,research,False,budget,0,64,168,98.967,,area_l1.0,NavierStokes/PulseCone.lean,7,5,59,2.6805
+navier_stokes:NavierStokes.PulseCovariance.PulseBounds.lowerMassConstant_pos,NavierStokes.PulseCovariance.PulseBounds.lowerMassConstant_pos,navier_stokes,research,False,exhausted,0,2,2,12.74,,classifier_l1.0,NavierStokes/PulseCovariance.lean,3,0,2,2.6805
+navier_stokes:NavierStokes.PulseCovariance.PulseBounds.lowerMassConstant_pos,NavierStokes.PulseCovariance.PulseBounds.lowerMassConstant_pos,navier_stokes,research,False,exhausted,0,2,2,2.3890000000000002,,area_l1.0,NavierStokes/PulseCovariance.lean,3,0,2,2.6805
+navier_stokes:NavierStokesR3.CompactComparisonBounds.exists_gradient_bound,NavierStokesR3.CompactComparisonBounds.exists_gradient_bound,navier_stokes,research,False,exhausted,0,1,1,2.86,,classifier_l1.0,NavierStokes/R3/CompactComparisonBounds.lean,5,0,1,2.6805
+navier_stokes:NavierStokesR3.CompactComparisonBounds.exists_gradient_bound,NavierStokesR3.CompactComparisonBounds.exists_gradient_bound,navier_stokes,research,False,exhausted,0,1,1,0.099,,area_l1.0,NavierStokes/R3/CompactComparisonBounds.lean,5,0,1,2.6805
+navier_stokes:NavierStokesR3.Comparison.timeAverage_integrand_integrable_sq_norm,NavierStokesR3.Comparison.timeAverage_integrand_integrable_sq_norm,navier_stokes,research,False,exhausted,0,33,33,53.903,,classifier_l1.0,NavierStokes/R3/ComparisonTimeAverages.lean,6,4,29,2.6823
+navier_stokes:NavierStokesR3.Comparison.timeAverage_integrand_integrable_sq_norm,NavierStokesR3.Comparison.timeAverage_integrand_integrable_sq_norm,navier_stokes,research,False,exhausted,0,30,30,19.843,,area_l1.0,NavierStokes/R3/ComparisonTimeAverages.lean,6,0,30,2.6823
+navier_stokes:NavierStokesR3.Comparison.timeAverage_tensorDiff_integrable,NavierStokesR3.Comparison.timeAverage_tensorDiff_integrable,navier_stokes,research,False,exhausted,0,1,1,4.864,,classifier_l1.0,NavierStokes/R3/ComparisonTimeAverages.lean,2,0,1,2.6823
+navier_stokes:NavierStokesR3.Comparison.timeAverage_tensorDiff_integrable,NavierStokesR3.Comparison.timeAverage_tensorDiff_integrable,navier_stokes,research,False,exhausted,0,1,1,0.214,,area_l1.0,NavierStokes/R3/ComparisonTimeAverages.lean,2,0,1,2.6823
+navier_stokes:NavierStokesR3.FourierSobolevWeights.norm_B_eq_sqrt,NavierStokesR3.FourierSobolevWeights.norm_B_eq_sqrt,navier_stokes,research,False,budget,0,64,130,101.113,,classifier_l1.0,NavierStokes/R3/FourierSobolevWeights.lean,3,28,36,2.6905
+navier_stokes:NavierStokesR3.FourierSobolevWeights.norm_B_eq_sqrt,NavierStokesR3.FourierSobolevWeights.norm_B_eq_sqrt,navier_stokes,research,False,budget,0,64,144,41.017,,area_l1.0,NavierStokes/R3/FourierSobolevWeights.lean,3,4,60,2.6915
+navier_stokes:NavierStokesR3.H3DivCurlFourier.multiplier_apply,NavierStokesR3.H3DivCurlFourier.multiplier_apply,navier_stokes,research,False,budget,0,64,80,53.113,,classifier_l1.0,NavierStokes/R3/H3DivCurlFourier.lean,5,10,54,2.6945
+navier_stokes:NavierStokesR3.H3DivCurlFourier.multiplier_apply,NavierStokesR3.H3DivCurlFourier.multiplier_apply,navier_stokes,research,False,budget,0,64,81,38.784,,area_l1.0,NavierStokes/R3/H3DivCurlFourier.lean,5,3,61,2.6955
+navier_stokes:NavierStokesR3.H3Embedding.cubeMixedEnergy_le_mixedEnergy,NavierStokesR3.H3Embedding.cubeMixedEnergy_le_mixedEnergy,navier_stokes,research,False,budget,0,64,133,108.44,,classifier_l1.0,NavierStokes/R3/H3Embedding.lean,3,23,41,2.7030000000000003
+navier_stokes:NavierStokesR3.H3Embedding.cubeMixedEnergy_le_mixedEnergy,NavierStokesR3.H3Embedding.cubeMixedEnergy_le_mixedEnergy,navier_stokes,research,False,budget,0,64,127,86.301,,area_l1.0,NavierStokes/R3/H3Embedding.lean,3,4,60,2.7047
+navier_stokes:NavierStokesR3.H3PressureDistribution.compact_integration_by_parts,NavierStokesR3.H3PressureDistribution.compact_integration_by_parts,navier_stokes,research,False,exhausted,0,1,1,3.321,,classifier_l1.0,NavierStokes/R3/H3PressureDistribution.lean,7,0,1,2.7047
+navier_stokes:NavierStokesR3.H3PressureDistribution.compact_integration_by_parts,NavierStokesR3.H3PressureDistribution.compact_integration_by_parts,navier_stokes,research,False,exhausted,0,1,1,0.212,,area_l1.0,NavierStokes/R3/H3PressureDistribution.lean,7,0,1,2.7047
+navier_stokes:NavierStokesR3.Comparison.differentiable_partial_heatKernel,NavierStokesR3.Comparison.differentiable_partial_heatKernel,navier_stokes,research,False,exhausted,0,1,1,4.264,,classifier_l1.0,NavierStokes/R3/HeatKernelFourier.lean,3,0,1,2.7047
+navier_stokes:NavierStokesR3.Comparison.differentiable_partial_heatKernel,NavierStokesR3.Comparison.differentiable_partial_heatKernel,navier_stokes,research,False,exhausted,0,1,1,0.276,,area_l1.0,NavierStokes/R3/HeatKernelFourier.lean,3,0,1,2.7047
+navier_stokes:NavierStokesR3.LocalizedDifferenceEnergy.integral_weighted_second_partial,NavierStokesR3.LocalizedDifferenceEnergy.integral_weighted_second_partial,navier_stokes,research,False,budget,0,64,118,135.624,,classifier_l1.0,NavierStokes/R3/LocalizedLaplacian.lean,7,17,47,2.7115
+navier_stokes:NavierStokesR3.LocalizedDifferenceEnergy.integral_weighted_second_partial,NavierStokesR3.LocalizedDifferenceEnergy.integral_weighted_second_partial,navier_stokes,research,False,budget,0,64,121,86.549,,area_l1.0,NavierStokes/R3/LocalizedLaplacian.lean,7,0,64,2.7115
+navier_stokes:NavierStokesR3.LocalizedTensorBounds.weighted_tensorDiff_bound,NavierStokesR3.LocalizedTensorBounds.weighted_tensorDiff_bound,navier_stokes,research,False,wall_time,0,19,24,429.714,,classifier_l1.0,NavierStokes/R3/LocalizedTensorBounds.lean,8,2,17,2.7123
+navier_stokes:NavierStokesR3.LocalizedTensorBounds.weighted_tensorDiff_bound,NavierStokesR3.LocalizedTensorBounds.weighted_tensorDiff_bound,navier_stokes,research,False,wall_time,0,18,24,422.282,,area_l1.0,NavierStokes/R3/LocalizedTensorBounds.lean,8,0,18,2.7123
+navier_stokes:NavierStokesR3.ProblemStatement.exists_spatialScale_into_quarterCube,NavierStokesR3.ProblemStatement.exists_spatialScale_into_quarterCube,navier_stokes,research,False,exhausted,0,1,1,3.055,,classifier_l1.0,NavierStokes/R3/ParabolicSupport.lean,8,0,1,2.7123
+navier_stokes:NavierStokesR3.ProblemStatement.exists_spatialScale_into_quarterCube,NavierStokesR3.ProblemStatement.exists_spatialScale_into_quarterCube,navier_stokes,research,False,exhausted,0,1,1,0.034,,area_l1.0,NavierStokes/R3/ParabolicSupport.lean,8,0,1,2.7123
+navier_stokes:NavierStokesR3.PressureFlux.exists_uniform_actual_pressure_flux_bound,NavierStokesR3.PressureFlux.exists_uniform_actual_pressure_flux_bound,navier_stokes,research,False,budget,0,64,138,91.469,,classifier_l1.0,NavierStokes/R3/PressureFlux.lean,7,13,51,2.7171000000000003
+navier_stokes:NavierStokesR3.PressureFlux.exists_uniform_actual_pressure_flux_bound,NavierStokesR3.PressureFlux.exists_uniform_actual_pressure_flux_bound,navier_stokes,research,False,budget,0,64,138,56.474,,area_l1.0,NavierStokes/R3/PressureFlux.lean,7,1,63,2.7175000000000002
+navier_stokes:NavierStokesR3.WeakFourierUniqueness.ae_eq_zero_of_integral_real_test_mul_eq_zero,NavierStokesR3.WeakFourierUniqueness.ae_eq_zero_of_integral_real_test_mul_eq_zero,navier_stokes,research,True,solved,1,1,2,3.025,"theorem ae_eq_zero_of_integral_real_test_mul_eq_zero
+    (h : Space → ℂ) (hh : LocallyIntegrable h (volume : Measure Space))
+    (hzero : ∀ g : Space → ℝ, ContDiff ℝ ∞ g → HasCompactSupport g →
+      (∫ x : Space, (g x : ℂ) * h x) = 0) :
+    h =ᵐ[volume] 0 := by
+  exact ae_eq_zero_of_integral_contDiff_smul_eq_zero hh (fun g hg₁ hg₂ => by simpa using hzero g hg₁ hg₂)
+",classifier_l1.0,NavierStokes/R3/WeakFourierUniqueness.lean,5,0,1,2.7175000000000002
+navier_stokes:NavierStokesR3.WeakFourierUniqueness.ae_eq_zero_of_integral_real_test_mul_eq_zero,NavierStokesR3.WeakFourierUniqueness.ae_eq_zero_of_integral_real_test_mul_eq_zero,navier_stokes,research,True,solved,1,1,2,0.216,"theorem ae_eq_zero_of_integral_real_test_mul_eq_zero
+    (h : Space → ℂ) (hh : LocallyIntegrable h (volume : Measure Space))
+    (hzero : ∀ g : Space → ℝ, ContDiff ℝ ∞ g → HasCompactSupport g →
+      (∫ x : Space, (g x : ℂ) * h x) = 0) :
+    h =ᵐ[volume] 0 := by
+  exact ae_eq_zero_of_integral_contDiff_smul_eq_zero hh (fun g hg₁ hg₂ => by simpa using hzero g hg₁ hg₂)
+",area_l1.0,NavierStokes/R3/WeakFourierUniqueness.lean,5,0,1,2.7175000000000002
+navier_stokes:NavierStokesR3.WeakTimeContinuity.continuousOn_pairing,NavierStokesR3.WeakTimeContinuity.continuousOn_pairing,navier_stokes,research,False,exhausted,0,23,23,21.211,,classifier_l1.0,NavierStokes/R3/WeakTimeContinuity.lean,5,0,23,2.7175000000000002
+navier_stokes:NavierStokesR3.WeakTimeContinuity.continuousOn_pairing,NavierStokesR3.WeakTimeContinuity.continuousOn_pairing,navier_stokes,research,False,exhausted,0,23,23,13.279,,area_l1.0,NavierStokes/R3/WeakTimeContinuity.lean,5,0,23,2.7175000000000002
+navier_stokes:NavierStokes.R3CompactParametricIntegral.integral_continuousOn_open,NavierStokes.R3CompactParametricIntegral.integral_continuousOn_open,navier_stokes,research,False,budget,0,64,124,82.835,,classifier_l1.0,NavierStokes/R3CompactParametricIntegral.lean,4,14,50,2.722
+navier_stokes:NavierStokes.R3CompactParametricIntegral.integral_continuousOn_open,NavierStokes.R3CompactParametricIntegral.integral_continuousOn_open,navier_stokes,research,False,budget,0,64,120,42.31,,area_l1.0,NavierStokes/R3CompactParametricIntegral.lean,4,2,62,2.7227
+navier_stokes:NavierStokes.R3PressureFourier.pressureL1_eq_pressureL2,NavierStokes.R3PressureFourier.pressureL1_eq_pressureL2,navier_stokes,research,False,budget,0,64,100,294.33,,classifier_l1.0,NavierStokes/R3PressureFourier.lean,7,26,38,2.7285
+navier_stokes:NavierStokes.R3PressureFourier.pressureL1_eq_pressureL2,NavierStokes.R3PressureFourier.pressureL1_eq_pressureL2,navier_stokes,research,False,budget,0,64,105,275.553,,area_l1.0,NavierStokes/R3PressureFourier.lean,7,5,59,2.7298
+navier_stokes:NavierStokes.R3SpaceTimePressure.stressPressure_gradient_unique,NavierStokes.R3SpaceTimePressure.stressPressure_gradient_unique,navier_stokes,research,False,exhausted,0,2,2,17.948,,classifier_l1.0,NavierStokes/R3SpaceTimePressure.lean,4,0,2,2.7298
+navier_stokes:NavierStokes.R3SpaceTimePressure.stressPressure_gradient_unique,NavierStokes.R3SpaceTimePressure.stressPressure_gradient_unique,navier_stokes,research,False,exhausted,0,2,2,2.049,,area_l1.0,NavierStokes/R3SpaceTimePressure.lean,4,0,2,2.7298
+navier_stokes:NavierStokes.R3StressPressureEstimate.coefficient_nonneg,NavierStokes.R3StressPressureEstimate.coefficient_nonneg,navier_stokes,research,False,exhausted,0,1,1,8.824,,classifier_l1.0,NavierStokes/R3StressPressureEstimate.lean,3,0,1,2.7298
+navier_stokes:NavierStokes.R3StressPressureEstimate.coefficient_nonneg,NavierStokes.R3StressPressureEstimate.coefficient_nonneg,navier_stokes,research,False,exhausted,0,1,1,0.5730000000000001,,area_l1.0,NavierStokes/R3StressPressureEstimate.lean,3,0,1,2.7298
+navier_stokes:NavierStokes.ReferenceBounds.pressure_parameter_increment,NavierStokes.ReferenceBounds.pressure_parameter_increment,navier_stokes,research,False,exhausted,0,1,1,4.005,,classifier_l1.0,NavierStokes/ReferenceBounds.lean,4,0,1,2.7298
+navier_stokes:NavierStokes.ReferenceBounds.pressure_parameter_increment,NavierStokes.ReferenceBounds.pressure_parameter_increment,navier_stokes,research,False,exhausted,0,1,1,0.652,,area_l1.0,NavierStokes/ReferenceBounds.lean,4,0,1,2.7298
+navier_stokes:NavierStokes.ReleaseMoments.ResetWitness.radial_history_integrable,NavierStokes.ReleaseMoments.ResetWitness.radial_history_integrable,navier_stokes,research,False,exhausted,0,2,2,6.85,,classifier_l1.0,NavierStokes/ReleaseMoments.lean,3,0,2,2.7298
+navier_stokes:NavierStokes.ReleaseMoments.ResetWitness.radial_history_integrable,NavierStokes.ReleaseMoments.ResetWitness.radial_history_integrable,navier_stokes,research,False,exhausted,0,2,2,0.751,,area_l1.0,NavierStokes/ReleaseMoments.lean,3,0,2,2.7298
+navier_stokes:NavierStokes.RenormalizedHeatMoment.radial_exterior_of_X_exterior,NavierStokes.RenormalizedHeatMoment.radial_exterior_of_X_exterior,navier_stokes,research,True,solved,5,15,40,22.382,"theorem radial_exterior_of_X_exterior {h C T : ℝ} (hT : 0 < T) {F E : ℝ × ℝ → ℝ}
+    (hFE : ∀ R : ℝ, 0 < R → ∀ eta ∈ Ioo (-1 : ℝ) 1,
+      F (R, eta) = E (R ^ 2 / 2, eta))
+    (he : ∀ eta ∈ Ioo (-1 : ℝ) 1, ∀ X : ℝ, T ≤ X →
+      E (X, eta) = C * X ^ (-A h) *
+        RadialHeatProfile.profile (1 + h) (2 * (1 - eta ^ 2) / X)) :
+    ∀ eta ∈ Ioo (-1 : ℝ) 1, ∀ R : ℝ, Real.sqrt (2 * T) ≤ R →
+      F (R, eta) = heatCarrier h C (1 - eta ^ 2) R := by
+  (
+    intro eta heta R hR
+    have hRpos : 0 < R := lt_of_lt_of_le (Real.sqrt_pos.mpr (by linarith)) hR
+    rw [hFE R hRpos eta heta])
+  (
+    have hX : T ≤ R ^ 2 / 2 := by
+      have h2 : Real.sqrt (2 * T) ^ 2 = 2 * T := Real.sq_sqrt (by linarith)
+      have hR2 : Real.sqrt (2 * T) ^ 2 ≤ R ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) hR 2
+      linarith
+    rw [he eta heta _ hX]
+    unfold heatCarrier
+    ring_nf)
+  (
+    rw [show (R ^ 2 * (1 / 2)) = R ^ 2 / 2 by ring]
+    unfold RadialHeatProfile.radialProfile
+    ring_nf)
+  (
+    unfold RadialHeatProfile.spatialProfile RadialHeatProfile.profile
+    ring_nf)
+  (
+    unfold RadialHeatProfile.spatialExponent A; ring_nf)
+",classifier_l1.0,NavierStokes/RenormalizedHeatMoment.lean,6,3,12,2.7307
+navier_stokes:NavierStokes.RenormalizedHeatMoment.radial_exterior_of_X_exterior,NavierStokes.RenormalizedHeatMoment.radial_exterior_of_X_exterior,navier_stokes,research,True,solved,5,16,42,11.707,"theorem radial_exterior_of_X_exterior {h C T : ℝ} (hT : 0 < T) {F E : ℝ × ℝ → ℝ}
+    (hFE : ∀ R : ℝ, 0 < R → ∀ eta ∈ Ioo (-1 : ℝ) 1,
+      F (R, eta) = E (R ^ 2 / 2, eta))
+    (he : ∀ eta ∈ Ioo (-1 : ℝ) 1, ∀ X : ℝ, T ≤ X →
+      E (X, eta) = C * X ^ (-A h) *
+        RadialHeatProfile.profile (1 + h) (2 * (1 - eta ^ 2) / X)) :
+    ∀ eta ∈ Ioo (-1 : ℝ) 1, ∀ R : ℝ, Real.sqrt (2 * T) ≤ R →
+      F (R, eta) = heatCarrier h C (1 - eta ^ 2) R := by
+  (
+    intro eta heta R hR
+    have hRpos : 0 < R := lt_of_lt_of_le (Real.sqrt_pos.mpr (by linarith)) hR
+    rw [hFE R hRpos eta heta])
+  (
+    have hX : T ≤ R ^ 2 / 2 := by
+      have h2 : Real.sqrt (2 * T) ^ 2 = 2 * T := Real.sq_sqrt (by linarith)
+      have hR2 : Real.sqrt (2 * T) ^ 2 ≤ R ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) hR 2
+      linarith
+    rw [he eta heta _ hX]
+    unfold heatCarrier
+    ring_nf)
+  (
+    rw [show (R ^ 2 * (1 / 2)) = R ^ 2 / 2 by ring]
+    unfold RadialHeatProfile.radialProfile
+    ring_nf)
+  (
+    unfold RadialHeatProfile.spatialProfile RadialHeatProfile.profile
+    ring_nf)
+  (
+    unfold RadialHeatProfile.spatialExponent A; ring_nf)
+",area_l1.0,NavierStokes/RenormalizedHeatMoment.lean,6,1,15,2.7312000000000003
+navier_stokes:NavierStokes.ResetEnergyBounds.resetEnergy_eq_interval,NavierStokes.ResetEnergyBounds.resetEnergy_eq_interval,navier_stokes,research,False,exhausted,0,13,13,19.03,,classifier_l1.0,NavierStokes/ResetEnergyBounds.lean,6,9,4,2.7329
+navier_stokes:NavierStokes.ResetEnergyBounds.resetEnergy_eq_interval,NavierStokes.ResetEnergyBounds.resetEnergy_eq_interval,navier_stokes,research,False,budget,0,64,92,59.166,,area_l1.0,NavierStokes/ResetEnergyBounds.lean,6,16,48,2.737
+navier_stokes:NavierStokes.SchedulePressure.shapeExponent_after,NavierStokes.SchedulePressure.shapeExponent_after,navier_stokes,research,False,exhausted,0,29,29,12.222,,classifier_l1.0,NavierStokes/SchedulePressure.lean,4,0,29,2.737
+navier_stokes:NavierStokes.SchedulePressure.shapeExponent_after,NavierStokes.SchedulePressure.shapeExponent_after,navier_stokes,research,False,exhausted,0,29,29,9.131,,area_l1.0,NavierStokes/SchedulePressure.lean,4,0,29,2.737
+navier_stokes:NavierStokes.SchedulePressure.clockWeight_integrable_right,NavierStokes.SchedulePressure.clockWeight_integrable_right,navier_stokes,research,False,exhausted,0,5,5,2.236,,classifier_l1.0,NavierStokes/SchedulePressure.lean,5,0,5,2.737
+navier_stokes:NavierStokes.SchedulePressure.clockWeight_integrable_right,NavierStokes.SchedulePressure.clockWeight_integrable_right,navier_stokes,research,False,exhausted,0,5,5,1.4809999999999999,,area_l1.0,NavierStokes/SchedulePressure.lean,5,0,5,2.737
+navier_stokes:NavierStokes.ShapedWaitBounds.angularSource_hold,NavierStokes.ShapedWaitBounds.angularSource_hold,navier_stokes,research,False,budget,0,64,150,184.481,,classifier_l1.0,NavierStokes/ShapedWaitBounds.lean,4,24,40,2.7442
+navier_stokes:NavierStokes.ShapedWaitBounds.angularSource_hold,NavierStokes.ShapedWaitBounds.angularSource_hold,navier_stokes,research,False,budget,0,64,160,148.358,,area_l1.0,NavierStokes/ShapedWaitBounds.lean,4,4,60,2.7452
+navier_stokes:NavierStokes.ShapedWaitBounds.initialAxialBound_pos,NavierStokes.ShapedWaitBounds.initialAxialBound_pos,navier_stokes,research,False,exhausted,0,2,2,13.275,,classifier_l1.0,NavierStokes/ShapedWaitBounds.lean,3,0,2,2.7452
