@@ -51,6 +51,12 @@ proof-level field. It differs from ``<model>#no_bookkeeping`` only in not asking
 two show whether that request pulls the step labels together. Judge names: ``<model>#no_proof_label`` and
 ``<model>#no_proof_label_r2``.
 
+A fifth design, ``ONE_GOAL_WIDE_DESIGN`` (``--design one_goal_wide``, approved by the author on Dec 17 2026,
+capped at $18), labels every Mathlib proof the API judges labelled that is not already in
+``data/repro/claude_one_goal/labels.parquet``, once, in the goal view (theorem name and statement hidden), with
+``claude-haiku-5-5``. Its judge name, ``<model>#one_goal_bare``, matches the first run's, and the two proof sets
+are disjoint, so together they cover every proof.
+
 Exit codes of ``advance``: 0 all labels collected, 10 something was submitted (save the folder, then call
 again), 3 waiting on batches, 2 stopped by the budget check.
 """
@@ -78,6 +84,7 @@ VIEWS = ("statement", "goal")
 NO_BK = "no_bookkeeping"
 NO_PL = "no_proof_label"
 PILOT = 2000
+ALL = 10**9  # "every proof" for a design whose sample is the whole set
 CHUNK = 10000
 DEFAULT_MAX_USD = 68.0  # the author's approved amount (Dec 15 2026); gates the projection from billed tokens
 NEIGHBOURS = "neighbours"
@@ -127,7 +134,20 @@ NO_PROOF_LABEL_DESIGN = {
         "claude-haiku-5-5": {"proofs": 2000, "repeats": 2, "expert": False, "no_bookkeeping": False},
     },
 }
-DESIGNS = {"one_goal": DEFAULT_DESIGN, "contexts": CONTEXTS_DESIGN, "proof_view": PROOF_VIEW_DESIGN,
+ONE_GOAL_WIDE_DESIGN = {
+    "seed": 0,
+    "proofs": "rest",
+    "exclude": Path("data") / "repro" / "claude_one_goal" / "labels.parquet",
+    "views": ("goal",),
+    "max_usd": 18.0,
+    "out": Path("results") / "claude_one_goal_wide",
+    "prefix": "ow",
+    "heuristic_to_config_cap": True,  # the heuristic errs high ($19 here, ~$15 billed at the first run's rate)
+    "models": {
+        "claude-haiku-5-5": {"proofs": ALL, "repeats": 1, "expert": False, "no_bookkeeping": False},
+    },
+}
+DESIGNS = {"one_goal": DEFAULT_DESIGN, "one_goal_wide": ONE_GOAL_WIDE_DESIGN, "contexts": CONTEXTS_DESIGN, "proof_view": PROOF_VIEW_DESIGN,
            "no_proof_label": NO_PROOF_LABEL_DESIGN}
 
 SYSTEM_NO_BOOKKEEPING = J.SYSTEM_PROMPT.replace(" " + P.BOOKKEEPING_LINE, "")
@@ -303,7 +323,12 @@ def load_inputs(steps_path: str, labels_path: str, items: str | None, cfg: J.Jud
                 design: dict = DEFAULT_DESIGN) -> tuple[list[J.Proof], list[tuple[J.Proof, int]]]:
     steps = J._read_table(steps_path).assign(proof_id=lambda d: d["proof_id"].astype(str))
     labels = J._read_table(labels_path) if Path(labels_path).exists() else None
-    proofs = ncc.sample_proofs(steps, labels, cfg, design["proofs"], design["seed"])
+    if design["proofs"] == "rest":
+        proofs = ncc.sample_proofs(steps, labels, cfg, ALL, design["seed"])
+        done = set(J._read_table(design["exclude"])["proof_id"].astype(str))
+        proofs = [p for p in proofs if p.proof_id not in done]
+    else:
+        proofs = ncc.sample_proofs(steps, labels, cfg, design["proofs"], design["seed"])
     expert = og.expert_steps(steps, items, cfg) if items else []
     return proofs, expert
 
@@ -680,7 +705,7 @@ def main(argv: list[str] | None = None, client: Any = None, echo: Callable[[str]
         est = estimate(units, by_id, cfg, premises)
         # the heuristic errs high, so it is held to the config cap (the contexts design: its approved amount);
         # --max-usd gates billed spend
-        cap = cfg.max_dollars if "views" not in design else max_usd
+        cap = cfg.max_dollars if "views" not in design or design.get("heuristic_to_config_cap") else max_usd
         echo(f"{est['requests']:,} requests; heuristic estimate ${est['usd']:.2f} at the batch price (cap ${cap:.2f}): "
              + ", ".join(f"{m} {v['requests']:,} requests ${v['usd']:.2f}" for m, v in est["per_model"].items()))
         if est["usd"] > cap:
