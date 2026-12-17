@@ -246,3 +246,22 @@ def test_no_proof_label_asks_every_step_and_no_proof_area(tmp_path):
     assert set(df["judge"]) == {"claude-haiku-5-5#no_proof_label", "claude-haiku-5-5#no_proof_label_r2"}
     n_steps = sum(len(p.steps) for p in proofs)
     assert len(df) == 2 * n_steps
+
+
+def test_one_goal_wide_labels_every_step_of_the_rest_once_in_the_goal_view(tmp_path, monkeypatch):
+    import pandas as pd
+    proofs, _ = _proofs()
+    done = tmp_path / "done.parquet"
+    pd.DataFrame({"proof_id": [proofs[0].proof_id], "step": [0]}).to_parquet(done)
+    monkeypatch.setattr(C.ncc, "sample_proofs", lambda steps, labels, cfg, n, seed: proofs[:n])
+    monkeypatch.setattr(C.J, "_read_table", lambda p: pd.read_parquet(p) if str(p) == str(done) else pd.DataFrame(
+        {"proof_id": ["x"]}))
+    design = dict(C.ONE_GOAL_WIDE_DESIGN, exclude=done)
+    kept, expert = C.load_inputs("steps", str(tmp_path / "none.parquet"), None, J.load_config(), design)
+    assert [p.proof_id for p in kept] == [p.proof_id for p in proofs[1:]] and expert == []
+    units = C.plan_units(kept, expert, design)
+    assert len(units) == sum(len(p.steps) for p in kept)
+    assert {(u[3], u[4]) for u in units} == {("goal", 1)}
+    assert all(u[0].startswith("ow-h-") for u in units)
+    assert C.judge_name("claude-haiku-5-5", "goal", 1) == "claude-haiku-5-5#one_goal_bare"
+    assert C.ONE_GOAL_WIDE_DESIGN["max_usd"] == 18.0
