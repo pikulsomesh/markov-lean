@@ -7,7 +7,10 @@
 % transfer scoped for training size; linarith and #print axioms glossed.
 % DRAFT rebuild v3 (Dec 16): "size may explain part of the gap" replaced by the size-matched transfer
 % (results/rebuild/context_structure/REPORT.md section 3, summary.json transfer.groups human).
-\section{Research repositories}
+% DRAFT v16: heading about the transitions; the AI-written repository moved to a bounded note at the end (v15
+% outside feedback: keep the Mathlib-to-research transfer in the narrative, the single AI source as a robustness
+% note). Numbers unchanged.
+\section{Area transitions in research repositories}
 \label{sec:projects}
 \label{sec:cases}
 
@@ -28,41 +31,39 @@
 \end{figure*}
 
 % DRAFT
-% DRAFT rebuild v2: compressed for length; the caveat on unchecked claims stays here.
-\paragraph{Which repositories.} We trace six research corpora, each at one revision (Appendix~\ref{app:case-pairs}),
-and label them with the Claude judges reading whole proofs. Four are written by people: the prime number theorem and
-beyond (PNT+), Carleson's theorem, sphere packing in dimension 8 and the polynomial Freiman--Ruzsa conjecture (PFR).
-Two are the Navier--Stokes and Euler parts of one repository on finite-time blowup that, by its own description, an AI
-system mostly wrote; a seventh, on the Riemann hypothesis, has StepFun labels only. For these three we checked only
-that no traced tactic contains \texttt{sorry}, Lean's placeholder for a missing proof; we did not run
-\texttt{\#print axioms}, Lean's command that lists the axioms a theorem depends on, or check their claims about these
-problems, and treat them only as corpora of proof steps. ``Human-written'' and ``AI-written'' are the repositories'
-own descriptions. Both AI-written parts come from one repository, so every contrast between human- and AI-written
-proofs below may reflect that repository rather than its authorship.
+\paragraph{Which repositories.} We trace research formalizations, each at one revision, and label them with the
+Claude judges reading whole proofs. Four are written by people: the prime number theorem and beyond (PNT+),
+Carleson's theorem, sphere packing in dimension 8 and the polynomial Freiman--Ruzsa conjecture (PFR); they are well
+known projects, not a random sample of formalizations. Two more are the Navier--Stokes and Euler parts of one
+repository on finite-time blowup that, by its own description, an AI system mostly wrote, and a repository on the
+Riemann hypothesis has StepFun labels only. For these three we checked only that no traced tactic contains
+\texttt{sorry}, Lean's placeholder for a missing proof, and treat them only as corpora of proof steps, not as checked
+claims about these problems (Appendix~\ref{app:case-pairs}).
 
-% DRAFT rebuild v2: linarith glossed; nested-block counting now in Table~\ref{tab:proofsets}.
 \paragraph{More proofs change area.} Under the consensus, 67.4\% to 80.4\% of the proofs in the human-written
-repositories change area, 48.4\% and 54.6\% in the AI-written Navier--Stokes and Euler parts (both from one
-repository, so this comparison has one AI-written source), and 36.3\% [35.2, 37.4] of
-Mathlib's 7{,}578 proofs under the same counting (Figure~\ref{fig:repositories}A). The gap is not one of proof length: within bins of tactic count a repository
+repositories change area, against 36.3\% [35.2, 37.4] of Mathlib's 7{,}578 proofs under the same counting
+(Figure~\ref{fig:repositories}A). The gap is not one of proof length: within bins of tactic count a repository
 switches in more proofs than Mathlib in 23 of 24 bins, and with either Claude judge alone 74\% to 93\% of each
 repository's proofs switch (Appendix~\ref{app:projects-like}).
 
 % DRAFT
-% DRAFT rebuild v2: compressed; scoped to the size of difference we can detect.
-\paragraph{The same order within proofs.} Figure~\ref{fig:repositories}B gives each repository's $\rho_{\mathrm{wp}}$ over Mathlib's, with Mathlib's steps in extractor order (0.862
-[0.839, 0.885]) as the repositories are traced. Pooled over the six the ratio is 1.009 [0.972, 1.047], and no repository's interval excludes 1
-(Appendix~\ref{app:repo-order-compare}): within a proof we detect no difference in order from Mathlib larger than
-about 5\%.
+\paragraph{The same order within proofs.} Figure~\ref{fig:repositories}B gives each repository's $\rho_{\mathrm{wp}}$
+over Mathlib's, with Mathlib's steps in extractor order (0.862 [0.839, 0.885]) as the repositories are traced. Pooled
+over the six the ratio is 1.009 [0.972, 1.047], and no repository's interval excludes 1: within a proof we detect no
+difference in order from Mathlib larger than about 5\% (Appendix~\ref{app:repo-order-compare}).
 
-% DRAFT rebuild v2: heading scoped to human-written repositories; size of the Mathlib matrix named as a possible confound.
 \paragraph{Mathlib's switch matrix predicts human-written repositories' switches.} We score how well a switch matrix
 predicts the area a switch goes to, by log loss in bits per switch, using either Mathlib's matrix (7{,}779
-consensus-labelled proofs) or one estimated on the other five repositories (leave one project out). Mathlib's
-log loss minus the other's is $-0.40$ [$-0.53$, $-0.23$] bits for the human-written repositories (Mathlib predicts
-better, and still does by $-0.35$ [$-0.50$, $-0.16$] bits when subsampled to the leave-one-out matrix's number of
-switches), whose potentials also rank the shared areas like Mathlib's (rank correlation 0.75 [0.58, 0.88] over 13
-areas). For the AI-written parts, again both from one repository, it is $+1.42$ [$+1.04$, $+1.84$] bits, mostly because their switches enter areas
-that no Mathlib consensus label uses, and because each part is scored by a matrix that includes the other part of its repository. With those steps dropped the difference is $-0.10$ [$-0.40$, $+0.23$]
-bits, and their potentials rank with Mathlib's at 0.14 [$-0.27$, 0.64] over 6 areas
-(Figure~\ref{fig:repositories}C; Appendix~\ref{app:transfer}).
+consensus-labelled proofs) or one estimated on the other five repositories (leave one project out). Mathlib's log loss
+minus the other's is $-0.40$ [$-0.53$, $-0.23$] bits for the human-written repositories, so Mathlib predicts better,
+and still does by $-0.35$ [$-0.50$, $-0.16$] bits when subsampled to the leave-one-out matrix's number of switches.
+Their potentials also rank the shared areas like Mathlib's (rank correlation 0.75 [0.58, 0.88] over 13 areas;
+Figure~\ref{fig:repositories}C; Appendix~\ref{app:transfer}).
+
+\paragraph{A bounded note on the AI-written repository.} Both AI-written parts come from one repository, so they
+show how this repository behaves, not a difference due to authorship. Its two parts change area
+in 48.4\% and 54.6\% of proofs, with Mathlib's order within proofs. Mathlib's matrix predicts their switches worse
+than the leave-one-out matrix, by $+1.42$ [$+1.04$, $+1.84$] bits, mostly because their switches enter areas that no
+Mathlib consensus label uses and because each part is scored by a matrix that includes the other part; with those
+steps dropped the difference is $-0.10$ [$-0.40$, $+0.23$] bits, and their potentials rank with Mathlib's at 0.14
+[$-0.27$, 0.64] over 6 areas.

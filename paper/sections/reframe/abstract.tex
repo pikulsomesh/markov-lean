@@ -11,24 +11,23 @@
 % DRAFT rebuild v3 (Dec 16): structure scoped to whole-proof labels (results/rebuild/context_structure/REPORT.md:
 % potentials of one-goal labels correlate 0.02 to 0.35 with whole-proof ones); transfer now holds at matched size
 % (same REPORT, section 3), so "smaller" dropped; "research" and three other words cut; length kept at or under v2.
-% DRAFT v15 (Dec 19): led by the protocol and the reading-context result, now on all 8,423 Mathlib proofs
-% (results/rebuild/one_goal_wide/RHO.md, Haiku whole 0.845 vs goal only 0.986; StepFun one-goal pair 0.853 on 982
-% proofs, results/reframe/annotation_matrix/pairs.csv); structure scoped to the whole-proof labels and to what one-goal
-% labels keep (results/rebuild/one_goal_wide/REPORT.md: arrival rank 0.88, lag-1 excess 0.083 -> 0.019). Case
-% studies kept. Wording is the author's to rewrite.
+% DRAFT v16 (Dec 19): Lean first (outside feedback on v15, paper-loop/feedback/outside-feedback-2026-12-19-v15.md):
+% the mathematical question leads, then prevalence by rule, order by reading context, structure, repositories. Numbers
+% as v15 (results/rebuild/one_goal_wide/RHO.md and REPORT.md; Figure 2A panel_a.json). Wording is the author's.
 % DRAFT
-Each goal of a proof in the Lean proof assistant can concern a different area of mathematics, which no Lean file
-records. Large language model (LLM) judges label each step of \resNumProofs{} proofs from Mathlib, Lean's
-community library, with a Mathematics Subject Classification (MSC) area. We contribute a measurement protocol for any
-LLM-labelled sequence: compare adjacent items with equally similar distant items of the same sequence (a within-proof
-matched ratio, 1 when order adds nothing), and set and report the reading context, what the labeller sees per
-request. The context decides whether order appears: on all \resNumProofs{} proofs, Claude Haiku's matched ratio is
-0.845 [0.831, 0.859] when it reads the whole proof and 0.986 [0.966, 1.004] when it reads one goal, and a judge from
-another model family moves the same way. The labelling rule (agreed steps, a latent-class model or one judge) moves the
-share of proofs that change area from 35.9\% to 61.2\% on the same proofs. Under two Claude judges' whole-proof
-labels, switches concentrate on few destinations and have a direction; one-goal labels keep where switches arrive
-(rank correlation 0.88) but lose most short-range order. Human-written repositories on the prime number theorem,
-Carleson's theorem, sphere packing and the polynomial Freiman--Ruzsa conjecture change area in more proofs than
-Mathlib under the same labels (67\% to 80\% against 36\%), and Mathlib's switch matrix predicts their switches
-better than one from the other repositories. We also label repositories on the Riemann hypothesis and Navier--Stokes
-and Euler blowup. Area labels did not improve proof search or premise retrieval in our tests.
+Do Lean proofs stay in one area of mathematics, or move between areas as they proceed? Lean records the goal before
+each tactic but not its area, so large language model (LLM) judges label each step of \resNumProofs{} proofs from
+Mathlib, Lean's community library, with a top-level class of the Mathematics Subject Classification (MSC). How often a
+proof changes area depends on the labelling rule: 35.9\% to 61.2\% of the same 7{,}781 proofs, depending on whether
+we keep only steps two Claude judges agree on, resolve disagreements with a latent-class model, or trust one judge.
+Whether the changes are ordered within a proof depends on what the judge reads. Comparing adjacent steps with equally
+similar distant steps of the same proof (a within-proof matched ratio, 1 when order adds nothing), Claude Haiku's
+labels of all \resNumProofs{} proofs give 0.845 [0.831, 0.859] when it reads the whole proof and 0.986 [0.966, 1.004]
+when it reads one goal; a judge from another model family moves the same way. Under whole-proof labels, switches
+concentrate on few destinations, chiefly analysis areas, and have a direction; where switches arrive keeps its rank
+when the judge or the context changes, while short-range order does not. Human-written repositories on the prime
+number theorem, Carleson's theorem, sphere packing and the polynomial Freiman--Ruzsa conjecture change area in more
+proofs than Mathlib (67\% to 80\% against 36\%), with Mathlib's order within proofs, and Mathlib's switch matrix
+predicts their switches better than one from the other repositories. We also label repositories on the Riemann
+hypothesis and Navier--Stokes and Euler blowup. Area labels did not improve proof search or premise retrieval in our
+tests.

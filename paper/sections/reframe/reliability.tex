@@ -4,13 +4,15 @@
 % Mathlib proofs with two or more consensus-labelled steps (panel_a.json, common_set). Figure 2 is set at the head of
 % this section in the source so that it is numbered before Figure 3.
 
-\section{How reliable are the labels?}
+% DRAFT v16: heading about proofs (v15 outside feedback); the section's job stated: prevalence depends on the rule.
+\section{How often do Lean proofs change area?}
 \label{sec:reliability}
 \label{sec:prev-mathlib}
 
 % DRAFT
-No step has a known true area, so before reading structure into the labels we combine four checks: agreement
-between labelling rules, a model that resolves the judges' disagreements, an expert's step labels, and repeated calls.
+How often a Lean proof changes area depends on how its goals are labelled. No step has a known true area, so we
+compare labelling rules on the same proofs and check them three ways: a model that resolves the judges'
+disagreements, one expert's step labels, and repeated calls. None of these supplies ground truth.
 
 \begin{figure*}[t]
   \centering
@@ -26,7 +28,8 @@ between labelling rules, a model that resolves the judges' disagreements, an exp
   proofs when it reads the \cWhole, the \cStmt{} or the \cGoal; 1 (dashed) is no order, below 1 means runs. Bottom,
   a different quantity: the classifier-adjusted ratio on goal-tree edges of its \cWhole{} labels (2{,}000 proofs).
   (C) Top: adjacent switch rate of the consensus labels (dotted) and the rate corrected with an expert's labels,
-  first pass (goal, tactic and statement shown; 75 pairs) and blind pass (goal alone; 100 pairs), exact
+  first pass (goal, tactic and statement shown; 75 pairs) and blind pass (goal alone; 100 pairs), by one expert, an
+  author, with no second rater, exact
   (Clopper--Pearson) 95\% intervals. Bottom: share of the expert's blind labels that equal the consensus where the
   judges stay in one area and at a judge switch, with Wilson score 95\% intervals \citep{wilson1927probable}, which
   stay inside 0 to 1 for small counts. Lines in A and B: 95\% percentile bootstrap intervals over proofs.}
@@ -51,28 +54,25 @@ disagreement steps in 90 proofs, gives the model's pick in 36.1\% [28.0, 44.0] o
 29.9\% [22.3, 37.9], against 78.4\% agreement with the consensus where the Claude judges agree.
 
 % DRAFT
-\paragraph{Order is less sensitive than prevalence.} Every rule that keeps all steps puts Mathlib's
-$\rho_{\mathrm{wp}}$ on all \resNumProofs{} proofs between 0.845 and 0.869, with the latent-class ratio at 0.855 [0.842,
-0.870] and the consensus at 0.895 [0.873, 0.917] on the same similarity cells (Appendix~\ref{app:two-judge-model}; the main consensus analysis gives
-\resCoherenceWP{} [\resCoherenceWPLo, \resCoherenceWPHi]). Prevalence nearly doubles across the same rules.
+\paragraph{Order is less sensitive than prevalence.} While prevalence nearly doubles across rules, every rule that keeps
+all steps puts $\rho_{\mathrm{wp}}$ on all \resNumProofs{} proofs between 0.845 and 0.869, and the consensus gives
+0.895 [0.873, 0.917] on the same cells (Appendix~\ref{app:two-judge-model}).
 
 % DRAFT v15: the single rater stated as a ceiling on validation (outside reader's ask); the cross-developer gold
 % sentence left to Appendix gold-by-source. Numbers unchanged.
 % DRAFT
 \paragraph{Expert labels.} On 533 statements whose metadata names one MSC class, Haiku and Sonnet name it for 91.0\%
-and 89.7\%, against \resGoldMajority\% for always naming the most common area (Appendix~\ref{app:gold-by-source}).
+and 89.7\%, against \resGoldMajority\% for always naming the most common area.
 Statements are not steps, so one author, acting as the expert, labelled steps with no judge label shown, in two
 passes (Figure~\ref{fig:reliability}C). Corrected with these labels, the adjacent switch rate is 0.046, exact interval
 [0.011, 0.122], in the first pass (goal, tactic and statement shown) and 0.051 [0.011, 0.131] in the blind pass (goal
 alone), against the judges' 0.109; both intervals include the judges' rate. In the blind pass the expert agrees with
 the consensus on 80\% [71.1, 86.7] of steps where the judges stay and on 37\% [28.2, 46.8] at a judge switch, and
-gives the two ends of a judge switch different areas at 7 of 50 switches (Appendices~\ref{app:expert}
-and~\ref{app:expert-blind}). The expert knew the study's aims and there is no second rater, so these checks set a
+gives the two ends of a judge switch different areas at 7 of 50 switches. The expert knew the study's aims and there is no second rater, so these checks set a
 ceiling on what step-level validation can show: whether a single switch is right is the least certain part of the
-measurement.
+measurement (Appendices~\ref{app:gold-by-source}, \ref{app:expert} and~\ref{app:expert-blind}).
 
 % DRAFT
 \paragraph{Repeat calls and goal text.} Haiku repeats its \cStmt{} labels on 95.5\% of steps, and two whole-proof
 runs agree on 85.1\%. A classifier that sees only the goal matches the consensus on 74.3\% of steps with Mathlib
-files held out (Appendix~\ref{app:context-free}): most of an area label is in the goal's text. We therefore read prevalence as a property of
-each rule and compare order only against equally similar pairs.
+files held out, so most of an area label is in the goal's text (Appendix~\ref{app:context-free}).

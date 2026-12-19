@@ -37,7 +37,9 @@
   \label{fig:transitions}
 \end{figure*}
 
-\section{Structure of the whole-proof labels}
+% DRAFT v16: heading about the transitions (v15 outside feedback); potentials explained in words; betweenness cut
+% to a clause; one appendix pointer per paragraph. Numbers as v15.
+\section{Structure of area transitions in Mathlib}
 \label{sec:transitions}
 
 % DRAFT
@@ -56,28 +58,25 @@ switch endpoints: real functions (26, 16.6\%), measure and integration (28, 13.9
 The ranking of areas by their share of switch arrivals is the most stable result we have: its rank correlation is
 positive, with an interval above 0, for every one of 35 pairs of label sets compared on shared proofs and steps
 across Mathlib and the repositories (0.30 [0.01, 0.60] to 0.97), 0.70 to 0.98 between Haiku's \cWhole{} labels and
-each other context, and 0.88 [0.85, 0.92] against its goal-only labels on all proofs (Appendix~\ref{app:judge-stability}).
-The areas that most often lie on most-probable switch paths between two others are fewer and partly different: real
-functions, number theory (11) and linear algebra (15) (Figure~\ref{fig:transitions}D; Appendix~\ref{app:ts-hubs}).
+each other context, and 0.88 [0.85, 0.92] against its goal-only labels on all proofs. Figure~\ref{fig:transitions}D adds which areas lie between others on likely switch paths
+(Appendices~\ref{app:judge-stability} and~\ref{app:ts-hubs}).
 
 % DRAFT
 \paragraph{Concentration and direction.} A switch out of an area has an \emph{effective number of destinations}, two
 to the power of the entropy of where it goes, of 8.3 [8.0, 8.5]; switches out of probability (60) go to measure and
-integration in 69\% of cases. The \emph{order information}, the mutual information between the areas of consecutive
-steps minus its value under the shuffle control, is 0.32 [0.31, 0.34] bits per move, though a goal-only classifier's
-labels already carry 0.26 bits. The \emph{irreversibility}, the net flow $\sum_{a<b}|N(a\to b)-N(b\to a)|$ as a share
+integration in 69\% of cases. The \emph{irreversibility}, the net flow $\sum_{a<b}|N(a\to b)-N(b\to a)|$ as a share
 of all switches, exceeds its shuffle value by 0.094 [0.083, 0.104], and stays above the shuffle in every corpus and
-judge (Appendix~\ref{app:ts-order}). A \emph{potential} $\phi_a$ for each area, fitted by weighted least squares so
-that $\phi_b-\phi_a$ approximates $\log N(a\to b)/N(b\to a)$ over the 83 pairs of areas with at least 20 switches, is
+judge. To summarise direction by area we give each area a \emph{potential} $\phi_a$, a score such that switches go
+more often from lower to higher scores than back, fitted by weighted least squares so that $\phi_b-\phi_a$ approximates $\log N(a\to b)/N(b\to a)$ over the 83 pairs of areas with at least 20 switches, is
 the gradient part of a Hodge decomposition \citep{jiang2011statistical}, which splits pairwise flows into one score
 per area and a circular remainder. It explains 74\% [66, 82] of the pairwise asymmetry (Figure~\ref{fig:transitions}B):
 switches enter logic (03), order and lattices (06), real functions and number theory more often than they leave them,
 and leave probability, algebraic geometry (14), category theory (18), commutative algebra (13) and measure and
-integration more often than they enter them (Appendix~\ref{app:ts-direction}). These are the quantities the reading
-context moves. On all proofs, Haiku's goal-only labels have 2.7 [2.4, 3.0] fewer effective destinations than its
+integration more often than they enter them. These are the quantities the reading context moves. On all proofs, Haiku's goal-only labels have 2.7 [2.4, 3.0] fewer effective destinations than its
 whole-proof labels, and their potentials explain 30\% of the asymmetry against 51\%. Their potentials still rank the
 areas like the whole-proof ones, at 0.51 [0.20, 0.74], as Sonnet's whole-proof labels do at 0.69 [0.55, 0.79]: the
-direction's ranking moves about as much with the context as with the judge (Appendix~\ref{app:one-goal-wide}).
+direction's ranking moves about as much with the context as with the judge (Appendices~\ref{app:ts-order},
+\ref{app:ts-direction} and~\ref{app:one-goal-wide}).
 
 % DRAFT
 \paragraph{A proof keeps its mix of areas, not their order.}
@@ -86,19 +85,18 @@ Figure~\ref{fig:transitions}C compares the area $k$ labelled steps ahead with th
 total-variation distance. A first-order chain fitted to the same moves predicts that the distance falls from 0.824 at
 lag 1 to 0.455 at lag 10; the observed distance falls only to 0.735 [0.722, 0.748], close to the shuffle control
 (0.750). It lies above the shuffle for the first three lags and at or slightly below it from the fourth
-(Appendix~\ref{app:home-nulls}). So a proof stays among its own areas for at least the ten labelled steps we
-measure, a first-order chain over areas fits these labels poorly (Appendix~\ref{app:ts-mixing}), and only the next
+So a proof stays among its own areas for at least the ten labelled steps we
+measure, a first-order chain over areas fits these labels poorly, and only the next
 few steps depend on the order. That short-range order is the most context-bound quantity: one step ahead, Haiku's
 whole-proof labels exceed the shuffle by 0.083 and its goal-only labels by 0.019 (difference $-0.064$ [$-0.067$,
-$-0.060$]), while Sonnet's whole-proof labels give 0.070.
+$-0.060$]), while Sonnet's whole-proof labels give 0.070 (Appendices~\ref{app:home-nulls} and~\ref{app:ts-mixing}).
 
 % DRAFT
 \paragraph{Groups of areas, under the Claude labels only.}
 \label{sec:groups}
 Spectral clustering \citep{vonluxburg2007tutorial} of the symmetric switch counts, with the number of groups chosen by
 \emph{modularity} (the share of switches inside groups minus the share expected from each area's total), splits the
-core areas into an analysis group \{26, 28, 30, 40, 46, 54, 60\} and the rest (modularity 0.264); the shuffled proofs
-give the same split, so it records which areas appear together in a proof, not the order of its phases. The split
-depends on the judge family: of the 26 comparisons that involve a judge from another family, 2 have an adjusted Rand
-index (0 chance, 1 identical) with an interval above 0 (Appendix~\ref{app:judge-stability}). We treat the two groups
-as a description of the Claude labels, not of Mathlib.
+core areas into an analysis group \{26, 28, 30, 40, 46, 54, 60\} and the rest (modularity 0.264), and shuffled proofs
+give the same split. Of 26 comparisons with a judge of another family, 2 have an adjusted Rand index (0 chance, 1
+identical) with an interval above 0, so the groups describe the Claude labels, not Mathlib
+(Appendix~\ref{app:judge-stability}).
