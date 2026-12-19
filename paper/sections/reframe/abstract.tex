@@ -14,6 +14,8 @@
 % DRAFT v16 (Dec 19): Lean first (outside feedback on v15, paper-loop/feedback/outside-feedback-2026-12-19-v15.md):
 % the mathematical question leads, then prevalence by rule, order by reading context, structure, repositories. Numbers
 % as v15 (results/rebuild/one_goal_wide/RHO.md and REPORT.md; Figure 2A panel_a.json). Wording is the author's.
+% DRAFT v17 (Dec 19, plan items 1, 5, 6): "concentrate" replaced to match the conclusion; arrival claim scoped by
+% base rates (results/rebuild/arrival_baseline); transfer against human-written repositories only.
 % DRAFT
 Do Lean proofs stay in one area of mathematics, or move between areas as they proceed? Lean records the goal before
 each tactic but not its area, so large language model (LLM) judges label each step of \resNumProofs{} proofs from
@@ -23,11 +25,11 @@ we keep only steps two Claude judges agree on, resolve disagreements with a late
 Whether the changes are ordered within a proof depends on what the judge reads. Comparing adjacent steps with equally
 similar distant steps of the same proof (a within-proof matched ratio, 1 when order adds nothing), Claude Haiku's
 labels of all \resNumProofs{} proofs give 0.845 [0.831, 0.859] when it reads the whole proof and 0.986 [0.966, 1.004]
-when it reads one goal; a judge from another model family moves the same way. Under whole-proof labels, switches
-concentrate on few destinations, chiefly analysis areas, and have a direction; where switches arrive keeps its rank
-when the judge or the context changes, while short-range order does not. Human-written repositories on the prime
+when it reads one goal; a judge from another model family moves the same way. What holds across judges and reading
+contexts is where switches arrive, mostly in analysis areas, also after each area's base rate is removed; how
+concentrated and directed switches are, and their short-range order, move with the reading context. Human-written repositories on the prime
 number theorem, Carleson's theorem, sphere packing and the polynomial Freiman--Ruzsa conjecture change area in more
 proofs than Mathlib (67\% to 80\% against 36\%), with Mathlib's order within proofs, and Mathlib's switch matrix
-predicts their switches better than one from the other repositories. We also label repositories on the Riemann
+predicts their switches better than one from the other human-written repositories. We also label repositories on the Riemann
 hypothesis and Navier--Stokes and Euler blowup. Area labels did not improve proof search or premise retrieval in our
 tests.

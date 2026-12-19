@@ -10,9 +10,8 @@
 \label{sec:prev-mathlib}
 
 % DRAFT
-How often a Lean proof changes area depends on how its goals are labelled. No step has a known true area, so we
-compare labelling rules on the same proofs and check them three ways: a model that resolves the judges'
-disagreements, one expert's step labels, and repeated calls. None of these supplies ground truth.
+No step has a known true area, so we compare labelling rules on the same proofs and check them with a model of the
+judges' disagreements, one expert's step labels and repeated calls, none of which supplies ground truth.
 
 \begin{figure*}[t]
   \centering
@@ -29,8 +28,7 @@ disagreements, one expert's step labels, and repeated calls. None of these suppl
   a different quantity: the classifier-adjusted ratio on goal-tree edges of its \cWhole{} labels (2{,}000 proofs).
   (C) Top: adjacent switch rate of the consensus labels (dotted) and the rate corrected with an expert's labels,
   first pass (goal, tactic and statement shown; 75 pairs) and blind pass (goal alone; 100 pairs), by one expert, an
-  author, with no second rater, exact
-  (Clopper--Pearson) 95\% intervals. Bottom: share of the expert's blind labels that equal the consensus where the
+  author, with no second rater; exact 95\% intervals from inverting an exact test over the two strata. Bottom: share of the expert's blind labels that equal the consensus where the
   judges stay in one area and at a judge switch, with Wilson score 95\% intervals \citep{wilson1927probable}, which
   stay inside 0 to 1 for small counts. Lines in A and B: 95\% percentile bootstrap intervals over proofs.}
   \label{fig:reliability}
@@ -49,9 +47,8 @@ the restricted form of \citet{hovy2013mace}: one unobserved true area per step, 
 naming it, and errors independent across steps given the true areas. Under these assumptions Haiku is right on
 84.0\% of steps and Sonnet on 87.8\%, and 56.5\% of the 7{,}781 proofs switch ([55.4, 57.6] with the fit held
 fixed; 54.9\% to 61.3\% over refits from the six best optima, as two judges identify the model only weakly;
-Appendix~\ref{app:two-judge-model}). It does not supply ground truth: a third judge, on 1{,}248 judgements of
-disagreement steps in 90 proofs, gives the model's pick in 36.1\% [28.0, 44.0] of them and neither Claude code in
-29.9\% [22.3, 37.9], against 78.4\% agreement with the consensus where the Claude judges agree.
+Appendix~\ref{app:two-judge-model}). It does not supply ground truth: at disagreement steps a third judge gives the
+model's pick in 36.1\% [28.0, 44.0] of 1{,}248 judgements.
 
 % DRAFT
 \paragraph{Order is less sensitive than prevalence.} While prevalence nearly doubles across rules, every rule that keeps
@@ -68,11 +65,12 @@ passes (Figure~\ref{fig:reliability}C). Corrected with these labels, the adjacen
 [0.011, 0.122], in the first pass (goal, tactic and statement shown) and 0.051 [0.011, 0.131] in the blind pass (goal
 alone), against the judges' 0.109; both intervals include the judges' rate. In the blind pass the expert agrees with
 the consensus on 80\% [71.1, 86.7] of steps where the judges stay and on 37\% [28.2, 46.8] at a judge switch, and
-gives the two ends of a judge switch different areas at 7 of 50 switches. The expert knew the study's aims and there is no second rater, so these checks set a
+gives the two ends of a judge switch different areas at 7 of 50 switches; it marks 64 of its 200 blind labels unsure.
+The expert knew the study's aims and there is no second rater, so these checks set a
 ceiling on what step-level validation can show: whether a single switch is right is the least certain part of the
 measurement (Appendices~\ref{app:gold-by-source}, \ref{app:expert} and~\ref{app:expert-blind}).
 
 % DRAFT
-\paragraph{Repeat calls and goal text.} Haiku repeats its \cStmt{} labels on 95.5\% of steps, and two whole-proof
-runs agree on 85.1\%. A classifier that sees only the goal matches the consensus on 74.3\% of steps with Mathlib
-files held out, so most of an area label is in the goal's text (Appendix~\ref{app:context-free}).
+\paragraph{Repeat calls and goal text.} Haiku repeats its \cStmt{} labels on 95.5\% of steps and two whole-proof
+runs agree on 85.1\%; a classifier that sees only the goal matches the consensus on 74.3\% of steps with Mathlib
+files held out (Appendix~\ref{app:context-free}).
