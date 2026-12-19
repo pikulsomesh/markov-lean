@@ -1,0 +1,119 @@
+# Whole proof in view, one target step per request (Haiku, markov_lean.claude_one_goal --design
+# proof_view_wide), through the Message Batches API at half price, on 2,000 Mathlib proofs drawn at random from those
+# outside the 2,114-proof context sample (29,237 requests). Approved by the author on Dec 19 2026, capped at $18.
+#
+# Runs on a push to a branch named claude-proof-view-wide/<anything>, or by hand. Needs the repository secret
+# ANTHROPIC_API_KEY. Spending is staged as in claude-one-goal.yml: a pilot of 2,000 requests first; the rest is
+# submitted only if the pilot's billed tokens project the whole run within MAX_USD ($18). state.json records every
+# batch and is pushed to claude-proof-view-wide-results after each submit.
+name: Whole proof, one step per request, on random Mathlib proofs (Claude Haiku, batches)
+
+on:
+  push:
+    branches: ["claude-proof-view-wide/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: claude-proof-view-wide
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PYTHONUNBUFFERED: "1"
+  RESULTS_BRANCH: claude-proof-view-wide-results
+  OUT: results/claude_proof_view_wide
+  MINUTES: "330"
+  MAX_USD: "18"
+  STEPS: results/pilot3/judge/sample_steps.parquet
+  LABELS: results/pilot3/judge/labels.parquet
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        pass: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[judge]"
+      - name: Settings
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+      - name: Pilot steps and Claude labels (mac-results)
+        run: |
+          git fetch --quiet --depth 1 origin mac-results
+          git archive FETCH_HEAD -- "$STEPS" "$LABELS" | tar -x
+          ls -la "$(dirname "$STEPS")"
+      - name: Earlier progress (results branch)
+        run: |
+          mkdir -p "$OUT"
+          if git fetch --quiet --depth 1 origin "$RESULTS_BRANCH" 2>/dev/null; then
+            git archive FETCH_HEAD -- "$OUT" 2>/dev/null | tar -x || echo "no earlier progress"
+          fi
+          python -m markov_lean.claude_one_goal --design proof_view_wide --out "$OUT" status
+      - name: Submit, wait and collect (saves after every change)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          [ -n "$ANTHROPIC_API_KEY" ] || { echo "::error ::the repository secret ANTHROPIC_API_KEY is not set; nothing sent"; exit 1; }
+          save() {
+            wt=$(mktemp -d)/results
+            if git fetch --quiet origin "$RESULTS_BRANCH" 2>/dev/null; then
+              git worktree add --quiet -B save "$wt" FETCH_HEAD
+            else
+              git worktree add --quiet --detach "$wt" HEAD
+              (cd "$wt" && git checkout --quiet --orphan save && git rm -rfq . && git clean -fdxq)
+            fi
+            rm -rf "${wt:?}/$OUT" && mkdir -p "$wt/$(dirname "$OUT")" && cp -r "$OUT" "$wt/$OUT"
+            (
+              cd "$wt"
+              git add -f "$OUT"
+              if git commit -q -m "Claude one goal wide: $1 (pass ${{ matrix.pass }}, run ${{ github.run_id }})"; then
+                ok=0
+                for i in 1 2 3 4 5; do git push -q origin "save:$RESULTS_BRANCH" && { ok=1; break; }; sleep $((i * 15)); done
+                [ "$ok" = 1 ] || { echo "::error ::could not push to $RESULTS_BRANCH"; exit 1; }
+              fi
+            ) || return 1
+            git worktree remove --force "$wt" || true; git branch -D save >/dev/null 2>&1 || true
+          }
+          start=$(date +%s)
+          while :; do
+            set +e
+            python -m markov_lean.claude_one_goal --design proof_view_wide --out "$OUT" advance --steps "$STEPS" --labels "$LABELS" --max-usd "$MAX_USD"
+            rc=$?
+            set -e
+            case "$rc" in
+              0)  save "labels collected" || exit 1; echo "Run complete." | tee -a "$GITHUB_STEP_SUMMARY"; break ;;
+              10) save "batch submitted" || { echo "::error ::a batch was submitted but the state could not be saved; stopping"; exit 1; } ;;
+              3)  save "progress" || exit 1
+                  left=$(( MINUTES * 60 - ($(date +%s) - start) ))
+                  [ "$left" -gt 900 ] || { echo "time is up for this pass"; break; }
+                  sleep 600 ;;
+              2)  save "stopped by the budget check" || true
+                  python -m markov_lean.claude_one_goal --design proof_view_wide --out "$OUT" status | tee -a "$GITHUB_STEP_SUMMARY"
+                  echo "::error ::stopped by the budget check; nothing more was submitted"; exit 1 ;;
+              *)  save "error" || true; echo "::error ::advance failed (exit $rc)"; exit 1 ;;
+            esac
+          done
+          python -m markov_lean.claude_one_goal --design proof_view_wide --out "$OUT" status | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: claude-proof-view-wide-pass-${{ matrix.pass }}
+          path: ${{ env.OUT }}
+          if-no-files-found: ignore
+          retention-days: 14
