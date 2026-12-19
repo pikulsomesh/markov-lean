@@ -6,42 +6,48 @@
 % miniF2F); Appendix T named as an appendix; conclusion scoped (whole-proof labels, positive correlation).
 % DRAFT rebuild v3 (Dec 16): random-removal sensitivity added to the limitations (results/rebuild/context_structure/
 % REPORT.md section 4, thinning.csv); conclusion scoped to what one-goal labels keep.
+% DRAFT v15 (Dec 19): limitations name the single rater as a ceiling and the one-repository confound; the prover
+% sentence adds the full-weight priors (results/ingest/haiku-search/reports/pooled/report.json: 152 vs 156 of
+% 1,032, only-prior 0); the conclusion leads with the protocol and the reading context.
 \section{Limitations and conclusion}
 \label{sec:discussion}
 
 % DRAFT
-\paragraph{What the labels can and cannot carry.} Every result here is a property of the labels under a stated rule and
-context, checked against other rules, judges and contexts, not against true areas.
-The share of proofs that change area is not identified (35.9\% to 61.2\% on the same 7{,}781 proofs); the expert
-checks rest on one author who knew the study's aims; and the latent-class model resolves disagreements under
-assumptions that two judges cannot check. MSC classes mix subject with library idiom: Mathlib puts filters in general
-topology and measures in measure and integration, so some switches are between interfaces rather than fields, and
-merging such codes removes a quarter (24.2\%) of the consensus switches (Appendix~\ref{app:area-chord}). Every
-request shows the tactic text, which names cited lemmas, and the judges may have seen Mathlib in training. The
-reading-context samples are stratified by area, and \cNbr{} and \cLem{} use Haiku only. If the judge switches the
-expert does not confirm (43 of 50) are errors unrelated to area, removing 86\% of switches at random moves the four
-largest endpoint shares by under 0.1 points on average but leaves the potentials at rank correlation 0.52 with the
-full-data ones (95\% of draws 0.13 to 0.84; Appendix~\ref{app:context-structure}).
+\paragraph{What the labels can and cannot carry.} Every result here is a property of the labels under a stated judge,
+rule and context, checked against other judges, rules and contexts, not against true areas. The share of proofs that
+change area is not identified (35.9\% to 61.2\% on the same 7{,}781 proofs). Step-level validation rests on one
+author who knew the study's aims, with no second rater, which caps what it can show; the latent-class model resolves
+disagreements under assumptions that two judges cannot check. The human versus AI-written contrast has one
+AI-written repository. MSC classes mix subject with library idiom: Mathlib puts filters in general topology and
+measures in measure and integration, so some switches are between interfaces rather than fields, and merging such
+codes removes a quarter (24.2\%) of the consensus switches (Appendix~\ref{app:area-chord}). Every request shows the
+tactic text, which names cited lemmas, and the judges may have seen Mathlib in training. The \cStmt, \cNbr{} and
+\cLem{} samples are stratified by area, the last two use Haiku only, and the StepFun one-step run is still
+incomplete. If the judge switches the expert does not confirm (43 of 50) are errors unrelated to area, removing 86\%
+of switches at random moves the four largest endpoint shares by under 0.1 points on average but leaves the
+potentials at rank correlation 0.52 with the full-data ones (95\% of draws 0.13 to 0.84;
+Appendix~\ref{app:context-structure}).
 
 % DRAFT
 \paragraph{Area labels downstream.}
 \label{sec:premises}
-The uses we tried for the structure are weak. A Markov state model (a Markov chain over clusters of goal text) fitted without labels matches the judges' areas at a normalised
-mutual information (NMI) of \resMacroNMI{}, against \resFolderNMI{} for Mathlib's folders
-(Appendix~\ref{app:msm}). In premise retrieval with BM25, a term-matching ranker, restricting candidates to the
-goal's area lowers Recall@10 (the share of cited lemmas among the top ten) by 5.0 [4.4, 5.6] points; reranking with
-the switch matrix changes it by +0.1 [$-0.1$, $+0.2$] points over all steps and by +1.7 [+0.6, +2.8] points with BM25
-plus lemma popularity (how often a lemma is cited) on the steps before a switch, a subset defined by the next step's label, which a prover does not
-know (Appendix~\ref{app:retrieval-recall}). Area priors in best-first proof search, which expands the most promising open goal, solve
-\resSearchAreaMiniF\% and \resSearchClassifierMiniF\% of \resSearchProblemsMiniF{} problems of the miniF2F competition
-benchmark \citep{zheng2022minif2f}, against \resSearchBaseMiniF\% without
-them, with exact 95\% upper bounds on the gain of 3.4\% of the 212 problems that Lean accepts as stated and 1.4\% of the research
-lemmas where the prior can act; on \resHSGoals{} research lemmas they solve \resHSClsRate\% against \resHSLmRate\%
-(Appendix~\ref{sec:search}).
+The uses we tried for the structure are weak. A Markov state model (a Markov chain over clusters of goal text) fitted
+without labels matches the judges' areas at a normalised mutual information (NMI) of \resMacroNMI{}, against
+\resFolderNMI{} for Mathlib's folders (Appendix~\ref{app:msm}). In premise retrieval with BM25, a term-matching
+ranker, restricting candidates to the goal's area lowers Recall@10 (the share of cited lemmas among the top ten) by
+5.0 [4.4, 5.6] points; reranking with the switch matrix changes it by +0.1 [$-0.1$, $+0.2$] points over all steps
+and by +1.7 [+0.6, +2.8] points, with BM25 plus lemma popularity, on the steps before a switch, a subset defined by
+the next step's label, which a prover does not know (Appendix~\ref{app:retrieval-recall}). Area priors in best-first proof search, which expands the most promising open
+goal, solve \resSearchAreaMiniF\% and \resSearchClassifierMiniF\% of \resSearchProblemsMiniF{} problems of the miniF2F
+competition benchmark \citep{zheng2022minif2f}, against \resSearchBaseMiniF\% without them; on \resHSGoals{} research
+lemmas, with Claude Haiku proposing tactics, they solve \resHSClsRate\% against \resHSLmRate\%, and 152 against 156
+at full prior weight, with no lemma solved only with a prior (Appendix~\ref{sec:search}).
 
 % DRAFT
-% DRAFT rebuild v2: shortened; the first sentence of v1 removed.
-\paragraph{Conclusion.} Mathlib's whole-proof area sequences show concentrated, directed switches whose order matters, against a shuffle, over a few steps; labels written one step per request lose the direction.
-Where switches arrive is positively rank-correlated across five judges and the reading contexts, and Mathlib's switch matrix predicts
-human-written repositories' switches; how areas group is not. How many proofs change area
-depends on the labelling rule, and their direction and runs on what the judge reads, so a report of such structure should name the judge, rule and context.
+\paragraph{Conclusion.} A within-proof matched comparison separates order from goal similarity, and the reading
+context decides whether order appears: on every Mathlib proof, Haiku's labels have runs when it reads the whole proof
+and none when it reads one goal, and a judge of another family moves the same way. How many proofs change area
+depends on the labelling rule. Within the whole-proof labels, where switches arrive is stable across judges and
+contexts, and Mathlib's switch matrix predicts human-written repositories' switches; concentration, short-range order
+and the grouping of areas move with the context or the judge. A report of such structure, in proofs or any other
+LLM-labelled sequence, should name the judge, rule and context.

@@ -17,31 +17,34 @@ Appendix~\ref{app:claude-one-goal}, each step asked twice: once at temperature 0
 agreement expected from sampling alone. We compare the temperature-0 labels with the same judge's whole-proof and
 one-goal labels on the steps all three labelled, with 95\% percentile bootstrap intervals over proofs.
 
-% DRAFT r29
-\paragraph{Results on the answered requests.} The run is partial: 3{,}887 of its 32{,}454 requests are answered,
-covering 1{,}648 steps of 111 proofs in all three labellings, and the results below are on those steps. The judge wrote back the asked
-step in every answer, so these labels cannot be shifted by one step. Table~\ref{tab:proof-view-step} gives the
-results. Labels written one per request with the whole proof in view are about as ordered as one-goal labels and
-less ordered than whole-proof labels, and they switch area in almost twice as many proofs. The two temperature-0 and
-sampled answers agree on 86.6\% [82.7, 89.9] of steps, against 81.2\% [77.4, 84.7] between these labels and the
-whole-proof ones, so the whole-proof labels differ from them by more than sampling alone. At 111 proofs the ratio of
-$\rho_{\mathrm{wp}}$ between these labels and the whole-proof labels is 1.078 [0.917, 1.254], whose interval includes
-1, so this partial run does not separate the two.
+% DRAFT v15 (Dec 19), PROVISIONAL: rerun of src/markov_lean/proof_bare_compare.py on the labels saved by Dec 19
+% 14:32Z (23,666 of about 32,450 requests; results/reframe/proof_view_step/REPORT.md, 1,000 bootstrap resamples).
+% NVIDIA's endpoint stopped answering on Dec 18; replace these numbers when the run completes.
+\paragraph{Results on the answered requests (provisional).} The run is incomplete: 23{,}666 of about 32{,}450
+requests are answered, covering 11{,}111 steps of 698 proofs in all three labellings, and the results below are on
+those steps. The judge wrote back the asked step in every answer, so these labels cannot be shifted by one step.
+Table~\ref{tab:proof-view-step} gives the results. Labels written one per request with the whole proof in view lie
+between the judge's whole-proof and one-goal labels: their ratio to the whole-proof labels' $\rho_{\mathrm{wp}}$ is
+1.142 [1.070, 1.229] and to the one-goal labels' 0.940 [0.884, 1.000], the pattern Haiku shows
+(Appendix~\ref{app:haiku-proof-view}). They switch area in about twice as many proofs as the whole-proof labels
+(difference 35.1 [31.2, 38.7] points). The temperature-0 and sampled answers agree on 89.6\% [88.5, 90.5] of steps,
+against 83.9\% [82.4, 85.3] between these labels and the whole-proof ones, so the whole-proof labels differ from them
+by more than sampling alone.
 
 \begin{table}[h]
 \centering
-\caption{The StepFun judge's labels of the same 1{,}648 steps (111 proofs) under three requests, partial run.
-$\rho_{\mathrm{wp}}$: within-proof matched ratio (1 means no order). Switch share: share of proofs with at least one
-area change. 95\% bootstrap intervals over proofs.}
+\caption{The StepFun judge's labels of the same 11{,}111 steps (698 proofs) under three requests; provisional, run
+incomplete. $\rho_{\mathrm{wp}}$: within-proof matched ratio (1 means no order). Switch share: share of proofs with at
+least one area change. 95\% bootstrap intervals over proofs.}
 \label{tab:proof-view-step}
 \small
 \begin{tabular}{lcc}
 \toprule
 Request & $\rho_{\mathrm{wp}}$ & Switch share \\
 \midrule
-Whole proof, all labels in one answer & 0.935 [0.800, 1.098] & 0.378 [0.297, 0.468] \\
-Whole proof, one step per request & 1.007 [0.899, 1.125] & 0.685 [0.595, 0.775] \\
-One goal, statement hidden & 1.136 [0.995, 1.282] & 0.577 [0.486, 0.667] \\
+Whole proof, all labels in one answer & 0.840 [0.781, 0.899] & 0.317 [0.281, 0.352] \\
+Whole proof, one step per request & 0.959 [0.911, 1.007] & 0.668 [0.633, 0.702] \\
+One goal, statement hidden & 1.031 [0.974, 1.092] & 0.524 [0.489, 0.564] \\
 \bottomrule
 \end{tabular}
 \end{table}

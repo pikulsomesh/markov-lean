@@ -1,0 +1,54 @@
+% DRAFT v15 (Dec 19): new subsection, wording the author's to rewrite. Labels: data/repro/claude_one_goal (2,114
+% proofs) and data/repro/claude_one_goal_wide (the other 6,309; run approved by the author on Dec 17 2026, 92,236
+% requests, $13.28 billed). Numbers: results/rebuild/one_goal_wide/RHO.md (python -m markov_lean.one_goal_wide_rho)
+% and REPORT.md (python -m markov_lean.one_goal_wide_compare), 1,000 paired bootstrap resamples of proofs. No API call.
+\subsection{One-goal labels on every Mathlib proof}
+\label{app:one-goal-wide}
+
+% DRAFT
+\paragraph{Design.} The reading-context samples of Appendix~\ref{app:context-structure} cover 2{,}114 proofs drawn by
+area. To compare whole-proof and one-goal labels on all \resNumProofs{} Mathlib proofs, Claude Haiku~5.5 labelled
+every step of the other 6{,}309 proofs in the \cGoal{} context (one goal and its tactic per request, theorem name and
+statement hidden, one call per step, at most 48 steps per proof), with the prompt and settings of the 2{,}114-proof run.
+Together the two runs give goal-only labels for 122{,}999 of the 125{,}469 steps that Haiku labels in the \cWhole{}
+context. Every comparison below keeps the steps both labellings labelled.
+
+% DRAFT
+\paragraph{Order.} Table~\ref{tab:one-goal-wide-rho} gives $\rho_{\mathrm{wp}}$ (Equation~\ref{eq:within-proof},
+all three similarity measures) of each whole-proof labelling and of Haiku's goal-only labels on the same steps. Each
+whole-proof labelling shows runs that the goal-only labels do not, and the two Claude judges' whole-proof labels
+differ from each other far less than either differs from the goal-only labels.
+
+\begin{table}[h]
+\centering
+\caption{Within-proof matched ratio of whole-proof labels and of Haiku's goal-only labels on the steps both
+labelled, every Mathlib proof. 95\% paired bootstrap intervals over proofs.}
+\label{tab:one-goal-wide-rho}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrccc@{}}
+\toprule
+Whole-proof labels & Proofs & $\rho_{\mathrm{wp}}$ whole & $\rho_{\mathrm{wp}}$ goal only & Ratio \\
+\midrule
+Haiku & 8{,}423 & 0.845 [0.831, 0.859] & 0.986 [0.966, 1.004] & 0.857 [0.837, 0.879] \\
+Sonnet & 8{,}423 & 0.863 [0.848, 0.879] & 0.986 [0.966, 1.004] & 0.876 [0.856, 0.897] \\
+Consensus & 7{,}781 & 0.892 [0.869, 0.915] & 0.989 [0.963, 1.016] & 0.902 [0.871, 0.936] \\
+\midrule
+Haiku vs Sonnet & 8{,}423 & 0.846 [0.832, 0.860] & 0.865 [0.850, 0.881] & 0.978 [0.958, 0.998] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% DRAFT
+\paragraph{Structure.} On the 8{,}184 proofs of 8 or more kept tactics with two or more steps in both labellings
+(the filters of Appendix~\ref{app:context-structure}), Haiku's goal-only labels against its whole-proof labels: the
+areas' shares of switch arrivals keep their rank (0.88 [0.85, 0.92]); switches have 8.19 against 10.91 effective
+destinations (difference $-2.72$ [$-3.01$, $-2.42$]); the potentials explain 30\% of the pairwise asymmetry against
+51\% and rank the 21 areas they cover at 0.51 [0.20, 0.74] (Spearman; Pearson 0.76 [0.20, 1.00]); and the distance to
+a proof's mix of areas one step on exceeds the shuffle by 0.019 against 0.083 (difference $-0.064$ [$-0.067$,
+$-0.060$]). As a yardstick, Sonnet's whole-proof labels against Haiku's give arrival rank 0.94 [0.91, 0.96], 0.98
+[0.73, 1.20] fewer effective destinations, 58\% of asymmetry explained, potentials at 0.69 [0.55, 0.79] and a lag-1
+excess of 0.070. On the 2{,}065 proofs of the first run alone the potentials agree at 0.22 [$-0.22$, 0.65], as in
+Appendix~\ref{app:context-structure}, and on the 6{,}119 new proofs at 0.56 [0.23, 0.82]: the low agreement of the
+first sample was partly its size. Short-range order and concentration move with the reading context; the ranking of
+the potentials moves about as much with the context as with the judge, and where switches arrive moves least.
