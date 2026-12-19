@@ -1,7 +1,8 @@
 % DRAFT rebuild v1 (Dec 16): Section 2 keeps the v13 definitions and equations and adds the judge configurations and
 % the shuffle control used in Section 4. Goal-tree linking: Appendix goal_tree; matched-pair coverage: Appendix
 % noise_lag; error simulation: Appendix error_persistence. Model versions pinned as in v13.
-\section{Data and method}
+% DRAFT v16: heading about proofs, not judges (v15 outside feedback).
+\section{Lean proofs, area labels and matched comparisons}
 \label{sec:method}
 \label{sec:experiments}
 
@@ -12,7 +13,10 @@ Each proof is a sequence of goal states $\state_0,\dots,\state_n$, where $\state
 tactic $t$, from the \texttt{random} training split of LeanDojo Benchmark 4, which records each goal and tactic of a
 Mathlib proof \citep{yang2023leandojo}; this ordered list is the \emph{trace}. Most traced proofs are too short to
 change area, so we keep the \resNumProofs{} proofs with at least 8 tactics (\resNumSteps{} steps;
-Appendix Table~\ref{tab:data}; Appendix Table~\ref{tab:proofsets} lists the subsets the main text uses). A step works on one goal and leaves new ones, so a proof is a tree of goals that the trace
+Appendix Table~\ref{tab:data}). The main text uses four sets of these proofs (Appendix Table~\ref{tab:proofsets}):
+all \resNumProofs; the 7{,}781 with two or more consensus-labelled steps, for prevalence by labelling rule; the 7{,}578
+with 8 or more tactics when nested blocks are counted once, for transition structure; and an area-stratified sample
+of 2{,}114, with two more reading contexts on 2{,}000 of them. A step works on one goal and leaves new ones, so a proof is a tree of goals that the trace
 writes down in one order. We recover the tree by matching printed goals to
 the step that created them; 8.7\% of the steps after a proof's first, mostly goals made inside terms, stay unlinked
 (Appendix~\ref{app:goal_tree}). A \emph{tree
@@ -110,9 +114,12 @@ adjacent pairs and $F_{pc}$ the pairs at least 3 apart of proof $p$ in cell $c$,
   \label{eq:within-proof}
 \end{equation}
 % DRAFT
-It is 1 when whether two steps share an area depends only on how similar their goals are, and below 1 when adjacent
-steps switch less than equally similar distant ones; it covers the 44.5\% of adjacent pairs that have such a distant
-partner (Appendix~\ref{app:noise_lag}). The \emph{classifier-adjusted} ratio divides a judge's $\rho_{\mathrm{wp}}$
+In words, it is the adjacent switch rate divided by the switch rate of equally similar distant pairs: 1 when
+whether two steps share an area depends only on how similar their goals are, below 1 when adjacent steps switch less.
+It describes the matched pairs only: 44.5\% of the consensus labels' adjacent pairs have a distant partner in their
+cell, and these come from longer proofs and have less similar goals than the rest (full-goal cosine distance 0.156
+against 0.083), so $\rho_{\mathrm{wp}}$ describes neighbouring steps whose goals change, not near-identical
+consecutive goals (Appendix~\ref{app:noise_lag}). The \emph{classifier-adjusted} ratio divides a judge's $\rho_{\mathrm{wp}}$
 by that of a goal-only classifier (a linear model on TF-IDF features of one goal, trained on the judges' labels and
 cross-fitted over Mathlib files) on the same pairs; it is 1 if the judge's labels show no more order than those of a
 labeller that reads one goal. Computed on tree edges against pairs 3 to 10 tree edges apart, the same ratio says whether

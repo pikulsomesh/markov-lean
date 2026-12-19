@@ -7,8 +7,7 @@
 % DRAFT
 In the Lean proof assistant \citep{demoura2021lean4}, a proof is a tree of goals, the statements still to be proved,
 built by tactics, commands that each turn a goal into new goals. Does such a proof stay in
-one area of mathematics, and if it moves, how? We ask how to measure this when the area of each step must be
-inferred, because no Lean source records it.
+one area of mathematics, and if it moves, how?
 
 % DRAFT
 Three things could be called the area of a step, and they differ. The \emph{subject} of a theorem is the area of
@@ -37,43 +36,54 @@ order, these areas form an \emph{area sequence} (Figure~\ref{fig:overview}), and
   \label{fig:overview}
 \end{figure*}
 
-% DRAFT v15 (Dec 19): the three questions reordered so that the protocol and the reading context lead; structure
-% asked as "which of it survives a change of judge or context" and pointed to the dependence table. Sources as the
-% abstract (results/rebuild/one_goal_wide/RHO.md and REPORT.md).
+% DRAFT v16 (Dec 19): Lean-first flow from the v15 outside feedback: why it is hard to measure, the measurement
+% problem (0.71 raw against 0.90 matched, Section 4), the central finding, four contributions; the machine-learning
+% lesson moved to the end of the introduction. Numbers as Sections 3 to 6.
 % DRAFT
-We label goals with LLM judges, so the measurement cannot be separated from the labeller; we make that dependence
-the object of study and ask three questions. \emph{How can area switches be measured?} Consecutive goals share most
-of their text, so any labeller produces runs of one area, and a comparison with shuffled steps overstates order; we
-compare adjacent steps with equally similar distant steps of the same proof, and we report how much each result
-depends on the labelling rule (Sections~\ref{sec:method} and~\ref{sec:reliability}). \emph{How much does the
-measurement depend on what the labeller reads?} On every Mathlib proof, Claude Haiku's labels show runs beyond goal
-similarity when it reads the whole proof and none when it reads one goal; Claude Sonnet and a judge of another family move the
-same way (Section~\ref{sec:switches}). \emph{Which structure survives a change of judge or context?} Under the
-whole-proof labels of two Claude judges on Mathlib, Lean's community library \citep{mathlib2020}, switches
-concentrate on few destinations and have a preferred direction. Where switches arrive holds across judges and
-contexts; short-range order and concentration move with the context, and the grouping of areas with the judge
-family (Section~\ref{sec:transitions}, Table~\ref{tab:depends}). Human-written research repositories differ from
-Mathlib in how often they switch more than in where (Section~\ref{sec:projects}).
+No Lean source records the area of a goal, so large language model (LLM) judges label the goals of
+\resNumProofs{} proofs from Mathlib, Lean's community library \citep{mathlib2020}. Their labels are not ground truth, and depend on two choices: the
+\emph{labelling rule} that resolves disagreement between judges, and the \emph{reading context}, what a judge sees in
+one request.
 
 % DRAFT
-The lesson for machine learning is general: for any sequence that an LLM labels item by item, compare neighbours
-with equally similar distant items ($\rho_{\mathrm{wp}}$) rather than with a shuffle, and set and report the reading
-context, which alone can create or remove order. Area information did not improve proof search or premise retrieval
-in our tests (Section~\ref{sec:premises}).
+Measuring whether switches are ordered within a proof is the harder problem. Consecutive goals are near copies, so
+any labeller, even one that reads a single goal, gives runs of one area, and comparing adjacent steps with a shuffle
+of the proof overstates order: the consensus labels switch at 0.71 of the shuffled rate, close to what a classifier
+reading one goal gives. We therefore compare adjacent steps with distant steps of the same proof whose goals are
+equally similar; the ratio of their switch rates, $\rho_{\mathrm{wp}}$, is 1 when order adds nothing, and 0.90 for the
+consensus labels.
+
+% DRAFT
+This comparison exposes the central finding: the same Lean goals show order or none depending on what the judge
+reads. On every Mathlib proof, Claude Haiku's labels have $\rho_{\mathrm{wp}} = 0.845$ when it reads the whole proof
+and 0.986 when it reads one goal, and Claude Sonnet and a judge of another family move the same way. We contribute:
+\begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=2pt]
+  \item a characterization of area switches in 8{,}423 Mathlib proofs: how often, where to and in which direction
+  (Sections~\ref{sec:reliability} and~\ref{sec:transitions});
+  \item a within-proof matched comparison that separates order from the similarity of neighbouring goals
+  (Section~\ref{sec:method});
+  \item evidence that the reading context changes the measured order and part of the structure, while where switches
+  arrive holds across judges and contexts (Section~\ref{sec:switches}, Table~\ref{tab:depends});
+  \item a comparison with six research repositories, where more proofs switch, order within proofs matches Mathlib's,
+  and Mathlib's switch matrix predicts the human-written repositories' switches (Section~\ref{sec:projects}).
+\end{enumerate}
+Area labels did not improve proof search or premise retrieval in our tests (Section~\ref{sec:premises}). Beyond
+Lean, any sequence labelled item by item by an LLM calls for the same two precautions: compare neighbours with
+equally similar distant items, not a shuffle, and report the reading context.
 
 % DRAFT
 \paragraph{Related work.}
 \label{sec:related}
 % DRAFT rebuild v2: shortened for the page limit; each strand is in Appendix related.
-LLMs annotate text at scale \citep{gilardi2023chatgpt,ziems2024can} with known biases as judges
-\citep{zheng2023judging,panickssery2024llm}, and answers given together in one call depend on each other
-\citep{cheng2023batch,lin2024batchprompt}. Latent-class models resolve annotator disagreements without gold labels
-\citep{dawid1979maximum,hovy2013mace}. Order in sequences is tested against shuffles \citep{wald1940test} or
-permuted orders \citep{barzilay2008modeling}, which in repetitive data such as code \citep{hindle2012naturalness}
-also break the similarity of neighbours. Lean provers and premise retrievers read goals as text without areas
+Lean provers and premise retrievers read goals as text without areas
 \citep{yang2023leandojo,mikula2024magnushammer}; MSC classes have been assigned to papers
-\citep{schubotz2020automsc}, problems \citep{li2025msc180} and libraries \citep{asher2026census}, not to proof steps
-(Appendix~\ref{app:related}).
+\citep{schubotz2020automsc}, problems \citep{li2025msc180} and libraries \citep{asher2026census}, not to proof
+steps. LLMs annotate text at scale \citep{gilardi2023chatgpt,ziems2024can} with known biases as judges
+\citep{zheng2023judging,panickssery2024llm}, answers given together in one call depend on each other
+\citep{cheng2023batch,lin2024batchprompt}, and latent-class models resolve disagreements without gold labels
+\citep{dawid1979maximum,hovy2013mace}. Order is tested against shuffles \citep{wald1940test} or permuted orders
+\citep{barzilay2008modeling}, which in repetitive data such as code \citep{hindle2012naturalness} also break the
+similarity of neighbours (Appendix~\ref{app:related}).
 
 % DRAFT
 We release the step labels in every reading context, the goal tree of each proof and code that recomputes every number.
