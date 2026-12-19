@@ -12,7 +12,7 @@ Each proof is a sequence of goal states $\state_0,\dots,\state_n$, where $\state
 tactic $t$, from the \texttt{random} training split of LeanDojo Benchmark 4, which records each goal and tactic of a
 Mathlib proof \citep{yang2023leandojo}; this ordered list is the \emph{trace}. Most traced proofs are too short to
 change area, so we keep the \resNumProofs{} proofs with at least 8 tactics (\resNumSteps{} steps;
-Appendix Table~\ref{tab:data}); Table~\ref{tab:proofsets} lists the subsets the main text uses. A step works on one goal and leaves new ones, so a proof is a tree of goals that the trace
+Appendix Table~\ref{tab:data}; Appendix Table~\ref{tab:proofsets} lists the subsets the main text uses). A step works on one goal and leaves new ones, so a proof is a tree of goals that the trace
 writes down in one order. We recover the tree by matching printed goals to
 the step that created them; 8.7\% of the steps after a proof's first, mostly goals made inside terms, stay unlinked
 (Appendix~\ref{app:goal_tree}). A \emph{tree
@@ -25,27 +25,6 @@ tactic blocks once (Appendix~\ref{app:projects-like}).
 % results/rebuild/fig_reliability_context/panel_a.json, results/robustness/transition_structure/REPORT.md,
 % results/rebuild/transfer/REPORT.md, results/reframe/annotation_matrix/pairs.csv, results/reframe/haiku_proof_view
 % and results/rebuild/judge_stability/REPORT.md).
-\begin{table}[t]
-  \caption{The Mathlib proof sets of the main text, all within the \resNumProofs{} labelled proofs.}
-  \label{tab:proofsets}
-  \centering
-  \footnotesize
-  \begin{tabular}{@{}rl@{}}
-    \toprule
-    Proofs & Selection; where used \\
-    \midrule
-    8{,}423 & 2+ labelled steps; agreement, latent-class fit \\
-    7{,}781 & 2+ consensus steps; prevalence by rule \\
-    7{,}578 & nested blocks once, then 8+ tactics; Sec.~\ref{sec:transitions}, \ref{sec:projects} \\
-    7{,}779 & as 7{,}578, no second length filter; transfer \\
-    2{,}114 & area-stratified sample; three reading contexts \\
-    2{,}000 & of the 2{,}114; two more contexts, tree edges \\
-    1{,}826 & of the 2{,}114; one label per request \\
-    445; 982 & one-goal samples of Sonnet; StepFun judge \\
-    104--127 & other-family judges' Mathlib samples \\
-    \bottomrule
-  \end{tabular}
-\end{table}
 % DRAFT
 Each judge assigns a two-digit MSC 2020 code to each step (48 evenly spaced steps in the few longer proofs). The prompt
 asks for the area of the goal's mathematics, not of the tactic, and gives \emph{bookkeeping goals}, such as
@@ -66,6 +45,38 @@ The two Claude judges agree at Cohen's $\kappa = \resJudgeKappa$ (agreement corr
 a step only where both Claude judges give the same area; a single judge keeps every step; a latent-class model
 resolves each disagreement (Section~\ref{sec:reliability}). Sections~\ref{sec:transitions} and~\ref{sec:projects}
 use the consensus unless they say otherwise.
+
+% DRAFT v15 (Dec 19): the one main-text table, "what each result depends on" (the outside reader's ask: frame every
+% structural claim as a property of the judge, rule and context). Sources: prevalence, Figure 3A
+% (results/rebuild/fig_reliability_context/panel_a.json, 7,781 proofs); order, results/rebuild/one_goal_wide/RHO.md
+% (8,423 proofs); lag-1 excess, effective destinations, asymmetry explained, potential and arrival ranks,
+% results/rebuild/one_goal_wide/REPORT.md (8,184 proofs of 8+ kept tactics); arrival across 35 judge pairs and groups,
+% results/rebuild/judge_stability/REPORT.md; expert, Appendix expert-blind. The old proof-set table moved to the
+% appendix (label tab:proofsets kept).
+\begin{table*}[t]
+  \caption{What each result depends on. Each row compares the same Mathlib proofs and steps under two labellings:
+  Claude Haiku's whole-proof labels (the consensus where marked) and the labellings in the third column. Goal only:
+  Haiku reads one goal per request, theorem name and statement hidden. Rankings: rank correlation over areas of the
+  potentials, or of the shares of switches arriving in each area, with the whole-proof labels (1: same order). ARI: adjusted Rand index (0
+  chance, 1 identical). Brackets: 95\% bootstrap intervals over proofs.}
+  \label{tab:depends}
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{6.3cm}>{\raggedright\arraybackslash}p{2.3cm}@{}}
+    \toprule
+    Result (proofs) & Whole-proof labels & Other labellings & Moved by \\
+    \midrule
+    Proofs that switch (7{,}781) & 35.9\% [34.8, 37.0], consensus & one judge 55.4\% to 61.2\%; latent-class 56.5\% & labelling rule \\
+    Order, $\rho_{\mathrm{wp}}$ (8{,}423) & 0.845 [0.831, 0.859] & goal only 0.986 [0.966, 1.004]; Sonnet 0.863 & reading context \\
+    Next-step order beyond a shuffle (8{,}184) & 0.083 & goal only 0.019; Sonnet 0.070 & reading context \\
+    Effective destinations (8{,}184) & 10.9 & goal only 8.2 ($-2.7$ [$-3.0$, $-2.4$]); Sonnet 9.9 & reading context \\
+    Asymmetry explained by potentials (8{,}184) & 51\% & goal only 30\%; Sonnet 58\% & reading context \\
+    Ranking of potentials (8{,}184) & -- & goal only 0.51 [0.20, 0.74]; Sonnet 0.69 [0.55, 0.79] & context and judge alike \\
+    Where switches arrive (8{,}184) & -- & goal only 0.88 [0.85, 0.92]; 35 judge pairs 0.30 to 0.97 & least \\
+    Two groups of areas (7{,}578) & modularity 0.264, consensus & ARI above 0 in 2 of 26 other-family pairs & judge family \\
+    A given switch is right (50) & -- & expert splits the ends of 7 of 50 judge switches & not validated \\
+  \end{tabular}
+\end{table*}
 
 \subsection{Switches and how we compare them}
 \label{sec:coherence-def}

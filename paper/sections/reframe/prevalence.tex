@@ -17,8 +17,9 @@
   % DRAFT rebuild v1
   % DRAFT rebuild v2: pooled prevalences drawn in A; plain reference tags; the PFR point explained.
   \caption{Research repositories change area in more proofs than Mathlib, with Mathlib's order within proofs, and
-  Mathlib's switch matrix predicts the human-written repositories' switches. Consensus labels, proofs of 8
-  or more tactics. (A) Share of proofs that change area at least once, with the number of proofs. (B) $\rho_{\mathrm{wp}}$ of each repository divided by Mathlib's in extractor order (1, dashed: as
+  Mathlib's switch matrix predicts the human-written repositories' switches. Consensus whole-proof labels, proofs of 8
+  or more tactics; Navier--Stokes and Euler are the two AI-written parts of one repository, so any human versus AI
+  contrast rests on that single source. (A) Share of proofs that change area at least once, with the number of proofs. (B) $\rho_{\mathrm{wp}}$ of each repository divided by Mathlib's in extractor order (1, dashed: as
   ordered as Mathlib). (C) Log loss, in bits per switch,
   of Mathlib's switch matrix minus that of a matrix estimated on the other five repositories (below 0: Mathlib
   predicts better), on all switches (filled) and without steps in areas that no Mathlib consensus label uses (open). For PFR, 27\% of whose moves touch such an area, dropping those steps widens Mathlib's advantage most.
@@ -36,11 +37,13 @@ system mostly wrote; a seventh, on the Riemann hypothesis, has StepFun labels on
 that no traced tactic contains \texttt{sorry}, Lean's placeholder for a missing proof; we did not run
 \texttt{\#print axioms}, Lean's command that lists the axioms a theorem depends on, or check their claims about these
 problems, and treat them only as corpora of proof steps. ``Human-written'' and ``AI-written'' are the repositories'
-own descriptions; with both AI-written parts from one repository, group differences may reflect it.
+own descriptions. Both AI-written parts come from one repository, so every contrast between human- and AI-written
+proofs below may reflect that repository rather than its authorship.
 
 % DRAFT rebuild v2: linarith glossed; nested-block counting now in Table~\ref{tab:proofsets}.
 \paragraph{More proofs change area.} Under the consensus, 67.4\% to 80.4\% of the proofs in the human-written
-repositories change area, 48.4\% and 54.6\% in the Navier--Stokes and Euler parts, and 36.3\% [35.2, 37.4] of
+repositories change area, 48.4\% and 54.6\% in the AI-written Navier--Stokes and Euler parts (both from one
+repository, so this comparison has one AI-written source), and 36.3\% [35.2, 37.4] of
 Mathlib's 7{,}578 proofs under the same counting (Figure~\ref{fig:repositories}A). The gap is not one of proof length: within bins of tactic count a repository
 switches in more proofs than Mathlib in 23 of 24 bins, and with either Claude judge alone 74\% to 93\% of each
 repository's proofs switch (Appendix~\ref{app:projects-like}).
@@ -59,7 +62,7 @@ consensus-labelled proofs) or one estimated on the other five repositories (leav
 log loss minus the other's is $-0.40$ [$-0.53$, $-0.23$] bits for the human-written repositories (Mathlib predicts
 better, and still does by $-0.35$ [$-0.50$, $-0.16$] bits when subsampled to the leave-one-out matrix's number of
 switches), whose potentials also rank the shared areas like Mathlib's (rank correlation 0.75 [0.58, 0.88] over 13
-areas). For the AI-written parts it is $+1.42$ [$+1.04$, $+1.84$] bits, mostly because their switches enter areas
+areas). For the AI-written parts, again both from one repository, it is $+1.42$ [$+1.04$, $+1.84$] bits, mostly because their switches enter areas
 that no Mathlib consensus label uses, and because each part is scored by a matrix that includes the other part of its repository. With those steps dropped the difference is $-0.10$ [$-0.40$, $+0.23$]
 bits, and their potentials rank with Mathlib's at 0.14 [$-0.27$, 0.64] over 6 areas
 (Figure~\ref{fig:repositories}C; Appendix~\ref{app:transfer}).
