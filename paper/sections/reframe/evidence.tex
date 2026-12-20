@@ -9,6 +9,8 @@
 % DRAFT v15 (Dec 19): limitations name the single rater as a ceiling and the one-repository confound; the prover
 % sentence adds the full-weight priors (results/ingest/haiku-search/reports/pooled/report.json: 152 vs 156 of
 % 1,032, only-prior 0); the conclusion leads with the protocol and the reading context.
+% DRAFT v17 (Dec 19, plan items 1, 6, 7, 8): unsure count of the blind pass; tracer difference replaces the StepFun
+% clause; prover numbers named by prior weight (numbers/haiku-search.tex, search_appendix.tex).
 % DRAFT v16 (Dec 19): limitations grouped as threats to validity (v15 outside feedback); downstream kept as a short
 % boundary statement; conclusion returns to the four questions and names what future work needs. Numbers as v15.
 \section{Limitations and conclusion}
@@ -16,35 +18,30 @@
 
 % DRAFT
 \paragraph{Threats to validity.} No step has a known true area: every result is a property of the labels under a
-stated judge, rule and context, checked against other judges, rules and contexts. How many proofs change area is not
-identified (35.9\% to 61.2\% on the same 7{,}781 proofs), and the latent-class model rests on assumptions that two
-judges cannot check. Step-level validation rests on one expert, an author who knew the study's aims, with no second
-rater; in the blind pass the expert agrees with the consensus on 37\% of steps at a judge switch and confirms 7 of 50
-judge switches, so whether a single switch is right is not established. How much of the whole-proof order is mathematical
-continuity and how much is labels written together is not separated. MSC classes mix subject with library idiom: Mathlib puts filters in general topology
-and measures in measure and integration, and merging such codes removes a quarter (24.2\%) of the consensus switches.
-Every request shows the tactic text, which names cited lemmas, and the judges may have seen Mathlib in training. The
-context samples beyond \cGoal{} are stratified by area, the StepFun one-step run is incomplete, and the AI-written
-comparison has one repository (Appendices~\ref{app:area-chord} and~\ref{app:context-structure}).
+stated judge, rule and context. How many proofs change area is not identified (35.9\% to 61.2\% on the same 7{,}781
+proofs), and the latent-class model rests on assumptions two judges cannot check. Step-level validation rests on one
+expert, an author who knew the study's aims, with no second rater; in the blind pass the expert agrees with the
+consensus on 37\% of steps at a judge switch, gives the two ends of only 7 of 50 judge switches different areas and is unsure of 64 of 200 steps, so
+whether a single switch is right is not established. How much of the whole-proof order is mathematical continuity and
+how much is labels written together is not separated. MSC classes mix subject with library idiom, and merging such
+codes removes a quarter (24.2\%) of the consensus switches. Every request shows the tactic text, which names cited
+lemmas, and the judges may have seen Mathlib in training. The context samples beyond \cGoal{} are stratified by area,
+Mathlib and the repositories are traced by different tools, and the AI-written comparison has one repository
+(Appendices~\ref{app:area-chord} and~\ref{app:context-structure}).
 
 % DRAFT
 \paragraph{Area labels downstream.}
 \label{sec:premises}
-Area labels did not help the Lean tools we tried. In premise retrieval with BM25, a term-matching ranker, restricting
-candidates to the goal's area lowers Recall@10 (the share of cited lemmas among the top ten) by 5.0 [4.4, 5.6]
-points, and reranking with the switch matrix changes it by +0.1 [$-0.1$, $+0.2$] points; it gains +1.7 [+0.6, +2.8]
-points only on steps before a switch, which a prover cannot pick out. Area priors in best-first proof search solve
-\resSearchAreaMiniF\% and \resSearchClassifierMiniF\% of \resSearchProblemsMiniF{} problems of the miniF2F competition
-benchmark \citep{zheng2022minif2f}, against \resSearchBaseMiniF\% without them, and with Claude Haiku proposing tactics
-on \resHSGoals{} research lemmas \resHSClsRate\% against \resHSLmRate\%, or 152 against 156 at full prior weight. Coarse area
-labels add little to current search and retrieval (Appendices~\ref{app:retrieval-recall} and~\ref{sec:search}).
+Area labels did not help the Lean tools we tried. Restricting BM25 premise retrieval to the goal's area lowers
+Recall@10 (the share of cited lemmas among the top ten) by 5.0 [4.4, 5.6] points; in best-first proof search a prior from
+the judges' areas solves \resSearchClassifierMiniF\% of \resSearchClassifierSharedMiniF{} miniF2F problems
+\citep{zheng2022minif2f} against \resSearchBaseMiniF\% without it, no more than random scores change, and with Claude Haiku proposing tactics \resHSClsRate\% of \resHSGoals{} research
+lemmas against \resHSLmRate\% (Appendices~\ref{app:retrieval-recall} and~\ref{sec:search}).
 
 % DRAFT
-\paragraph{Conclusion.} Lean proofs do cross areas of mathematics, but how often depends on how their goals are
-labelled. Whether the crossings are ordered depends on what the judge reads: compared with equally similar distant
-steps, Mathlib's area sequences show order when the judge reads the whole proof and none when it reads one goal.
-Where switches arrive holds across judges and contexts, and Mathlib's switch matrix predicts human-written research
-repositories' switches; concentration, short-range order and the grouping of areas do not hold. Reading area
-structure off a formal proof therefore takes both the proof trace and a stated reading context. Independent
-multi-rater step labels, and search objectives that condition on area more finely than a top-level class, are what
-this study lacks.
+\paragraph{Conclusion.} Lean proofs do cross areas of mathematics, but how often depends on the labelling rule, and
+whether the crossings are ordered depends on what the judge reads: whole-proof labels show order against equally
+similar distant steps, one-goal labels none. Where switches arrive holds across judges and contexts, beyond base rates,
+and Mathlib's switch matrix predicts human-written research repositories' switches; concentration, short-range order
+and the grouping of areas do not hold. Area structure in a Lean proof can be reported only together with who read the
+proof and how. Independent multi-rater step labels are what this study lacks.

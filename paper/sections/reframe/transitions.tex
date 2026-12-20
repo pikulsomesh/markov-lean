@@ -37,6 +37,9 @@
   \label{fig:transitions}
 \end{figure*}
 
+% DRAFT v17 (Dec 19, plan item 5): arrival shares against base rates (lift) and with idiom codes merged, from
+% results/rebuild/arrival_baseline/REPORT.md (src/markov_lean/arrival_baseline.py); the Figure 2D pointer moved to
+% the caption.
 % DRAFT v16: heading about the transitions (v15 outside feedback); potentials explained in words; betweenness cut
 % to a clause; one appendix pointer per paragraph. Numbers as v15.
 \section{Structure of area transitions in Mathlib}
@@ -54,22 +57,25 @@ result that moves least.
 
 % DRAFT
 \paragraph{Where switches arrive.} Counting each switch at both its ends, three analysis areas account for 43\% of
-switch endpoints: real functions (26, 16.6\%), measure and integration (28, 13.9\%) and general topology (54, 12.4\%).
+switch endpoints: real functions (26, 16.6\%), measure and integration (28, 13.9\%) and general topology (54, 12.4\%; Figure~\ref{fig:transitions}D).
 The ranking of areas by their share of switch arrivals is the most stable result we have: its rank correlation is
 positive, with an interval above 0, for every one of 35 pairs of label sets compared on shared proofs and steps
 across Mathlib and the repositories (0.30 [0.01, 0.60] to 0.97), 0.70 to 0.98 between Haiku's \cWhole{} labels and
-each other context, and 0.88 [0.85, 0.92] against its goal-only labels on all proofs. Figure~\ref{fig:transitions}D adds which areas lie between others on likely switch paths
-(Appendices~\ref{app:judge-stability} and~\ref{app:ts-hubs}).
+each other context, and 0.88 [0.85, 0.92] against its goal-only labels on all proofs. Part of this is how common
+each area is: under Haiku's whole-proof labels, arrival shares rank the areas like their shares of labelled steps
+(0.84 [0.82, 0.88]). An area's \emph{lift}, its arrival share over its step share, removes that base rate, and lifts
+still rank alike, at 0.63 [0.53, 0.68] against Haiku's goal-only labels and 0.91 [0.85, 0.93] against Sonnet's;
+merging the codes that Mathlib's conventions split, \{26, 28, 54\} and \{12, 13, 16\}, leaves the arrival ranking
+against the goal-only labels at 0.86 [0.82, 0.88] (Appendices~\ref{app:judge-stability} and~\ref{app:arrival-baseline}).
 
 % DRAFT
 \paragraph{Concentration and direction.} A switch out of an area has an \emph{effective number of destinations}, two
-to the power of the entropy of where it goes, of 8.3 [8.0, 8.5]; switches out of probability (60) go to measure and
-integration in 69\% of cases. The \emph{irreversibility}, the net flow $\sum_{a<b}|N(a\to b)-N(b\to a)|$ as a share
+to the power of the entropy of where it goes, of 8.3 [8.0, 8.5]. The \emph{irreversibility}, the net flow $\sum_{a<b}|N(a\to b)-N(b\to a)|$ as a share
 of all switches, exceeds its shuffle value by 0.094 [0.083, 0.104], and stays above the shuffle in every corpus and
 judge. To summarise direction by area we give each area a \emph{potential} $\phi_a$, a score such that switches go
-more often from lower to higher scores than back, fitted by weighted least squares so that $\phi_b-\phi_a$ approximates $\log N(a\to b)/N(b\to a)$ over the 83 pairs of areas with at least 20 switches, is
-the gradient part of a Hodge decomposition \citep{jiang2011statistical}, which splits pairwise flows into one score
-per area and a circular remainder. It explains 74\% [66, 82] of the pairwise asymmetry (Figure~\ref{fig:transitions}B):
+more often from lower to higher scores than back: $\phi_b-\phi_a$ approximates $\log N(a\to b)/N(b\to a)$ by weighted
+least squares over the 83 pairs of areas with at least 20 switches, the gradient part of a Hodge decomposition
+\citep{jiang2011statistical}. It explains 74\% [66, 82] of the pairwise asymmetry (Figure~\ref{fig:transitions}B):
 switches enter logic (03), order and lattices (06), real functions and number theory more often than they leave them,
 and leave probability, algebraic geometry (14), category theory (18), commutative algebra (13) and measure and
 integration more often than they enter them. These are the quantities the reading context moves. On all proofs, Haiku's goal-only labels have 2.7 [2.4, 3.0] fewer effective destinations than its
@@ -84,7 +90,7 @@ direction's ranking moves about as much with the context as with the judge (Appe
 Figure~\ref{fig:transitions}C compares the area $k$ labelled steps ahead with the overall mix of areas by
 total-variation distance. A first-order chain fitted to the same moves predicts that the distance falls from 0.824 at
 lag 1 to 0.455 at lag 10; the observed distance falls only to 0.735 [0.722, 0.748], close to the shuffle control
-(0.750). It lies above the shuffle for the first three lags and at or slightly below it from the fourth
+(0.750). It lies above the shuffle for the first three lags and at or slightly below it from the fourth.
 So a proof stays among its own areas for at least the ten labelled steps we
 measure, a first-order chain over areas fits these labels poorly, and only the next
 few steps depend on the order. That short-range order is the most context-bound quantity: one step ahead, Haiku's
@@ -94,9 +100,7 @@ $-0.060$]), while Sonnet's whole-proof labels give 0.070 (Appendices~\ref{app:ho
 % DRAFT
 \paragraph{Groups of areas, under the Claude labels only.}
 \label{sec:groups}
-Spectral clustering \citep{vonluxburg2007tutorial} of the symmetric switch counts, with the number of groups chosen by
-\emph{modularity} (the share of switches inside groups minus the share expected from each area's total), splits the
-core areas into an analysis group \{26, 28, 30, 40, 46, 54, 60\} and the rest (modularity 0.264), and shuffled proofs
-give the same split. Of 26 comparisons with a judge of another family, 2 have an adjusted Rand index (0 chance, 1
-identical) with an interval above 0, so the groups describe the Claude labels, not Mathlib
+Spectral clustering \citep{vonluxburg2007tutorial} of the symmetric switch counts splits the core areas into an
+analysis group \{26, 28, 30, 40, 46, 54, 60\} and the rest (\emph{modularity}, the share of switches inside groups beyond chance, 0.264), but only 2 of 26 comparisons with a
+judge of another family have an adjusted Rand index above 0, so the groups describe the Claude labels, not Mathlib
 (Appendix~\ref{app:judge-stability}).

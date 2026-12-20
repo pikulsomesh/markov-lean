@@ -128,6 +128,12 @@ SUPPORTS = {
     "app:ts-main-map": r"main text and long versions, Secs.~\ref{sec:reliability} and~\ref{sec:transitions}",
     "app:judge-stability": r"structure across judges, Sec.~\ref{sec:groups}",
     "app:transfer": r"Figure~\ref{fig:repositories}C, Sec.~\ref{sec:projects}",
+    # DRAFT v17: subsections cited from the main text.
+    "app:context-structure": r"structure by reading context, Sec.~\ref{sec:transitions}",
+    "app:one-goal-wide": r"Table~\ref{tab:depends}, every Mathlib proof, Secs.~\ref{sec:switches} and~\ref{sec:transitions}",
+    "app:arrival-baseline": r"arrival against base rates, Sec.~\ref{sec:transitions}",
+    "app:transfer-human": r"transfer from human-written repositories, Sec.~\ref{sec:projects}",
+    "app:haiku-no-proof-label": r"no proof-level label, Sec.~\ref{sec:switches}",
     "app:retrieval-recall": r"transition-aware retrieval, Sec.~\ref{sec:premises}",
     "app:main-figures": r"earlier main-text figures, Sec.~\ref{sec:switches}",
     "app:triggers-terms": r"definitions for App.~\ref{app:triggers}",
