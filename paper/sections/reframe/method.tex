@@ -1,3 +1,4 @@
+% DRAFT v22 (Dec 20): r37 panel fixes (one-step result on both samples, direction as a property of one-answer labelling, second rater interval, limitations, number and pointer fixes); wording the author's to rewrite.
 % DRAFT v17 (Dec 19, plan items 1-2, paper-loop/plan-2026-12-19.md): proof sets 8,184 and 7,578 defined; tracer
 % difference stated; Table 1 names the reference labels and adds lift (results/rebuild/arrival_baseline); exact
 % intervals named by kind; what rho_wp measures said plainly (classifier 0.96, Appendix confound-calibration).
@@ -62,7 +63,7 @@ use the consensus unless they say otherwise.
 % results/rebuild/judge_stability/REPORT.md; expert, Appendix expert-blind. The old proof-set table moved to the
 % appendix (label tab:proofsets kept).
 \begin{table*}[t]
-  \caption{What each result depends on. Each row compares the same Mathlib proofs and steps under a reference
+  \caption{What each result depends on. Each row compares the same Mathlib proofs and steps (a subset where a row names one) under a reference
   labelling, whole-proof labels of Claude Haiku or of the consensus (second column), and the labellings in the fourth
   column. Goal only: Haiku reads one goal per request, theorem name and statement hidden. One step per request: Haiku sees the whole proof and labels one step per request. Rankings: rank correlation
   over areas of the potentials, or of the shares of switches arriving in each area, with the reference labels (1: same
@@ -75,11 +76,11 @@ use the consensus unless they say otherwise.
     Result (proofs) & Reference & Reference value & Other labellings & Moved by \\
     \midrule
     Proofs that switch (7{,}781) & consensus & 35.9\% [34.8, 37.0] & one judge 55.4\% to 61.2\%; latent-class 56.5\% & labelling rule \\
-    Order, $\rho_{\mathrm{wp}}$ (8{,}423) & Haiku & 0.845 [0.831, 0.859] & goal only 0.986 [0.966, 1.004]; one step per request 0.915 (2{,}000 random proofs); Sonnet 0.863 & answer format, then context \\
+    Order, $\rho_{\mathrm{wp}}$ (8{,}423) & Haiku & 0.845 [0.831, 0.859] & goal only 0.986 [0.966, 1.004]; Sonnet 0.863; on 2{,}000 random proofs, one step per request 0.915 between whole 0.828 and goal only 0.960 & answer format, then context \\
     Next-step order beyond a shuffle (8{,}184) & Haiku & 0.083 & goal only 0.019; Sonnet 0.070 & reading context \\
     Effective destinations (8{,}184) & Haiku & 10.9 & goal only 8.2 ($-2.7$ [$-3.0$, $-2.4$]); Sonnet 9.9 & reading context \\
     Asymmetry explained by potentials (8{,}184) & Haiku & 51\% & goal only 30\%; Sonnet 58\% & reading context \\
-    Ranking of potentials (8{,}184) & Haiku & -- & goal only 0.51 [0.20, 0.74]; Sonnet 0.69 [0.55, 0.79] & context and judge alike \\
+    Ranking of potentials (8{,}184) & Haiku & -- & goal only 0.51 [0.20, 0.74]; Sonnet 0.69 [0.55, 0.79]; one step per request 0.02 [$-0.48$, 0.49] (1{,}787) & answer format, context and judge \\
     Where switches arrive (8{,}184) & Haiku & -- & goal only 0.88 [0.85, 0.92]; Sonnet 0.94; lift (beyond base rates) 0.63 and 0.91 & least \\
     Two groups of areas (7{,}578) & consensus & modularity 0.264 & ARI above 0 in 2 of 26 other-family pairs & judge family \\
     A given switch is right (50) & consensus & -- & two raters split the ends of 7 and 4 of 50 judge switches & not validated \\

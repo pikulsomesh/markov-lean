@@ -1,3 +1,4 @@
+% DRAFT v22 (Dec 20): r37 panel fixes (one-step result on both samples, direction as a property of one-answer labelling, second rater interval, limitations, number and pointer fixes); wording the author's to rewrite.
 % DRAFT rebuild v1 (Dec 16): introduction rebuilt around the central question and the three contributions; the
 % related work is one paragraph here (label sec:related kept), in full in Appendix related. Figure 1 is drawn by
 % src/markov_lean/schematic.py at text width; its one measured number is read from results/review3/confound/summary.json.
@@ -57,15 +58,15 @@ consensus labels.
 This comparison exposes the central finding: the same Lean goals show order or none depending on what the judge
 reads. On every Mathlib proof, Claude Haiku's labels have $\rho_{\mathrm{wp}} = 0.845$ when it reads the whole proof
 and 0.986 when it reads one goal, and Claude Sonnet and a judge of another family move the same way; asked for one
-step at a time with the whole proof in view, Haiku keeps about a third of that order. We contribute:
+step at a time with the whole proof in view, Haiku closes 30\% to 65\% of that gap on two samples. We contribute:
 \begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=2pt]
   \item a characterization of area switches in 8{,}423 Mathlib proofs: how often, where to and in which direction
   (Sections~\ref{sec:reliability} and~\ref{sec:transitions});
   \item a within-proof matched comparison that separates order from the similarity of neighbouring goals
   (Section~\ref{sec:method});
-  \item evidence that labelling every step in one answer makes most of the measured order, while where switches
+  \item evidence that labelling every step in one answer makes a third to two thirds of the measured order, while where switches
   arrive holds across judges and contexts (Section~\ref{sec:switches}, Table~\ref{tab:depends});
-  \item a comparison with six research repositories, where more proofs switch, order within proofs matches Mathlib's,
+  \item a comparison with research repositories, where more proofs switch, order within proofs matches Mathlib's,
   and Mathlib's switch matrix predicts the human-written repositories' switches (Section~\ref{sec:projects}).
 \end{enumerate}
 Area labels did not improve proof search or premise retrieval in our tests (Section~\ref{sec:premises}).

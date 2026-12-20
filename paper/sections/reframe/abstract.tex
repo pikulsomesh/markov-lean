@@ -1,3 +1,4 @@
+% DRAFT v22 (Dec 20): r37 panel fixes (one-step result on both samples, direction as a property of one-answer labelling, second rater interval, limitations, number and pointer fixes); wording the author's to rewrite.
 % DRAFT rebuild v1 (Dec 16): abstract rebuilt around the three contributions (measurement, structure, sensitivity to
 % what the labeller reads). Sources: structure, results/robustness/transition_structure/REPORT.md (Mathlib consensus,
 % 7,578 proofs); judge dependence, results/rebuild/judge_stability/REPORT.md; labelling rules,
@@ -23,12 +24,12 @@
 Machine-learning provers write and read Lean proofs, yet nothing in a Lean proof records which areas of mathematics it
 passes through. We label the goals of \resNumProofs{} proofs from Mathlib, Lean's community library, with a top-level
 class of the Mathematics Subject Classification, using large language model judges, and find that the answer is set
-as much by the reader as by the proof. How many proofs change area is not a property of the proofs: three defensible
+as much by the reader as by the proof. How many proofs change area is not a property of the proofs: four defensible
 labelling rules give 36\% to 61\% of the same proofs. Whether the changes are ordered is a property of the reading.
 Against equally similar distant steps of the same proof (1 when order adds nothing), Claude Haiku's labels show order
 when it labels the whole proof in one answer (0.845) and none when it reads one goal (0.986), and a judge of another
-model family moves the same way; asked for one step at a time with the whole proof in view, Haiku gives 0.915, so most
-of the order is made by answering all steps together. One result survives every change of judge and reading: where
+model family moves the same way; asked for one step at a time with the whole proof in view, Haiku closes 30\% to 65\% of
+that gap on two samples, so answering all steps together makes much of the order. One result survives every change of judge and reading: where
 switches arrive, chiefly in analysis areas. Human-written repositories on the prime number theorem, Carleson's
 theorem, sphere packing and the polynomial Freiman--Ruzsa conjecture switch in more proofs than Mathlib (67\% to 80\%
 against 36\%) with Mathlib's order; we also label repositories on the Riemann hypothesis and Navier--Stokes and Euler
