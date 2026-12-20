@@ -17,8 +17,9 @@ area, and an \emph{area boundary} lies between two runs. A label is \emph{one st
 meant for step $i$ is written at step $i-1$ or $i+1$. A \emph{switch rate} is the share of pairs of steps whose two areas differ. The \emph{within-proof matched ratio}
 $\rho_{\mathrm{wp}}$ is the switch rate of adjacent steps divided by the switch rate of steps 3 to 10 labelled positions apart in the same proof
 with equally similar goals. Appendix~\ref{app:label-alignment} infers that about 4.6\% of the consensus labels are one
-step early, and Appendix~\ref{app:paired-stats} finds that 7.3\% to 10.1\% would bring the no-order reference down to
-the observed consensus value. Here we measure the shifting that differs between two identical calls. All intervals are
+% DRAFT v23 (Dec 20): the target named as 0.90 (results/reframe/paired_stats/REPORT.md: 7.3% and 10.1% reach 0.900).
+step early, and Appendix~\ref{app:paired-stats} finds that 7.3\% to 10.1\% would bring the no-order reference at central
+error rates down to 0.90, about the observed consensus value. Here we measure the shifting that differs between two identical calls. All intervals are
 95\% percentile intervals from 2{,}000 bootstrap resamples of proofs (seed 0).
 
 \paragraph{Shifted labels at the other call's boundaries.} At a disagreement step $i$ we first asked how often call
@@ -108,9 +109,11 @@ steps where both calls agree, $\rho_{\mathrm{wp}}$ is 0.890 [0.823, 0.967] for H
 about 0.05 with an interval that includes 0; dropping a step also changes which steps count as adjacent, so this is
 not a clean estimate of noise-free labels.
 
+% DRAFT v23 (Dec 20): "It is not lower than 4.6%" was a point-value statement whose intervals include 4.6%; reworded,
+% and the reading tied to Appendix shift-joint, which shows that this part of shifting barely reaches the consensus.
 \paragraph{Reading.} The share of labels one step off that two identical calls reveal is similar to or higher than
 the assumed 4.6\% at its point values (7.5\% and 6.9\%), close to the lower end of the 7.3\% to 10.1\% that would
-explain all of the observed order, and its intervals contain both. It is not lower than 4.6\%. Because the measure
-bounds only the part of shifting that varies between calls, and from above, it neither confirms the 4.6\% nor rules
-out the larger shares; the call-to-call variation itself is dominated by blocks of several steps rather than by
-single shifted labels.
+explain all of the observed order, and its intervals contain both values. Because the measure bounds only the part of
+shifting that varies between calls, and from above, it neither confirms the 4.6\% nor rules out the larger shares;
+the call-to-call variation itself is dominated by blocks of several steps rather than by single shifted labels. It is
+also one judge's shifting, most of which the consensus removes (Appendix~\ref{app:shift-joint}).

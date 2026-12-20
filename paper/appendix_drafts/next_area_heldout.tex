@@ -11,14 +11,18 @@
 \paragraph{Question.} The evaluation above gives its models the areas of past steps from the two Claude judges,
 which labelled every step while reading the whole proof. An online tool would not have such labels: when it
 predicts the area of the next step, the past steps' areas must come from something that saw only those steps.
-Here every area is a \emph{one-goal label}: the Step judge (Step 5 preview, a model from another family on a
-hosted endpoint) labelled each step in a request of its own that showed only the step's tactic and the goal
+% DRAFT v23 (Dec 20): judge named StepFun, as elsewhere in the paper ("Step judge" clashed with proof step).
+Here every area is a \emph{one-goal label}: the StepFun judge (StepFun Step 5 preview, a model from another family,
+through NVIDIA's hosted API) labelled each step in a request of its own that showed only the step's tactic and the goal
 before it, with the theorem name, its statement and all other steps hidden.
 % DRAFT (Dec 14 r14): run size from the complete run that the numbers below use (REPORT.md, labels dd68b38).
 The run covers 1{,}000 sampled proofs; 15{,}967 of its 15{,}969 requests returned a label (two ended at the
 model's token limit).
 % DRAFT (Dec 14 r14): reconciled with the 15,258 steps of the main text.
-The main text's 15{,}258 steps of 982 proofs are the steps labelled both one goal at a time and with the whole proof. We ask how well the next area can be predicted from these labels, and whether reading
+% DRAFT v23 (Dec 20): the 15,258 steps tied to the comparison that uses them (Section 4's 0.853 on 982 proofs,
+% results/reframe/proof_view_step/REPORT.md); the main text no longer gives the step count.
+The StepFun comparison of Section~\ref{sec:switches} (982 proofs) uses the 15{,}258 of these steps that also carry a
+whole-proof label. We ask how well the next area can be predicted from these labels, and whether reading
 the goal tree of Appendix~\ref{app:goal_tree} instead of the trace order helps.
 
 % DRAFT (Dec 14 r14): target count from the complete run (REPORT.md).
@@ -36,7 +40,12 @@ training frequencies, so its top area is the most frequent past area; (4) a \emp
 transition model given the area of step $t$'s parent in the goal tree (its nearest labelled ancestor; a step
 with no linked parent falls back to step $t-1$); (5) goal tree with goal text and (6) chain with goal text,
 weighted geometric means of the two forecasts with weights tuned on a held-out fold, so that (5) against (6)
-isolates the tree. 91.6\% of targets have a linked parent; for 18.7\% of targets, the \emph{branch steps},
+isolates the tree.
+% DRAFT v23 (Dec 20): the two reference rows of Table next-area-heldout named (the text listed six models, the table
+% has eight).
+Table~\ref{tab:next-area-heldout} adds two reference rows: the most frequent area in training, and the
+home-and-excursion model of Appendix~\ref{app:home-model} fitted to one-goal areas.
+91.6\% of targets have a linked parent; for 18.7\% of targets, the \emph{branch steps},
 that parent is not the previous labelled step, and only there do models (2) and (4) read different areas.
 
 \paragraph{Splits and measures.} \emph{By file}: Mathlib files are hashed into five folds as above; fold~0
@@ -72,9 +81,11 @@ targets (0.851 [0.834, 0.868]), because the weights were tuned for log loss on f
 models in the same order as top-1 but with wide, skewed intervals, since most areas occur in few proofs (goal
 % DRAFT (Dec 14 r16): model "proof home" renamed proof mix ("home area" is only the home-and-excursion state).
 tree 0.544 [0.497, 0.561], chain 0.510 [0.465, 0.527], goal text 0.225 [0.188, 0.244], proof mix 0.668
-[0.520, 0.674]). Calibration is close for every model held out by file (ECE from 0.007 for home and excursion to 0.055
+[0.520, 0.674]).
+% DRAFT v23 (Dec 20): tree ECE corrected to results/robustness/next_area_heldout/REPORT.md (folder split, goal tree 0.096).
+Calibration is close for every model held out by file (ECE from 0.007 for home and excursion to 0.055
 for goal tree with goal text); held out by folder, the chain and the tree become overconfident (ECE 0.104 and
-0.097).
+0.096).
 
 \paragraph{Whole-proof labels flatter the sequence models.} With the Claude consensus as labels for past steps
 and targets (the same models, splits and proofs; 8{,}999 scored targets, a different step set), the chain
@@ -101,7 +112,8 @@ $t$, which used the tactic of step $t$; a tool that reads only goals cannot see 
   Top-1 and top-3 accuracy over all targets, and top-1 accuracy on the 1{,}828 switch steps.
   % DRAFT r17: switch top-3 by file added: the source of the main text's 49.5% (chain) and 66.7% (goal text)
   % (results/robustness/next_area_heldout/REPORT.md, one-goal labels held out by file, switch top-3).
-  Switch top-3 (by file): the destination among the model's top three areas, the figure Section~\ref{sec:home} quotes;
+  % DRAFT v23 (Dec 20): "the figure Section 5 quotes" removed; Section 5 no longer quotes it.
+  Switch top-3 (by file): the destination among the model's top three areas;
   goal text reads the goal of step $t$ itself, so it tags the visible goal rather than forecasting a later one. Chain: first-order
   chain on the previous step's area; goal tree: the same on the area of the step's parent in the goal tree; text
   mixtures are weighted geometric means tuned on file fold~0. Home and excursion is the hidden semi-Markov model

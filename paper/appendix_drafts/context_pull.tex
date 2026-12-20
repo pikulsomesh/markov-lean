@@ -1,4 +1,5 @@
-% DRAFT for the authors' wording. Not yet \input by main.tex; the paper loop decides where it goes.
+% DRAFT for the authors' wording. Input by sections/appendix.tex as Appendix D.9.
+% DRAFT v23 (Dec 20): stale note that this file was not yet input replaced.
 % Every number is copied from results/robustness/context_pull/REPORT.md (summary.json, per_target.csv), made by
 %   python -m markov_lean.context_pull
 % from the saved judge labels and LeanDojo states in data/repro and the goal-constants labels in
@@ -21,7 +22,10 @@ Appendix~\ref{app:repro}; it involves no judge. The \emph{other-steps area} is t
 label among the proof's other labelled steps, leaving out every step that holds the target in question
 (ties give no context); it is the proof's area as the judges read it. A third measure, the proof-level
 label on which both judges agree, gives pulls of the same order (70 targets: Haiku 34.7, Sonnet 34.8, goal-only
-classifier 21.1 points) and is in the report.
+% DRAFT v23 (Dec 20): the paired differences for this context added (results/robustness/context_pull/REPORT.md,
+% proof-level context: 13.6 [-1.2, 29.1] and 13.7 [-0.9, 28.1]).
+classifier 21.1 points; differences from the classifier 13.6 [$-$1.2, 29.1] and 13.7 [$-$0.9, 28.1]) and is in the
+report.
 
 \paragraph{Pull.} Call a (target, proof) pair a cell, and let $s(p,a)$ be the share of a labeller's labels
 in cell $p$ that equal area $a$. For a target whose cells hold two or more different contexts, and for each
@@ -32,10 +36,12 @@ one that copies the context has pull 100 percentage points. Intervals are 95\% p
 2{,}000 bootstrap resamples of targets; resampling connected components of the target-proof graph instead
 (targets that share a proof move together; 630 components, the largest with 23 targets) widens them by a
 few points and changes no sign. As references we use two labellers that read one goal state and nothing
-else: the goal-only classifier of Section~\ref{sec:method}, which sees the hypotheses as well as the target,
-and the goal-constants labeller (Appendix~\ref{app:goal-constants}), which reads the areas of the
-declarations a goal mentions. The goal-constants labeller restricted to the target has pull 0.0 on every
-target, a check that the estimator is centred.
+% DRAFT v23 (Dec 20): the classifier pointed to Section 2.3, where it is defined; the labeller of Appendix
+% goal-constants called by that appendix's name, with the short name used here and in the figure.
+else: the goal-only classifier of Section~\ref{sec:coherence-def}, which sees the hypotheses as well as the target,
+and the constant labeller of Appendix~\ref{app:goal-constants} (\emph{goal constants} below and in
+Figure~\ref{fig:context-pull}), which reads the areas of the definitions a goal mentions. Goal constants restricted
+to the target have pull 0.0 on every target, a check that the estimator is centred.
 
 \paragraph{Result.} Figure~\ref{fig:context-pull} shows the pulls. With the judge-free file area as context
 (107 targets, 417 steps), Haiku's pull is 20.9 points [14.5, 28.0] and Sonnet's 18.4 [11.9, 24.9], close to

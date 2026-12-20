@@ -21,13 +21,16 @@ $\rho_{\mathrm{wp}}$ (Section~\ref{sec:coherence-def}, Eq.~\ref{eq:within-proof}
 
 % DRAFT (Dec 13): numbers rerun on the corrected gold set (158 shared problems).
 \paragraph{Data and judges.}
+% DRAFT v23 (Dec 20): pointer to Section 3, where the main text describes the gold set (was Section 2).
 The gold set is the \emph{strict} part of the benchmark gold set
-(Section~\ref{sec:method}): problems from miniF2F, ProofNet and PutnamBench whose benchmark metadata
+(Section~\ref{sec:reliability}): problems from miniF2F, ProofNet and PutnamBench whose benchmark metadata
 names a single top-level class of the Mathematics Subject Classification (MSC~2020).
 % DRAFT (Dec 14 r15): gold sets named once and used consistently (strict set 533, judge sample 171, shared sample 158).
 Seven judges labelled the same 158 problems, the shared sample of Appendix~\ref{app:third-judge}: two Claude models (Haiku and Sonnet) and five models
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
-served by NVIDIA's hosted API, each from a different family (Nemotron, GLM, StepFun, Mistral and MiniMax).
+% DRAFT v23 (Dec 20): the Nemotron size named, since Appendix gold-by-area adds two more sizes.
+served by NVIDIA's hosted API, each from a different family (Nemotron, here the 120B-parameter model, GLM, StepFun,
+Mistral and MiniMax).
 Each judge gives one MSC code per problem from the Lean statement, with the prompt of the main labelling run.
 The 158 problems hold 11 gold areas with 2 to 25 problems each (Figure~\ref{fig:judge-families-areas}).
 For each judge and gold area $c$ we report the true positive rate
@@ -53,7 +56,8 @@ The other five judges have false positive rates of at most 2.7\% in every area.
   \caption{Per-area accuracy of seven judges on the shared sample of 158 strict gold problems.
   (A)~True positive rate (recall) per gold area; the number of problems of each area is under its code.
   (B)~False positive rate, the percentage of problems from other areas that the judge gives this code.
-  All judges miss the two logic problems (03) and half of the sequences-and-series problems (40); the lower
+% DRAFT v23 (Dec 20): 'half' corrected; recall 0.45 to 0.73 on 11 problems is 3 to 6 missed (results/judge_families/analysis/REPORT.md).
+  All judges miss the two logic problems (03) and three to six of the eleven sequences-and-series problems (40); the lower
   rows (Nemotron, MiniMax) add errors the other judges do not make.}
   \label{fig:judge-families-areas}
 \end{figure*}
@@ -94,9 +98,12 @@ Both gaps come mostly from the lower recall of Nemotron and MiniMax in those are
 Claude judges there.
 None of the statement features above (notation, length, source) changes the error rate of the Claude judges
 differently from the other judges: every interaction lies within $\pm 0.05$ with intervals that include zero.
+% DRAFT v23 (Dec 20): ROC defined; populations named (REPORT.md, Stated confidence: Claude on 533, others on 158 to 171).
 Each judge also states a confidence with its label. Sonnet's confidence separates its right from its wrong
-answers best (area under the ROC curve 0.91); Haiku's (0.80) lies within the range of the other judges
-(0.68 for Nemotron to 0.85 for GLM).
+answers best (area under the receiver operating characteristic (ROC) curve, which is 0.5 for a confidence that does
+not separate them and 1 for one that does so perfectly: 0.91, on all 533 strict statements); Haiku's (0.80, same
+statements) lies within the range of the other judges (0.68 for Nemotron to 0.85 for GLM, each on the 158 to 171
+problems it labelled).
 
 \begin{figure*}[t]
   \centering
@@ -129,8 +136,9 @@ judge, and the control draw gives 0.96 to 0.98; errors per proof and area leave 
 (Figure~\ref{fig:judge-families-switch}).
 The family's pattern of confusions therefore moves the ratio far less than how often the judge errs and whether
 its errors persist along a proof.
-Neither kind of corruption lowers $\rho_{\mathrm{wp}}$ by more than 0.005: judge errors move it toward 1 or leave it
-where it was,
+% DRAFT v23 (Dec 20): bound stated for the mean over draws (0.897 to 0.894) and the lowest single draw (0.885).
+Neither kind of corruption lowers the mean of $\rho_{\mathrm{wp}}$ over draws by more than 0.003 (the lowest single
+draw is 0.885): judge errors move it toward 1 or leave it about where it was,
 in line with the calibration in Appendix~\ref{app:confound-calibration}, where synthetic labels without an
 order effect give ratios between 0.96 and 1.00.
 
@@ -150,6 +158,8 @@ order effect give ratios between 0.96 and 1.00.
 The comparison rests on 158 problems, with fewer than 15 problems in six of the eleven areas; the per-area
 intervals in those areas are wide.
 The gold label is a problem's area, while the paper labels proof steps; on the 254 expert-labelled steps
-where the author was sure, the Claude consensus agrees with the author on 0.815 [0.77, 0.86] of steps;
-the other families' agreement on these steps is not measured here.
+% DRAFT v23 (Dec 20): Wilson interval as in Appendix gold-by-area (results/gold_by_area accuracy_step_sure.csv:
+% 0.815 [0.763, 0.858]); stale 'not measured here' replaced by the pointer to where it is measured.
+where the author was sure, the Claude consensus agrees with the author on 0.815 [0.76, 0.86] of steps;
+Appendix~\ref{app:gold-by-area} gives the other families' agreement on these steps.
 The expert steps were drawn where Haiku and Sonnet agree, so they cannot separate the two Claude judges.

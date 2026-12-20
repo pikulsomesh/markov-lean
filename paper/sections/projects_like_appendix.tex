@@ -33,14 +33,15 @@ error-free labels; shaded: Mathlib's no-order range over all error settings, Tab
   \label{fig:projects-like}
 \end{figure*}
 
-% DRAFT v23 (Dec 20): single-judge prevalence, results/robustness/projects_compare/REPORT.md (table of one-judge rows).
-With either Claude judge alone, 81.6\% to 92.9\% of each human-written repository's proofs switch area, and 73.5\% to
-81.9\% of the two AI-written parts' proofs.
 % results/robustness/projects_compare/REPORT.md (PR 113).
 Every number in Table~\ref{tab:projects-like} uses the Claude consensus, tactic steps only, nested tactic blocks
 counted once (the extractor for the research projects records a nested block both as its parent step and as each
 child), and proofs of 8 or more tactics, the threshold the Mathlib sample was drawn with. The Riemann hypothesis
 project has no Claude labels and is left out.
+% DRAFT v23 (Dec 20): single-judge prevalence moved after the rule it departs from, with Mathlib's single-judge range
+% (results/robustness/projects_compare/REPORT.md, one-judge rows, 8+ tactics: Mathlib 55.0% to 60.7% of 8,191).
+With either Claude judge alone in place of the consensus, 81.6\% to 92.9\% of each human-written repository's
+proofs switch area and 73.5\% to 81.9\% of the two AI-written parts' proofs, against 55.0\% to 60.7\% of Mathlib's.
 % DRAFT feedback: leave-one-project-out range moved here from Section 7 (results/reframe/annotation_matrix/REPORT.md).
 Pooled over the six projects, $\rho_{\mathrm{wp}}$ is 0.869 [0.848, 0.891] (2{,}000 bootstrap resamples;
 Appendix~\ref{app:repo-order-compare}), and 0.855 to 0.889 when any one project is left out.
@@ -99,7 +100,8 @@ work.
 \label{app:case-pairs}
 
 % DRAFT r20: what the table holds.
-Table~\ref{tab:case-pairs} lists, for each case study with Claude labels, the three pairs of areas it switches
+% DRAFT v23 (Dec 20): 'case study' replaced by the main text's 'repository'.
+Table~\ref{tab:case-pairs} lists, for each research repository with Claude labels, the three pairs of areas it switches
 between most often, counting a switch in either direction, over all its proofs with two or more consensus-labelled
 steps, with the revision and Lean version we extracted. The Riemann hypothesis project has no Claude labels, so its
 row gives only the revision and Lean version; its walkthrough (Appendix~\ref{app:wt:rh}) uses the StepFun judge.
@@ -107,7 +109,8 @@ row gives only the revision and Lean version; its walkthrough (Appendix~\ref{app
 \begin{table}[h]
   % DRAFT r20: new table; values from results/robustness/projects_compare/bridges.csv and configs/cases/*.yaml.
   % DRAFT r34: Riemann hypothesis row from configs/cases/rh.yaml (rev, toolchain) and results/cases/rh/summary.json (rev).
-  \caption{The three area pairs each case study switches between most often (share of its switches between consensus
+  % DRAFT v23 (Dec 20): 'case study' replaced by the main text's 'repository'.
+  \caption{The three area pairs each research repository switches between most often (share of its switches between consensus
   labels, the areas both Claude judges give, in both directions, over proofs with two or more such steps), and the
   repository revision and Lean version extracted. The last row gives the Mathlib commit that LeanDojo Benchmark 4
   traced (1 July 2024; Appendix~\ref{app:data-flow}); our data do not record its Lean version. Areas are two-digit classes of the Mathematics Subject Classification (MSC~2020): 11 number theory, 26

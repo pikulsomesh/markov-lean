@@ -23,7 +23,10 @@ argument are hops that the six coarse groups of Appendix~\ref{app:area-chord} me
   % DRAFT (Dec 14 r15): the per-proof chain (App. home-nulls, cache chain) replaces the pooled chain; zoomed axis.
   of the step $k$ labelled steps earlier: observed, a per-proof chain (a pooled area chain mixed with the proof's own
   past areas; Appendix~\ref{app:home-nulls}), a model with a hidden home area per proof
-  (Section~\ref{sec:home}) and the within-proof shuffle, within 0.022 of the data from $k = 2$ on. Intervals:
+  % DRAFT v23 (Dec 20): home-area model pointed to J.1 (Section 5 has no such model); the 0.022 bound said to be the
+  % shuffle's and the other two gaps given (results/robustness/home_nulls/simulation.csv, lags 2 to 8).
+  (Appendix~\ref{app:home-model}) and the within-proof shuffle, which comes within 0.022 of the data from $k = 2$ on
+  (the per-proof chain within 0.036, the home-area model within 0.023). Intervals:
   95\% bootstrap over the
   \resSwitchJudgeProofs{} proofs.}
   \label{fig:area-moves}
@@ -35,7 +38,8 @@ switches. A switch away from area $a$ is a \emph{detour} when the proof later re
 move} when it never does; an \emph{immediate return} is a detour that comes back at the next labelled step.
 % DRAFT (Dec 14 r14): one definition (the dominant area of Section 4.3); the narrower uses of "home" here point to it.
 % DRAFT (Dec 14 r16): "home area" kept for the hidden state of the home-and-excursion model only; first area named.
-A proof's \emph{dominant area} is the area most of its labelled steps have (Section~\ref{sec:home}), and its
+% DRAFT v23 (Dec 20): pointer dropped; Section 5 does not define the dominant area.
+A proof's \emph{dominant area} is the area most of its labelled steps have, and its
 \emph{first area} is the area of its first labelled step, used in the descriptive tables and the goal-text model.
 As everywhere in the paper, \emph{home area} means only the hidden state of the model of
 Section~\ref{app:home-model}. Intervals are 95\% bootstrap intervals over proofs; ``shuffle'' puts each
@@ -96,10 +100,11 @@ Appendix~\ref{app:msm}, whose slowest sets were single proofs.
 \end{table}
 
 % DRAFT: base switch rate labelled as pooled over moves.
-\paragraph{Direction and tactics.} Among area pairs with at least 50 moves either way, three run clearly one way after
-the Benjamini--Hochberg correction for the number of pairs ($q < 0.05$): measure and integration to real functions (503
-moves against 385), functional analysis to real functions (193 against 130) and probability to measure and
-integration (187 against 126). The tactic that carries a move predicts whether it switches. Against a base switch
+% DRAFT v23 (Dec 20): corrected-test wording replaced by one-way shares (results/robustness/area_dynamics/pairs.csv).
+\paragraph{Direction and tactics.} Among the 18 area pairs with at least 50 moves each way, the larger direction
+holds at most 60.5\% of a pair's moves (measure and integration to logic, 98 against 64). Of the pairs with most
+moves, measure and integration to real functions runs 503 against 385 (57\%), and functional analysis to real
+functions (193 against 130) and probability to measure and integration (187 against 126) both run 60\% one way. The tactic that carries a move predicts whether it switches. Against a base switch
 rate of 10.9\% (pooled over moves), the rate is 17\% to 27\% for \texttt{exact}, \texttt{filter\_upwards}, \texttt{simpa},
 \texttt{positivity}, \texttt{linarith}, \texttt{convert}, \texttt{ring} and \texttt{norm\_num}, and 3\% to 5\% for
 \texttt{intro}, \texttt{rintro}, \texttt{constructor}, \texttt{by\_cases}, \texttt{ext} and \texttt{use}; areas
@@ -108,7 +113,9 @@ change when a step closes a side goal or applies a lemma, not during setup.
 \paragraph{Next-area prediction.} Table~\ref{tab:next-area} scores models of the next area with five folds grouped by
 Mathlib file, so no file is in both the training and the test fold. Log loss is the average of minus the log
 probability given to the area that came next. Destination accuracy, for switches only, ranks the true destination
-among the areas other than the current one. The switch AUROC is the chance that a random switching move gets a higher
+% DRAFT v23 (Dec 20): AUROC spelled out at its first use in this appendix.
+among the areas other than the current one. The switch AUROC (area under the receiver operating characteristic
+curve) is the chance that a random switching move gets a higher
 switch probability than a random staying move. The goal-text model is a logistic regression on term frequency times
 % DRAFT (Dec 14 r16): "home" replaced by first area.
 inverse document frequency (TF-IDF) features of the goal's identifiers, with the current and first areas as further

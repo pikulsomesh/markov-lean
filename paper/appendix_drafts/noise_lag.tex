@@ -7,7 +7,8 @@
 \subsection{Label noise, the lag profile and the matched subset}
 \label{app:noise_lag}
 
-\paragraph{Question.} The Step judge labelling one goal per call with the theorem name and statement hidden gives
+% DRAFT v23 (Dec 20): judge named as in Section 2.2 (the StepFun judge); figure panels still read 'Step'.
+\paragraph{Question.} The StepFun judge labelling one goal per call with the theorem name and statement hidden gives
 a within-proof matched ratio $\rho_{\mathrm{wp}}$ of 1.017 [0.964, 1.069] on 15{,}258 steps of 982 proofs; the
 same judge reading whole proofs gives 0.867 [0.809, 0.928] on the same steps, a gap of 0.150 [0.084, 0.215]
 (95\% proof-bootstrap intervals, 2{,}000 resamples, throughout). The one-goal labels switch area at 14.7\% of
@@ -52,8 +53,10 @@ adjacent pairs in the first case (Figure~\ref{fig:noise-lag}B).
 % DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
 \paragraph{The reverse direction.} No step has two statement-hidden one-goal judgments, so a one-goal label cannot be
 denoised by repeating the same request. The same judge also labelled 300 of the proofs one goal per call with the
+% DRAFT v23 (Dec 20): 300 and 306 reconciled (data_flow.tex and names_hidden_vs_batched.tex: 292 of that run's 300
+% proofs plus 14 proofs where it labelled only the expert's steps).
 theorem name and statement shown, which gives a second, independent one-goal call for 4{,}840 of the steps (306
-proofs). The two calls disagree on 11.5\% [9.7, 13.6] of steps. If noise adds the two-call disagreement $d$ to
+proofs: 292 of those 300 and 14 in which that run labelled only the expert's steps). The two calls disagree on 11.5\% [9.7, 13.6] of steps. If noise adds the two-call disagreement $d$ to
 every switch rate, the noise-free ratio is $(a - d)/(f - d)$, with $a$ and $f$ the matched adjacent and far rates;
 this moves the one-goal ratio from 1.017 to 1.060 [0.875, 1.316], away from 1, as removing independent noise
 always does, and the gap to the whole-proof labels from 0.150 to 0.193 [0.020, 0.432]. The two calls differ in
@@ -64,10 +67,12 @@ one-goal labels give 1.006 [0.880, 1.143], the whole-proof labels 0.842 [0.727, 
 
 \paragraph{The ratio by lag.} We replace the adjacent pairs by pairs $k$ labelled steps apart, $k = 1, \dots, 10$,
 against far pairs of the same proof and cell at lags 3 to 10 other than $k$ ($k = 1$ is the headline statistic). For
-the Claude consensus on the whole pilot the ratio is 0.90 [0.87, 0.92] at $k = 1$, 0.97 [0.95, 0.98] at $k = 2$,
-0.97 [0.96, 0.99] at $k = 3$, 0.98 [0.97, 1.00] at $k = 4$ and 1.00 [0.99, 1.01] at $k = 5$. The Step whole-proof
+% DRAFT v23 (Dec 20): 'whole pilot' glossed; judge named as the StepFun judge.
+the Claude consensus on the whole pilot (all 7{,}781 proofs with two or more consensus-labelled steps) the ratio is
+0.90 [0.87, 0.92] at $k = 1$, 0.97 [0.95, 0.98] at $k = 2$,
+0.97 [0.96, 0.99] at $k = 3$, 0.98 [0.97, 1.00] at $k = 4$ and 1.00 [0.99, 1.01] at $k = 5$. The StepFun whole-proof
 labels follow the same shape from a lower start, 0.87 [0.81, 0.93], 0.92 [0.87, 0.96], 0.91 [0.87, 0.95] and 0.96
-[0.93, 1.00] at $k = 1$ to 4. The Step one-goal labels stay between 0.98 and 1.02 at every lag
+[0.93, 1.00] at $k = 1$ to 4. The StepFun one-goal labels stay between 0.98 and 1.02 at every lag
 (Figure~\ref{fig:noise-lag}C). Beyond $k = 6$ the whole-proof ratio rises above 1 (1.07 [1.02, 1.12] at $k = 10$)
 because the reference band then holds lags 3 and 4, which still switch less often. Against a fixed band of lags 11 to
 20 that excludes every $k$, the consensus gives 0.87 [0.83, 0.91] at $k = 1$ and 0.99 [0.97, 1.01] at $k = 10$, the
@@ -89,7 +94,8 @@ change, in longer proofs, rather than the near-identical consecutive goals that 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_noise_lag.pdf}
-  \caption{\textbf{A}: $\rho_{\mathrm{wp}}$ of the Step judge's whole-proof labels, of those labels with
+  % DRAFT v23 (Dec 20): judge named as the StepFun judge; the panels' 'Step' explained.
+  \caption{\textbf{A}: $\rho_{\mathrm{wp}}$ of the StepFun judge's whole-proof labels (``Step'' in the panels), of those labels with
   independent noise matched to the one-goal labels (target and source of the draws on each row; thin line: 95\%
   proof-bootstrap interval, thick bar: 2.5 to 97.5\% of 1{,}000 noise replicates; rows whose target is out of
   reach are left out), of the one-goal labels, and of the one-goal labels with the two-call correction

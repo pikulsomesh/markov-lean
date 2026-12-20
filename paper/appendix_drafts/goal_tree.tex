@@ -19,7 +19,8 @@ $\rho_{\mathrm{wp}}$ are as in Appendix~\ref{app:goal_focus}.
 but not which step produced which goal. We link each step to its \emph{parent}, the step that produced the goal it
 works on, by matching goal text. A goal printed after step $s$ and not already waiting before $s$ is
 \emph{created} by $s$. A step's goal is linked to the most recent unused created copy of the same goal (exact
-match); failing that (4 steps), to the latest step whose printed goals show it without having created it; failing that, to a step that added a hypothesis whose type is the step's target (the body of a
+% DRAFT v23 (Dec 20): the count (4 steps) moved to the rule it counts (results/robustness/goal_tree/REPORT.md, 'shown').
+match); failing that, to the latest step whose printed goals show it without having created it (4 steps); failing that, to a step that added a hypothesis whose type is the step's target (the body of a
 \texttt{have}); failing that, to the most recent step that created a goal with the same target. Of the 120{,}136
 steps after the first step of a proof, 84.9\% link exactly, 4.5\% through a hypothesis and 1.8\% by target only.
 The remaining 8.7\% stay unlinked: their goals are made inside terms (\texttt{(by positivity)} in an argument, a

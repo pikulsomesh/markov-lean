@@ -6,7 +6,9 @@
 % DRAFT: Carleson described as a project whose moves between harmonic analysis and measure theory are expected, as in Section 4.5.
 Mathlib is a library: its proofs are short and its lemmas are filed by area.
 To see how proofs behave where a result is known for joining fields, we
-extracted every tactic step of four research formalizations with our own
+% DRAFT v23 (Dec 20): tied to the human-written repositories of Section 6.
+extracted every tactic step of four research formalizations, the human-written repositories of
+Section~\ref{sec:projects}, with our own
 extractor (Section~\ref{sec:data}): sphere packing in dimension 8 \citep{spherepackinglean},
 the prime number theorem and its extensions \citep[PNT+;][]{pntplus}, the
 polynomial Freiman--Ruzsa conjecture \citep[PFR;][]{pfrlean}, and Carleson's theorem in harmonic analysis
@@ -15,13 +17,16 @@ theory and real analysis. At the
 two-digit level its proofs move among harmonic analysis (42), measure theory (28) and
 real functions (26), and 69.1\% of its proofs of 8 or more tactics switch (Appendix~\ref{app:projects-like}). Table~\ref{tab:projects} gives two kinds of area label
 for each. Premise areas need no judge: a step's area is the majority Mathlib
-folder of the lemmas it cites, mapped to \textsc{msc} classes, optionally also
+% DRAFT v23 (Dec 20): plain MSC (no small capitals); the consensus is defined in Section 2.2, not 2.3.
+folder of the lemmas it cites, mapped to MSC classes, optionally also
 counting the project's own lemmas by the file that defines them. Judge areas
-are the two Claude judges' agreed \textsc{msc} codes, as in
-Section~\ref{sec:coherence-def}. The extractor records a nested tactic block twice,
+are the two Claude judges' agreed MSC codes, the consensus of
+Section~\ref{sec:method}. The extractor records a nested tactic block twice,
 % DRAFT r21: the case-study extractor's order set beside LeanDojo's, as in Apps. goal_focus and goal_tree.
-once as the parent step and once per child, with the children right after their parent, and the judges skip the
-parents. LeanDojo also records a \texttt{have ... := by} step and the tactics inside its block, but lists those
+% DRAFT v23 (Dec 20): only the judges of other families skip the parents; the Claude judges label them
+% (results/robustness/projects_compare/REPORT.md, nested_kept rows; the walkthrough tables of App. walkthroughs).
+once as the parent step and once per child, with the children right after their parent. The judges of other model
+families skip the parents and the Claude judges label them; Table~\ref{tab:projects-like} drops them. LeanDojo also records a \texttt{have ... := by} step and the tactics inside its block, but lists those
 tactics after the steps of the enclosing block (Appendix~\ref{app:goal_tree}).
 
 % DRAFT: "control" replaced by Carleson as the reference for the differences below.
@@ -31,12 +36,12 @@ Premise areas switch about as often in Carleson
 proofs cite many Mathlib folders whatever their subject, so premise labels
 cannot tell a proof that crosses fields from one that only uses a lot of
 library. The judge switch rate minus Carleson's is
+% DRAFT v23 (Dec 20): p-values dropped (effect sizes with 95% intervals only; one printed as p = 0.000).
 \resCaseSphereVsCtlRate{} [\resCaseSphereVsCtlRateLo, \resCaseSphereVsCtlRateHi]
-switches per move in sphere packing ($p = \resCaseSphereVsCtlRateP$),
+switches per move in sphere packing,
 \resCasePNTVsCtlRate{} [\resCasePNTVsCtlRateLo, \resCasePNTVsCtlRateHi] in PNT+
-($p = \resCasePNTVsCtlRateP$) and \resCasePFRVsCtlRate{}
-[\resCasePFRVsCtlRateLo, \resCasePFRVsCtlRateHi] in PFR
-($p = \resCasePFRVsCtlRateP$). Under the judges, the ratio of the switch
+and \resCasePFRVsCtlRate{}
+[\resCasePFRVsCtlRateLo, \resCasePFRVsCtlRateHi] in PFR. Under the judges, the ratio of the switch
 rate to its shuffle expectation is \resCaseSphereJudgeRatio{} for sphere
 packing, \resCasePNTJudgeRatio{} for PNT+ and \resCasePFRJudgeRatio{} for PFR,
 against \resCaseCarlesonJudgeRatio{} for Carleson.

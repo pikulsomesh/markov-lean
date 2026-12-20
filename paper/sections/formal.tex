@@ -67,7 +67,8 @@ information $I$ in nats,
   \mathrm{NMI}(U,V) = \frac{I(U;V)}{\tfrac12\bigl(H(U) + H(V)\bigr)},
   \label{eq:nmi}
 \end{equation}
-and AMI subtracts the expected $I$ under random partitions with the same
+% DRAFT v23 (Dec 20): AMI spelled out.
+and the adjusted mutual information (AMI) subtracts the expected $I$ under random partitions with the same
 sizes. With $J$ the judges' consensus and $F$ the Mathlib top-level folder,
 we report $\mathrm{NMI}(M, J)$ beside $\mathrm{NMI}(F, J)$, so the folders give
 the scale against which the macrostates are read.
@@ -227,8 +228,11 @@ microstates and pushed through the memberships,
   \label{eq:astate}
 \end{equation}
 with temperature $T = 0.1$ ($a$ is uniform for an empty feature vector). The
+% DRAFT v23 (Dec 20): alpha and beta were undefined here; named as the two factors of Appendix search details,
+% which are off in every run (src/markov_lean/area_prior.py diversity and escape terms). "Section" read as "Appendix".
 target $g(\state)$ and the mixture with the language model are as in
-Section~\ref{sec:search}; with $\alpha = \beta = 0$ the target is
+Appendix~\ref{sec:search}; with the visit-count and stall factors of Appendix~\ref{app:search} switched off, as in
+every run we report, the target is
 $g(\state) \propto a(\state)\T_{\mathrm{c}}$, and a candidate leading to
 $\state'$ scores $a(\state')^{\top} g(\state)$. When one macrostate $k^\star$
 holds most of the mass of $\chi$, $a(\state') \approx e_{k^\star}$ for almost

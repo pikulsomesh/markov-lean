@@ -13,8 +13,11 @@
 \paragraph{Why.} The within-proof matched ratio $\rho_{\mathrm{wp}}$ is the switch rate between consecutive labelled
 steps of a proof divided by the switch rate between labelled steps of the same proof that are 3 to 10 labelled
 positions apart and have equally similar goals; values below 1 mean that adjacent steps share an area more often
+% DRAFT v23 (Dec 20): Section 6 now quotes this appendix's comparison; the old "but ... different extractors" framing
+% read as if the main text still compared across extractors.
 than content alone predicts. Section~\ref{sec:cases} compares $\rho_{\mathrm{wp}}$ of the six research
-repositories with Mathlib's, but the two sides come from different extractors. Mathlib's steps are LeanDojo's
+repositories with Mathlib's in the repositories' step order; this appendix gives that comparison. The two sides
+come from different extractors. Mathlib's steps are LeanDojo's
 trace, which lists the tactics of an enclosing \texttt{by} block before those of a \texttt{have ... := by} block
 nested in it. The repositories' steps come from our own extractor, which walks Lean's elaboration tree in source
 order: a \texttt{have} step is followed at once by the tactics of its body. Appendix~\ref{app:goal_tree} shows that
@@ -59,7 +62,8 @@ the adjacent switches and the switches expected from matched far pairs, each rep
   \begin{tabular}{lrccc|ccc}
     \toprule
      & & \multicolumn{3}{c|}{Two-digit MSC codes} & \multicolumn{3}{c}{Library idioms merged} \\
-    Table & Proofs & $\rho_{\mathrm{wp}}$ & / Mathlib trace & / Mathlib author & $\rho_{\mathrm{wp}}$ & / Mathlib trace & / Mathlib author \\
+    % DRAFT v23 (Dec 20): first column header "Table" renamed to what the rows are.
+    Proofs and step order & Proofs & $\rho_{\mathrm{wp}}$ & / Mathlib trace & / Mathlib author & $\rho_{\mathrm{wp}}$ & / Mathlib trace & / Mathlib author \\
     \midrule
     Mathlib, trace & 7{,}578 & 0.897 [0.874, 0.921] & 1 & 1.041 [1.019, 1.065] & 0.882 [0.856, 0.909] & 1 & 1.040 [1.015, 1.068] \\
     Mathlib, trace, extractor rule's steps & 7{,}578 & 0.883 [0.860, 0.907] & 0.985 [0.969, 0.999] & 1.025 [1.003, 1.047] & 0.877 [0.851, 0.903] & 0.994 [0.978, 1.011] & 1.034 [1.010, 1.059] \\
@@ -90,7 +94,8 @@ in trace order accounts for a factor of 0.985 [0.969, 0.999] and the order itsel
 0.997] (\texttt{contrasts.csv}).
 
 \paragraph{The repositories against Mathlib.} Pooled over the six repositories, $\rho_{\mathrm{wp}}$ is 0.869 [0.848,
-0.891]. Against Mathlib in trace order the ratio is 0.969 [0.935, 1.007], so even the current comparison does not
+0.891]. % DRAFT v23 (Dec 20): "the current comparison" (an older main text) named as the trace-order comparison.
+Against Mathlib in trace order the ratio is 0.969 [0.935, 1.007], so even the trace-order comparison does not
 exclude equality; against Mathlib in the repositories' order it is 1.009 [0.972, 1.047]. No single repository's
 ratio to Mathlib in the repositories' order excludes 1: they run from 0.968 [0.922, 1.020] for Carleson to 1.085
 [0.986, 1.186] for sphere packing. Against the trace order, Carleson's ratio of 0.930 [0.883, 0.980] is the only one

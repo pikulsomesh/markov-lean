@@ -8,7 +8,8 @@
 
 % DRAFT: wording is the author's to set.
 
-Section~\ref{sec:search} reports that reweighting candidate tactics by area
+% DRAFT v23 (Dec 20): appendix references read "Appendix" (they read "Section T").
+Appendix~\ref{sec:search} reports that reweighting candidate tactics by area
 leaves the solve rate where it was. This appendix reads the saved search trees
 of those runs to ask how the search itself moves between areas, and whether
 that movement says anything about which attempts fail.
@@ -22,7 +23,7 @@ a goal state one Lean-accepted tactic produced from its parent, and an
 prover to extend, in the order it asked. A node's \emph{target} is the part of
 its goal after the turnstile ($\vdash$); an edge \emph{keeps the target} when
 only hypotheses changed, as after \texttt{have h : \dots}. We use the two runs
-of Section~\ref{sec:search} with budgets of 64 and 12 expansions per theorem: 1{,}913
+of Appendix~\ref{sec:search} with budgets of 64 and 12 expansions per theorem: 1{,}913
 attempts (1{,}484 on the 212 of the 244 miniF2F test problems whose statements elaborate, 429
 on 143 PutnamBench problems) and 31{,}446 nodes. Across priors, 46\% of the
 miniF2F attempts and 1\% of the PutnamBench attempts end with a proof.
@@ -30,7 +31,7 @@ miniF2F attempts and 1\% of the PutnamBench attempts end with a proof.
 \paragraph{Labels without judges.}
 Labelling every node with the judges would cost model calls, so we use two
 free labels. The first is the linear classifier behind the classifier prior
-(Section~\ref{sec:search}), trained on the judges' consensus labels of
+(Appendix~\ref{sec:search}), trained on the judges' consensus labels of
 human proof steps; we keep its label only where its top probability is at
 least 0.5 (\emph{confident} labels). The second assigns a state the most
 common Mathlib area of the constants it names (\emph{constant} labels; no
@@ -64,11 +65,14 @@ miniF2F attempts spanning two areas, though failed attempts are also larger
 (median 12 expansions against 3), so more of their nodes get a chance to be
 labelled differently. Human proofs move little at this scale too: with
 confident labels 1.0\% [0.3, 1.8] of LeanDojo test proofs of one to six
-tactics span two areas, and with constant labels 2.9\% [1.6, 4.0]
+% DRAFT v23 (Dec 20): upper end corrected to results/search_paths/README.md (constants, 1 to 6 tactics: 0.029 [0.016, 0.044]).
+tactics span two areas, and with constant labels 2.9\% [1.6, 4.4]
 (Figure~\ref{fig:search-paths}B). Solved search proofs are this short (median
 depth 2), so the pattern seen in longer human proofs, which keep to their
 % DRAFT (Dec 14 r16): "home" replaced by the dominant area (one meaning of home area).
-dominant area and make short detours from it, has no room to appear.
+% DRAFT v23 (Dec 20): dominant area given a pointer to its definition.
+dominant area (the area most of their labelled steps have; Appendix~\ref{app:dynamics}) and make short detours from
+it, has no room to appear.
 
 \paragraph{Failed attempts neither stall in one area nor wander.}
 To compare attempts of equal length we take the first four expansions of
@@ -78,7 +82,8 @@ labels every one of them stays in its root's area throughout, so the share of
 expansions off the root area is 0 for both groups. With constant labels the
 share is 5.2\% for attempts that end unsolved and 0 for those solved later, a
 difference of +5.2 points [0.0, +17.5]; over eight expansions (614 attempts,
-only 34 solved later) it is +7.4 points [0.0, +21.5]. \emph{[speculative]}
+% DRAFT v23 (Dec 20): upper end corrected to results/search_paths/README.md (first 8 expansions, constants: +0.074 [0.000, 0.227]).
+only 34 solved later) it is +7.4 points [0.0, +22.7]. \emph{[speculative]}
 The direction would fit failed attempts drifting slightly, but both intervals
 reach zero and the label covers few states.
 
@@ -101,9 +106,11 @@ attempts that end unsolved span two areas, against 6.2\% [0.0, 15.4] of those
 solved later; under StepFun 3.5\% [0.8, 7.3] against none. Under StepFun the share
 of expansions off the root area is 1.8 points [0.2, 3.9] higher for attempts
 that end unsolved, a small difference that Nemotron's labels do not show
-(+1.1 points [$-2.6$, $+4.5$]). No area measure separates the two groups (AUROC
-0.48--0.52 under either judge), and adding the
-area measures to the search model changes its AUROC by $-0.033$
+% DRAFT v23 (Dec 20): AUROC and the search model defined here, at first use (they were defined one paragraph later).
+(+1.1 points [$-2.6$, $+4.5$]). No area measure separates the two groups: each has an area under the receiver operating
+characteristic curve (AUROC; 0.5 is chance) for ending unsolved of 0.48--0.52 under either judge, and adding the
+area measures to the search model of the next paragraph (a logistic model on four search features) changes its
+AUROC by $-0.033$
 [$-0.119$, $+0.025$] with Nemotron's labels and by $+0.010$
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 [$-0.002$, $+0.025$] with StepFun's. The two judges give a window the same area
@@ -124,8 +131,8 @@ gap only suggests that search windows move less than human proofs do.
 
 \paragraph{What does separate failed attempts early.}
 Over the same four expansions, the share of sampled tactics that Lean rejected
-separates attempts that end unsolved from those solved later with an area
-under the ROC curve (AUROC; 0.5 is chance) of 0.68 [0.57, 0.79]
+separates attempts that end unsolved from those solved later with an AUROC
+of 0.68 [0.57, 0.79]
 (Figure~\ref{fig:search-paths}C). Depth reached (0.51 [0.41, 0.62]), the mean
 language-model log-probability of the tactics (0.47 [0.36, 0.58]) and the
 number of tactics tried (0.49 [0.37, 0.59]) do not. A logistic model on all
@@ -143,11 +150,13 @@ exactly the same states in the same order on 59.9\% [52.8, 66.5] of
 theorems, the classifier prior on 59.9\% [53.3, 66.5] and random scores at
 the same weight on 52.8\% [46.2, 59.4]. Among theorems the language model
 needs at least four expansions for, the shares are 35.1\%, 35.1\% and 25.2\%;
-where the sequences part, they part at the fifth or sixth expansion under the
+% DRAFT v23 (Dec 20): ordinals corrected; the medians 5, 6 and 4 count expansions from 0
+% (src/markov_lean/search_paths.py prior_divergence), so they are the sixth, seventh and fifth expansions.
+where the sequences part, they part at the sixth or seventh expansion under the
 area priors and the fifth under random scores (medians). The 12-expansion run
 and PutnamBench give the same picture (Table~\ref{tab:search-paths-divergence}).
 Together with the previous paragraphs this explains the null result of
-Section~\ref{sec:search}: the eight candidates at a node rarely lead to
+Appendix~\ref{sec:search}: the eight candidates at a node rarely lead to
 different areas, so an area score has little to choose between, and the
 prior changes the search less than random scores do.
 
@@ -157,9 +166,10 @@ does not stall in one area in any way these labels can see, because solved
 attempts stay in one area too. A tool that watches for a search stuck in one
 area would need longer,
 Mathlib-scale proofs, where human proofs do move between areas, and labels
-that hold up on the goals the prover produces. The judges' step labels would
-be the direct test: labelling the 833 four-expansion windows above costs about
-3{,}300 judge calls.
+% DRAFT v23 (Dec 20): stale sentence replaced; the judges have labelled the 833 windows (paragraph on judge labels above).
+that hold up on the goals the prover produces. The judge labels of the 833
+four-expansion windows above are a first such check on competition goals, and
+they too find almost no movement.
 
 \begin{figure}[t]
 \centering

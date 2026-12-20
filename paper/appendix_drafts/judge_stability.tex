@@ -14,7 +14,8 @@ Classification (MSC~2020) that a large language model (LLM) judge gives its goal
 consecutive labelled steps of one proof in two different areas. The structure of the switches (which areas
 proofs move into, where they go when they leave an area, and which areas form clusters) was described for one
 judge at a time. The judges hosted on NVIDIA's application programming interface (API) labelled only samples of
-the research projects, so an earlier comparison across judges also compared different proofs. Here every
+% DRAFT v23 (Dec 20): reference to an earlier draft's comparison replaced by what an unpaired comparison would mix.
+the research projects, so comparing each judge's own labels would also compare different proofs. Here every
 comparison is paired: two judges, the same proofs, the same steps.
 
 % DRAFT
@@ -140,9 +141,12 @@ the consensus steps lowers the share of switching proofs from 61.6\% [60.5, 62.7
 37.4] on the same 7{,}578 proofs.
 
 % DRAFT
-\paragraph{Data not available.} The NVIDIA-hosted judges labelled Mathlib only in a whole-proof pilot (124 common
-proofs with the consensus for Nemotron, 104 for StepFun, 92 for GLM), too few for potentials (no area pair with
-20 or more switches under both judges); labels of Mathlib in other reading contexts were not used. No
+% DRAFT v23 (Dec 20): stale "only a pilot" corrected; StepFun 982-proof labels (Table 9) are not in results/rebuild/judge_stability.
+\paragraph{Data not available.} The NVIDIA-hosted judges' Mathlib labels in this comparison come from a first
+whole-proof sample (124 common proofs with the consensus for Nemotron, 104 for StepFun, 92 for GLM), too few for
+potentials (no area pair with 20 or more switches under both judges). The StepFun judge's later whole-proof and
+goal-only labels of 982 Mathlib proofs (Table~\ref{tab:contexts}) are not part of this comparison, and labels of
+Mathlib in other reading contexts were not used. No
 NVIDIA-hosted judge labelled the polynomial Freiman--Ruzsa (PFR) project, GLM labelled 39 human-written proofs of 8 or more tactics, and the
 Riemann hypothesis project has labels from StepFun only (1{,}636 proofs with 2 or more labelled steps) and none
 from the Claude judges, so no pair can be formed there.

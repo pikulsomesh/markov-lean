@@ -45,6 +45,11 @@ judges label, and 130 of the 7{,}781 headline proofs.
     % DRAFT r17: the either-judge count (Sonnet labelled one step Haiku did not; results/data_flow/rebuilt.json,
     % sonnet_steps 125,470) listed beside the both-judges count, so the two numbers in the text have one source.
     \quad\quad\quad labelled steps & either judge; both, $\leq$48 steps a proof & 8{,}423 & 125{,}470; 125{,}469 & label variants \\
+    % DRAFT v23 (Dec 20): three populations of the main text added (results/rebuild/one_goal_wide/REPORT.md: 8,184
+    % proofs, 119,334 steps; results/rebuild/proof_view_wide/RHO.md: 2,000 random proofs outside the 2,114, 29,237
+    % steps, src/markov_lean/proof_view_wide_rho.py docstring).
+    \quad\quad\quad nested blocks once$^\ddagger$ & 8+ tactics, both Haiku runs & 8{,}184 & 119{,}334 & Table~\ref{tab:depends}, Sec.~\ref{sec:transitions} \\
+    \quad\quad\quad random sample$^\ddagger$ & random, outside the 2{,}114 & 2{,}000 & 29{,}237 & one step per request \\
     % DRAFT (Dec 14 r16): populations of the per-judge ratios, the constant labeller and the StepFun sample
     % (the confound run, results/goal-constants, results/robustness/judge_free_agree,
     % results/robustness/noise_lag REPORT.md files).
@@ -65,29 +70,38 @@ judges label, and 130 of the 7{,}781 headline proofs.
     % data/repro/claude_contexts; App. claude-one-goal).
     \quad\quad\quad Claude one-goal sample$^\ddagger$ & first 2{,}000, label-stratified order & 2{,}000 & & context test \\
     & \quad Haiku, one goal, + expert steps & 2{,}114 & 30{,}763 & Table~\ref{tab:three-ratios} \\
-    & \quad Haiku, neighbours, lemmas & 2{,}000 & 30{,}535 & Section~\ref{sec:switches} \\
-    & \quad Sonnet, one goal, 300 + expert & 445 & 5{,}456 & Section~\ref{sec:switches} \\
+    & \quad Haiku, neighbours, lemmas & 2{,}000 & 30{,}535 & Sec.~\ref{sec:switches} \\
+    % DRAFT v23 (Dec 20): the Sonnet sample now enters the appendix only (Table contexts); the 1,826 proofs of the
+    % one-step-per-request run added (results/reframe/haiku_proof_view/REPORT.md: 1,826 proofs, 27,869 steps).
+    & \quad Sonnet, one goal, 300 + expert & 445 & 5{,}456 & Table~\ref{tab:contexts} \\
+    & \quad Haiku, one step per request & 1{,}826 & 27{,}869 & Table~\ref{tab:depends} \\
     % DRAFT r19: coarse-areas row moved above the consensus subtree and its filter reworded: it is not a subset of
     % the consensus proofs (agreeing on a group keeps more steps, so 8,185 > 7,926; App. prevalence table).
     \quad\quad\quad coarse areas$^\dagger$ & 2+ steps agreed on one of 6 groups & 8{,}185 & & Table~\ref{tab:prevalence} \\
     \quad\quad\quad consensus & 1+ consensus steps & 7{,}926 & 91{,}195 & \\
-    \quad\quad\quad\quad Headline & 2+ consensus steps & 7{,}781 & 91{,}050 & all main results \\
+    % DRAFT v23 (Dec 20): 'all main results' was stale (Haiku's results use 8,423, Section 5 uses 7,779 and 7,578).
+    \quad\quad\quad\quad Headline & 2+ consensus steps & 7{,}781 & 91{,}050 & Secs.~\ref{sec:reliability}, \ref{sec:switches} \\
     & \quad moves; switches & & 83{,}269; 9{,}069 & \\
     \quad\quad\quad\quad\quad length bands & 12+, 16+, 24+, 32+ tactic steps & 4{,}112 to 510 & & Table~\ref{tab:prevalence} \\
     % DRAFT r17: confidence rows point where each is used: 0.7 in Table 5, 0.8 quoted in Section 4.2
     % (counts.csv head_bothconf0.7, head_bothconf0.8).
     \quad\quad\quad\quad\quad confident steps & 2+ steps, both confidences $\geq 0.7$ & 3{,}437 & & Table~\ref{tab:prevalence} \\
-    \quad\quad\quad\quad\quad confident steps & 2+ steps, both confidences $\geq 0.8$ & 1{,}873 & & Section~\ref{sec:switches} \\
+    % DRAFT v23 (Dec 20): the main text no longer quotes the 1,873; Table prevalence does.
+    \quad\quad\quad\quad\quad confident steps & 2+ steps, both confidences $\geq 0.8$ & 1{,}873 & & Table~\ref{tab:prevalence} \\
     \quad\quad\quad\quad\quad file metadata & file in commit metadata (4{,}447 files) & 7{,}651 & & lemma history \\
     \quad\quad\quad\quad\quad held-out folds & file hashed into folds 1--4 of 5 & 6{,}227 & 66{,}366 moves & next-area models \\
     \quad\quad\quad\quad\quad\quad retrieval$^\dagger$ & a step cites a lemma in the corpus & 4{,}889 & 15{,}322 & retrieval \\
-    \quad\quad\quad\quad\quad nested blocks once$^\dagger$ & still 8+ tactics & 7{,}578 & 80{,}708 moves & project comparison \\
+    % DRAFT v23 (Dec 20): the 7,779 consensus proofs with nested parents dropped (results/rebuild/transfer/REPORT.md:
+    % 81,652 moves; results/robustness/projects_compare/REPORT.md section 2) added above the 7,578.
+    \quad\quad\quad\quad\quad nested blocks once$^\ddagger$ & still 2+ consensus steps & 7{,}779 & 81{,}652 moves & Sec.~\ref{sec:transitions}, transfer \\
+    \quad\quad\quad\quad\quad\quad 8+ tactics$^\dagger$ & still 8+ tactics & 7{,}578 & 80{,}708 moves & Secs.~\ref{sec:transitions}, \ref{sec:projects} \\
     \quad\quad\quad\quad\quad with cited lemmas & 2+ steps with both labels & 5{,}664 & & judge-free check \\
     % DRAFT (Dec 14 r16): constant-labeller and triangulated populations added.
     \quad\quad\quad\quad\quad with constant labels$^\ddagger$ & 2+ steps with both labels & 7{,}312 & & judge-free agreement \\
     \quad\quad\quad\quad\quad\quad triangulated$^\ddagger$ & 2+ steps where the two agree & 5{,}567 & & Table~\ref{tab:three-ratios} \\
     \quad\quad\quad\quad\quad third judge$^\dagger$ & random subsample & 125 & 312 switches & judge replication \\
-    \quad\quad\quad cited lemmas & 2+ cited-lemma steps (plain) & 6{,}662 & 29.9\% labelled & Section~\ref{sec:premises} \\
+    % DRAFT v23 (Dec 20): the main text no longer uses the 6,662; Table switches (premise rows) does.
+    \quad\quad\quad cited lemmas & 2+ cited-lemma steps (plain) & 6{,}662 & 29.9\% labelled & Table~\ref{tab:switches} \\
     % DRAFT r20: not a random sample: the first 300 of the context controls' label-stratified order (the StepFun
     % sample's first 300; App. names-hidden-vs-batched).
     \quad\quad\quad shuffled order$^\dagger$ & first 300, label-stratified; shuffled & 300 & & judge-order control \\
@@ -105,9 +119,10 @@ judges label, and 130 of the 7{,}781 headline proofs.
   \end{tabular}
 \end{table*}
 
+% DRAFT v23 (Dec 20): 'beside the pilot result' replaced by the table that gives both coverages.
 Two pairs of counts differ by design. The 16{,}298 and 6{,}662 proofs carry two or more cited-lemma labels over
-the whole benchmark and over the pilot; the 32.6\% coverage beside the pilot result is over the whole benchmark,
-and the pilot's own coverage is 29.9\%. The 10{,}199 and 10{,}198 proofs use the strict variant; one of the
+the whole benchmark and over the pilot; the 32.6\% coverage is over all benchmark steps, and the pilot's own
+coverage is 29.9\% (Table~\ref{tab:switches}). The 10{,}199 and 10{,}198 proofs use the strict variant; one of the
 10{,}199 is filed in Batteries, outside the commit metadata the import-depth analysis reads. In the shuffled-order
 % DRAFT r20: how the 300 proofs were drawn.
 control, 300 pilot proofs, the first 300 of the order in which the context controls draw proofs (stratified by Haiku's

@@ -12,8 +12,9 @@
 goals, and it writes every step's label in one answer. This run separates the two. Each request shows the whole
 proof, with the theorem's name hidden and every goal and tactic as in the whole-proof request, marks one target step,
 and asks for that step's area alone; the judge also writes back the number of the step it labelled. The judge is the
+% DRAFT v23 (Dec 20): pointer moved to the appendix that describes the statement-hidden run.
 StepFun model (Step 5 Preview) on the free NVIDIA endpoint, on the 1{,}000 statement-hidden proofs of
-Appendix~\ref{app:claude-one-goal}, each step asked twice: once at temperature 0 and once sampled, which gives the
+Appendix~\ref{app:names-hidden-vs-batched}, each step asked twice: once at temperature 0 and once sampled, which gives the
 agreement expected from sampling alone. We compare the temperature-0 labels with the same judge's whole-proof and
 one-goal labels on the steps all three labelled, with 95\% percentile bootstrap intervals over proofs.
 
@@ -23,8 +24,12 @@ one-goal labels on the steps all three labelled, with 95\% percentile bootstrap 
 % rest, so these numbers are final for this paper.
 \paragraph{Results on the answered requests (partial run).} The run stopped when the free endpoint stopped
 answering, after 23{,}666 of about 32{,}450 requests. The answered requests cover 11{,}111 steps of 698 of the 1{,}000
-proofs in all three labellings; the results below are on those steps only and describe those 698 proofs. The judge wrote back the asked step in every answer, so these labels cannot be shifted by one step.
-Table~\ref{tab:proof-view-step} gives the results. Labels written one per request with the whole proof in view lie
+% DRAFT v23 (Dec 20): the pairwise ratios and agreements use the steps each pair shares, not only the 11,111
+% (results/reframe/proof_view_step/pairs.csv: 11,112 steps of 698 proofs, 11,574 of 711 and 11,567 of 710).
+proofs in all three labellings, and Table~\ref{tab:proof-view-step} is on those steps. The paired ratios and
+agreements below use the steps each pair shares: 11{,}112 steps of 698 proofs against the whole-proof labels, and
+11{,}574 and 11{,}567 steps of 711 and 710 proofs against the one-goal labels and between the two answers. The
+judge wrote back the asked step in every answer, so these labels cannot be shifted by one step. Labels written one per request with the whole proof in view lie
 between the judge's whole-proof and one-goal labels: their ratio to the whole-proof labels' $\rho_{\mathrm{wp}}$ is
 1.142 [1.070, 1.229] and to the one-goal labels' 0.940 [0.884, 1.000], the pattern Haiku shows
 (Appendix~\ref{app:haiku-proof-view}). They switch area in about twice as many proofs as the whole-proof labels

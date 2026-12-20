@@ -22,7 +22,8 @@ main text. A proof's \emph{labelled sequence} is its labelled steps in order. A 
 of consecutive labelled steps, and we credit it to the tactic of the first step, which turns the first
 goal into the second. A \emph{switch} is a move whose two areas differ. For any set of moves, the
 \emph{ratio} is the number of switches divided by the number expected if each proof's areas were put
-in random order (Equation~\eqref{eq:shuffle}); a ratio below 1 means the proof stays in an area longer
+% DRAFT v23 (Dec 20): pointer moved to the main text's shuffle expectation, in the paper's "Equation N" style.
+in random order (Equation~\ref{eq:shuffle-main}); a ratio below 1 means the proof stays in an area longer
 than its own mix of areas would suggest. Here the ratio pools moves across proofs, so long proofs
 weigh more than in the per-proof average of the main text; on the Mathlib sample the pooled ratio is
 0.66 [0.65, 0.67] against the main text's raw 0.71.
@@ -48,8 +49,10 @@ every label source, so that comparisons between judges are paired). We report ef
 intervals and do not test hypotheses.
 
 % DRAFT (Dec 13, data-flow check): the 7,781 are the proofs with 2+ consensus steps, not the 8+ tactic filter.
-The corpora are the Mathlib sample (all 8{,}423 proofs of 8 or more tactics, of which the 7{,}781 with two or more steps both judges label alike enter the main text) and the six research projects of
-Section~\ref{sec:projects}. No competition benchmark in the paper has step-level labels, so the
+% DRAFT v23 (Dec 20): the consensus proof set used here named (move_triggers difficulty.csv terciles sum to 7,779;
+% 81,652 moves, as transition_structure).
+The corpora are the Mathlib sample (all 8{,}423 proofs of 8 or more tactics; the consensus results use the 7{,}779
+consensus proofs of Section~\ref{sec:transitions} and Table~\ref{tab:proofsets}, 81{,}652 moves) and the six research projects of Section~\ref{sec:projects}. No competition benchmark in the paper has step-level labels, so the
 comparison across corpora is between the library and research projects only.
 
 \subsection{Which tactics go with a move}
@@ -93,8 +96,11 @@ shuffle: when these tactics change area, the proof tends to stay in the new one.
 
 \paragraph{Cross-area lemmas.}
 % DRAFT: denominator of the 36% contrasted with the 16-17% of the lemma-kinds appendix.
-Using the premise areas of Appendix~\ref{app:formal-premise}, we split Mathlib moves by what the
-tactic cites. Moves whose tactic cites a non-plumbing lemma from another area switch more often than
+% DRAFT v23 (Dec 20): premise, placed and plumbing defined at first use in this appendix.
+Using the premise areas of Appendix~\ref{app:formal-premise} (the areas of the lemmas a tactic cites, its
+premises; a lemma is \emph{placed} when its area is known), we split Mathlib moves by what the tactic cites. A
+\emph{plumbing} lemma is a coercion, order or arithmetic lemma that any area uses (Appendix~\ref{app:lemma-kinds}
+gives the list); the other cited lemmas are non-plumbing. Moves whose tactic cites a non-plumbing lemma from another area switch more often than
 moves that cite only lemmas of the current area (15.1\% [14.1, 16.0] against 11.2\% [10.6, 11.9]),
 and 36\% of those switches cite a lemma of the destination area; this counts only switches that cite a
 non-plumbing lemma from another area, a narrower set than the switches citing any non-plumbing lemma of
@@ -263,7 +269,9 @@ treatment of their disagreements can reveal it. The shuffled-order control of
 Appendix~\ref{app:context-free} and the expert labels address that case.
 
 % DRAFT: counts are steps, not pairs; what the expert saw stated.
-A small piece of evidence on real ambiguity comes from the expert labels. The expert answered
+% DRAFT v23 (Dec 20): the pass named (move_triggers inputs: results/calibration/expert/items.csv, 303 steps).
+A small piece of evidence on real ambiguity comes from the expert labels. In the first expert pass
+(Appendix~\ref{app:expert}) the expert answered
 ``unsure'' on 34\% [25, 44] of the steps in pairs where the judges saw a switch (32 of 95 steps) and on 7\% [4, 12] of
 the steps in pairs where they saw none (15 of 208). The sample is small and the expert saw each goal with the
 theorem's statement but no neighbouring step, so we read this only as a hint that switch points are harder for a person too
@@ -296,7 +304,8 @@ both sides of Equation~\eqref{eq:within-proof}. Counting them as noise in either
 leaves the headline where it is. If no pair with the same target may switch, the ratio is 0.894
 [0.872, 0.916] against \resExpRhoAllJudge{} [\resExpRhoAllJudgeLo, \resExpRhoAllJudgeHi]; dropping those pairs gives the same 0.894. With the same
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result.
-state as the definition, both treatments give 0.896. Each judge alone moves by less than 0.01
+% DRAFT v23 (Dec 20): same-state values per treatment (results/robustness/unchanged_goals: zero 0.897, drop 0.896).
+state as the definition, the two treatments give 0.897 and 0.896. Each judge alone moves by less than 0.01
 (Haiku 0.846 to 0.853, Sonnet 0.865 to 0.870).
 
 A stronger reading takes the switch rate between equal targets as a noise rate $c$ that every pair
@@ -311,8 +320,9 @@ absolute switch rates are less certain than the ratio: if $c$ applies to every p
 consensus's 12.9\% adjacent switch rate in the matched pairs (10.9\% over all adjacent moves) would be noise.
 
 Restricted to pairs with the same target, adjacent steps still share an area more often than far
-steps with the same target (0.91 [0.82, 1.01] for the consensus, 0.82 [0.78, 0.86] for Haiku, 0.84
-[0.79, 0.90] for Sonnet). Because the target is the same in both cases, this part of the effect comes
+% DRAFT v23 (Dec 20): the consensus interval's reach past 1 stated.
+steps with the same target (0.91 [0.82, 1.01] for the consensus, whose interval includes 1, 0.82 [0.78, 0.86] for
+Haiku, 0.84 [0.79, 0.90] for Sonnet). Because the target is the same in both cases, this part of the effect comes
 % DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
 from the hypotheses or from the judges' context rather than from the target; the classifier-adjusted ratio of
 the main text addresses the context.
@@ -324,10 +334,16 @@ Tactic families are a coarse grouping by the tactic's first word; a \texttt{have
 with \texttt{exact} counts as a claim. The move is credited to the tactic that produces the next goal,
 but the judges label goals, not tactics, so the analysis says which tactics are followed by a change
 of label, not that a tactic causes it. The difficulty proxies are weak, and no competition benchmark
-in the paper has step labels; the search trajectories of Section~\ref{sec:search} are the natural place
+% DRAFT v23 (Dec 20): "Section T" made "Appendix T".
+in the paper has step labels; the search trajectories of Appendix~\ref{sec:search} are the natural place
 to add one.
 
 % DRAFT: process note and command-line flags replaced by the test they describe.
+% DRAFT v23 (Dec 20): stale "would test" updated; goal-only labels now exist but this comparison was not rerun
+% (no boundary analysis outside results/robustness/move_triggers).
 Labels that show a judge a single goal without the rest of the proof would test whether boundary
 disagreements come from context: if they do, such a judge should agree with the Claude pair as often at
-boundaries as in interiors. A goal-only expert relabel would give the same comparison for a person.
+boundaries as in interiors. Such labels now exist, Haiku's goal-only labels of every Mathlib proof
+(Appendix~\ref{app:one-goal-wide}) and, for a person, the blind expert pass and the second rater
+(Appendices~\ref{app:expert-blind} and~\ref{app:second-rater}), but the comparison of
+Appendix~\ref{app:triggers-disagree} has not been recomputed with them.

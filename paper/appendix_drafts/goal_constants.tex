@@ -15,7 +15,10 @@ no code. The table and the ten rows we decided by hand (for example, whether int
 functions or to measure theory) are listed in the code release.
 
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result.
-This labeller covers 93\% of the 128{,}559 pilot steps. It agrees with the judge consensus on 64.4\% of steps
+% DRAFT v23 (Dec 20): 'pilot' defined at first use in this appendix (results/robustness/judge_free_agree/REPORT.md:
+% 128,559 steps, 8,423 proofs).
+This labeller covers 93\% of the 128{,}559 steps of the pilot proofs, the 8{,}423 Mathlib proofs both Claude judges
+labelled. It agrees with the judge consensus on 64.4\% of steps
 [63.4, 65.4] (Cohen's $\kappa = 0.62$), against 72.7\% between the two judges themselves, and with the expert labels
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result.
 on 73\% [66, 80] of the steps the expert was sure about, against 81\% [76, 87] for the judges.
@@ -39,14 +42,19 @@ the main text, so part of the persistence the judges
 report is not explained by which definitions the goals mention. This definition labeller differs from the
 identifier-file labeller of Appendix~\ref{app:spec-resampling}, which places every identifier, theorems included,
 % DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
-in its declaring file and gives a classifier-adjusted ratio of 0.933. The two labellers disagree on a third of steps,
+% DRAFT v23 (Dec 20): 0.933 is the judges' ratio over that labeller's on the same pairs, not a classifier-adjusted ratio
+% (sections/review_checks.tex; results/robustness/reviewer/REPORT.md, section 3).
+in its declaring file; the judges' ratio divided by that labeller's on the same pairs is 0.933 [0.872, 0.997]. The two labellers disagree on a third of steps,
 mostly where real analysis is written through topology, measure theory or normed spaces, so the constant labels are
 a rough check, not a replacement.
 
 On the research projects the constant labels give shuffle ratios of 0.65 (Carleson), 0.65 (prime number theorem),
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
-0.73 (sphere packing), 0.73 (Navier--Stokes), 0.76 (Euler equations) and 0.67 (Riemann hypothesis), close to the StepFun
-judge on the same proofs. The length-adjusted difference between AI-written and human-written projects is $-0.004$
+% DRAFT v23 (Dec 20): 'close to the StepFun judge' held for five projects, not the Riemann hypothesis
+% (results/goal-constants/REPORT.md, case studies: constants on StepFun's proofs 0.719 against StepFun 0.847).
+0.73 (sphere packing), 0.73 (Navier--Stokes), 0.76 (Euler equations) and 0.67 (Riemann hypothesis). On the proofs the
+StepFun judge labelled they are within 0.05 of its shuffle ratio in five projects; in the Riemann hypothesis project
+they give 0.72 against its 0.85. The length-adjusted difference between AI-written and human-written projects is $-0.004$
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 [$-0.038$, $+0.030$], against $+0.016$ [$-0.033$, $+0.066$] for the StepFun judge. On these projects the constant labels
 agree with the judges on only 19\% to 45\% of steps, because the projects' own definitions (a Navier--Stokes

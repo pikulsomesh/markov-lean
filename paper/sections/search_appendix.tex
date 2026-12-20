@@ -4,7 +4,8 @@
 % src/markov_lean/search/best_first.py, area_prior.py and classifier_prior.py.
 
 \paragraph{Search.}
-We use best-first search over goal states in the style of GPT-f and HTPS
+% DRAFT v23 (Dec 20): HTPS spelled out at first use.
+We use best-first search over goal states in the style of GPT-f and HyperTree Proof Search (HTPS)
 \citep{polu2020generative,lample2022hypertree}. Expanding a node asks the
 prover, DeepSeek-Prover-V1.5-RL \citep{xin2025deepseekproverv15}, for 8
 tactic samples (temperature 1.0, top-$p$ 0.95), runs each in Lean, and pushes
@@ -30,10 +31,11 @@ candidate leading to state $s'$ scores $a(s')^{\top} g(s)$, and one that
 closes the goal scores 1. The scores are normalized to a distribution
 $p_{\mathrm{area}}$ and mixed with the language model,
 $\pi = (1-\lambda)\,p_{\mathrm{LM}} + \lambda\,p_{\mathrm{area}}$, with
+% DRAFT v23 (Dec 20): the MSM section is cited as an appendix (it read "Section S.1").
 $\lambda = 0.3$, not tuned (Algorithm~\ref{alg:search} in
 Appendix~\ref{app:search}). We compare two sources of $a(s)$. The MSM prior
 soft-assigns $s$ to its nearest microstates, pushes the weights through
-the PCCA+ memberships of Section~\ref{sec:msm} and uses the coarse-grained
+the PCCA+ memberships of Appendix~\ref{sec:msm} and uses the coarse-grained
 matrix of Eq.~\ref{eq:coarse}. That model puts most steps in
 one macrostate, so its $a(s)$ differs little between candidates. The
 classifier prior reads $a(s)$ from a linear classifier trained on the judges'
@@ -55,8 +57,9 @@ scores at the same weight change it by \resSearchRandomGainMiniF{}
 \resSearchClassifierMiniF\% of the \resSearchClassifierSharedMiniF{} problems
 it shares with the language model, a change of
 \resSearchClassifierGainMiniF{} [\resSearchClassifierGainLoMiniF,
-\resSearchClassifierGainHiMiniF] (exact McNemar
-$p = \resSearchClassifierGainPMiniF$), and \resSearchClassifierVsRandomMiniF{}
+% DRAFT v23 (Dec 20): McNemar p-value dropped (effect sizes and intervals only; the discordant counts and the exact
+% bounds below carry the same information).
+\resSearchClassifierGainHiMiniF], and \resSearchClassifierVsRandomMiniF{}
 against random scores. The language model and the three reweighted
 conditions disagree on at most 2 of the 244 problems: the MSM prior solves 2
 problems the language model misses and loses none, the classifier prior and
@@ -99,9 +102,10 @@ problems that elaborate, and 1.4\% for the classifier prior on the \resHSRoomGoa
 The prover above is small and miniF2F holds competition exercises, so we
 repeated the paired comparison with Claude Haiku 5.5 proposing tactics on
 lemmas of the research formalizations of Section~\ref{sec:projects}. From each
-of six projects (PNT+, Carleson, sphere packing, RH, Navier--Stokes and
+% DRAFT v23 (Dec 20): RH spelled out; "the judges" narrowed to the Claude judges, since StepFun labelled RH.
+of six projects (PNT+, Carleson, sphere packing, the Riemann hypothesis project RH, Navier--Stokes and
 Euler) we took up to 200 lemmas, in a fixed random order, whose recorded proof
-has 2 to 8 tactic steps; in the five projects the judges labelled, the
+has 2 to 8 tactic steps; in the five projects the Claude judges labelled, the
 recorded proof must also change area at least once (any proof qualifies in
 RH).
 % DRAFT (Dec 14 r14): the project set stated against Section 4.5 (RH in, PFR out).
@@ -118,8 +122,8 @@ elaborate (\resHSStatementErrors{} do not and are left out), Haiku's ranking
 solves \resHSLm{} (\resHSLmRate\%) and the classifier prior \resHSCls{}
 (\resHSClsRate\%), a paired change of \resHSGain{} points [\resHSGainLo,
 \resHSGainHi] over lemmas (Table~\ref{tab:haiku-search}). One lemma is solved
-only with Haiku's ranking and none only with the prior (exact McNemar
-$p = \resHSP$).
+% DRAFT v23 (Dec 20): McNemar p-value dropped (effect sizes and intervals only).
+only with Haiku's ranking and none only with the prior.
 % DRAFT r17: exact bound beside the normal-approximation interval, which rests on one discordant lemma
 % (Clopper-Pearson upper bound for 1 of 1,032; scipy.stats.beta).
 % DRAFT r21: the exact bound moved to the sentence on the 402 lemmas where the prior can act, below
@@ -137,7 +141,9 @@ does not change which lemmas search proves at this budget.
 % DRAFT v15 (Dec 19): full-weight priors (results/ingest/haiku-search/reports/pooled/report.json, arms area_l1.0 and
 % classifier_l1.0, run 49685030371, approved by the author).
 A stronger prior does not help either. With the prior at full weight ($\lambda = 1$, so the area scores alone rank
-the candidates), the classifier prior and the judges' area prior each solve 152 of the \resHSGoals{} lemmas
+% DRAFT v23 (Dec 20): the second full-weight arm is the MSM prior (arm area_l1.0, built from results/pilot3/msm in
+% src/markov_lean/search/haiku_search.py ARMS), not a judges' prior.
+the candidates), the classifier prior and the MSM prior each solve 152 of the \resHSGoals{} lemmas
 (14.7\%), 4 fewer than Haiku's ranking (paired change $-0.4$ points [$-0.8$, $-0.0$]); no lemma is solved only
 with a prior. The runs cost
 \$\resHSUsd{} in API fees.

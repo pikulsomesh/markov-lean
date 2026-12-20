@@ -18,15 +18,19 @@ grew over a decade, and its lemmas are cited by later proofs. This appendix
 asks two questions of the existing labels. First, are lemmas whose own proofs
 cross areas cited more often by other proofs, and are the lemmas cited at a
 switch the popular ones? Second, does area switching depend on when a file was
-written or on how deep it sits in the library? Both use the labels of
-Section~\ref{sec:switches} and public metadata of the library; no judge was
+written or on how deep it sits in the library? Both use the consensus labels of
+% DRAFT v23 (Dec 20): pointer was to Section 4 (old numbering); the labels are defined in Section 2.
+Section~\ref{sec:method} and public metadata of the library; no judge was
 run again.
 
 % DRAFT: the two lemma counts (61,542 traced, 61,540 uniquely filed) told apart.
 \paragraph{Terms and data.}
 An \emph{area} is the two-digit Mathematics Subject Classification (MSC 2020)
 code, and a step's area is the \emph{consensus label}, the area that both
-Claude judges (Haiku~5.5 and Sonnet~5.5) give the step. A \emph{move} is a pair
+Claude judges (Haiku~5.5 and Sonnet~5.5) give the step.
+% DRAFT v23 (Dec 20): the pilot set defined at its first use in this appendix (as in App. data-flow).
+The \emph{pilot} set is the 8{,}423 Mathlib proofs of 8 or more tactics that both judges labelled
+(Appendix~\ref{app:data-flow}). A \emph{move} is a pair
 of consecutive consensus-labelled steps of one proof and a \emph{switch} is a
 move between two areas. A switch away from area $a$ is a \emph{detour} if the
 proof later returns to $a$ (Appendix~\ref{app:dynamics}). A \emph{lemma} here is
@@ -39,7 +43,8 @@ keep the 81{,}322 citations whose target resolves to exactly one traced lemma,
 and drop a lemma's citations of itself. The \emph{reuse} of a lemma is the
 number of other traced proofs that cite it; 43\% of lemmas are cited at least
 once and the mean reuse is 1.1. A lemma's own area is the area of the Mathlib
-folder of its file, as in Section~\ref{sec:premises}, and \emph{plumbing} is
+% DRAFT v23 (Dec 20): pointer was to Section 7, which no longer defines folder areas; App. formal-premise does.
+folder of its file, as for the cited-lemma labels of Appendix~\ref{app:formal-premise}, and \emph{plumbing} is
 the broad list of Appendix~\ref{app:lemma-kinds} together with lemmas filed in
 glue folders. Library metadata come from Mathlib at commit
 \texttt{29dcec07} (1 July 2024), the commit LeanDojo traced; all 3{,}565
@@ -74,7 +79,8 @@ Crossing lemmas are not reused more (Figure~\ref{fig:lh-reuse}A). The
 within-file reuse ratio is 0.95 [0.82, 1.13] for any switch, 0.87 [0.74, 1.03]
 for proofs with a detour and 0.97 [0.79, 1.24] for proofs that end in a
 different area from the one they start in. Without labels, with the areas of
-the lemmas a step cites in place of the judges (Section~\ref{sec:premises}),
+% DRAFT v23 (Dec 20): pointer was to Section 7; the cited-lemma labels are defined in App. formal-premise.
+the lemmas a step cites in place of the judges (Appendix~\ref{app:formal-premise}),
 % DRAFT (Dec 13, data-flow check): names the pool and the cited-lemma variant behind 10,199.
 the ratio is 0.96 [0.80, 1.14] over 10{,}199 proofs (all LeanDojo splits, counting only lemmas resolved by their exact or own-namespace name). The one raw difference,
 that crossing lemmas are cited at all slightly more often (ratio 1.09 [1.04,
@@ -111,7 +117,8 @@ popular at a switch than elsewhere.
   reuse (other traced proofs citing the lemma) between crossing lemmas and
   one-area lemmas, standardized over file~$\times$ proof length; red rows
 % DRAFT (Dec 13, data-flow check): both judges labelled all 8,423; the 7,781 have 2+ consensus steps.
-  use consensus (the area both Claude judges give a step) (the 7{,}781 Mathlib proofs with two or more steps both judges label alike; detour and
+% DRAFT v23 (Dec 20): nested parentheses removed.
+  use the consensus, the area both Claude judges give a step, on the 7{,}781 Mathlib proofs with two or more steps both judges label alike (detour and
   ends-elsewhere rows compare with proofs that never switch), the blue row
   uses the areas of cited lemmas (10{,}199 proofs of all LeanDojo splits). Log scale; dashed line at 1.
   (B) Share of citations made at a switch, by the number of other proofs
@@ -123,8 +130,9 @@ popular at a switch than elsewhere.
 
 \paragraph{Bridge lemmas.}
 Table~\ref{tab:lh-bridges} lists the non-plumbing lemmas cited from the most
-areas. They are elementary facts about products, divisibility, neighbourhood
-filters and linear maps: \texttt{List.prod\_cons} is cited by 97 proofs in 15
+% DRAFT v23 (Dec 20): the list matched to the table's rows (no divisibility lemma is in it; bridges.csv).
+areas. They are elementary facts about products, finite sets, inverses, neighbourhood
+filters, linear maps and real powers: \texttt{List.prod\_cons} is cited by 97 proofs in 15
 areas, \texttt{Finset.prod\_mul\_distrib} from 11 areas and \texttt{map\_inv$_0$}
 from 10. Only one of them, \texttt{nhdsWithin\_le\_nhds}, is cited often at
 switches in the pilot (10 of 45 pilot citations). The lemmas that the whole
@@ -132,7 +140,9 @@ library shares are general tools, not results from one field that others
 import (speculative).
 
 \begin{table}[t]
-  \caption{Non-plumbing lemmas cited from the most Mathematics Subject Classification (MSC) areas. Reuse counts
+  % DRAFT v23 (Dec 20): the selection rule stated (bridges.csv: eight rows, ties at 7 areas broken by reuse).
+  \caption{The eight non-plumbing lemmas cited from the most Mathematics Subject Classification (MSC) areas (ties
+  broken by reuse; \texttt{bridges.csv} lists more). Reuse counts
   other traced proofs citing the lemma; ``other areas'' counts those filed in
   an area different from the lemma's own; the last column counts citations in
   the labelled pilot set, the Mathlib proofs both Claude judges labelled, with those at a switch in parentheses.}
@@ -176,7 +186,8 @@ We group the pilot proofs by three properties of their file: copyright year
 of dependents, the last two in terciles over the library's files. For each
 group we report the \emph{adjacent switch rate} (the share of moves that are
 switches), the share of switches that are detours, and the within-proof
-matched ratio $\rho_{\mathrm{wp}}$ of Section~\ref{sec:switches} with cells on
+% DRAFT v23 (Dec 20): pointer was to Section 4 (old numbering); rho_wp is defined in Section 2.3.
+matched ratio $\rho_{\mathrm{wp}}$ of Section~\ref{sec:coherence-def} with cells on
 all three goal-similarity measures. Over all proofs $\rho_{\mathrm{wp}}$ is
 0.897 [0.874, 0.919].
 
