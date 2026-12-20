@@ -1,0 +1,57 @@
+# Within-proof matched ratio with sentence-embedding similarity cells (all-MiniLM-L6-v2) in place of TF-IDF,
+# side by side with the TF-IDF cells, on the labels in data/repro (python -m markov_lean.embedding_cells).
+# Free: no API call; the encoder is downloaded once from the Hugging Face hub and runs on the CPU.
+#
+# Runs on a push to a branch named embedding-cells/<anything>, or by hand. Results are pushed to the branch
+# embedding-cells-results (results/rebuild/embedding_cells).
+name: Matched ratio with sentence-embedding cells
+
+on:
+  push:
+    branches: ["embedding-cells/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: embedding-cells
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  OUT: results/rebuild/embedding_cells
+  RESULTS_BRANCH: embedding-cells-results
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev]" "sentence-transformers>=3"
+      - name: Matched ratio, TF-IDF and embedding cells
+        run: python -m markov_lean.embedding_cells --out "$OUT"
+      - name: Save results
+        if: always()
+        run: |
+          [ -f "$OUT/REPORT.md" ] || { echo "no report"; exit 0; }
+          cat "$OUT/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          tmp=$(mktemp -d) && cp -r "$OUT" "$tmp/"
+          git checkout --orphan results-save && git rm -rfq . && git clean -fdxq
+          mkdir -p "$(dirname "$OUT")" && cp -r "$tmp/$(basename "$OUT")" "$OUT"
+          git add -f "$OUT" && git commit -qm "Embedding cells: results (run ${{ github.run_id }})"
+          git push -f origin HEAD:"$RESULTS_BRANCH"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: embedding-cells
+          path: ${{ env.OUT }}
