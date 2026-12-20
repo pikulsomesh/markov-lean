@@ -1,3 +1,4 @@
+% DRAFT v22 (Dec 20): r37 panel fixes (one-step result on both samples, direction as a property of one-answer labelling, second rater interval, limitations, number and pointer fixes); wording the author's to rewrite.
 % DRAFT rebuild v1 (Dec 16): Section 3 promotes Appendix F.14 (two-judge latent-class model,
 % results/robustness/two_judge) and the expert and repeat-call checks of v13. Figure 3 (results/rebuild/
 % fig_reliability_context, made by src/markov_lean/fig_reliability_context.py) is read on the common set of 7,781
@@ -63,7 +64,7 @@ and 89.7\%, against \resGoldMajority\% for always naming the most common area.
 Statements are not steps, so one author, acting as the expert, labelled steps with no judge label shown, in two
 passes (Figure~\ref{fig:reliability}C). Corrected with these labels, the adjacent switch rate is 0.046, exact interval
 [0.011, 0.122], in the first pass (goal, tactic and statement shown) and 0.051 [0.011, 0.131] in the blind pass (goal
-alone), against the judges' 0.109; both intervals include the judges' rate. In the blind pass the expert agrees with
+alone), against the judges' 0.109; both of the expert's intervals include the judges' rate. In the blind pass the expert agrees with
 the consensus on 80\% [71.1, 86.7] of steps where the judges stay and on 37\% [28.2, 46.8] at a judge switch, and
 gives the two ends of a judge switch different areas at 7 of 50 switches; it marks 64 of its 200 blind labels unsure.
 % DRAFT v20 (Dec 20): second rater on the same 200 blind goals (results/reframe/second_raters/REPORT.md, rater R1,
@@ -72,12 +73,11 @@ gives the two ends of a judge switch different areas at 7 of 50 switches; it mar
 A second rater who is not an author labelled the same 200 goals from the same written rules, with no judge label shown.
 The two people give the same area on 93.5\% [89.2, 96.2] of them (Cohen's $\kappa = 0.93$), 86.7\% of the 98 that
 either marked unsure, and each agrees with the judges on about 60\% (0.600 and 0.585). The second rater splits the
-ends of 4 of the 50 judge switches, a corrected switch rate of 0.027 [0.004, 0.099]. Two people agreeing with each
+ends of 4 of the 50 judge switches, a corrected switch rate of 0.027 [0.004, 0.099], an interval that excludes the judges' rate. Two people agreeing with each
 other more than with the judges is agreement, not accuracy; whether a single switch is right remains the least certain
 part of the measurement (Appendices~\ref{app:gold-by-source}, \ref{app:expert}, \ref{app:expert-blind}
 and~\ref{app:second-rater}).
 
 % DRAFT
-\paragraph{Repeat calls and goal text.} Haiku repeats its \cStmt{} labels on 95.5\% of steps and two whole-proof
-runs agree on 85.1\%; a classifier that sees only the goal matches the consensus on 74.3\% of steps with Mathlib
-files held out (Appendix~\ref{app:context-free}).
+\paragraph{Repeat calls.} Haiku repeats its \cStmt{} labels on 95.5\% of steps, and two whole-proof runs agree on
+85.1\% (Appendix~\ref{app:context-free}).

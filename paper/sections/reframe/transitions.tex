@@ -1,3 +1,4 @@
+% DRAFT v22 (Dec 20): r37 panel fixes (one-step result on both samples, direction as a property of one-answer labelling, second rater interval, limitations, number and pointer fixes); wording the author's to rewrite.
 % DRAFT rebuild v1 (Dec 16): new Section 4, promoted from Appendix K (app:transition-structure). Numbers:
 % results/robustness/transition_structure/REPORT.md and summary.json (Mathlib consensus, 7,578 proofs, 80,708 moves);
 % Figure 2 data, results/rebuild/fig_transitions/fig_transitions.json; across judges, results/rebuild/judge_stability/
@@ -21,8 +22,8 @@
   % (reproduction_check in results/rebuild/fig_transitions/fig_transitions.json).
   % DRAFT rebuild v2: zero cells, potential's zero, grouping, named areas and betweenness paths stated.
   \caption{Under the consensus whole-proof labels, Mathlib's area switches have a preferred direction, a short memory of
-  order, and a few analysis areas at their centre; Table~\ref{tab:depends} gives which of this moves with the judge or
-  the context. Mathlib, consensus labels, 7{,}578 proofs of 8 or more tactics, 22 core
+  order, and a few analysis areas at their centre; of these, only where switches arrive holds when the judge answers
+  one step per request or reads one goal (Table~\ref{tab:depends}). Mathlib, consensus labels, 7{,}578 proofs of 8 or more tactics, 22 core
   areas (each at least 0.5\% of labelled steps). (A) Where switches go: each row gives the share of that area's
   switches that go to each column (log scale, cells of 30\% or more printed; grey: none observed; staying in the area
   is left out), and the column on the right counts them. Rows and columns are ordered by group and then by
@@ -33,7 +34,7 @@
   names. (C) Total-variation distance between the area $k$ labelled steps ahead and the overall mix of areas,
   averaged over steps (0: the current area says nothing about step $k$ ahead): observed with 95\% band, predicted by
   a first-order chain fitted to the same moves, and with each proof's steps shuffled. (D) Share of switch endpoints
-  (each switch counted at both ends) at each area against its betweenness (Section~\ref{sec:transitions}). Intervals: 1{,}000 bootstrap resamples of proofs.}
+  (each switch counted at both ends) at each area against its betweenness, the share of most-probable switch paths between two other areas that pass through it. Intervals: 1{,}000 bootstrap resamples of proofs.}
   \label{fig:transitions}
 \end{figure*}
 
@@ -42,7 +43,7 @@
 % the caption.
 % DRAFT v16: heading about the transitions (v15 outside feedback); potentials explained in words; betweenness cut
 % to a clause; one appendix pointer per paragraph. Numbers as v15.
-\section{Structure of area transitions in Mathlib}
+\section{Structure of area transitions under whole-proof labels}
 \label{sec:transitions}
 
 % DRAFT
@@ -77,11 +78,12 @@ more often from lower to higher scores than back: $\phi_b-\phi_a$ approximates $
 least squares over the 83 pairs of areas with at least 20 switches, the gradient part of a Hodge decomposition
 \citep{jiang2011statistical}. It explains 74\% [66, 82] of the pairwise asymmetry (Figure~\ref{fig:transitions}B):
 switches enter logic (03), order and lattices (06), real functions and number theory more often than they leave them,
-and leave probability, algebraic geometry (14) and measure and integration more often. The reading context moves these
-quantities: Haiku's goal-only labels have 2.7 [2.4, 3.0] fewer effective destinations and potentials that explain 30\%
-of the asymmetry against 51\%, though their potentials rank the areas like the whole-proof ones (0.51 [0.20, 0.74];
-Sonnet 0.69 [0.55, 0.79]) (Appendices~\ref{app:ts-order},
-\ref{app:ts-direction} and~\ref{app:one-goal-wide}).
+and leave probability, commutative algebra (13), category theory (18), algebraic geometry (14) and measure and
+integration more often. Under Haiku's goal-only labels, potentials explain 30\% of the asymmetry
+against 51\% but rank the areas alike (0.51 [0.20, 0.74]; Sonnet 0.69 [0.55, 0.79]). Labels written one step per request with the whole proof in view give potentials unrelated
+to the whole-proof ones (0.02 [$-0.48$, 0.49] on 1{,}787 proofs), so direction is a property of labelling all steps in
+one answer, not of Mathlib (Appendices~\ref{app:ts-order},
+\ref{app:ts-direction}, \ref{app:one-goal-wide} and~\ref{app:context-structure}).
 
 % DRAFT
 \paragraph{A proof keeps its mix of areas, not their order.}
@@ -89,8 +91,7 @@ Sonnet 0.69 [0.55, 0.79]) (Appendices~\ref{app:ts-order},
 Figure~\ref{fig:transitions}C compares the area $k$ labelled steps ahead with the overall mix of areas by
 total-variation distance. A first-order chain fitted to the same moves predicts that the distance falls from 0.824 at
 lag 1 to 0.455 at lag 10; the observed distance falls only to 0.735 [0.722, 0.748], close to the shuffle control
-(0.750). It lies above the shuffle for the first three lags and at or slightly below it from the fourth.
-So a proof stays among its own areas for at least the ten labelled steps we
+(0.750). So a proof stays among its own areas for at least the ten labelled steps we
 measure, a first-order chain over areas fits these labels poorly, and only the next
 few steps depend on the order. That short-range order is the most context-bound quantity: one step ahead, Haiku's
 whole-proof labels exceed the shuffle by 0.083 and its goal-only labels by 0.019 (difference $-0.064$ [$-0.067$,

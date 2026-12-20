@@ -1,3 +1,4 @@
+% DRAFT v22 (Dec 20): r37 panel fixes (one-step result on both samples, direction as a property of one-answer labelling, second rater interval, limitations, number and pointer fixes); wording the author's to rewrite.
 % DRAFT rebuild v1 (Dec 16): Section 7, limitations, downstream results and conclusion. Downstream sources:
 % results/rebuild/retrieval/REPORT.md (Recall@10, BM25 and BM25 + popularity); Markov state model, Appendix msm
 % (macros resMacroNMI, resFolderNMI); proof search, results/mac_overnight_b64 (macros resSearch*) and
@@ -19,10 +20,11 @@
 % DRAFT
 \paragraph{Threats to validity.} No step has a known true area. How many proofs change area is not identified (35.9\% to 61.2\% on the same 7{,}781
 proofs), and the latent-class model rests on assumptions two judges cannot check. Step-level checks rest on two
-people, an author who knew the study's aims and one second rater, on 200 goals; they agree with each other on 93.5\%
-of goals but with the judges on about 60\%, split the ends of only 7 and 4 of 50 judge switches, and mark 64 and 84
-goals unsure, so whether a single switch is right is not established. About two thirds of the whole-proof order goes when the judge answers one step at a
-time; whether the rest is mathematical continuity is not resolved. MSC classes mix subject with library idiom, and merging such
+people, an author who knew the study's aims and a second rater whose working conditions we did not document, on 200
+consensus goals that leave out judge disagreements and distant pairs; they split the ends of only 7 and 4 of 50 judge
+switches, so whether a single switch is right is not established. Answering one step at a time removes a third to two
+thirds of the whole-proof order, depending on the sample, and only one judge family completed that run; whether the
+rest is mathematical continuity, and whether the one-answer effect holds beyond Lean, is untested. MSC classes mix subject with library idiom, and merging such
 codes removes a quarter (24.2\%) of the consensus switches. Requests show tactic text, which names cited lemmas, and the judges may have seen Mathlib. The context samples beyond \cGoal{} are stratified by area,
 Mathlib and the repositories are traced by different tools, and the AI-written comparison has one repository
 (Appendices~\ref{app:area-chord} and~\ref{app:context-structure}).
@@ -30,15 +32,15 @@ Mathlib and the repositories are traced by different tools, and the AI-written c
 % DRAFT
 \paragraph{Area labels downstream.}
 \label{sec:premises}
-Area labels did not help the Lean tools we tried. Restricting premise retrieval with BM25, a term-matching ranker, to the
-goal's area lowers Recall@10 (the share of cited lemmas among the top ten) by 5.0 [4.4, 5.6] points. In best-first
-proof search an area prior changes the miniF2F \citep{zheng2022minif2f} solved share no more than random scores do,
-and with Claude Haiku proposing tactics solves \resHSClsRate\% of \resHSGoals{} research lemmas against
+Area labels did not help the Lean tools we tried. Restricting BM25 premise retrieval (a term-matching ranker) to the
+goal's area lowers Recall@10, the share of cited lemmas among the top ten, by 5.0 [4.4, 5.6] points. In best-first
+search an area prior helps no more than random scores on miniF2F \citep{zheng2022minif2f}, and with Claude Haiku
+proposing tactics solves \resHSClsRate\% of \resHSGoals{} research lemmas against
 \resHSLmRate\% without it (Appendices~\ref{app:retrieval-recall} and~\ref{sec:search}).
 
 % DRAFT
 \paragraph{Conclusion.} Lean proofs do cross areas of mathematics, but how often depends on the labelling rule, and
-whether the crossings are ordered depends on how the judge reads and answers: whole-proof labels show order mostly
+whether the crossings are ordered depends on how the judge reads and answers: whole-proof labels show order largely
 because every step is labelled in one answer. Where switches arrive holds across judges and contexts, and Mathlib's
 switch matrix predicts human-written repositories' switches. Area structure in a Lean proof can be reported only
 together with who read the proof and how.
