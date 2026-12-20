@@ -56,20 +56,21 @@ consensus labels.
 % DRAFT
 This comparison exposes the central finding: the same Lean goals show order or none depending on what the judge
 reads. On every Mathlib proof, Claude Haiku's labels have $\rho_{\mathrm{wp}} = 0.845$ when it reads the whole proof
-and 0.986 when it reads one goal, and Claude Sonnet and a judge of another family move the same way. We contribute:
+and 0.986 when it reads one goal, and Claude Sonnet and a judge of another family move the same way; asked for one
+step at a time with the whole proof in view, Haiku keeps about a third of that order. We contribute:
 \begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=2pt]
   \item a characterization of area switches in 8{,}423 Mathlib proofs: how often, where to and in which direction
   (Sections~\ref{sec:reliability} and~\ref{sec:transitions});
   \item a within-proof matched comparison that separates order from the similarity of neighbouring goals
   (Section~\ref{sec:method});
-  \item evidence that the reading context changes the measured order and part of the structure, while where switches
+  \item evidence that labelling every step in one answer makes most of the measured order, while where switches
   arrive holds across judges and contexts (Section~\ref{sec:switches}, Table~\ref{tab:depends});
   \item a comparison with six research repositories, where more proofs switch, order within proofs matches Mathlib's,
   and Mathlib's switch matrix predicts the human-written repositories' switches (Section~\ref{sec:projects}).
 \end{enumerate}
 Area labels did not improve proof search or premise retrieval in our tests (Section~\ref{sec:premises}). Beyond
 Lean, any sequence labelled item by item by an LLM calls for the same two precautions: compare neighbours with
-equally similar distant items, not a shuffle, and report the reading context.
+equally similar distant items, not a shuffle, and report the reading context and whether items share one answer.
 
 % DRAFT
 \paragraph{Related work.}

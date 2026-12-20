@@ -1,0 +1,42 @@
+% DRAFT v18 (Dec 20): new subsection, wording the author's to rewrite. Labels: data/repro/claude_proof_view_wide
+% (python -m markov_lean.claude_one_goal --design proof_view_wide; run approved by the author on Dec 19 2026, 29,237
+% requests, $15.10 billed, 0 failed). Numbers: results/rebuild/proof_view_wide/RHO.md (python -m
+% markov_lean.proof_view_wide_rho), 1,000 paired bootstrap resamples of proofs. No API call.
+\subsection{One step per request on random proofs}
+\label{app:proof-view-wide}
+
+% DRAFT
+\paragraph{Design.} The one-step-per-request run of Appendix~\ref{app:haiku-proof-view} used the area-stratified
+context sample. To check it on proofs drawn at random, Claude Haiku~5.5 labelled 2{,}000 Mathlib proofs drawn
+uniformly (seed 0) from the 6{,}309 outside that sample, with the same prompt and view: each request shows the whole
+proof, theorem name hidden and statement kept, and asks for the area of one step, whose number the answer writes
+back. The run sent 29{,}237 requests through the batch interface; none failed. The same proofs carry Haiku's
+whole-proof labels and its goal-only labels (Appendix~\ref{app:one-goal-wide}), so the three readings compare on the
+same steps.
+
+\begin{table}[h]
+  \caption{Within-proof matched ratio of Haiku's labels on 2{,}000 random Mathlib proofs under three readings, paired
+  on the steps both labellings label; 95\% bootstrap intervals over proofs. The last row is all 8{,}423 proofs.}
+  \label{tab:proof-view-wide}
+  \centering\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Labelling a against b & $\rho_{\mathrm{wp}}$ a & $\rho_{\mathrm{wp}}$ b & a over b \\
+    \midrule
+    One step per request vs one answer & 0.915 [0.884, 0.951] & 0.828 [0.800, 0.857] & 1.104 [1.057, 1.159] \\
+    One step per request vs goal only & 0.915 [0.884, 0.951] & 0.960 [0.926, 0.998] & 0.952 [0.905, 1.007] \\
+    One answer vs goal only (all proofs) & 0.845 [0.831, 0.859] & 0.986 [0.966, 1.004] & 0.857 [0.837, 0.879] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% DRAFT
+\paragraph{Results.} Asked one step at a time, Haiku's labels sit 65\% of the way from its whole-proof labels to its
+goal-only labels (Table~\ref{tab:proof-view-wide}), as on the stratified sample (0.907 on 1{,}826 proofs). On these
+2{,}000 proofs the whole-proof labels are more ordered than on all proofs (0.828 against 0.845), and the goal-only
+labels slightly less (0.960 against 0.986); the comparison is paired, so this does not affect the contrasts.
+
+% DRAFT
+\paragraph{Reading.} Most of the order in Haiku's whole-proof labels comes from writing every step's label in one
+answer. What seeing the whole proof adds when each step is asked alone is small and its interval includes none.

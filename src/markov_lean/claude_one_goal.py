@@ -51,6 +51,13 @@ proof-level field. It differs from ``<model>#no_bookkeeping`` only in not asking
 two show whether that request pulls the step labels together. Judge names: ``<model>#no_proof_label`` and
 ``<model>#no_proof_label_r2``.
 
+A sixth design, ``PROOF_VIEW_WIDE_DESIGN`` (``--design proof_view_wide``, approved by the author on Dec 19 2026,
+capped at $18), labels 2,000 proofs drawn uniformly at random (seed 0) from the Mathlib proofs outside the
+2,114-proof context sample, once, in the ``proof`` view (whole proof shown, one target step per request), with
+``claude-haiku-5-5``. Its judge name, ``<model>#proof_view``, matches the first proof-view run's, and the proof sets
+are disjoint. These proofs also have whole-proof and goal-only Haiku labels, so the three readings compare on a
+random sample.
+
 A fifth design, ``ONE_GOAL_WIDE_DESIGN`` (``--design one_goal_wide``, approved by the author on Dec 17 2026,
 capped at $18), labels every Mathlib proof the API judges labelled that is not already in
 ``data/repro/claude_one_goal/labels.parquet``, once, in the goal view (theorem name and statement hidden), with
@@ -147,7 +154,21 @@ ONE_GOAL_WIDE_DESIGN = {
         "claude-haiku-5-5": {"proofs": ALL, "repeats": 1, "expert": False, "no_bookkeeping": False},
     },
 }
-DESIGNS = {"one_goal": DEFAULT_DESIGN, "one_goal_wide": ONE_GOAL_WIDE_DESIGN, "contexts": CONTEXTS_DESIGN, "proof_view": PROOF_VIEW_DESIGN,
+PROOF_VIEW_WIDE_DESIGN = {
+    "seed": 0,
+    "proofs": "rest_random",
+    "n_rest": 2000,
+    "exclude": Path("data") / "repro" / "claude_one_goal" / "labels.parquet",
+    "views": (PROOF_VIEW,),
+    "max_usd": 18.0,
+    "out": Path("results") / "claude_proof_view_wide",
+    "prefix": "pw",
+    "heuristic_to_config_cap": True,
+    "models": {
+        "claude-haiku-5-5": {"proofs": ALL, "repeats": 1, "expert": False, "no_bookkeeping": False},
+    },
+}
+DESIGNS = {"one_goal": DEFAULT_DESIGN, "proof_view_wide": PROOF_VIEW_WIDE_DESIGN, "one_goal_wide": ONE_GOAL_WIDE_DESIGN, "contexts": CONTEXTS_DESIGN, "proof_view": PROOF_VIEW_DESIGN,
            "no_proof_label": NO_PROOF_LABEL_DESIGN}
 
 SYSTEM_NO_BOOKKEEPING = J.SYSTEM_PROMPT.replace(" " + P.BOOKKEEPING_LINE, "")
@@ -327,10 +348,21 @@ def load_inputs(steps_path: str, labels_path: str, items: str | None, cfg: J.Jud
         proofs = ncc.sample_proofs(steps, labels, cfg, ALL, design["seed"])
         done = set(J._read_table(design["exclude"])["proof_id"].astype(str))
         proofs = [p for p in proofs if p.proof_id not in done]
+    elif design["proofs"] == "rest_random":
+        proofs = rest_random(ncc.sample_proofs(steps, labels, cfg, ALL, design["seed"]),
+                             set(J._read_table(design["exclude"])["proof_id"].astype(str)),
+                             design["n_rest"], design["seed"])
     else:
         proofs = ncc.sample_proofs(steps, labels, cfg, design["proofs"], design["seed"])
     expert = og.expert_steps(steps, items, cfg) if items else []
     return proofs, expert
+
+
+def rest_random(proofs: list, done: set, n: int, seed: int) -> list:
+    """``n`` proofs drawn uniformly at random (seeded) from those not in ``done``, in a fixed order."""
+    rest = sorted((p for p in proofs if p.proof_id not in done), key=lambda p: p.proof_id)
+    random.Random(seed).shuffle(rest)
+    return rest[:n]
 
 
 def write_plan(out: Path, units: list[list], est: dict) -> None:
