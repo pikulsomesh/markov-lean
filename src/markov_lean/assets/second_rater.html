@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Area of each goal: labelling page</title>
+<style>
+:root {
+  --bg: #f6f5f1; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e3e1da;
+  --accent: #2f6f9f; --accent-soft: #e3eef6; --good: #2e7d4f; --warn: #9a6200; --warn-soft: #fbf0d9;
+  --bad: #c0392b; --goal: #7a2e8e;
+  --mono: ui-monospace, "SF Mono", "JuliaMono", "DejaVu Sans Mono", Menlo, Consolas, "Cambria Math", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #17181b; --panel: #202226; --ink: #ececec; --muted: #9a9aa2; --line: #33353b;
+          --accent: #7fb6e0; --accent-soft: #23323f; --good: #6fcf97; --warn: #e3b04b; --warn-soft: #3a3020;
+          --bad: #ff7b6b; --goal: #d39ce6; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+[hidden] { display: none !important; }
+header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+         padding: 10px 20px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+.bar { flex: 1 1 200px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; min-width: 140px; }
+.bar > div { height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+.stat { color: var(--muted); font-variant-numeric: tabular-nums; }
+#save { font-size: 13px; }
+#save.ok { color: var(--good); } #save.err { color: var(--bad); font-weight: 600; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; padding: 16px 20px 40px; max-width: 1500px; margin: 0 auto; }
+@media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.label { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 10px 0 4px; }
+.label:first-child { margin-top: 0; }
+pre { margin: 0; font-family: var(--mono); font-size: 14.5px; white-space: pre-wrap; word-break: break-word; }
+pre.goal { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; max-height: 70vh; overflow: auto; }
+.turn { color: var(--goal); font-weight: 600; }
+.case { color: var(--muted); font-style: italic; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.itemno { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
+.done-badge { font-size: 13px; padding: 2px 8px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); }
+aside { position: sticky; top: 64px; align-self: start; display: flex; flex-direction: column; gap: 12px; }
+#q { width: 100%; font: 16px var(--mono); padding: 9px 11px; border-radius: 8px; border: 2px solid var(--accent);
+     background: var(--panel); color: var(--ink); outline: none; }
+#list { max-height: 42vh; overflow: auto; margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; }
+.code { display: flex; gap: 10px; padding: 5px 10px; cursor: pointer; border-bottom: 1px solid var(--line); }
+.code:last-child { border-bottom: 0; }
+.code b { font-family: var(--mono); min-width: 1.6em; }
+.code.hi { background: var(--accent-soft); }
+.code.sep { cursor: default; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; padding-top: 8px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+button { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 7px; border: 1px solid var(--line);
+         background: var(--panel); color: var(--ink); cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.big { font-size: 16px; padding: 10px 18px; }
+button.on { background: var(--warn); color: #fff; border-color: var(--warn); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font-family: var(--mono); font-size: 13px; padding: 3px 8px; border-radius: 12px; border: 1px solid var(--line); cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+textarea { width: 100%; min-height: 44px; font: 13px system-ui; border-radius: 7px; border: 1px solid var(--line);
+           background: var(--panel); color: var(--ink); padding: 6px 8px; }
+input[type=text] { font: 18px var(--mono); padding: 8px 10px; border-radius: 8px; border: 2px solid var(--accent);
+                   background: var(--panel); color: var(--ink); width: 12em; text-transform: uppercase; }
+kbd { font: 12px var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; }
+.keys { font-size: 13px; color: var(--muted); line-height: 1.8; }
+.current { font-size: 15px; }
+.current b { font-family: var(--mono); font-size: 18px; }
+#dots { display: flex; flex-wrap: wrap; gap: 3px; }
+#dots span { width: 10px; height: 10px; border-radius: 2px; background: var(--line); cursor: pointer; }
+#dots span.d { background: var(--accent); } #dots span.u { background: var(--warn); } #dots span.s { background: var(--muted); }
+#dots span.c { outline: 2px solid var(--ink); }
+.flash { animation: fl .5s; } @keyframes fl { from { background: var(--accent-soft); } to { background: var(--panel); } }
+.banner { padding: 10px 20px; }
+.banner.err { background: var(--bad); color: #fff; }
+.banner.note { background: var(--warn-soft); color: var(--ink); border-bottom: 1px solid var(--line); }
+.banner button { margin-left: 10px; }
+.guide p, .guide li { font-size: 14px; margin: 6px 0; }
+.guide code, .start code { font-family: var(--mono); font-size: 13px; }
+.start { max-width: 720px; margin: 40px auto; padding: 0 20px; }
+.start h2 { margin-top: 0; }
+.start .card { margin-bottom: 16px; }
+.muted { color: var(--muted); }
+.err-text { color: var(--bad); font-weight: 600; }
+#overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 20; display: flex; align-items: flex-start; justify-content: center; overflow: auto; padding: 30px 12px; }
+#overlay .card { max-width: 820px; width: 100%; }
+#copyBox { width: 100%; height: 220px; font: 12px var(--mono); }
+.done-panel { text-align: center; padding: 30px 16px; }
+.done-panel h2 { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<div id="storageBanner" class="banner err" hidden></div>
+<div id="backupBanner" class="banner note" hidden></div>
+
+<!-- Screen 1: start -->
+<div id="startScreen" class="start" hidden>
+  <div class="card">
+    <h2>Area of each goal</h2>
+    <p>You will see <b>200 short goals</b> from formal proofs, one at a time. For each one you pick the area of mathematics it is
+       about, using the two-digit codes of the Mathematics Subject Classification (MSC 2020). Nothing needs installing and nothing
+       is sent anywhere: your answers are saved in this browser as you go, and at the end you download one results file and send it back.</p>
+    <p class="muted">Please read the rater guide (the PDF in the same folder) before you start. The rules are also behind the <b>Guide</b> button on every screen.</p>
+  </div>
+  <div class="card" id="continueCard" hidden>
+    <div class="label">Continue where you left off</div>
+    <div id="continueList" class="row"></div>
+  </div>
+  <div class="card">
+    <div class="label">Start</div>
+    <p>Type the <b>rater code</b> you were given (for example <code>R2</code>). Please do not type your name.</p>
+    <div class="row">
+      <input type="text" id="codeInput" maxlength="12" autocomplete="off" spellcheck="false" placeholder="R1">
+      <button class="primary big" id="startBtn">Start labelling</button>
+    </div>
+    <p id="codeErr" class="err-text" hidden></p>
+  </div>
+  <div class="card">
+    <div class="label">Moved to another browser or computer?</div>
+    <p class="muted">If you downloaded a results file earlier, load it here to carry on from where that file ends.</p>
+    <input type="file" id="importFile" accept=".json,application/json">
+    <p id="importMsg"></p>
+  </div>
+</div>
+
+<!-- Screen 2: labelling -->
+<div id="labelScreen" hidden>
+<header>
+  <h1>Area of each goal</h1>
+  <span class="stat" id="who"></span>
+  <div class="bar"><div id="barfill"></div></div>
+  <span class="stat" id="count">0 / 0</span>
+  <span id="save" class="stat"></span>
+  <button id="guideBtn" title="Ctrl+G">Guide</button>
+  <button id="exportBtn" class="primary" title="Download your results file">Download results</button>
+  <button id="exitBtn" title="Back to the start screen">Exit</button>
+</header>
+<main>
+  <section>
+    <div class="card" id="card">
+      <div class="head">
+        <span class="itemno" id="itemno"></span>
+        <span id="badge"></span>
+      </div>
+      <div class="label">Goal: label the area of this</div>
+      <pre class="goal" id="goal"></pre>
+    </div>
+    <div class="card done-panel" id="donePanel" hidden>
+      <h2>All 200 goals have an answer. Thank you!</h2>
+      <p>Last step: download your results file and send it back as the guide says.</p>
+      <p><button class="primary big" id="doneExportBtn">Download my results file</button></p>
+      <p class="muted" id="doneName"></p>
+      <p class="muted">You can still go back and change any answer (click a square on the right); then download again. The newest file replaces the old one.</p>
+    </div>
+  </section>
+  <aside>
+    <div class="card">
+      <input id="q" autocomplete="off" spellcheck="false" placeholder="type 2 digits, or a word (topo, measure…)">
+      <div id="list"></div>
+    </div>
+    <div class="card">
+      <div class="current" id="current">No answer yet</div>
+      <div class="row" style="margin-top:8px">
+        <button id="unsureBtn" title="?">Unsure <kbd>?</kbd></button>
+        <button id="skipBtn" title="-">Can't tell <kbd>-</kbd></button>
+        <button id="prevBtn">← <kbd>[</kbd></button>
+        <button id="nextBtn"><kbd>]</kbd> →</button>
+      </div>
+      <div class="label">Recent</div>
+      <div class="chips" id="recent"></div>
+      <div class="label">Note (optional)</div>
+      <textarea id="note" placeholder="Anything odd about this goal"></textarea>
+    </div>
+    <div class="card keys">
+      <kbd>1</kbd><kbd>1</kbd> two digits pick that code at once ·
+      <kbd>↑</kbd><kbd>↓</kbd> + <kbd>Enter</kbd> pick from the list ·
+      <kbd>?</kbd> marks this answer unsure (press again to undo) ·
+      <kbd>-</kbd> can't tell ·
+      <kbd>[</kbd> <kbd>]</kbd> previous / next ·
+      <kbd>Esc</kbd> clear the search ·
+      <kbd>Ctrl</kbd>+<kbd>G</kbd> guide
+      <div class="label">All goals (click to jump)</div>
+      <div id="dots"></div>
+      <div class="muted" style="margin-top:6px">grey = no answer · blue = answered · amber = unsure · dark grey = can't tell</div>
+    </div>
+  </aside>
+</main>
+</div>
+
+<!-- Guide / copy overlay -->
+<div id="overlay" hidden>
+  <div class="card guide" id="guidePanel" hidden>
+    <div class="head"><h2 style="margin:0">How to label</h2><button id="closeGuide">Close (Esc)</button></div>
+    <p>Each goal comes from the middle of a formal proof written in the Lean proof language. The lines above the line that
+       starts with <code>⊢</code> are the <b>hypotheses</b> (the objects and facts available); the line starting with <code>⊢</code>
+       is the <b>target</b>, what remains to be proved. You see only the goal: no theorem name, no statement and no proof
+       text, on purpose. Label the area of mathematics that this goal is about, as you would classify a short lemma stating it.</p>
+    <ol>
+      <li><b>Label the goal, not the proof.</b> You will not see the theorem. Ask: "if this goal were stated as a short lemma on its own, which MSC two-digit area would a working mathematician file it under?"</li>
+      <li><b>Use the hypotheses too.</b> The types and structures above <code>⊢</code> often decide the area: <code>[NormedSpace 𝕜 E]</code> points to functional analysis, <code>[MeasurableSpace α]</code> and <code>μ : Measure α</code> to measure theory, <code>(p : ℕ) [Fact p.Prime]</code> to number theory, <code>[Group G]</code> to group theory, <code>[TopologicalSpace X]</code> to general topology. If the hypotheses and the <code>⊢</code> line point to different areas, go by what the <code>⊢</code> line is about.</li>
+      <li><b>Do not guess the whole proof's subject.</b> A goal like <code>⊢ 0 &lt; 2</code> inside what looks like an analysis setting is still elementary arithmetic; give the area the goal itself is about (the hypotheses can tell you which).</li>
+      <li><b>Always pick the closest area.</b> If it is a guess, or two areas fit about equally well, press <b>Unsure</b> and pick the one you lean to. Unsure answers still count.</li>
+      <li><b>Can't tell only for goals with no mathematical content</b>, such as <code>⊢ True</code> or a goal that is nothing but a renamed variable. Use it rarely.</li>
+      <li><b>Proof-language words do not matter.</b> Words like <code>simp</code>, <code>ring</code> or <code>omega</code> name proof steps and say nothing about the area.</li>
+      <li><b>Be consistent.</b> If two goals look alike, give them the same area. Use the <b>Recent</b> chips for areas you keep using.</li>
+      <li><b>Work alone and do not look up the answers.</b> Do not search the goals online, do not ask an AI tool, and do not compare answers with other raters until everyone has sent their file.</li>
+      <li><b>Take the time a careful label needs.</b> There is no target time.</li>
+    </ol>
+    <p>Codes you will probably use most: 03 logic, 05 combinatorics, 06 order and lattices, 11 number theory, 12 fields and
+       polynomials, 13 commutative algebra, 14 algebraic geometry, 15 linear algebra, 16 associative rings, 18 category theory,
+       20 group theory, 22 topological groups, 26 real functions, 28 measure and integration, 30 complex functions, 40 sequences
+       and series, 46 functional analysis, 47 operator theory, 51 geometry, 52 convex geometry, 54 general topology, 55 algebraic
+       topology, 57 manifolds, 60 probability, 68 computer science. The full list of 63 is in the search list.</p>
+    <p class="muted">Reading the notation (ℕ, ↑, <code>fun x =&gt;</code>, <code>inst✝</code> and so on) is explained in the rater guide PDF.</p>
+  </div>
+  <div class="card" id="copyPanel" hidden>
+    <div class="head"><h2 style="margin:0">Your results as text</h2><button id="closeCopy">Close (Esc)</button></div>
+    <p>If the download did not work, select all of the text below (click in it, then <kbd>Ctrl</kbd>+<kbd>A</kbd> or <kbd>⌘</kbd>+<kbd>A</kbd>), copy it and paste it into the email instead of attaching a file.</p>
+    <textarea id="copyBox" readonly></textarea>
+  </div>
+</div>
+
+<script>
+"use strict";
+const KIT = /*__KIT_DATA__*/null;
+const $ = (id) => document.getElementById(id);
+const FORMAT = "markov-lean-second-rater";
+const LSKEY = KIT ? "markov-lean-second-rater:" + KIT.kit_id : "markov-lean-second-rater";
+const BACKUP_EVERY = 40;
+let store = {raters: {}, last: null};     // everything that is saved in the browser
+let storageOK = true;
+let code = null, R = null;               // the current rater and their saved record
+let items = [], codes = [], byCode = {}, idx = 0, hi = 0, shown = [], pendingUnsure = false, t0 = Date.now();
+
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c])); }
+function nowISO() { return new Date().toISOString().replace(/\.\d+Z$/, "Z"); }
+
+// ---------- order: a fixed shuffle per rater code ----------
+function fnv1a(str) {
+  const bytes = new TextEncoder().encode(str);
+  let h = 0x811c9dc5;
+  for (const b of bytes) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; }
+  return h >>> 0;
+}
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function orderFor(seed) {
+  const ids = KIT.items.map((it) => it.item);
+  const r = mulberry32(seed);
+  for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+  return ids;
+}
+function seedFor(c) { return fnv1a(KIT.salt + ":" + c); }
+
+// ---------- saving in the browser ----------
+function readStore() {
+  try {
+    const t = "__probe__" + Math.random();
+    localStorage.setItem(t, "1");
+    storageOK = localStorage.getItem(t) === "1";
+    localStorage.removeItem(t);
+    const s = JSON.parse(localStorage.getItem(LSKEY) || "null");
+    if (s && s.raters) store = s;
+  } catch (e) { storageOK = false; }
+  if (!storageOK) {
+    const b = $("storageBanner");
+    b.textContent = "This browser is not letting the page save answers (a private window, or storage is switched off). " +
+      "Please close it and open the file in a normal Chrome, Edge, Firefox or Safari window. If you carry on here, " +
+      "download your results file often: answers are lost when the tab closes.";
+    b.hidden = false;
+  }
+}
+function persist() {
+  if (!storageOK) { flashSave(false); return false; }
+  try { localStorage.setItem(LSKEY, JSON.stringify(store)); flashSave(true); return true; }
+  catch (e) { storageOK = false; flashSave(false); return false; }
+}
+function flashSave(ok) {
+  const s = $("save");
+  s.className = "stat " + (ok ? "ok" : "err");
+  s.textContent = ok ? "✓ saved in this browser" : "NOT SAVED: download your results now";
+}
+
+// ---------- start screen ----------
+function normCode(v) { return String(v || "").trim().toUpperCase().replace(/\s+/g, ""); }
+function validCode(c) { return /^[A-Z0-9][A-Z0-9-]{0,11}$/.test(c); }
+
+function showStart() {
+  $("labelScreen").hidden = true; $("startScreen").hidden = false;
+  const names = Object.keys(store.raters);
+  $("continueCard").hidden = names.length === 0;
+  const order = names.sort((a, b) => (a === store.last ? -1 : b === store.last ? 1 : a.localeCompare(b)));
+  $("continueList").innerHTML = order.map((c) => {
+    const n = Object.keys(store.raters[c].labels || {}).length;
+    return `<button class="${c === store.last ? "primary big" : "big"}" data-code="${esc(c)}">Continue as ${esc(c)} · ${n} of ${KIT.items.length} done</button>`;
+  }).join("");
+  $("codeInput").focus();
+}
+
+function begin(c) {
+  c = normCode(c);
+  if (!validCode(c)) {
+    $("codeErr").textContent = "Use 1 to 12 letters or digits, for example R2.";
+    $("codeErr").hidden = false; return;
+  }
+  if (!store.raters[c]) {
+    const seed = seedFor(c);
+    store.raters[c] = {rater: c, seed, order: orderFor(seed), started_at: nowISO(), labels: {}, exported_n: 0, exported_at: null};
+  }
+  store.last = c; persist();
+  code = c; R = store.raters[c];
+  const byId = Object.fromEntries(KIT.items.map((it) => [it.item, it]));
+  items = R.order.map((id) => byId[id]);
+  $("startScreen").hidden = true; $("labelScreen").hidden = false;
+  $("who").textContent = "Rater " + c;
+  const first = items.findIndex((it) => !R.labels[it.item]);
+  idx = first < 0 ? 0 : first;
+  dots(); show();
+  if (first < 0) showDone();
+}
+
+// ---------- labelling screen ----------
+function goalHTML(text) {
+  return String(text).split("\n").map((ln) => {
+    if (/^\s*⊢/.test(ln)) return `<span class="turn">${esc(ln)}</span>`;
+    if (/^case\s/.test(ln)) return `<span class="case">${esc(ln)}</span>`;
+    return esc(ln);
+  }).join("\n");
+}
+
+function filterCodes(q) {
+  q = q.trim().toLowerCase();
+  if (!q) {
+    const common = codes.filter((c) => c.common), rest = codes.filter((c) => !c.common);
+    return [{sep: "Common in Mathlib"}, ...common, {sep: "All other classes"}, ...rest];
+  }
+  if (/^\d+$/.test(q)) return codes.filter((c) => c.code.startsWith(q));
+  const words = q.split(/\s+/);
+  return codes.filter((c) => words.every((w) => (c.code + " " + c.title + " " + c.short).toLowerCase().includes(w)));
+}
+
+function renderList() {
+  shown = filterCodes($("q").value);
+  const sel = shown.filter((c) => !c.sep);
+  if (hi >= sel.length) hi = Math.max(0, sel.length - 1);
+  let k = -1;
+  $("list").innerHTML = shown.map((c) => {
+    if (c.sep) return `<div class="code sep">${esc(c.sep)}</div>`;
+    k += 1;
+    return `<div class="code${k === hi ? " hi" : ""}" data-code="${c.code}"><b>${c.code}</b><span>${esc(c.title)}</span></div>`;
+  }).join("");
+  const h = $("list").querySelector(".hi"); if (h && h.scrollIntoView) h.scrollIntoView({block: "nearest"});
+}
+
+function show() {
+  const it = items[idx]; if (!it) return;
+  t0 = Date.now();
+  $("donePanel").hidden = true; $("card").hidden = false;
+  $("itemno").textContent = `Goal ${idx + 1} of ${items.length}  ·  ${it.item}`;
+  $("goal").innerHTML = goalHTML(it.goal);
+  $("goal").scrollTop = 0;
+  const l = R.labels[it.item];
+  $("badge").innerHTML = l ? `<span class="done-badge">${l.cant_tell ? "can't tell" : "your answer: " + l.msc + (l.unsure ? " (unsure)" : "")}</span>` : "";
+  $("note").value = l ? (l.note || "") : "";
+  $("current").innerHTML = l ? (l.cant_tell ? "<b>Can't tell</b>" : `<b>${l.msc}</b> ${esc(byCode[l.msc] ? byCode[l.msc].title : "")}${l.unsure ? " · <i>unsure</i>" : ""}`) : "No answer yet";
+  pendingUnsure = !!(l && l.unsure);     // the button shows what the next answer to this goal will carry
+  $("unsureBtn").classList.toggle("on", pendingUnsure);
+  $("q").value = ""; hi = 0; renderList(); $("q").focus();
+  $("card").classList.remove("flash"); void $("card").offsetWidth; $("card").classList.add("flash");
+  document.querySelectorAll("#dots span").forEach((d, i) => d.classList.toggle("c", i === idx));
+  stats();
+}
+
+function stats() {
+  const vals = Object.values(R.labels), n = vals.length, N = items.length;
+  $("barfill").style.width = (100 * n / Math.max(N, 1)) + "%";
+  $("count").textContent = `${n} / ${N} answered`;
+  const rec = [];
+  for (const v of vals.slice().sort((a, b) => (b.labelled_at || "").localeCompare(a.labelled_at || ""))) {
+    if (v.msc && !rec.includes(v.msc)) rec.push(v.msc); if (rec.length >= 8) break;
+  }
+  $("recent").innerHTML = rec.map((c) => `<span class="chip" data-code="${c}" title="${esc(byCode[c] ? byCode[c].title : "")}">${c} ${esc(byCode[c] ? byCode[c].short : "")}</span>`).join("");
+  backupNudge();
+}
+
+function backupNudge() {
+  const n = Object.keys(R.labels).length, b = $("backupBanner");
+  const due = n < items.length && n - (R.exported_n || 0) >= BACKUP_EVERY;
+  b.hidden = !due;
+  if (due) b.innerHTML = `Your answers are saved in this browser. For extra safety, download a backup copy now (it takes two seconds; the final download later replaces it).<button id="backupNow">Download a backup</button>`;
+}
+
+function dots() {
+  $("dots").innerHTML = items.map((it, i) => {
+    const l = R.labels[it.item];
+    const cls = !l ? "" : l.cant_tell ? "s" : l.unsure ? "u" : "d";
+    return `<span class="${cls}" data-i="${i}" title="Goal ${i + 1}"></span>`;
+  }).join("");
+}
+
+function answer(c, cantTell) {
+  const it = items[idx];
+  const prev = R.labels[it.item];
+  const secs = Math.min(600, (Date.now() - t0) / 1000) + (prev ? (+prev.seconds || 0) : 0);
+  const unsure = cantTell ? 0 : pendingUnsure ? 1 : 0;
+  R.labels[it.item] = {item: it.item, position: idx + 1, msc: cantTell ? "" : c, unsure, cant_tell: cantTell ? 1 : 0,
+                       note: $("note").value.slice(0, 500), seconds: Math.round(secs * 10) / 10, labelled_at: nowISO()};
+  persist(); dots(); next(true);
+}
+
+function next(unansweredFirst) {
+  if (unansweredFirst) {
+    for (let k = 1; k <= items.length; k++) {
+      const j = (idx + k) % items.length;
+      if (!R.labels[items[j].item]) { idx = j; return show(); }
+    }
+    return showDone();
+  }
+  idx = Math.min(items.length - 1, idx + 1); show();
+}
+function prev() { idx = Math.max(0, idx - 1); show(); }
+
+function showDone() {
+  stats();
+  $("card").hidden = true; $("donePanel").hidden = false;
+  $("doneName").textContent = "The file will be called " + fileName() + " and goes to your Downloads folder.";
+  document.querySelectorAll("#dots span").forEach((d) => d.classList.remove("c"));
+}
+
+function toggleUnsure() {
+  const it = items[idx], l = R.labels[it.item];
+  if (l && !l.cant_tell) { l.unsure = l.unsure ? 0 : 1; l.labelled_at = nowISO(); persist(); dots(); show(); return; }
+  pendingUnsure = !pendingUnsure; $("unsureBtn").classList.toggle("on", pendingUnsure);
+}
+
+// ---------- results file ----------
+function fileName() { return `second-rater-${code}.json`; }
+function results() {
+  const labels = KIT.items.map((it) => R.labels[it.item]).filter(Boolean);
+  return {format: FORMAT, format_version: 1, kit_id: KIT.kit_id, kit_version: KIT.version, rater: code, seed: R.seed,
+          order: R.order, started_at: R.started_at, exported_at: nowISO(), n_items: KIT.items.length,
+          n_answered: labels.length, complete: labels.length === KIT.items.length, labels};
+}
+function exportResults() {
+  const data = results();
+  const text = JSON.stringify(data, null, 1);
+  let ok = false;
+  try {
+    const url = URL.createObjectURL(new Blob([text], {type: "application/json"}));
+    const a = document.createElement("a");
+    a.href = url; a.download = fileName(); a.style.display = "none";
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500);
+    ok = true;
+  } catch (e) { ok = false; }
+  R.exported_n = data.n_answered; R.exported_at = data.exported_at; persist(); backupNudge();
+  window.__lastExport = text;   // for automated tests
+  if (!ok) showCopy(text);
+  return ok;
+}
+function showCopy(text) {
+  $("overlay").hidden = false; $("copyPanel").hidden = false; $("guidePanel").hidden = true;
+  $("copyBox").value = text || JSON.stringify(results(), null, 1);
+}
+
+function importFile(file) {
+  const msg = $("importMsg");
+  const rd = new FileReader();
+  rd.onload = () => {
+    let d;
+    try { d = JSON.parse(rd.result); } catch (e) { msg.innerHTML = '<span class="err-text">That is not a results file from this page.</span>'; return; }
+    const res = importData(d);
+    msg.innerHTML = res.ok ? `Loaded ${res.n} answers for rater ${esc(res.rater)}.` : `<span class="err-text">${esc(res.error)}</span>`;
+    if (res.ok) showStart();
+  };
+  rd.readAsText(file);
+}
+function importData(d) {
+  if (!d || d.format !== FORMAT) return {ok: false, error: "That is not a results file from this page."};
+  if (d.kit_id !== KIT.kit_id) return {ok: false, error: "That results file belongs to a different set of goals."};
+  const c = normCode(d.rater);
+  if (!validCode(c)) return {ok: false, error: "The rater code in that file is not valid."};
+  const known = new Set(KIT.items.map((it) => it.item));
+  const labels = {};
+  for (const l of d.labels || []) if (known.has(l.item)) labels[l.item] = l;
+  const have = store.raters[c] ? Object.keys(store.raters[c].labels).length : 0;
+  if (have > Object.keys(labels).length &&
+      !window.confirm(`This browser already has ${have} answers for ${c}, more than the file (${Object.keys(labels).length}). Replace them with the file?`))
+    return {ok: false, error: "Nothing was changed."};
+  const seed = seedFor(c);
+  store.raters[c] = {rater: c, seed, order: orderFor(seed), started_at: d.started_at || nowISO(), labels,
+                     exported_n: Object.keys(labels).length, exported_at: d.exported_at || null};
+  store.last = c; persist();
+  return {ok: true, n: Object.keys(labels).length, rater: c};
+}
+
+// ---------- events ----------
+function closeOverlay() { $("overlay").hidden = true; $("guidePanel").hidden = true; $("copyPanel").hidden = true; if (R) $("q").focus(); }
+function openGuide() { $("overlay").hidden = false; $("guidePanel").hidden = false; $("copyPanel").hidden = true; }
+
+function wire() {
+  $("startBtn").onclick = () => begin($("codeInput").value);
+  $("codeInput").addEventListener("keydown", (e) => { if (e.key === "Enter") begin($("codeInput").value); });
+  $("continueList").addEventListener("click", (e) => { const b = e.target.closest("button[data-code]"); if (b) begin(b.dataset.code); });
+  $("importFile").addEventListener("change", (e) => { if (e.target.files[0]) importFile(e.target.files[0]); });
+
+  $("q").addEventListener("input", () => {
+    const v = $("q").value;
+    if (v === "?") { $("q").value = ""; toggleUnsure(); return renderList(); }
+    if (v === "-") { $("q").value = ""; return answer("", true); }
+    if (v.endsWith("[")) { $("q").value = ""; return prev(); }
+    if (v.endsWith("]")) { $("q").value = ""; return next(false); }
+    if (/^\d\d$/.test(v) && byCode[v]) return answer(v, false);
+    hi = 0; renderList();
+  });
+  $("q").addEventListener("keydown", (e) => {
+    const sel = shown.filter((c) => !c.sep);
+    if (e.key === "ArrowDown") { hi = Math.min(sel.length - 1, hi + 1); renderList(); e.preventDefault(); }
+    else if (e.key === "ArrowUp") { hi = Math.max(0, hi - 1); renderList(); e.preventDefault(); }
+    else if (e.key === "Enter") { if ($("q").value.trim() && sel[hi]) answer(sel[hi].code, false); e.preventDefault(); }
+    else if (e.key === "Escape") { $("q").value = ""; hi = 0; renderList(); }
+  });
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "g" && R) { $("overlay").hidden ? openGuide() : closeOverlay(); e.preventDefault(); }
+    if (e.key === "Escape" && !$("overlay").hidden) closeOverlay();
+    if (document.activeElement === $("note") && e.key === "Enter" && (e.ctrlKey || e.metaKey)) { $("q").focus(); e.preventDefault(); }
+  });
+  $("note").addEventListener("change", () => {
+    const l = R.labels[items[idx].item]; if (l) { l.note = $("note").value.slice(0, 500); persist(); }
+  });
+  $("list").addEventListener("click", (e) => { const c = e.target.closest(".code[data-code]"); if (c) answer(c.dataset.code, false); });
+  $("recent").addEventListener("click", (e) => { const c = e.target.closest(".chip"); if (c) answer(c.dataset.code, false); });
+  $("dots").addEventListener("click", (e) => { const d = e.target.closest("span[data-i]"); if (d) { idx = +d.dataset.i; show(); } });
+  $("unsureBtn").onclick = () => { toggleUnsure(); $("q").focus(); };
+  $("skipBtn").onclick = () => answer("", true);
+  $("prevBtn").onclick = prev;
+  $("nextBtn").onclick = () => next(false);
+  $("guideBtn").onclick = openGuide;
+  $("closeGuide").onclick = closeOverlay;
+  $("closeCopy").onclick = closeOverlay;
+  $("overlay").addEventListener("click", (e) => { if (e.target === $("overlay")) closeOverlay(); });
+  $("exportBtn").onclick = exportResults;
+  $("doneExportBtn").onclick = exportResults;
+  $("exitBtn").onclick = () => { R = null; code = null; showStart(); };
+  $("backupBanner").addEventListener("click", (e) => { if (e.target.id === "backupNow") exportResults(); });
+  window.addEventListener("beforeunload", () => { if (R) persist(); });
+}
+
+function init() {
+  if (!KIT) { document.body.innerHTML = "<p style='padding:20px'>This page has no goals in it. Use the file from the kit, not the template.</p>"; return; }
+  codes = KIT.codes; codes.forEach((c) => (byCode[c.code] = c));
+  readStore(); wire();
+  // a small link under the export button for when downloads are blocked
+  const a = document.createElement("a"); a.href = "#"; a.textContent = "download not working?"; a.className = "stat";
+  a.onclick = (e) => { e.preventDefault(); showCopy(); };
+  $("exportBtn").after(a);
+  showStart();
+}
+init();
+</script>
+</body>
+</html>
