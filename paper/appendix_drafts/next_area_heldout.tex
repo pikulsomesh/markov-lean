@@ -12,7 +12,8 @@
 which labelled every step while reading the whole proof. An online tool would not have such labels: when it
 predicts the area of the next step, the past steps' areas must come from something that saw only those steps.
 % DRAFT v23 (Dec 20): judge named StepFun, as elsewhere in the paper ("Step judge" clashed with proof step).
-Here every area is a \emph{one-goal label}: the StepFun judge (StepFun Step 5 preview, a model from another family,
+% DRAFT v24 (Dec 20): model name not restated (named once in Section method).
+Here every area is a \emph{one-goal label}: the StepFun judge (a model from another family,
 through NVIDIA's hosted API) labelled each step in a request of its own that showed only the step's tactic and the goal
 before it, with the theorem name, its statement and all other steps hidden.
 % DRAFT (Dec 14 r14): run size from the complete run that the numbers below use (REPORT.md, labels dd68b38).
@@ -160,9 +161,10 @@ $t$, which used the tactic of step $t$; a tool that reads only goals cannot see 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_next_area_heldout.pdf}
+  % DRAFT v24 (Dec 20): panel C's markers keyed.
   \caption{Next area from one-goal labels on held-out Mathlib proofs. (A) Top-1 accuracy over all targets,
   held out by file (circles) and by top-level folder (squares). (B) The same on switch steps, where the one-goal
-  area changes. (C) Paired differences in top-1, goal tree minus chain, alone and with goal text, over all
+  area changes. (C) Paired differences in top-1 for both splits (markers as in A), goal tree minus chain, alone and with goal text, over all
   targets, on branch steps (tree parent not the previous step) and on switch steps; dashed line at 0. (D) Top-1
   held out by file with one-goal labels (circles) and with the Claude whole-proof consensus (diamonds); filled
   markers all targets, open markers switch steps. Bars are 95\% bootstrap intervals over proofs.}

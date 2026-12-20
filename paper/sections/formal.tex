@@ -37,15 +37,23 @@ connected set, the reversible maximum-likelihood estimate solves
   \pi_i T_{ij} = \pi_j T_{ji},
   \label{eq:mle}
 \end{equation}
-with $\pi$ the stationary distribution of $\T$. The number of microstates
+with $\pi$ the stationary distribution of $\T$.
+% DRAFT v24 (Dec 20): the three matrices of the VAMP-2 score defined (deeptime MarkovStateModel.score, r=2;
+% src/markov_lean/msm.py).
+The number of microstates
 $n$ maximizes the VAMP-2 score on held-out proofs, the sum of the squared
 leading singular values of the whitened transition operator
-$\bar C_{00}^{-1/2} \bar C_{01} \bar C_{11}^{-1/2}$ estimated on those proofs.
+$\bar C_{00}^{-1/2} \bar C_{01} \bar C_{11}^{-1/2}$ estimated on those proofs, where $\bar C_{01}$ is the held-out
+count matrix of Equation~\ref{eq:counts} at lag $\lag$ and $\bar C_{00}$, $\bar C_{11}$ are the diagonal matrices
+of its row and column sums.
 
+% DRAFT v24 (Dec 20): gap-check index corrected to the code (deeptime timescales start at lambda_2, so
+% ts[m-2]/ts[m-1] = t_m/t_{m+1}; the ninth against the tenth for m = 10, as in Appendix msm).
 \paragraph{Metastable sets.}
 With $\lambda_1 = 1 > |\lambda_2| \ge \dots$ the eigenvalues of $\hat\T(\lag)$,
 the implied timescales are $t_i(\lag) = -\lag / \ln|\lambda_i(\lag)|$ and the
-gap check for $m$ sets requires $t_{m-1}/t_m \ge 1.5$. PCCA+ returns
+gap check for $m$ sets requires $t_m/t_{m+1} \ge 1.5$ (the fastest of the $m-1$ slow processes against the
+next one). PCCA+ returns
 memberships $\chi \in [0,1]^{n \times m}$, $\chi \mathbf{1} = \mathbf{1}$,
 as a linear transform of the $m$ leading right eigenvectors, and the
 macrostate of a step is $M_{p,t} = \arg\max_k \chi_{z_{p,t},k}$. The
@@ -241,20 +249,16 @@ $\pi \approx (1-\lambda) p_{\mathrm{LM}} + \lambda/|\mathcal{C}|$ over the
 candidate set $\mathcal{C}$: the same mixture the random-scores control
 produces in expectation.
 
+% DRAFT v24 (Dec 20): test and detection-power wording replaced by the paired change, its interval and the exact
+% bound that Appendix search uses (the power sentence there was removed; eq:mde had no other reference).
 \paragraph{Paired comparison.}
 On $n$ problems, let $b$ and $c'$ count the problems solved only by the prior
-under test and only by the language model. The exact McNemar test treats $b$
-as $\mathrm{Binomial}(b + c', \tfrac12)$ under the null, and the paired
-change is $(b - c')/n$ with a bootstrap interval over problems. With a
-discordance rate $\delta = (b + c')/n$, the smallest change detected with
-power $1-\beta$ at level $\alpha$ is approximately
-\begin{equation}
-  \Delta_{\min} \approx \bigl(z_{1-\alpha/2} + z_{1-\beta}\bigr)
-  \sqrt{\delta / n},
-  \label{eq:mde}
-\end{equation}
-about 5.7 points for $n = 244$ and $\delta = 0.10$ at
-$\alpha = 0.05$, $1-\beta = 0.8$.
+under test and only by the language model. The paired change in solve rate is
+$(b - c')/n$, with a bootstrap interval over problems. Because
+$|b - c'| \le b + c'$, the change is at most the discordance rate
+$\delta = (b + c')/n$ in size, and we report the upper end of the
+Clopper--Pearson 95\% interval on $\delta$ as an exact bound, taken over the
+problems a prior can change.
 
 \subsection{Step embeddings}
 \label{app:formal-embed}
@@ -267,7 +271,8 @@ $\mathcal{K}_{10}(p,t)$ the ten cosine-nearest steps from other Mathlib files
 and $f(\cdot)$ the MSC class of a step's file, the separation score is
 \begin{equation}
   \mathrm{sep} = \frac{1}{N} \sum_{(p,t)} \frac{1}{10}
-  \sum_{(q,u) \in \mathcal{K}_{10}(p,t)} \mathbf{1}[f(q) = f(p)],
+  \sum_{(q,u) \in \mathcal{K}_{10}(p,t)} \mathbf{1}[f(q,u) = f(p,t)],
   \label{eq:sep}
 \end{equation}
-reported against the same score with $f$ permuted over steps.
+% DRAFT v24 (Dec 20): f applied to steps, as defined; N defined.
+with $N$ the number of steps, reported against the same score with $f$ permuted over steps.

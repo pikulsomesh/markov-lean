@@ -25,13 +25,14 @@ bookkeeping line (the request whose prompt differs from this one only in asking 
 \cGoal. Intervals are 95\% percentile bootstraps over proofs.
 
 % DRAFT r34: the two readings and what each predicts.
+% DRAFT v24 (Dec 20): 'classifier calibration' renamed classifier-adjusted, the paper's term (also in the table caption).
 \paragraph{What it separates.} If the whole-proof order comes from the context revealing each goal's area, labels
 written one per request with the whole proof in view should keep the whole-proof $\rho_{\mathrm{wp}}$; if it comes
 from the judge making its labels agree within one answer, they should move to the one-goal values. They do neither
 fully (Table~\ref{tab:haiku-proof-view}). Their $\rho_{\mathrm{wp}}$, 0.907 [0.869, 0.951], lies between the
 whole-proof and the one-goal values: the paired ratio to the production whole-proof labels is 1.059 [1.002, 1.123] and
 to the prompt-matched ones 1.051 [0.996, 1.112], while the ratios to \cStmt{} and \cGoal{} are 0.919 [0.870, 0.972]
-and 0.888 [0.838, 0.942]. The goal-tree edge ratio after the classifier calibration
+and 0.888 [0.838, 0.942]. The classifier-adjusted goal-tree edge ratio
 (Appendix~\ref{app:claude-one-goal}), 0.850 [0.755, 0.960], also lies between the whole-proof and one-goal values of
 the table. Both sources thus appear to contribute. On $\rho_{\mathrm{wp}}$ these labels sit nearer the whole-proof
 values: the interval of the ratio to the prompt-matched whole-proof labels includes 1, and those of the ratios to the
@@ -63,7 +64,7 @@ the truth at a switch is not addressed here.
   $\rho_{\mathrm{wp}}$: within-proof matched ratio (1 means no order). One step / row: paired ratio of the
   $\rho_{\mathrm{wp}}$ of the one-step-per-request labels to the row's. Switch share: share of proofs with at least
   one area change. $a$, $f$: matched adjacent and far switch rates (Appendix~\ref{app:adjacent-far}). Tree edge:
-  classifier-calibrated goal-tree edge ratio on the same proofs (23{,}872 tree-edge pairs, 500 resamples). In
+  classifier-adjusted goal-tree edge ratio on the same proofs (23{,}872 tree-edge pairs, 500 resamples). In
   brackets: 95\% percentile intervals from 2{,}000 bootstrap resamples of proofs.}
   \label{tab:haiku-proof-view}
   \centering\scriptsize

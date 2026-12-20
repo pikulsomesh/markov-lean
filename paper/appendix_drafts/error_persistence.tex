@@ -103,8 +103,9 @@ $\pi = 0.039$, with a range of 0 to 0.144, as above. \emph{Off-by-one shifts} ar
 % DRAFT r19: where the 0.046 is derived named (App. label-alignment now states it).
 or next step: the point estimate, derived in Appendix~\ref{app:label-alignment} from the switch-timing asymmetry, is
 0.046 of labels one step early, and up to
-0.202 early or 0.103 late are left open. Labels made one goal per request cannot be shifted. Four calibration
-settings span these ranges: \emph{weakest} (lowest error share, $\pi = 0$, no shift), \emph{central} (the point
+0.202 early or 0.103 late are left open. Labels made one goal per request cannot be shifted.
+% DRAFT v24 (Dec 20): 'calibration settings' renamed 'error settings', as in Section 4 and Table three-ratios.
+Four error settings span these ranges: \emph{weakest} (lowest error share, $\pi = 0$, no shift), \emph{central} (the point
 estimates), \emph{strongest} (highest error share and $\pi$, the largest open early shift) and \emph{drawn} (each
 replicate draws the error share and $\pi$ uniformly over their ranges and a shift uniformly up to its open bound),
 with 1{,}000 seeded replicates per labeller and setting.
@@ -118,12 +119,13 @@ all \resOGBProofsUsed{} proofs (on the \resOGBProofsUsedCons{} alone the whole-p
 below 1, $(1 - \text{null mean}) / (1 - \text{observed})$, that no-order labels reach
 (Figure~\ref{fig:no-order-null}).
 
-For the Claude consensus, no-order labels with calibrated errors give $\rho_{\mathrm{wp}}$ between 0.745 and 1.011
-% DRAFT r21: the envelope's settings named, and the error-run settings of App. order_sim placed outside it.
-(the lowest 2.5\% and highest 97.5\% quantiles over labellers and the four calibrated settings), a range that contains the judges'
-0.897 [0.874, 0.919]. The error runs of 1 to 4 steps of Appendix~\ref{app:order_sim} are not among these settings:
-they last far longer than measured (an adjacent excess of 0.43 against at most 0.16) and give 0.483 to 0.801,
-mostly below the envelope.
+% DRAFT v24 (Dec 20): 'calibrated' renamed as in Section 4 (all error settings); the error-run values split by
+% setting (results/robustness/order_sim/REPORT.md: runs of 1 to 4, 0.584 to 0.801; runs of 4, 0.483 to 0.753).
+For the Claude consensus, no-order labels with errors at the measured rates give $\rho_{\mathrm{wp}}$ between 0.745 and 1.011
+(the lowest 2.5\% and highest 97.5\% quantiles over labellers and the four error settings), a range that contains the judges'
+0.897 [0.874, 0.919]. The error runs of Appendix~\ref{app:order_sim} are not among these settings:
+they last far longer than measured (an adjacent excess of 0.43 against at most 0.16) and give 0.584 to 0.801 for
+runs of 1 to 4 steps and 0.483 to 0.753 for runs of 4, mostly below the range.
 % DRAFT r20: the means over settings that Table 1 gives, named (same REPORT, Part 3: weakest target-only 1.002 to
 % strongest full-state 0.757).
 % DRAFT v23 (Dec 20): pointer moved: Table three-ratios gives the 0.745 to 1.011 range, not these means; the means
@@ -133,7 +135,8 @@ Table~\ref{tab:three-ratios} gives the range of 0.745 to 1.011).
 At the central setting (error rates at their point values, 4.6\% of labels shifted) the means are 0.923 to 0.946, which reach 0.52 to 0.75 of the gap
 (full-state labeller 0.75 [0.61, 0.96] over the judges' interval). Most of this comes from the shifts: with the
 central shift and no other errors the means are 0.919 to 0.959, with the central errors and no shift 0.963 to 0.989.
-Over the calibration bounds and the judges' interval the share runs from $-0.02$ to 3.01, that is, from none of the
+% DRAFT v24 (Dec 20): 'calibration bounds' renamed.
+Over the bounds of the measured ranges and the judges' interval the share runs from $-0.02$ to 3.01, that is, from none of the
 gap to well beyond it; under the drawn setting the judges' value sits at the 0.363 to 0.609 quantile.
 % DRAFT (Dec 14 r13): judge renamed.
 For the StepFun judge on whole proofs, 0.867 [0.809, 0.928], the range is 0.708 to 1.041 and the central share 0.37 [0.26, 0.68] to
@@ -156,7 +159,8 @@ at their observed ratio limits shifts to 4.9\% of labels and gives 0.936 to 0.99
 Read jointly with the switch timing, this restriction puts the consensus labels' shifted share at 1.5\% [0.1, 4.6]
 and the no-order range at 0.934 to 0.992, the range at the error and shift rates the labels allow
 (Appendix~\ref{app:shift-joint}). The one-goal labels,
-which have no shifts and no shared context, lie at or above what goal-only content with calibrated errors produces.
+% DRAFT v24 (Dec 20): 'calibrated errors' renamed.
+which have no shifts and no shared context, lie at or above what goal-only content with errors at the measured rates produces.
 
 \begin{figure*}[t]
   \centering
@@ -167,7 +171,10 @@ which have no shifts and no shared context, lie at or above what goal-only conte
   (B) Adjacent excess: carry-over at lag 1 minus carry-over at lags 3 to 10 of the same proof and goal-similarity
   cell, with 95\% proof-bootstrap intervals (expert: pairs resampled within strata); grey band, the range of the
   95\% bounds; dashed line at 0; dotted line, the excess of the error runs of 1 to 4 steps of
-  Appendix~\ref{app:order_sim}. (C) True order effect $\tau$ at which simulated labels reach the judges'
+  % DRAFT v24 (Dec 20): the panel's row labels defined ('bare' was undefined; src/markov_lean/error_persistence.py).
+  Appendix~\ref{app:order_sim}. Row labels: ``Step'' is the StepFun judge, ``bare'' its one-goal labels with the
+  theorem name and statement hidden, ``rerun'' the same judge run again, ``shuffled'' the judge reading the steps in
+  shuffled order. (C) True order effect $\tau$ at which simulated labels reach the judges'
   $\rho_{\mathrm{wp}}$ of 0.897, against the probability $\pi$ that an error run continues to the next step, for
   three goal-only labellers with errors matched to the judges' far switch rate; grey band, the measured range of
   $\pi$; dashed line, no order effect.}
@@ -179,7 +186,8 @@ which have no shifts and no shared context, lie at or above what goal-only conte
   \centering
   \includegraphics[width=\textwidth]{figures/fig_no_order_null.pdf}
   \caption{With no order effect, label errors at their measured rates allow $\rho_{\mathrm{wp}}$ from about 1 down to
-  below the observed values. Each row is a calibration setting of the error share, the run persistence $\pi$ and the
+  % DRAFT v24 (Dec 20): 'calibration setting' renamed 'error setting'.
+  below the observed values. Each row is an error setting of the error share, the run persistence $\pi$ and the
   share of off-by-one labels; markers are means and lines 2.5\% to 97.5\% quantiles over 1{,}000 replicates, for the
   three goal-only labellers. (A) Claude consensus on the pilot proofs; dashed line and grey band, the judges'
   0.897 and its 95\% interval.

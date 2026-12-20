@@ -40,8 +40,12 @@ child), and proofs of 8 or more tactics, the threshold the Mathlib sample was dr
 project has no Claude labels and is left out.
 % DRAFT v23 (Dec 20): single-judge prevalence moved after the rule it departs from, with Mathlib's single-judge range
 % (results/robustness/projects_compare/REPORT.md, one-judge rows, 8+ tactics: Mathlib 55.0% to 60.7% of 8,191).
+% DRAFT v24 (Dec 20): Mathlib's single-judge base named (REPORT.md section 5 variant rows: 8,191 proofs, nested
+% parents dropped) and tied to the 55.4% to 61.2% on 7,781 proofs of Section reliability.
 With either Claude judge alone in place of the consensus, 81.6\% to 92.9\% of each human-written repository's
-proofs switch area and 73.5\% to 81.9\% of the two AI-written parts' proofs, against 55.0\% to 60.7\% of Mathlib's.
+proofs switch area and 73.5\% to 81.9\% of the two AI-written parts' proofs, against 55.0\% to 60.7\% of Mathlib's
+8{,}191 proofs (each judge's own labelled proofs, nested parents dropped; Section~\ref{sec:reliability} gives
+55.4\% to 61.2\% on the 7{,}781 proofs of the consensus sample).
 % DRAFT feedback: leave-one-project-out range moved here from Section 7 (results/reframe/annotation_matrix/REPORT.md).
 Pooled over the six projects, $\rho_{\mathrm{wp}}$ is 0.869 [0.848, 0.891] (2{,}000 bootstrap resamples;
 Appendix~\ref{app:repo-order-compare}), and 0.855 to 0.889 when any one project is left out.
@@ -76,7 +80,9 @@ Appendix~\ref{app:repo-order-compare}), and 0.855 to 0.889 when any one project 
   \end{tabular}
 \end{table}
 
-The share of switching proofs grows with length in every corpus, but within tactic-count bins of 8 or more a project
+% DRAFT v24 (Dec 20): "grows with length" -> "rises from the shortest to the longest proofs" (PFR and Navier--Stokes
+% dip between two bins; results/robustness/projects_compare/REPORT.md section 5).
+The share of switching proofs rises from the shortest to the longest proofs in every corpus, but within tactic-count bins of 8 or more a project
 switches in more proofs than Mathlib in 23 of 24 bins, so the gap is not a length effect. Among proofs of 8 or more
 tactics, 64\% of Mathlib proofs never switch against 20\% to 52\% in the projects. The AI $-$ human difference in the
 raw ratio, projects weighted equally, is $+0.078$ [$+0.050$, $+0.106$] over all lengths and $+0.031$ [$-0.009$,
@@ -148,21 +154,25 @@ Riemann hypothesis for Dirichlet L-functions, also free of \texttt{sorry}. We ma
 Our data cannot count \texttt{sorry} or added axioms in the projects: the extraction records traced tactic steps
 % DRAFT r24: said that the Lean sources are not in the repository.
 only, and the projects' Lean sources are not in our repository. None of the 153{,}844, 155{,}018 and 67{,}714
+% DRAFT v24 (Dec 20): admit glossed at its only use.
 % DRAFT r24: the check widened from "is the tactic sorry" to the word anywhere in the tactic text
 % (results/reframe/sorry_scan/REPORT.md, src/markov_lean/sorry_scan.py).
 extracted steps of the Riemann hypothesis, Navier--Stokes and Euler projects contains the word \texttt{sorry} or
-\texttt{admit} anywhere in its tactic text, and in sphere packing about 60 proofs that end in \texttt{sorry} were
+\texttt{admit} (a placeholder of the same kind) anywhere in its tactic text, and in sphere packing about 60 proofs that end in \texttt{sorry} were
 dropped before labelling.
 
 % DRAFT: process wording removed; says why the per-judge rows are not comparable with Mathlib.
-Figure~\ref{fig:projects} gives a per-judge view: the raw ratio and $\rho_{\mathrm{wp}}$ for each project
-under each judge that passes the check of Appendix~\ref{app:third-judge}. Its rows keep each project's own length
+% DRAFT v24 (Dec 20): "passes" -> "meets"; PFR is not in the figure.
+Figure~\ref{fig:projects} gives a per-judge view: the raw ratio and $\rho_{\mathrm{wp}}$ for each project but PFR
+under each judge that meets the judge check of Appendix~\ref{app:third-judge}. Its rows keep each project's own length
 filter rather than the rule above, so they are not comparable with Mathlib.
 
 \begin{figure*}[h]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_projects.pdf}
-  \caption{Every research formalization keeps its areas in runs under every judge. (A) Switch rate between adjacent
+  % DRAFT v24 (Dec 20): "shown" added and the legend's names tied to the text's (no redraw: the judges' run
+  % folders are not in the repository).
+  \caption{Every research formalization shown keeps its areas in runs under every judge. (A) Switch rate between adjacent
   labelled steps over its shuffle expectation (the rate expected when the proof's own labels are shuffled), per project
   and judge. Carleson, the prime number theorem and beyond
   (PNT+) and sphere packing are human-written; Navier--Stokes and Euler are AI-written; the Riemann hypothesis
@@ -171,6 +181,7 @@ filter rather than the rule above, so they are not comparable with Mathlib.
   $\rho_{\mathrm{wp}}$ (adjacent steps against equally similar steps further apart in the same proof). (C) The ratio of A by proof length for each kind of author, all judges pooled. Judges: the
   Claude consensus (the area both Claude judges give a step) and each judge from another model family that meets the judge check
   (Appendix~\ref{app:third-judge}). Lines are 95\% bootstrap intervals over proofs; dashed lines at 1. Proof length
-  filters differ by project here; Table~\ref{tab:projects-like} uses one rule.}
+  filters differ by project here; Table~\ref{tab:projects-like} uses one rule. In the legend, Claude judge is the
+  consensus and Step judge is StepFun; PFR is not shown.}
   \label{fig:projects}
 \end{figure*}

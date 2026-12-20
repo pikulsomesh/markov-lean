@@ -30,12 +30,13 @@ resamples for both labellings of a pair. Besides the one-goal contexts we includ
 requests sent a second time, and Claude Sonnet's \cWhole{} labels of the same steps.
 
 \begin{table*}[t]
+  % DRAFT v24 (Dec 20): run named "one step per request", as in Table 1 and Sections 4-5.
   \caption{Transition structure of Haiku's labels in each reading context against its \cWhole{} labels of the same
   steps (Mathlib). Switches: \cWhole{} / other. $r_\phi$: Spearman correlation of the potentials. Arrivals: Spearman
   correlation of the areas' shares of switch arrivals. JSD excess: matched-halves Jensen-Shannon divergence of the
   switch-matrix rows minus its within-\cWhole{} value. $\Delta$: other minus \cWhole, for the effective number of
   destinations ($D$) and the order information ($I$, bits per move). In brackets: 95\% intervals from 1{,}000 paired
-  bootstrap resamples of proofs. One label per request: the whole proof shown, one step's label asked per request. No bookkeeping line: \cWhole{} without the instruction to give bookkeeping goals the surrounding area. \cGoal, again: the same \cGoal{} requests sent a second time, compared with \cGoal.}
+  bootstrap resamples of proofs. One step per request: the whole proof shown, one step's label asked per request. No bookkeeping line: \cWhole{} without the instruction to give bookkeeping goals the surrounding area. \cGoal, again: the same \cGoal{} requests sent a second time, compared with \cGoal.}
   \label{tab:context-structure}
   \centering\small
   \providecommand{\ctxci}[2]{\begin{tabular}[t]{@{}c@{}}#1\\{\scriptsize #2}\end{tabular}}
@@ -47,7 +48,7 @@ requests sent a second time, and Claude Sonnet's \cWhole{} labels of the same st
     \cGoal & 2{,}065 & 5{,}636 / 3{,}982 & \ctxci{0.22}{[$-$0.22, 0.65]} & \ctxci{0.71}{[0.63, 0.79]} & \ctxci{0.118}{[0.094, 0.136]} & \ctxci{$-$1.33}{[$-$1.73, $-$0.91]} & \ctxci{$-$0.267}{[$-$0.296, $-$0.240]} \\
     \cLem & 1{,}959 & 5{,}601 / 4{,}187 & \ctxci{0.52}{[0.03, 0.95]} & \ctxci{0.70}{[0.60, 0.78]} & \ctxci{0.112}{[0.091, 0.131]} & \ctxci{$-$1.08}{[$-$1.51, $-$0.66]} & \ctxci{$-$0.270}{[$-$0.301, $-$0.243]} \\
     \cNbr & 1{,}959 & 5{,}601 / 6{,}213 & \ctxci{0.29}{[$-$0.15, 0.69]} & \ctxci{0.94}{[0.87, 0.99]} & \ctxci{0.024}{[0.008, 0.038]} & \ctxci{$-$0.05}{[$-$0.38, 0.27]} & \ctxci{$-$0.233}{[$-$0.261, $-$0.207]} \\
-    One label per request & 1{,}787 & 5{,}162 / 3{,}492 & \ctxci{0.02}{[$-$0.48, 0.49]} & \ctxci{0.72}{[0.62, 0.83]} & \ctxci{0.099}{[0.078, 0.120]} & \ctxci{$-$1.07}{[$-$1.48, $-$0.68]} & \ctxci{$-$0.259}{[$-$0.288, $-$0.229]} \\
+    One step per request & 1{,}787 & 5{,}162 / 3{,}492 & \ctxci{0.02}{[$-$0.48, 0.49]} & \ctxci{0.72}{[0.62, 0.83]} & \ctxci{0.099}{[0.078, 0.120]} & \ctxci{$-$1.07}{[$-$1.48, $-$0.68]} & \ctxci{$-$0.259}{[$-$0.288, $-$0.229]} \\
     No bookkeeping line & 1{,}959 & 5{,}601 / 6{,}061 & \ctxci{0.87}{[0.59, 1.00]} & \ctxci{0.98}{[0.95, 1.00]} & \ctxci{0.000}{[$-$0.012, 0.009]} & \ctxci{0.29}{[0.06, 0.53]} & \ctxci{$-$0.023}{[$-$0.046, 0.000]} \\
     \midrule
     \multicolumn{8}{l}{\emph{Yardsticks}} \\
@@ -58,13 +59,17 @@ requests sent a second time, and Claude Sonnet's \cWhole{} labels of the same st
 \end{table*}
 
 % DRAFT: what holds and what does not.
+% DRAFT v24 (Dec 20): one-goal potential range corrected to 0.22-0.52 (REPORT.md section 1: stmt 0.35, goal 0.22,
+% nbr 0.29, lemmas 0.52; 0.02 is the one-step-per-request run); the conclusion now separates order and concentration,
+% which follow the answer format on this sample, from direction, which these samples cannot assign to reading or to
+% answer format (as Section 5); consensus order-information range scoped (no-bookkeeping row -0.001 [-0.018, 0.016]).
 \paragraph{Which areas receive switches holds; direction, concentration and order do not.} The areas' shares of
 switch arrivals keep their ranking in every context (rank correlation 0.70 to 0.98 with the \cWhole{} labels,
 Table~\ref{tab:context-structure}), and every one-goal context keeps measure and integration (28) as an area proofs
 leave ($\phi = -0.11$ under \cWhole{} and $-0.12$ under \cStmt, $-0.10$ and $-0.12$ under \cGoal). Real functions
-(26) stay an area proofs enter under \cStmt{} and \cGoal{} but not with one label per request ($+0.10$ against
+(26) stay an area proofs enter under \cStmt{} and \cGoal{} but not with one step per request ($+0.10$ against
 $-0.01$). The rest moves with the context. The potentials of the one-goal contexts correlate with the
-\cWhole{} potentials at 0.02 to 0.52, with intervals that include 0 for every context except \cLem, below Sonnet's
+\cWhole{} potentials at 0.22 to 0.52, with intervals that include 0 for every context except \cLem, below Sonnet's
 \cWhole{} labels of the same steps (0.55 [0.22, 0.84]) and far below a repeat of the same one-goal requests (0.91
 [0.50, 1.00]); commutative algebra (13) and functional analysis (46), clear sources under \cWhole{} ($-0.18$ and
 $-0.22$ against \cStmt), have potentials near 0 when Haiku reads one goal. Switch destinations differ beyond sampling
@@ -73,18 +78,26 @@ falls by 0.23 to 0.28 bits per move, from 0.381 [0.351, 0.408] bits under \cWhol
 \cStmt{} and 0.114 [0.095, 0.133] under \cGoal, and the irreversibility in excess of the shuffle falls from 0.055
 [0.042, 0.068] to 0.015 [0.002, 0.028] under \cGoal. The analysis hubs lose weight: real functions, measure and
 integration and general topology (26, 28, 54) hold 42.8\% of switch endpoints under \cWhole{} and 31.9\% under \cGoal,
-while number theory (11) gains 2.6 [1.1, 4.2] points. The one-label-per-request run, which shows the whole proof,
-behaves like the one-goal contexts on every one of these quantities, and dropping the bookkeeping line from the
-\cWhole{} prompt changes none of them much (JSD excess 0.000 [$-$0.012, 0.009]), so the structure follows from
-writing all labels of a proof in one answer more than from seeing the proof. \cNbr{} sits between: its destinations
-are close to the \cWhole{} ones (JSD excess 0.024 [0.008, 0.038]), its order information is not. Against the
-consensus labels of the same steps the picture is the same (order information lower by 0.14 to 0.19 bits in every
-other context).
+while number theory (11) gains 2.6 [1.1, 4.2] points. The run written one step per request, which shows the whole
+proof, behaves like the one-goal contexts on concentration, order information and the hubs (1.07 fewer effective
+destinations, 0.259 bits less order information), and dropping the bookkeeping line from the \cWhole{} prompt changes
+none of them much (JSD excess 0.000 [$-$0.012, 0.009]). On this sample, then, the short-range order and the
+concentration of switches follow from writing all labels of a proof in one answer more than from seeing the proof;
+measured by $\rho_{\mathrm{wp}}$ instead, writing all labels in one answer accounts for 30\% to 65\% of the gap
+between whole-proof and goal-only labels (Section~\ref{sec:switches}). The direction is another matter. The potentials of the one-step-per-request labels correlate with the \cWhole{} ones at
+0.02 [$-$0.48, 0.49] (1{,}787 proofs), but those of the goal-only labels reach only 0.22 [$-$0.22, 0.65] on the
+2{,}065 proofs of this sample, against 0.51 [0.20, 0.74] on all 8{,}184 proofs (Appendix~\ref{app:one-goal-wide}).
+With intervals this wide, these samples cannot tell whether the direction follows the reading or the answer format.
+\cNbr{} sits between: its destinations are close to the \cWhole{} ones (JSD excess 0.024 [0.008, 0.038]), its order
+information is not. Against the consensus labels of the same steps the picture is the same: order information is
+lower by 0.14 to 0.19 bits in every one-goal context and with one step per request, and unchanged without the
+bookkeeping line ($-0.001$ [$-0.018$, 0.016]).
 
 % DRAFT: mixing.
+% DRAFT v24 (Dec 20): run named "one step per request".
 \paragraph{Mixing.} The observed minus shuffled distance to the proof's mix of areas is 0.076 [0.068, 0.083] at lag
 1 under \cWhole{} on the 1{,}787 proofs all four labellings share, and 0.017 to 0.020 under \cStmt, \cGoal{} and one
-label per request; from lag 4 on it is within 0.012 of 0 in every context (Figure~\ref{fig:context-structure}B). That
+step per request; from lag 4 on it is within 0.012 of 0 in every context (Figure~\ref{fig:context-structure}B). That
 a proof keeps its mix of areas and not their order (Section~\ref{sec:home}) therefore holds in every context; what
 the context changes is how much the next one to three steps depend on the order.
 

@@ -224,6 +224,18 @@ def chosen_table(case: dict) -> str:
     return "\n".join(lines)
 
 
+# DRAFT v24 (Dec 20): raw LaTeX paragraph placed after a case's description (results/rebuild/transfer/REPORT.md,
+# supplementary StepFun run, row Riemann hypothesis; prediction.csv and differences.csv rows rh,switch).
+CASE_EXTRA = {
+    "rh": (
+        r"Mathlib's switch matrix predicts where this repository's switches go better than the other repositories do. "
+        r"On its proofs of 8 or more tactics (585 switches), scored by log loss in bits per switch (lower is better), Mathlib's matrix gives 4.47 [4.21, 4.77] bits against 5.60 [5.28, 5.92] for a matrix estimated on the other StepFun-labelled repositories (leave one project out), a difference of $-1.13$ [$-1.53$, $-0.73$] bits in Mathlib's favour (Appendix~\ref{app:transfer}). "
+        r"Mathlib's destination frequencies alone do about as well, 4.40 [4.22, 4.58] bits (Mathlib's matrix minus the frequencies: $+0.07$ [$-0.21$, $+0.40$]). "
+        r"Mathlib's matrix comes from the Claude consensus and this repository's labels from StepFun, so the comparison also crosses judges."
+    ),
+}
+
+
 def case_tex(case: dict, full: bool = False) -> str:
     c = case["case"]
     s = _primary_stats(case)
@@ -249,6 +261,8 @@ def case_tex(case: dict, full: bool = False) -> str:
     out.append(intro.strip())
     if case.get("case_summary"):
         out.append(prose(case["case_summary"]))
+    if CASE_EXTRA.get(c):
+        out.append(CASE_EXTRA[c])
     for w in shown_walkthroughs(case, full):
         out.append(walkthrough_tex(case, w))
     if not full:
@@ -321,8 +335,8 @@ def appendix_tex(built: dict, full: bool = False) -> str:
         r"differs from its label at the previous labelled step, and that label is in bold. ``Agr.'' is the share "
         r"of judges that gave the plurality label. Steps marked nested are parents of nested tactic blocks, which "
         r"the extractor also records as separate steps. The judges of other families skipped them, so the counts "
-        r"for the cases judged by StepFun leave them out; the Claude judges labelled them, so the counts for PFR, "
-        r"whose main judge is the Claude pair, include them, as does the mean agreement of every case. For "
+        r"for the cases judged by StepFun leave them out; the Claude judges labelled some of them (none in the "
+        r"AI-written parts), so the counts for PFR, whose main judge is the Claude pair, include those, as does the mean agreement of every case. For "
         r"proofs of more than 22 steps we show the first four and last two steps and the steps around each switch; "
         r"the column headed \# is the step number, and the other columns are judges. The "
         r"notes describe each switch from the tactic and goal; where a switch only follows a change of notation, "

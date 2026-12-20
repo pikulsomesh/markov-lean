@@ -86,7 +86,10 @@ largely by its own system; it has no Claude labels, so it enters only this premi
 Claude-consensus comparison of Appendix~\ref{app:projects-like}. FLT regular, sphere eversion and LeanAPAP add
 human-written projects that have premise labels only; the Riemann
 hypothesis project mixes AI and human authorship and sits in neither group.
-Exact extraction records a nested tactic block twice, once as the parent step
+% DRAFT v24 (Dec 20): 'exact extraction' defined at first use (results/review3/ai_vs_human/REPORT.md: steps traced in
+% Lean, premises from Lean's elaboration; the human rows use names cited in the source text of layout-split steps).
+\emph{Exact extraction}, which traces each proof in Lean and takes each step's premises from Lean's elaboration
+rather than from the names written in the source text, records a nested tactic block twice, once as the parent step
 and once per child, which makes consecutive steps look alike: parent--child
 pairs are 14.6\% of adjacent pairs in Navier--Stokes and 18.0\% in Euler,
 against 1.8\% in the labelled Mathlib proofs. Figure~\ref{fig:ai-vs-human} therefore
@@ -118,9 +121,11 @@ coherent than reported, not less.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{figures/fig_project_gaps.pdf}
+  % DRAFT v24 (Dec 20): the undefined 'margin' dropped; the clause now says which gap size cannot be ruled out
+  % (upper ends +0.065, +0.064, +0.068; snapshot/results_macros.tex resPJ*AIHHi).
   \caption{Under every judge the AI $-$ human difference is small and its
-  interval includes 0 but reaches past the $\pm 0.05$ margin, so the design
-  can neither find a gap nor rule one out; the mixed-authorship Riemann
+  interval includes 0 but reaches past $+0.05$, so the design
+  can neither find a gap nor rule out one of that size; the mixed-authorship Riemann
   hypothesis project (RH) is less coherent than both groups. Differences in the
   switch ratio (switch rate between adjacent labelled steps over its
   shuffle expectation, the rate if the proof's own labels were in random

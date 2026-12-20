@@ -154,7 +154,8 @@ difference, shuffled minus in order, is $-0.028$ [$-0.068$, 0.013] against the p
 [$-0.037$, 0.110] against the fresh run; Haiku's is $+0.090$ [0.011, 0.175] and $+0.082$ [0.003, 0.164], and
 Sonnet's is near 0 in both.
 % DRAFT r19: the reading-order version named as a different estimand on other steps and cells.
-The third block is the reading-order test of Appendix~\ref{app:reading-order}, a different estimand: the shuffled
+% DRAFT v24 (Dec 20): 'test' replaced by 'control'.
+The third block is the reading-order control of Appendix~\ref{app:reading-order}, a different estimand: the shuffled
 labels' ratio in proof order with the judge's reading distance held fixed, minus Equation~\ref{eq:within-proof} on
 the fresh in-order run, with cells fitted on the 300 control proofs and each run's own labelled steps; for the
 consensus it is $+0.169$ [$-0.048$, 0.390], from 0.82 to 0.99.
@@ -196,7 +197,11 @@ Haiku's labels are partly shaped by the order in
 which it reads the steps. If the judges' context made the coherence, shuffling would move the consensus ratio
 toward 1, a shift of about $+0.10$. The comparison with the production labels excludes a shift that large; the
 comparison with the fresh in-order run does not, and the 0.05 between the two comparisons is the judges' own
-run-to-run variation. This control therefore argues against, but does not rule out, a context-made order effect;
+run-to-run variation.
+% DRAFT v24 (Dec 20): narrowed to the reading order; the one-answer share as in Section switches ('Two readings').
+This control speaks only to the order in which the judges read the steps: it argues against, but does not rule out,
+a coherence made by that reading order. It does not speak to labels written together in one answer, which account
+for 30\% to 65\% of the gap between whole-proof and goal-only labels (Section~\ref{sec:switches});
 Appendix~\ref{app:one-goal} removes the context altogether.
 
 \subsection{Is coherence made by the judge's context?}
@@ -252,7 +257,8 @@ proofs therefore mixes proofs that differ in how often they switch, which is
 why Equation~\ref{eq:within-proof} compares pairs only within a proof
 (Appendix~\ref{app:confound}).
 
-\emph{Judges shown shuffled proofs.} To test whether the judges' reading
+% DRAFT v24 (Dec 20): 'To test whether' replaced.
+\emph{Judges shown shuffled proofs.} To see whether the judges' reading
 % DRAFT (Dec 13, data-flow check): 300 relabelled, 265 with consensus in both orders (raw ratio), 257 with consensus in every run (cross-run comparisons).
 order makes the runs, both judges labelled 300 proofs again
 % DRAFT r20: 'sampled' replaced by how the proofs were drawn (first 300 of the label-stratified order).
@@ -301,7 +307,8 @@ area against the pair's goal distance, for adjacent (lag 1) and far
 The judges read a whole proof in one call, so a judge can give neighbouring steps one area because it reads them
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 % DRAFT v23 (Dec 20): the StepFun judge pointed to its model table (Appendix judge-families is about errors by area).
-together. To remove that context, one judge from another model family (\resOGModel{}, the StepFun judge;
+% DRAFT v24 (Dec 20): model named in words, as in the main text (the macro prints the API string).
+together. To remove that context, one judge from another model family (Step~5 Preview, the StepFun judge;
 Table~\ref{tab:judge-models}) labelled \resOGProofs{} sampled Mathlib proofs twice: once as in production,
 the whole proof in one call, and once with one goal per call, showing the theorem statement and that goal only.
 On the \resOGSteps{} steps of \resOGProofsUsed{} proofs labelled in both conditions the two agree on

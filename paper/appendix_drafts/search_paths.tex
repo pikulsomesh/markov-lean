@@ -74,7 +74,8 @@ depth 2), so the pattern seen in longer human proofs, which keep to their
 dominant area (the area most of their labelled steps have; Appendix~\ref{app:dynamics}) and make short detours from
 it, has no room to appear.
 
-\paragraph{Failed attempts neither stall in one area nor wander.}
+% DRAFT v24 (Dec 20): "wander" replaced, as in the title.
+\paragraph{Failed attempts neither stall in one area nor move between areas.}
 To compare attempts of equal length we take the first four expansions of
 every miniF2F attempt not yet solved after them: 833 attempts on 123
 theorems, of which 638 end unsolved and 195 are solved later. With confident
@@ -155,10 +156,12 @@ needs at least four expansions for, the shares are 35.1\%, 35.1\% and 25.2\%;
 where the sequences part, they part at the sixth or seventh expansion under the
 area priors and the fifth under random scores (medians). The 12-expansion run
 and PutnamBench give the same picture (Table~\ref{tab:search-paths-divergence}).
-Together with the previous paragraphs this explains the null result of
+% DRAFT v24 (Dec 20): "null result" reworded; "less than" -> "no more than", to match the heading (identical
+% sequences 59.9% and 59.9% against 52.8% for random scores, intervals overlapping).
+Together with the previous paragraphs this explains why the area priors leave the solve rate unchanged in
 Appendix~\ref{sec:search}: the eight candidates at a node rarely lead to
 different areas, so an area score has little to choose between, and the
-prior changes the search less than random scores do.
+prior changes the search no more than random scores do.
 
 \paragraph{What this means for steering search by area.}
 \emph{[speculative]} At the scale of competition problems a search attempt
@@ -181,9 +184,10 @@ edges that keep the goal's target (the statement still to be proved; open marker
 \textbf{B}: share of miniF2F search attempts, failed or solved, and of human
 proofs of one to six tactics whose labelled states span two or more areas,
 with confident classifier labels (probability $\geq 0.5$) and constant labels.
+% DRAFT v24 (Dec 20): panel C's last row (All four) explained.
 \textbf{C}: AUROC for an attempt ending unsolved, from its first four
-expansions, among the 833 miniF2F attempts still open after them; dashed line
-at chance. Bars are 95\% bootstrap intervals over theorems.}
+expansions, among the 833 miniF2F attempts still open after them; the last row is the logistic model on all four
+features; dashed line at chance. Bars are 95\% bootstrap intervals over theorems.}
 \label{fig:search-paths}
 \end{figure}
 

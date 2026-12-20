@@ -24,10 +24,12 @@ Proofs are chosen by a fixed rule on the case's main judge's labels, never by ha
 
 \emph{Reading the tables.} A row is one tactic step, and a label is the MSC 2020 two-digit area a judge gave the goal before the step. A $\triangleright$ marks a step where the main judge's label differs from its label at the previous labelled step, and that label is in bold. ``Agr.'' is the share of judges that gave the plurality label. % DRAFT v23 (Dec 20): the judges of other families skip nested parents, the Claude judges label them; the PFR counts
 % (main judge Claude) include them, e.g. sum_condMutual_le: 15 labelled steps and 5 switches only with steps 0 and 12.
+% DRAFT v24 (Dec 20): the Claude judges labelled only some nested parents (none in Navier--Stokes, Euler or RH;
+% walkthrough files: PNT+ 26/10, Carleson 9/5, sphere packing 6/0, PFR 19/12 labelled/unlabelled); "include them" -> "include those".
 Steps marked nested are parents of nested tactic blocks, which the extractor also records as separate steps. The
 judges of other families skipped them, so the counts for the cases judged by StepFun leave them out; the Claude
-judges labelled them, so the counts for PFR, whose main judge is the Claude pair, include them, as does the mean
-agreement of every case. For proofs of more than 22 steps we show the first four and last two steps and the steps around each switch; the column headed \# is the step number, and the other columns are judges. The notes describe each switch from the tactic and goal; where a switch only follows a change of notation, as when \texttt{linarith} or \texttt{positivity} closes a side inequality inside an analytic argument, the note says so. The full goals, states and labels are in the released walkthrough files.
+judges labelled some of them (none in the AI-written parts), so the counts for PFR, whose main judge is the Claude
+pair, include those, as does the mean agreement of every case. For proofs of more than 22 steps we show the first four and last two steps and the steps around each switch; the column headed \# is the step number, and the other columns are judges. The notes describe each switch from the tactic and goal; where a switch only follows a change of notation, as when \texttt{linarith} or \texttt{positivity} closes a side inequality inside an analytic argument, the note says so. The full goals, states and labels are in the released walkthrough files.
 
 \begin{table}[h]
 \centering
@@ -83,6 +85,10 @@ The Riemann hypothesis and the generalized Riemann hypothesis (GRH) for Dirichle
 % DRAFT (Dec 14 r15): reworded so it does not read as a proof of the open problem; what is formalized is said, and we
 % make no claim about the main theorem (configs/cases/rh.yaml; configs/walkthroughs/annotations.yaml changed to match).
 This project is a large Lean development built around statements of the Riemann hypothesis and the generalized Riemann hypothesis for Dirichlet L-functions, with supporting libraries on CM fields, adeles, lattices and perfect rings; we use its tactic proofs only as data and make no claim about its main theorem. In the walkthroughs most labelled steps sit in number theory (11) or commutative algebra (13); the switches are short excursions into measure and integration (28), real functions (26) or linear algebra (15) when an analytic bound or dimension count is needed, plus several moves that follow the notation of \texttt{ring}, \texttt{field} or \texttt{simp} rather than a change of method.
+
+% DRAFT v24 (Dec 20): RH transfer added back (results/rebuild/transfer/REPORT.md supplementary run, row Riemann
+% hypothesis; prediction.csv and differences.csv rows rh,switch). Generated from CASE_EXTRA in walkthroughs_tex.py.
+Mathlib's switch matrix predicts where this repository's switches go better than the other repositories do. On its proofs of 8 or more tactics (585 switches), scored by log loss in bits per switch (lower is better), Mathlib's matrix gives 4.47 [4.21, 4.77] bits against 5.60 [5.28, 5.92] for a matrix estimated on the other StepFun-labelled repositories (leave one project out), a difference of $-1.13$ [$-1.53$, $-0.73$] bits in Mathlib's favour (Appendix~\ref{app:transfer}). Mathlib's destination frequencies alone do about as well, 4.40 [4.22, 4.58] bits (Mathlib's matrix minus the frequencies: $+0.07$ [$-0.21$, $+0.40$]). Mathlib's matrix comes from the Claude consensus and this repository's labels from StepFun, so the comparison also crosses judges.
 
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 \paragraph{Typical switching: \texttt{tsum\_\allowbreak{}inv\_\allowbreak{}norm\_\allowbreak{}realCoord\_\allowbreak{}pow\_\allowbreak{}le}.} From \texttt{src/\allowbreak{}New/\allowbreak{}One\allowbreak{}Lift/\allowbreak{}Comparison\allowbreak{}Operator/\allowbreak{}Theta\allowbreak{}Kernel\allowbreak{}Estimates.\allowbreak{}lean}. The proof has 7 steps, 6 of them labelled; StepFun switches area 2 times (1 immediate return), a switch rate of 0.40 against a shuffled rate of 0.33.

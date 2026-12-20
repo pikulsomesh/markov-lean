@@ -6,11 +6,15 @@
 \section{What goes with a move, and where the judges disagree}
 \label{app:triggers}
 
+% DRAFT v24 (Dec 20): framing brought in line with the main text (how often proofs switch depends on who labels
+% and how they read); "coherence ratio" replaced by the ratio defined in the Terms paragraph.
 This appendix asks three questions of the labels the paper already has, with no new model calls:
 which tactics are followed by a change of area, how proof length and difficulty relate to the
-coherence ratio, and where the two Claude judges disagree. The last question matters because the
-judges' disagreements are the main threat to the paper's answer, and Appendix~\ref{app:formal-noise}
-shows that only some kinds of label noise leave the ratio interpretable.
+ratio of switches to their shuffle expectation, and where the two Claude judges disagree. The last
+question matters because the main text finds that how often proofs switch depends on who labels them
+and how they are read (Sections~\ref{sec:reliability} and~\ref{sec:switches}), and
+Appendix~\ref{app:formal-noise} shows that only some kinds of label noise leave the ratio
+interpretable.
 
 \subsection{Terms and setup}
 \label{app:triggers-terms}
@@ -26,7 +30,10 @@ goal into the second. A \emph{switch} is a move whose two areas differ. For any 
 in random order (Equation~\ref{eq:shuffle-main}); a ratio below 1 means the proof stays in an area longer
 than its own mix of areas would suggest. Here the ratio pools moves across proofs, so long proofs
 weigh more than in the per-proof average of the main text; on the Mathlib sample the pooled ratio is
-0.66 [0.65, 0.67] against the main text's raw 0.71.
+0.66 [0.65, 0.67] against the main text's raw ratio $\rho$ of 0.71.
+% DRAFT v24 (Dec 20): "coherent" defined.
+We call a set of moves more \emph{coherent} the lower its ratio, that is, the longer its proofs stay in an area
+relative to their own mix of areas.
 
 A switch away from area $a$ is a \emph{detour} if $a$ comes back later in the proof and a \emph{lasting
 move} if it never does. Near the end of a proof every switch looks lasting, so we count only
@@ -82,8 +89,11 @@ The order holds for Sonnet alone (structural 0.53, exact/apply 0.84); with Haiku
 rewrites (0.62) are more coherent than structural tactics (0.67), and exact/apply stays near the end (0.78).
 Structural tactics are also the most coherent family in each research project with enough moves:
 PNT+ (0.50 [0.44, 0.56]), Carleson (0.45 [0.40, 0.50]), sphere packing (0.47) and the
-polynomial Freiman--Ruzsa project (PFR, 0.47), and exact/apply is the least coherent of the large
-families in all four. Introducing variables or splitting cases keeps the goal's subject; closing a goal
+% DRAFT v24 (Dec 20): scoped; in sphere packing arithmetic automation (267 moves, 0.90) is above exact/apply
+% (428 moves, 0.75) (move_triggers families.csv, consensus rows).
+polynomial Freiman--Ruzsa project (PFR, 0.47). Exact/apply is the least coherent of the large families in PNT+,
+Carleson and PFR (0.74 to 0.79); in sphere packing arithmetic automation is less coherent (0.90, 267 moves) than
+exact/apply (0.75, 428 moves). Introducing variables or splitting cases keeps the goal's subject; closing a goal
 with a lemma, or handing it to automation, is where a different area is most likely to appear next.
 
 The families differ more in what happens after a switch (Figure~\ref{fig:triggers}B). A switch made by
@@ -156,9 +166,13 @@ per doubling).
 \paragraph{Difficulty.}
 We have no direct measure of how hard a theorem is, so we tried four proxies on Mathlib: the length of
 the statement, the number of hypotheses, citations per step and the share of \texttt{have} steps.
-After standardising for labelled length, the ratio is between 0.62 and 0.71 in every tercile of every
-proxy. The largest difference is for citations per step, where proofs in the lowest tercile have a
-ratio of 0.62 [0.60, 0.66] and those in the highest 0.67 [0.65, 0.68]. Within the library, the proxies
+% DRAFT v24 (Dec 20): hypotheses grouped 0 / 1-2 / 3+, not terciles; the largest spread is for hypotheses
+% (move_triggers REPORT.md, difficulty table).
+We group three proxies into terciles and the number of hypotheses into 0, 1 or 2, and 3 or more (80, 539 and
+7{,}160 proofs). After standardising for labelled length, the ratio is between 0.62 and 0.71 in every group of
+every proxy. The largest difference is for the number of hypotheses, from 0.63 [0.54, 0.72] for proofs with none
+to 0.71 [0.66, 0.75] for one or two; among the terciles it is for citations per step, 0.62 [0.60, 0.66] in the
+lowest and 0.67 [0.65, 0.68] in the highest. Within the library, the proxies
 we can compute say little about coherence beyond length.
 
 \paragraph{Tactic mix and the research projects.}
@@ -183,7 +197,8 @@ switch rate comes from proofs that span more areas, not from less coherent order
   consensus (the area both Claude judges give a step) steps before and after differ) and in run interiors (they agree).
   \textbf{(B)} For each pair of areas in Mathlib, its share of judge disagreements against its share
   of consensus switches (log scales; dashed line: equal shares).
-  \textbf{(C)} The raw coherence ratio on Mathlib when disagreeing steps are dropped (the paper) or
+  % DRAFT v24 (Dec 20): "raw ratio" as in the main text.
+  \textbf{(C)} The raw ratio $\rho$ on Mathlib when disagreeing steps are dropped (the paper) or
   kept and given one of several labels.}
   \label{fig:triggers-disagree}
 \end{figure}
@@ -244,7 +259,8 @@ judges disagree among themselves on about two thirds of steps wherever they are 
 [0.97, 1.12] and 1.09 [0.98, 1.20]), which says more about those judges on those projects than about
 boundaries.
 
-\subsection{What the disagreements mean for the coherence ratio}
+% DRAFT v24 (Dec 20): heading uses the ratio's name in the main text.
+\subsection{What the disagreements mean for the raw ratio}
 \label{app:triggers-noise}
 
 Proposition~\ref{prop:noise} says that independent symmetric label noise can only pull the observed

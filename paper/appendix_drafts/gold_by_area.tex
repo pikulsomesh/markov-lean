@@ -49,8 +49,10 @@ Recall says how often an area is found; precision says how often a judge's label
 from, is right.
 Intervals are 95\% Wilson score intervals, an interval for a proportion that stays inside $[0,1]$ and keeps its
 coverage at small counts. Expert steps come in clusters of up to a few steps per proof, so for them we also resample
-whole proofs (2{,}000 bootstrap draws); the two intervals agree to within 0.04 for every overall accuracy, and the
-REPORT lists both for every area.
+% DRAFT v24 (Dec 20): the 0.04 agreement has one exception, the statement-hidden StepFun row (Wilson [0.817, 0.993],
+% proof bootstrap [0.885, 1.000]; results/gold_by_area/accuracy_step_sure.csv).
+whole proofs (2{,}000 bootstrap draws); the two intervals agree to within 0.04 for every overall accuracy but the
+statement-hidden StepFun row (27 steps; 0.07), and the REPORT lists both for every area.
 We rank a judge's areas only where the area has at least 10 gold items; below that we show the counts and say
 nothing more.
 
@@ -60,8 +62,11 @@ On the 533 statements, accuracy runs from 0.76 [0.72, 0.80] (Nemotron 30B) to 0.
 Mistral at 0.93 [0.90, 0.95]; Haiku has 0.91 [0.88, 0.93] and Sonnet 0.90 [0.87, 0.92]
 % DRAFT r20: the two interval methods named (Wilson here; Section 4.1 uses the percentile bootstrap over statements,
 % results/gold_by_source/judge_accuracy/judge_accuracy.json).
-(Figure~\ref{fig:gold-by-area}C, squares). These are Wilson intervals; Appendix~\ref{app:main-full} gives percentile
-bootstrap intervals over statements for the same accuracies, [0.886, 0.934] and [0.871, 0.921].
+% DRAFT v24 (Dec 20): app:main-full does not hold these intervals; they are given here, from
+% results/gold_by_source/judge_accuracy/judge_accuracy.md, and Section 4 gives the point values.
+(Figure~\ref{fig:gold-by-area}C, squares). These are Wilson intervals; Section~\ref{sec:reliability} reports the same
+two accuracies, whose percentile bootstrap intervals over statements (2{,}000 resamples) are [0.886, 0.934] for Haiku
+and [0.871, 0.921] for Sonnet.
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 On the expert steps (circles), Claude has 0.81 [0.76, 0.86], StepFun one goal 0.87 [0.82, 0.91], Nemotron 120B 0.74
 [0.68, 0.79], Nemotron 550B 0.82 [0.77, 0.86] and Nemotron 30B 0.44 [0.38, 0.50].
@@ -121,8 +126,10 @@ These are pairs where the mathematics overlaps: a polynomial ring is a commutati
 and a Lebesgue integral of a real function is both 26 and 28.
 
 \paragraph{Where in a proof the errors fall.}
-The expert steps were drawn in four strata: both steps of a sampled pair where the Claude consensus switches area,
-and pairs where it stays (Appendix~\ref{app:expert}).
+% DRAFT v24 (Dec 20): the four strata named (adjacent or far pairs, crossed with switch or stay;
+% results/robustness/rechecks/REPORT.md).
+The expert steps were drawn in four strata: both steps of a sampled adjacent or far pair where the Claude consensus
+switches area, and such pairs where it stays (Appendix~\ref{app:expert}).
 % DRAFT r17: one interval per figure: exact (Clopper-Pearson) intervals, as in Appendix rechecks and the main text
 % (results/robustness/rechecks/REPORT.md, part 4); were Wilson intervals.
 Claude's accuracy is 0.90 [0.84, 0.94] on the 193 sure steps of stays and 0.56 [0.42, 0.68] on the 61 sure steps at

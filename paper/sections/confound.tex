@@ -179,9 +179,10 @@ makes near-identical goals switch far more often than the judges' do) and
 % DRAFT v23 (Dec 20): the error rate of these values named (results/review3/calibration/REPORT.md, noise 0.02 rows).
 (Figure~\ref{fig:confound-calibration}). With no order effect and $\varepsilon=0.02$,
 $\rho_{\mathrm{wp}}$ (all three measures) is 0.994, 0.973 and 1.003 for the
-three labellers, and 0.957 for the full-state labeller without noise; the
-permutation test rejects at 5\% in 14\%, 74\% and 0\% of replicates, so it is
-liberal when labels are a near-deterministic function of the full goal, but
+three labellers, and 0.957 for the full-state labeller without noise;
+% DRAFT v24 (Dec 20): 'permutation test rejects ... liberal' replaced by the comparison it makes.
+$\rho_{\mathrm{wp}}$ falls below the 5\% quantile of its stratified permutation null in 14\%, 74\% and 0\% of
+replicates, so that null is too narrow when labels are a near-deterministic function of the full goal, but
 % DRAFT (Dec 14 r15): qualified: true for independent errors only; persistent errors can reach 0.90 with no order.
 no labeller without an order effect and with independent errors at these rates comes near the judges' 0.90; errors
 that persist across steps can (Appendix~\ref{app:error_persistence}). Where
@@ -196,7 +197,8 @@ full-state labeller). Dividing by the classifier's ratio (0.96) is right
 for the full-state labeller ($-0.003$) and overcorrects by about 0.03 for
 the other two. 
 % DRAFT (Dec 14 r15): conditional on error-free labels; not an established order effect.
-If the judges' errors were independent at these rates, the order effect beyond goal content would be between 5
+% DRAFT v24 (Dec 20): 5 corrected to 6 (adjusted ratio 0.937, 6.3% fewer; raw 0.897, 10.3% fewer).
+If the judges' errors were independent at these rates, the order effect beyond goal content would be between 6
 and 10\% fewer switches, bracketed by the raw and the classifier-adjusted ratio; with persistent errors at measured
 rates the same ratios are also reached with no order (Appendix~\ref{app:error_persistence}).
 
@@ -208,8 +210,9 @@ rates the same ratios are also reached with no order (Appendix~\ref{app:error_pe
 (A) $\rho_{\mathrm{wp}}$ (all three similarity measures) against the true
 effect $\tau$ for three goal-only labellers, which label each goal on its own (mean $\pm$ s.d.); dashed line
 $y=x$, dash-dotted line the judges' 0.90. (B) $\rho_{\mathrm{wp}}$ with no
-order effect ($\gamma=0$) and the share of replicates the stratified
-permutation test rejects at 5\%. (C) Bias (mean minus $\tau$) of each
+% DRAFT v24 (Dec 20): the percentages printed in panel B (``rejected at 5%'') defined without test wording.
+order effect ($\gamma=0$); the percentages printed in the panel (``rejected at 5\%'': 14\%, 74\% and 0\%) are the
+shares of replicates whose $\rho_{\mathrm{wp}}$ falls below the 5\% quantile of its stratified permutation null. (C) Bias (mean minus $\tau$) of each
 estimator where $\tau=0.90$: within-proof and pooled matched ratios in the
 all-three and cosine cells, and the plain shuffle ratio.}
 \label{fig:confound-calibration}

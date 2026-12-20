@@ -9,12 +9,14 @@
 \label{app:paired-stats}
 
 % DRAFT r29
+% DRAFT v24 (Dec 20): 'calibrated' renamed classifier-adjusted (the paper's term); 'pilot proofs' here are the 7,781
+% proofs with two or more consensus-labelled steps (results/error_persistence/REPORT.md), now said so.
 % DRAFT v23 (Dec 20): opening no longer says the main text lacks these; Section 4 now quotes the paired contrasts.
 \paragraph{Method.} This appendix gives two quantities that other appendices give without pairing or at one setting
 only, and that Section~\ref{sec:switches} quotes. First, the \emph{tree-edge ratio} is the within-proof matched ratio $\rho_{\mathrm{wp}}$ (the
 rate of area switches between two steps, divided by the rate between steps of the same proof and goal-similarity
 cell that are far apart; 1 means no order) computed on goal-tree edges, a goal and a goal it produces, against pairs
-3 to 10 tree edges apart (Appendix~\ref{app:goal_tree}). Its \emph{calibrated} value divides it by the same ratio
+3 to 10 tree edges apart (Appendix~\ref{app:goal_tree}). Its \emph{classifier-adjusted} value divides it by the same ratio
 for a goal-only classifier, a linear classifier that reads one goal state and is trained, cross-fitted by file, on
 the labels of the same reading context. Each context (what the labeller reads per request:
 \cWhole, \cStmt, \cGoal, \cNbr, \cLem; Appendix~\ref{app:claude-one-goal}) was given its own interval. Here every
@@ -24,7 +26,8 @@ both sides of each contrast, so the contrast \cWhole{} over (or minus) another c
 contrast; intervals are 95\% percentile intervals. Second, the \emph{no-order reference} is the $\rho_{\mathrm{wp}}$
 that labels with no order effect give: three goal-only labellers (\emph{soft full-state}, draws from a classifier's
 softened scores on the full goal state; \emph{full-state}, that classifier's own label; \emph{target only}, the same
-classifier trained on the goal's target alone) on the consensus-labelled steps of the 7{,}781 pilot proofs, then
+classifier trained on the goal's target alone) on the consensus-labelled steps of the 7{,}781 proofs with two or more
+consensus-labelled steps, then
 label errors and \emph{off-by-one shifts}, labels that belong to the next step (Appendix~\ref{app:error_persistence}).
 We keep the error settings of that appendix (error share and continuation of an error run: none; weakest 0.065 and
 0; central 0.097 and 0.039; strongest 0.185 and 0.144; the shares are set from gold accuracy, the continuation from
@@ -32,31 +35,32 @@ agreement between labellings) and run the shift share over 0, 2, 4.6, 7.5, 10, 1
 replicates per labeller, setting and share (Monte Carlo standard error of each mean at most 0.0007).
 
 % DRAFT r29
+% DRAFT v24 (Dec 20): 'calibrated' renamed classifier-adjusted, in text, table and captions.
 \paragraph{Paired goal-tree contrasts.} Table~\ref{tab:paired-tree} and Figure~\ref{fig:paired-stats}A give the
-contrasts. Each context's own calibrated interval includes 1 except the whole proof's, but the paired contrasts are
-the direct comparison: whole-proof tree edges switch at 0.75 to 0.78 times the calibrated rate of each other
+contrasts. Each context's own classifier-adjusted interval includes 1 except the whole proof's, but the paired contrasts are
+the direct comparison: whole-proof tree edges switch at 0.75 to 0.78 times the classifier-adjusted rate of each other
 context, and every interval lies below 1, also against \cNbr{} (0.784 [0.688, 0.896]), the other context with the lowest
-ratio of its own. The raw (uncalibrated) contrasts give 0.719 to 0.811. On the 2{,}114 proofs labelled in
-\cWhole, \cStmt{} and \cGoal{} (26{,}209 tree edges on the steps labelled in all three), the calibrated contrasts are
+ratio of its own. The raw (unadjusted) contrasts give 0.719 to 0.811. On the 2{,}114 proofs labelled in
+\cWhole, \cStmt{} and \cGoal{} (26{,}209 tree edges on the steps labelled in all three), the classifier-adjusted contrasts are
 0.771 [0.677, 0.880] over \cStmt{} and 0.757 [0.661, 0.870] over \cGoal.
 
 \begin{table}[h]
   \centering
   \small
   \caption{Tree-edge ratios of Claude Haiku 5.5's labels by reading context, on the 2{,}000 proofs labelled in all
-  five contexts (26{,}151 goal-tree edges, the same in every context). Calibrated: divided by the ratio of a
-  goal-only classifier trained on the same context's labels. Whole over X and whole minus X: the \cWhole{} value
+  five contexts (26{,}151 goal-tree edges, the same in every context). Adjusted: the classifier-adjusted ratio,
+  divided by the ratio of a goal-only classifier trained on the same context's labels. Whole over X and whole minus X: the \cWhole{} value
   over, and minus, the row's value, from one set of 2{,}000 proof resamples for both (paired). 95\% percentile
-  intervals. The \cWhole{} context's own ratios: 0.694 [0.660, 0.729] raw, 0.728 [0.660, 0.804] calibrated.
-  Table~\ref{tab:contexts} gives each context's calibrated ratio from its own 500 resamples instead of these 2{,}000
+  intervals. The \cWhole{} context's own ratios: 0.694 [0.660, 0.729] raw, 0.728 [0.660, 0.804] adjusted.
+  Table~\ref{tab:contexts} gives each context's adjusted ratio from its own 500 resamples instead of these 2{,}000
   (\cWhole: 0.728 [0.660, 0.803]), so the interval ends there differ slightly from these.}
   \label{tab:paired-tree}
   \setlength{\tabcolsep}{3pt}
   \begin{tabular}{lcccc}
     \toprule
-    & Calibrated & \multicolumn{2}{c}{Whole over X} & Whole minus X \\
+    & Adjusted & \multicolumn{2}{c}{Whole over X} & Whole minus X \\
     \cmidrule(lr){3-4}
-    Context X & ratio & raw & calibrated & calibrated \\
+    Context X & ratio & raw & adjusted & adjusted \\
     \midrule
     \cStmt & 0.939 [0.838, 1.046] & 0.755 [0.702, 0.814] & 0.775 [0.679, 0.887] & $-0.211$ [$-0.328$, $-0.098$] \\
     \cGoal & 0.973 [0.868, 1.099] & 0.719 [0.667, 0.775] & 0.747 [0.650, 0.854] & $-0.246$ [$-0.375$, $-0.130$] \\
@@ -67,6 +71,7 @@ ratio of its own. The raw (uncalibrated) contrasts give 0.719 to 0.811. On the 2
 \end{table}
 
 % DRAFT r29
+% DRAFT v24 (Dec 20): 'the pilot proofs' named as the 7,781 proofs with two or more consensus-labelled steps.
 % DRAFT r33: Figure 3A's two bars named as drawn (shift_joint joint trace 0.934-0.992; error_persistence envelope 0.745-1.011).
 \paragraph{The no-order reference by shift share.} Table~\ref{tab:shift-share} and Figure~\ref{fig:paired-stats}B
 give the no-order $\rho_{\mathrm{wp}}$ as the shift share grows. At the central errors the range over the three
@@ -82,14 +87,15 @@ observed on steps; its point value is 4.6\%, and error rates that keep trace pai
 observed ratio leave it at most 4.9\% (Appendix~\ref{app:tree-no-order}); read jointly with the switch timing they
 put it at 1.5\% [0.1, 4.6] (Appendix~\ref{app:shift-joint}). The no-order reference is also not
 exactly 1 for every labeller. With no errors and no shifts it is 0.992 (soft full-state), 0.957 (full-state) and
-1.003 (target only) on the pilot proofs, and 0.982, 0.911 and 1.009 on the 941 pilot proofs of the StepFun
+1.003 (target only) on those 7{,}781 proofs, and 0.982, 0.911 and 1.009 on the 941 pilot proofs of the StepFun
 comparison; a labeller that gives a deterministic label of the full goal state repeats labels on consecutive goals
 that look alike beyond the similarity cells, which lowers its ratio.
 
 \begin{table}[h]
   \centering
   \small
-  \caption{No-order $\rho_{\mathrm{wp}}$ (means over 200 replicates; 7{,}781 pilot proofs) by the share of labels
+  \caption{No-order $\rho_{\mathrm{wp}}$ (means over 200 replicates; 7{,}781 proofs with two or more consensus-labelled
+  steps) by the share of labels
   shifted one step early. Labellers: three goal-only labellers with no order effect. Central errors: error share
   0.097, error runs continuing with probability 0.039 (assumed from gold accuracy and agreement between
   labellings). No errors: the shift alone. The shift share's inferred point value is 4.6\%. Observed consensus value:
@@ -117,9 +123,9 @@ that look alike beyond the similarity cells, which lowers its ratio.
   \centering
   \includegraphics[width=\textwidth]{figures/fig_paired_stats.pdf}
   \caption{\textbf{A}: Claude Haiku 5.5's tree-edge ratio in the \cWhole{} context over that of each other reading
-  context, on the same 2{,}000 proofs and 26{,}151 goal-tree edges, raw and calibrated by a goal-only classifier
-  trained on each context's labels; bars are 95\% paired bootstrap intervals over proofs; the dashed line marks 1,
-  no difference. \textbf{B}: no-order $\rho_{\mathrm{wp}}$ (mean of 200 replicates) of three goal-only labellers
+  context, on the same 2{,}000 proofs and 26{,}151 goal-tree edges, raw and classifier-adjusted (divided by the ratio
+  of a goal-only classifier trained on each context's labels; marked calibrated in the legend); bars are 95\%
+  paired bootstrap intervals over proofs; the dashed line marks 1, no difference. \textbf{B}: no-order $\rho_{\mathrm{wp}}$ (mean of 200 replicates) of three goal-only labellers
   with central error settings, by the share of labels shifted one step early; the dashed line and grey band are the
   observed consensus value 0.897 and its 95\% interval; the upper dashed line is 1.}
   \label{fig:paired-stats}
