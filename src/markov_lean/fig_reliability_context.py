@@ -289,8 +289,8 @@ def draw(A: dict, B: list[dict], C: dict):
     red, blue, dark = style.COLORS["red"], style.COLORS["blue"], style.COLORS["gray_dark"]
     small = 6.5
     with style.context():
-        fig = plt.figure(figsize=(style.TEXT_WIDTH, 2.6), layout="constrained")
-        gs = fig.add_gridspec(1, 3, width_ratios=[1.05, 1.0, 0.9])
+        fig = plt.figure(figsize=(style.TEXT_WIDTH, 2.25), layout="constrained")
+        gs = fig.add_gridspec(1, 3, width_ratios=[0.72, 1.1, 1.0])
         axA = fig.add_subplot(gs[0])
         gb = gs[1].subgridspec(2, 1, height_ratios=[2.5, 1.0])
         axB1 = fig.add_subplot(gb[0])
@@ -299,10 +299,10 @@ def draw(A: dict, B: list[dict], C: dict):
         axC1 = fig.add_subplot(gc[0])
         axC2 = fig.add_subplot(gc[1])
 
-        # A: prevalence by labelling rule on one proof set; the latent-class row gets extra room for its note
+        # A: prevalence by labelling rule on one proof set (the other-family note is in the caption, not the panel)
         ax = axA
         rows = A["rows"]
-        gap = {"ds": 0.55}
+        gap: dict = {}
         ys, yv = [], 0.0
         for r in rows[::-1]:
             ys.append(yv)
@@ -318,16 +318,10 @@ def draw(A: dict, B: list[dict], C: dict):
             _point(ax, v, y, [100 * x for x in r["ci"]], col[r["rule"]], mk[r["rule"]])
             hi = 100 * max(r["ci"][1], r.get("range", r["ci"])[1])
             ax.text(hi + 1.0, y, f"{v:.1f}", ha="left", va="center", fontsize=7.5, color=col[r["rule"]])
-        rd = [r for r in rows if r["rule"] == "ds"][0]
-        yd = ys[rows.index(rd)]
-        of = A["other_family"]
-        ax.text(100 * rd["value"], yd - 0.32, f"3 other-family raters added: {100 * of['share_of_picks_changed']:.1f}%"
-                f"\nof picks on disagreement steps change", fontsize=small, color=blue, va="top", ha="right",
-                linespacing=1.1)
         ax.set_yticks(ys, [r["label"] for r in rows])
         ax.set_ylim(-0.6, ys[0] + 0.6)
-        ax.set_xlim(20, 70)
-        ax.set_xticks([20, 30, 40, 50, 60, 70])
+        ax.set_xlim(30, 70)
+        ax.set_xticks([30, 40, 50, 60, 70])
         ax.set_xlabel("Proofs that change area (%)")
         ax.set_title(f"{A['n']:,} Mathlib proofs", fontsize=8, loc="left")
         ax.tick_params(axis="y", length=0, labelsize=7.5)

@@ -13,7 +13,7 @@
 \label{sec:data}
 % DRAFT
 Each proof is a sequence of goal states $\state_0,\dots,\state_n$, where $\state_t$ is the pretty-printed goal before
-tactic $t$, from the \texttt{random} training split of LeanDojo Benchmark 4, which records each goal and tactic of a
+tactic $t$, from the random training split of LeanDojo Benchmark 4, which records each goal and tactic of a
 Mathlib proof \citep{yang2023leandojo}; this ordered list is the \emph{trace}. Most traced proofs are too short to
 change area, so we keep the \resNumProofs{} proofs with at least 8 tactics (\resNumSteps{} steps;
 Appendix Table~\ref{tab:data}). The main text uses four sets of these proofs (Appendix Table~\ref{tab:proofsets}):
@@ -38,10 +38,9 @@ the same order (Appendix~\ref{app:projects-like}).
 Each judge assigns a two-digit MSC 2020 code to each step (48 evenly spaced steps in the few longer proofs). The prompt
 asks for the area of the goal's mathematics, not of the tactic, and gives \emph{bookkeeping goals}, such as
 introducing variables or splitting a conjunction, the area of the surrounding argument
-(Appendix~\ref{app:judge-prompt}). The main judges are Claude Haiku~5.5 and Claude Sonnet~5.5
-(\texttt{claude-haiku-5-5}, \texttt{claude-sonnet-5-5}); StepFun's \texttt{step-5-preview} (the StepFun judge) and,
-on smaller samples, NVIDIA's \texttt{nemotron-3.5-super-vl-120b-a12b} (Nemotron) and Z.ai's \texttt{glm-5.3-flash}
-(GLM) label from other model families. All were queried in
+(Appendix~\ref{app:judge-prompt}). The main judges are Claude Haiku~5.5 and Claude Sonnet~5.5; StepFun's Step~5 Preview (the StepFun judge) and, on
+smaller samples, NVIDIA's Nemotron~3.5 Super and Z.ai's GLM~5.3 Flash label from other model families (model identifiers in
+Appendix Table~\ref{tab:judge-models}). All were queried in
 November and December 2026. What a judge reads in one request, its \emph{reading context}, is a variable we set with
 judge and proofs held fixed (Figure~\ref{fig:overview}C). In the \cWhole{} context a judge gets one request per proof
 and answers with every step's label; these are the main labels. In the four other contexts it gets one request per
