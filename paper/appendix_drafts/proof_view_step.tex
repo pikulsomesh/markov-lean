@@ -17,12 +17,13 @@ Appendix~\ref{app:claude-one-goal}, each step asked twice: once at temperature 0
 agreement expected from sampling alone. We compare the temperature-0 labels with the same judge's whole-proof and
 one-goal labels on the steps all three labelled, with 95\% percentile bootstrap intervals over proofs.
 
-% DRAFT v15 (Dec 19), PROVISIONAL: rerun of src/markov_lean/proof_bare_compare.py on the labels saved by Dec 19
-% 14:32Z (23,666 of about 32,450 requests; results/reframe/proof_view_step/REPORT.md, 1,000 bootstrap resamples).
-% NVIDIA's endpoint stopped answering on Dec 18; replace these numbers when the run completes.
-\paragraph{Results on the answered requests (provisional).} The run is incomplete: 23{,}666 of about 32{,}450
-requests are answered, covering 11{,}111 steps of 698 proofs in all three labellings, and the results below are on
-those steps. The judge wrote back the asked step in every answer, so these labels cannot be shifted by one step.
+% DRAFT v22 (Dec 20): final wording for a partial run. Numbers from src/markov_lean/proof_bare_compare.py on the
+% labels saved by Dec 19 14:32Z (23,666 of about 32,450 requests; results/reframe/proof_view_step/REPORT.md, 1,000
+% bootstrap resamples). NVIDIA's endpoint stopped answering on Dec 18; the author decided on Dec 20 not to wait for the
+% rest, so these numbers are final for this paper.
+\paragraph{Results on the answered requests (partial run).} The run stopped when the free endpoint stopped
+answering, after 23{,}666 of about 32{,}450 requests. The answered requests cover 11{,}111 steps of 698 of the 1{,}000
+proofs in all three labellings; the results below are on those steps only and describe those 698 proofs. The judge wrote back the asked step in every answer, so these labels cannot be shifted by one step.
 Table~\ref{tab:proof-view-step} gives the results. Labels written one per request with the whole proof in view lie
 between the judge's whole-proof and one-goal labels: their ratio to the whole-proof labels' $\rho_{\mathrm{wp}}$ is
 1.142 [1.070, 1.229] and to the one-goal labels' 0.940 [0.884, 1.000], the pattern Haiku shows
@@ -33,8 +34,8 @@ by more than sampling alone.
 
 \begin{table}[h]
 \centering
-\caption{The StepFun judge's labels of the same 11{,}111 steps (698 proofs) under three requests; provisional, run
-incomplete. $\rho_{\mathrm{wp}}$: within-proof matched ratio (1 means no order). Switch share: share of proofs with at
+\caption{The StepFun judge's labels of the same 11{,}111 steps (698 proofs) under three requests; partial run, 698 of the
+1{,}000 proofs. $\rho_{\mathrm{wp}}$: within-proof matched ratio (1 means no order). Switch share: share of proofs with at
 least one area change. 95\% bootstrap intervals over proofs.}
 \label{tab:proof-view-step}
 \small
