@@ -65,7 +65,7 @@ use the consensus unless they say otherwise.
 \begin{table*}[t]
   \caption{What each result depends on. Each row compares the same Mathlib proofs and steps under a reference
   labelling, whole-proof labels of Claude Haiku or of the consensus (second column), and the labellings in the fourth
-  column. Goal only: Haiku reads one goal per request, theorem name and statement hidden. Rankings: rank correlation
+  column. Goal only: Haiku reads one goal per request, theorem name and statement hidden. One step per request: Haiku sees the whole proof and labels one step per request. Rankings: rank correlation
   over areas of the potentials, or of the shares of switches arriving in each area, with the reference labels (1: same
   order). Lift: an area's share of switch arrivals over its share of labelled steps. Modularity: share of switches inside groups beyond chance. ARI: adjusted Rand index (0 chance, 1 identical). Brackets: 95\% bootstrap intervals over proofs.}
   \label{tab:depends}
@@ -76,7 +76,7 @@ use the consensus unless they say otherwise.
     Result (proofs) & Reference & Reference value & Other labellings & Moved by \\
     \midrule
     Proofs that switch (7{,}781) & consensus & 35.9\% [34.8, 37.0] & one judge 55.4\% to 61.2\%; latent-class 56.5\% & labelling rule \\
-    Order, $\rho_{\mathrm{wp}}$ (8{,}423) & Haiku & 0.845 [0.831, 0.859] & goal only 0.986 [0.966, 1.004]; Sonnet 0.863 & reading context \\
+    Order, $\rho_{\mathrm{wp}}$ (8{,}423) & Haiku & 0.845 [0.831, 0.859] & goal only 0.986 [0.966, 1.004]; one step per request 0.915 (2{,}000 random proofs); Sonnet 0.863 & answer format, then context \\
     Next-step order beyond a shuffle (8{,}184) & Haiku & 0.083 & goal only 0.019; Sonnet 0.070 & reading context \\
     Effective destinations (8{,}184) & Haiku & 10.9 & goal only 8.2 ($-2.7$ [$-3.0$, $-2.4$]); Sonnet 9.9 & reading context \\
     Asymmetry explained by potentials (8{,}184) & Haiku & 51\% & goal only 30\%; Sonnet 58\% & reading context \\

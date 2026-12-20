@@ -17,31 +17,29 @@
 \label{sec:discussion}
 
 % DRAFT
-\paragraph{Threats to validity.} No step has a known true area: every result is a property of the labels under a
-stated judge, rule and context. How many proofs change area is not identified (35.9\% to 61.2\% on the same 7{,}781
+\paragraph{Threats to validity.} No step has a known true area. How many proofs change area is not identified (35.9\% to 61.2\% on the same 7{,}781
 proofs), and the latent-class model rests on assumptions two judges cannot check. Step-level validation rests on one
 expert, an author who knew the study's aims, with no second rater; in the blind pass the expert agrees with the
 consensus on 37\% of steps at a judge switch, gives the two ends of only 7 of 50 judge switches different areas and is unsure of 64 of 200 steps, so
-whether a single switch is right is not established. How much of the whole-proof order is mathematical continuity and
-how much is labels written together is not separated. MSC classes mix subject with library idiom, and merging such
-codes removes a quarter (24.2\%) of the consensus switches. Every request shows the tactic text, which names cited
-lemmas, and the judges may have seen Mathlib in training. The context samples beyond \cGoal{} are stratified by area,
+whether a single switch is right is not established. About two thirds of the whole-proof order goes when the judge answers one step at a
+time; whether the rest is mathematical continuity is not resolved. MSC classes mix subject with library idiom, and merging such
+codes removes a quarter (24.2\%) of the consensus switches. Requests show tactic text, which names cited lemmas, and the judges may have seen Mathlib. The context samples beyond \cGoal{} are stratified by area,
 Mathlib and the repositories are traced by different tools, and the AI-written comparison has one repository
 (Appendices~\ref{app:area-chord} and~\ref{app:context-structure}).
 
 % DRAFT
 \paragraph{Area labels downstream.}
 \label{sec:premises}
-Area labels did not help the Lean tools we tried. Restricting BM25 premise retrieval to the goal's area lowers
-Recall@10 (the share of cited lemmas among the top ten) by 5.0 [4.4, 5.6] points; in best-first proof search a prior from
-the judges' areas solves \resSearchClassifierMiniF\% of \resSearchClassifierSharedMiniF{} miniF2F problems
-\citep{zheng2022minif2f} against \resSearchBaseMiniF\% without it, no more than random scores change, and with Claude Haiku proposing tactics \resHSClsRate\% of \resHSGoals{} research
-lemmas against \resHSLmRate\% (Appendices~\ref{app:retrieval-recall} and~\ref{sec:search}).
+Area labels did not help the Lean tools we tried. Restricting premise retrieval with BM25, a term-matching ranker, to the
+goal's area lowers Recall@10 (the share of cited lemmas among the top ten) by 5.0 [4.4, 5.6] points. In best-first
+proof search an area prior changes the miniF2F \citep{zheng2022minif2f} solved share no more than random scores do,
+and with Claude Haiku proposing tactics solves \resHSClsRate\% of \resHSGoals{} research lemmas against
+\resHSLmRate\% without it (Appendices~\ref{app:retrieval-recall} and~\ref{sec:search}).
 
 % DRAFT
 \paragraph{Conclusion.} Lean proofs do cross areas of mathematics, but how often depends on the labelling rule, and
-whether the crossings are ordered depends on what the judge reads: whole-proof labels show order against equally
-similar distant steps, one-goal labels none. Where switches arrive holds across judges and contexts, beyond base rates,
+whether the crossings are ordered depends on how the judge reads and answers: whole-proof labels show order against
+equally similar distant steps, mostly because every step is labelled in one answer, and one-goal labels show none. Where switches arrive holds across judges and contexts, beyond base rates,
 and Mathlib's switch matrix predicts human-written research repositories' switches; concentration, short-range order
 and the grouping of areas do not hold. Area structure in a Lean proof can be reported only together with who read the
-proof and how. Independent multi-rater step labels are what this study lacks.
+proof and how.

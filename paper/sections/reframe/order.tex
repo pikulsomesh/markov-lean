@@ -16,6 +16,8 @@
 % paragraph moved to the structure section with the all-proofs numbers.
 % DRAFT v16: heading about the proofs' order (v15 outside feedback); adjacent and far switch rates added from
 % Appendix adjacent-far (results/reframe/adjacent_far); one appendix pointer per paragraph.
+% DRAFT v18 (Dec 20): one step per request on 2,000 random proofs (results/rebuild/proof_view_wide/RHO.md;
+% labels data/repro/claude_proof_view_wide, run approved by the author Dec 19, $15.10) leads "Two readings".
 % DRAFT v17 (Dec 19, plan items 3, 4, 8): simulation and repeat spread from Appendix confound-calibration and
 % claude-one-goal; the evidence for the two readings (reading_order, haiku_proof_view, claude_one_goal no-bookkeeping
 % row, haiku_no_proof_label) in one paragraph; StepFun one-step numbers out of the main text until that run ends.
@@ -53,23 +55,22 @@ other route: the StepFun judge's whole-proof labels switch less, from 16.4\% to 
 % DRAFT
 \paragraph{Two readings.} On one reading, the context tells the judge something true: a bookkeeping goal has no area
 of its own, and its neighbours show which argument it serves. On the other, the labels depend on each other because
-the judge writes them in one answer. Four checks bear on this. Shown 300 proofs' steps in a random order, no judge
-carries an area along the order it reads ($\rho_{\mathrm{wp}}$ along the reading order 0.98 to 1.03), so the
-dependence is not plain copying; Haiku's labels then lose their order in the proof (0.98 [0.89, 1.08] against 0.83
-[0.77, 0.88] in proof order), while Sonnet's keep it (0.91 in both). Asked for one step's label per request with the
-whole proof in view, Haiku gives 0.907 [0.869, 0.951] on 1{,}826 proofs, between its whole-proof labels (paired ratio
-1.059 [1.002, 1.123]) and its \cGoal{} labels (0.888 [0.838, 0.942]). Dropping the prompt's instruction on bookkeeping
-goals, or the proof-level label, leaves Haiku's whole-proof $\rho_{\mathrm{wp}}$ unchanged (ratios 0.993 [0.961,
-1.028] and 0.997 [0.962, 1.033]). Both readings contribute, through answering all steps at once more than through
-any one instruction, and the study does not separate them further (Appendices~\ref{app:reading-order},
-\ref{app:haiku-proof-view}, \ref{app:claude-one-goal} and~\ref{app:haiku-no-proof-label}).
+the judge writes them in one answer. Asking for one step's label per request with the whole proof in view separates
+the two. On 2{,}000 Mathlib proofs drawn at random, Haiku's labels then give $\rho_{\mathrm{wp}} = 0.915$ [0.884,
+0.951], against 0.828 [0.800, 0.857] for its whole-proof labels and 0.960 [0.926, 0.998] for its goal-only labels of
+the same proofs: answering one step at a time removes 65\% of the gap (paired ratio 1.104 [1.057, 1.159]), and what
+remains against the goal-only labels, 0.952 [0.905, 1.007], cannot be told from none (0.907 on the stratified sample). The dependence is not plain copying: shown 300 proofs' steps in a
+random order, no judge carries an area along the order it reads (0.98 to 1.03). Dropping the prompt's instruction on
+bookkeeping goals, or the proof-level label, leaves Haiku's whole-proof $\rho_{\mathrm{wp}}$ unchanged (ratios 0.993
+[0.961, 1.028] and 0.997 [0.962, 1.033]). Most of the whole-proof order thus comes from writing every step's label in
+one answer (Appendices~\ref{app:proof-view-wide}, \ref{app:reading-order}, \ref{app:haiku-proof-view}
+and~\ref{app:haiku-no-proof-label}).
 
 \paragraph{Tree edges switch less, mostly through depth and similarity.}
 \label{sec:tree}
-% DRAFT v17: shortened for length; numbers unchanged.
+% DRAFT v18: shortened for length; numbers unchanged.
 % DRAFT
-Against pairs 3 to 10 tree edges apart, the consensus tree-edge ratio is 0.680 [0.652, 0.709], but against a
-permutation of labels within tree depth and similarity bin it is 0.911 [0.893, 0.930], so most of the gap is what depth
-and similarity give. Haiku's classifier-adjusted tree-edge ratio is 0.728 [0.660, 0.803] for its \cWhole{} labels on
-2{,}000 proofs (Figure~\ref{fig:reliability}B), 0.75 to 0.78 times its value in each one-goal context
-(Appendices~\ref{app:tree-null-ratio} and~\ref{app:goal_tree}).
+The consensus tree-edge ratio is 0.680 [0.652, 0.709] against pairs 3 to 10 tree edges apart, but 0.911 [0.893, 0.930]
+against labels permuted within tree depth and similarity bin, and Haiku's \cWhole{} tree-edge ratio
+(Figure~\ref{fig:reliability}B) is 0.75 to 0.78 times its one-goal values (Appendices~\ref{app:tree-null-ratio}
+and~\ref{app:goal_tree}).
