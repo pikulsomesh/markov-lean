@@ -654,14 +654,15 @@ def no_order_band(path: Path = NO_ORDER_NULL) -> tuple[float, float] | None:
 
 def draw(tab: pd.DataFrame, out: Path, name: str = "projects", band: tuple[float, float] | None = None) -> list[Path]:
     """Figure: (A) rho_wp and (B) the share of proofs that switch, one row per project.  Rows are grouped by
-    who wrote them (Mathlib, human projects, AI projects) with a gap between groups; each group is labelled in the
-    empty left of B, whose axis runs over the whole 0-100% range so the labels cover no point.  ``band`` (default:
+    who wrote them (Mathlib, human projects, AI projects) with a gap between groups; a legend above the panels names
+    the groups, and B's axis fits its data.  ``band`` (default:
     :func:`no_order_band`) is shaded in A as the range rho_wp takes with no order and Mathlib's label errors."""
     if band is None:
         band = no_order_band()
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    import matplotlib.ticker
 
     from . import style
 
@@ -684,7 +685,8 @@ def draw(tab: pd.DataFrame, out: Path, name: str = "projects", band: tuple[float
     gaps = [(ys[i - 1] + ys[i]) / 2 for i in range(1, len(ys)) if t["_g"].iloc[i] != t["_g"].iloc[i - 1]]
     with style.context():
         # not sharey: panel B gets its own row labels (names only; panel A's also give the proof counts)
-        fig, axes = plt.subplots(1, 2, figsize=(style.TEXT_WIDTH, 1.95), layout="constrained")
+        fig, axes = plt.subplots(1, 2, figsize=(style.TEXT_WIDTH, 2.1), layout="constrained",
+                                 width_ratios=[1.25, 0.75])
         for ax, (col, lo, hi, scale) in zip(axes, [("rho_wp_all3", "rho_wp_all3_lo", "rho_wp_all3_hi", 1.0),
                                                    ("prevalence", "prevalence_lo", "prevalence_hi", 100.0)]):
             for yi, r in zip(ys, t.itertuples()):
@@ -700,24 +702,24 @@ def draw(tab: pd.DataFrame, out: Path, name: str = "projects", band: tuple[float
         axA, axB = axes
         if band is not None:
             axA.axvspan(band[0], band[1], color=style.COLORS["gray_bg"], lw=0, zorder=0)
-            axA.text(band[0], ys[0] + 0.55, " no order, label errors", ha="left", va="center",
-                     fontsize=style.TICK_PT, color=style.COLORS["gray_dark"])
         axA.axvline(1.0, **style.REFERENCE_LINE)
-        axA.text(1.0, ys[0] + 0.55, " 1 = no runs", ha="left", va="center", fontsize=style.TICK_PT,
-                 color=style.COLORS["gray_dark"])
+        # v21: what the band and the dashed line are is said in the LaTeX caption, not on the panel
         axA.set_xlabel(r"Within-proof matched ratio $\rho_{\mathrm{wp}}$")
-        axB.set_xlim(0, 100)
-        axB.set_xticks([0, 25, 50, 75, 100])
-        axB.set_xlabel("Proofs that switch area at least once (%)")
-        axA.set_ylim(ys[-1] - 0.6, ys[0] + 0.9)
+        # v21: B's axis fits its data (in steps of 10%) instead of running over the whole 0-100% range
+        lo_b = np.nanmin(t["prevalence_lo"].to_numpy(float)) * 100
+        hi_b = np.nanmax(t["prevalence_hi"].to_numpy(float)) * 100
+        axB.set_xlim(10 * np.floor(lo_b / 10 - 0.2), 10 * np.ceil(hi_b / 10 + 0.2))
+        axB.xaxis.set_major_locator(matplotlib.ticker.MultipleLocator(10 if hi_b - lo_b < 45 else 20))
+        axB.set_xlabel("Proofs that switch area (%)")
+        axA.set_ylim(ys[-1] - 0.6, ys[0] + 0.6)
         axA.set_yticks(ys, [f"{n} ({p:,})" for n, p in zip(t["name"], t["proofs"])])
         axB.set_ylim(axA.get_ylim())
         axB.set_yticks(ys, list(t["name"]))
-        # direct group labels instead of a legend: every share is above 30%, so the left of B is empty
-        for k in order:
-            yy = ys[(t["authorship"] == k).to_numpy()]
-            axB.text(2, yy.mean(), key[k], ha="left", va="center", fontsize=style.TICK_PT, color=colour[k][0],
-                     fontweight="bold")
+        # who wrote each group of rows: one legend above the panels instead of text inside B
+        from matplotlib.lines import Line2D
+        fig.legend([Line2D([], [], marker=colour[k][1], color=colour[k][0], ls="", ms=5) for k in order],
+                   [key[k] for k in order], loc="outside upper center", ncol=len(order), frameon=False,
+                   handletextpad=0.2, columnspacing=1.2)
         style.panel_labels(axes, xs=[-0.36, -0.06])
         paths = style.save(fig, out / name)
         plt.close(fig)

@@ -16,21 +16,20 @@
 % as v15 (results/rebuild/one_goal_wide/RHO.md and REPORT.md; Figure 2A panel_a.json). Wording is the author's.
 % DRAFT v17 (Dec 19, plan items 1, 5, 6): "concentrate" replaced to match the conclusion; arrival claim scoped by
 % base rates (results/rebuild/arrival_baseline); transfer against human-written repositories only.
-% DRAFT v19 (Dec 20): shortened from 315 to about 225 words at the author's ask ("shorten the abstract a bit and make
-% it tight"); the downstream sentence, intervals and the transfer claim moved out (Sections 6 and 7 keep them). Numbers
-% as v18 (results/rebuild/one_goal_wide/RHO.md, results/rebuild/proof_view_wide/RHO.md, Figure 2A panel_a.json,
-% Figure 4A). Wording is the author's.
+% DRAFT v21 (Dec 20): rewritten at the author's ask ("it reads very blandly now"); the title is now the old opening
+% question, so the abstract opens with the problem and the finding. Numbers as v19 (results/rebuild/one_goal_wide/RHO.md,
+% results/rebuild/proof_view_wide/RHO.md, Figure 2A, Figure 4A). Wording is the author's.
 % DRAFT
-Do Lean proofs stay in one area of mathematics or move between areas? Lean records the goal before
-each tactic but not its area, so large language model judges label each step of \resNumProofs{} proofs from
-Mathlib, Lean's community library, with a top-level class of the Mathematics Subject Classification. How often a
-proof changes area depends on the labelling rule: 36\% to 61\% of the same proofs. Whether the changes are ordered
-depends on how the judge reads and answers. Against equally similar distant steps of the same proof (a ratio of 1
-when order adds nothing), Claude Haiku's labels give 0.845 when it labels the whole proof in one answer and 0.986
-when it reads one goal, and a judge of another model family moves the same way; shown the whole proof but asked one
-step at a time, Haiku falls in between (0.915): most of the order comes from answering all steps together. What
-holds across judges and reading contexts is where switches arrive, mostly in analysis areas. Human-written
-repositories on the prime number theorem, Carleson's theorem, sphere packing and the polynomial Freiman--Ruzsa
-conjecture switch in more proofs than Mathlib (67\% to 80\% against 36\%) with Mathlib's order within proofs; we
-also label repositories on the Riemann hypothesis and Navier--Stokes and Euler blowup. Area structure in a Lean proof
-can be reported only together with who read the proof and how.
+Machine-learning provers write and read Lean proofs, yet nothing in a Lean proof records which areas of mathematics it
+passes through. We label the goals of \resNumProofs{} proofs from Mathlib, Lean's community library, with a top-level
+class of the Mathematics Subject Classification, using large language model judges, and find that the answer is set
+as much by the reader as by the proof. How many proofs change area is not a property of the proofs: three defensible
+labelling rules give 36\% to 61\% of the same proofs. Whether the changes are ordered is a property of the reading.
+Against equally similar distant steps of the same proof (1 when order adds nothing), Claude Haiku's labels show order
+when it labels the whole proof in one answer (0.845) and none when it reads one goal (0.986), and a judge of another
+model family moves the same way; asked for one step at a time with the whole proof in view, Haiku gives 0.915, so most
+of the order is made by answering all steps together. One result survives every change of judge and reading: where
+switches arrive, chiefly in analysis areas. Human-written repositories on the prime number theorem, Carleson's
+theorem, sphere packing and the polynomial Freiman--Ruzsa conjecture switch in more proofs than Mathlib (67\% to 80\%
+against 36\%) with Mathlib's order; we also label repositories on the Riemann hypothesis and Navier--Stokes and Euler
+blowup. Structure measured from labelled proof steps is a joint property of the proofs and of how they were read.

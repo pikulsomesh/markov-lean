@@ -476,7 +476,7 @@ def draw(N: dict, R: pd.DataFrame, out: Path, figures) -> None:
     short = {"claude": "Claude consensus", "step_whole": "Step, whole proofs", "step_one_goal": "Step, one goal"}
     with style.context():
         fig, axes = plt.subplots(1, 3, figsize=(style.TEXT_WIDTH, 2.45), layout="constrained",
-                                 gridspec_kw={"width_ratios": [1.0, 1.0, 0.9]})
+                                 gridspec_kw={"width_ratios": [1.0, 1.0, 0.7]})
         for ax, groups in ((axes[0], ("claude",)), (axes[1], ("step_whole", "step_one_goal"))):
             col = "rho_all" if groups == ("claude",) else "rho_step"
             g = groups[0]
@@ -511,13 +511,10 @@ def draw(N: dict, R: pd.DataFrame, out: Path, figures) -> None:
                 e = obs[gg]
                 ax.axvspan(e["obs_ci"][0], e["obs_ci"][1], color=style.COLORS["gray_bg"], zorder=0)
                 ax.axvline(e["obs"], color=style.COLORS["gray_dark"], lw=0.9, ls="--")
-                ha = {"claude": "left", "step_whole": "right", "step_one_goal": "left"}[gg]
-                dx = {"center": 0.0, "right": -0.006, "left": 0.006}[ha]
-                ax.text(e["obs"] + dx, y - 0.35, f"{short[gg]}\n{e['obs']:.3f}", fontsize=6.5, ha=ha, va="bottom",
-                        color=style.COLORS["gray_dark"])
+                # the observed values are named in the LaTeX caption, not printed on the panel
             ax.axvline(1, **style.REFERENCE_LINE)
             ax.set_yticks(ticks, labels, fontsize=7.5)
-            ax.set_ylim(-0.6, y + 0.55)
+            ax.set_ylim(-0.6, y + (0.55 if g == "claude" else -0.4))  # room in A for the legend
             ax.set_xlabel(r"$\rho_{\mathrm{wp}}$ with no order effect")
         ax = axes[2]
         P = pd.DataFrame(N["placements"])
@@ -543,10 +540,9 @@ def draw(N: dict, R: pd.DataFrame, out: Path, figures) -> None:
         ax.axvline(0, **style.REFERENCE_LINE)
         ax.axvline(1, color=style.COLORS["gray"], lw=0.8, ls=":")
         ax.set_yticks(ticks, labels, fontsize=7.5)
-        ax.set_ylim(-1.75, yy - 0.4)
-        h, lab = axes[0].get_legend_handles_labels()
-        ax.legend(h, lab, frameon=False, fontsize=7, loc="lower right", handlelength=1.2, borderaxespad=0.1,
-                  labelspacing=0.2)
+        ax.set_ylim(-0.6, yy - 0.4)  # two rows: no empty band below them
+        axes[0].legend(frameon=False, fontsize=7, loc="upper left", handlelength=1.2, borderaxespad=0.1,
+                       labelspacing=0.2)
         ax.set_xlim(XMIN - 0.05, XMAX + 0.05)
         ax.set_xlabel("share of the gap below 1")
         style.panel_labels(axes, xs=[-0.42, -0.42, -0.62])

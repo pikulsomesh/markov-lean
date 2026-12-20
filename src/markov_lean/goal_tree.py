@@ -916,18 +916,19 @@ def draw(S: dict, out: Path, figures) -> None:
         ax.hist(dr, bins=20, color=style.COLORS["gray"], edgecolor="white", lw=0.4)
         a = O["all"]["judges"]
         ar, trr = a["author"]["rho"], a["trace"]["rho"]
-        ax.axvline(ar, color=style.HERO, lw=1.6)
-        ax.axvline(trr, color=style.COLORS["blue"], lw=1.6, ls=":")
+        hmax = ax.get_ylim()[1]   # v21: the two lines stop below the legend, which sits above the histogram
+        ax.vlines(ar, 0, hmax, color=style.HERO, lw=1.6)
+        ax.vlines(trr, 0, hmax, color=style.COLORS["blue"], lw=1.6, ls=":")
         ax.set_xlabel(r"$\rho_{\mathrm{wp}}$ of the written order")
         ax.set_ylabel("random sibling orders")
-        top = ax.get_ylim()[1] * 1.25
+        top = hmax * 1.6
         ax.set_ylim(0, top)
-        ax.text(ar - 0.004, top * 0.97, "author order\n(depth first)", ha="right", va="top", fontsize=7,
-                color=style.HERO)
-        ax.text(trr + 0.004, top * 0.97, "LeanDojo\ntrace", ha="left", va="top", fontsize=7,
-                color=style.COLORS["blue"])
-        ax.text(float(np.mean(dr)), top * 0.97, "random\nsibling\norders", ha="center", va="top", fontsize=7,
-                color=style.COLORS["gray_dark"])
+        # v21: a legend names the lines and the histogram (no text on the panel)
+        from matplotlib.patches import Patch
+        ax.legend([Line2D([], [], color=style.HERO, lw=1.6), Line2D([], [], color=style.COLORS["blue"], lw=1.6, ls=":"),
+                   Patch(color=style.COLORS["gray"], lw=0)],
+                  ["author order", "LeanDojo trace", "random sibling orders"], frameon=False, loc="upper center",
+                  fontsize=7, handlelength=1.6, handletextpad=0.3, borderaxespad=0.0, labelspacing=0.2)
         lo = min(min(dr), ar, trr)
         hi = max(max(dr), ar, trr)
         ax.set_xlim(lo - 0.06, hi + 0.06)

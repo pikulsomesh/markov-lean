@@ -473,9 +473,7 @@ def fig_area_moves(labels: pd.DataFrame, steps: pd.DataFrame, n_areas: int = 8, 
     axB = box(1.76, 0.02, 1.56, 1.56)
     cax = box(3.42, 0.08, 0.07, 1.22)
     axC = box(4.3, 0.0, 2.4, 2.0)
-    # key for A: what a box, its colour and a bar mean
-    fig.text(0.3 / W, (H - 0.02) / H, "Box = one proof step, coloured by its area; black bar = a switch",
-             ha="left", va="top", fontsize=8, color=style.COLORS["gray_dark"])
+    # the key for A (box = step, colour = area, bar = switch) and the ratio of B are in the LaTeX caption
     max_len = max(len(y) for _, y in ex)
     _draw_strips(axA, ex, colors, cell_in=4.0 / (max_len + 0.15))
     hm = _heatmap(axB, mc, areas, cax=cax)
@@ -485,8 +483,6 @@ def fig_area_moves(labels: pd.DataFrame, steps: pd.DataFrame, n_areas: int = 8, 
     else:
         net = _network(axC, mc, areas, steps_per_area, top_edges=top_edges)
     bl = _by_length(axD, st)
-    axD.text(0.97, 0.05, f"observed / shuffle\n{ratio:.2f} [{lo:.2f}, {hi:.2f}]", transform=axD.transAxes,
-             ha="right", va="bottom", fontsize=8, color=style.HERO)
     for x, y, letter in ((0.0, H - 0.19, "A"), (4.1, H - 0.19, "B"), (0.0, 2.0, "C"), (4.2, 2.0, "D")):
         fig.text(x / W, y / H, letter, fontweight="bold", fontsize=style.LETTER_PT, va="bottom", ha="left")
     meta = {

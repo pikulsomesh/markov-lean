@@ -170,11 +170,16 @@ def draw(A: list[dict], B: list[dict], C: list[dict], D: list[dict] | None = Non
     red, blue, dark = style.COLORS["red"], style.COLORS["blue"], style.COLORS["gray_dark"]
     MK = _markers()
     with style.context():
-        # r28: two rows of two panels, so every row label is written out in full and no text sits on a band
-        mosaic = [["A", "B"], ["C", "D" if D else "."]]
-        fig, ax_d = plt.subplot_mosaic(mosaic, figsize=(style.TEXT_WIDTH, 4.5), layout="constrained",
-                                       width_ratios=[1.0, 1.0], height_ratios=[0.8, 1.0])
-        axes = [ax_d[k] for k in ("A", "B", "C", "D") if k in ax_d]
+        # r28: two rows of two panels, so every row label is written out in full and no text sits on a band.
+        # v21: A (3 rows) and D (2 rows) are narrower than B and C (8 rows each), so no panel is large for few points
+        fig = plt.figure(figsize=(style.TEXT_WIDTH, 4.5), layout="constrained")
+        top, bottom = fig.subfigures(2, 1, height_ratios=[0.8, 1.0])
+        axA, axB = top.subplots(1, 2, width_ratios=[0.8, 1.2])
+        if D:
+            axC, axD = bottom.subplots(1, 2, width_ratios=[1.25, 0.75])
+            axes = [axA, axB, axC, axD]
+        else:
+            axes = [axA, axB, bottom.subplots()]
         ranges = ranges or no_order_ranges()
         # r32: one switch-ratio axis for A to C, wide enough that every interval ends inside it (an interval that
         # still would not fit is cut at the edge with an arrow and its end value written, see _hinterval)
@@ -198,8 +203,7 @@ def draw(A: list[dict], B: list[dict], C: list[dict], D: list[dict] | None = Non
         ax.plot(ranges["envelope"], [yb, yb], color=style.COLORS["gray_light"], lw=3.5, solid_capstyle="butt",
                 zorder=0)
         ax.plot(ranges["joint"], [yb, yb], color=style.COLORS["gray"], lw=3.5, solid_capstyle="butt", zorder=1)
-        ax.text(ranges["envelope"][0], yb - 0.12, "labels with errors, no order", fontsize=6.5, color=dark, va="top",
-                bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.6}, zorder=4)   # r32: over the line at 1
+        # v21: what the two bars are (labels with errors, no order) is said in the LaTeX caption, not on the panel
         for y, r in zip(ys, A):
             ax.errorbar(r["value"], y, xerr=[[r["value"] - r["ci"][0]], [r["ci"][1] - r["value"]]], fmt="o",
                         color=red, ms=5, capsize=0, lw=1.2)
@@ -261,8 +265,9 @@ def draw(A: list[dict], B: list[dict], C: list[dict], D: list[dict] | None = Non
                         color=col)
             ax.set_yticks(ys, [r["label"] for r in D])
             ax.set_ylim(-0.6, len(D) - 0.3)
-            ax.set_xlim(-0.005, 0.16)
-            ax.set_xticks([0, 0.05, 0.1, 0.15], ["0", "0.05", "0.10", "0.15"])
+            hi = max(r["ci"][1] if r["ci"] else r["value"] for r in D)
+            ax.set_xlim(0, math.ceil((hi + 0.005) / 0.01) * 0.01)   # v21: the axis ends just past the data
+            ax.set_xticks([0, 0.05, 0.1], ["0", "0.05", "0.10"])
             ax.set_xlabel("Adjacent switch rate")
             ax.tick_params(axis="y", length=0, labelsize=8)
             xs.append(-0.5)

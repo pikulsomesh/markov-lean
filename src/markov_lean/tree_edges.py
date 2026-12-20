@@ -828,9 +828,11 @@ def draw(S: dict, out: Path) -> None:
             ax.axvline(x["observed"], color=col, lw=1.6, ls=ls)
         top = ax.get_ylim()[1] * 1.3
         ax.set_ylim(0, top)
-        for k, col, ha, dx in (("tree_edges", style.HERO, "left", 0.006), ("trace", style.CONTRAST, "right", -0.006)):
-            ax.text(nl[k]["observed"] + dx, top * 0.97, f"observed\n{'tree edges' if k == 'tree_edges' else 'trace'}",
-                    ha=ha, va="top", color=col)
+        # v21: a legend names the two observed lines (no text on the panel)
+        ax.legend([Line2D([], [], color=style.HERO, lw=1.6, ls="-"), Line2D([], [], color=style.CONTRAST, lw=1.6,
+                                                                             ls=":")],
+                  ["observed, tree edges", "observed, trace"], frameon=False, loc="upper center",
+                  handlelength=1.8, borderaxespad=0.1)
         ax.set_xlabel(r"matched ratio $\rho$")
         ax.set_ylabel("relabel permutations")
         # C: linearisations
@@ -839,8 +841,6 @@ def draw(S: dict, out: Path) -> None:
         ab = E["A+B"]
         ax.axhspan(*ab["rho_ci"], color=style.COLORS["red_light"], alpha=0.35, lw=0)
         ax.axhline(ab["rho"], color=style.HERO, lw=1.2)
-        ax.text(len(LINEARISATIONS) - 0.55, ab["rho"] + 0.01, "tree edges, any order", ha="right", va="bottom",
-                color=style.HERO)
         for k, (h, _) in enumerate(LINEARISATIONS):
             r = lin[h]
             _err(ax, k, r["rho"], r["rho_ci"], "baseline")
@@ -850,6 +850,14 @@ def draw(S: dict, out: Path) -> None:
                       ["trace", "inferred\nauthor", "largest\nsubtree\nfirst", "breadth\nfirst", "random"])
         ax.set_ylabel(r"$\rho_{\mathrm{wp}}$ of the order")
         ax.set_xlim(-0.5, len(LINEARISATIONS) - 0.5)
+        # v21: the band is named in a legend, not by text on the panel
+        from matplotlib.patches import Patch
+        c_b, m_b = style.ROLE["baseline"]
+        ax.legend([Line2D([], [], marker=m_b, color=c_b, ls=""),
+                   (Patch(color=style.COLORS["red_light"], alpha=0.35, lw=0), Line2D([], [], color=style.HERO, lw=1.2))],
+                  ["trace pairs, each order", "tree edges, any order"], frameon=False, loc="lower right",
+                  bbox_to_anchor=(1.0, 0.19),
+                  handletextpad=0.4, borderaxespad=0.1)
         # D: strata
         ax = axes[3]
         st = S["strata"]

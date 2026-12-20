@@ -668,7 +668,12 @@ def draw(S: dict, out: Path, figures: str | Path | None = None) -> None:
                 _hbar(ax, y, [M[m][metric] for m, _ in FIG_MODELS], roles[s], off[s])
             ax.set_yticks(y, names)
             ax.set_xlabel(xl)
-            ax.set_xlim(0, 1)
+            # v21: the axis fits the data (rounded out to 0.05) instead of running from 0 to 1
+            vals = [R["splits"][s]["metrics"][m][metric] for s in splits for m, _ in FIG_MODELS]
+            lo = min(v["lo"] for v in vals)
+            hi = max(v["hi"] for v in vals)
+            ax.set_xlim(max(0.0, np.floor(lo / 0.05 - 0.2) * 0.05), min(1.0, np.ceil(hi / 0.05 + 0.2) * 0.05))
+            ax.xaxis.set_major_locator(plt.MultipleLocator(0.1))
             ax.set_ylim(-0.6, len(FIG_MODELS) - 0.4)
         axes[0].legend([Line2D([], [], marker=roles[s][1], color=roles[s][0], ls="") for s in splits],
                        ["by file" if s == "file" else "by folder" for s in splits], frameon=False,

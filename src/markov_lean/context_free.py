@@ -708,15 +708,13 @@ def draw(summary: dict, pairs: pd.DataFrame):
         for lab, c, v, ls in (("no switch", 1, 0, "--"), ("switch", 0, 1, "-")):
             x = np.log10(np.clip(p.loc[p.switch == v, "cos_full"].to_numpy(), 1e-3, 1))
             bx.hist(x, bins=bins, density=True, histtype="step", color=color_for(c), lw=1.2, ls=ls, label=lab)
-        au = summary["pairs"]["headline"]
         bx.set_xticks([-3, -2, -1, 0], ["≤0.001", "0.01", "0.1", "1"])
         bx.set_xlabel("Goal change (cos.)")
         bx.set_ylabel("Density")
         bx.legend(loc="upper right", handlelength=1.6, title="judges", frameon=False, alignment="left",
                   borderaxespad=0.1)
-        bx.set_ylim(0, bx.get_ylim()[1] * 1.5)   # room above the histograms for the legend and the AUROC
-        bx.text(0.98, 0.66, f"AUROC {au['auroc_within']:.2f}\nwithin proof", transform=bx.transAxes,
-                ha="right", va="top", color=style.COLORS["gray_dark"])
+        bx.set_ylim(0, bx.get_ylim()[1] * 1.35)   # room above the histograms for the legend
+        # v21: the within-proof AUROC (summary["pairs"]["headline"]) is given in the LaTeX caption, not on the panel
 
         cur = pd.DataFrame(summary["order_content"]["curve"])
         for k, c, mk, lab in (("judge", 0, "o", "judges"), ("clf_judge_full", 1, "s", "classifier")):
