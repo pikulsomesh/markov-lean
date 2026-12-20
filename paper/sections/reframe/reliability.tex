@@ -40,17 +40,16 @@ judges' disagreements, one expert's step labels and repeated calls, none of whic
 \paragraph{Labelling rules.} On the same 7{,}781 proofs, the consensus finds a switch in 35.9\% [34.8, 37.0],
 Sonnet alone in 55.4\% [54.3, 56.5] and Haiku alone in 61.2\% [60.1, 62.3] (Figure~\ref{fig:reliability}A). The
 consensus is low because it drops every disagreement step, and disagreements sit at the boundary between two areas,
-where switches are (Appendix~\ref{app:two-judge-model}). None of these counts is the true one.
+where switches are (Appendices~\ref{app:spec-resampling} and~\ref{app:two-judge-model}). None of these counts is the true one.
 
 % DRAFT v15: tightened (the 1,603 added switches moved to the appendix); numbers unchanged.
 % DRAFT
 \paragraph{A model of both judges.} To keep every step we fit the latent-class model of \citet{dawid1979maximum}, in
 the restricted form of \citet{hovy2013mace}: one unobserved true area per step, a judge- and area-specific chance of
 naming it, and errors independent across steps given the true areas. Under these assumptions Haiku is right on
-84.0\% of steps and Sonnet on 87.8\%, and 56.5\% of the 7{,}781 proofs switch ([55.4, 57.6] with the fit held
-fixed; 54.9\% to 61.3\% over refits from the six best optima, as two judges identify the model only weakly;
-Appendix~\ref{app:two-judge-model}). It does not supply ground truth: at disagreement steps a third judge gives the
-model's pick in 36.1\% [28.0, 44.0] of 1{,}248 judgements.
+84.0\% of steps, Sonnet on 87.8\%, and 56.5\% of the 7{,}781 proofs switch (54.9\% to 61.3\% over refits, as two
+judges identify the model only weakly; Appendix~\ref{app:two-judge-model}). It does not supply ground truth: at disagreement steps a third judge gives the
+model's pick in 36.1\% [28.0, 44.0] of 1{,}248 judgements (90 proofs, resampled by proof).
 
 % DRAFT
 \paragraph{Order is less sensitive than prevalence.} Every rule that keeps all steps puts $\rho_{\mathrm{wp}}$ on all
@@ -60,9 +59,9 @@ model's pick in 36.1\% [28.0, 44.0] of 1{,}248 judgements.
 % sentence left to Appendix gold-by-source. Numbers unchanged.
 % DRAFT
 \paragraph{Expert labels.} On 533 statements whose metadata names one MSC class, Haiku and Sonnet name it for 91.0\%
-and 89.7\%, against \resGoldMajority\% for always naming the most common area.
+and 89.7\% (88.8\% and 87.5\% before 13 mislabelled ring-theory exercises were corrected), against \resGoldMajority\% for always naming the most common area.
 Statements are not steps, so one author, acting as the expert, labelled steps with no judge label shown, in two
-passes (Figure~\ref{fig:reliability}C). Corrected with these labels, the adjacent switch rate is 0.046, exact interval
+passes (Figure~\ref{fig:reliability}C). Reweighting the judges' switches and stays by the share the expert confirms in each, the adjacent switch rate is 0.046, exact interval
 [0.011, 0.122], in the first pass (goal, tactic and statement shown) and 0.051 [0.011, 0.131] in the blind pass (goal
 alone), against the judges' 0.109; both of the expert's intervals include the judges' rate. In the blind pass the expert agrees with
 the consensus on 80\% [71.1, 86.7] of steps where the judges stay and on 37\% [28.2, 46.8] at a judge switch, and
@@ -80,4 +79,4 @@ and~\ref{app:second-rater}).
 
 % DRAFT
 \paragraph{Repeat calls.} Haiku repeats its \cStmt{} labels on 95.5\% of steps, and two whole-proof runs agree on
-85.1\% (Appendix~\ref{app:context-free}).
+85.1\% (Appendices~\ref{app:main-full} and~\ref{app:claude-one-goal}).

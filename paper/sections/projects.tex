@@ -6,8 +6,8 @@
 % DRAFT: Carleson described as a project whose moves between harmonic analysis and measure theory are expected, as in Section 4.5.
 Mathlib is a library: its proofs are short and its lemmas are filed by area.
 To see how proofs behave where a result is known for joining fields, we
-extracted every tactic step of four research formalizations with the same
-rules as LeanDojo: sphere packing in dimension 8 \citep{spherepackinglean},
+extracted every tactic step of four research formalizations with our own
+extractor (Section~\ref{sec:data}): sphere packing in dimension 8 \citep{spherepackinglean},
 the prime number theorem and its extensions \citep[PNT+;][]{pntplus}, the
 polynomial Freiman--Ruzsa conjecture \citep[PFR;][]{pfrlean}, and Carleson's theorem in harmonic analysis
 \citep{carlesonlean}, whose subject is harmonic analysis but whose arguments are expected to move into measure
@@ -18,7 +18,7 @@ for each. Premise areas need no judge: a step's area is the majority Mathlib
 folder of the lemmas it cites, mapped to \textsc{msc} classes, optionally also
 counting the project's own lemmas by the file that defines them. Judge areas
 are the two Claude judges' agreed \textsc{msc} codes, as in
-Section~\ref{sec:switches}. The extractor records a nested tactic block twice,
+Section~\ref{sec:coherence-def}. The extractor records a nested tactic block twice,
 % DRAFT r21: the case-study extractor's order set beside LeanDojo's, as in Apps. goal_focus and goal_tree.
 once as the parent step and once per child, with the children right after their parent, and the judges skip the
 parents. LeanDojo also records a \texttt{have ... := by} step and the tactics inside its block, but lists those

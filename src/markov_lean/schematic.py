@@ -34,8 +34,9 @@ CONFOUND = Path(__file__).resolve().parents[2] / "results" / "review3" / "confou
 # labeller gives each.  Step 1 splits into two goals; the first branch moves from 28 to 26, the second stays.
 PARENT = [-1, 0, 1, 2, 1, 4, 4]
 AREAS = ["28", "28", "26", "26", "28", "28", "54"]
-# the same proof as a labeller reading one goal at a time might label it (invented): a different sequence
-AREAS_GOAL_ONLY = ["28", "54", "26", "26", "28", "54", "54"]
+# the same proof as a labeller reading one goal at a time might label it (invented): a different sequence with fewer
+# switches, as Haiku's goal-only labels switch less than its whole-proof labels
+AREAS_GOAL_ONLY = ["28", "28", "26", "26", "26", "28", "28"]
 AREA_NAMES = {"26": "real functions", "28": "measure and integration", "54": "general topology"}
 CELL_COLOR = {"26": style.COLORS["blue"], "28": style.COLORS["red"], "54": style.COLORS["gray_light"]}
 # kept for the tests and for callers of the earlier schematic: two judges' labels and their consensus
