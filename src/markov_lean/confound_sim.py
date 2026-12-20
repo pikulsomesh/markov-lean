@@ -470,8 +470,7 @@ def draw(S: dict, C: pd.DataFrame, grid: pd.DataFrame, noise: float = MAIN_NOISE
                         lw=1.2, capsize=0, mfc=col if fill else "white", label=CONTENT_NAME[content])
         obs = S["real"]["rho_wp_all3"]
         ax.axhline(obs, color=style.COLORS["gray"], lw=0.8, ls="-.")
-        ax.text(lo + 0.015, obs - 0.012, f"judges {obs:.2f}", color=style.COLORS["gray_dark"], ha="left",
-                va="top")
+        # v21: the judges' value (dash-dotted line) is given in the LaTeX caption, not on the panel
         ax.set_xlim(lo, 1.02)
         ax.set_ylim(lo, 1.02)
         ax.set_xlabel(r"true effect $\tau$")

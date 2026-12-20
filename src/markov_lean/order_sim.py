@@ -446,10 +446,13 @@ def draw(S: dict, A: pd.DataFrame, out: Path, figures) -> None:
             ax.axhline(1, **style.REFERENCE_LINE)
             ax.set_ylabel(r"$\rho_{\mathrm{wp}}$, all three")
             ax.set_ylim(0.33, 1.05)
-        axes[1].text(0.34, ref + 0.012, "judges", color=style.HERO, fontsize=8, va="bottom", ha="right")
         short = {"sampled": "soft full-state", "argmax": "full-state", "target": "target only"}
         h, _ = axes[1].get_legend_handles_labels()
-        axes[0].legend(h, [short[c] for c in CONTENTS], frameon=False, loc="lower left", fontsize=8,
+        # v21: the judges' line is named in the legend, not by text on panel B
+        from matplotlib.lines import Line2D
+        # in C's empty right half, where no line of A or B runs under it
+        axes[2].legend(h + [Line2D([], [], color=style.HERO, lw=0.9, ls="-.")],
+                       [short[c] for c in CONTENTS] + ["judges"], frameon=False, loc="center right", fontsize=8,
                        handlelength=1.6, borderaxespad=0.1, labelspacing=0.25)
         ax = axes[2]
         groups = [("independent\n0.02", lambda r: r["runs"] == "1"),

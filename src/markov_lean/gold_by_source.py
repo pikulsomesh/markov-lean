@@ -390,8 +390,7 @@ def figure(res: dict, stem: Path, out: Path) -> list[Path]:
         axA.set_xlabel("Accuracy on strict statements")
         maj = res["composition"]["tags"]["majority_share"]
         axA.axvline(maj, **style.REFERENCE_LINE)
-        axA.text(maj + 0.008, y[1], "PutnamBench\nmajority class", fontsize=7, color=style.COLORS["gray"],
-                 va="center", ha="left")
+        # v21: the dashed line (PutnamBench majority-class accuracy) is named in the LaTeX caption
         axA.set_ylim(y[-1] - 0.6, y[0] + 0.6)
 
 

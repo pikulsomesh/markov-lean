@@ -559,11 +559,10 @@ def draw(S: dict, out: Path, figures) -> None:
         ax.axvspan(ph["lo"], ph["hi"], color=style.COLORS["gray_bg"], zorder=0)
         c2 = ph["sim_excess_by_pi"]["0.60"]
         ax.axvline(c2, color=style.COLORS["gray"], lw=0.8, ls=":")
-        ax.text(c2, len(order) - 0.45, "runs of 1-4", fontsize=7, ha="center", va="bottom",
-                color=style.COLORS["gray_dark"])
+        # v21: what the dotted line is (runs of 1 to 4 steps, pi = 0.6) is said in the LaTeX caption
         ax.set_yticks(range(len(order)), [short[k] for k in order[::-1]], fontsize=7.5)
         ax.set_xlabel("adjacent excess carry-over")
-        ax.set_ylim(-0.6, len(order) - 0.1)
+        ax.set_ylim(-0.6, len(order) - 0.4)
         ax = axes[2]
         sty = {"sampled": (style.COLORS["red"], "o", "-"), "argmax": (style.COLORS["blue"], "s", "--"),
                "target": (style.COLORS["gray_dark"], "^", ":")}

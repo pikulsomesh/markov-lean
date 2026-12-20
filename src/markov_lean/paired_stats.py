@@ -424,8 +424,7 @@ def draw(S: dict, out: Path = OUT, figures: str | None = "paper/figures") -> Non
         ax.axhline(1, **style.REFERENCE_LINE)
         ax.set_xlabel("labels shifted one step early (%)")
         ax.set_ylabel(r"no-order $\rho_{\mathrm{wp}}$")
-        ax.text(20.5, obs + 0.004, f"observed {obs:.3f}", ha="right", va="bottom", fontsize=style.TICK_PT,
-                color=style.COLORS["gray_dark"])
+        # v21: the observed value (dashed line) is given in the LaTeX caption, not on the panel
         ax.legend(frameon=False, loc="upper right", handlelength=1.6, borderaxespad=0.1, bbox_to_anchor=(1.0, 0.97))
         style.panel_labels(axes, xs=[-0.55, -0.2])
     style.save(fig, out / "paired_stats")

@@ -719,10 +719,10 @@ def figure_switch(sim: pd.DataFrame, stem: Path, judges: list[str]) -> list[Path
                                        "step, uniform errors": "same rate, no structure"}[mname])
         ax.axvline(base, **style.REFERENCE_LINE)
         ax.axvline(1.0, color=style.COLORS["gray_light"], lw=0.6)
-        ax.text(base, -0.75, f"  as read {base:.2f}", fontsize=8, ha="left", va="center", color=style.COLORS["gray_dark"])
+        # v21: the ratio of the labels as read (dashed line) is given in the LaTeX caption, not on the panel
         ax.set_yticks(y0, [short(j) for j in judges])
         ax.set_xlabel(r"Within-proof matched ratio $\rho_{wp}$")
-        ax.set_ylim(len(judges) - 0.5, -1.1)
+        ax.set_ylim(len(judges) - 0.5, -0.6)
         fig.legend(*ax.get_legend_handles_labels(), frameon=False, fontsize=8, loc="outside right upper", ncol=1)
         out = style.save(fig, stem)
         style.check(fig, PREVIEW / Path(stem).name)
