@@ -9,8 +9,9 @@ reading rather than the steps.
 We ran five judges from other model families (Nemotron 3.5 Super, GLM 5.3 Flash, the StepFun judge,
 MiniMax M3.1 Flash and Mistral Large 4)
 % DRAFT (Dec 14 r15): gold sets named once and used consistently (strict set 533, judge sample 171, shared sample 158).
-on the labelled Mathlib proofs and on 176 problems drawn from the strict set (Section~\ref{sec:method}) balanced
-across areas, and compared
+% DRAFT v23 (Dec 20): the strict set defined at first use (the main text describes it without the name).
+on the labelled Mathlib proofs and on 176 problems drawn, balanced across areas, from the \emph{strict set}, the
+\resGoldStrict{} gold statements whose metadata names one MSC class (Section~\ref{sec:reliability}), and compared
 every judge, the two Claude judges included, on those same problems.
 % DRAFT (Dec 14 r14): five judges ran on Mathlib proofs; eight labelled the area gold set (App. gold-by-area).
 Eight models from other developers label the separate area gold set of Appendix~\ref{app:gold-by-area}: these five
@@ -22,7 +23,8 @@ The StepFun judge is Step 5 Preview (Table~\ref{tab:judge-models}); figure panel
 % DRAFT (Dec 14 r15): gold sets named once and used consistently (strict set 533, judge sample 171, shared sample 158).
 % DRAFT (Dec 14 r16): 176 against 171 explained where both appear.
 Five of the 176 later moved to ring-theory family labels (Appendix~\ref{app:gold-by-source}), so they have no
-single two-digit class. On the 171 that keep one known class, the \emph{judge sample} of Section~\ref{sec:method}, exact
+% DRAFT v23 (Dec 20): the judge sample is defined here; the main text does not name it.
+single two-digit class. On the 171 that keep one known class, the \emph{judge sample}, exact
 accuracy is 86.0\% [80.0, 90.4] for GLM, 85.4\% [79.3, 89.9] for Haiku
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 and for StepFun, 84.2\% [78.0, 88.9] for Sonnet, 80.7\% [74.1, 85.9] for Nemotron
@@ -30,7 +32,8 @@ and 75.4\% [68.5, 81.3] for MiniMax (95\% Wilson score intervals for a proportio
 labelled 158 of the 171 problems, 90.5\% of them correctly, before we stopped its run;
 % DRAFT (Dec 14 r14): stopped run stated with its coverage.
 % DRAFT (Dec 14 r15): gold sets named once and used consistently (strict set 533, judge sample 171, shared sample 158).
-it labelled 96 of the expert's steps, and no labels of it on the Mathlib sample are saved, so it has no agreement measure and its labels are not used. On the \emph{shared sample}, the 158 problems
+% DRAFT v23 (Dec 20): the expert's steps pointed to their appendix.
+it labelled 96 of the expert-labelled steps of Appendix~\ref{app:expert}, and no labels of it on the Mathlib sample are saved, so it has no agreement measure and its labels are not used. On the \emph{shared sample}, the 158 problems
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 that every judge labelled, GLM and Mistral reach 90.5\%, StepFun 89.2\%, Sonnet
 88.6\%, Haiku 88.0\%, Nemotron 83.5\% and MiniMax 79.1\%, so the ordering of
@@ -72,12 +75,15 @@ Figure~\ref{fig:project-gaps} gives the length-adjusted differences between
 the groups under each judge, and Figure~\ref{fig:ai-vs-human} compares
 AI-written and human-written projects under premise labels.
 % DRAFT: Math Inc's project scope stated.
+% DRAFT v23 (Dec 20): AI side described as the main text does (two AI-written parts of one repository, mostly
+% written by an AI system by its own description); the stale "two AI-written projects" replaced.
 On the AI side, Navier--Stokes
-and Euler were written by one model in one field (partial differential
-equations), and Math Inc's completion of sphere packing, a separate repository
+and Euler are two parts of one repository in one field (partial differential
+equations) that, by its own description, an AI system mostly wrote; the main text's AI-written side is these two
+parts. Math Inc's completion of sphere packing, a separate repository
 from the human-written project of Section~\ref{sec:projects}, was written
 largely by its own system; it has no Claude labels, so it enters only this premise-label comparison and not the
-Claude-consensus comparison of Appendix~\ref{app:projects-like}, and the main text counts two AI-written projects. FLT regular, sphere eversion and LeanAPAP add
+Claude-consensus comparison of Appendix~\ref{app:projects-like}. FLT regular, sphere eversion and LeanAPAP add
 human-written projects that have premise labels only; the Riemann
 hypothesis project mixes AI and human authorship and sits in neither group.
 Exact extraction records a nested tactic block twice, once as the parent step
@@ -95,10 +101,11 @@ proofs, so on this measure the AI-written proofs are, if anything, more
 ordered than Mathlib's.
 
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
+% DRAFT v23 (Dec 20): the proof-bootstrap interval given (results/robustness/case/REPORT.md, part 1: Step, RH,
+% 0.847 [0.818, 0.876]) and said to cover proof sampling only; the old text said no interval exists.
 The Riemann hypothesis project (RH) has a raw StepFun judge ratio of
-\resPJStepRH. A bootstrap over its proofs gives no interval at the project
-% DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
-level, since it is one project. The StepFun judge labelled 1{,}658 of the
+\resPJStepRH{} [0.82, 0.88]; that interval resamples its proofs and, with one project, says nothing about other
+projects of mixed authorship. The StepFun judge labelled 1{,}658 of the
 % DRAFT (Dec 14 r14): RH coverage and the length difference stated (results/robustness/case/REPORT.md, part 3).
 2{,}319 sampled proofs, and the \resPJStepRHProofs{} of them with two or more labelled steps enter the analysis.
 The requests it did not answer timed out or ran past the output limit, and the 661 missing proofs are longer:
@@ -122,8 +129,9 @@ coherent than reported, not less.
   % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
   RH $-$ human and RH $-$ AI under the StepFun judge, the only judge that
   labelled RH. Positive means fewer runs. Lines are 95\% bootstrap intervals
+  % DRAFT v23 (Dec 20): the AI side named as in the main text (two parts of one repository).
   over proofs within projects, which understate the uncertainty about
-  authorship with two AI-written projects; dashed line at 0.}
+  authorship with only two AI-written parts, both from one repository; dashed line at 0.}
   \label{fig:project-gaps}
 \end{figure}
 

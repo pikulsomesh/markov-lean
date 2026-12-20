@@ -23,7 +23,8 @@ confuse with which.
 % DRAFT (Dec 13): statement-gold numbers rerun on the corrected gold set (13 Herstein chapter 4 problems are ring theory, now family).
 \paragraph{Gold labels.}
 We use two kinds of gold and keep them apart, because they measure different things.
-\emph{Statement gold} is the strict benchmark set of Section~\ref{sec:method}: 533 miniF2F, ProofNet and
+% DRAFT v23 (Dec 20): pointer to Section 3, where the main text describes the gold set (was Section 2).
+\emph{Statement gold} is the strict benchmark set of Section~\ref{sec:reliability}: 533 miniF2F, ProofNet and
 PutnamBench statements whose benchmark metadata names one MSC class, labelled by ten judges (two Claude models, Haiku
 and Sonnet, and eight models from other developers served through NVIDIA's hosted interface: Nemotron at three sizes,
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
@@ -59,7 +60,7 @@ On the 533 statements, accuracy runs from 0.76 [0.72, 0.80] (Nemotron 30B) to 0.
 Mistral at 0.93 [0.90, 0.95]; Haiku has 0.91 [0.88, 0.93] and Sonnet 0.90 [0.87, 0.92]
 % DRAFT r20: the two interval methods named (Wilson here; Section 4.1 uses the percentile bootstrap over statements,
 % results/gold_by_source/judge_accuracy/judge_accuracy.json).
-(Figure~\ref{fig:gold-by-area}C, squares). These are Wilson intervals; Section~\ref{sec:data} gives percentile
+(Figure~\ref{fig:gold-by-area}C, squares). These are Wilson intervals; Appendix~\ref{app:main-full} gives percentile
 bootstrap intervals over statements for the same accuracies, [0.886, 0.934] and [0.871, 0.921].
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 On the expert steps (circles), Claude has 0.81 [0.76, 0.86], StepFun one goal 0.87 [0.82, 0.91], Nemotron 120B 0.74
@@ -147,8 +148,12 @@ statement-hidden StepFun row uses an earlier snapshot of its run, with 27 sure s
   \maybefigure{gold_by_area}{\textwidth}
   \caption{Judge accuracy against gold, by area.
   % DRAFT (Dec 14 r16): bold areas described by their share of steps.
-  (A)~Recall on the 254 expert steps the author was sure of, per expert area (steps in brackets; bold, areas 13,
-  18, 28 and 46, which hold about a third of consensus steps), for the three labellers that labelled every step; bars, 95\% Wilson intervals.
+  % DRAFT v23 (Dec 20): five labellers labelled all 254 sure steps (accuracy_step_sure.csv); the panel shows three.
+  % DRAFT v23 (Dec 20): panel A shows the areas with 5 or more sure steps, so 46 (3 steps) is not on its axis.
+  (A)~Recall on the 254 expert steps the author was sure of, per expert area with at least 5 sure steps (steps in
+  brackets; bold, areas 13, 18 and 28, three of the four areas that hold about a third of consensus steps; the fourth,
+  46, has 3 sure steps), for three of the five labellers that labelled every
+  step (Claude, StepFun one goal and Nemotron 120B); bars, 95\% Wilson intervals.
   (B)~Expert area against Claude's label on the same steps (count in each cell; shade, share of the row).
   (C)~Overall accuracy on the 533 benchmark statements (squares) and on the expert steps (circles); Claude is the
   Haiku and Sonnet consensus, which is the same on every expert step.}

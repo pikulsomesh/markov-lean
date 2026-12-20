@@ -17,13 +17,28 @@ the same two-digit Mathematics Subject Classification (MSC 2020) code. A
 \emph{move} joins two consecutive consensus steps; a \emph{switch} is a move
 between different areas and a \emph{stay} one within an area. A \emph{third
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
-judge} is a model from another family (Nemotron~3.5 Super, StepFun's Step~5 preview,
+% DRAFT v23 (Dec 20): model name capitalised as in the main text (Step 5 Preview).
+judge} is a model from another family (Nemotron~3.5 Super, StepFun's Step~5 Preview,
 GLM~5.3 Flash) that labelled the same steps on a subsample of 125 proofs. It
 \emph{replicates} a move when it gives both of the Claude areas at its two
 steps. The \emph{confusability} of an area pair is the number of steps one
 Claude judge labels with one area of the pair and the other judge with the
 other, over the number of steps either judge labels with either area.
-Intervals are 95\% bootstrap intervals over proofs unless marked Wilson.
+% DRAFT v23 (Dec 20): Wilson intervals named, and a map of the subsections that follow.
+Intervals are 95\% bootstrap intervals over proofs unless marked Wilson (score
+intervals for a proportion, used for single-judge counts).
+The subsections that follow compare labellings of the same steps: the StepFun
+judge with the whole proof and with one goal
+(Appendix~\ref{app:names-hidden-vs-batched}); the Claude judges one goal at a
+time and with neighbours or lemmas, with checks on the sample and on the
+matching (Appendices~\ref{app:claude-one-goal} to~\ref{app:embedding-cells});
+one step labelled per request with the whole proof in view, and the whole proof
+without the proof-level label (Appendices~\ref{app:proof-view-step}
+to~\ref{app:haiku-no-proof-label}); label noise, goal-tree contrasts and labels
+one step off (Appendices~\ref{app:haiku-noise} to~\ref{app:shift-joint}); the
+research repositories in one step order with Mathlib
+(Appendix~\ref{app:repo-order-compare}); and a model of both judges that keeps
+the steps they disagree on (Appendix~\ref{app:two-judge-model}).
 
 \paragraph{Step level.}
 A third judge replicates 20.2\% [12.4, 28.8] of 312 switches and 80.1\%
@@ -46,7 +61,8 @@ of cases, against a base rate of 9.3\%. Lasting moves replicate more often
 than detours (25.5\% against 16.0\%; difference $+9.5$ points [$-3.8$, 18.9]).
 
 \paragraph{Confusable pairs.}
-Switch rate rises with confusability (Spearman 0.64 [0.57, 0.66] over 138
+% DRAFT v23 (Dec 20): Spearman named as a rank correlation.
+Switch rate rises with confusability (Spearman rank correlation 0.64 [0.57, 0.66] over 138
 pairs), which real moves between neighbouring fields would also give. The five
 most confusable pairs hold 20.1\% of disagreements but 2.7\% of switches,
 close to the 2.5\% expected under independent draws, and a third judge
@@ -57,8 +73,12 @@ remove steps from the consensus rather than create switches.
 
 \paragraph{Reading.}
 That a proof leaves its starting area is reproduced across model families;
-the exact step and code pair at which it does so is not. The main text
-therefore states proof-level results first and reports step-level counts as
-what the judges see, with the replication rate above beside them. An expert
-relabel of switch steps would tell judge error from goals that no single code
-fits (speculative).
+the exact step and code pair at which it does so is not.
+% DRAFT v23 (Dec 20): stale pointer to the old main text and to an expert relabel that now exists replaced
+% (reframe/reliability.tex: two raters split the ends of 7 and 4 of the 50 judge switches).
+The main text therefore treats whether a single switch is right as the least
+certain part of the measurement (Section~\ref{sec:reliability}). People check
+it on 50 judge switches: the expert and a second rater give the two ends of
+only 7 and 4 of them different areas (Appendices~\ref{app:expert-blind}
+and~\ref{app:second-rater}). Two raters do not settle whether the other
+switches are judge errors or goals that no single code fits (speculative).

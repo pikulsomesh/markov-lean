@@ -4,7 +4,8 @@
 % Figure: paper/figures/fig_order_sim.pdf (a copy of results/robustness/order_sim/order_sim.pdf).
 
 % DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
-\subsection{Persistent judge errors without order, and a test against goal-only nulls}
+% DRAFT v23 (Dec 20): heading: 'test' replaced (descriptive comparison with null replicates).
+\subsection{Persistent judge errors without order, and goal-only null replicates}
 \label{app:order_sim}
 
 \paragraph{Question.} The within-proof matched ratio $\rho_{\mathrm{wp}}$ compares how often adjacent
@@ -14,11 +15,14 @@ Appendix~\ref{app:confound-calibration} adds judge errors independently at each 
 proof may instead make the same mistake on several neighbouring steps. Such persistent errors make neighbours agree
 with no order in the proof, so we ask how small a $\rho_{\mathrm{wp}}$ they alone produce. We also check how often
 % DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
-the stratified permutation test of $\rho_{\mathrm{wp}}$ rejects when there is no order effect, and give a test
-against null replicates of goal-only labellers.
+% DRAFT v23 (Dec 20): 'give a test' replaced by the comparison made.
+the stratified permutation test of $\rho_{\mathrm{wp}}$ rejects when there is no order effect, and place the judges'
+value among null replicates of goal-only labellers.
 
 % DRAFT (Dec 13): rerun at the corrected gold error rate (0.0965).
-\paragraph{Model.} We keep the 91{,}050 consensus-labelled steps of the 7{,}781 pilot proofs, their pairs and their
+% DRAFT v23 (Dec 20): 'pilot proofs' glossed at first use in this appendix.
+\paragraph{Model.} We keep the 91{,}050 consensus-labelled steps of the 7{,}781 pilot proofs (the labelled Mathlib
+proofs of 8 or more tactics with two or more consensus-labelled steps, the headline set), their pairs and their
 similarity cells, and replace the labels. Each step first takes the area a goal-only labeller gives its goal alone,
 so the content has no order: draws from the softened scores of the full-state classifier (soft full-state), that
 classifier's own label (full-state), or the label of the same classifier trained on the goal target only (target
@@ -39,7 +43,9 @@ $\rho_{\mathrm{wp}}$ (all three similarity measures) is 0.584 to 0.801 (classifi
 4 it is 0.483 to 0.753, all below the judges' 0.897 (classifier-adjusted 0.937); replicate standard deviations are below
 % DRAFT r21: these settings placed against the calibrated no-order envelope of App. error_persistence.
 0.012. These runs last longer than the judges' errors do (Appendix~\ref{app:error_persistence}), so they lie outside,
-and mostly below, the calibrated no-order envelope of 0.745 to 1.011 used in the main text. Far smaller shares of steps in error runs of 1 to 4 already give the judges' value: 0.6\% for the full-state
+% DRAFT v23 (Dec 20): 'calibrated envelope' renamed as in Section 4 (the no-order range over all error settings).
+and mostly below, the no-order range of 0.745 to 1.011 over all error settings (Appendix~\ref{app:error_persistence},
+Section~\ref{sec:switches}). Far smaller shares of steps in error runs of 1 to 4 already give the judges' value: 0.6\% for the full-state
 labeller, 1.8\% for the soft full-state labeller and 4.1\% for the target-only labeller
 (Figure~\ref{fig:order-sim}A, B). The gold-implied rate is also more error than these labellers leave room for: on
 top of the full-state labeller it makes far pairs switch at 0.273 against the judges' 0.180. Matching the judges'
@@ -58,12 +64,15 @@ and 0\%, and their intervals overlap. The test is therefore liberal when labels 
 % DRAFT: the null comparison reported as where the judges' value falls among the replicates, with no p-value.
 goal-only null comparison places the judges' $\rho_{\mathrm{wp}}$ within the distribution of $\rho_{\mathrm{wp}}$ over
 $R=100$ null replicates of a goal-only labeller. Against each of the three labellers with independent errors at 0.02,
-no null replicate reaches the judges' 0.897; the null means are 0.973, 0.994 and 1.003,
+% DRAFT v23 (Dec 20): labeller order named (results/robustness/order_sim/REPORT.md: full-state 0.973, soft 0.994, target 1.003).
+no null replicate reaches the judges' 0.897; the null means are 0.973, 0.994 and 1.003 (full-state, soft full-state
+and target only),
 % DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
 and the judges' value lies 8.9, 11.9 and 36.2 null standard deviations below them. The null-adjusted effect, the
 judges' $\rho_{\mathrm{wp}}$ over the null mean, is 0.922 [0.894, 0.950], 0.902 [0.876, 0.929] and 0.894 [0.870,
 0.917] (intervals from the proof bootstrap of the judges' ratio and the null's spread), and 0.828 to 0.880 in
-cosine cells. Against nulls with persistent errors the test goes the other way: with error runs at the gold rate (all three
+% DRAFT v23 (Dec 20): 'the test' replaced by the comparison.
+cosine cells. Against nulls with persistent errors the comparison goes the other way: with error runs at the gold rate (all three
 labellers), or at the rate that matches the judges' far switching (full-state labeller), the null
 % DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
 $\rho_{\mathrm{wp}}$ lies below the judges' value in every replicate, and the permutation test rejects in all 100
@@ -72,7 +81,8 @@ for added errors.
 
 \paragraph{Reading.} Neighbours in the judges' labels agree more than goal content and independent errors explain,
 % DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
-and a test against goal-only nulls confirms this clearly. The same agreement is also what judges
+% DRAFT v23 (Dec 20): 'confirms' replaced (descriptive wording).
+and null replicates of goal-only labellers show this clearly. The same agreement is also what judges
 would produce if a small share of their labels, a few percent of steps, were wrong in runs of a few steps. These
 labels cannot tell an order effect in the proofs from persistence in the judges' errors; separating them needs
 labels whose errors are known to be independent across steps, such as one goal per call.

@@ -24,7 +24,9 @@ An \emph{area} is the two-digit code of the Mathematics Subject Classification (
 consensus of the two Claude judges and a lemma's area is that of its Mathlib folder. Each reranker adds to the base
 score, with the BM25 part divided by the query's top BM25 score, a term $\lambda \ln w(a, c)$, where $a$ is the step's area and $c$ the
 candidate's. The \emph{transition-aware} reranker takes $w(a, c) = P_{ac}$, the share of Mathlib moves out of $a$ that
-go to $c$ (stays included), estimated on the 7{,}779 consensus-labelled Mathlib proofs of the pilot sample with
+% DRAFT v23 (Dec 20): the pilot named by pointer (App. data-flow; the 7,779 are a row of Table proofsets).
+go to $c$ (stays included), estimated on the 7{,}779 consensus-labelled Mathlib proofs of the pilot set
+(Table~\ref{tab:proofsets}; Appendix~\ref{app:data-flow}) with
 add-one smoothing over the 63 codes; a step in fold $f$ uses only the proofs of the other four folds. The
 \emph{destination-frequency} reranker takes $w(a, c)$ as $c$'s share of all arrivals, the same for every $a$. The
 \emph{random} reranker permutes each row of $P$ (five seeds) and uses the transition-aware reranker's $\lambda$, so
@@ -63,8 +65,10 @@ BM25 + popularity & base retrieval & 28.6 [27.6, 29.5] & 53.9 [52.7, 55.0] & 0.1
 \end{table*}
 
 % DRAFT: results in words.
+% DRAFT v23 (Dec 20): said that only the point estimates match Table retrieval (its intervals, from
+% results/robustness/retrieval_check, are [4.4, 5.7] and [4.0, 5.4]; here results/rebuild/retrieval/REPORT.md).
 Filtering to the current area costs 5.0 [4.4, 5.6] points of Recall@10 with BM25 and 4.6 [4.0, 5.3] with BM25 +
-popularity, as in Appendix~\ref{app:retrieval}. A soft reranker by Mathlib's transition matrix changes Recall@10 on
+popularity, the point estimates of Table~\ref{tab:retrieval} with intervals from this run's own resamples. A soft reranker by Mathlib's transition matrix changes Recall@10 on
 all steps by $+0.1$ [$-0.1$, $+0.2$] points (BM25) and $-0.0$ [$-0.4$, $+0.3$] (BM25 + popularity), and Recall@100 by
 $+0.6$ [$+0.3$, $+0.9$] and $-1.1$ [$-1.6$, $-0.6$]. Its gains sit on the steps before a switch: $+0.7$ [$+0.0$,
 $+1.4$] and $+1.7$ [$+0.6$, $+2.8$] points of Recall@10. Against the same weight on scrambled transitions it gains

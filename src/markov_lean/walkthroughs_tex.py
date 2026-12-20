@@ -138,7 +138,7 @@ def step_table(case: dict, w: dict) -> str:
             continue
         tac = r"\raggedright\texttt{" + esc(_cut(strip_comments(s["tactic"]), 110), " (,") + "}"
         if s.get("nested_parent"):
-            tac += r" \textit{(nested; not labelled)}"
+            tac += r" \textit{(nested)}"
         cells = []
         for j in judges:
             code = (s.get("labels") or {}).get(j)
@@ -320,7 +320,9 @@ def appendix_tex(built: dict, full: bool = False) -> str:
         r"a judge gave the goal before the step. A $\triangleright$ marks a step where the main judge's label "
         r"differs from its label at the previous labelled step, and that label is in bold. ``Agr.'' is the share "
         r"of judges that gave the plurality label. Steps marked nested are parents of nested tactic blocks, which "
-        r"the extractor also records as separate steps; the judges skipped them, and they are not counted. For "
+        r"the extractor also records as separate steps. The judges of other families skipped them, so the counts "
+        r"for the cases judged by StepFun leave them out; the Claude judges labelled them, so the counts for PFR, "
+        r"whose main judge is the Claude pair, include them, as does the mean agreement of every case. For "
         r"proofs of more than 22 steps we show the first four and last two steps and the steps around each switch; "
         r"the column headed \# is the step number, and the other columns are judges. The "
         r"notes describe each switch from the tactic and goal; where a switch only follows a change of notation, "

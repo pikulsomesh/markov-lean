@@ -37,13 +37,18 @@
     \toprule
     Proofs & Selection; where used \\
     \midrule
-    8{,}423 & 2+ labelled steps; agreement, latent-class fit \\
-    7{,}781 & 2+ consensus steps; prevalence by rule \\
-    7{,}578 & nested blocks once, then 8+ tactics; Sec.~\ref{sec:transitions}, \ref{sec:projects} \\
-    7{,}779 & as 7{,}578, no second length filter; transfer \\
+% DRAFT v23 (Dec 20): uses completed (Haiku's rho_wp on all 8,423, results/rebuild/proof_view_wide/RHO.md; consensus
+% rho_wp on 7,781, results/robustness/grouped_ratio/REPORT.md; 7,779 for Section 5's structure, main text and
+% results/rebuild/context_structure/REPORT.md section 0).
+    8{,}423 & 2+ labelled steps; agreement, latent-class fit, Haiku's $\rho_{\mathrm{wp}}$ \\
+    7{,}781 & 2+ consensus steps; prevalence by rule, consensus $\rho_{\mathrm{wp}}$ \\
+    8{,}184 & nested blocks once, then 8+ tactics, both Haiku labellings; Table~\ref{tab:depends}, Sec.~\ref{sec:transitions} \\
+    7{,}578 & as 8{,}184, 2+ consensus steps; moves and switch rates, Sec.~\ref{sec:transitions}, \ref{sec:projects} \\
+    7{,}779 & as 7{,}578, no second length filter; potentials, endpoints, mixing, groups (Figure~\ref{fig:transitions}); transfer \\
     2{,}114 & area-stratified sample; three reading contexts \\
     2{,}000 & of the 2{,}114; two more contexts, tree edges \\
-    1{,}826 & of the 2{,}114; one label per request \\
+    1{,}826 & of the 2{,}114; one step per request \\
+    2{,}000 & drawn at random from the other 6{,}309; one step per request \\
     445; 982 & one-goal samples of Sonnet; StepFun judge \\
     104--127 & other-family judges' Mathlib samples \\
     \bottomrule
@@ -54,16 +59,18 @@
 \begin{table}[t]
   % DRAFT r20: the two cited-lemma populations named (switch rates on the 6,662 pilot proofs; the matched ratio in
   % Section 4.4 on the 16,298 LeanDojo proofs, confound summary.json, premise_leandojo_info).
-  \caption{The quantities we estimate, on the \resSwitchJudgeProofs{} Mathlib
-  proofs of 8 or more tactics (for the areas of cited lemmas, switch rates on \resSwitchPremiseProofs{} of the
-  \resNumProofs{} training-split proofs of 8 or more tactics, and the ratio at matched goal similarity on a wider
-  pool, the 16{,}298 of all 61{,}544 traced LeanDojo proofs, of every split and length, with two or more steps whose
-  cited lemmas carry an area),
+  % DRAFT v23 (Dec 20): caption reordered; the 7,781 said to be the consensus proofs with 2+ consensus steps (not all
+  % proofs of 8+ tactics, which are 8,423; results/data_flow/REPORT.md), other label sets pointed to Table proofsets.
+  \caption{The quantities we estimate, averaged over the unit given; intervals are 95\% bootstrap intervals over
+  proofs. Consensus values are on the \resSwitchJudgeProofs{} Mathlib proofs with two or more consensus steps, and
+  other label sets on the proofs Table~\ref{tab:proofsets} names. For the areas of cited lemmas, switch rates use
+  \resSwitchPremiseProofs{} of the \resNumProofs{} training-split proofs of 8 or more tactics, and the ratio at matched
+  goal similarity a wider pool, the 16{,}298 of all 61{,}544 traced LeanDojo proofs, of every split and length, with
+  two or more steps whose cited lemmas carry an area.
   % DRAFT r32: the 16,298 pool told apart from the 8,423 and 7,781 (results/data_flow/REPORT.md; confound
   % summary.json premise_leandojo_info: 84,731 steps, 16,298 proofs with two or more labels).
-  averaged over the unit given; intervals are 95\% bootstrap intervals over
   % DRAFT r19: the no-order column said to hold for error-free labels; with errors Table 1 gives the band.
-  proofs. The no-order values hold for error-free labels; with label errors, labels with no order give a
+  The no-order values hold for error-free labels; with label errors, labels with no order give a
   % DRAFT r32: the joint range (results/reframe/shift_joint) given beside the envelope over all error settings.
   within-proof ratio (Table~\ref{tab:three-ratios}) of 0.934 to 0.992 at the error and shift rates the labels allow
   (Appendix~\ref{app:shift-joint}) and of 0.745 to 1.011 over all error settings of
@@ -95,7 +102,8 @@ prover, and \texttt{configs/search\_eval\_cpu\_b64.yaml} and
 conditions. The proof sample, the clustering, the permutations and the
 bootstraps use fixed seeds. The model fit, the gold check and the search ran
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result.
-on an Apple M2 computer with 16 GB of memory, the prover on its integrated GPU; the stability sweep, the
+% DRAFT v23 (Dec 20): GPU defined at first use.
+on an Apple M2 computer with 16 GB of memory, the prover on its integrated graphics processor (GPU); the stability sweep, the
 % DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
 non-reversible fits, the content-matched analysis and its goal-only classifier ran on
 4-core cloud machines without a GPU. The Claude judges ran through the
@@ -116,7 +124,9 @@ The code, configurations and result tables are \codelink.
 
 \subsection{Judge prompt and output}
 \label{app:judge-prompt}
-Each judge gets one request per proof through the Anthropic Message Batches
+% DRAFT v23 (Dec 20): scoped to the whole proof context and the Claude judges (the other contexts send one request
+% per step, Section 2.2; other families run through NVIDIA's API, below); configs/judge.yaml.
+In the \cWhole{} context each Claude judge gets one request per proof through the Anthropic Message Batches
 API, at effort \texttt{low} with at most 4{,}096 output tokens. A proof with
 more than 48 tactics shows an even sample of 48 steps. Goal states longer than
 1{,}500 characters are cut in the middle, which keeps the hypotheses at the
@@ -185,17 +195,18 @@ does not parse. The code records the identifiers below and no finer version.
 
 \begin{table}[h]
   \caption{Judges, their model identifiers as sent by the code, the API that served them, and where they enter the
-  paper. Anthropic batches: the Anthropic Message Batches API; NVIDIA hosted: NVIDIA's hosted API. Gold: the 533
+  paper. Anthropic batches: the Anthropic Message Batches API; NVIDIA hosted: NVIDIA's hosted API. Haiku's six readings: five contexts and one step per request. Gold: the 533
   strict gold statements, the 171-problem judge sample or the 158-problem vote (Appendix~\ref{app:third-judge}).
   Nemotron at 120B (Super), 550B (Ultra) and 30B (Lightning) parameters.}
   \label{tab:judge-models}
-  \centering\small
-  \setlength{\tabcolsep}{4pt}
+  % DRAFT v23 (Dec 20): footnotesize, so the last column ("gold") is no longer cut at the page edge.
+  \centering\footnotesize
+  \setlength{\tabcolsep}{3pt}
   \begin{tabular}{@{}llll@{}}
     \toprule
     Judge & Model identifier & API & Used for \\
     \midrule
-    Claude Haiku 5.5 & \texttt{claude-haiku-5-5} & Anthropic batches & Mathlib, 5 contexts; gold \\
+    Claude Haiku 5.5 & \texttt{claude-haiku-5-5} & Anthropic batches & Mathlib, 6 readings; gold \\
     Claude Sonnet 5.5 & \texttt{claude-sonnet-5-5} & Anthropic batches & Mathlib, 3 contexts; gold \\
     StepFun Step 5 preview & \texttt{stepfun-ai/step-5-preview} & NVIDIA hosted & Mathlib subsets; gold \\
     Nemotron 3.5 Super & \texttt{nvidia/nemotron-3.5-super-vl-120b-a12b} & NVIDIA hosted & Mathlib subsets; gold \\
@@ -223,7 +234,8 @@ The raw ratio barely moves with granularity, rises toward 1 when only
 confident steps count, and falls for longer proofs.
 % DRAFT r22: the matched ratio under coarser groupings (results/robustness/grouped_ratio/REPORT.md; code
 % src/markov_lean/grouped_ratio.py).
-The within-proof matched ratio $\rho_{\mathrm{wp}}$ of Section~\ref{sec:switches} moves less than the share. On the
+% DRAFT v23 (Dec 20): rho_wp pointed to where it is defined (Section 2.3).
+The within-proof matched ratio $\rho_{\mathrm{wp}}$ of Section~\ref{sec:coherence-def} moves less than the share. On the
 headline steps, with the same matched pairs, it is 0.897 [0.874, 0.919] with full codes, 0.896 [0.864, 0.928] with
 the six coarse groups (22.6\% of proofs change area) and 0.872 [0.827, 0.920] with two clusters, analysis against the
 rest (Appendix~\ref{app:ts-clusters}; 11.1\%). Merging before the consensus gives 0.902 [0.870, 0.933] for the six
@@ -292,9 +304,10 @@ idiom.
   \end{tabular}
 \end{table}
 
+% DRAFT v23 (Dec 20): pointer narrowed to the panel that shows move shares (panel D is a lag curve, not pair counts).
 Table~\ref{tab:switches} gives every switch statistic with its nulls, and
-Figure~\ref{fig:area-matrix} counts the moves between every pair of areas
-behind Figure~\ref{fig:area-moves}C and D.
+Figure~\ref{fig:area-matrix} counts the moves between every pair of areas, the counts
+behind Figure~\ref{fig:area-moves}C (Appendix~\ref{app:dynamics}).
 
 \begin{table*}[t]
   \caption{Within-proof area switching, each proof weighted equally.
@@ -311,7 +324,8 @@ behind Figure~\ref{fig:area-moves}C and D.
   area with a probability set by the two judges' step agreement for judge
   rows and by the mean share of a step's premises outside its main area for
   premise rows; macrostate rows (sets of goal states that a label-free Markov state model, a model of jumps between clusters of goal states in Appendix~\ref{app:msm}, treats as one) have no such rate. Premise rows label a step by the Mathlib folders of the lemmas it cites (its premises), mapped to classes of the Mathematics Subject Classification (MSC), and use
-  train proofs with at least \resSwitchPremiseMinSteps{} tactic steps
+  % DRAFT v23 (Dec 20): 'train proofs' named as the training split.
+  training-split proofs with at least \resSwitchPremiseMinSteps{} tactic steps
   % DRAFT (Dec 14 r13): coverage given for both populations (32.6% over all LeanDojo steps, 29.9% over this sample's).
   (\resSwitchPremiseCoverage\% of all LeanDojo steps and 29.9\% of this sample's steps get such a label). Judge rows
   cover \resSwitchJudgeProofs{} proofs, macrostate rows
@@ -390,7 +404,7 @@ behind Figure~\ref{fig:area-moves}C and D.
 % DRAFT v18 (Dec 20): one step per request on 2,000 random proofs.
 \input{appendix_drafts/v18_proof_view_wide}
 % DRAFT rebuild v3 (Dec 16): the same whole-proof request without the proof-level label (paid run of Dec 16), a
-% subsection next to the one-label-per-request run. Sources: design src/markov_lean/claude_one_goal.py
+% subsection next to the one-step-per-request run. Sources: design src/markov_lean/claude_one_goal.py
 % (NO_PROOF_LABEL_DESIGN); labels and cost data/repro/claude_no_proof_label (labels.parquet, summary.json,
 % state.json); numbers results/reframe/haiku_no_proof_label/REPORT.md, views.csv and pairs.csv, written by
 % PYTHONPATH=src python -m markov_lean.haiku_no_proof_label_compare --out results/reframe/haiku_no_proof_label
@@ -408,7 +422,7 @@ proof, with the production system prompt minus two lines, the line on bookkeepin
 the proof's area, and an output schema without the proof-level field. It therefore differs from the \cWhole{} request
 without the bookkeeping line (Appendix~\ref{app:haiku-proof-view}) only in not asking for the proof's area. The run
 took 4{,}000 requests and cost \$1.89 at the batch price. We compare its labels on the 1{,}826 proofs that the
-one-label-per-request run labelled in full, on the 27{,}868 steps that all six labellings of
+one-step-per-request run labelled in full, on the 27{,}868 steps that all six labellings of
 Table~\ref{tab:haiku-no-proof-label} share; intervals are 95\% percentile intervals from 2{,}000 bootstrap resamples
 of proofs.
 
@@ -418,10 +432,10 @@ of proofs.
 request that differs only in the proof-level label (0.988 [0.958, 1.021]). The second call gives the same value
 (ratio 1.000 [0.972, 1.031]) and agrees with the first on 89.1\% [88.3, 90.0] of steps (Cohen's $\kappa$ 0.876
 [0.866, 0.885]). The labels switch in about as many proofs as the production labels (58.2\% against 59.8\%,
-difference $-1.6$ [$-3.3$, 0.1] points), against 40.4\% with one label per request and 41.2\% under \cGoal.
+difference $-1.6$ [$-3.3$, 0.1] points), against 40.4\% with one step per request and 41.2\% under \cGoal.
 Asking for the proof's area therefore produces neither the order nor the amount of switching of the \cWhole{} labels;
 both go with answering every step of a proof in one request, the one feature these labels share with the production
-labels and not with the one-label-per-request labels ($\rho_{\mathrm{wp}}$ ratio 0.942 [0.889, 0.995]) or the
+labels and not with the one-step-per-request labels ($\rho_{\mathrm{wp}}$ ratio 0.942 [0.889, 0.995]) or the
 \cGoal{} labels (0.835 [0.792, 0.880]).
 
 \begin{table}[h]
@@ -439,7 +453,7 @@ labels and not with the one-label-per-request labels ($\rho_{\mathrm{wp}}$ ratio
     \cWhole, no proof-level label, second call & 0.566 [0.544, 0.589] & 0.854 [0.822, 0.884] & 1.000 [0.972, 1.031] \\
     \cWhole, no bookkeeping line & 0.590 [0.567, 0.613] & 0.864 [0.835, 0.893] & 0.988 [0.958, 1.021] \\
     \cWhole, production prompt & 0.598 [0.576, 0.620] & 0.857 [0.827, 0.888] & 0.997 [0.962, 1.033] \\
-    Whole proof, one label per request & 0.404 [0.382, 0.427] & 0.907 [0.869, 0.951] & 0.942 [0.889, 0.995] \\
+    Whole proof, one step per request & 0.404 [0.382, 0.427] & 0.907 [0.869, 0.951] & 0.942 [0.889, 0.995] \\
     \cGoal & 0.412 [0.391, 0.435] & 1.023 [0.983, 1.067] & 0.835 [0.792, 0.880] \\
     \bottomrule
   \end{tabular}

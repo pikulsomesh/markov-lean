@@ -10,7 +10,7 @@
 \paragraph{Question.}
 A judge is a language model that names the area of a goal: its two-digit top-level class in the Mathematics Subject
 Classification (MSC~2020). We check judges on a gold set of benchmark statements whose area follows from the
-benchmark's own metadata (Section~\ref{sec:method}). The judge prompt shows the theorem's name
+benchmark's own metadata (Section~\ref{sec:reliability}). The judge prompt shows the theorem's name
 (Appendix~\ref{app:judge-prompt}), and for two of the three benchmarks the name carries the metadata the gold label is
 built from. A judge could then score well by reading the answer off the name. This appendix asks how much of the
 reported gold accuracy depends on such name cues.
@@ -84,7 +84,9 @@ The reported gold accuracy does not rest on name cues: on the statements whose n
 judge is within 0.05 of its overall accuracy. The cue in miniF2F names raises accuracy on those statements, and the
 harder textbook statements pull it back down by about as much.
 Two limits remain. The strata differ in difficulty as well as in name cues, so only a rerun with names hidden would
-separate the two; Appendix~\ref{app:gold-by-area} reports such a rerun for single proof steps, not for statements.
+% DRAFT v23 (Dec 20): pointer to the rerun itself (F.1) added beside its expert-step accuracy (G.1).
+separate the two; Appendix~\ref{app:names-hidden-vs-batched} reports such a rerun for single proof steps, and
+Appendix~\ref{app:gold-by-area} its accuracy on the expert steps, but none exists for statements.
 And only the two Claude judges labelled the group-labelled statements.
 
 \begin{figure}[t]

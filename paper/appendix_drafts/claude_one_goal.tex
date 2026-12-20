@@ -188,7 +188,9 @@ $\rho_{\mathrm{wp}}$ compares each adjacent pair only with far pairs (3 to 10 la
 the same cell of the three similarity measures, so adjacent pairs with no such far pair drop out. On the 2{,}114
 proofs that Haiku labelled in the \cWhole, \cStmt{} and \cGoal{} contexts (30{,}763 steps labelled in all three; 28{,}649 adjacent and
 141{,}448 far pairs), exact cells keep 13{,}753 adjacent pairs (48.0\%). As an alternative we fit a logistic model of
-whether a pair is adjacent from the same similarity variables (26 features; McFadden $R^2$ 0.215; fitted
+% DRAFT v23 (Dec 20): McFadden's R^2 glossed at first use.
+whether a pair is adjacent from the same similarity variables (26 features; McFadden $R^2$, one minus the ratio of
+the model's log-likelihood to that of a model with an intercept only, 0.215; fitted
 probabilities 0.043, 0.090 and 0.835 at the 1st, 50th and 99th percentiles), and weight every far pair by the odds of
 that fitted probability, normalised within the proof (keeping 99.6\% of adjacent pairs) or within the proof and a
 coarse cell of 25 (the target Jaccard bin by the quintile of the full-goal cosine distance; 69.4\%). All three
@@ -198,8 +200,10 @@ is fitted once and not refitted inside the bootstrap, so the intervals leave out
 \begin{table}[h]
   \caption{Haiku's \cWhole{} over \cStmt{} and \cGoal{} $\rho_{\mathrm{wp}}$ under three ways
   of matching adjacent to far pairs, on 2{,}114 proofs. S: \cStmt; G: \cGoal. Balance: the largest absolute standardised mean difference
-  between adjacent pairs and far pairs as weighted, over the four similarity variables (0 is balanced; 0.870 with no
-  matching). 95\% bootstrap intervals over proofs.}
+  % DRAFT v23 (Dec 20): the four balance variables named (results/robustness/propensity_ratio/REPORT.md), since the
+  % main text speaks of three similarity measures.
+  between adjacent pairs and far pairs as weighted, over four similarity variables, the three measures of the cells
+  and whether the two targets are identical (0 is balanced; 0.870 with no matching). 95\% bootstrap intervals over proofs.}
   \label{tab:propensity}
   \centering\small
   \begin{tabular}{@{}lllll@{}}

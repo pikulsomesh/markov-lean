@@ -5,8 +5,11 @@
 \section{What cited lemmas carry}
 \label{app:lemma-kinds}
 % results/robustness/lemma_kinds/REPORT.md (PR 112).
-The retrieval count of Section~\ref{sec:premises} places a step's cited lemmas in Mathlib folders and asks whether a
-lemma from another area appears (33.1\% [31.9, 34.4] of the steps that cite at least one placed lemma).
+% DRAFT v23 (Dec 20): the 33.1% said to be counted here (it uses no retriever; App. retrieval-recall holds no such count),
+% with its base (results/robustness/lemma_kinds/REPORT.md: 18% of the steps with a consensus area).
+A retriever that offers only lemmas from the goal's own area would miss a cited lemma on 33.1\% [31.9, 34.4] of the
+steps that cite at least one lemma placed exactly in a Mathlib folder with an area, which are 18\% of the steps with a
+consensus label; this count uses no retriever, and Appendix~\ref{app:downstream} quotes it.
 % DRAFT r17: what the 33.1% counts, against the 43.2% and 59.2% of App. retrieval (results/robustness/lemma_kinds and
 % retrieval_check REPORT.md files).
 This is a share of steps, with each lemma placed exactly in a folder and glue folders (logic, sets, basic order and
@@ -20,8 +23,11 @@ lemmas, membership and extensionality lemmas, basic ring and order identities an
 Narrow plumbing is 22.3\% [20.5, 24.2] of cross-area citations and broad plumbing 45.7\% [43.7, 47.5]. Without it, the
 share of steps that cite a lemma from another area is 26.9\% [25.8, 28.1] (narrow) and 19.3\% [18.4, 20.3] (broad).
 
-With broad plumbing removed, lasting moves cite another area on 24.3\% [21.1, 27.4] of steps, detours on 26.8\%
-[24.0, 29.5] and stays on 18.6\% [17.6, 19.7]. Among switches that cite a non-plumbing lemma, a lemma from the
+% DRAFT v23 (Dec 20): move kinds defined by pointer; the base of the three shares named (REPORT.md: "base steps").
+Lasting moves, detours and stays are the switches that never return to the area they leave, the switches that do,
+and the moves that keep their area (Appendix~\ref{app:dynamics}). With broad plumbing removed, lasting moves cite
+another area on 24.3\% [21.1, 27.4] of the steps that cite a placed lemma, detours on 26.8\% [24.0, 29.5] and stays on
+18.6\% [17.6, 19.7]. Among switches that cite a non-plumbing lemma, a lemma from the
 destination area appears at 15.9\% [12.6, 19.0] of lasting moves and 16.9\% [14.2, 19.8] of detours, 2.3 to 2.6 times
 the rate at which stays in the origin area cite that destination. No non-plumbing lemma separates lasting moves from
 detours in a weighted log-odds ranking \citep{monroe2008fightin}. When a proof changes field, the step that does it

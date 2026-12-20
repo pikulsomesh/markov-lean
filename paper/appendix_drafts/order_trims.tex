@@ -39,7 +39,10 @@ null, 0.796 to 0.842 (soft full-state with gold rates: 0.821 [0.799, 0.845]), an
 0.930 to 0.935, close to the untrimmed 0.894 to 0.907. The excess coherence of the judges' labels thus sits in the
 most coherent 5\% of proofs. The contributions say the same: these proofs carry 0.170 [0.159, 0.181] of the gap of
 0.103, against 0.078 [0.074, 0.082] for the soft full-state labeller with gold-rate errors, while the least coherent
-5\% carry $-0.101$ against $-0.069$ and the middle 80\% carry 0.017 [0.010, 0.024] against $-0.006$
+% DRAFT v23 (Dec 20): the middle 80% named as the proofs between the top and bottom 10% (results/robustness/order_trims/REPORT.md,
+% section 2: top 10% 0.230 + middle 0.017 - bottom 10% 0.144 = 0.103), so the slices are not read as summing with the 5% ones.
+5\% carry $-0.101$ against $-0.069$ and the middle 80\% (the proofs between the top and bottom 10\%) carry 0.017
+[0.010, 0.024] against $-0.006$
 (Figure~\ref{fig:order-trims}B). An order effect spread evenly over all proofs, made by letting each step copy its
 predecessor's area with a fixed probability set so that the true ratio $\tau$ is 0.90, places more of the gap in the
 middle: 0.040 of it for the middle 80\% (soft full-state). The full-state labeller is the exception: with no errors,
@@ -55,7 +58,10 @@ sampling spread well. Coverage of $\tau$ itself depends on the labeller: 0.90 [0
 [0.79, 0.89] for soft full-state and 0.06 [0.03, 0.10] for full-state (percentile interval; Clopper-Pearson intervals
 on the rates). The shortfall comes from the estimator, not the interval: $\rho_{\mathrm{wp}}$ averages 0.893, 0.890
 and 0.856, because goal content that the similarity cells do not match already pulls the ratio below 1 for the
-full-state labeller. Dividing by each labeller's own ratio with no order effect raises coverage to 0.95 [0.92, 0.98]
+full-state labeller.
+% DRAFT v23 (Dec 20): soft full-state percentile interval corrected to [0.91, 0.98] (order_trims REPORT.md section 3;
+% [0.92, 0.98] was the log-Wald row).
+Dividing by each labeller's own ratio with no order effect raises coverage to 0.95 [0.91, 0.98]
 for soft full-state and 0.82 [0.76, 0.87] for full-state, and lowers it to 0.76 [0.69, 0.82] for target only, whose
 ratio with no order is above 1. The interval in the main text thus describes uncertainty from resampling proofs; it
 does not include the uncertainty from which goal-only labeller best stands for ``no order''.
@@ -68,8 +74,10 @@ interval 0.10\% to 0.18\% over the proof bootstrap), and the steps fall in 122 p
 $\rho_{\mathrm{wp}}$ on the relabelled steps gives 1.000. No set of fewer than 95 steps (0.10\%) can reach 1, since
 the largest possible gains of 94 steps sum to less than the 550.8 switches needed. Reaching the goal-only classifier's
 % DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
-0.957, a classifier-adjusted ratio of 1 (Appendix~\ref{app:confound}), needs 63 steps (0.07\%, interval 0.04\% to 0.11\%; at
-least 50). Restricting the changes to steps that either judge labelled with confidence below 0.7 (62{,}899 steps)
+% DRAFT v23 (Dec 20): interval and lower bound corrected (order_trims summary.json breakdown: upper_share_ci
+% [0.038%, 0.105%], lower_steps 49).
+0.957, a classifier-adjusted ratio of 1 (Appendix~\ref{app:confound}), needs 63 steps (0.07\%, interval 0.04\% to 0.10\%; at
+least 49). Restricting the changes to steps that either judge labelled with confidence below 0.7 (62{,}899 steps)
 changes little (131 steps); restricting them to steps the two judges disagree on, or next to one (19{,}207 steps),
 needs 174 (0.19\%). Placed worst, about one hundredth of the judges' measured error rate of 10\% to 20\% would be
 enough. Placed as runs of 1 to 4 steps with the measured per-area profile, the share of steps in error that brings a

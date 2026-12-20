@@ -6,8 +6,9 @@
 \paragraph{What the tool does.}
 Given the goal states of a proof so far, the tool returns (i) the area of each goal, (ii) the proof's
 % DRAFT (Dec 14 r14): the tool's home area is the model's inferred hidden state, distinct from the dominant area of Section 4.3.
+% DRAFT v23 (Dec 20): the dominant area pointed to Appendix dynamics, where it is defined; Section 5 no longer uses the term.
 \emph{home area} as the home-and-excursion model below infers it (its hidden home state; the dominant area of
-Section~\ref{sec:home} is instead the area most of the proof's labelled steps have), and whether the current step looks like
+Appendix~\ref{app:dynamics} is instead the area most of the proof's labelled steps have), and whether the current step looks like
 an excursion, (iii) the probability that the next step changes area, and (iv) a ranked list of
 destination areas with lemmas that Mathlib proofs cited right after the same move. An \emph{area} is a
 two-digit Mathematics Subject Classification (MSC 2020) code. It combines two models. The
@@ -15,8 +16,9 @@ two-digit Mathematics Subject Classification (MSC 2020) code. It combines two mo
 \emph{area tagger} is a multinomial logistic regression on term frequency--inverse document frequency
 (TF-IDF) features of the identifiers in a goal, trained to predict the area the two Claude judges agreed
 on. The tool pools the two forecasts: destinations by a weighted geometric mean, the switch probability by
-a logistic regression on both models' switch logits. A static demo page runs the same model in the
-browser.
+% DRAFT v23 (Dec 20): the demo named as part of the code (docs/suggest.html); no site is online during review.
+a logistic regression on both models' switch logits. The code includes a static page that runs the same model in
+a browser.
 
 \paragraph{Held-out evaluation.}
 Mathlib source files are hashed into five folds, so a proof is never scored by a model that saw another
@@ -26,8 +28,9 @@ fitted on the other four folds (6{,}227 proofs, 66{,}366 moves between consecuti
 are 95\% percentile intervals over 1{,}000 bootstrap resamples of proofs; differences between models are
 paired on the same resamples. At a move from step $i$ to step $i+1$ the model sees the areas and goals of
 steps $1,\dots,i$. We report, on switches, the share whose true destination is among the model's three
-most likely other areas (\emph{top-3}); the area under the ROC curve (AUROC) for whether the next step
-switches; and the expected calibration error (ECE), the gap between predicted probability and observed
+% DRAFT v23 (Dec 20): ROC spelled out.
+most likely other areas (\emph{top-3}); the area under the receiver operating characteristic curve (AUROC) for
+whether the next step switches; and the expected calibration error (ECE), the gap between predicted probability and observed
 frequency averaged over ten equal-width bins weighted by their share of moves.
 
 \paragraph{Next area.}
@@ -41,8 +44,9 @@ is 0.807 [0.802, 0.814] (chain 0.664 [0.655, 0.674]) and the switch probability 
 0.4 but overconfident above it (Figure~\ref{fig:suggest}B; ECE 0.012 [0.010, 0.015]). Two simple
 baselines do worse: always predicting the most frequent next area (top-3 36.2\%) and using the current
 area only (44.7\%). These baselines are scored on folds 1--4 only, so they differ slightly from the five-fold
-Table~\ref{tab:next-area} (60.7\%, 79.3\% and 37.2\% for the chain, M2 and the most frequent area); the tool's
-switch AUROC of 0.807 is likewise above M2's 0.778 there.
+% DRAFT v23 (Dec 20): "M2" (defined only in Appendix home-model) replaced by the model's name here.
+Table~\ref{tab:next-area} (60.7\%, 79.3\% and 37.2\% for the chain, the home-and-excursion model and the most
+frequent area); the tool's switch AUROC of 0.807 is likewise above the home-and-excursion model's 0.778 there.
 
 \paragraph{Research projects.}
 Fitted on Mathlib alone, the tool's top-3 on the projects ranges from 72.5\% (Euler) to 86.3\% (PNT+),
@@ -58,7 +62,9 @@ the 87.2\% may hold some look-ahead. A user has no judges, so the deployable ver
 $1,\dots,i$ itself. Its
 top-3 falls to 50.0\% [48.8, 51.2], below the chain on judged areas: a goal-text tagger of this kind agrees with the
 % DRAFT (Dec 14 r14): 74% (the confound classifier, results summary 0.743), was 75%.
-judges on 73.4\% of goals (top-1, in the retrieval check of Appendix~\ref{app:retrieval}; a separate fit from
+% DRAFT v23 (Dec 20): 73.4% corrected to 73.3% (results/robustness/retrieval_check/summary.json cur_top1 0.7334;
+% REPORT.md "current area top-1 73.3%").
+judges on 73.3\% of goals (top-1, in the retrieval check of Appendix~\ref{app:retrieval}; a separate fit from
 % DRAFT r18: one decimal, as in Appendices confound and context-free.
 the 74.3\% classifier of Appendix~\ref{app:confound}), and its errors look like switches to the sequence model. Changing area only when the
 tagger is at least 50\% sure did not help (49.4\%). The bottleneck for a usable tool is the per-goal
@@ -71,11 +77,14 @@ the home-area posterior and the tagger, against 0.534 from time in the area alon
 
 \paragraph{Stalls.}
 We asked whether goals alone tell when a proof attempt is stuck, using the best-first search trees of
-Appendix~\ref{sec:search}: in 75 solved miniF2F problems (7 search runs), an expanded node is
+% DRAFT v23 (Dec 20): "7 search runs" said as what they are (results/robustness/suggest_eval/REPORT.md section 4).
+Appendix~\ref{sec:search}: in 75 solved miniF2F problems (the seven prior and budget conditions searched there), an
+expanded node is
 \emph{stalled} if no proof was found below it (783 of 1{,}989 nodes). Depth and goal shape (length,
 number of goals and hypotheses, relative to the root and the parent) give AUROC 0.61 [0.49, 0.70];
 adding the area readouts lowers it by 0.066 [0.010, 0.117]; the prover's own path score gives 0.71
-[0.61, 0.79]. Search attempts on these short problems stay in their starting area (Appendix~\ref{app:search-paths}), so area signals carry little here; the demo therefore shows no stall score. Whether area dynamics signal saturation in research-scale
+% DRAFT v23 (Dec 20): "the demo" made "the static page" (see the first paragraph).
+[0.61, 0.79]. Search attempts on these short problems stay in their starting area (Appendix~\ref{app:search-paths}), so area signals carry little here; the static page therefore shows no stall score. Whether area dynamics signal saturation in research-scale
 proofs, where areas do move, needs failed attempts at that scale, which our data do not contain.
 
 % DRAFT: the retriever named as plain BM25, without the popularity prior of Appendix O; steps told apart.

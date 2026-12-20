@@ -15,7 +15,8 @@
   far pairs 3 to 10 apart in the same proof and cell (filled circles; this matched ratio $\rho_{\mathrm{wp}}$
   compares adjacent steps with steps as similar further apart). (B) Raw ratio;
   $\rho_{\mathrm{wp}}$ with all three measures, alone and divided by a goal-only classifier's (adjusted);
-  $\rho_{\mathrm{wp}}$ for that classifier, tactic names and cited lemmas' Mathlib folders. (C)
+  % DRAFT v23 (Dec 20): the panel's group label named.
+  $\rho_{\mathrm{wp}}$ for that classifier, tactic names and cited lemmas' Mathlib folders (``No proof context''). (C)
   % DRAFT (Dec 14 r16): panel C's matching per row named (length rows use cosine cells, pooled 0.83, not the
   % all-measures 0.90); populations per row named (one-judge rows: 8,133 proofs; cited lemmas: 16,298).
   % DRAFT r19: the length rows' own dotted reference named (Mathlib's cosine-cell value); words cut for space.
@@ -45,18 +46,21 @@ $\ge 0.75$, identical target) and the same cell of TF-IDF cosine distance
 between the full goal states and between the targets, as in
 Equation~\ref{eq:within-proof}. A labeller that sees only the goal gives
 $\rho_{\mathrm{wp}}\approx 1$ whatever the
-proof's order; the test is a Mantel--Haenszel statistic for the adjacent tag
-and a Monte Carlo null that shuffles the tag within each stratum.
+% DRAFT v23 (Dec 20): significance-test wording replaced by the no-order reference it computes; the classifier's 0.96 named, as in Section 2.3.
+proof's order, up to goal content that the cells do not match (the goal-only classifier below gives 0.96); as a
+reference with no order we shuffle the adjacent tag within each stratum (2{,}000 permutations).
 
 \paragraph{Coherence survives, but it is smaller.}
 Within every Jaccard bin, adjacent steps switch area less often than equally
 similar far steps of the same proof (Figure~\ref{fig:coherence}A): 0.94
 [0.92, 0.97] for the least similar moves, 0.83, 0.80 and 0.61 for the next
-bins and 0.86 for identical targets (each permutation $p\le 0.001$). The
+% DRAFT v23 (Dec 20): p-values replaced by the count they stand for (results/review3/confound/REPORT.md, permutation nulls).
+bins and 0.86 for identical targets (at most 1 of 2{,}000 within-stratum permutations reaches each observed value). The
 1.07 of Appendix~\ref{app:coherence-robustness} is a comparison artefact; the effect does weaken as goals change
 more. Over all moves the within-proof ratio is 0.83 [0.80, 0.85] in the
-cosine cells (pooled across proofs, as in
-Equation~\ref{eq:content-matched}, \resCoherenceCM) and 0.90 [0.87, 0.92] when all three
+% DRAFT v23 (Dec 20): rho_cm named at its first use here (it was used before the sentence that defines it).
+cosine cells (\resCoherenceCM{} for the cross-proof ratio $\rho_{\mathrm{cm}}$ of
+Equation~\ref{eq:content-matched}, which pools the cells over proofs) and 0.90 [0.87, 0.92] when all three
 similarity measures are matched at once; the stratified null of the latter
 has mean 1.000 [0.977, 1.024] and no permutation reaches the observed value
 (Figure~\ref{fig:coherence}B).
@@ -85,14 +89,18 @@ cells); dividing by the tactic's gives 0.91 [0.88, 0.93].
 With error-free labels this would be an order effect beyond goal content: with all three measures matched, 6\% fewer switches than goal
 similarity predicts against the classifier and 9\% against the tactic, close to the simulation in
 Appendix~\ref{app:confound-calibration}, and 16\% in cosine cells, against 22\% for the
-% DRAFT (Dec 14): rho_cm defined here, its first use, since the Method no longer mentions it.
-cross-proof ratio $\rho_{\mathrm{cm}}$, which pools the similarity cells over proofs (Appendix~\ref{app:context-free}).
+% DRAFT v23 (Dec 20): rho_cm now defined in the paragraph above.
+cross-proof ratio $\rho_{\mathrm{cm}}$ (Appendix~\ref{app:context-free}).
 % DRAFT (Dec 14 r15): sentence added: these ratios lie inside the no-order range under measured label errors.
 % DRAFT r23: range given as in Section 4 (outer 2.5% and 97.5% quantiles over error scenarios); means in brackets.
 % DRAFT r32: the setting named (all error settings), since the error rates are assumed and the shift share inferred.
 Over all error settings, labels with no order and with label errors give ratios from 0.745 to 1.011 (scenario means
-0.757 to 1.002; Appendix~\ref{app:error_persistence}), and all of these ratios lie inside that range, so they do not establish order
-beyond whole-proof labels.
+% DRAFT v23 (Dec 20): 'order beyond whole-proof labels' corrected to order beyond label errors, and the joint range of
+% Section 4 added (results/reframe/shift_joint/REPORT.md: 0.934 to 0.992).
+0.757 to 1.002; Appendix~\ref{app:error_persistence}), and all of these ratios lie inside that range, so over all
+error settings they do not separate order from label errors. At the error and shift rates the labels allow, and if
+trace pairs not joined by a goal-tree edge carry no order, the range narrows to 0.934 to 0.992
+(Appendix~\ref{app:shift-joint}), which excludes the consensus labels' 0.90.
 
 \paragraph{Robustness.}
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result.
@@ -168,7 +176,8 @@ $\rho_{\mathrm{wp}}$. We ran 8 values of $\gamma$ (0 to 0.4), $\varepsilon\in
 \{0, 0.02, 0.135\}$ (0.135 alone would give about the judges' raw agreement, but
 makes near-identical goals switch far more often than the judges' do) and
 100 replicates per cell with 200 stratified permutations each
-(Figure~\ref{fig:confound-calibration}). With no order effect,
+% DRAFT v23 (Dec 20): the error rate of these values named (results/review3/calibration/REPORT.md, noise 0.02 rows).
+(Figure~\ref{fig:confound-calibration}). With no order effect and $\varepsilon=0.02$,
 $\rho_{\mathrm{wp}}$ (all three measures) is 0.994, 0.973 and 1.003 for the
 three labellers, and 0.957 for the full-state labeller without noise; the
 permutation test rejects at 5\% in 14\%, 74\% and 0\% of replicates, so it is
@@ -178,7 +187,8 @@ no labeller without an order effect and with independent errors at these rates c
 that persist across steps can (Appendix~\ref{app:error_persistence}). Where
 $\tau=0.90$, $\rho_{\mathrm{wp}}$ is off by $-0.009$, $-0.042$ and $-0.007$;
 in cosine cells the target labeller is off by $-0.068$. The
-pooled ratio $\rho_{\mathrm{cm}}$ is off by $+0.033$, $+0.040$ and
+% DRAFT v23 (Dec 20): cells named (the pooled values are the cosine-cell ones of results/review3/calibration/REPORT.md).
+pooled ratio $\rho_{\mathrm{cm}}$ in cosine cells is off by $+0.033$, $+0.040$ and
 $-0.083$, so its bias changes sign with the labeller, and the plain shuffle
 ratio by $-0.08$ to $-0.31$. Read back through these curves, the judges'
 0.90 corresponds to $\tau=0.905$, 0.934 and 0.903 (0.946 for the noise-free

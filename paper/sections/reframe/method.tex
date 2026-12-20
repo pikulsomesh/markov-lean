@@ -17,18 +17,15 @@ Each proof is a sequence of goal states $\state_0,\dots,\state_n$, where $\state
 tactic $t$, from the random training split of LeanDojo Benchmark 4, which records each goal and tactic of a
 Mathlib proof \citep{yang2023leandojo}; this ordered list is the \emph{trace}. Most traced proofs are too short to
 change area, so we keep the \resNumProofs{} proofs with at least 8 tactics (\resNumSteps{} steps;
-Appendix Table~\ref{tab:data}). The main text uses four sets of these proofs (Appendix Table~\ref{tab:proofsets}):
-all \resNumProofs, for order; the 7{,}781 with two or more consensus-labelled steps, for prevalence by labelling rule;
-the proofs with 8 or more tactics when nested blocks are counted once, for transition structure (8{,}184 with both
-Haiku labellings, 7{,}578 under the consensus); and an area-stratified sample of 2{,}114, with two more reading
-contexts on 2{,}000 of them. A step works on one goal and leaves new ones, so a proof is a tree of goals that the trace
+Appendix Table~\ref{tab:data}). Each result names its subset of these proofs; Appendix Table~\ref{tab:proofsets} lists them all, including an
+area-stratified sample of 2{,}114 and 2{,}000 further proofs drawn at random. A step works on one goal and leaves new ones, so a proof is a tree of goals that the trace
 writes down in one order. We recover the tree by matching printed goals to
 the step that created them; 8.7\% of the steps after a proof's first, mostly goals made inside terms, stay unlinked
 (Appendix~\ref{app:goal_tree}). A \emph{tree
 edge} joins a step to the step that works on a goal it produced. Research repositories are traced with our own
-extractor, not LeanDojo: it lists the tactics of a \texttt{have} block right after it (\emph{extractor order}) and
+extractor, not LeanDojo: it lists the tactics of a \texttt{have} block (a local lemma proved inside the proof) right after it (\emph{extractor order}) and
 counts nested tactic blocks once; Section~\ref{sec:projects} compares order within proofs with Mathlib's steps put in
-the same order (Appendix~\ref{app:projects-like}).
+the same order (Appendices~\ref{app:projects-like} and~\ref{app:repo-order-compare}).
 
 \subsection{Area labels}
 % DRAFT rebuild v2: one place for the Mathlib proof sets of the main text and why each differs (sizes from
@@ -65,7 +62,7 @@ use the consensus unless they say otherwise.
 \begin{table*}[t]
   \caption{What each result depends on. Each row compares the same Mathlib proofs and steps (a subset where a row names one) under a reference
   labelling, whole-proof labels of Claude Haiku or of the consensus (second column), and the labellings in the fourth
-  column. Goal only: Haiku reads one goal per request, theorem name and statement hidden. One step per request: Haiku sees the whole proof and labels one step per request. Rankings: rank correlation
+  column. Goal only: Haiku reads one goal per request, theorem name and statement hidden. One step per request: Haiku sees the whole proof and labels one step per request. Potential: a score per area, higher where switches go more than they leave; effective destinations: 2 to the entropy of where switches go; next-step order: excess over a shuffle (Section~\ref{sec:transitions}). Rankings: rank correlation
   over areas of the potentials, or of the shares of switches arriving in each area, with the reference labels (1: same
   order). Lift: an area's share of switch arrivals over its share of labelled steps. Modularity: share of switches inside groups beyond chance. ARI: adjusted Rand index (0 chance, 1 identical). Brackets: 95\% bootstrap intervals over proofs.}
   \label{tab:depends}
@@ -75,14 +72,14 @@ use the consensus unless they say otherwise.
     \toprule
     Result (proofs) & Reference & Reference value & Other labellings & Moved by \\
     \midrule
-    Proofs that switch (7{,}781) & consensus & 35.9\% [34.8, 37.0] & one judge 55.4\% to 61.2\%; latent-class 56.5\% & labelling rule \\
+    Proofs that switch (7{,}781) & consensus & 35.9\% [34.8, 37.0] & one judge 55.4\% to 61.2\%; latent-class 56.5\%; Haiku on 1{,}826 stratified proofs, one answer 59.8\%, one step per request 40.4\%, goal only 41.2\% & labelling rule, answer format \\
     Order, $\rho_{\mathrm{wp}}$ (8{,}423) & Haiku & 0.845 [0.831, 0.859] & goal only 0.986 [0.966, 1.004]; Sonnet 0.863; on 2{,}000 random proofs, one step per request 0.915 between whole 0.828 and goal only 0.960 & answer format, then context \\
     Next-step order beyond a shuffle (8{,}184) & Haiku & 0.083 & goal only 0.019; Sonnet 0.070 & reading context \\
     Effective destinations (8{,}184) & Haiku & 10.9 & goal only 8.2 ($-2.7$ [$-3.0$, $-2.4$]); Sonnet 9.9 & reading context \\
     Asymmetry explained by potentials (8{,}184) & Haiku & 51\% & goal only 30\%; Sonnet 58\% & reading context \\
-    Ranking of potentials (8{,}184) & Haiku & -- & goal only 0.51 [0.20, 0.74]; Sonnet 0.69 [0.55, 0.79]; one step per request 0.02 [$-0.48$, 0.49] (1{,}787) & answer format, context and judge \\
+    Ranking of potentials (8{,}184) & Haiku & -- & goal only 0.51 [0.20, 0.74]; Sonnet 0.69 [0.55, 0.79]; on the stratified sample, one step per request 0.02 [$-0.48$, 0.49] (1{,}787) and goal only 0.22 [$-0.22$, 0.65] (2{,}065) & context and judge \\
     Where switches arrive (8{,}184) & Haiku & -- & goal only 0.88 [0.85, 0.92]; Sonnet 0.94; lift (beyond base rates) 0.63 and 0.91 & least \\
-    Two groups of areas (7{,}578) & consensus & modularity 0.264 & ARI above 0 in 2 of 26 other-family pairs & judge family \\
+    Two groups of areas (7{,}779) & consensus & modularity 0.264 & ARI above 0 in 2 of 26 other-family pairs & judge family \\
     A given switch is right (50) & consensus & -- & two raters split the ends of 7 and 4 of 50 judge switches & not validated \\
     \bottomrule
   \end{tabular}
@@ -131,6 +128,6 @@ by that of a goal-only classifier (a linear model on TF-IDF features of one goal
 cross-fitted over Mathlib files) on the same pairs; it is 1 if the judge's labels show no more order than those of a
 labeller that reads one goal. Computed on tree edges against pairs 3 to 10 tree edges apart, the same ratio says whether
 areas persist along the tree. Independent label errors pull $\rho_{\mathrm{wp}}$ toward 1
-(Proposition~\ref{prop:noise}, Appendix~\ref{app:formal}), and errors repeated on neighbouring steps pull it below 1.
+(the argument of Proposition~\ref{prop:noise}, Appendix~\ref{app:formal}, applied to adjacent and far rates), and errors repeated on neighbouring steps pull it below 1.
 Intervals are 95\% percentile bootstraps over proofs and cover proof sampling, not judge or prompt choice; for small counts we give exact intervals, Clopper--Pearson \citep{clopper1934use} for a share and, for the expert-corrected switch rate, the inversion of an exact test (Appendix~\ref{app:ppi_exact}). Every analysis
 is descriptive (Appendix Table~\ref{tab:estimands}).

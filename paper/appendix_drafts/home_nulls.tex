@@ -9,6 +9,7 @@
 \subsection{Home area or dominant area? Heterogeneity-aware baselines}
 \label{app:home-nulls}
 
+% DRAFT v23 (Dec 20): "This appendix" made "This subsection" (it is Appendix J.2).
 \paragraph{Question.} A step's \emph{area} is the two-digit class of the Mathematics Subject Classification
 (MSC 2020) on which both Claude judges agree (the \emph{consensus} label); a \emph{move} is a pair of consecutive
 consensus-labelled steps of one proof, and a \emph{switch} is a move whose two areas differ. A switch away from area
@@ -20,7 +21,7 @@ returns to, with chances that depend on the time spent at home or away. A simple
 different mixes makes the share of steps in the same area $k$ steps apart fall slowly, with no hidden home and no
 excursion structure. This explanation predicts what the data already show in part: 64.1\% of the 7{,}781 proofs never
 switch, and a shuffle of each proof's own areas, which keeps the mix and destroys the order, matches the observed
-same-area share from lag 2 onwards (mean absolute gap 0.013 over lags 2 to 10). This appendix tests the two
+same-area share from lag 2 onwards (mean absolute gap 0.013 over lags 2 to 10). This subsection tests the two
 explanations against each other on the same data and the same evaluation.
 
 \paragraph{Models.} M0 is the first-order area chain (the next area depends only on the current area, one
@@ -42,8 +43,9 @@ Appendix~\ref{app:home-model}. The heterogeneity-aware models have no home state
 The hyperparameters $\lambda$, $K$ (1 to 64), $\beta$ and $w$ are chosen on each training fold by an inner
 three-fold split grouped by Mathlib file. The chosen values are $\lambda \in \{30, 100\}$, $K = 64$ with
 $\beta = 3$ in every fold, $\beta = 0.3$ for the dominant-area model, and $w = 0.7$ with $\beta \in \{0.1, 0.3\}$
-for the cache chain. $K = 64$ is the largest value tried, so the mixture's held-out score may improve with more
-components.
+% DRAFT v23 (Dec 20): beta = 3 is also the largest value tried (results/robustness/home_nulls/REPORT.md, notes).
+for the cache chain. $K = 64$ and the mixture's $\beta = 3$ are the largest values tried, so the mixture's held-out
+score may improve beyond this grid.
 
 \paragraph{Evaluation.} As in Appendix~\ref{app:home-model}, five folds are grouped by Mathlib file, so no file is in
 both a training and a test fold. The \emph{log loss} is minus the mean natural logarithm of the probability given to

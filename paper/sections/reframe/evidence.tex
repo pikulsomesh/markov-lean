@@ -18,29 +18,25 @@
 \label{sec:discussion}
 
 % DRAFT
-\paragraph{Threats to validity.} No step has a known true area. How many proofs change area is not identified (35.9\% to 61.2\% on the same 7{,}781
-proofs), and the latent-class model rests on assumptions two judges cannot check. Step-level checks rest on two
-people, an author who knew the study's aims and a second rater whose working conditions we did not document, on 200
-consensus goals that leave out judge disagreements and distant pairs; they split the ends of only 7 and 4 of 50 judge
-switches, so whether a single switch is right is not established. Answering one step at a time removes a third to two
-thirds of the whole-proof order, depending on the sample, and only one judge family completed that run; whether the
-rest is mathematical continuity, and whether the one-answer effect holds beyond Lean, is untested. MSC classes mix subject with library idiom, and merging such
-codes removes a quarter (24.2\%) of the consensus switches. Requests show tactic text, which names cited lemmas, and the judges may have seen Mathlib. The context samples beyond \cGoal{} are stratified by area,
-Mathlib and the repositories are traced by different tools, and the AI-written comparison has one repository
+\paragraph{Threats to validity.} No step has a known true area, and how many proofs change area is not identified.
+Step-level checks rest on two people, an author who knew the study's aims and a second rater whose working conditions
+we did not document, on 200 consensus goals without judge disagreements or distant pairs; they confirm only 7 and 4 of
+50 judge switches. Only one judge family finished the one-step-per-request run, whose share of the gap depends on the
+sample, and the one-answer effect is untested beyond Lean. MSC classes mix subject with library idiom (merging such
+codes removes 24.2\% of consensus switches); requests show tactic text, which names cited lemmas; Mathlib and the
+repositories are traced by different tools, and the AI-written comparison has one repository
 (Appendices~\ref{app:area-chord} and~\ref{app:context-structure}).
 
 % DRAFT
 \paragraph{Area labels downstream.}
 \label{sec:premises}
-Area labels did not help the Lean tools we tried. Restricting BM25 premise retrieval (a term-matching ranker) to the
-goal's area lowers Recall@10, the share of cited lemmas among the top ten, by 5.0 [4.4, 5.6] points. In best-first
-search an area prior helps no more than random scores on miniF2F \citep{zheng2022minif2f}, and with Claude Haiku
-proposing tactics solves \resHSClsRate\% of \resHSGoals{} research lemmas against
-\resHSLmRate\% without it (Appendices~\ref{app:retrieval-recall} and~\ref{sec:search}).
+Area labels did not help the Lean tools we tried: restricting term-matching premise retrieval to the goal's area lowers
+the share of cited lemmas among the top ten by 5.0 [4.4, 5.6] points, and an area prior does not change how many
+problems or research lemmas best-first proof search solves (Appendices~\ref{app:retrieval-recall} and~\ref{sec:search}).
 
 % DRAFT
 \paragraph{Conclusion.} Lean proofs do cross areas of mathematics, but how often depends on the labelling rule, and
-whether the crossings are ordered depends on how the judge reads and answers: whole-proof labels show order largely
-because every step is labelled in one answer. Where switches arrive holds across judges and contexts, and Mathlib's
-switch matrix predicts human-written repositories' switches. Area structure in a Lean proof can be reported only
+whether the crossings are ordered depends on how the judge reads and answers: whole-proof labels show order partly
+because every step is labelled in one answer. The ranking of areas by where switches arrive holds across judges and contexts, and Mathlib's
+switch matrix predicts human-written repositories' switches better than a matrix from the other repositories. Area structure in a Lean proof can be reported only
 together with who read the proof and how.

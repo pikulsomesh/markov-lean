@@ -5,7 +5,8 @@
 \label{sec:msm}
 A Markov state model (MSM) describes a process as jumps between a few
 discrete states. We ask whether such a model finds areas without any labels. We map each goal state
-to a vector with TF-IDF over Lean identifiers (full names, their namespace
+% DRAFT v23 (Dec 20): TF-IDF and NMI tied to their definitions (Section 2.3; Equation nmi of App. formal).
+to a vector with term frequency--inverse document frequency (TF-IDF, Section~\ref{sec:coherence-def}) weights over Lean identifiers (full names, their namespace
 prefixes and their parts), a truncated singular value decomposition to 128
 dimensions and $\ell_2$ normalization. We cluster the vectors into
 $n \in \{100, 200, 400\}$ microstates, small clusters of similar goal states,
@@ -24,7 +25,7 @@ spectral gap (the ratio of the ninth to the tenth implied timescale at least
 setting with a non-reversible estimate coarse-grained by G-PCCA, the
 generalization of PCCA+ to non-reversible dynamics, and with an
 absorbing end state. We then compare the macrostates with the judges'
-consensus by NMI, against a baseline that labels each proof by its Mathlib
+consensus by normalized mutual information (NMI, Equation~\ref{eq:nmi}), against a baseline that labels each proof by its Mathlib
 folder.
 
 \subsection{Results}
@@ -55,13 +56,14 @@ little of the microstates' signal (AMI 0.10--0.18).
 \subsection{Model checks}
 \label{app:checks}
 
-The Markov state model of Section~\ref{sec:msm} uses lag $\lag =
+The Markov state model of Appendix~\ref{sec:msm} uses lag $\lag =
 \resLag$ and $m = \resNumMacrostates$ macrostates. Figure~\ref{fig:its} gives
 its implied timescales and transition matrix, Figure~\ref{fig:ck} the
 Chapman--Kolmogorov test for staying in each macrostate, and
 Figure~\ref{fig:ck-full} the test for every pair. The nine small macrostates
-are single microstates made slow by a few long proofs, not areas, and
-detailed balance on the macrostate chain is never rejected.
+% DRAFT v23 (Dec 20): test wording ('never rejected') replaced.
+are single microstates made slow by a few long proofs, not areas, and our
+check finds no departure from detailed balance on the macrostate chain.
 Table~\ref{tab:areas} scores the macrostates and the baselines against the
 judges' consensus areas.
 
@@ -71,8 +73,9 @@ judges' consensus areas.
   both judges give a step), scored by normalized mutual information (NMI; 0 for unrelated groupings, 1 for identical)
   and the adjusted Rand index (ARI; 0 for chance agreement, 1 for identical), on the same labelled steps. Brackets
   are 95\% bootstrap intervals over proofs. The folder row labels each step by its Mathlib folder. The null rows give
-  the macrostates' mean NMI when their labels are shuffled over all steps or within each proof, with $p =
-  \resNullRowP$ and $\resNullWithinP$ for the observed NMI. Macrostates (sets of goal states treated as one state) come from the Markov state model, a model of jumps
+  % DRAFT v23 (Dec 20): p-values dropped; the comparison said in words (observed 0.05 against null means 0.00 and 0.05).
+  the macrostates' mean NMI when their labels are shuffled over all steps or within each proof; the observed NMI is
+  above the first and the same as the second to two decimals. Macrostates (sets of goal states treated as one state) come from the Markov state model, a model of jumps
   between clusters of goal states.}
   \label{tab:areas}
   \centering\small

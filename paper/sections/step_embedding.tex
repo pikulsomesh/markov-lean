@@ -8,16 +8,19 @@ We embed each tactic step by the goal it acts on and project the embeddings
 with uniform manifold approximation and projection (UMAP). The sample is 60{,}601 steps of 4{,}000 random LeanDojo
 training proofs with eight or more tactics whose file has an area (1{,}609 Mathlib files, 29 areas). A step's text
 is its full goal state and, separately, the target of its first goal; each is
-embedded with a 256-dimensional TF-IDF and truncated-SVD model fitted on the
-sample, and the two are concatenated. A step's area is the \textsc{msc} area of
+% DRAFT v23 (Dec 20): SVD spelled out; MSC in plain type (no small capitals).
+embedded with a 256-dimensional TF-IDF model reduced by a truncated singular value decomposition (SVD), fitted on
+the sample, and the two are concatenated. A step's area is the MSC area of
 the Mathlib file its theorem lives in, so no label comes from the step's own
 text. Separation is the share of a step's ten nearest neighbours (cosine) that
 share its area, counting only neighbours from other files, against the same
 score after shuffling the labels.
 
+% DRAFT v23 (Dec 20): the combined embedding drawn in the figures (55%, results/step-embed/metrics.json
+% goal_and_target purity 0.551) given beside the goal-state value.
 Areas occupy distinct regions (Figure~\ref{fig:embed}A): 68\% of a step's
-neighbours share its area on the full goal state, against 6\% after a shuffle,
-and 15\% on the tactic text alone. Inside an area, steps from the same Mathlib
+neighbours share its area on the full goal state (55\% on the combined embedding the figures draw), against 6\%
+after a shuffle, and 15\% on the tactic text alone. Inside an area, steps from the same Mathlib
 subfolder sit together (Figure~\ref{fig:embed-sub}): 47\% against 18\% by chance
 in measure theory, 65\% against 25\% in real functions. Yet a proof stays in a
 small neighbourhood: consecutive steps are 0.14 apart in cosine distance,
@@ -27,8 +30,9 @@ The proof traced in Figure~\ref{fig:embed}D cites seven areas in 18 steps; it
 moves once, when it turns to a side goal about summability, and otherwise stays
 % DRAFT (Dec 14 r16): "home area" kept for the hidden state of the home-and-excursion model only; wording only.
 put. The goal keeps its area while the premises it cites change. Clusters
-of the embedding agree with the file area about as well as the Markov
-microstates do (NMI 0.34 for 100 $k$-means clusters on the combined embedding,
+% DRAFT v23 (Dec 20): NMI spelled out and the microstates pointed to Appendix msm.
+of the embedding agree with the file area about as well as the microstates of the Markov state model
+(Appendix~\ref{app:msm}) do, by normalized mutual information (NMI, Eq.~\ref{eq:nmi}; 0.34 for 100 $k$-means clusters on the combined embedding,
 0.51 on the goal state alone, against 0.43 for the microstates).
 
 \begin{figure*}[t]

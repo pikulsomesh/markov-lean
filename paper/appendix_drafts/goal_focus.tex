@@ -30,7 +30,8 @@ reads only the printed states and needs no model. Of the 120{,}136 transitions b
 
 \paragraph{Open goals in the printed states.} The state before a step lists several goals in 0.85\% of the
 128{,}559 steps (0.84\% of consensus-labelled steps; counting turnstile lines and counting goal blocks agree on
-every state), so the figure in Appendix~\ref{app:coherence-robustness} is right as a count of printed goals. That
+% DRAFT v23 (Dec 20): 'the figure' (read as a Figure) replaced by the number it means.
+every state), so the 0.85\% in Appendix~\ref{app:coherence-robustness} is right as a count of printed goals. That
 state is, however, the focused view: inside a bullet or a nested block only that block's goals are printed. After
 a step, 29.8\% of states show \texttt{no goals} and 9.5\% show several goals, so the proof often has other goals
 waiting outside the printed state, and a one-goal state does not mean a one-goal proof.
@@ -51,9 +52,9 @@ similarity predicts. It is 0.761 [0.720, 0.804] for same-goal moves and 0.968 [0
 (0.897 over all moves). Dividing by the ratio of a goal-only classifier on the same pairs (a linear classifier
 % DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
 that sees one goal state at a time) gives a classifier-adjusted ratio of 0.840 [0.773, 0.912] for same-goal moves and
+% DRAFT v23 (Dec 20): 'order effect' replaced by coherence beyond goal content, as elsewhere in this appendix.
 0.986 [0.945, 1.026] for focus changes, whose interval includes 1. Within focus changes, closed goals show no
-% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
-order effect (classifier-adjusted 1.022 [0.975, 1.067]), while splits keep one (0.823 [0.733, 0.923]), as expected of a
+coherence beyond goal content (classifier-adjusted 1.022 [0.975, 1.067]), while splits keep some (0.823 [0.733, 0.923]), as expected of a
 move to a goal that the previous step has just produced. Switches at focus changes are also less often detours,
 switches after which the proof later returns to the area it left: 52.9\% [51.6, 54.2] against 67.3\% [65.9,
 68.6] within one goal (59.6\% over all switches).

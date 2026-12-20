@@ -29,7 +29,9 @@ the first 300 are the shuffled-order control's proofs.
 % DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
 A \emph{batched} label comes from a request that holds the whole proof. A \emph{statement-hidden} label comes
 from a request that holds one step only: the goal before the step and the tactic, without the theorem's
-name, its statement or any other step. Each label is a two-digit code of the Mathematics Subject
+% DRAFT v23 (Dec 20): the two labellings tied to the main text's reading contexts.
+name, its statement or any other step. These are the \cWhole{} and \cGoal{} readings of
+Section~\ref{sec:switches} for this judge. Each label is a two-digit code of the Mathematics Subject
 Classification (MSC~2020). The \emph{within-proof matched ratio} $\rho_{\mathrm{wp}}$
 divides the rate at which adjacent steps change area by the rate for far steps
 of the same proof whose goals are equally similar; a value below 1 means that adjacent steps share an area
@@ -39,14 +41,16 @@ code, and $\kappa$ is Cohen's kappa, agreement corrected for the agreement expec
 code frequencies.
 
 \paragraph{Overall.}
-On \nhcSteps{} steps of \nhcProofs{} proofs (from \nhcSampled{} sampled), $\rho_{\mathrm{wp}}$ is
+% DRAFT v23 (Dec 20): sampled count written with a thousands separator (macro gives 1000).
+On \nhcSteps{} steps of \nhcProofs{} proofs (from 1{,}000 sampled), $\rho_{\mathrm{wp}}$ is
 \nhcRhoBatched{} \nhcRhoBatchedCI{} for batched labels and \nhcRhoHidden{} \nhcRhoHiddenCI{} for
 % DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
 statement-hidden labels, a ratio of \nhcRatioAll{} \nhcRatioAllCI{}. The two labellings give the same code at
 \nhcAgree{} \nhcAgreeCI{} of steps ($\kappa = \nhcKappa$).
 % DRAFT (Dec 14 r13): reading softened to what the comparison supports (noise in one-goal labels pulls the ratio
 % toward 1).
-Labels made one goal at a time show no order coherence on these proofs, and the batched labels do. One-goal labels
+% DRAFT v23 (Dec 20): "order coherence" shortened to the main text's "order".
+Labels made one goal at a time show no order on these proofs, and the batched labels do. One-goal labels
 also switch more often (below), and independent label errors pull $\rho_{\mathrm{wp}}$ toward 1, so this comparison
 alone does not separate what reading the neighbouring steps adds from the extra noise of one-goal labels.
 
@@ -54,12 +58,15 @@ alone does not separate what reading the neighbouring steps adds from the extra 
 \paragraph{By Mathlib folder, dominant area and place in the proof.}
 Figure~\ref{fig:names-hidden-compare} splits the ratio and the agreement.
 % DRAFT (Dec 14 r14): the split uses the dominant area of Section 4.3 (``home area'' in the figure).
-The split by area uses the proof's dominant area of Section~\ref{sec:home}, the
+% DRAFT v23 (Dec 20): the dominant area is defined in Appendix dynamics, not in Section 5; "lowest" and "highest
+% agreement" corrected (results/names_hidden_compare/splits.csv: dominant area 26 ratio 0.803 [0.678, 0.919],
+% 28 0.812 [0.732, 0.897]; agreement 13: 0.94 and 18: 0.92 above 28: 0.91).
+The split by area uses the proof's dominant area (Appendix~\ref{app:dynamics}), the
 code the Claude consensus gives most of its steps, a third labelling, so the split does not select on
 either compared labelling. The ratio is below 1 in most groups and its intervals overlap the overall value
-in all of them. It is lowest for proofs whose dominant area is measure and integration (MSC~28):
-\nhcHomeAreaTwoEightRatio{} \nhcHomeAreaTwoEightRatioCI{}, where agreement is also highest
-(\nhcHomeAreaTwoEightAgree{}). By the place of the earlier step in the proof, the ratio is
+in all of them. Its interval lies below 1 only for proofs whose dominant area is real functions (MSC~26),
+\nhcHomeAreaTwoSixRatio{} \nhcHomeAreaTwoSixRatioCI{}, and measure and integration (MSC~28),
+\nhcHomeAreaTwoEightRatio{} \nhcHomeAreaTwoEightRatioCI{}, the largest group. By the place of the earlier step in the proof, the ratio is
 \nhcPositionFirstThirdRatio{} \nhcPositionFirstThirdRatioCI{} in the first third,
 \nhcPositionMiddleThirdRatio{} \nhcPositionMiddleThirdRatioCI{} in the middle third and
 \nhcPositionLastThirdRatio{} \nhcPositionLastThirdRatioCI{} in the last third, and agreement falls from
@@ -115,9 +122,10 @@ differ.
 (A--C) Ratio of the within-proof matched ratio $\rho_{\mathrm{wp}}$ (adjacent steps against equally similar far
 % DRAFT (Dec 14 r16): "home area" replaced by dominant area; figure panel B relabelled to match.
 % DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
-steps of the same proof), batched over statement-hidden, by Mathlib folder, by dominant area (the most frequent code of the
-Claude consensus (the area both Claude judges give a step) in the proof) and by the place of the earlier
-step of each pair in the proof; below 1, the batched labels hold more order coherence than their content
+% DRAFT v23 (Dec 20): nested parentheses removed; "order coherence" shortened to "order".
+steps of the same proof), batched over statement-hidden, by Mathlib folder, by dominant area (the code that the
+Claude consensus, the area both Claude judges give a step, gives most often in the proof) and by the place of the
+earlier step of each pair in the proof; below 1, the batched labels hold more order than their content
 explains. (D--F) Share of steps with the same code in both labellings. Points: estimates; bars: 95\%
 bootstrap intervals over proofs; dashed line: all steps. Groups with fewer than 25 proofs are pooled as
 ``other''.}
