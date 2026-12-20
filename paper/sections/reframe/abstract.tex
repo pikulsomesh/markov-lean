@@ -16,22 +16,21 @@
 % as v15 (results/rebuild/one_goal_wide/RHO.md and REPORT.md; Figure 2A panel_a.json). Wording is the author's.
 % DRAFT v17 (Dec 19, plan items 1, 5, 6): "concentrate" replaced to match the conclusion; arrival claim scoped by
 % base rates (results/rebuild/arrival_baseline); transfer against human-written repositories only.
+% DRAFT v19 (Dec 20): shortened from 315 to about 225 words at the author's ask ("shorten the abstract a bit and make
+% it tight"); the downstream sentence, intervals and the transfer claim moved out (Sections 6 and 7 keep them). Numbers
+% as v18 (results/rebuild/one_goal_wide/RHO.md, results/rebuild/proof_view_wide/RHO.md, Figure 2A panel_a.json,
+% Figure 4A). Wording is the author's.
 % DRAFT
-Do Lean proofs stay in one area of mathematics, or move between areas as they proceed? Lean records the goal before
-each tactic but not its area, so large language model (LLM) judges label each step of \resNumProofs{} proofs from
-Mathlib, Lean's community library, with a top-level class of the Mathematics Subject Classification (MSC). How often a
-proof changes area depends on the labelling rule: 35.9\% to 61.2\% of the same 7{,}781 proofs, depending on whether
-we keep only steps two Claude judges agree on, resolve disagreements with a latent-class model, or trust one judge.
-Whether the changes are ordered within a proof depends on what the judge reads. Comparing adjacent steps with equally
-similar distant steps of the same proof (a within-proof matched ratio, 1 when order adds nothing), Claude Haiku's
-labels of all \resNumProofs{} proofs give 0.845 [0.831, 0.859] when it reads the whole proof and 0.986 [0.966, 1.004]
-when it reads one goal; a judge from another model family moves the same way. Shown the whole proof but asked for one
-step at a time, Haiku keeps only a third of that order (0.915 on 2{,}000 random proofs), so most of it comes from
-writing all labels in one answer. What holds across judges and reading
-contexts is where switches arrive, mostly in analysis areas, also after each area's base rate is removed; how
-concentrated and directed switches are, and their short-range order, move with the reading context. Human-written repositories on the prime
-number theorem, Carleson's theorem, sphere packing and the polynomial Freiman--Ruzsa conjecture change area in more
-proofs than Mathlib (67\% to 80\% against 36\%), with Mathlib's order within proofs, and Mathlib's switch matrix
-predicts their switches better than one from the other human-written repositories. We also label repositories on the Riemann
-hypothesis and Navier--Stokes and Euler blowup. Area labels did not improve proof search or premise retrieval in our
-tests.
+Do Lean proofs stay in one area of mathematics or move between areas? Lean records the goal before
+each tactic but not its area, so large language model judges label each step of \resNumProofs{} proofs from
+Mathlib, Lean's community library, with a top-level class of the Mathematics Subject Classification. How often a
+proof changes area depends on the labelling rule: 36\% to 61\% of the same proofs. Whether the changes are ordered
+depends on how the judge reads and answers. Against equally similar distant steps of the same proof (a ratio of 1
+when order adds nothing), Claude Haiku's labels give 0.845 when it labels the whole proof in one answer and 0.986
+when it reads one goal, and a judge of another model family moves the same way; shown the whole proof but asked one
+step at a time, Haiku falls in between (0.915): most of the order comes from answering all steps together. What
+holds across judges and reading contexts is where switches arrive, mostly in analysis areas. Human-written
+repositories on the prime number theorem, Carleson's theorem, sphere packing and the polynomial Freiman--Ruzsa
+conjecture switch in more proofs than Mathlib (67\% to 80\% against 36\%) with Mathlib's order within proofs; we
+also label repositories on the Riemann hypothesis and Navier--Stokes and Euler blowup. Area structure in a Lean proof
+can be reported only together with who read the proof and how.
