@@ -61,6 +61,10 @@ PAIRS = Path("results/reframe/annotation_matrix/pairs.csv")
 TREE_CTX = Path("results/reframe/tree_edges_contexts_de/summary.csv")
 PPI = Path("results/robustness/ppi_exact/summary.json")
 BLIND = Path("results/reframe/blind_check/summary.json")
+GAP = Path("results/rebuild/gap_share_ci/gap_share.json")
+# panel B top: the two reading contexts of the style module and the one-step-per-request run (hollow red circle)
+READINGS = {"A": style.READING_CONTEXTS["A"], "C": style.READING_CONTEXTS["C"],
+            "PV": ("one step per request", "o", style.COLORS["red"], False)}
 RULES = [("consensus", "Consensus"), ("ds", "Latent-class\nmodel"),
          ("haiku", "Haiku alone"), ("sonnet", "Sonnet alone")]
 
@@ -215,27 +219,30 @@ def panel_a(path: Path = PANEL_A, two_judge: Path = TWO_JUDGE) -> dict:
             "reconciliation": S["reconciliation_haiku"]}
 
 
-def panel_b(pairs: Path = PAIRS, tree: Path = TREE_CTX) -> list[dict]:
+def panel_b(pairs: Path = PAIRS, tree: Path = TREE_CTX, gap: Path = GAP) -> list[dict]:
+    """Top: Haiku's rho_wp under three readings on two samples (one bootstrap over proofs for all three readings,
+    steps all three label; ``gap_share_ci``). Bottom: the classifier-adjusted tree-edge ratio of its whole-proof
+    labels."""
     P = {(r["a"], r["b"]): r for r in _rows(pairs)}
-    ab, ac = P[("haiku/A", "haiku/B")], P[("haiku/A", "haiku/C")]
-    if abs(float(ab["rho_a"]) - float(ac["rho_a"])) > 1e-12 or ab["proofs"] != ac["proofs"]:
-        raise ValueError("Haiku's whole-proof rho_wp differs between its two pairs; the proof sets are not the same")
-    n = int(float(ab["rho_proofs"]))
+    G = json.loads(Path(gap).read_text())
+    keys = {"random_2000": ("haiku/A", "haiku/PV-wide", "haiku/C-all"),
+            "stratified_1826": ("whole", "proof_view", "goal")}
+    titles = {"random_2000": "random sample", "stratified_1826": "stratified sample"}
+    rows = []
+    for s, (w, pv, g) in keys.items():
+        r = G[s]
+        for k, ctx in ((w, "A"), (pv, "PV"), (g, "C")):
+            rows.append({"key": ctx, "sample": s, "sample_title": titles[s], "label": READINGS[ctx][0],
+                         "value": float(r["rho"][k]["ratio"]), "ci": tuple(r["rho"][k]["ci"]), "n": int(r["proofs"]),
+                         "share": float(r["share"]), "share_ci": tuple(r["share_ci"]), "quantity": "rho_wp",
+                         "source": f"{gap}: {s} rho[{k}]"})
     T = {r["context"]: r for r in _rows(tree)}["haiku_A"]
-    return [
-        {"key": "A", "label": style.context_name("A"), "value": float(ab["rho_a"]), "ci": _ci(ab["rho_a_ci"]),
-         "n": n, "quantity": "rho_wp", "source": f"{pairs}: a=haiku/A,b=haiku/B rho_a, rho_a_ci, rho_proofs"},
-        {"key": "B", "label": style.context_name("B"), "value": float(ab["rho_b"]), "ci": _ci(ab["rho_b_ci"]),
-         "n": n, "quantity": "rho_wp", "source": f"{pairs}: a=haiku/A,b=haiku/B rho_b, rho_b_ci, rho_proofs"},
-        {"key": "C", "label": style.context_name("C"), "value": float(ac["rho_b"]), "ci": _ci(ac["rho_b_ci"]),
-         "n": int(float(ac["rho_proofs"])), "quantity": "rho_wp",
-         "source": f"{pairs}: a=haiku/A,b=haiku/C rho_b, rho_b_ci, rho_proofs"},
-        {"key": "tree", "label": "tree edges, whole proof", "value": float(T["calibrated"]),
-         "ci": _ci(T["calibrated_ci"]), "n": int(float(P[("haiku/A", "haiku/D")]["rho_proofs"])),
-         "edges": int(T["tree_edge_pairs"]), "quantity": "classifier-adjusted tree-edge ratio",
-         "source": f"{tree}: context=haiku_A calibrated, calibrated_ci, tree_edge_pairs; proofs from {pairs}: "
-                   "a=haiku/A,b=haiku/D rho_proofs (the run uses the goal + neighbours proofs)"},
-    ]
+    rows.append({"key": "tree", "label": "tree edges, whole proof", "value": float(T["calibrated"]),
+                 "ci": _ci(T["calibrated_ci"]), "n": int(float(P[("haiku/A", "haiku/D")]["rho_proofs"])),
+                 "edges": int(T["tree_edge_pairs"]), "quantity": "classifier-adjusted tree-edge ratio",
+                 "source": f"{tree}: context=haiku_A calibrated, calibrated_ci, tree_edge_pairs; proofs from {pairs}: "
+                           "a=haiku/A,b=haiku/D rho_proofs (the run uses the goal + neighbours proofs)"})
+    return rows
 
 
 def panel_c(ppi: Path = PPI, blind: Path = BLIND) -> dict:
@@ -292,7 +299,7 @@ def draw(A: dict, B: list[dict], C: dict):
         fig = plt.figure(figsize=(style.TEXT_WIDTH, 2.25), layout="constrained")
         gs = fig.add_gridspec(1, 3, width_ratios=[0.72, 1.1, 1.0])
         axA = fig.add_subplot(gs[0])
-        gb = gs[1].subgridspec(2, 1, height_ratios=[2.5, 1.0])
+        gb = gs[1].subgridspec(2, 1, height_ratios=[3.4, 1.0])
         axB1 = fig.add_subplot(gb[0])
         axB2 = fig.add_subplot(gb[1])
         gc = gs[2].subgridspec(2, 1, height_ratios=[1.0, 1.0])
@@ -330,19 +337,30 @@ def draw(A: dict, B: list[dict], C: dict):
         rho = [r for r in B if r["quantity"] == "rho_wp"]
         tree = [r for r in B if r["quantity"] != "rho_wp"]
         ax = axB1
-        ys_r = list(range(len(rho)))[::-1]
-        for y, r in zip(ys_r, rho):
-            _, m, c, filled = style.READING_CONTEXTS[r["key"]]
-            _point(ax, r["value"], y, r["ci"], c, m, mfc=c if filled else "white")
-            ax.text(r["ci"][1] + 0.01, y, f"{r['value']:.3f}", ha="left", va="center", fontsize=7, color=c)
+        samples = list(dict.fromkeys(r["sample"] for r in rho))
+        ys_r, y, heads = [], 0.0, []
+        for s in samples[::-1]:
+            grp = [r for r in rho if r["sample"] == s]
+            for r in grp[::-1]:
+                ys_r.append((r, y))
+                y += 1.0
+            heads.append((grp[0], y - 0.35))
+            y += 0.9
+        for r, yy in ys_r:
+            _, m, c, filled = READINGS[r["key"]]
+            _point(ax, r["value"], yy, r["ci"], c, m, mfc=c if filled else "white")
+            ax.text(r["ci"][1] + 0.008, yy, f"{r['value']:.3f}", ha="left", va="center", fontsize=6.5, color=c,
+                    bbox={"fc": "white", "ec": "none", "pad": 0.3})
+        for r, yy in heads:
+            ax.text(0.605, yy, f"{r['sample_title']}, {r['n']:,} proofs", ha="left", va="bottom", fontsize=small,
+                    color=dark, bbox={"fc": "white", "ec": "none", "pad": 0.3}, zorder=5)
         ax.axvline(1, **style.REFERENCE_LINE)
-        ax.set_yticks(ys_r, [r["label"] for r in rho])
-        ax.set_ylim(-0.6, len(rho) - 0.4)
+        ax.set_yticks([yy for _, yy in ys_r], [r["label"] for r, _ in ys_r])
+        ax.set_ylim(-0.6, y - 0.35)
         ax.set_xlim(0.6, 1.15)
         ax.set_xticks([0.6, 0.7, 0.8, 0.9, 1.0, 1.1])
         ax.set_xlabel(r"Haiku's $\rho_{\mathrm{wp}}$ (1 = no order)", fontsize=8, labelpad=1)
-        ax.set_title(f"same {rho[0]['n']:,} proofs", fontsize=small, loc="left", color=dark)
-        ax.tick_params(axis="y", length=0, labelsize=7.5)
+        ax.tick_params(axis="y", length=0, labelsize=7)
         ax.tick_params(axis="x", labelsize=7)
         ax = axB2
         for r in tree:

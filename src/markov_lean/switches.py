@@ -638,8 +638,9 @@ def table_tex(results: dict[str, dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def table_rows(src: str, r: dict, nulls=NULLS) -> list[str]:
-    """One source's rows of ``table_tex``, one per statistic, with a column per null in ``nulls``."""
+def table_rows(src: str, r: dict, nulls=NULLS, show_p: bool = True) -> list[str]:
+    """One source's rows of ``table_tex``, one per statistic, with a column per null in ``nulls`` (each null's mean,
+    with its two-sided permutation p in parentheses when ``show_p``; the paper's table leaves p out)."""
     a = _overall(r)["statistics"]
     out = []
     for j, s in enumerate(STATS):
@@ -653,7 +654,7 @@ def table_rows(src: str, r: dict, nulls=NULLS) -> list[str]:
             elif d["fixed_by_null"]:
                 cells.append("(fixed)")
             else:
-                cells.append(f"{_f(d['null_mean'])} ({_tex_p(d['p_two_sided'])})")
+                cells.append(f"{_f(d['null_mean'])} ({_tex_p(d['p_two_sided'])})" if show_p else _f(d["null_mean"]))
         out.append("  " + " & ".join(cells) + r" \\")
     return out
 
