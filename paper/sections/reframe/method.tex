@@ -109,7 +109,8 @@ consecutive goals are near copies, so a labeller that reads one goal also gives 
 steps only with steps of the same proof whose goals are equally similar. Each pair $(t,u)$ of labelled steps at most
 10 positions apart goes into a cell $c$ set by three similarity measures of its goals: the Jaccard similarity of the
 two targets (the statements after the hypotheses; five bins), and the cosine distances of term frequency--inverse
-document frequency (TF-IDF) vectors of the full goals and of the targets (10 and 5 quantiles). With $A_{pc}$ the
+document frequency (TF-IDF) vectors of the full goals and of the targets (10 and 5 quantiles). TF-IDF matches the
+symbols, variable and lemma names that consecutive goals share, the text that makes them near copies. With $A_{pc}$ the
 adjacent pairs and $F_{pc}$ the pairs at least 3 apart of proof $p$ in cell $c$, over cells holding both, the
 \emph{within-proof matched ratio} is
 \begin{equation}
@@ -124,9 +125,7 @@ whether two steps share an area depends only on how similar their goals are, bel
 It measures order beyond what the similarity of goal texts gives, so its reference is a labeller that reads one goal,
 which need not give exactly 1: the goal-only classifier below gives 0.96.
 It describes the matched pairs only: 44.5\% of the consensus labels' adjacent pairs have a distant partner in their
-cell, and these come from longer proofs and have less similar goals than the rest (full-goal cosine distance 0.156
-against 0.083), so $\rho_{\mathrm{wp}}$ describes neighbouring steps whose goals change, not near-identical
-consecutive goals (Appendix~\ref{app:noise_lag}). The \emph{classifier-adjusted} ratio divides a judge's $\rho_{\mathrm{wp}}$
+cell, mostly in longer proofs whose goals change from step to step (Appendix~\ref{app:noise_lag}). The \emph{classifier-adjusted} ratio divides a judge's $\rho_{\mathrm{wp}}$
 by that of a goal-only classifier (a linear model on TF-IDF features of one goal, trained on the judges' labels and
 cross-fitted over Mathlib files) on the same pairs; it is 1 if the judge's labels show no more order than those of a
 labeller that reads one goal. Computed on tree edges against pairs 3 to 10 tree edges apart, the same ratio says whether
