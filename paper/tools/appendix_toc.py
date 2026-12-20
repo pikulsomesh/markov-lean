@@ -135,6 +135,7 @@ SUPPORTS = {
     "app:arrival-baseline": r"arrival against base rates, Sec.~\ref{sec:transitions}",
     "app:transfer-human": r"transfer from human-written repositories, Sec.~\ref{sec:projects}",
     "app:haiku-no-proof-label": r"no proof-level label, Sec.~\ref{sec:switches}",
+    "app:embedding-cells": r"sentence-encoder cells, Sec.~\ref{sec:switches}",
     "app:proof-view-wide": r"one step per request on random proofs, Sec.~\ref{sec:switches}",
     "app:retrieval-recall": r"transition-aware retrieval, Sec.~\ref{sec:premises}",
     "app:main-figures": r"earlier main-text figures, Sec.~\ref{sec:switches}",
