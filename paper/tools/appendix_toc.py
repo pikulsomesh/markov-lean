@@ -32,6 +32,7 @@ SUPPORTS = {
     "app:adjacent-far": r"adjacent and far switch rates by context, Sec.~\ref{sec:switches}",
     "app:confound-calibration": r"labeller no-order references, Sec.~\ref{sec:switches}",
     "app:expert-blind": r"blind expert pass, Sec.~\ref{sec:reliability}",
+    "app:second-rater": r"second rater on the blind goals, Sec.~\ref{sec:reliability}",
     "app:haiku-noise": r"noise and Haiku's context gap, Sec.~\ref{sec:switches}",
     "app:label-alignment": r"off-by-one labels, Sec.~\ref{sec:switches}",
     "app:paired-stats": r"paired tree contrasts and shift curve, Sec.~\ref{sec:switches}",
