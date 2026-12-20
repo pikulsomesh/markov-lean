@@ -332,6 +332,12 @@ def report(S: dict, rows: pd.DataFrame, tac: pd.DataFrame, mix: pd.DataFrame, Pd
     return "\n".join(L)
 
 
+def display_name(labeller: str) -> str:
+    """Legend name of a labeller as the paper words it (v24): a ``batched`` label set is the judge reading the whole
+    proof, and ``names hidden`` is the run that hides the theorem's name and statement (statement hidden)."""
+    return labeller.replace("batched", "whole proof").replace("names hidden", "statement hidden")
+
+
 def figure(rows: pd.DataFrame, out: Path, fig_stem: str | None) -> None:
     import matplotlib.pyplot as plt
 
@@ -355,7 +361,7 @@ def figure(rows: pd.DataFrame, out: Path, fig_stem: str | None) -> None:
                 ci = np.array([v if isinstance(v, (list, tuple)) else [np.nan, np.nan] for v in R[lo_hi]])
                 c, m = roles[lab]
                 ax.errorbar(R[col], y, xerr=[R[col] - ci[:, 0], ci[:, 1] - R[col]], fmt=m, color=c, ms=4,
-                            lw=1, capsize=0, label=lab)
+                            lw=1, capsize=0, label=display_name(lab))
             if col == "rho_wp":
                 ax.axvline(1.0, **style.REFERENCE_LINE)
             ax.set_xlabel(xl)

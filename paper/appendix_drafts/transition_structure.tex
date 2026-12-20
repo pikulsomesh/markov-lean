@@ -59,9 +59,10 @@ Mathlib's mix of proof lengths (0.49 [0.46, 0.52]). The AI-written projects sit
 below the human-written ones with four of five judges (consensus 0.36 [0.32,
 0.41]; Haiku 0.59 against 0.72; Sonnet 0.41 against 0.64; Nemotron 0.41 against
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
-0.53), while StepFun gives 0.40 for both. Two projects make up the AI-written
-group, so this difference may reflect those two projects more than how they
-were written (speculative).
+% DRAFT v24 (Dec 20): the AI-written group described as two parts of one repository, as Section 6.
+0.53), while StepFun gives 0.40 for both. Two parts of one repository make up the AI-written
+group, so this difference may reflect that repository more than how it
+was written (speculative).
 
 The \emph{effective number of destinations}, $2^{H}$ with $H$ the entropy of
 where a switch goes given where it starts, is 8.3 [8.0, 8.5] in Mathlib, 5.9
@@ -70,8 +71,9 @@ ones: a switch out of an area in a research project has fewer likely targets.
 
 \begin{table*}[t]
 \centering
+% DRAFT v24 (Dec 20): appendix cross-references worded "Appendix".
 \caption{Order information, irreversibility and relaxation time
-(Section~\ref{app:ts-order}--\ref{app:ts-mixing}). Proofs of eight or more
+(Appendices~\ref{app:ts-order}--\ref{app:ts-mixing}). Proofs of eight or more
 tactics; 95\% intervals from 1{,}000 bootstrap resamples of proofs. Order
 information is MI minus its value with each proof's steps shuffled;
 irreversibility is shown minus its shuffle value. All judges and views are in
@@ -91,7 +93,9 @@ AI-written & Consensus & 0.36 [0.32, 0.41] & 0.111 [0.079, 0.142] & 4.0 [3.7, 4.
 \end{tabular}
 \end{table*}
 
-\subsection{Moves have a direction}
+% DRAFT v24 (Dec 20): heading scoped to whole-proof labels; Section 5 and Table 1 give direction under other
+% readings.
+\subsection{Under whole-proof labels, moves have a direction}
 \label{app:ts-direction}
 
 A process with no preferred direction (a \emph{reversible} one) makes as many
@@ -128,10 +132,20 @@ One reading is that a proof starts
 in the area of its statement and moves toward the logic, order and real-number
 facts that close goals (speculative).
 
-The ordering of areas is stable within Mathlib: its Spearman correlation with
-the consensus potential is 0.86 with Sonnet labels, 0.68 with Haiku labels,
+% DRAFT v24 (Dec 20): scoped to whole-proof labels; the 0.86 and 0.68 said to be on each labelling's own proofs
+% (transition_structure REPORT.md, section 3) beside the paired 0.90 of Appendix judge-stability; the other readings
+% given as in Section 5 (context_structure REPORT.md section 1; one_goal_wide REPORT.md).
+Among whole-proof labellings the ordering of areas is stable within Mathlib: its Spearman correlation with
+the consensus potential is 0.86 with Sonnet labels and 0.68 with Haiku labels, each fitted on that judge's own
+proofs and area pairs (on the same 7{,}578 proofs and the area pairs with 20 or more switches under both, 0.90 for
+each; Appendix~\ref{app:judge-stability}),
 0.93 and 0.97 for proofs of 8--15 and of 16 or more tactics, and 0.96 when we
-drop the first and last two labelled steps of each proof. It carries over
+drop the first and last two labelled steps of each proof. Under other readings it is less clear. Haiku's
+goal-only potentials correlate with its whole-proof ones at 0.51 [0.20, 0.74] over 8{,}184 proofs
+(Appendix~\ref{app:one-goal-wide}). On the stratified sample of Appendix~\ref{app:context-structure}, Haiku's
+potentials from labels written one step per request correlate with its whole-proof ones at 0.02 [$-0.48$, 0.49] (1{,}787 proofs),
+and goal-only ones at 0.22 [$-0.22$, 0.65] (2{,}065 proofs), so these samples cannot tell whether the direction
+follows the reading or the answer format. Within whole-proof labels the ordering carries over
 partly to the human-written projects (0.75 over 13 shared areas) and not to the
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 AI-written ones (0.14 over 6 areas) or the Riemann hypothesis project with StepFun
@@ -141,11 +155,12 @@ AI-written ones (0.14 over 6 areas) or the Riemann hypothesis project with StepF
   \centering
   \includegraphics[width=\textwidth]{figures/transition_structure.pdf}
   % DRAFT v23 (Dec 20): proof set named (7,779 consensus proofs, transition_structure summary.json).
+  % DRAFT v24 (Dec 20): appendix cross-reference worded "Appendix".
   \caption{Structure of area switches in Mathlib (consensus (the area both Claude judges give a step), 7{,}779
   proofs). \textbf{A}~Where switches go: each row is the share
   of that area's switches going to each column (log color scale, stays left
   out), areas ordered by cluster and then by potential; lines separate the two
-  clusters of Section~\ref{app:ts-clusters}. \textbf{B}~Potential of each core
+  clusters of Appendix~\ref{app:ts-clusters}. \textbf{B}~Potential of each core
   area with 95\% bootstrap intervals; proofs move from low to high potential
   more often than back. Color and marker give the cluster.}
   \label{fig:ts-structure}
@@ -164,10 +179,14 @@ switches, 77.2\% stay inside a cluster, against 41.8\% inside the five sections
 of the MSC itself (foundations and discrete; algebra and number theory;
 analysis; geometry and topology; probability and applied). The split agrees
 with the MSC sections only in part (adjusted Rand index, ARI, 0.35, where 0 is
-chance and 1 is identical). It is stable: median ARI 1.00 [0.65, 1.00] over 200
+% DRAFT v24 (Dec 20): stability scoped to the Claude labels; 2 of 26 comparisons with other judge families have
+% an ARI interval above 0 (judge_stability.tex, results/rebuild/judge_stability/REPORT.md).
+chance and 1 is identical). Under the Claude labels it is stable: median ARI 1.00 [0.65, 1.00] over 200
 bootstrap resamples, 1.00 with Sonnet labels, 0.65 with Haiku labels (51
 Geometry and 52 Convex geometry move to the analysis group), and 1.00 for both
-length bins and for interior steps.
+length bins and for interior steps. Judges of other families do not reproduce it: of the 26 comparisons with an
+NVIDIA-hosted judge, 2 have an ARI interval above 0 (Appendix~\ref{app:judge-stability}), so the two groups
+describe the Claude labels, not Mathlib itself.
 
 The same two clusters come out of the shuffled proofs (ARI 1.00, modularity
 0.251). So the two groups reflect which areas appear together in one proof, not
@@ -189,8 +208,9 @@ distance falls from 0.82 at lag 1 to 0.45 at lag 10. The observed distance falls
 only to 0.74 [0.72, 0.75], close to the shuffle (0.75)
 (Figure~\ref{fig:ts-dynamics}A). The observed curve is above the shuffle for
 the first three lags and within or slightly below it from lag 4 on. A proof
+% DRAFT v24 (Dec 20): scoped to the lags measured (1 to 10), as Section 5.
 therefore does not drift toward the corpus-wide mix of areas: it stays in its
-own areas for its whole length, and memory of the order of steps fades within
+own areas for at least the ten labelled steps we measure, and memory of the order of steps fades within
 % DRAFT (Dec 14 r16): appendix named without "home-area" (one meaning of home area).
 about four labelled steps. This matches the area dynamics of
 Appendix~\ref{app:dynamics}:

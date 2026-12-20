@@ -51,8 +51,10 @@ frequent area); the tool's switch AUROC of 0.807 is likewise above the home-and-
 \paragraph{Research projects.}
 Fitted on Mathlib alone, the tool's top-3 on the projects ranges from 72.5\% (Euler) to 86.3\% (PNT+),
 above a Mathlib-fitted chain on every project (for example Carleson 77.1\% against 66.4\%, sphere
-packing 72.6\% against 42.6\%). A chain fitted inside each project, held out by file, is
-ahead of the tool on top-3 for four of the six projects (71.1--87.5\%), but has a lower switch
+packing 72.6\% against 42.6\%). % DRAFT v24 (Dec 20): range limited to the four projects where the chain leads (results/robustness/suggest_eval/REPORT.md
+% section 2: Carleson 81.6, PFR 84.6, Navier--Stokes 81.7, Euler 87.5; sphere packing 71.1 trails the tool's 72.6).
+A chain fitted inside each project, held out by file, is
+ahead of the tool on top-3 for four of the six projects (81.6--87.5\% on those four), but has a lower switch
 AUROC than the tool on every project (all intervals in the report).
 
 \paragraph{Without judges.}
@@ -100,10 +102,11 @@ well below BM25 (recall@10 7.2\% against 18.3\%).
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/fig_suggest_eval.pdf}
+  % DRAFT v24 (Dec 20): panel B's dashed diagonal explained.
   \caption{\textbf{The next-area tool on held-out Mathlib files.} (A) Share of switches whose true
   destination is among the model's three most likely other areas; ``tool, tagged'' tags every goal
   itself instead of using judged areas. (B) Predicted against observed switch probability, ten bins with
-  at least 50 moves. (C) AUROC for stalled nodes in prover search trees by feature set; the dashed line is
+  at least 50 moves; dashed line: perfect calibration. (C) AUROC for stalled nodes in prover search trees by feature set; the dashed line is
   chance. Bars show 95\% bootstrap intervals over proofs (A) or problems (C).}
   \label{fig:suggest}
 \end{figure}

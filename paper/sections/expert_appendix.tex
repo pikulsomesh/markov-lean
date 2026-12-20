@@ -21,7 +21,8 @@ different areas in 26\% (exact interval [10, 48]) of 23 usable pairs (24 drawn; 
 2\% of 52 pairs (one discordant pair). A difference (prediction-powered)
 estimator, which adds to the judges' population count a correction estimated on the sample
 % DRAFT r28: the pass is named with each expert number.
-\citep{angelopoulos2023prediction}, puts the adjacent switch rate of this first pass (with the proof as context) at
+% DRAFT v24 (Dec 20): context of the first pass stated as shown on its page (statement, tactic, goal; no other step).
+\citep{angelopoulos2023prediction}, puts the adjacent switch rate of this first pass (with the theorem's statement as context) at
 0.046 against the judges' 0.109, the share of switches over all adjacent moves.
 % DRAFT: exact interval (App. ppi_exact) replaces the bootstrap interval, which under-covers with one discordant stay.
 Its exact 95\% interval, [0.011, 0.122], contains the judges' rate (Appendix~\ref{app:ppi_exact}); a bootstrap
@@ -51,9 +52,11 @@ neighbouring step and no judge label, and the page did not say which steps were 
 every sampled step, so the consensus, Haiku and Sonnet give the same agreement figures. The expert labelled all 200
 steps (none skipped as impossible to tell) and marked 64 unsure, 35 at switch ends and 29 at stays.
 
+% DRAFT v24 (Dec 20): Wilson interval for 2 of 50 corrected to [1, 13] (blind_check summary.json, switch_in_A0
+% upper end 0.1346).
 The expert's area equals the consensus on 80.0\% [71.1, 86.7] of the steps from judge stays and 37.0\% [28.2, 46.8]
 of the steps at the ends of a judge switch (Wilson intervals). The expert also labels a switch in 7 of 50 judge
-switches (14\% [7, 26]) and in 2 of 50 judge stays (4\% [1, 14]).
+switches (14\% [7, 26]) and in 2 of 50 judge stays (4\% [1, 13]).
 % DRAFT r32: the two units told apart (data/expert/blind/labels.csv and design.csv, stratum A1).
 The 37.0\% counts steps, each end of a switch on its own; the 14\% counts switches, which the expert confirms only by
 giving the two ends different areas. At the 50 judge switches the expert matches the consensus at both ends of 1, at
@@ -66,11 +69,14 @@ chose that subset, so it is not a random sample of moves. A percentile bootstrap
 intervals ([0.011, 0.107] and [0.000, 0.013]) but under-covers when a stratum holds few switches
 (Appendix~\ref{app:ppi_exact}), so we report the exact ones.
 
+% DRAFT v24 (Dec 20): who labels pointed to Section 3, what they read to Section 4; the second rater named as the
+% check on the one-labeller limit.
 Two readings fit these numbers. The judges may split goals that a reader of the goal alone keeps in one area, or one
 person reading goals alone may keep returning to the areas they know best. Either way the second pass agrees with the
-first and with Section~\ref{sec:switches}: the switch rate depends on who labels and what they read. The pass has
-one labeller and samples adjacent pairs only, so it cannot estimate the within-proof ratio $\rho_{\mathrm{wp}}$, and
-it does not tell which reading is right.
+first and with Sections~\ref{sec:reliability} and~\ref{sec:switches}: the switch rate depends on who labels and what
+they read. The pass has one labeller and samples adjacent pairs only, so it cannot estimate the within-proof ratio
+$\rho_{\mathrm{wp}}$, and on its own it does not tell which reading is right; Appendix~\ref{app:second-rater} gives
+a second rater's labels of the same 200 goals.
 
 % DRAFT v20 (Dec 20): new subsection, wording the author's to rewrite. Source: results/reframe/second_raters/REPORT.md
 % and summary.json (python -m markov_lean.second_raters; kit and guide in docs/second_rater_guide*.md), rater file

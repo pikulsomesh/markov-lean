@@ -5,10 +5,11 @@
 
 \paragraph{Search.}
 % DRAFT v23 (Dec 20): HTPS spelled out at first use.
-We use best-first search over goal states in the style of GPT-f and HyperTree Proof Search (HTPS)
+% DRAFT v24 (Dec 20): best-first search and top-p glossed at first use in the appendix.
+We use best-first search over goal states (it always expands the highest-scoring state found so far) in the style of GPT-f and HyperTree Proof Search (HTPS)
 \citep{polu2020generative,lample2022hypertree}. Expanding a node asks the
 prover, DeepSeek-Prover-V1.5-RL \citep{xin2025deepseekproverv15}, for 8
-tactic samples (temperature 1.0, top-$p$ 0.95), runs each in Lean, and pushes
+tactic samples (temperature 1.0, nucleus sampling with top-$p$ 0.95), runs each in Lean, and pushes
 every new goal state with score $\log \pi(a \mid s)$ added to its parent's,
 where $\pi$ is a prior over the candidates that produced a new state. With
 the baseline prior, $\pi$ is the softmax of the language model's
@@ -81,10 +82,9 @@ solve rate by $-0.4$ points [$-1.2$, 0.0], and on PutnamBench
 \citep{tsoukalas2024putnambench} every condition solved the same problems, a
 floor that cannot separate the priors.
 % DRAFT (Dec 14 r16): the power figure's assumed discordance stated; the observed one is far lower.
-With one seed and 244 problems, the paired design would detect changes of about
-6 points or more at 80\% power if 10\% of problems were solved by only one condition
-(Appendix~\ref{app:formal-prior}); here at most 2 of 244 are, so the paired intervals
-below are the better guide to what remains possible for this prover.
+% DRAFT v24 (Dec 20): detection-power sentence replaced by the observed discordance and the intervals.
+With one seed and 244 problems, at most 2 problems are solved by one condition only,
+so the paired intervals and the exact bounds below are the guide to what remains possible for this prover.
 % DRAFT (Dec 14 r15): upper bound read from the existing paired intervals; no new runs.
 % DRAFT r20: the exact bound is the one the main text uses; the lemma bound added from the counts below (1 of 1,032
 % discordant, Clopper-Pearson upper end 0.0054, scipy.stats.beta).

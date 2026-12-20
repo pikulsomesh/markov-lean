@@ -25,7 +25,8 @@ argument are hops that the six coarse groups of Appendix~\ref{app:area-chord} me
   past areas; Appendix~\ref{app:home-nulls}), a model with a hidden home area per proof
   % DRAFT v23 (Dec 20): home-area model pointed to J.1 (Section 5 has no such model); the 0.022 bound said to be the
   % shuffle's and the other two gaps given (results/robustness/home_nulls/simulation.csv, lags 2 to 8).
-  (Appendix~\ref{app:home-model}) and the within-proof shuffle, which comes within 0.022 of the data from $k = 2$ on
+  % DRAFT v24 (Dec 20): shuffle gap 0.0214 over lags 2 to 10 (home_nulls simulation.csv), so 0.021.
+  (Appendix~\ref{app:home-model}) and the within-proof shuffle, which comes within 0.021 of the data from $k = 2$ on
   (the per-proof chain within 0.036, the home-area model within 0.023). Intervals:
   95\% bootstrap over the
   \resSwitchJudgeProofs{} proofs.}
@@ -41,8 +42,9 @@ move} when it never does; an \emph{immediate return} is a detour that comes back
 % DRAFT v23 (Dec 20): pointer dropped; Section 5 does not define the dominant area.
 A proof's \emph{dominant area} is the area most of its labelled steps have, and its
 \emph{first area} is the area of its first labelled step, used in the descriptive tables and the goal-text model.
+% DRAFT v24 (Dec 20): appendix cross-reference worded "Appendix".
 As everywhere in the paper, \emph{home area} means only the hidden state of the model of
-Section~\ref{app:home-model}. Intervals are 95\% bootstrap intervals over proofs; ``shuffle'' puts each
+Appendix~\ref{app:home-model}. Intervals are 95\% bootstrap intervals over proofs; ``shuffle'' puts each
 proof's own areas in random order.
 
 \paragraph{Detours, dwell and return.}
@@ -77,16 +79,18 @@ earlier would be the one $T^k$ gives. Table~\ref{tab:ck} compares the two. The o
 a proof's next area depends on more than its current area. The gap holds for labels whose consensus confidence, the
 mean of the two judges' confidences, is at least 0.7 (0.969 observed against 0.886 predicted at lag 6, 4{,}995 proofs;
 the stricter rule of Table~\ref{tab:prevalence}, both judges at least 0.7, keeps 3{,}437) and for Haiku alone (0.680 against
+% DRAFT v24 (Dec 20): appendix cross-reference worded "Appendix".
 0.331) and Sonnet alone (0.708 against 0.376). A shuffle of each proof's own areas reproduces the observed share from
-lag 2 on (Section~\ref{app:home-nulls}), so the slow decay mostly reflects each proof's own mix of areas, with a
+lag 2 on (Appendix~\ref{app:home-nulls}), so the slow decay mostly reflects each proof's own mix of areas, with a
 dominant area in most proofs, rather than the order of its steps. This also fits the label-free Markov state model of
 Appendix~\ref{app:msm}, whose slowest sets were single proofs.
 
 \begin{table}[h]
   % DRAFT: caption says how the chain row is computed.
+  % DRAFT v24 (Dec 20): appendix cross-reference worded "Appendix".
   \caption{Share of labelled steps in the same area as the step $k$ labelled steps earlier, observed and as $T^k$
   predicts for the pooled first-order chain (simulating that chain with the observed proof lengths gives 0.546 at
-  $k = 6$; Section~\ref{app:home-nulls}).}
+  $k = 6$; Appendix~\ref{app:home-nulls}).}
   \label{tab:ck}
   \centering\small
   \begin{tabular}{@{}lrrrr@{}}
@@ -169,9 +173,10 @@ an area matters. Simulated forward with the observed proof lengths, M2 reproduce
   \centering
   \includegraphics[width=\textwidth]{figures/fig_home_model.pdf}
   % DRAFT: caption qualified after the heterogeneity-aware baselines.
+  % DRAFT v24 (Dec 20): appendix cross-reference worded "Appendix".
   \caption{A model with a home area per proof reproduces how Mathlib proofs stay in and return to areas better than
   pooled area chains, though models of each proof's own area mix with no home do as well
-  (Section~\ref{app:home-nulls}). Observed (95\% bootstrap band over proofs) against simulations of the first- and second-order area
+  (Appendix~\ref{app:home-nulls}). Observed (95\% bootstrap band over proofs) against simulations of the first- and second-order area
   chains and the home-and-excursion model, each run 20 times with the observed proof lengths. (A) Share of steps in
   the same area as the step $k$ labelled steps earlier. (B) Chance of leaving the current area after $d$ steps in
   it. (C) Chance of returning to the first area after $d$ steps away. (D) Share of switches that are detours, overall,
