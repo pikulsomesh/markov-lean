@@ -64,8 +64,10 @@ it shares with the language model, a change of
 against random scores. The language model and the three reweighted
 conditions disagree on at most 2 of the 244 problems: the MSM prior solves 2
 problems the language model misses and loses none, the classifier prior and
-random scores 1 each. Neither prior
-changes search by more than random reweighting does at this budget.
+random scores 1 each.
+% DRAFT v26 (Dec 20): 'no more than random reweighting' -> at most one problem more (MSM +2 problems, random +1).
+Neither prior changes search by more than one problem beyond what random
+reweighting does at this budget.
 % DRAFT r17: bootstrap intervals over 1 or 2 discordant problems are rough, so an exact bound is added: Clopper-Pearson
 % 95% upper bounds on the share of discordant problems, from the counts above (2 and 1 of 244; scipy.stats.beta).
 These paired bootstrap intervals rest on 2 and 1 discordant problems, too few for a bootstrap to be reliable. An
@@ -154,6 +156,7 @@ with a prior. The runs cost
 \subsection{Search details}
 \label{app:search}
 
+% DRAFT v26 (Dec 20): first table row 'LM only' -> 'Language model only' (LM was undefined; paper.py and snapshot).
 \begin{table}[t]
   \caption{Problems solved (\%) on the miniF2F test set under the same budget,
   \resSearchSeeds{} seed. Area priors mix their scores with the language

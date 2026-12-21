@@ -44,7 +44,8 @@ SUPPORTS = {
     "app:repo-order-compare": r"repositories against Mathlib, Sec.~\ref{sec:cases}",
     "app:rerun-blocks": r"measured one-step shifts, Sec.~\ref{sec:switches}",
     "app:shift-joint": r"shift share and the no-order range, Sec.~\ref{sec:switches}",
-    "app:tree-null-ratio": r"tree ratio against its permutation, Sec.~\ref{sec:tree}",
+    # DRAFT v26 (Dec 20): title and support line no longer cut off after "permutation".
+    "app:tree-null-ratio": r"tree ratio against its permutation baseline, Sec.~\ref{sec:tree}",
     "app:wt:rh": r"Riemann hypothesis walkthrough, Sec.~\ref{sec:cases}",
     "app:repro": r"data, code and the source of every number, Sec.~\ref{sec:data}",
     # DRAFT r17: every appendix subsection the main text cites is now listed (A.1, A.2, C.3, C.5, C.6, G.1, V.1, X.3).
@@ -98,8 +99,9 @@ SUPPORTS = {
     # DRAFT r17: the prover results now sit in Sec. 4.4, and the walkthroughs support the case studies of Sec. 4.5.
     "sec:search": r"provers, Sec.~\ref{sec:premises}",
     "app:search-paths": r"background to the provers, Sec.~\ref{sec:premises}",
-    "sec:suggest": r"next-area prediction, Sec.~\ref{sec:home}",
-    "app:next-area-heldout": r"next area from one-goal labels, Sec.~\ref{sec:transitions}",
+    # DRAFT v26 (Dec 20): Section 5 no longer makes a next-area prediction claim (next_area_heldout.tex:116).
+    "sec:suggest": r"no main-text claim",
+    "app:next-area-heldout": r"no main-text claim",
     "app:move-bonus": r"no main-text claim",
     "app:embed": r"no main-text claim",
     "app:formal": r"definitions behind Sec.~\ref{sec:coherence-def}",
@@ -116,7 +118,8 @@ SUPPORTS = {
     # r31: every appendix subsection is listed, including those the main text reaches only through their section.
     "app:order_sim": r"persistent errors without order, Sec.~\ref{sec:switches}",
     "app:coherence-robustness": r"ratio across label sources and codes, Sec.~\ref{sec:switches}",
-    "app:one-goal": r"StepFun one goal per call, Table~\ref{tab:three-ratios}",
+    # DRAFT v26 (Dec 20): the 269-proof run is the StepFun row of Table contexts, not of Table three-ratios (review_checks.tex).
+    "app:one-goal": r"StepFun one goal per call, Table~\ref{tab:contexts}",
     "app:bridge": r"no main-text claim",
     "app:context-pull": r"one goal read in different proofs, Sec.~\ref{sec:switches}",
     "app:propensity": r"propensity weights for $\rho_{\mathrm{wp}}$, Sec.~\ref{sec:switches}",
@@ -173,7 +176,7 @@ SHORT = {
     "app:claude-one-goal": r"The Claude judges on one goal, with neighbours or lemmas",
     "app:rerun-blocks": r"Two identical Haiku calls: shifted labels and blocks",
     "app:shift-joint": r"Labels one step off: three estimates together",
-    "app:tree-null-ratio": r"The goal-tree ratio against its permutation",
+    "app:tree-null-ratio": r"The goal-tree ratio against its permutation baseline",
     "app:paired-stats": r"Paired tree contrasts and the shift curve",
     "app:rechecks": r"Four further checks",
     "app:routine-tactics": r"The headline without routine tactics or classes 03, 06 and 68",

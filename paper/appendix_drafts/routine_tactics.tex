@@ -50,7 +50,9 @@ ratio of a variant to all steps uses a paired bootstrap over the same resampled 
 % DRAFT (Dec 14 r13): sample B described with the complete run (1,000 sampled, 982 labelled whole, all 1,000 one
 % goal at a time); the hidden items stated as in the names-hidden appendix; 'still going' sentence removed.
 % DRAFT v26 (Dec 20): why Haiku's and Sonnet's all-steps values (0.846, 0.865) differ from Table depends (0.845,
-% 0.863): scored on all their own steps (results/rebuild/one_goal_wide/RHO.md, haiku/A vs sonnet/A row).
+% 0.863): scored on all their own steps (results/rebuild/one_goal_wide/RHO.md, haiku/A vs sonnet/A row). r2: why the
+% StepFun sample A values (0.911, 0.977) differ from Appendix one-goal (0.860, 0.945): C.build_matrices on all pilot
+% steps (routine_tactics.py) and one-goal labels scored on all 5,160 steps (REPORT.md) against 4,237 shared steps.
 \paragraph{Labellers.} Besides the consensus and the two Claude judges, we use the StepFun judge of
 Appendix~\ref{app:one-goal} on its two samples of Mathlib proofs: on sample A (269 proofs labelled whole) it read
 each proof whole and, separately, one goal per call; on sample B (1{,}000 sampled proofs, 982 labelled whole and all
@@ -59,7 +61,9 @@ statement and the other steps hidden (Appendix~\ref{app:names-hidden-vs-batched}
 the steps it labelled, so the sample B values differ slightly from those of Table~\ref{tab:three-ratios}, which keeps
 the \resOGBSteps{} steps labelled in both conditions. For the same reason Haiku's and Sonnet's all-steps values
 (0.846 and 0.865) differ slightly from the 0.845 and 0.863 of Table~\ref{tab:depends}, which keep the steps the
-goal-only labels share.
+goal-only labels share. On sample A the gap is larger (0.911 and 0.977 here against 0.860 and 0.945 in
+Appendix~\ref{app:one-goal}), because this run fits the similarity measures, and so the cells, on all pilot proofs
+rather than on the 300 sampled, and scores the one-goal labels on all 5{,}160 of their steps.
 
 \paragraph{The headline ratio.} Table~\ref{tab:routine-tactics} and Figure~\ref{fig:routine-tactics}(A) give
 $\rho_{\mathrm{wp}}$ under each rule. For the consensus, removing routine steps (16{,}009 labelled steps, 17.6\%;

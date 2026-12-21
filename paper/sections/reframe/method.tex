@@ -34,6 +34,7 @@ the same order (Appendices~\ref{app:projects-like} and~\ref{app:repo-order-compa
 % results/rebuild/transfer/REPORT.md, results/reframe/annotation_matrix/pairs.csv, results/reframe/haiku_proof_view
 % and results/rebuild/judge_stability/REPORT.md).
 % DRAFT
+% DRAFT v26 (Dec 20): round 2: the four per-step contexts named "one-goal" at first use (Section 4 uses the term); "held" cut to keep length
 Each judge assigns a two-digit MSC 2020 code to each step (48 evenly spaced steps in the few longer proofs). The prompt
 asks for the area of the goal's mathematics, not of the tactic, and gives \emph{bookkeeping goals}, such as
 introducing variables or splitting a conjunction, the area of the surrounding argument
@@ -41,8 +42,8 @@ introducing variables or splitting a conjunction, the area of the surrounding ar
 smaller samples, NVIDIA's Nemotron~3.5 Super and Z.ai's GLM~5.3 Flash label from other model families (model identifiers in
 Appendix Table~\ref{tab:judge-models}). All were queried in
 November and December 2026. What a judge reads in one request, its \emph{reading context}, is a variable we set with
-judge and proofs held fixed (Figure~\ref{fig:overview}C). In the \cWhole{} context a judge gets one request per proof
-and answers with every step's label; these are the main labels. In the four other contexts it gets one request per
+judge and proofs fixed (Figure~\ref{fig:overview}C). In the \cWhole{} context a judge gets one request per proof
+and answers with every step's label; these are the main labels. In the four \emph{one-goal} contexts it gets one request per
 step showing the goal and its tactic, plus the statement in \cStmt, the two neighbouring goals in \cNbr{} and cited
 lemma names in \cLem.
 
@@ -60,7 +61,7 @@ use the consensus unless they say otherwise.
 % results/rebuild/one_goal_wide/REPORT.md (8,184 proofs of 8+ kept tactics); arrival across 35 judge pairs and groups,
 % results/rebuild/judge_stability/REPORT.md; expert, Appendix expert-blind. The old proof-set table moved to the
 % appendix (label tab:proofsets kept).
-% DRAFT v26 (Dec 20): Table 1: ARI row says 0 of 7 pairs on Mathlib; last row shortened to one line ("confirm") to keep the table height
+% DRAFT v26 (Dec 20): Table 1: ARI row says 0 of 7 pairs on Mathlib; last row shortened to one line ("confirm") to keep the table height; round 2: the Sonnet lift 0.91 is on 8,191 proofs (arrival_baseline), "(beyond base rates)" cut (the caption defines lift)
 \begin{table*}[t]
   \caption{What each result depends on. Each row compares the same Mathlib proofs and steps (a subset where a row names one) under a reference
   labelling, whole-proof labels of Claude Haiku or of the consensus (second column), and the labellings in the fourth
@@ -80,7 +81,7 @@ use the consensus unless they say otherwise.
     Effective destinations (8{,}184) & Haiku & 10.9 & goal only 8.2 ($-2.7$ [$-3.0$, $-2.4$]); Sonnet 9.9 & reading context \\
     Asymmetry explained by potentials (8{,}184) & Haiku & 51\% & goal only 30\%; Sonnet 58\% & reading context \\
     Ranking of potentials (8{,}184) & Haiku & -- & goal only 0.51 [0.20, 0.74]; Sonnet 0.69 [0.55, 0.79]; on the stratified sample, one step per request 0.02 [$-0.48$, 0.49] (1{,}787) and goal only 0.22 [$-0.22$, 0.65] (2{,}065) & context and judge \\
-    Where switches arrive (8{,}184) & Haiku & -- & goal only 0.88 [0.85, 0.92]; Sonnet 0.94; lift (beyond base rates) 0.63 and 0.91 & least \\
+    Where switches arrive (8{,}184) & Haiku & -- & goal only 0.88 [0.85, 0.92]; Sonnet 0.94; lift 0.63 and 0.91 (Sonnet, 8{,}191) & least \\
     Two groups of areas (7{,}779) & consensus & modularity 0.264 & ARI above 0 in 2 of 26 other-family pairs (0 of 7 on Mathlib) & judge family \\
     A given switch is right (50) & consensus & -- & two raters confirm 7 and 4 of 50 switches & not validated \\
     \bottomrule
@@ -101,16 +102,17 @@ a shuffle of the proof's own labels are
   \label{eq:shuffle-main}
 \end{align}
 % DRAFT
+% DRAFT v26 (Dec 20): round 2: Section 5 gives a shuffle value only for some quantities ("each" to "several"); the sentence-encoder check covers the main ratios of Appendix F.5, not every ratio
 The \emph{shuffle control} puts each proof's labelled steps in a random order: it keeps which areas a proof uses and
-how often, and loses only their order. Section~\ref{sec:transitions} reports each structural quantity together with
-its value under this control, so that what remains is carried by the order of steps. The raw ratio
+how often, and loses only their order. Section~\ref{sec:transitions} compares several structural quantities with
+their values under this control, so that what remains is carried by the order of steps. The raw ratio
 $\rho = \bar s / \bar s_{\mathrm{shuf}}$ (bars average over proofs) is below 1 when areas come in runs, but
 consecutive goals are near copies, so a labeller that reads one goal also gives runs. We therefore compare adjacent
 steps only with steps of the same proof whose goals are equally similar. Each pair $(t,u)$ of labelled steps at most
 10 positions apart goes into a cell $c$ set by three similarity measures of its goals: the Jaccard similarity of the
 two targets (the statements after the hypotheses; five bins), and the cosine distances of term frequency--inverse
 document frequency (TF-IDF) vectors of the full goals and of the targets (10 and 5 quantiles). TF-IDF matches the
-symbols, variable and lemma names that consecutive goals share, the text that makes them near copies. Cells from a sentence encoder (all-MiniLM-L6-v2) instead move every ratio we report by at most 0.04 and reverse no comparison (Appendix~\ref{app:embedding-cells}). With $A_{pc}$ the
+symbols, variable and lemma names that consecutive goals share, the text that makes them near copies. Cells from a sentence encoder (all-MiniLM-L6-v2) instead move the main ratios by at most 0.04 and reverse no comparison (Appendix~\ref{app:embedding-cells}). With $A_{pc}$ the
 adjacent pairs and $F_{pc}$ the pairs at least 3 apart of proof $p$ in cell $c$, over cells holding both, the
 \emph{within-proof matched ratio} is
 \begin{equation}
@@ -120,7 +122,7 @@ adjacent pairs and $F_{pc}$ the pairs at least 3 apart of proof $p$ in cell $c$,
   \label{eq:within-proof}
 \end{equation}
 % DRAFT
-% DRAFT v26 (Dec 20): small-count shares in the main text use Wilson score intervals (Clopper-Pearson only in appendices); "applied to adjacent and far rates" shortened to "for both rates" and "the switch rate" to "that" in the first sentence, to keep length
+% DRAFT v26 (Dec 20): small-count shares in the main text use Wilson score intervals (Clopper-Pearson only in appendices); "applied to adjacent and far rates" shortened to "for both rates" and "the switch rate" to "that" in the first sentence, to keep length; round 2: the Table 4 pointer says it lists the estimands; "those of a labeller that reads one goal" to "a one-goal labeller's" to keep length
 In words, it is the adjacent switch rate divided by that of equally similar distant pairs: 1 when
 whether two steps share an area depends only on how similar their goals are, below 1 when adjacent steps switch less.
 It measures order beyond what the similarity of goal texts gives, so its reference is a labeller that reads one goal,
@@ -128,9 +130,9 @@ which need not give exactly 1: the goal-only classifier below gives 0.96.
 It describes the matched pairs only: 44.5\% of the consensus labels' adjacent pairs have a distant partner in their
 cell, mostly in longer proofs whose goals change from step to step (Appendix~\ref{app:noise_lag}). The \emph{classifier-adjusted} ratio divides a judge's $\rho_{\mathrm{wp}}$
 by that of a goal-only classifier (a linear model on TF-IDF features of one goal, trained on the judges' labels and
-cross-fitted over Mathlib files) on the same pairs; it is 1 if the judge's labels show no more order than those of a
-labeller that reads one goal. Computed on tree edges against pairs 3 to 10 tree edges apart, the same ratio says whether
+cross-fitted over Mathlib files) on the same pairs; it is 1 if the judge's labels show no more order than a
+one-goal labeller's. Computed on tree edges against pairs 3 to 10 tree edges apart, the same ratio says whether
 areas persist along the tree. Independent label errors pull $\rho_{\mathrm{wp}}$ toward 1
 (the argument of Proposition~\ref{prop:noise}, Appendix~\ref{app:formal}, for both rates), and errors repeated on neighbouring steps pull it below 1.
 Intervals are 95\% percentile bootstraps over proofs and cover proof sampling, not judge or prompt choice; for small counts we give Wilson score \citep{wilson1927probable} or exact Clopper--Pearson \citep{clopper1934use} intervals for a share and, for the expert-corrected switch rate, the inversion of an exact test (Appendix~\ref{app:ppi_exact}). Every analysis
-is descriptive (Appendix Table~\ref{tab:estimands}).
+is descriptive (estimands in Appendix Table~\ref{tab:estimands}).

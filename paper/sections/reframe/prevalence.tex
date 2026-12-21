@@ -58,14 +58,14 @@ over Mathlib's, with Mathlib's steps in extractor order (0.862 [0.839, 0.885]) a
 over the six (the four human-written repositories and the two AI-written parts) the ratio is 1.009 [0.972, 1.047]; no repository's interval excludes 1, and the pooled one excludes a
 difference in order from Mathlib above about 5\% (Appendix~\ref{app:repo-order-compare}).
 
-% DRAFT v26 (Dec 20): the leave-one-out matrix is estimated on five corpora (two are parts of one repository)
+% DRAFT v26 (Dec 20): the leave-one-out matrix is estimated on five corpora (two are parts of one repository); round 2: "higher" to "similar" top-3 accuracy (paired difference -3.0 [-6.4, +0.5] points, Appendix K.8)
 \paragraph{Mathlib's switch matrix predicts human-written repositories' switches better than a leave-one-out matrix.} We score how well a switch matrix
 predicts the area a switch goes to, by log loss in bits per switch, using Mathlib's consensus matrix or one estimated
 on the other five corpora (leave one project out). Mathlib's log loss minus the other's is $-0.40$ [$-0.53$,
 $-0.23$] bits for the human-written repositories (Figure~\ref{fig:repositories}C), $-0.43$ [$-0.57$, $-0.27$] when the
 leave-one-out matrix uses only the other human-written ones. With either leave-one-out matrix the intervals of Carleson's
-theorem and sphere packing include 0, and PFR contributes most; Mathlib's destination frequencies alone have higher
-top-3 accuracy (56.5\% against 53.5\%; Appendices~\ref{app:transfer} and~\ref{app:transfer-human}).
+theorem and sphere packing include 0, and PFR contributes most; Mathlib's destination frequencies alone have similar
+top-3 accuracy (56.5\% and 53.5\%; Appendices~\ref{app:transfer} and~\ref{app:transfer-human}).
 
 \paragraph{A bounded note on the AI-written repository.} The two AI-written parts, from one repository, change area
 in 48.4\% and 54.6\% of proofs, and Mathlib's matrix predicts their switches worse ($+1.42$ [$+1.04$, $+1.84$] bits),

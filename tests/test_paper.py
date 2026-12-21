@@ -192,7 +192,7 @@ def test_every_input_fills_figures_tables_and_numbers(tmp_path, paper_dir):
     search = (figs / "table_search.tex").read_text()
     assert "miniF2F & PutnamBench" in search
     lines = [ln for ln in search.splitlines() if "&" in ln and "Prior" not in ln]
-    assert lines[0].startswith(r"  LM only") and "25.0 & 25.0" in lines[0]
+    assert lines[0].startswith(r"  Language model only") and "25.0 & 25.0" in lines[0]
     assert "Area prior" in lines[1] and "50.0 & 50.0" in lines[1]
     assert "Random scores" in lines[2]
     switches = (figs / "table_switches.tex").read_text()

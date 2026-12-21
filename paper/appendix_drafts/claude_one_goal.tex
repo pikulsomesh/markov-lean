@@ -10,7 +10,10 @@
 \label{app:claude-one-goal}
 
 % DRAFT r23: what the runs are and how the proofs were drawn.
-\paragraph{Runs.} The contrasts of Section~\ref{sec:switches}, for switches and for runs along the goal tree, between
+% DRAFT v26 (Dec 20): scoped to the 2,114- and 2,000-proof samples (Section 4's all-proof contrast comes from
+% Appendix one-goal-wide and its one-step contrast from Appendix proof-view-wide).
+\paragraph{Runs.} The contrasts of Section~\ref{sec:switches} on the 2{,}114- and 2{,}000-proof samples, for
+switches and for runs along the goal tree, between
 whole-proof and one-goal labels of one judge come from three runs of the Claude judges, sent through the Message Batches interface with the
 production system prompt, user prompt, answer schema, effort and output limit of the main labels
 (Appendix~\ref{app:judge-prompt}). The proofs are the first 2{,}000 of the label-stratified order from which the
@@ -46,9 +49,11 @@ the request counts are in \texttt{data/\allowbreak{}repro/\allowbreak{}claude\_o
 % DRAFT r33: tree edges told apart (results/reframe/tree_edges_contexts{,_de}/haiku_A/summary.json: 33,234 and
 % 30,535 labelled steps, 28,429 and 26,151 tree edges; results/reframe/paired_stats/REPORT.md Part 1, set abc: A on
 % the 26,209 tree edges shared with B and C, 0.728 [0.664, 0.799]).
+% DRAFT v26 (Dec 20): "agree to the third decimal" corrected to within 0.001 and the whole-proof pair added
+% (results/reframe/annotation_matrix/pairs.csv: haiku/A 0.85455 and 0.85406, haiku/B 0.98931 and 0.99005).
 \paragraph{Two populations.} The 114 proofs outside the 2{,}000 carry one-goal labels on two steps each, which hold no
 pair of steps 3 or more apart, so they add no matched pair to $\rho_{\mathrm{wp}}$, and the ratios on 2{,}114 and on
-2{,}000 proofs agree to the third decimal (\cGoal: 1.019 on both; \cStmt: 0.989 and 0.990). The \cWhole{} tree-edge
+2{,}000 proofs agree to within 0.001 (\cGoal: 1.019 on both; \cStmt: 0.989 and 0.990; \cWhole: 0.855 and 0.854). The \cWhole{} tree-edge
 value on the 2{,}114 proofs (0.749 in Table~\ref{tab:claude-one-goal}, against 0.728 on the 2{,}000 in
 Table~\ref{tab:contexts}) differs because that run keeps Haiku's whole-proof labels on every step of the 114 proofs
 (28{,}429 tree edges against 26{,}151); on the steps that carry one-goal labels the 2{,}114 proofs give 0.728 [0.664,
@@ -122,6 +127,7 @@ whole-proof labels. Each run covers one draw of proofs and one prompt; the inter
 
 % DRAFT r32: which proofs the 2,114 and the 2,000 are, from data/repro/claude_one_goal, data/repro/claude_contexts
 % and data/expert/items.json and design.csv (150 expert proofs, 36 inside the 2,000; strata A1/F1 are judge switches).
+% DRAFT v26 (Dec 20): "equals ... to the third decimal" corrected to "within 0.001" (pairs.csv: 0.855/0.854, 0.989/0.990).
 \paragraph{Two-step proofs.} The Haiku one-goal run holds 2{,}114 proofs: the 2{,}000 proofs of the context run (the
 first 2{,}000 of the label-stratified order) and 114 proofs that come from the expert sample alone. The expert sample
 of the first pass (Appendix~\ref{app:expert}) draws 152 pairs of steps from 150 proofs with judge switches
@@ -133,8 +139,8 @@ have one-goal labels. Dropping the 114 proofs raises each share by 0.9 to 1.5 po
 whole-minus-one-goal differences within their intervals. Figure~\ref{fig:tree-view}C gives the changes on the
 2{,}114 proofs for \cStmt{} and \cGoal{} (15.0 and 18.7 points below \cWhole) and on the 2{,}000 for \cNbr{} and
 \cLem, which were run on the 2{,}000 only; Appendix~\ref{app:main-full} gives the shares on the 2{,}000. Haiku's
-$\rho_{\mathrm{wp}}$ in the \cWhole, \cStmt{} and \cGoal{} contexts is given on the 2{,}114, and equals its value on
-the 2{,}000 to the third decimal, because two labelled steps hold no matched pair.
+$\rho_{\mathrm{wp}}$ in the \cWhole, \cStmt{} and \cGoal{} contexts is given on the 2{,}114, and is within 0.001 of
+its value on the 2{,}000, because two labelled steps hold no matched pair.
 
 \paragraph{Sample design and reweighting.} The order behind the 2{,}000 proofs allocates shown steps across the 41
 proof-label areas of the pilot proofs with two or more shown steps, so it is not proportional to proof area: five

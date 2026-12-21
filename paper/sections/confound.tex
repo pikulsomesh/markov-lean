@@ -55,14 +55,15 @@ Within every Jaccard bin, adjacent steps switch area less often than equally
 similar far steps of the same proof (Figure~\ref{fig:coherence}A): 0.94
 [0.92, 0.97] for the least similar moves, 0.83, 0.80 and 0.61 for the next
 % DRAFT v23 (Dec 20): p-values replaced by the count they stand for (results/review3/confound/REPORT.md, permutation nulls).
-bins and 0.86 for identical targets (at most 1 of 2{,}000 within-stratum permutations reaches each observed value). The
+% DRAFT v26 (Dec 20): permutation counts replaced by the null ranges (REPORT.md: every observed value below its null's 95% range); same for the all-three null below.
+bins and 0.86 for identical targets (each bin's within-stratum permutation null has mean about 1.00 and a middle 95\% that excludes the observed value). The
 1.07 of Appendix~\ref{app:coherence-robustness} is a comparison artefact; the effect does weaken as goals change
 more. Over all moves the within-proof ratio is 0.83 [0.80, 0.85] in the
 % DRAFT v23 (Dec 20): rho_cm named at its first use here (it was used before the sentence that defines it).
 cosine cells (\resCoherenceCM{} for the cross-proof ratio $\rho_{\mathrm{cm}}$ of
 Equation~\ref{eq:content-matched}, which pools the cells over proofs) and 0.90 [0.87, 0.92] when all three
 similarity measures are matched at once; the stratified null of the latter
-has mean 1.000 [0.977, 1.024] and no permutation reaches the observed value
+has mean 1.000 [0.977, 1.024], a range that excludes the observed value
 (Figure~\ref{fig:coherence}B).
 % DRAFT r24: coverage given as the two traced shares of the 83,269 adjacent pairs (the confound REPORT.md under results/, as in the comment above:
 % 37,075 all three measures, 39,458 cosine cells), matching Section 2's 44.5%.
@@ -199,8 +200,9 @@ for the full-state labeller ($-0.003$) and overcorrects by about 0.03 for
 the other two. 
 % DRAFT (Dec 14 r15): conditional on error-free labels; not an established order effect.
 % DRAFT v24 (Dec 20): 5 corrected to 6 (adjusted ratio 0.937, 6.3% fewer; raw 0.897, 10.3% fewer).
+% DRAFT v26 (Dec 20): "the raw" ratio named as rho_wp (elsewhere "raw ratio" is the shuffle ratio 0.71).
 If the judges' errors were independent at these rates, the order effect beyond goal content would be between 6
-and 10\% fewer switches, bracketed by the raw and the classifier-adjusted ratio; with persistent errors at measured
+and 10\% fewer switches, bracketed by $\rho_{\mathrm{wp}}$ and the classifier-adjusted ratio; with persistent errors at measured
 rates the same ratios are also reached with no order (Appendix~\ref{app:error_persistence}).
 
 \begin{figure*}[t]\centering
@@ -212,7 +214,8 @@ rates the same ratios are also reached with no order (Appendix~\ref{app:error_pe
 effect $\tau$ for three goal-only labellers, which label each goal on its own (mean $\pm$ s.d.); dashed line
 $y=x$, dash-dotted line the judges' 0.90. (B) $\rho_{\mathrm{wp}}$ with no
 % DRAFT v24 (Dec 20): the percentages printed in panel B (``rejected at 5%'') defined without test wording.
-order effect ($\gamma=0$); the percentages printed in the panel (``rejected at 5\%'': 14\%, 74\% and 0\%) are the
+% DRAFT v26 (Dec 20): panel B legend relabelled in the figure (was ``rejected at 5%''); caption quotes the new label.
+order effect ($\gamma=0$); the percentages printed in the panel (``below null 5\% quantile'': 14\%, 74\% and 0\%) are the
 shares of replicates whose $\rho_{\mathrm{wp}}$ falls below the 5\% quantile of its stratified permutation null. (C) Bias (mean minus $\tau$) of each
 estimator where $\tau=0.90$: within-proof and pooled matched ratios in the
 all-three and cosine cells, and the plain shuffle ratio.}

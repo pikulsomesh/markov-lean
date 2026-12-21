@@ -32,15 +32,18 @@ folder.
 \subsection{Results}
 \label{sec:msm-results}
 % DRAFT v26 (Dec 20): slowest timescale against the longest proof (128 steps, msm_report.json); 43% -> 41% of proofs
-% in one microstate (3,462 of 8,423, results/pilot3/msm/assignments.parquet).
+% in one microstate (3,462 of 8,423, results/pilot3/msm/assignments.parquet). Absorbing end state moves the large
+% set's share by more than 1.5 points (results/real-nonrev/README.md, per-setting table); sentence split by fit.
 The Markov state model does not describe the goal dynamics well, judged on
 the goals alone without any label (Appendix~\ref{app:checks}). At the chosen lag the slow implied
 timescales still change with the lag, the slowest (\resSlowestTimescale{}
 steps) is longer than every proof in the fit (at most 128 steps), and \resChecksFailed{} of the model
 checks are not met. One macrostate holds 86--98\% of steps over 12 settings of
 microstate count and lag, the spectral gap ratio stays between 1.01 and 1.24
-against the 1.5 we asked for, and neither a non-reversible fit with G-PCCA nor
-an absorbing end state changes the large set's share by more than 1.5 points.
+against the 1.5 we asked for. A non-reversible fit with G-PCCA changes the
+large set's share by at most 1.5 points; an absorbing end state lowers it to
+76--90\% only at 100 microstates and lags 1 to 3, and moves it by at most 2.3
+points elsewhere.
 Against the judges the macrostates reach NMI \resMacroNMI{}, below the
 \resFolderNMI{} of the Mathlib-folder baseline
 (Table~\ref{tab:areas}, Figure~\ref{fig:areas}).
@@ -65,8 +68,10 @@ its implied timescales and transition matrix, Figure~\ref{fig:ck} the
 Chapman--Kolmogorov test for staying in each macrostate, and
 Figure~\ref{fig:ck-full} the test for every pair. The nine small macrostates
 % DRAFT v23 (Dec 20): test wording ('never rejected') replaced.
-% DRAFT v26 (Dec 20): 'the baselines' -> one baseline and two nulls, as in the table.
-are single microstates made slow by a few long proofs, not areas, and our
+% DRAFT v26 (Dec 20): 'the baselines' -> one baseline and two nulls, as in the table; small macrostates are one or
+% two microstates each (micro_to_macro.npy sizes 2,1,...,1,190).
+are one or two microstates each (two for M1), made slow by a few long proofs,
+not areas, and our
 check finds no departure from detailed balance on the macrostate chain.
 Table~\ref{tab:areas} scores the macrostates, the Mathlib-folder baseline and two
 shuffled-label nulls against the judges' consensus areas.

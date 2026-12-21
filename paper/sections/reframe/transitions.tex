@@ -58,29 +58,29 @@ c)$, and the \emph{switch matrix} $Q$ is the same with the stays left out (Figur
 Table~\ref{tab:depends} gives how each moves with the reading context and the judge.
 
 % DRAFT
-% DRAFT v26 (Dec 20): merged-code value set beside its own unmerged 0.87 (another run than the 0.88 above); two phrases shortened to keep length
-\paragraph{Where switches arrive.} Counting each switch at both its ends, three analysis areas account for 43\% of
+% DRAFT v26 (Dec 20): merged-code value set beside its own unmerged 0.87 (another run than the 0.88 above); two phrases shortened to keep length; round 2: 0.87 said to be over the 22 core areas (K.9; the 0.88 of K.12 uses the areas both labellings share), pointers to K.5 (endpoint shares) and K.12 (0.88) added, three phrases shortened
+\paragraph{Where switches arrive.} Counting each switch at both ends, three analysis areas account for 43\% of
 switch endpoints: real functions (26, 16.6\%), measure and integration (28, 13.9\%) and general topology (54, 12.4\%; Figure~\ref{fig:transitions}D).
-The ranking of areas by their share of switch arrivals is our most stable result: its rank correlation is
-positive, with an interval above 0, for all 35 pairs of label sets compared on shared proofs and steps
-(0.30 [0.01, 0.60] to 0.97), and 0.88 [0.85, 0.92] between Haiku's whole-proof and goal-only labels on all proofs. Part of this is how common
+The ranking of areas by their share of switch arrivals is our most stable result: its rank correlation has
+an interval above 0 for all 35 pairs of label sets compared on shared steps
+(0.30 [0.01, 0.60] to 0.97), and is 0.88 [0.85, 0.92] between Haiku's whole-proof and goal-only labels on all proofs. Part of this is how common
 each area is: under Haiku's whole-proof labels, arrival shares rank the areas like their shares of labelled steps
 (0.84 [0.82, 0.88]). An area's \emph{lift}, its arrival share over its step share, removes that base rate, and lifts
 still rank alike, at 0.63 [0.53, 0.68] against Haiku's goal-only labels and 0.91 [0.85, 0.93] against Sonnet's;
 merging the codes that Mathlib's conventions split, \{26, 28, 54\} and \{12, 13, 16\}, leaves the arrival ranking
-against the goal-only labels at 0.86 [0.82, 0.88] (0.87 unmerged; Appendices~\ref{app:judge-stability} and~\ref{app:arrival-baseline}).
+against the goal-only labels at 0.86 [0.82, 0.88] (0.87 unmerged, 22 core areas; Appendices~\ref{app:ts-hubs}, \ref{app:judge-stability}, \ref{app:arrival-baseline} and~\ref{app:one-goal-wide}).
 
 % DRAFT
-% DRAFT v26 (Dec 20): "alike" softened to "partly alike" (0.51 [0.20, 0.74]; Table 1 says moved by context and judge); verb agreement fixed; "by area" and "labels written" shortened to keep length
-\paragraph{Concentration and direction.} A switch out of an area has an \emph{effective number of destinations}, two
+% DRAFT v26 (Dec 20): round 2: the 51\% named as Haiku's whole-proof value, "the areas" and "two" shortened to keep length; "alike" softened to "partly alike" (0.51 [0.20, 0.74]; Table 1 says moved by context and judge); verb agreement fixed; "by area" and "labels written" shortened to keep length
+\paragraph{Concentration and direction.} A switch out of an area has an \emph{effective number of destinations}, 2
 to the power of the entropy of where it goes, of 8.3 [8.0, 8.5]. The \emph{irreversibility}, the net flow $\sum_{a<b}|N(a\to b)-N(b\to a)|$ as a share
 of all switches, exceeds its shuffle value by 0.094 [0.083, 0.104]. To summarise direction we give each area a \emph{potential} $\phi_a$, a score such that switches go
 more often from lower to higher scores than back: $\phi_b-\phi_a$ approximates $\log N(a\to b)/N(b\to a)$ by weighted
 least squares over the 83 pairs of areas with at least 20 switches \citep{jiang2011statistical}. It explains 74\% [66, 82] of the pairwise asymmetry (Figure~\ref{fig:transitions}B):
 switches enter logic (03), order and lattices (06), real functions and number theory more often than they leave them,
 and leave probability, commutative algebra (13), category theory (18), algebraic geometry (14) and measure and
-integration more often. Under Haiku's goal-only labels, potentials explain 30\% of the asymmetry
-against 51\% and rank the areas partly alike (0.51 [0.20, 0.74]; Sonnet 0.69 [0.55, 0.79]). On the stratified sample, one-step-per-request labels give potentials
+integration more often. Under Haiku's goal-only labels potentials explain 30\% of the asymmetry
+(whole proof: 51\%) and rank areas partly alike (0.51 [0.20, 0.74]; Sonnet 0.69 [0.55, 0.79]). On the stratified sample, one-step-per-request labels give potentials
 unrelated to the whole-proof ones (0.02 [$-0.48$, 0.49], 1{,}787 proofs), but so do goal-only labels there (0.22
 [$-0.22$, 0.65]), so these samples cannot tell reading from answer format (Appendices~\ref{app:ts-order},
 \ref{app:ts-direction}, \ref{app:one-goal-wide} and~\ref{app:context-structure}).
@@ -97,10 +97,10 @@ first-order chain fits poorly, and only the next few steps depend on the
 order, the most context-bound quantity of all (Table~\ref{tab:depends}; Appendices~\ref{app:home-nulls} and~\ref{app:ts-mixing}).
 
 % DRAFT
-% DRAFT v26 (Dec 20): none of the 7 Mathlib comparisons agrees (judge_stability REPORT section 0); shuffle wording shortened to keep length
+% DRAFT v26 (Dec 20): none of the 7 Mathlib comparisons agrees (judge_stability REPORT section 0); shuffle wording shortened to keep length; round 2: pointer to K.3, which states the modularity values
 \paragraph{Groups of areas, under the Claude labels only.}
 \label{sec:groups}
-Spectral clustering \citep{vonluxburg2007tutorial} of the symmetric switch counts splits the core areas into an
-analysis group \{26, 28, 30, 40, 46, 54, 60\} and the rest (\emph{modularity} 0.264, against 0.251 shuffled), but only 2 of 26 other-family
+Spectral clustering \citep{vonluxburg2007tutorial} of symmetric switch counts splits the core areas into an
+analysis group \{26, 28, 30, 40, 46, 54, 60\} and the rest (\emph{modularity} 0.264; 0.251 shuffled), but only 2 of 26 other-family
 comparisons, none of 7 on Mathlib, agree beyond chance, so the groups describe the Claude labels, not Mathlib
-(Appendix~\ref{app:judge-stability}).
+(Appendices~\ref{app:ts-clusters} and~\ref{app:judge-stability}).

@@ -471,7 +471,8 @@ def draw(S: dict, A: pd.DataFrame, out: Path, figures) -> None:
         ax.axhline(0.05, **style.REFERENCE_LINE)
         ax.set_xticks(range(len(groups)), [g for g, _ in groups], fontsize=8)
         ax.set_xlim(-0.5, len(groups) - 0.5)
-        ax.set_ylabel("rejection rate")
+        # v26 (Dec 20): neutral axis label (was "rejection rate"): share of replicates below the null's 5% quantile
+        ax.set_ylabel("below null 5% quantile")
         ax.set_ylim(-0.03, 1.05)
         style.panel_labels(axes, xs=[-0.24, -0.24, -0.24])
     style.save(fig, out / "order_sim")

@@ -94,7 +94,7 @@
 
 % DRAFT: the folder-to-class map, moved here from the Method section.
 All settings are in the code's configuration files: \texttt{configs/pilot.yaml}
-for the data filter and the Markov state model, \texttt{configs/premise\_msc.yaml} for the map from Mathlib
+for the data filter and the label-free Markov state model of Appendix~\ref{app:msm}, \texttt{configs/premise\_msc.yaml} for the map from Mathlib
 folders to MSC classes behind premise areas, \texttt{configs/judge.yaml}
 for the judge models and prompt limits, \texttt{configs/search.yaml} for the
 prover, and \texttt{configs/search\_eval\_cpu\_b64.yaml} and
@@ -103,10 +103,10 @@ conditions. The proof sample, the clustering, the permutations and the
 bootstraps use fixed seeds. The model fit, the gold check and the search ran
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result.
 % DRAFT v23 (Dec 20): GPU defined at first use.
-% DRAFT v26 (Dec 20): API defined at first use.
-on an Apple M2 computer with 16 GB of memory, the prover on its integrated graphics processor (GPU); the stability sweep, the
+% DRAFT v26 (Dec 20): API defined at first use; Markov state model, its stability sweep and non-reversible fits, and the matched-ratio analysis pointed to the appendices that define them.
+on an Apple M2 computer with 16 GB of memory, the prover on its integrated graphics processor (GPU); the stability sweep
 % DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
-non-reversible fits, the content-matched analysis and its goal-only classifier ran on
+and non-reversible fits of that model (Appendix~\ref{app:msm}), the matched-ratio analysis of Appendix~\ref{app:confound} and its goal-only classifier ran on
 4-core cloud machines without a GPU. The Claude judges ran through the
 Anthropic Message Batches application programming interface (API), and the judges from other families through
 hosted inference endpoints.
@@ -308,8 +308,9 @@ idiom.
 \end{table}
 
 % DRAFT v23 (Dec 20): pointer narrowed to the panel that shows move shares (panel D is a lag curve, not pair counts).
+% DRAFT v26 (Dec 20): "every pair of areas" narrowed to common areas (the figure shows areas with at least 300 labelled steps).
 Table~\ref{tab:switches} gives every switch statistic with its nulls, and
-Figure~\ref{fig:area-matrix} counts the moves between every pair of areas, the counts
+Figure~\ref{fig:area-matrix} counts the moves between every pair of common areas, the counts
 behind Figure~\ref{fig:area-moves}C (Appendix~\ref{app:dynamics}).
 
 \begin{table*}[t]

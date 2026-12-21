@@ -695,7 +695,7 @@ def figure(summary: dict, stem: str | Path, check_stem: str | Path | None = None
         ax = axes[2]
         sig = summary["confident"]["early_signal"][str(k)]
         rows = [("err", "Rejected share", "result"), ("depth", "Depth", "baseline"),
-                ("lp", "LM log-prob.", "baseline"), ("rows", "Tactics tried", "baseline"),
+                ("lp", "Language-model\nlog-prob.", "baseline"), ("rows", "Tactics tried", "baseline"),
                 ("search model", "All four", "control")]
         rows = [r for r in rows if isinstance(sig.get(r[0]), dict)]
         for i, (key, _, role) in enumerate(rows):

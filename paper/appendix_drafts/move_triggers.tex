@@ -87,7 +87,9 @@ and exact/apply at 0.81 [0.78, 0.83]; the two automation families are near 0.8 w
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result.
 The order holds for Sonnet alone (structural 0.53, exact/apply 0.84); with Haiku's labels claims (0.63) and
 rewrites (0.62) are more coherent than structural tactics (0.67), and exact/apply stays near the end (0.78).
-Structural tactics are also the most coherent family in each research project with enough moves:
+% DRAFT v26 (Dec 20): scoped to the human-written projects (in Navier--Stokes rewrite 0.56 and in Euler claim 0.60 are
+% more coherent than structural 0.60 and 0.64; move_triggers families.csv, consensus rows).
+Structural tactics are also the most coherent family in each human-written research project:
 PNT+ (0.50 [0.44, 0.56]), Carleson (0.45 [0.40, 0.50]), sphere packing (0.47) and the
 % DRAFT v24 (Dec 20): scoped; in sphere packing arithmetic automation (267 moves, 0.90) is above exact/apply
 % (428 moves, 0.75) (move_triggers families.csv, consensus rows).
@@ -155,12 +157,13 @@ steps, the first third has a ratio of 0.60 and the last third 0.89. In long proo
 alike. Short proofs often end with one closing step in another area, which is a large share of their
 moves; long proofs have room for runs that the shuffle breaks.
 
+% DRAFT v26 (Dec 20): "no effect" of statement size replaced by "changes the odds little" (interval 0.98 to 1.05).
 A logistic regression of whether a move switches separates these factors
 (Figure~\ref{fig:triggers-length}B). Holding the proof's shuffle expectation, length and position
 fixed, a structural move has 0.76 [0.69, 0.83] times the odds of a rewrite of switching and an
 exact/apply move 1.58 [1.46, 1.72] times; the automation families are near 1.7. Each doubling of the
 labelled length multiplies the odds by 0.85 [0.82, 0.88], and the last third of a proof has 1.19
-[1.10, 1.28] times the odds of the first. The size of the statement has no effect (1.02 [0.98, 1.05]
+[1.10, 1.28] times the odds of the first. The size of the statement changes the odds little (1.02 [0.98, 1.05]
 per doubling).
 
 \paragraph{Difficulty.}
@@ -324,8 +327,10 @@ leaves the headline where it is. If no pair with the same target may switch, the
 [0.872, 0.916] against \resExpRhoAllJudge{} [\resExpRhoAllJudgeLo, \resExpRhoAllJudgeHi]; dropping those pairs gives the same 0.894. With the same
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result.
 % DRAFT v23 (Dec 20): same-state values per treatment (results/robustness/unchanged_goals: zero 0.897, drop 0.896).
+% DRAFT v26 (Dec 20): single-judge values scoped to the steps both Claude judges label (Table 1's 0.845 and 0.863 use
+% the steps shared with the goal-only labels; one_goal_wide RHO.md).
 state as the definition, the two treatments give 0.897 and 0.896. Each judge alone moves by less than 0.01
-(Haiku 0.846 to 0.853, Sonnet 0.865 to 0.870).
+(on the steps both Claude judges label: Haiku 0.846 to 0.853, Sonnet 0.865 to 0.870).
 
 A stronger reading takes the switch rate between equal targets as a noise rate $c$ that every pair
 carries, the additive noise of Proposition~\ref{prop:noise}, and removes it from both sides:
