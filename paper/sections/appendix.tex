@@ -239,12 +239,14 @@ State after the last shown step:
 
 % DRAFT feedback: new paragraph and table, the exact model identifier of every judge, read from the code
 % (configs/judge.yaml; src/markov_lean/judge_checks.py, gold_by_area.py, nim_judge.py, ollama_judge.py).
+% DRAFT v27 (Dec 21): round 11: the sampled second answer of app:proof-view-step excepted from temperature 0
+% (src/markov_lean/proof_view.py REPEAT_TEMPERATURE = 0.7).
 \paragraph{Models and endpoints.} Table~\ref{tab:judge-models} lists every judge with the model identifier the code
 sends and the API that served it. The two Claude judges ran through the Anthropic Message Batches API, both on whole
 proofs and one goal per request. The other hosted judges ran through NVIDIA's hosted API, an OpenAI-compatible
 endpoint (\texttt{integrate.api.nvidia.com/v1}), with one model pinned per label set; the small local judge ran
-through Ollama on a local computer. Both of these request temperature 0, and 0.3 on a retry after an answer that
-does not parse. The code records the identifiers below and no finer version.
+through Ollama on a local computer. Both of these request temperature 0 (except the sampled second answer of
+Appendix~\ref{app:proof-view-step}), and 0.3 on a retry after an answer that does not parse. The code records the identifiers below and no finer version.
 
 % DRAFT v27 (Dec 21): trim 8a: one-step pointer now the merged Appendix proof-view-step.
 % DRAFT v26 (Dec 20): Haiku's uses no longer counted as six (the \cWhole variants of app:claude-one-goal, app:spec-resampling and app:haiku-no-proof-label added); round 3: the one-step-per-request appendices (app:haiku-proof-view to app:haiku-no-proof-label) included in the pointer; round 5: "strict" (defined later, and used for cited-lemma labels in A.2) replaced by the main text's definition.

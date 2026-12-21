@@ -35,11 +35,16 @@ folder.
 % in one microstate (3,462 of 8,423, results/pilot3/msm/assignments.parquet). Absorbing end state moves the large
 % set's share by more than 1.5 points (results/real-nonrev/README.md, per-setting table); sentence split by fit. Failed checks named
 % (3 of 9 in data/repro/pilot_msm/msm_report.json: its_converged, spectral_gap, chapman_kolmogorov).
+% DRAFT v27 (Dec 21): round 11: Chapman-Kolmogorov failure traced to M9 (micro_to_macro.npy: microstate 55 alone;
+% assignments.parquet: 0 transitions into it at lags 2 to 4; ck_test.csv: 0.848 at lag 2, M9 to M9, every pair out
+% of another macrostate within 0.0107).
 The Markov state model does not describe the goal dynamics well, judged on
 the goals alone without any label (Appendix~\ref{app:checks}). At the chosen lag the slow implied
 timescales still change with the lag, the slowest (\resSlowestTimescale{}
 steps) is longer than every proof in the fit (at most 128 steps), and \resChecksFailed{} of the nine model
-checks (settled timescales, spectral gap and Chapman--Kolmogorov) are not met. One macrostate holds 86--98\% of steps over 12 settings of
+checks (settled timescales, spectral gap and Chapman--Kolmogorov) are not met, the last only at macrostate M9,
+whose one microstate no other microstate enters at lags 2 to 4, so it drops out of the connected set $\T(k\lag)$ is
+estimated on; every probability out of the other macrostates agrees within 0.011. One macrostate holds 86--98\% of steps over 12 settings of
 microstate count and lag, the spectral gap ratio stays between 1.01 and 1.24
 against the 1.5 we asked for. A non-reversible fit with G-PCCA changes the
 large set's share by at most 1.5 points; an absorbing end state lowers it to
@@ -151,8 +156,11 @@ shuffled-label nulls against the judges' consensus areas.
   \centering
   \maybefigure{msm_ck_stay}{3.25in}
   % DRAFT (figure pass, Dec 13): "with bootstrap error bars" removed; the run saved none.
+  % DRAFT v27 (Dec 21): round 11: M9's lag 2 to 4 points explained (ck_test.csv; assignments.parquet).
   \caption{The Chapman--Kolmogorov test checks that the model's $k$-step prediction matches the data: probability of staying in each macrostate (a set of goal states the model treats as one state). Lines show the model's prediction $\T(\lag)^k$; points show
-  $\T(k\lag)$ estimated directly from the data.}
+  $\T(k\lag)$ estimated directly from the data. M9's points at lags 2 to 4 are not a model failure: no other
+  microstate enters its one microstate there, so that microstate drops out of the connected set $\T(k\lag)$ is
+  estimated on.}
   \label{fig:ck}
 \end{figure}
 
@@ -162,8 +170,11 @@ shuffled-label nulls against the judges' consensus areas.
   \caption{The Chapman--Kolmogorov test checks that the model's $k$-step prediction matches the data, for every pair of macrostates (sets of goal states the model treats as one state): panel
   (row $i$, column $j$) is the probability of moving from $i$ to $j$. Lines
   show the model's prediction $\T(\lag)^k$; points show $\T(k\lag)$
-  estimated directly from the data.}
+  estimated directly from the data. M9's points at lags 2 to 4 are not a model failure: no other microstate enters
+  its one microstate there, so that microstate drops out of the connected set $\T(k\lag)$ is estimated on, and
+  its row then matches M10's.}
   % DRAFT (figure pass, Dec 13): "with bootstrap error bars" removed; the run saved none.
+  % DRAFT v27 (Dec 21): round 11: M9's lag 2 to 4 points explained (ck_test.csv: its estimated row equals M10's).
   \label{fig:ck-full}
 \end{figure*}
 
