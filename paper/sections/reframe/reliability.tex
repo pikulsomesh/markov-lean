@@ -27,6 +27,7 @@ judges' disagreements, two people's step labels and repeated calls.
   % DRAFT v27 (Dec 21): trim 2j: cut ", an author" (Section 3 says it) and the Wilson aside; Wilson citation added here because trim 4e moves Section 2's citation to the appendix
   % DRAFT v27 (Dec 21): trim2 1d: cut "(a range over fits, not a confidence interval)"; trim2 1e: cut ", by one expert"; trim2 3c: cut "labelled in full"
   % DRAFT v27 (Dec 21): round 9: "the 1,826 stratified proofs" to "1,826 of the stratified proofs" (a subset of the 2,114; same length)
+  % DRAFT v27 (Dec 21): round 10: Wilson citation moved to Section 3's text, where the term is first used
   \caption{How many proofs change area depends on the labelling rule, and whether the changes come in runs depends on
   how the judge reads and answers. (A) Share of the 7{,}781 Mathlib proofs with two or more consensus-labelled steps that
   change area at least once, under four labelling rules on the same proofs. Latent-class model: line, 95\% interval
@@ -37,7 +38,7 @@ judges' disagreements, two people's step labels and repeated calls.
   a different quantity: the classifier-adjusted ratio on goal-tree edges of its \cWhole{} labels (2{,}000 stratified proofs).
   (C) Top: adjacent switch rate of the judges' consensus labels (dotted) and the rate corrected with an expert's labels,
   first pass (goal, tactic and statement shown; 75 pairs) and blind pass (goal alone; 100 pairs); exact 95\% intervals over the two strata. Bottom: share of the expert's blind labels that equal the consensus where the
-  judges stay in one area and at a judge switch, with Wilson score 95\% intervals \citep{wilson1927probable}. Lines in A and B: 95\% bootstrap intervals over proofs.}
+  judges stay in one area and at a judge switch, with Wilson score 95\% intervals. Lines in A and B: 95\% bootstrap intervals over proofs.}
   \label{fig:reliability}
 \end{figure*}
 
@@ -60,8 +61,9 @@ naming it, and errors independent across steps given the true areas. Under these
 Appendix~\ref{app:two-judge-model}).
 
 % DRAFT
+% DRAFT v27 (Dec 21): trim3 2b: cut ", which drops disagreement steps," (said in Section 2.2 and two paragraphs up)
 \paragraph{Order is less sensitive than prevalence.} Every rule that keeps all steps puts $\rho_{\mathrm{wp}}$ on all
-\resNumProofs{} proofs between 0.845 and 0.869, and the consensus, which drops disagreement steps, gives 0.90 (Appendix~\ref{app:two-judge-model}).
+\resNumProofs{} proofs between 0.845 and 0.869, and the consensus gives 0.90 (Appendix~\ref{app:two-judge-model}).
 
 % DRAFT v15: the single rater stated as a ceiling on validation (outside reader's ask); the cross-developer gold
 % sentence left to Appendix gold-by-source. Numbers unchanged.
@@ -70,14 +72,14 @@ Appendix~\ref{app:two-judge-model}).
 % DRAFT v27 (Dec 21): trim 2e: pre-fix accuracies (88.8%, 87.5% on 546) cut, already in Appendix main-full and gold-by-source; main-full pointer moved to the gold sentence
 % DRAFT v27 (Dec 21): trim 2f: "the expert marks 64 of 200 labels unsure" cut, already in Appendix expert-blind
 % DRAFT v27 (Dec 21): trim2 1b: cut "; both expert intervals include the judges' rate" (the intervals are printed beside 0.109)
+% DRAFT v27 (Dec 21): trim3 2a: the blind-pass stay and switch agreement (80% [71.1, 86.7], 37% [28.2, 46.8], Wilson) cut; drawn in Figure 2C and averaged in "about 60%" below
 \paragraph{Expert labels.} On 533 statements whose metadata names one MSC class, Haiku and Sonnet name it for 91.0\%
 and 89.7\%, against \resGoldMajority\% for always naming the most common area (Appendix~\ref{app:main-full}).
 Statements are not steps, so one author, acting as the expert, labelled steps with no judge label shown, in two
 passes (Figure~\ref{fig:reliability}C). Reweighting the judges' switches and stays by the share the expert confirms in each, the adjacent switch rate is 0.046, exact interval
 [0.011, 0.122], in the first pass (goal, tactic and statement shown) and 0.051 [0.011, 0.131] in the blind pass (goal
-alone), against the judges' 0.109. In the blind pass the expert agrees with
-the consensus on 80\% [71.1, 86.7] of steps where the judges stay and on 37\% [28.2, 46.8] at a judge switch (both Wilson), and
-gives the two ends of a judge switch different areas at 7 of 50 switches.
+alone), against the judges' 0.109. In the blind pass the expert gives the two ends of a judge switch different
+areas at 7 of 50 switches.
 % DRAFT v20 (Dec 20): second rater on the same 200 blind goals (results/reframe/second_raters/REPORT.md, rater R1,
 % data/expert/blind/second_raters/answers-R1.xlsx); the author chose to use the file as returned. Agreement between
 % two people, not accuracy; all 200 goals lead, the unsure split is secondary.
@@ -88,8 +90,9 @@ gives the two ends of a judge switch different areas at 7 of 50 switches.
 % DRAFT v27 (Dec 21): round 7: "the same 200 goals" had no antecedent after trim 2f; now "the 200 blind-pass goals"; "who is not" and "and" cut to keep length
 % DRAFT v27 (Dec 21): trim2 1c: cut ", an interval that excludes the judges' rate"
 % DRAFT v27 (Dec 21): round 9: interval kinds named where not bootstraps: 80% and 37% Wilson, 93.5% Wilson, 0.027 exact (expert_appendix.tex)
+% DRAFT v27 (Dec 21): round 10: the Wilson score interval named and cited at its first use in reading order (here, after trim3 2a cut "(both Wilson)"); citation moved from the Figure 2 caption, which prints later
 A second rater, not an author, labelled the 200 blind-pass goals from the same written rules, with no judge label shown.
-The two people give the same area on 93.5\% (Wilson [89.2, 96.2]) of them (Cohen's $\kappa = 0.93$), and each agrees with the judges on about 60\% (0.600, 0.585), or 75\% weighted to all adjacent moves. The second rater splits the
+The two people give the same area on 93.5\% of them (Wilson score interval [89.2, 96.2], \citealp{wilson1927probable}; Cohen's $\kappa = 0.93$), and each agrees with the judges on about 60\% (0.600, 0.585), or 75\% weighted to all adjacent moves. The second rater splits the
 ends of 4 of the 50 judge switches, a corrected switch rate of 0.027, exact [0.004, 0.099]. Two people agreeing with each
 other more than with the judges is agreement, not accuracy (Appendices~\ref{app:expert-blind}
 and~\ref{app:second-rater}).

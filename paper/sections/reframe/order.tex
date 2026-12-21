@@ -33,20 +33,21 @@
 % DRAFT
 % DRAFT v26 (Dec 20): pointer to Appendix C, which states 0.71, 0.90 and 0.94 (C.1 is the simulation check); round 2: the two conditions of 0.934 to 0.992 as Appendix F.15 states them (no order in F pairs, no error runs along the tree), "the first assumption" to "those assumptions"
 % DRAFT v27 (Dec 21): trim 3c: the range over all settings (0.745 to 1.011), "only under those assumptions" and the 0.034 repeat spread cut; already in Appendices main-full (B.3), shift-joint ("Reading") and claude-one-goal
-\paragraph{A shuffle overstates order.} The consensus labels switch at 0.71 of a shuffle's rate, but a goal-only
-classifier gives almost the same raw ratio; at matched goal similarity the ratio is \resCoherenceWP{}
-[\resCoherenceWPLo, \resCoherenceWPHi] (\resCoherenceCal{} classifier-adjusted). Labels with no order, under the error rates and
-one-step label shifts the data allow, give 0.934 to 0.992 if steps not joined by a tree edge carry no order and errors do not follow the tree, and a wider range under other settings
+% DRAFT v27 (Dec 21): trim3 3a: heading "A shuffle overstates order" to "Order beyond label errors"; the shuffle argument (told in Section 1) cut to a pointer; trim3 1a (author's call, approved): "reaching below 0.90" restores that other settings' no-order range includes the observed ratio (0.800 to 0.978 unrestricted, 0.745 to 1.011 over all settings; Appendices main-full and error_persistence)
+\paragraph{Order beyond label errors.} At matched goal similarity the consensus ratio is \resCoherenceWP{}
+[\resCoherenceWPLo, \resCoherenceWPHi] (\resCoherenceCal{} classifier-adjusted; 0.71 against a shuffle, Section~\ref{sec:intro}). Labels with no order, under the error rates and
+one-step label shifts the data allow, give 0.934 to 0.992 if steps not joined by a tree edge carry no order and errors do not follow the tree, and a wider range, reaching below 0.90, under other settings
 (Appendices~\ref{app:confound}, \ref{app:error_persistence} and~\ref{app:shift-joint}).
 
 % DRAFT
 % DRAFT v26 (Dec 20): Table 1 pointer moved to the values it prints; "close the gap" (used for the other direction below) replaced by "adds order"; round 3: lemma names add "little" (1.000 against 1.019); the adjacent/far rates named as whole proof against goal only on the 2,114 proofs (adjacent_far REPORT); StepFun lowers "its own" rate; two phrases cut; round 5: StepFun paired ratio pointer to F.1 (names-hidden-vs-batched), where it is printed; "Mathlib" cut to keep length
 % DRAFT v27 (Dec 21): trim 3d: Haiku's adjacent and distant matched switch rates moved to Appendix adjacent-far; the StepFun sentence kept, its subject named
 % DRAFT v27 (Dec 21): trim2 3a: StepFun's four matched switch rates (16.4% to 8.0%, distant 16.2% to 9.2%) moved to Appendix adjacent-far, whose table prints them; the sentence keeps the paired ratio
+% DRAFT v27 (Dec 21): trim3 1d: "about half" given its reference, "the whole-proof order" (Appendix main-full: nearby goals produce about half of the whole-proof runs)
 \paragraph{The reading context.} On all \resNumProofs{} proofs, Haiku's whole-proof labels have
 $\rho_{\mathrm{wp}} = 0.845$ [0.831, 0.859] and its goal-only labels 0.986 [0.966, 1.004] (Table~\ref{tab:depends}), a
 paired ratio of 0.857 [0.837, 0.879]. On the 2{,}114-proof sample, the statement
-adds little order (\cStmt, 0.989); on 2{,}000 of these proofs, two neighbouring goals add about half (\cNbr, 0.941 [0.913, 0.972]) and
+adds little order (\cStmt, 0.989); on 2{,}000 of these proofs, two neighbouring goals add about half the whole-proof order (\cNbr, 0.941 [0.913, 0.972]) and
 cited lemma names little (\cLem, 1.000). The StepFun judge moves the same way: its paired ratio of \cWhole{} over
 \cGoal{} is 0.853 [0.792, 0.919] on 982 proofs
 (Appendices~\ref{app:one-goal-wide}, \ref{app:names-hidden-vs-batched}, \ref{app:claude-one-goal} and~\ref{app:adjacent-far}).

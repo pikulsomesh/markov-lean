@@ -50,6 +50,7 @@ of its row and column sums.
 % DRAFT v24 (Dec 20): gap-check index corrected to the code (deeptime timescales start at lambda_2, so
 % ts[m-2]/ts[m-1] = t_m/t_{m+1}; the ninth against the tenth for m = 10, as in Appendix msm).
 % DRAFT v26 (Dec 20): 'with bootstrap intervals over proofs' dropped from the CK test (ck_test.csv saves none).
+% DRAFT v27 (Dec 21): round 10: the CK test written as the quantity the code computes (deeptime MembershipsObservable): diag(chi^T pi)^{-1} chi^T D_pi T^k chi reproduces data/repro/pilot_msm/ck_test.csv lag 1 to 3 predictions to 3e-12; T_c of Equation coarse has diagonal 0.98 to 1.00 and is not what the test uses
 \paragraph{Metastable sets.}
 With $\lambda_1 = 1 > |\lambda_2| \ge \dots$ the eigenvalues of $\hat\T(\lag)$,
 the implied timescales are $t_i(\lag) = -\lag / \ln|\lambda_i(\lag)|$ and the
@@ -65,8 +66,10 @@ coarse-grained matrix is
   \qquad D_\pi = \operatorname{diag}(\pi),
   \label{eq:coarse}
 \end{equation}
-and the Chapman--Kolmogorov test compares $\T_{\mathrm{c}}(\lag)^k$ with
-$\T_{\mathrm{c}}(k\lag)$ estimated directly, macrostate by macrostate.
+and the Chapman--Kolmogorov test compares, for each pair of macrostates, the chance of being in the second $k$
+lags after a step in the first, each microstate weighted by its membership,
+$\operatorname{diag}(\chi^{\top}\pi)^{-1}\chi^{\top} D_\pi \hat\T(\lag)^k \chi$, with the same quantity from
+$\hat\T(k\lag)$ estimated directly.
 
 \paragraph{Agreement with the judges.}
 For two partitions $U, V$ of the same steps, with entropies $H$ and mutual

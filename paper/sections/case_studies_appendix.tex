@@ -18,9 +18,10 @@ StepFun labels only and whose lemmas also enter the prover test of Appendix~\ref
 
 % DRAFT r23: the two AI-written cases share one repository revision (configs/cases/navier_stokes.yaml, euler.yaml);
 % what each project formalizes, who wrote it and any open-problem claim are the repositories' own statements.
+% DRAFT v27 (Dec 21): trim3 4b: "; we did not check them" cut, pointer to Appendix projects-like, which states the limit
 Navier--Stokes and Euler are two parts of one revision of one repository, so the AI-written group is in effect one
 project. What each project formalizes, how much of it an AI system wrote, and any claim it makes about an open
-problem are as its repository states them; we did not check them.
+problem are as its repository states them (Appendix~\ref{app:projects-like}).
 
 Proofs are chosen by a fixed rule on the case's main judge's labels, never by hand. A proof's length is its number of labelled steps and its switch rate is switches per move between consecutive labelled steps. The pool is the proofs of 4 to 60 labelled steps (and at most 100 steps in all) that every judge covering the case labelled, falling back to two judges, then one, when fewer than 30 qualify. From it we take, in order: the proof of 6 to 20 labelled steps whose switch rate is nearest the case's median (typical); the same among proofs with at least one switch, against the median of switching proofs (typical switching); the least-switching, then longest, proof of at least max(12, the pool's 90th percentile) labelled steps (long, coherent); the proof of 10 to 40 labelled steps with the highest switch rate (frequent switcher); and the proof of 8 to 40 labelled steps with the most immediate returns, a switch from area A to B followed at once by B back to A (back and forth). Each proof is used once and remaining ties go to the smallest SHA-1 hash of the proof's name.
 

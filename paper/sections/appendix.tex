@@ -135,10 +135,11 @@ hosted inference endpoints or, for the small local judge, Ollama.
 % numbers/haiku-search.tex resHSUsd). The random-proof one-step run has no cost in the text, so it has no row.
 % DRAFT v27 (Dec 21): round 7: row added for the random-proof one-step run (15.10, data/repro/claude_proof_view_wide/summary.json,
 % 29,237 requests); text and caption now claim only the seven runs listed (other paid runs, such as the production labelling, have no row).
+% DRAFT v27 (Dec 21): trim3 4a: "(not every paid run)" cut from the Table compute-cost caption (this sentence says "seven paid runs")
 Table~\ref{tab:compute-cost} gives the API cost of seven paid runs; the judges from other families ran on free hosted endpoints or locally.
 
 \begin{table}[h]
-  \caption{API cost of the paid runs listed (not every paid run), in US dollars, with the appendix of each run; the labelling runs used the batch interface.}
+  \caption{API cost of the paid runs listed, in US dollars, with the appendix of each run; the labelling runs used the batch interface.}
   \label{tab:compute-cost}
   \centering\small
   \begin{tabular}{@{}llr@{}}
@@ -254,6 +255,7 @@ does not parse. The code records the identifiers below and no finer version.
   gold statements whose metadata names one MSC class, the 171-problem judge sample or the 158-problem vote (Appendix~\ref{app:third-judge}).
   Nemotron at 120B (Super), 550B (Ultra) and 30B (Lightning) parameters.}
   \label{tab:judge-models}
+  % DRAFT v27 (Dec 21): round 10: Mistral row also "gold by area" (Appendix gold-by-area; results/gold_by_area/REPORT.md, Mistral 515)
   % DRAFT v23 (Dec 20): footnotesize, so the last column ("gold") is no longer cut at the page edge.
   \centering\footnotesize
   \setlength{\tabcolsep}{3pt}
@@ -267,7 +269,7 @@ does not parse. The code records the identifiers below and no finer version.
     Nemotron 3.5 Super & \texttt{nvidia/nemotron-3.5-super-vl-120b-a12b} & NVIDIA hosted & Mathlib subsets; gold \\
     GLM 5.3 Flash & \texttt{z-ai/glm-5.3-flash} & NVIDIA hosted & Mathlib subsets; gold \\
     MiniMax M3.1 Flash & \texttt{minimaxai/minimax-m3.1-flash} & NVIDIA hosted & gold \\
-    Mistral Large 4 & \texttt{mistralai/mistral-large-4-1t-a52b} & NVIDIA hosted & gold vote \\
+    Mistral Large 4 & \texttt{mistralai/mistral-large-4-1t-a52b} & NVIDIA hosted & gold vote; gold by area \\
     Nemotron 3 Ultra & \texttt{nvidia/nemotron-3-ultra-550b-a55b} & NVIDIA hosted & gold by area \\
     Nemotron 3.5 Lightning & \texttt{nvidia/nemotron-3.5-lightning-30b-a3b} & NVIDIA hosted & gold by area \\
     Kimi K3.1 Pro & \texttt{moonshotai/kimi-k3.1-pro} & NVIDIA hosted & gold by area \\
