@@ -258,7 +258,8 @@ labellers pooled; Table~\ref{tab:shift-joint}), and the range over all error set
 % of the 2,000 plus the expert sample (Table data-flow); why noise matching differs between StepFun and the consensus
 % (App. noise_lag); Sonnet's shuffle difference beside Haiku's (Table shuffled-variants); 0.847 and 0.993 defined
 % (App. routine-tactics, sample B; Table claude-one-goal); contexts D and E (annotation_matrix/pairs.csv).
-\paragraph{Labeller context.} The largest remaining factor is what the labeller reads
+% DRAFT v26 (Dec 20): round 5: "The largest remaining factor" (no comparison made) to "A large remaining factor"; answer format named (the paragraph ends on it)
+\paragraph{Labeller context.} A large remaining factor is what the labeller reads and how it answers
 % DRAFT v23 (Dec 20): 'the same 2,114 proofs' given its sample; the two ratios named by context; the
 % one-step-per-request results added (results/reframe/haiku_proof_view/REPORT.md: 0.907 [0.869, 0.951] between 0.857
 % and 1.022 on 1,826 proofs; results/rebuild/proof_view_wide/RHO.md: 0.915 [0.884, 0.951] between 0.828 and 0.960,
@@ -468,10 +469,11 @@ sequence but asks for one label (run here for Haiku and, in part, for the StepFu
 Appendices~\ref{app:proof-view-step} to~\ref{app:proof-view-wide}), and a similarity-matched comparison like
 $\rho_{\mathrm{wp}}$, which Isabelle's and Coq's printed goals would also allow.
 
+% DRAFT v26 (Dec 20): round 5: item 1 says reading context and answer format together moved the ratio (one step per request closes 31% to 65% of the gap, F.7 and F.8)
 \paragraph{A protocol for labelling proof steps with LLMs.} Five practices follow from these results on Lean; each
 needs testing before it is applied to other sequences.
 \begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
-  \item Report the reading context, the judge and the prompt with every label set: the context alone moved Haiku's
+  \item Report the reading context, the judge and the prompt with every label set: the reading context and answer format together moved Haiku's
   $\rho_{\mathrm{wp}}$ from 0.855 to 1.019 on the same proofs.
   \item For claims about order between steps, label each step from its own input alone, compare adjacent and far switch rates, and treat runs in labels
   made from the whole sequence as a property of the labeller until shown otherwise.

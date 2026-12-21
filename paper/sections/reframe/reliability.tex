@@ -15,7 +15,7 @@
 No step has a known true area, so we compare labelling rules on the same proofs and check them with a model of the
 judges' disagreements, two people's step labels and repeated calls, none of which supplies ground truth.
 
-% DRAFT v26 (Dec 20): B bottom on 2,000 of the stratified proofs (figure label regenerated to match); Wilson citation now in Section 2, dropped here to keep length; round 3: dotted line named as the judges' consensus rate (panel label "judges"); "percentile" cut (Section 2 says it)
+% DRAFT v26 (Dec 20): B bottom on 2,000 of the stratified proofs (figure label regenerated to match); Wilson citation now in Section 2, dropped here to keep length; round 3: dotted line named as the judges' consensus rate (panel label "judges"); "percentile" cut (Section 2 says it); round 5: title names answer format (Section 4); "from inverting an exact test" cut (Section 2 names the method)
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_reliability_context.pdf}
@@ -23,7 +23,7 @@ judges' disagreements, two people's step labels and repeated calls, none of whic
   % fig_reliability_context.json.
   % DRAFT rebuild v2: panel B splits the three rho_wp values from the tree-edge ratio; interval kinds named.
   \caption{How many proofs change area depends on the labelling rule, and whether the changes come in runs depends on
-  what the judge reads. (A) Share of the 7{,}781 Mathlib proofs with two or more consensus-labelled steps that
+  how the judge reads and answers. (A) Share of the 7{,}781 Mathlib proofs with two or more consensus-labelled steps that
   change area at least once, under four labelling rules on the same proofs. Latent-class model: line, 95\% interval
   with the fitted model held fixed; light bar, range over refits from near-equal optima (a range over fits, not a
   confidence interval). Adding the three judges of other families as raters changes the model's
@@ -34,7 +34,7 @@ judges' disagreements, two people's step labels and repeated calls, none of whic
   a different quantity: the classifier-adjusted ratio on goal-tree edges of its \cWhole{} labels (2{,}000 stratified proofs).
   (C) Top: adjacent switch rate of the judges' consensus labels (dotted) and the rate corrected with an expert's labels,
   first pass (goal, tactic and statement shown; 75 pairs) and blind pass (goal alone; 100 pairs), by one expert, an
-  author; exact 95\% intervals from inverting an exact test over the two strata. Bottom: share of the expert's blind labels that equal the consensus where the
+  author; exact 95\% intervals over the two strata. Bottom: share of the expert's blind labels that equal the consensus where the
   judges stay in one area and at a judge switch, with Wilson score 95\% intervals, which
   stay inside 0 to 1 for small counts. Lines in A and B: 95\% bootstrap intervals over proofs.}
   \label{fig:reliability}
@@ -48,11 +48,12 @@ where switches are (Appendices~\ref{app:spec-resampling} and~\ref{app:two-judge-
 
 % DRAFT v15: tightened (the 1,603 added switches moved to the appendix); numbers unchanged.
 % DRAFT
+% DRAFT v26 (Dec 20): round 5: the 36.1% pools the other-family judges (Appendix two-judge-model), not one third judge; "does not supply" to "is not" to keep length
 \paragraph{A model of both judges.} To keep every step we fit the latent-class model of \citet{dawid1979maximum}, in
 the restricted form of \citet{hovy2013mace}: one unobserved true area per step, a judge- and area-specific chance of
 naming it, and errors independent across steps given the true areas. Under these assumptions Haiku is right on
 84.0\% of steps, Sonnet on 87.8\%, and 56.5\% of the 7{,}781 proofs switch (54.9\% to 61.3\% over refits, as two
-judges identify the model only weakly; Appendix~\ref{app:two-judge-model}). It does not supply ground truth: at disagreement steps a third judge gives the
+judges identify the model only weakly; Appendix~\ref{app:two-judge-model}). It is not ground truth: at disagreement steps other-family judges give the
 model's pick in 36.1\% [28.0, 44.0] of 1{,}248 judgements (90 proofs, resampled by proof).
 
 % DRAFT
@@ -62,7 +63,7 @@ model's pick in 36.1\% [28.0, 44.0] of 1{,}248 judgements (90 proofs, resampled 
 % DRAFT v15: the single rater stated as a ceiling on validation (outside reader's ask); the cross-developer gold
 % sentence left to Appendix gold-by-source. Numbers unchanged.
 % DRAFT
-% DRAFT v26 (Dec 20): pre-correction accuracies are on 546 statements; "both of the expert's intervals" shortened to keep length; round 2: "it marks" (the expert, a person) to "the expert marks"
+% DRAFT v26 (Dec 20): pre-correction accuracies are on 546 statements; "both of the expert's intervals" shortened to keep length; round 2: "it marks" (the expert, a person) to "the expert marks"; round 5: the 41.8% majority baseline is printed in B.3 (main-full), which points on to G.2; pointer changed from gold-by-source to main-full
 \paragraph{Expert labels.} On 533 statements whose metadata names one MSC class, Haiku and Sonnet name it for 91.0\%
 and 89.7\% (88.8\% and 87.5\% on 546 before 13 mislabelled ring-theory exercises were fixed), against \resGoldMajority\% for always naming the most common area.
 Statements are not steps, so one author, acting as the expert, labelled steps with no judge label shown, in two
@@ -81,7 +82,7 @@ The two people give the same area on 93.5\% [89.2, 96.2] of them (Cohen's $\kapp
 either marked unsure, and each agrees with the judges on about 60\% (0.600 and 0.585), or 75\% weighted to all adjacent moves. The second rater splits the
 ends of 4 of the 50 judge switches, a corrected switch rate of 0.027 [0.004, 0.099], an interval that excludes the judges' rate. Two people agreeing with each
 other more than with the judges is agreement, not accuracy; whether a single switch is right remains the least certain
-part of the measurement (Appendices~\ref{app:gold-by-source}, \ref{app:expert}, \ref{app:expert-blind}
+part of the measurement (Appendices~\ref{app:main-full}, \ref{app:expert}, \ref{app:expert-blind}
 and~\ref{app:second-rater}).
 
 % DRAFT

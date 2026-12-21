@@ -18,27 +18,28 @@
 \label{sec:projects}
 \label{sec:cases}
 
-% DRAFT v26 (Dec 20): caption: "five corpora" (two are parts of one repository); round 3: "with Mathlib's order" to "are as ordered within proofs"
+% DRAFT v26 (Dec 20): caption: "five corpora" (two are parts of one repository); round 3: "with Mathlib's order" to "are as ordered within proofs"; round 5: grey pooled row named (not in the legend; C has no value for it); four phrases shortened to keep length
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_repositories.pdf}
   % DRAFT rebuild v1
   % DRAFT rebuild v2: pooled prevalences drawn in A; plain reference tags; the PFR point explained.
   \caption{Research repositories change area in more proofs than Mathlib, are as ordered within proofs, and
-  Mathlib's switch matrix predicts the human-written repositories' switches better than one estimated on the other repositories. Consensus whole-proof labels, proofs of 8
+  Mathlib's switch matrix predicts human-written repositories' switches better than one from the other repositories. Consensus whole-proof labels, proofs of 8
   or more tactics; Navier--Stokes and Euler are the two AI-written parts of one repository, so any human versus AI
-  contrast rests on that single source. (A) Share of proofs that change area at least once, with the number of proofs. (B) $\rho_{\mathrm{wp}}$ of each repository divided by Mathlib's in extractor order (1, dashed: as
+  contrast rests on one source. (A) Share of proofs that change area at least once, with the number of proofs. (B) $\rho_{\mathrm{wp}}$ of each repository divided by Mathlib's in extractor order (1, dashed: as
   ordered as Mathlib). (C) Log loss, in bits per switch,
   of Mathlib's switch matrix minus that of a matrix estimated on the other five corpora (below 0: Mathlib
-  predicts better), on all switches (filled) and without steps in areas that no Mathlib consensus label uses (open). For PFR, 27\% of whose moves touch such an area, dropping those steps widens Mathlib's advantage most.
-  Lines: 95\% bootstrap intervals.}
+  predicts better), on all switches (filled) and without steps in areas that no Mathlib consensus label uses (open). For PFR, 27\% of whose moves touch such areas, dropping them widens Mathlib's advantage most.
+  Grey: all six pooled (not in C). Lines: 95\% intervals.}
   \label{fig:repositories}
 \end{figure*}
 
 % DRAFT
+% DRAFT v26 (Dec 20): round 5: sphere packing is traced at the human-led revision 03cb63c with open proofs (configs/cases/sphere_packing.yaml; Appendices E, Q.1, R.4), not the AI-finished one
 \paragraph{Which repositories.} We trace research formalizations, each at one revision, and label them with the
 Claude judges reading whole proofs. Four are mostly written by people: the prime number theorem and beyond (PNT+),
-Carleson's theorem, sphere packing in dimension 8 (its last stages finished by an autoformalization system) and the
+Carleson's theorem, sphere packing in dimension 8 (a human-led revision with some proofs open) and the
 polynomial Freiman--Ruzsa conjecture (PFR), well known projects rather than a random sample. Two more are the Navier--Stokes and Euler parts of one repository on finite-time
 blowup that, by its own description, an AI system mostly wrote, and a repository on the Riemann hypothesis has StepFun
 labels only. For these three we checked only that no traced tactic contains \texttt{sorry}, Lean's placeholder for a

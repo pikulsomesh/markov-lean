@@ -31,7 +31,7 @@
 % DRAFT v26 (Dec 20): rows added for the sets the main text names but the table did not list (8,191: Haiku vs Sonnet,
 % results/rebuild/arrival_baseline/REPORT.md; 7,312: constant labels, results/robustness/judge_free_agree/REPORT.md;
 % 2,065 and 1,787: results/rebuild/context_structure/REPORT.md; 300: shuffled-order control, Table data-flow); the
-% 445; 982 row named as Sonnet's one-goal sample and StepFun's sample B.
+% 445; 982 row named as Sonnet's one-goal sample and StepFun's sample B; round 5: sample B points to Appendix A.2, where it is defined.
 \begin{table}[t]
   \caption{The Mathlib proof sets of the main text, all within the \resNumProofs{} labelled proofs.}
   \label{tab:proofsets}
@@ -60,7 +60,7 @@
     2{,}065; 1{,}787 & of the 2{,}114; 2+ steps in both labellings (\cGoal; one step per request); potentials, Table~\ref{tab:depends} \\
     2{,}000 & drawn at random from the other 6{,}309; one step per request \\
     300 & first 300 of the area-stratified order, steps shown shuffled; copying control, Sec.~\ref{sec:switches} \\
-    445; 982 & Sonnet's one-goal sample; the StepFun judge's sample B, labelled \cWhole{} and \cGoal{} \\
+    445; 982 & Sonnet's one-goal sample; the StepFun judge's sample B (Appendix~\ref{app:data-flow}), labelled \cWhole{} and \cGoal{} \\
     92--128 & Nemotron's, StepFun's and GLM's Mathlib samples and their overlaps with other label sets \\
     \bottomrule
   \end{tabular}
@@ -207,13 +207,13 @@ endpoint (\texttt{integrate.api.nvidia.com/v1}), with one model pinned per label
 through Ollama on a local computer. Both of these request temperature 0, and 0.3 on a retry after an answer that
 does not parse. The code records the identifiers below and no finer version.
 
-% DRAFT v26 (Dec 20): Haiku's uses no longer counted as six (the \cWhole variants of app:claude-one-goal, app:spec-resampling and app:haiku-no-proof-label added); round 3: the one-step-per-request appendices (app:haiku-proof-view to app:haiku-no-proof-label) included in the pointer.
+% DRAFT v26 (Dec 20): Haiku's uses no longer counted as six (the \cWhole variants of app:claude-one-goal, app:spec-resampling and app:haiku-no-proof-label added); round 3: the one-step-per-request appendices (app:haiku-proof-view to app:haiku-no-proof-label) included in the pointer; round 5: "strict" (defined later, and used for cited-lemma labels in A.2) replaced by the main text's definition.
 \begin{table}[h]
   \caption{Judges, their model identifiers as sent by the code, the API that served them, and where they enter the
   paper. Anthropic batches: the Anthropic Message Batches API; NVIDIA hosted: NVIDIA's hosted API. Haiku's readings: five contexts, one step per request, and variants of the \cWhole{} request
   (Appendices~\ref{app:claude-one-goal}, \ref{app:spec-resampling} and~\ref{app:haiku-proof-view}
   to~\ref{app:haiku-no-proof-label}). Gold: the 533
-  strict gold statements, the 171-problem judge sample or the 158-problem vote (Appendix~\ref{app:third-judge}).
+  gold statements whose metadata names one MSC class, the 171-problem judge sample or the 158-problem vote (Appendix~\ref{app:third-judge}).
   Nemotron at 120B (Super), 550B (Ultra) and 30B (Lightning) parameters.}
   \label{tab:judge-models}
   % DRAFT v23 (Dec 20): footnotesize, so the last column ("gold") is no longer cut at the page edge.

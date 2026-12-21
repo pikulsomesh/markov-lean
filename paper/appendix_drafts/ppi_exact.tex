@@ -22,9 +22,10 @@ stratified mean $\hat r = w_1 x_1/n_1 + w_0 x_0/n_0$ with known weights $w_h=N_h
 $w_0=0.891$), and each $x_h$ is exactly binomial. The sample has $x_1=6$ of $n_1=23$ (one drawn pair lost a
 skipped step) and $x_0=1$ of $n_0=52$, so $\hat r=0.046$.
 
-\paragraph{Intervals.} We compute five 95\% intervals. The exact interval inverts an exact test: a rate $r$ is
-kept when neither one-sided tail probability of $\hat r$ falls below 2.5\% for any split of $r$ into stratum
-shares $(p_1,p_0)$ with $w_1p_1+w_0p_0=r$, so its coverage is at least 95\% whatever the shares. The
+% DRAFT v26 (Dec 20): r5: exact interval described without test wording (same construction, src/markov_lean/ppi_exact.py).
+\paragraph{Intervals.} We compute five 95\% intervals. The exact interval keeps every rate $r$ at which $\hat r$
+lies in neither 2.5\% tail of its exact sampling distribution, each tail taken at its largest over the splits of $r$
+into stratum shares $(p_1,p_0)$ with $w_1p_1+w_0p_0=r$, so its coverage is at least 95\% whatever the shares. The
 Clopper-Pearson interval takes an exact binomial interval at 97.5\% in each stratum and adds the weighted ends
 (a Bonferroni combination, also guaranteed); the Wilson interval does the same with Wilson score intervals; the
 Jeffreys interval is the equal-tailed interval of $w_1p_1+w_0p_0$ under Beta$(x_h+\tfrac12, n_h-x_h+\tfrac12)$
@@ -32,13 +33,14 @@ posteriors; and the stratified bootstrap resamples the drawn pairs within each s
 $N_h$ are fixed, because the judges' labels of all moves are known, so the intervals concern this finite set of
 moves; resampling proofs as well, as the percentile bootstrap above does, changes almost nothing.
 
+% DRAFT v26 (Dec 20): r5: caption and row name of the exact interval without test wording.
 \begin{table}[t]
   \centering
   \small
   \caption{With exact per-stratum intervals, the expert-corrected adjacent switch rate of the first expert pass (share of moves whose two
   steps the expert places in different areas) is 0.046 with a 95\% interval that reaches past the judges' 0.109.
-  Exact = inversion of an exact test that maximises over the split between the two strata (judge switches and
-  judge stays); Clopper-Pearson and Wilson = per-stratum exact and Wilson score intervals at 97.5\%, combined with weights; Jeffreys =
+  Exact = the rates at which the estimate lies in neither 2.5\% tail of its exact distribution, each tail maximised
+  over the split between the two strata (judge switches and judge stays); Clopper-Pearson and Wilson = per-stratum exact and Wilson score intervals at 97.5\%, combined with weights; Jeffreys =
   Bayesian posterior interval; bootstrap = stratified resampling of the drawn pairs. Coverage is the share of
   2{,}000 simulated samples at the observed stratum shares whose interval contains the true rate.}
   \label{tab:ppi-exact}
@@ -46,7 +48,7 @@ moves; resampling proofs as well, as the percentile bootstrap above does, change
     \toprule
     Method & All usable pairs & Without unsure steps & Coverage \\
     \midrule
-    Exact (test inversion) & [0.011, 0.122] & [0.000, 0.065] & 0.996 \\
+    Exact (stratified) & [0.011, 0.122] & [0.000, 0.065] & 0.996 \\
     Clopper-Pearson, combined & [0.010, 0.160] & [0.000, 0.114] & 1.000 \\
     Wilson, combined & [0.015, 0.161] & [0.001, 0.119] & 0.999 \\
     Jeffreys & [0.023, 0.109] & [0.002, 0.057] & 0.970 \\

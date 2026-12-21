@@ -25,14 +25,16 @@ the order alone moves Mathlib's $\rho_{\mathrm{wp}}$ from 0.897 to 0.817, a larg
 Mathlib and the repositories. We therefore recompute Mathlib's value in the repositories' step order.
 
 % DRAFT v26 (Dec 20): the main text's name "extractor order" given for the author-order, extractor-rule view; the
-% merge-after-consensus check split into rho_wp (0.015) and ratios to Mathlib (0.028, under 0.03) (rho.csv).
+% merge-after-consensus check split into rho_wp (0.015) and ratios to Mathlib (0.028, under 0.03) (rho.csv); r5: 54.2% tied to
+% the 7,578 proofs (results/reframe/repo_order_compare/REPORT.md:3), C.8's 53.4% named (goal_tree REPORT.md:88).
 \paragraph{Method.} Every table goes through the rules of Appendix~\ref{app:projects-like}: tactic steps only; the
 \emph{consensus}, the two-digit code of the Mathematics Subject Classification (MSC 2020) that both Claude judges (Haiku 5.5 and Sonnet 5.5) give a step; a
 \emph{nested parent}, a step whose tactic text contains the next step's tactic inside a block it opens, is dropped,
 since the extractor records such a block twice; and proofs with 8 or more remaining tactics and two or more
 consensus-labelled steps. The \emph{author order} of a Mathlib proof is the one of Appendix~\ref{app:goal_tree}: the
 goal tree is rebuilt from the printed goal states and written depth first, with the body of each \texttt{have}
-right after the \texttt{have} and other children in trace order; it equals the trace in 54.2\% of proofs. We report
+right after the \texttt{have} and other children in trace order; it equals the trace in 54.2\% of the 7{,}578 proofs
+used here (53.4\% on the proof set of Appendix~\ref{app:goal_tree}). We report
 Mathlib in four views, all on the same 7{,}578 proofs. \emph{Trace order} is the paper's value. \emph{Author order,
 all steps} keeps the trace view's steps and labels and only reorders them. \emph{Author order, extractor rule}
 (the main text's \emph{extractor order}) reorders all traced steps first and then drops nested parents in the new order, as the repositories' pipeline does

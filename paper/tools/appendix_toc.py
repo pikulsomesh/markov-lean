@@ -79,7 +79,7 @@ SUPPORTS = {
     "app:two-judge-model": r"latent-class model, Sec.~\ref{sec:reliability} and Figure~\ref{fig:reliability}A",
     "app:third-judge": r"judge choice and the StepFun judge, Secs.~\ref{sec:method} and~\ref{sec:reliability}",
     "app:judge-switch-replication": r"single switches replicate poorly, Sec.~\ref{sec:reliability}",
-    "app:judge-families": r"judges from other developers, Sec.~\ref{sec:reliability}",
+    "app:judge-families": r"judges from other families, Sec.~\ref{sec:reliability}",  # round 5: "families", as the main text
     "app:gold-by-area": r"accuracy by area, Sec.~\ref{sec:reliability}",
     # DRAFT r20: two subsections the main text now cites.
     "app:gold-by-source": r"accuracy without name cues, Sec.~\ref{sec:reliability}",
