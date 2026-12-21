@@ -138,6 +138,7 @@ drive a general coding agent with Lean tools now help formalize research
 results \citep{varambally2026hilbert,liu2026numinaleanagent}. \citet{li2024survey}
 survey the field.
 % DRAFT (related-work refresh): 2025--2026 benchmarks.
+% DRAFT v27 (Dec 21): round 7: "All of these systems" (the provers' closer, now after the benchmarks) tied to the provers.
 Benchmarks now report solve rates by domain, which differ sharply across 13
 domains in MathAdv \citep{yuan2026mathadv}, while research-level algebra in
 FATE is almost unsolved \citep{jiang2026fate}. Others probe single areas, such as combinatorics
@@ -147,9 +148,8 @@ FATE is almost unsolved \citep{jiang2026fate}. Others probe single areas, such a
 when Mathlib's definitions are rebuilt from scratch \citep{taylor2026taobench},
 and an audit of five Lean benchmarks finds defects
 that move reported solve rates \citep{ammanamanchi2026faults}. These works
-report solve rates; none labels the area of a step.
-All of these systems read the
-goal as text and have no notion of area. We measure how the goals of one proof
+report solve rates; none labels the area of a step, and the provers above all
+read the goal as text with no notion of area. We measure how the goals of one proof
 move through areas, and test whether that signal helps search.
 
 % DRAFT v27 (Dec 21): trim 8l: premise strand, two paragraphs merged; LeanSearch v2 cited once.
@@ -179,8 +179,9 @@ our area prior. Adding a knowledge graph of Mathlib to a prover's prompt
 changes average solve rates by at most three points \citep{nabi2026structured},
 the closest test of structured context to our area prior that we found.
 % DRAFT: area-filter result cut here; it is in Section 4.4.
-These retrievers do not condition on a goal's area. Our step labels add an area to
-each goal of this kind of data.
+% DRAFT v27 (Dec 21): round 7: "These retrievers" and "this kind of data" given antecedents (trim 8l put other works between).
+The retrievers above do not condition on a goal's area, and our step labels add an area to
+each goal of proof-step data such as HolStep's and CoqGym's.
 
 % DRAFT v27 (Dec 21): trim 8l: mapping strand, three paragraphs merged; the closing sentence moved to the end.
 \paragraph{Mining and mapping mathematics.}
@@ -267,18 +268,20 @@ area. LeanTrail uses an LLM judge to check whether Lean declarations match a
 paper's statements \citep{venturim2026leantrail}. None of these works asks
 how a proof moves between areas.
 
+% DRAFT v27 (Dec 21): round 7: the closing paragraph's second MSM definition cut; its "label-free, goal states" point moved here.
 \paragraph{Markov state models.}
 Markov state models (MSMs) summarize long molecular simulations as jumps between discrete states and
 are validated by implied-timescale convergence and the Chapman--Kolmogorov
 test \citep{prinz2011markov,husic2018markov}. PCCA+ groups states into
 metastable sets with soft memberships \citep{deuflhard2005pcca,roblitz2013fuzzy}.
-We use the deeptime implementation \citep{hoffmann2022deeptime} (Appendix~\ref{app:msm}).
+We use the deeptime implementation \citep{hoffmann2022deeptime} for a label-free model of jumps between
+clusters of goal states (Appendix~\ref{app:msm}).
 
 % DRAFT
+% DRAFT v27 (Dec 21): round 7: last sentence (MSMs defined a second time) cut; the point is in the paragraph above.
 \paragraph{Where this paper sits.} The strands above meet in one question that none of them asks: how the order of
 step labels depends on what an LLM labeller reads. Work on LLM judges studies agreement on whole items, work on runs
 and segmentation assumes the labels are given, and work on provers and premise selection uses goals without areas. We
 hold the proofs and the judge fixed, vary the reading context (Section~\ref{sec:method}), and measure order against
 references that keep goal similarity (Section~\ref{sec:coherence-def}) and against labels with errors but no order
-(Appendix~\ref{app:error_persistence}). Markov state models (MSMs), which model jumps between clusters of goal states
-without labels, are the subject of Appendix~\ref{app:msm}.
+(Appendix~\ref{app:error_persistence}).

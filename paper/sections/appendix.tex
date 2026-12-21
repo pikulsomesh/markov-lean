@@ -53,7 +53,8 @@
     8{,}191 & nested blocks once, then 8+ tactics, Haiku's and Sonnet's \cWhole{} labels; Sonnet comparisons, Table~\ref{tab:depends} \\
     7{,}578 & as 8{,}184, 2+ consensus steps; moves and switch rates, Sec.~\ref{sec:transitions}, \ref{sec:projects} \\
     7{,}779 & as 7{,}578, no second length filter; potentials, endpoints, mixing, groups (Figure~\ref{fig:transitions}); transfer \\
-    7{,}312 & of the 7{,}781, 2+ steps with consensus labels and labels from the labeller with no language model; Table~\ref{tab:depends} \\
+% DRAFT v27 (Dec 21): round 7: the 7,312 row names the constant labeller (three labellers in Appendix goal-constants use no language model).
+    7{,}312 & of the 7{,}781, 2+ steps with consensus labels and labels from the constant labeller, which uses no language model; Table~\ref{tab:depends} \\
     2{,}114 & first 2{,}000 of the area-stratified order and 114 with expert-sample steps; three reading contexts \\
     2{,}000 & of the 2{,}114; two more contexts, tree edges \\
     1{,}826 & of the 2{,}114; one step per request \\
@@ -129,10 +130,12 @@ hosted inference endpoints.
 % DRAFT v27 (Dec 21): trim 8c: the API costs of the paid runs, gathered here from Appendices claude-one-goal,
 % proof-view-step and search (values unchanged: claude_one_goal.tex, haiku_proof_view.tex, the no-proof-label run and
 % numbers/haiku-search.tex resHSUsd). The random-proof one-step run has no cost in the text, so it has no row.
-Table~\ref{tab:compute-cost} gives the API cost of each paid run; the other judges ran on free hosted endpoints.
+% DRAFT v27 (Dec 21): round 7: row added for the random-proof one-step run (15.10, data/repro/claude_proof_view_wide/summary.json,
+% 29,237 requests); text and caption now claim only the seven runs listed (other paid runs, such as the production labelling, have no row).
+Table~\ref{tab:compute-cost} gives the API cost of seven paid runs; the judges from other families ran on free hosted endpoints.
 
 \begin{table}[h]
-  \caption{API cost of the paid runs, in US dollars, as each appendix reports it; the labelling runs used the batch interface.}
+  \caption{API cost of the paid runs listed (not every paid run), in US dollars, with the appendix of each run; the labelling runs used the batch interface.}
   \label{tab:compute-cost}
   \centering\small
   \begin{tabular}{@{}llr@{}}
@@ -143,6 +146,7 @@ Table~\ref{tab:compute-cost} gives the API cost of each paid run; the other judg
     Sonnet, one goal per request & \ref{app:claude-one-goal} & 33.77 \\
     Haiku, \cNbr{} and \cLem{} & \ref{app:claude-one-goal} & 10.29 \\
     Haiku, one step per request, 1{,}826 area-stratified proofs & \ref{app:haiku-proof-view} & 15.83 \\
+    Haiku, one step per request, 2{,}000 random proofs & \ref{app:proof-view-wide} & 15.10 \\
     Haiku, \cWhole{} without the proof-level label & \ref{app:haiku-no-proof-label} & 1.89 \\
     Haiku proposing tactics in proof search & \ref{sec:search} & \resHSUsd \\
     \bottomrule

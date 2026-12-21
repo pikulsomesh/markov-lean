@@ -26,6 +26,7 @@
 
 % DRAFT v27 (Dec 21): trim 8a: one design paragraph for all runs (was one per subsection); 8b: the partial StepFun run
 % said once, here; 8c: "To keep the cost within budget" cut, costs moved to Table compute-cost (Appendix repro).
+% DRAFT v27 (Dec 21): round 7: the 698 named as the proofs all three StepFun labellings cover (the pairs use 711 and 710).
 \paragraph{Design.} Whole-proof labels differ from one-goal labels in two ways at once: the judge sees the other
 goals, and it writes every step's label in one answer. Each request here shows the whole proof, with the theorem's
 name hidden and every goal and tactic as in the whole-proof request, marks one target step, asks for that step's area
@@ -35,7 +36,7 @@ the judge making its labels agree within one answer, they should move to the one
 request (Table~\ref{tab:proof-view-step}). The StepFun model (Step 5 Preview), on the free NVIDIA endpoint, labelled
 the 1{,}000 statement-hidden proofs of Appendix~\ref{app:names-hidden-vs-batched}, each step asked twice, once at
 temperature 0 and once sampled, which gives the agreement expected from sampling alone; the run stopped after
-23{,}666 of about 32{,}450 requests, and results use the 698 proofs answered. Claude Haiku~5.5, with the theorem's
+23{,}666 of about 32{,}450 requests, and the three-way results use the 698 proofs that all three labellings cover. Claude Haiku~5.5, with the theorem's
 statement shown and the production system prompt minus the line on bookkeeping goals and with the whole-proof line
 replaced by the one-target instruction, labelled the 2{,}000 area-stratified proofs of its one-goal runs, without the
 expert steps (Appendix~\ref{app:claude-one-goal}), and 2{,}000 Mathlib proofs drawn uniformly (seed 0) from the
@@ -101,15 +102,16 @@ sampling alone.
 
 % DRAFT v27 (Dec 21): trim 8a/8c/8p: Haiku on the stratified sample ("What it separates", "Switch levels" and "What it
 % does not separate" kept as three paragraphs without headings; the budget clause and the last sentence cut).
+% DRAFT v27 (Dec 21): round 7: "The rows" to "The other rows" and the double-dagger rows named (the panel has seven rows).
 \subsubsection{Claude Haiku on the area-stratified proofs}
 \label{app:haiku-proof-view}
 The run was cut to 28{,}025 requests after its trial batch by dropping 174 proofs at random from the requests not yet
 sent (seed 20261216). The 95 dropped proofs that the trial batch had already touched keep 1 to 6 labelled steps each
 and are left out, so the comparison uses the 1{,}826 proofs labelled in full; 0 of the 28{,}025 answers wrote back
-another step, and the code stores the written-back step beside each label. The rows of the panel are Haiku's labels
+another step, and the code stores the written-back step beside each label. The other rows of the panel are Haiku's labels
 of the same 27{,}869 steps under four other requests: \cWhole{} with the production prompt, \cWhole{} without the
 bookkeeping line (the request whose prompt differs from this one only in asking for every step), \cStmt{} and
-\cGoal.
+\cGoal; the rows marked $^\ddagger$ are the control of Appendix~\ref{app:haiku-no-proof-label}.
 
 The labels fully match neither of the two readings that the design separates. Their $\rho_{\mathrm{wp}}$, 0.907
 [0.869, 0.951], lies between the whole-proof and the one-goal values: the paired ratio to the production whole-proof
@@ -156,6 +158,8 @@ sentence-encoder cells, one that does not (Appendix~\ref{app:embedding-cells}).
 
 % DRAFT v27 (Dec 21): trim 8a: the control run without the proof-level label (was Appendix haiku-no-proof-label, a
 % subsection of sections/appendix.tex); its table rows are the ddagger rows of Table proof-view-step.
+% DRAFT v27 (Dec 21): round 7: "all six labellings" named (the old six-row table is gone); 0.864 [0.835, 0.893] tied to the
+% 27,868 steps (the table's 0.834 is on 27,869; haiku_no_proof_label and haiku_proof_view REPORTs).
 \subsubsection{Claude Haiku without the proof-level label}
 \label{app:haiku-no-proof-label}
 Every \cWhole{} request of the main runs also asks for one area for the whole proof, after the step labels
@@ -165,10 +169,10 @@ every step in one request, could produce the order of the \cWhole{} labels. This
 production system prompt minus two lines, the line on bookkeeping goals and the line that asks for the proof's area,
 and an output schema without the proof-level field. It therefore differs from the \cWhole{} request without the
 bookkeeping line only in not asking for the proof's area. It is compared on the 1{,}826 proofs that the
-one-step-per-request run labelled in full, on the 27{,}868 steps that all six labellings share.
+one-step-per-request run labelled in full, on the 27{,}868 steps that both of its calls share with the one-step-per-request, production, no-bookkeeping and \cGoal{} labels.
 
 Without the proof-level label, $\rho_{\mathrm{wp}}$ is 0.854 [0.825, 0.884], against 0.857 [0.827, 0.888] for the
-production prompt (paired ratio 0.997 [0.962, 1.033]) and 0.864 [0.835, 0.893] for the request that differs only in
+production prompt (paired ratio 0.997 [0.962, 1.033]) and 0.864 [0.835, 0.893] on these 27{,}868 steps for the request that differs only in
 the proof-level label (0.988 [0.958, 1.021]). The second call gives the same value (ratio 1.000 [0.972, 1.031]) and
 agrees with the first on 89.1\% [88.3, 90.0] of steps (Cohen's $\kappa$ 0.876 [0.866, 0.885]). The labels switch in
 about as many proofs as the production labels (58.2\% against 59.8\%, difference $-1.6$ [$-3.3$, 0.1] points),
