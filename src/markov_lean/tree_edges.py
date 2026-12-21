@@ -812,7 +812,8 @@ def draw(S: dict, out: Path) -> None:
         ax.axhline(1, **style.REFERENCE_LINE)
         ax.set_xticks(range(len(keys)),
                       ["cont.", "split", "sib.", "branch,\n2-10", "diff.\nbranch", "trace,\nnot tree"])
-        ax.set_ylabel(r"matched ratio $\rho$")
+        # v26: plain "matched ratio"; rho alone is the raw ratio in the paper (Table estimands)
+        ax.set_ylabel("matched ratio")
         ax.set_xlim(-0.5, len(keys) - 0.5)
         ax.legend([Line2D([], [], marker="o", color=style.HERO, ls=""),
                    Line2D([], [], marker="D", color=style.COLORS["gray_dark"], mfc="white", ls="")],
@@ -833,7 +834,7 @@ def draw(S: dict, out: Path) -> None:
                                                                              ls=":")],
                   ["observed, tree edges", "observed, trace"], frameon=False, loc="upper center",
                   handlelength=1.8, borderaxespad=0.1)
-        ax.set_xlabel(r"matched ratio $\rho$")
+        ax.set_xlabel("matched ratio")
         ax.set_ylabel("relabel permutations")
         # C: linearisations
         ax = axes[2]
@@ -872,7 +873,7 @@ def draw(S: dict, out: Path) -> None:
         ax.axvline(nb - 0.5, color=style.COLORS["gray_light"], lw=0.6)
         ax.text((nb - 1) / 2, 1.0, "child subtree size", transform=ax.get_xaxis_transform(), ha="center", va="bottom")
         ax.text(nb + 1, 1.0, "proof length", transform=ax.get_xaxis_transform(), ha="center", va="bottom")
-        ax.set_ylabel(r"tree-edge $\rho$")
+        ax.set_ylabel("tree-edge ratio")
         ax.set_xlim(-0.5, len(st) - 0.5)
         style.panel_labels(axes, xs=[-0.16, -0.16, -0.16, -0.16])
     style.save(fig, out / "tree_edges")

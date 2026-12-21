@@ -6,17 +6,17 @@ Inputs: `data/repro/pilot_judge_labels.parquet`, `data/repro/pilot_steps.parquet
 
 - Claude consensus (own steps): rho_wp 0.715 [0.629, 0.820] on trace moves that are tree edges, 0.982 [0.917, 1.050] on the others (gap +0.267 [0.146, 0.379]); same goal 0.727 [0.629, 0.851], focus change 0.942 [0.881, 1.005].
 - StepFun, whole proof (own steps): rho_wp 0.742 [0.652, 0.837] on trace moves that are tree edges, 0.965 [0.904, 1.028] on the others (gap +0.223 [0.113, 0.331]); same goal 0.743 [0.644, 0.850], focus change 0.945 [0.886, 1.007].
-- StepFun, one goal, names hidden (own steps): rho_wp 0.964 [0.878, 1.050] on trace moves that are tree edges, 1.056 [1.007, 1.112] on the others (gap +0.092 [-0.006, 0.195]); same goal 1.006 [0.908, 1.107], focus change 1.022 [0.976, 1.074].
+- StepFun, goal only (own steps): rho_wp 0.964 [0.878, 1.050] on trace moves that are tree edges, 1.056 [1.007, 1.112] on the others (gap +0.092 [-0.006, 0.195]); same goal 1.006 [0.908, 1.107], focus change 1.022 [0.976, 1.074].
 - Claude consensus (common steps): rho_wp 0.715 [0.629, 0.820] on trace moves that are tree edges, 0.982 [0.917, 1.050] on the others (gap +0.267 [0.146, 0.379]); same goal 0.727 [0.629, 0.851], focus change 0.942 [0.881, 1.005].
 - StepFun, whole proof (common steps): rho_wp 0.758 [0.635, 0.903] on trace moves that are tree edges, 0.881 [0.794, 0.964] on the others (gap +0.124 [-0.035, 0.275]); same goal 0.744 [0.606, 0.932], focus change 0.874 [0.792, 0.951].
-- StepFun, one goal, names hidden (common steps): rho_wp 1.028 [0.895, 1.178] on trace moves that are tree edges, 1.029 [0.958, 1.106] on the others (gap +0.001 [-0.161, 0.155]); same goal 1.103 [0.941, 1.293], focus change 1.002 [0.937, 1.071].
+- StepFun, goal only (common steps): rho_wp 1.028 [0.895, 1.178] on trace moves that are tree edges, 1.029 [0.958, 1.106] on the others (gap +0.001 [-0.161, 0.155]); same goal 1.103 [0.941, 1.293], focus change 1.002 [0.937, 1.071].
 - Judge-free confirmations (whole goal): 7.0% [6.5, 7.6] of proofs against 6.0% by chance placement; excess +1.0 points [0.7, 1.3], ratio 1.17 [1.12, 1.22].
 - Judge-free confirmations (target only): 10.4% [9.8, 11.1] of proofs against 8.1% by chance placement; excess +2.3 points [2.0, 2.7], ratio 1.28 [1.24, 1.33].
 - Claude consensus accuracy on the expert's sure steps: stays 0.896 (exact [0.844, 0.936]), switch endpoints 0.557 (exact [0.424, 0.685]); difference +0.339 [0.219, 0.450] (proof bootstrap).
 
 ## 1. Goal-tree split with StepFun labels
 
-982 proofs (those StepFun labelled whole). Labelled steps: Claude consensus 11701, StepFun, whole proof 15260, StepFun, one goal, names hidden 15258; all three label 11701 steps. rho_wp = adjacent pairs of the kind against pairs 3 to 10 labelled positions apart (tree relations: 3 to 10 tree edges apart) of the same proof in the same 'all three' goal-similarity cell; not classifier-adjusted. 95% proof-bootstrap intervals (same resamples for every labelling).
+982 proofs (those StepFun labelled whole). Labelled steps: Claude consensus 11701, StepFun, whole proof 15260, StepFun, goal only 15258; all three label 11701 steps. rho_wp = adjacent pairs of the kind against pairs 3 to 10 labelled positions apart (tree relations: 3 to 10 tree edges apart) of the same proof in the same 'all three' goal-similarity cell; not classifier-adjusted. 95% proof-bootstrap intervals (same resamples for every labelling).
 
 ### each labelling on its own labelled steps
 
@@ -36,27 +36,27 @@ Inputs: `data/repro/pilot_judge_labels.parquet`, `data/repro/pilot_steps.parquet
 | StepFun, whole proof | focus changes | 4958 | 0.099 | 0.945 [0.886, 1.007] | 69.8% |
 | StepFun, whole proof | tree edges (tree distance) | 13098 | 0.049 | 0.669 [0.606, 0.743] | 39.7% |
 | StepFun, whole proof | siblings (tree distance) | 3008 | 0.085 | 0.818 [0.715, 0.925] | 60.7% |
-| StepFun, one goal, names hidden | trace moves (all) | 14276 | 0.147 | 1.016 [0.967, 1.067] | 49.0% |
-| StepFun, one goal, names hidden | trace moves that are tree edges | 10426 | 0.117 | 0.964 [0.878, 1.050] | 40.0% |
-| StepFun, one goal, names hidden | trace moves that are not tree edges | 3850 | 0.228 | 1.056 [1.007, 1.112] | 73.5% |
-| StepFun, one goal, names hidden | same-goal moves | 9319 | 0.118 | 1.006 [0.908, 1.107] | 37.9% |
-| StepFun, one goal, names hidden | focus changes | 4957 | 0.200 | 1.022 [0.976, 1.074] | 69.9% |
-| StepFun, one goal, names hidden | tree edges (tree distance) | 13097 | 0.121 | 0.843 [0.784, 0.910] | 39.7% |
-| StepFun, one goal, names hidden | siblings (tree distance) | 3008 | 0.169 | 0.854 [0.767, 0.941] | 60.7% |
+| StepFun, goal only | trace moves (all) | 14276 | 0.147 | 1.016 [0.967, 1.067] | 49.0% |
+| StepFun, goal only | trace moves that are tree edges | 10426 | 0.117 | 0.964 [0.878, 1.050] | 40.0% |
+| StepFun, goal only | trace moves that are not tree edges | 3850 | 0.228 | 1.056 [1.007, 1.112] | 73.5% |
+| StepFun, goal only | same-goal moves | 9319 | 0.118 | 1.006 [0.908, 1.107] | 37.9% |
+| StepFun, goal only | focus changes | 4957 | 0.200 | 1.022 [0.976, 1.074] | 69.9% |
+| StepFun, goal only | tree edges (tree distance) | 13097 | 0.121 | 0.843 [0.784, 0.910] | 39.7% |
+| StepFun, goal only | siblings (tree distance) | 3008 | 0.169 | 0.854 [0.767, 0.941] | 60.7% |
 
 | labelling | moves | share of moves that are tree edges | share of switches on tree edges | share of same-goal moves | not-edge minus edge rho [95% CI] | focus minus same-goal rho [95% CI] |
 |---|---|---|---|---|---|---|
 | Claude consensus | 10747 | 71.0% | 55.4% | 62.5% | +0.267 [0.146, 0.379] | +0.215 [0.082, 0.328] |
 | StepFun, whole proof | 14278 | 73.0% | 51.3% | 65.3% | +0.223 [0.113, 0.331] | +0.202 [0.076, 0.313] |
-| StepFun, one goal, names hidden | 14276 | 73.0% | 58.1% | 65.3% | +0.092 [-0.006, 0.195] | +0.016 [-0.095, 0.123] |
+| StepFun, goal only | 14276 | 73.0% | 58.1% | 65.3% | +0.092 [-0.006, 0.195] | +0.016 [-0.095, 0.123] |
 
 Paired contrasts between labellings (first minus second, same resamples):
 
 | contrast | edge rho | not-edge rho | gap (not edge minus edge) | gap (focus minus same goal) |
 |---|---|---|---|---|
-| StepFun, one goal, names hidden minus StepFun, whole proof | +0.223 [0.115, 0.335] | +0.091 [0.023, 0.159] | -0.132 [-0.265, 0.003] | -0.186 [-0.329, -0.043] |
+| StepFun, goal only minus StepFun, whole proof | +0.223 [0.115, 0.335] | +0.091 [0.023, 0.159] | -0.132 [-0.265, 0.003] | -0.186 [-0.329, -0.043] |
 | StepFun, whole proof minus Claude consensus | +0.027 [-0.089, 0.138] | -0.017 [-0.098, 0.060] | -0.044 [-0.183, 0.091] | -0.013 [-0.153, 0.132] |
-| StepFun, one goal, names hidden minus Claude consensus | +0.249 [0.131, 0.362] | +0.074 [-0.004, 0.156] | -0.175 [-0.316, -0.021] | -0.199 [-0.342, -0.043] |
+| StepFun, goal only minus Claude consensus | +0.249 [0.131, 0.362] | +0.074 [-0.004, 0.156] | -0.175 [-0.316, -0.021] | -0.199 [-0.342, -0.043] |
 
 ### the steps all three label
 
@@ -76,27 +76,27 @@ Paired contrasts between labellings (first minus second, same resamples):
 | StepFun, whole proof | focus changes | 4025 | 0.089 | 0.874 [0.792, 0.951] | 64.5% |
 | StepFun, whole proof | tree edges (tree distance) | 9691 | 0.044 | 0.698 [0.611, 0.795] | 35.1% |
 | StepFun, whole proof | siblings (tree distance) | 2396 | 0.084 | 0.884 [0.769, 1.003] | 58.3% |
-| StepFun, one goal, names hidden | trace moves (all) | 10747 | 0.117 | 1.029 [0.961, 1.100] | 45.1% |
-| StepFun, one goal, names hidden | trace moves that are tree edges | 7634 | 0.089 | 1.028 [0.895, 1.178] | 35.8% |
-| StepFun, one goal, names hidden | trace moves that are not tree edges | 3113 | 0.187 | 1.029 [0.958, 1.106] | 68.0% |
-| StepFun, one goal, names hidden | same-goal moves | 6722 | 0.089 | 1.103 [0.941, 1.293] | 33.5% |
-| StepFun, one goal, names hidden | focus changes | 4025 | 0.164 | 1.002 [0.937, 1.071] | 64.5% |
-| StepFun, one goal, names hidden | tree edges (tree distance) | 9691 | 0.095 | 0.865 [0.775, 0.958] | 35.1% |
-| StepFun, one goal, names hidden | siblings (tree distance) | 2396 | 0.142 | 0.821 [0.720, 0.921] | 58.3% |
+| StepFun, goal only | trace moves (all) | 10747 | 0.117 | 1.029 [0.961, 1.100] | 45.1% |
+| StepFun, goal only | trace moves that are tree edges | 7634 | 0.089 | 1.028 [0.895, 1.178] | 35.8% |
+| StepFun, goal only | trace moves that are not tree edges | 3113 | 0.187 | 1.029 [0.958, 1.106] | 68.0% |
+| StepFun, goal only | same-goal moves | 6722 | 0.089 | 1.103 [0.941, 1.293] | 33.5% |
+| StepFun, goal only | focus changes | 4025 | 0.164 | 1.002 [0.937, 1.071] | 64.5% |
+| StepFun, goal only | tree edges (tree distance) | 9691 | 0.095 | 0.865 [0.775, 0.958] | 35.1% |
+| StepFun, goal only | siblings (tree distance) | 2396 | 0.142 | 0.821 [0.720, 0.921] | 58.3% |
 
 | labelling | moves | share of moves that are tree edges | share of switches on tree edges | share of same-goal moves | not-edge minus edge rho [95% CI] | focus minus same-goal rho [95% CI] |
 |---|---|---|---|---|---|---|
 | Claude consensus | 10747 | 71.0% | 55.4% | 62.5% | +0.267 [0.146, 0.379] | +0.215 [0.082, 0.328] |
 | StepFun, whole proof | 10747 | 71.0% | 47.9% | 62.5% | +0.124 [-0.035, 0.275] | +0.130 [-0.065, 0.285] |
-| StepFun, one goal, names hidden | 10747 | 71.0% | 53.8% | 62.5% | +0.001 [-0.161, 0.155] | -0.101 [-0.299, 0.070] |
+| StepFun, goal only | 10747 | 71.0% | 53.8% | 62.5% | +0.001 [-0.161, 0.155] | -0.101 [-0.299, 0.070] |
 
 Paired contrasts between labellings (first minus second, same resamples):
 
 | contrast | edge rho | not-edge rho | gap (not edge minus edge) | gap (focus minus same goal) |
 |---|---|---|---|---|
-| StepFun, one goal, names hidden minus StepFun, whole proof | +0.270 [0.108, 0.434] | +0.148 [0.064, 0.239] | -0.122 [-0.308, 0.058] | -0.231 [-0.434, -0.029] |
+| StepFun, goal only minus StepFun, whole proof | +0.270 [0.108, 0.434] | +0.148 [0.064, 0.239] | -0.122 [-0.308, 0.058] | -0.231 [-0.434, -0.029] |
 | StepFun, whole proof minus Claude consensus | +0.042 [-0.084, 0.175] | -0.101 [-0.182, -0.017] | -0.143 [-0.293, 0.010] | -0.085 [-0.253, 0.076] |
-| StepFun, one goal, names hidden minus Claude consensus | +0.313 [0.162, 0.461] | +0.047 [-0.037, 0.138] | -0.266 [-0.436, -0.081] | -0.316 [-0.512, -0.129] |
+| StepFun, goal only minus Claude consensus | +0.313 [0.162, 0.461] | +0.047 [-0.037, 0.138] | -0.266 [-0.436, -0.081] | -0.316 [-0.512, -0.129] |
 
 Reference (results/robustness/goal_tree, all 7,781 pilot proofs): the goal-only classifier, which labels each goal on its own, and the Claude consensus on the same pairs:
 
@@ -150,4 +150,4 @@ Source: `results/gold_by_area/predictions_step.csv` (strata A1, F1 are switch en
 | StepFun, one goal | switch | 53 / 61 | 0.869 | [0.762, 0.932] | [0.758, 0.942] | [0.774, 0.952] |
 | StepFun, one goal | stay minus switch | | +0.002 | | | [-0.102, 0.112] |
 
-Run time 63 s.
+Run time 61 s.

@@ -48,6 +48,8 @@ labels for their repeat-call noise moves their ratios away from 1, to 0.985 and 
 the whole-proof ratio over the one-goal ratio is 0.872 [0.823, 0.925] (\cStmt) and 0.844 [0.797, 0.892] (\cGoal).
 
 % DRAFT r29: table; every value from results/reframe/haiku_noise/REPORT.md.
+% DRAFT v26 (Dec 20): caption says why the interval ends differ from Table claude-one-goal in the third decimal
+% (this run's own 2,000 resamples, which the gaps and shares use); whole proof set with the context macro.
 \begin{table}[h]
   \caption{Independent label noise added to Claude Haiku's whole-proof labels until one statistic matches its
   one-goal labels, on 30{,}763 steps of 2{,}114 proofs. $\rho_{\mathrm{wp}}$: adjacent switch rate over the
@@ -57,7 +59,8 @@ the whole-proof ratio over the one-goal ratio is 0.872 [0.823, 0.925] (\cStmt) a
   (\rho_{\mathrm{one\,goal}} - \rho_{\mathrm{whole}})$, in percent. Repeat-call disagreement: share of steps on which
   two calls of the same one-goal request differ. The six switch-rate rows (far or adjacent target, three sources)
   all give $q = 0$ and share one row. Random labels: $q = 1$, where $\rho_{\mathrm{wp}} = 1$ in expectation. In brackets: 95\% percentile intervals from 2{,}000 bootstrap resamples of
-  proofs.}
+  proofs, this appendix's own, so some interval ends differ from Table~\ref{tab:claude-one-goal} in the third
+  decimal.}
   \label{tab:haiku-noise}
   \centering\footnotesize
   \setlength{\tabcolsep}{2.5pt}
@@ -67,9 +70,9 @@ the whole-proof ratio over the one-goal ratio is 0.872 [0.823, 0.925] (\cStmt) a
     \cmidrule(lr){3-5}\cmidrule(lr){6-8}
     Target & Draws from & $q$ & $\rho_{\mathrm{wp}}$ & Share (\%) & $q$ & $\rho_{\mathrm{wp}}$ & Share (\%) \\
     \midrule
-    \multicolumn{2}{@{}l}{Whole-proof labels, no noise} & & 0.855 [0.826, 0.882] & & & 0.855 [0.826, 0.882] & \\
+    \multicolumn{2}{@{}l}{\cWhole{} labels, no noise} & & 0.855 [0.826, 0.882] & & & 0.855 [0.826, 0.882] & \\
     \multicolumn{2}{@{}l}{One-goal labels} & & 0.989 [0.951, 1.028] & & & 1.019 [0.978, 1.064] & \\
-    \multicolumn{2}{@{}l}{Gap (one goal minus whole proof)} & & 0.135 [0.088, 0.180] & & & 0.165 [0.117, 0.215] & \\
+    \multicolumn{2}{@{}l}{Gap (one-goal labels minus \cWhole)} & & 0.135 [0.088, 0.180] & & & 0.165 [0.117, 0.215] & \\
     \midrule
     Far or adjacent switch rate & any & 0 & 0.855 [0.826, 0.882] & 0 [0, 0] & 0 & 0.855 [0.826, 0.882] & 0 [0, 0] \\
     Disagreement & all steps & 0.300 & 0.967 [0.960, 0.974] & 84 [64, 119] & 0.316 & 0.970 [0.964, 0.977] & 70 [55, 93] \\

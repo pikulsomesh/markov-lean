@@ -31,10 +31,13 @@ Carleson, sphere packing, PFR) and AI-written (Navier--Stokes, Euler), as in
 Section~\ref{sec:projects}.
 % DRAFT v23 (Dec 20): the two Mathlib proof sets told apart, as in Section 5 (transition_structure summary.json:
 % 7,779 proofs and 81,652 moves for the structure; REPORT.md corpus table: 7,578 proofs and 80,708 moves).
+% DRAFT v26 (Dec 20): round 6: the 7,779 described as in Section transitions (8+ tactics before nesting is counted once), not "all consensus proofs"
+% DRAFT v27 (Dec 21): round 9: 7,578 tied to the consensus row; Haiku and Sonnet rows use 8,191 proofs (transition_structure REPORT section 1)
 The per-corpus quantities of Table~\ref{tab:ts-scalars} (order information, irreversibility, effective
 destinations, relaxation time) use proofs of eight or more tactics with nested tactic blocks counted once, 7{,}578
-Mathlib proofs (80{,}708 moves); the potentials, clusters, mixing curve and hubs of Mathlib use all 7{,}779
-consensus proofs (81{,}652 moves), as in Section~\ref{sec:transitions}, and those of the research projects their
+Mathlib proofs under the consensus (80{,}708 moves; 8{,}191 under Haiku or Sonnet alone); the potentials, clusters, mixing curve and hubs of Mathlib use the 7{,}779
+proofs with 8 or more tactics before nested blocks are counted once (81{,}652 moves), as in
+Section~\ref{sec:transitions}, and those of the research projects their
 proofs of eight or more tactics.
 
 \subsection{Order carries information beyond the mix of areas}
@@ -60,9 +63,8 @@ below the human-written ones with four of five judges (consensus 0.36 [0.32,
 0.41]; Haiku 0.59 against 0.72; Sonnet 0.41 against 0.64; Nemotron 0.41 against
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 % DRAFT v24 (Dec 20): the AI-written group described as two parts of one repository, as Section 6.
-0.53), while StepFun gives 0.40 for both. Two parts of one repository make up the AI-written
-group, so this difference may reflect that repository more than how it
-was written (speculative).
+% DRAFT v27 (Dec 21): trim 8m: the one-repository caveat cut here (Appendix walkthroughs states it once).
+0.53), while StepFun gives 0.40 for both.
 
 The \emph{effective number of destinations}, $2^{H}$ with $H$ the entropy of
 where a switch goes given where it starts, is 8.3 [8.0, 8.5] in Mathlib, 5.9
@@ -72,10 +74,11 @@ ones: a switch out of an area in a research project has fewer likely targets.
 \begin{table*}[t]
 \centering
 % DRAFT v24 (Dec 20): appendix cross-references worded "Appendix".
-\caption{Order information, irreversibility and relaxation time
+% DRAFT v26 (Dec 20): caption names the effective-destinations column; MI spelled out (table can print before K.1).
+\caption{Order information, irreversibility, effective destinations and relaxation time
 (Appendices~\ref{app:ts-order}--\ref{app:ts-mixing}). Proofs of eight or more
 tactics; 95\% intervals from 1{,}000 bootstrap resamples of proofs. Order
-information is MI minus its value with each proof's steps shuffled;
+information is the mutual information (MI) between consecutive areas minus its value with each proof's steps shuffled;
 irreversibility is shown minus its shuffle value. All judges and views are in
 \texttt{results/robustness/transition\_structure/REPORT.md}.}
 \label{tab:ts-scalars}
@@ -118,23 +121,35 @@ The potential explains 74\% [66\%, 82\%] of the pairwise asymmetry (weighted
 $R^2$), and its Spearman correlation with the ratio of an area's share of proof
 ends to its share of proof starts is 0.81.
 
+% DRAFT v26 (Dec 20): 51 Geometry ($-0.18$, 1.3% of switch endpoints) added to the areas proofs move away from.
 The areas proofs move toward are 03 Logic ($\phi=0.21$ [0.14, 0.28]), 06 Order
 and lattices (0.18), 26 Real functions (0.16) and 11 Number theory (0.12). The
 areas they move away from are 60 Probability ($-0.44$ [$-0.55$, $-0.34$];
 proofs end in it 0.42 times as often as they start in it), 14 Algebraic
-geometry ($-0.34$), 18 Category theory and 13 Commutative algebra ($-0.20$ and
-$-0.19$), 28 Measure and integration ($-0.14$) and 46 Functional analysis
+geometry ($-0.34$), 18 Category theory, 13 Commutative algebra and 51 Geometry
+($-0.20$, $-0.19$ and $-0.18$), 28 Measure and integration ($-0.14$) and 46 Functional analysis
 ($-0.11$) (Figure~\ref{fig:ts-structure}B).
 % DRAFT v23 (Dec 20): the low-potential areas with few switches named (transition_structure REPORT.md, section 4).
-Three areas with few switches sit lower still, 68 Computer science ($-0.78$ [$-1.72$, $-0.24$]), 17 Nonassociative
+% DRAFT v26 (Dec 20): "sit lower still" -> "also have low potentials" (17 ties 60; 52 is above 60 and 14).
+Three areas with few switches also have low potentials, 68 Computer science ($-0.78$ [$-1.72$, $-0.24$]), 17 Nonassociative
 rings ($-0.44$ [$-1.04$, $-0.07$]) and 52 Convex geometry ($-0.32$), each with at most 1.0\% of switch endpoints.
 One reading is that a proof starts
 in the area of its statement and moves toward the logic, order and real-number
-facts that close goals (speculative).
+% DRAFT v27 (Dec 21): trim2 5c (author's call: drop the tag): "(speculative)" removed; "One reading is that" carries the hedge
+facts that close goals.
+
+% DRAFT v27 (Dec 21): trim 8k: moved here from Appendix dynamics ("Direction and tactics"), wording kept; counts are
+% moves between consensus steps of the 7,781 proofs (results/robustness/area_dynamics/pairs.csv).
+Among the 18 area pairs with at least 50 moves each way in the 7{,}781 consensus
+proofs, the larger direction holds at most 60.5\% of a pair's moves (measure and integration to logic, 98 against 64).
+Of the pairs with most moves, measure and integration to real functions runs 503 against 385 (57\%), and functional
+analysis to real functions (193 against 130) and probability to measure and integration (187 against 126) both run
+60\% one way.
 
 % DRAFT v24 (Dec 20): scoped to whole-proof labels; the 0.86 and 0.68 said to be on each labelling's own proofs
 % (transition_structure REPORT.md, section 3) beside the paired 0.90 of Appendix judge-stability; the other readings
 % given as in Section 5 (context_structure REPORT.md section 1; one_goal_wide REPORT.md).
+% DRAFT v27 (Dec 21): trim2 5a: the stratified-sample potentials (0.02, 0.22) and "these samples cannot tell whether the direction follows the reading or the answer format" cut to one clause and a pointer; Appendix context-structure states them once
 Among whole-proof labellings the ordering of areas is stable within Mathlib: its Spearman correlation with
 the consensus potential is 0.86 with Sonnet labels and 0.68 with Haiku labels, each fitted on that judge's own
 proofs and area pairs (on the same 7{,}578 proofs and the area pairs with 20 or more switches under both, 0.90 for
@@ -142,10 +157,8 @@ each; Appendix~\ref{app:judge-stability}),
 0.93 and 0.97 for proofs of 8--15 and of 16 or more tactics, and 0.96 when we
 drop the first and last two labelled steps of each proof. Under other readings it is less clear. Haiku's
 goal-only potentials correlate with its whole-proof ones at 0.51 [0.20, 0.74] over 8{,}184 proofs
-(Appendix~\ref{app:one-goal-wide}). On the stratified sample of Appendix~\ref{app:context-structure}, Haiku's
-potentials from labels written one step per request correlate with its whole-proof ones at 0.02 [$-0.48$, 0.49] (1{,}787 proofs),
-and goal-only ones at 0.22 [$-0.22$, 0.65] (2{,}065 proofs), so these samples cannot tell whether the direction
-follows the reading or the answer format. Within whole-proof labels the ordering carries over
+(Appendix~\ref{app:one-goal-wide}). On the stratified sample the direction cannot be tied to reading or answer format
+(Appendix~\ref{app:context-structure}). Within whole-proof labels the ordering carries over
 partly to the human-written projects (0.75 over 13 shared areas) and not to the
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 AI-written ones (0.14 over 6 areas) or the Riemann hypothesis project with StepFun
@@ -187,6 +200,8 @@ Geometry and 52 Convex geometry move to the analysis group), and 1.00 for both
 length bins and for interior steps. Judges of other families do not reproduce it: of the 26 comparisons with an
 NVIDIA-hosted judge, 2 have an ARI interval above 0 (Appendix~\ref{app:judge-stability}), so the two groups
 describe the Claude labels, not Mathlib itself.
+% DRAFT v27 (Dec 21): trim 5c: from the main-text paragraph moved here ("none of 7 on Mathlib"; Table tab:depends, groups row)
+None of the 7 of these comparisons made on Mathlib agrees beyond chance.
 
 The same two clusters come out of the shuffled proofs (ARI 1.00, modularity
 0.251). So the two groups reflect which areas appear together in one proof, not
@@ -199,22 +214,52 @@ a narrower set of areas.
 \subsection{How fast a proof forgets its area}
 \label{app:ts-mixing}
 
-For a lag $k$ we compare the distribution of the area $k$ labelled steps later,
-given the current area, with the overall mix of areas, by total-variation
-distance averaged over steps (0 means the current area tells nothing about the
-area $k$ steps on). A first-order chain, which uses $P^k$, predicts that the
+% DRAFT v27 (Dec 21): trim 8j: the Chapman--Kolmogorov paragraph and Table ck of Appendix dynamics ("Persistence beyond
+% a first-order chain") merged with the total-variation curve here; both statistics in Table ck; the restatement in
+% Appendix home-nulls cut. Numbers unchanged (CK: results/robustness/area_dynamics; TV: transition_structure mixing.csv).
+Two statistics compare proofs with a first-order area chain, the pooled matrix $P$, in which the next area depends
+only on the current one. The Chapman--Kolmogorov test checks whether $k$ steps of the data match $P^k$: if proofs
+followed the chain, the share of steps in the same area as the step $k$ labelled steps earlier would be the one $P^k$
+gives. The second compares the distribution of the area $k$ labelled steps later, given the current area, with the
+overall mix of areas, by total-variation distance averaged over steps (0 means the current area tells nothing about
+the area $k$ steps on). Table~\ref{tab:ck} gives both. The observed same-area share decays far more slowly than the
+chain predicts, so a proof's next area depends on more than its current area. The gap holds for labels whose
+consensus confidence, the mean of the two judges' confidences, is at least 0.7 (0.969 observed against 0.886
+predicted at lag 6, 4{,}995 proofs; the stricter rule of Table~\ref{tab:prevalence}, both judges at least 0.7,
+keeps 3{,}437) and for Haiku alone (0.680 against 0.331) and Sonnet alone (0.708 against 0.376).
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result.
-distance falls from 0.82 at lag 1 to 0.45 at lag 10. The observed distance falls
-only to 0.74 [0.72, 0.75], close to the shuffle (0.75)
-(Figure~\ref{fig:ts-dynamics}A). The observed curve is above the shuffle for
-the first three lags and within or slightly below it from lag 4 on. A proof
+The chain predicts that the distance falls from 0.82 at lag 1 to 0.45 at lag 10; the observed distance falls only to
+0.74 [0.72, 0.75], close to the shuffle (0.75) (Figure~\ref{fig:ts-dynamics}A), and the observed curve is above the
+shuffle for the first three lags and within or slightly below it from lag 4 on. A shuffle of each proof's own areas
+also reproduces the observed same-area share from lag 2 on (Appendix~\ref{app:home-nulls}).
 % DRAFT v24 (Dec 20): scoped to the lags measured (1 to 10), as Section 5.
-therefore does not drift toward the corpus-wide mix of areas: it stays in its
-own areas for at least the ten labelled steps we measure, and memory of the order of steps fades within
-% DRAFT (Dec 14 r16): appendix named without "home-area" (one meaning of home area).
-about four labelled steps. This matches the area dynamics of
-Appendix~\ref{app:dynamics}:
-a first-order chain over areas forgets far faster than proofs do.
+A proof therefore does not drift toward the corpus-wide mix of areas: it stays in its own areas, with a dominant area
+in most proofs, for at least the ten labelled steps we measure, and memory of the order of steps fades within about
+four labelled steps. This also fits the label-free Markov state model of Appendix~\ref{app:msm}, whose small slow
+sets were one or two microstates each, made slow by a few long proofs.
+
+\begin{table}[h]
+  % DRAFT v27 (Dec 21): trim 8j: Table ck now holds both statistics (rows 3 to 5 from the text above).
+  \caption{How fast a proof forgets its area, observed and as the pooled first-order chain predicts. Same-area share:
+  share of labelled steps in the same area as the step $k$ labelled steps earlier, consensus labels of the 7{,}781
+  Mathlib proofs (simulating the chain with the observed proof lengths gives 0.546 at $k = 6$;
+  Appendix~\ref{app:home-nulls}). Distance: total-variation distance between the area $k$ labelled steps ahead and the
+  overall mix of areas, on the 7{,}779 proofs of Figure~\ref{fig:ts-dynamics}A; shuffle: each proof's own areas in
+  random order.}
+  \label{tab:ck}
+  \centering\small
+  \begin{tabular}{@{}llllllll@{}}
+    \toprule
+    Statistic & & $k = 1$ & 2 & 3 & 4 & 6 & 10 \\
+    \midrule
+    Same-area share & observed & & 0.855 & 0.842 & 0.832 & 0.819 & \\
+     & first-order chain & & 0.799 & 0.724 & 0.660 & 0.559 & \\
+    Distance & observed & & & & & & 0.74 [0.72, 0.75] \\
+     & first-order chain & 0.82 & & & & & 0.45 \\
+     & shuffle & & & & & & 0.75 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 The \emph{relaxation time}, $-1/\ln|\lambda_2|$ with $\lambda_2$ the
 second-largest eigenvalue of $P$ on the core areas, is 67 [47, 102] labelled
@@ -229,6 +274,7 @@ switches.
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/transition_dynamics.pdf}
+  % DRAFT v26 (Dec 20): panel-B legend redrawn as StepFun from the committed CSVs (--redraw-dynamics); caption note on "Step" dropped.
   \caption{Dynamics of area switches. \textbf{A}~Total-variation distance
   between the area $k$ labelled steps ahead and the overall mix of areas, in
   Mathlib (consensus (the area both Claude judges give a step)): observed with 95\% band, predicted by a first-order
@@ -244,6 +290,7 @@ switches.
 \label{app:ts-hubs}
 
 % DRAFT v23 (Dec 20): "most of the switching" corrected; the three shares sum to 42.9%, as Section 5 says (43%).
+% DRAFT v26 (Dec 20): relay rate: the named areas are the four largest excesses and 60 the largest deficit ("furthest").
 Three analysis areas carry the largest shares of the switching, 43\% of switch endpoints together: 26 Real
 functions (16.6\%), 28 Measure and integration (13.9\%) and 54 General topology (12.4\%). We define the \emph{betweenness} of an area as the share of
 most-probable switch paths between two other areas that pass through it, with
@@ -252,15 +299,15 @@ highest betweenness (0.138), followed by 11 Number theory (0.107) and 15 Linear
 algebra (0.095), which carry fewer switches (8.0\% and 4.1\%) but sit on many
 of the routes between the two groups (Figure~\ref{fig:ts-dynamics}C). The
 \emph{relay rate}, the share of an area's runs that sit between runs in two
-different clusters, is above its shuffle value for 06 Order and lattices (0.084
+different clusters, is furthest above its shuffle value for 06 Order and lattices (0.084
 against 0.041), 51 Geometry (0.077 against 0.031), 46 Functional analysis
 (0.109 against 0.083) and 28 Measure and integration (0.107 against 0.083), and
-below it for 60 Probability (0.070 against 0.099). We have no intervals for
-the relay rate, so we read these as descriptive (speculative).
+furthest below it for 60 Probability (0.070 against 0.099). We have no intervals for
+% DRAFT v27 (Dec 21): trim2 5c (author's call: drop the tag): "(speculative)" removed; "we read these as descriptive" carries the hedge
+the relay rate, so we read these as descriptive.
 
+% DRAFT v27 (Dec 21): trim3 4c: judge-dependence sentence cut (Section 5, Table 1 and Appendix context-structure state it)
 \paragraph{Limits.}
-All quantities depend on the judges: Haiku and Sonnet switch more often than
-the consensus and give shorter relaxation times and more order information.
 Interior steps and length bins change little in Mathlib. Projects have few core
 areas (12 to 16), so cluster and potential comparisons across corpora rest on
 small sets of areas.

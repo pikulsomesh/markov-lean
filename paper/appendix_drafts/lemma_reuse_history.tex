@@ -62,9 +62,10 @@ proofs.
 \subsection{Lemmas whose proofs cross areas are not cited more}
 \label{app:lh-reuse}
 
+% DRAFT v26 (Dec 20): "labelled" -> "consensus-labelled" (all 8,423 pilot proofs have 2+ labelled steps).
 A proof that crosses areas might produce a lemma that other areas then use.
 We compare lemmas whose own proof has at least one switch (\emph{crossing}
-lemmas, 35.9\% of the 7{,}781 pilot proofs with two or more labelled steps)
+lemmas, 35.9\% of the 7{,}781 pilot proofs with two or more consensus-labelled steps)
 with lemmas whose proof stays in one area. Raw comparisons mix files of very
 different popularity, so we compare within file: we form strata of
 file~$\times$ proof length (1--8, 9--12, 13--20 and 21 or more labelled
@@ -136,8 +137,9 @@ filters, linear maps and real powers: \texttt{List.prod\_cons} is cited by 97 pr
 areas, \texttt{Finset.prod\_mul\_distrib} from 11 areas and \texttt{map\_inv$_0$}
 from 10. Only one of them, \texttt{nhdsWithin\_le\_nhds}, is cited often at
 switches in the pilot (10 of 45 pilot citations). The lemmas that the whole
-library shares are general tools, not results from one field that others
-import (speculative).
+% DRAFT v27 (Dec 21): trim2 5c (author's call: drop the tag): "(speculative)" removed; "are" to "appear to be"
+library shares appear to be general tools, not results from one field that others
+import.
 
 \begin{table}[t]
   % DRAFT v23 (Dec 20): the selection rule stated (bridges.csv: eight rows, ties at 7 areas broken by reuse).
@@ -181,7 +183,8 @@ used inside their own folders.
 \subsection{Switching is higher deep in the import graph}
 \label{app:lh-history}
 
-We group the pilot proofs by three properties of their file: copyright year
+% DRAFT v26 (Dec 20): the grouped set named (7,781 of the 8,423; results/robustness/lemma_reuse/REPORT.md section 4).
+We group the 7{,}781 pilot proofs with two or more consensus-labelled steps by three properties of their file: copyright year
 (2018 or earlier, 2019--2020, 2021--2022, 2023--2024), import depth and number
 of dependents, the last two in terciles over the library's files. For each
 group we report the \emph{adjacent switch rate} (the share of moves that are
@@ -219,10 +222,13 @@ $+0.029$ [$-0.042$, 0.101] by dependents. So the library's deeper and newer
 files contain more switches, but the runs of same-area steps that
 $\rho_{\mathrm{wp}}$ measures look about the same throughout the library. The
 detour share is 7.1 points [2.3, 12.9] higher in deep than in shallow files and
-4.6 points [1.4, 7.8] lower in files with many dependents. A reading of these
-two results is that proofs deep in the library build on several earlier
+4.6 points [1.4, 7.8] lower in files with many dependents. A reading of the
+higher detour share in deep files and of the lower switch rate in files with
+many dependents is that proofs deep in the library build on several earlier
 theories and visit them briefly, while the foundational files that much of the
-library imports state facts within one theory (speculative).
+% DRAFT v27 (Dec 21): trim2 5c (author's call: drop the tag): "(speculative)" removed; "A reading of these two results is that" carries the hedge
+% DRAFT v27 (Dec 21): round 9: the reading rests on the deep-file detour share and the lower switch rate of files with many dependents (7.3% against 10.8%); their lower detour share means more lasting switches, not staying in one theory
+library imports state facts within one theory.
 
 \paragraph{Older and foundational files are the ones reused.}
 Lemmas in files first written in 2018 or earlier have a mean reuse of 1.73,
@@ -236,13 +242,14 @@ snapshot of one commit.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/library_history.pdf}
+  % DRAFT v26 (Dec 20): grouped set is the 7,781 with 2+ consensus steps (7,651 with file metadata), not all pilot proofs.
   \caption{Switching depends on where a file sits in Mathlib, while the
-  within-proof matched ratio does not. The pilot proofs, the Mathlib proofs both Claude judges labelled, are grouped by their file's
+  within-proof matched ratio does not. The 7{,}781 pilot proofs with two or more consensus-labelled steps are grouped by their file's
   copyright year, import depth (longest import chain, terciles over files) and
   number of dependent files (terciles). (A) Within-proof matched ratio
   $\rho_{\mathrm{wp}}$ (adjacent steps against equally similar steps further apart in the same proof), cells on all three similarity measures; dashed line
   at the all-proof value 0.897. (B) Adjacent switch rate of consensus (the area both Claude judges give a step).
-  Intervals are 95\% bootstrap intervals over proofs (7{,}651 pilot proofs
+  Intervals are 95\% bootstrap intervals over proofs (7{,}651 of them
   with file metadata).}
   \label{fig:lh-history}
 \end{figure}

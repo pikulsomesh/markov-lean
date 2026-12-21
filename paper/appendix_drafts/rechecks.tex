@@ -28,15 +28,18 @@ proofs the consensus gives 0.715 [0.629, 0.820] on tree edges and 0.982 [0.917, 
 1.028], gap 0.223 [0.113, 0.331]. StepFun labelling one goal per call does not: 0.964 [0.878, 1.050] on tree
 edges and 1.056 [1.007, 1.112] on the other moves, gap 0.092 [$-0.006$, 0.195]. Its tree-edge ratio is above the
 % DRAFT v24 (Dec 20): interval sign matched to 'smaller by' (REPORT.md paired contrast -0.132 [-0.265, 0.003]).
+% DRAFT v26 (Dec 20): classifier reference named as the 7,781 headline proofs, not all pilot proofs; round 3:
+% StepFun's two readings set with the context macros (sample B: \cWhole and statement-hidden \cGoal), here and in
+% Table rechecks-tree; round 4: "appears only" to "appears mainly" (StepFun one-goal gap 0.092 [-0.006, 0.195], paired difference interval includes 0).
 whole-proof one by 0.223 [0.115, 0.335] on the same resamples, and its gap is smaller by 0.132 [$-0.003$, 0.265].
 The split by the printed states (same-goal moves against focus changes, Appendix~\ref{app:goal_focus}) gives the same
 reading: 0.727 [0.629, 0.851] and 0.942 [0.881, 1.005] for the consensus, 0.743 [0.644, 0.850] and 0.945 [0.886,
-1.007] for StepFun whole proof, 1.006 [0.908, 1.107] and 1.022 [0.976, 1.074] for StepFun one goal. On the common
+1.007] for StepFun \cWhole, 1.006 [0.908, 1.107] and 1.022 [0.976, 1.074] for StepFun \cGoal. On the common
 steps the one-goal labels give 1.028 [0.895, 1.178] on tree edges and 1.029 [0.958, 1.106] elsewhere, a gap of
 0.001 [$-0.161$, 0.155]. For reference, the goal-only classifier of Appendix~\ref{app:goal_tree}, which labels each
-goal on its own, gives 0.925 [0.876, 0.978] on tree edges and 0.979 [0.947, 1.016] on the other moves of all pilot
-proofs. Labels made one goal at a time thus behave like a goal-only labeller: the concentration on parent-to-child
-edges appears only in labels from judges that read the whole proof.
+goal on its own, gives 0.925 [0.876, 0.978] on tree edges and 0.979 [0.947, 1.016] on the other moves of the 7{,}781
+headline proofs. Labels made one goal at a time thus behave like a goal-only labeller: the concentration on parent-to-child
+edges appears mainly in labels from judges that read the whole proof.
 
 \begin{table}[t]
   \centering
@@ -50,7 +53,7 @@ edges appears only in labels from judges that read the whole proof.
   \setlength{\tabcolsep}{2.5pt}
   \begin{tabular}{lccc}
     \toprule
-    & Claude consensus & StepFun, whole proof & StepFun, one goal \\
+    & Claude consensus & StepFun, \cWhole{} & StepFun, \cGoal{} \\
     & (10{,}747) & (14{,}278) & (14{,}276) \\
     \midrule
     Tree edges & 0.715 [0.629, 0.820] & 0.742 [0.652, 0.837] & 0.964 [0.878, 1.050] \\
@@ -63,8 +66,9 @@ edges appears only in labels from judges that read the whole proof.
   \end{tabular}
 \end{table}
 
+% DRAFT v27 (Dec 21): round 7: "the labeller without/with no language model" named as the constant labeller (Appendix goal-constants now holds three labellers that use no language model).
 \paragraph{A chance baseline for the judge-free confirmations.} Appendix~\ref{app:judge-free-agree} counts a
-consensus switch as confirmed when the labeller that uses no language model (Appendix~\ref{app:goal-constants})
+consensus switch as confirmed when the constant labeller, which uses no language model (Appendix~\ref{app:goal-constants}),
 % DRAFT v24 (Dec 20): the 7,781 named as the headline proofs of the pilot.
 labels both steps and its two labels differ; 7.0\% [6.5, 7.6] of the 7{,}781 headline proofs of the pilot have a confirmed switch,
 10.4\% [9.8, 11.1] when that labeller reads the target only. To see how much of this chance gives, we keep each
@@ -87,19 +91,23 @@ and the printed states, but no position; LeanDojo Benchmark~4 stores start and e
 per-tactic positions exist only in a traced copy of Mathlib, which is not part of the released data. We therefore
 do not report a source-order value; it needs a new extraction.
 
+% DRAFT v26 (Dec 20): round 6: StepFun one-goal run named as the statement-shown (goal + statement) run
 \paragraph{Accuracy at switches and stays.} On the expert's sure steps (Appendix~\ref{app:expert}), the consensus
 is right on 173 of 193 steps of stays, 0.896 (exact [0.844, 0.936]), and on 34 of 61 switch endpoints, 0.557
 (exact [0.424, 0.685]); the difference is 0.339 [0.219, 0.450] with a bootstrap over the 137 proofs, since the two
-steps of a sampled pair share a proof. StepFun labelling one goal shows no such drop: 0.870 (exact [0.815, 0.914])
+steps of a sampled pair share a proof. StepFun labelling one goal with the theorem statement shown
+(\cStmt, Appendix~\ref{app:one-goal}) shows no such drop: 0.870 (exact [0.815, 0.914])
 and 0.869 (exact [0.758, 0.942]), difference 0.002 [$-0.102$, 0.112] (Figure~\ref{fig:rechecks}C).
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_rechecks.pdf}
+  % DRAFT v26 (Dec 20): round 5: legend's stale "names hidden" glossed as goal only (figure generator not in this applier's files); round 6: gloss now explains panel C's "StepFun one goal" (the goal + statement run); v27 round 7: panel B's labeller named as the constant labeller
   \caption{(A) Within-proof matched ratio $\rho_{\mathrm{wp}}$ (the matched ratio), 1 meaning no order, of trace moves that are or are not goal-tree edges, and of same-goal moves and
   focus changes, on the 11{,}701 steps that the Claude consensus (the area both Claude judges give a step) and both StepFun runs label; dashed line at 1.
-  (B) Share of proofs with a switch that the labeller without a language model confirms (dots with 95\% bootstrap
+  (B) Share of proofs with a switch that the constant labeller (no language model) confirms (dots with 95\% bootstrap
   intervals) and the same share for 1{,}000 random placements of its switches within each proof (grey). (C)
-  Accuracy against the expert on sure steps of stays and at switch endpoints, with exact 95\% intervals.}
+  Accuracy against the expert on sure steps of stays and at switch endpoints, with exact 95\% intervals. In panel C,
+  ``StepFun one goal'' is that judge's \cStmt{} run (Appendix~\ref{app:one-goal}).}
   \label{fig:rechecks}
 \end{figure*}

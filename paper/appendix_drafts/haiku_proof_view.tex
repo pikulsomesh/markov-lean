@@ -9,14 +9,15 @@
 \label{app:haiku-proof-view}
 
 % DRAFT r34: what was asked.
+% DRAFT v26 (Dec 20): the run's first batch called the trial batch, since "pilot" names the 8,423-proof set elsewhere.
 \paragraph{Design.} This run repeats the request of Appendix~\ref{app:proof-view-step} with Claude Haiku 5.5: each
 request shows the whole proof, with the theorem's name hidden and its statement shown, marks one target step, asks
 for that step's area alone and asks the judge to write back the number of the step it labelled. The system prompt is
 the production prompt with the line on bookkeeping goals removed and the whole-proof line replaced by the
 one-target instruction. The proofs are the 2{,}000 proofs of Haiku's one-goal runs, without the expert steps
 (Appendix~\ref{app:claude-one-goal}). To keep the cost within budget, the run was cut to 28{,}025 requests after its
-pilot slice by dropping 174 proofs at random from the requests not yet sent (seed 20261216); it cost \$15.83 at the
-batch price. The 95 dropped proofs that the pilot slice had already touched keep 1 to 6 labelled steps each and are
+trial batch by dropping 174 proofs at random from the requests not yet sent (seed 20261216); it cost \$15.83 at the
+batch price. The 95 dropped proofs that the trial batch had already touched keep 1 to 6 labelled steps each and are
 left out, so the comparison uses the 1{,}826 proofs labelled in full. Every answer wrote back the step it was asked for (0 of
 28{,}025 differ, none missing); the code keeps each label at the asked step and stores the written-back step beside
 it, so no label had to be moved or dropped. We compare these labels with Haiku's labels of the same 27{,}869 steps in
@@ -52,11 +53,15 @@ Appendix~\ref{app:proof-view-step} moved the other way on switch levels, with 35
 with a switch than its whole-proof labels, on the 698 proofs its partial run covers.
 
 % DRAFT r34: limits.
+% DRAFT v26 (Dec 20): "the same rho_wp" stated as within about 4% (interval 0.957 to 1.030), and the one-step contrast
+% without the proof-level label (0.942, Appendix haiku-no-proof-label) added as the evidence; r5: 'about 4%' -> '5%' as Section 4 says.
 \paragraph{What it does not separate.} The one-step request also changes what the judge has just written: it labels
 each step without its own earlier labels in view, so the contrast with \cWhole{} cannot tell agreement enforced
 within an answer from any other effect of writing many labels at once. The \cStmt{} and \cGoal{} requests keep the
-bookkeeping line that this request drops, and the production and prompt-matched whole-proof labels give the same
-$\rho_{\mathrm{wp}}$ (ratio 0.992 [0.957, 1.030]), so that line does not explain the gap. Which labels are closer to
+bookkeeping line that this request drops, and the production and prompt-matched whole-proof labels give
+$\rho_{\mathrm{wp}}$ within 5\% of each other (ratio 0.992 [0.957, 1.030]); with the proof-level label also
+dropped, the one-step contrast remains (0.942 [0.889, 0.995], Appendix~\ref{app:haiku-no-proof-label}), so that line
+does not explain the gap. Which labels are closer to
 the truth at a switch is not addressed here.
 
 \begin{table}[h]

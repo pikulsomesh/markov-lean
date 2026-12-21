@@ -18,51 +18,101 @@
 \label{sec:projects}
 \label{sec:cases}
 
+% DRAFT v26 (Dec 20): caption: "five corpora" (two are parts of one repository); round 3: "with Mathlib's order" to "are as ordered within proofs"; round 5: grey pooled row named (not in the legend; C has no value for it); four phrases shortened to keep length
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_repositories.pdf}
   % DRAFT rebuild v1
   % DRAFT rebuild v2: pooled prevalences drawn in A; plain reference tags; the PFR point explained.
-  \caption{Research repositories change area in more proofs than Mathlib, with Mathlib's order within proofs, and
-  Mathlib's switch matrix predicts the human-written repositories' switches better than one estimated on the other repositories. Consensus whole-proof labels, proofs of 8
-  or more tactics; Navier--Stokes and Euler are the two AI-written parts of one repository, so any human versus AI
-  contrast rests on that single source. (A) Share of proofs that change area at least once, with the number of proofs. (B) $\rho_{\mathrm{wp}}$ of each repository divided by Mathlib's in extractor order (1, dashed: as
+  % DRAFT v27 (Dec 21): fill4 5b: "predicts human-written repositories' switches" to "predicts the human-written repositories' switches, pooled," (Carleson -0.06 [-0.32, +0.26] and sphere packing -0.24 [-0.55, +0.06] include 0; results/rebuild/transfer/REPORT.md)
+  % DRAFT v27 (Dec 21): trim 6a: "so any human versus AI contrast rests on one source" cut (Section 7 states the one-repository limit); trim 4g: the PFR sentence moved to Appendix transfer-human (already stated there)
+  \caption{Research repositories change area in more proofs than Mathlib, are as ordered within proofs, and
+  Mathlib's switch matrix predicts the human-written repositories' switches, pooled, better than one from the other repositories. Consensus whole-proof labels, proofs of 8
+  or more tactics; Navier--Stokes and Euler are the two AI-written parts of one repository. (A) Share of proofs that change area at least once, with the number of proofs. (B) $\rho_{\mathrm{wp}}$ of each repository divided by Mathlib's in extractor order (1, dashed: as
   ordered as Mathlib). (C) Log loss, in bits per switch,
-  of Mathlib's switch matrix minus that of a matrix estimated on the other five repositories (below 0: Mathlib
-  predicts better), on all switches (filled) and without steps in areas that no Mathlib consensus label uses (open). For PFR, 27\% of whose moves touch such an area, dropping those steps widens Mathlib's advantage most.
-  Lines: 95\% bootstrap intervals.}
+  of Mathlib's switch matrix minus that of a matrix estimated on the other five corpora (below 0: Mathlib
+  predicts better), on all switches (filled) and without steps in areas that no Mathlib consensus label uses (open).
+  Grey: all six pooled (not in C). Lines: 95\% intervals.}
   \label{fig:repositories}
 \end{figure*}
 
 % DRAFT
-\paragraph{Which repositories.} We trace research formalizations, each at one revision, and label them with the
-Claude judges reading whole proofs. Four are mostly written by people: the prime number theorem and beyond (PNT+),
-Carleson's theorem, sphere packing in dimension 8 (its last stages finished by an autoformalization system) and the
+% DRAFT v26 (Dec 20): round 5: sphere packing is traced at the human-led revision 03cb63c with open proofs (configs/cases/sphere_packing.yaml; Appendices E, Q.1, R.4), not the AI-finished one
+% DRAFT v27 (Dec 21): trim 4b: the extractor sentence moved here from Section 2.1 (wording kept; "extractor order" defined where it is used)
+% DRAFT v27 (Dec 21): round 8: closing pointer adds Appendix R.1 (app:wt:rh), where the Riemann hypothesis repository's results are; Q.1 gives only its revision
+% DRAFT v27 (Dec 21): fill4 1d: dropped to fit page 8 (first in the drop order; Appendix case-pairs, "What the projects formalize", states it)
+\paragraph{Which repositories.} We trace research formalizations, each at one revision, with our own extractor,
+not LeanDojo, and label them with the Claude judges reading whole proofs. The extractor lists the tactics of a \texttt{have} block (a local lemma proved inside the proof) right after it (\emph{extractor order});
+we count nested tactic blocks once (Appendices~\ref{app:projects-like} and~\ref{app:repo-order-compare}). Four are mostly written by people: the prime number theorem and beyond (PNT+),
+Carleson's theorem, sphere packing in dimension 8 (a human-led revision with some proofs open) and the
 polynomial Freiman--Ruzsa conjecture (PFR), well known projects rather than a random sample. Two more are the Navier--Stokes and Euler parts of one repository on finite-time
 blowup that, by its own description, an AI system mostly wrote, and a repository on the Riemann hypothesis has StepFun
 labels only. For these three we checked only that no traced tactic contains \texttt{sorry}, Lean's placeholder for a
-missing proof, and treat them as corpora of proof steps, not as checked claims (Appendix~\ref{app:case-pairs}).
+missing proof, and treat them as corpora of proof steps, not as checked claims (Appendices~\ref{app:case-pairs} and~\ref{app:wt:rh}).
 
+% DRAFT v26 (Dec 20): duplicated "a repository" removed; single-judge claim scoped to what Appendix Q shows (overall, not binned)
 \paragraph{More proofs change area.} Under the consensus, 67.4\% to 80.4\% of the proofs in the human-written
 repositories change area, against 36.3\% [35.2, 37.4] of Mathlib's 7{,}578 proofs under the same counting
-(Figure~\ref{fig:repositories}A). The gap is not one of proof length: within bins of tactic count a repository
-a human-written repository switches in more proofs than Mathlib in all 16 of their bins (23 of 24 with the AI-written
-parts), and the same holds with either Claude judge alone (Appendix~\ref{app:projects-like}).
+(Figure~\ref{fig:repositories}A). The gap is not one of proof length: within bins of tactic count a
+human-written repository switches in more proofs than Mathlib in all 16 of their bins (23 of 24 with the AI-written
+parts), and more proofs switch with either Claude judge alone (Appendix~\ref{app:projects-like}).
 
 % DRAFT
+% DRAFT v26 (Dec 20): the 5% bound attributed to the pooled interval
+% DRAFT v27 (Dec 21): trim2 4d: cut the parenthesis "(the four human-written repositories and the two AI-written parts)" ("Which repositories" and the Figure 4 caption define the six)
 \paragraph{The same order within proofs.} Figure~\ref{fig:repositories}B gives each repository's $\rho_{\mathrm{wp}}$
 over Mathlib's, with Mathlib's steps in extractor order (0.862 [0.839, 0.885]) as the repositories are traced. Pooled
-over the six (the four human-written repositories and the two AI-written parts) the ratio is 1.009 [0.972, 1.047], and no repository's interval excludes 1: within a proof we detect no
-difference in order from Mathlib larger than about 5\% (Appendix~\ref{app:repo-order-compare}).
+over the six the ratio is 1.009 [0.972, 1.047]; no repository's interval excludes 1, and the pooled one excludes a
+difference in order from Mathlib above about 5\% (Appendix~\ref{app:repo-order-compare}).
 
-\paragraph{Mathlib's switch matrix predicts human-written repositories' switches better than a leave-one-out matrix.} We score how well a switch matrix
+% DRAFT v26 (Dec 20): the leave-one-out matrix is estimated on five corpora (two are parts of one repository); round 2: "higher" to "similar" top-3 accuracy (paired difference -3.0 [-6.4, +0.5] points, Appendix K.8); round 3: "leave one project out" to "leave one out"; 56.5% is the frequencies', 53.5% the matrix's (transfer REPORT)
+% DRAFT v27 (Dec 21): trim 6d: run-in heading shortened (the claim is in the first result sentence)
+% DRAFT v27 (Dec 21): trim2 4c: "With either leave-one-out matrix the intervals of Carleson's theorem and sphere packing include 0, and" cut to "PFR contributes most (Figure 4C)"; the full statement is in Appendices transfer and transfer-human
+% DRAFT v27 (Dec 21): trim5 1b: added that Mathlib's matrix beats its destination frequencies in log loss, -0.31 [-0.40, -0.22] bits (Appendix transfer, Table tab:transfer, human-written pooled; results/rebuild/transfer/REPORT.md), top-3 53.5% vs 56.5% kept
+\paragraph{Transfer from Mathlib.} We score how well a switch matrix
 predicts the area a switch goes to, by log loss in bits per switch, using Mathlib's consensus matrix or one estimated
-on the other five repositories (leave one project out). Mathlib's log loss minus the other's is $-0.40$ [$-0.53$,
+on the other five corpora (leave one out). Mathlib's log loss minus the other's is $-0.40$ [$-0.53$,
 $-0.23$] bits for the human-written repositories (Figure~\ref{fig:repositories}C), $-0.43$ [$-0.57$, $-0.27$] when the
-leave-one-out matrix uses only the other human-written ones. With either leave-one-out matrix the intervals of Carleson's
-theorem and sphere packing include 0, and PFR contributes most; Mathlib's destination frequencies alone have higher
-top-3 accuracy (56.5\% against 53.5\%; Appendices~\ref{app:transfer} and~\ref{app:transfer-human}).
+leave-one-out matrix uses only the other human-written ones. PFR contributes most (Figure~\ref{fig:repositories}C). Mathlib's matrix also beats its destination frequencies
+alone ($-0.31$ [$-0.40$, $-0.22$] bits), with similar top-3 accuracy (53.5\% against 56.5\%; Appendices~\ref{app:transfer} and~\ref{app:transfer-human}).
 
-\paragraph{A bounded note on the AI-written repository.} The two AI-written parts, from one repository, change area
+% DRAFT v27 (Dec 21): fill4 1a: new paragraph, what each repository switches between (Appendix Table tab:case-pairs, results/robustness/projects_compare/bridges.csv: top pairs 26-30 PNT+ and sphere packing, 26-28 Carleson, 28-60, 60-94, 28-94 PFR, 26-35 Navier-Stokes); departures from Mathlib (results/rebuild/transfer/REPORT.md section c: number theory to real functions 68% vs 21% PNT+, group theory to information theory 39% vs 0% PFR, real functions to PDEs 42% vs 0% Navier-Stokes); potentials Spearman 0.75 [0.58, 0.88] on 13 areas (same REPORT section b); the last sentence was in Section 6 until v18 (cut for length then)
+% DRAFT v27 (Dec 21): round 12: "depart most" -> "depart strongly" (PNT+'s and Navier-Stokes's examples are among their three largest excesses, not the largest; transfer REPORT (c)); the 13 areas are those with a potential in both (14 shared core areas, 13 with both potentials; transfer REPORT (b)).
+\paragraph{What each repository switches between.} The pairs of areas each repository switches between most follow
+its subject (Appendix~\ref{app:case-pairs}): real functions and functions of a complex variable (26 and 30) in PNT+
+and sphere packing, real functions and measure and integration (26 and 28) in Carleson's theorem, measure and
+integration, probability (60) and information theory (94) in PFR, and real functions and partial differential
+equations (35) in Navier--Stokes. Where a repository's switches depart strongly from Mathlib's, they depart toward that
+subject: switches out of number theory go to real functions in 68\% of PNT+'s cases against 21\% of Mathlib's,
+switches out of group theory (20) go to information theory in 39\% of PFR's against none, and 42\% of Navier--Stokes
+switches out of real functions go to partial differential equations, an area no Mathlib consensus label uses. On the
+13 areas with a potential in both Mathlib and the human-written repositories, their potentials rank the areas alike
+(0.75 [0.58, 0.88]), so switches between those areas mostly run in Mathlib's direction (Appendix~\ref{app:transfer}).
+
+% DRAFT v27 (Dec 21): fill4 2a: new paragraph, one sphere-packing proof read by four judges (Appendix wt:sphere_packing, typical switching proof and its step table: Haiku and Sonnet 11, 11, 30 at steps 0 to 2; StepFun 33 then 30 at step 1; Nemotron 11 until step 4 (the fifth step); all four 26 at step 7; GLM gives none); 26 has the largest share of Mathlib's switch endpoints (Section 5, 16.6%)
+\paragraph{One proof, read by four judges.} The sphere-packing lemma \texttt{$\Theta_2$\_\allowbreak{}tendsto\_\allowbreak{}atImInfty} says
+that the theta function $\Theta_2$ tends to 0 as the imaginary part of its argument grows. Its eight steps write
+$\Theta_2$ as an exponential factor times a Jacobi theta function, take a known limit for the theta factor, rewrite
+the norm of the complex exponential as a real exponential and finish with the limit of that real exponential
+(Appendix~\ref{app:wt:sphere_packing}). The four judges that label the last step all name real functions (26), the
+area with the largest share of Mathlib's switch endpoints (Section~\ref{sec:transitions}). Where the proof first
+leaves its opening area depends on the judge: both Claude judges label the first two goals number theory (11) and
+switch to functions of a complex variable (30) at the third, the StepFun judge labels the first goal special
+functions (33) and switches at the second, and Nemotron switches at the fifth. On this proof, as in
+Sections~\ref{sec:reliability} and~\ref{sec:transitions}, where a switch happens moves with the judge, and where the
+last one arrives does not.
+
+% DRAFT v27 (Dec 21): fill4 1c (author's call, applied on "Apply all"): the areas absent from Mathlib named with their shares of moves (33.2% Navier-Stokes: 35, 45, 53, 76; 17.2% Euler: 35, 76) and the switch difference without them, -0.10 [-0.40, +0.23] (results/rebuild/transfer/REPORT.md, "Areas absent from Mathlib" and the sensitivity table)
+% DRAFT v27 (Dec 21): trim 6b: heading "A bounded note on the AI-written repository." renamed; trim 6c: ", from one repository," cut (said in "Which repositories")
+\paragraph{The AI-written repository.} The two AI-written parts change area
 in 48.4\% and 54.6\% of proofs, and Mathlib's matrix predicts their switches worse ($+1.42$ [$+1.04$, $+1.84$] bits),
-mostly through areas no Mathlib consensus label uses.
+mostly through areas no Mathlib consensus label uses: 33\% of Navier--Stokes moves touch partial differential equations (35), integral equations (45), differential
+geometry (53) or fluid mechanics (76), and 17\% of Euler moves touch 35 or 76. Without those steps the difference is
+$-0.10$ [$-0.40$, $+0.23$] bits (Appendix~\ref{app:transfer}).
+
+% DRAFT v27 (Dec 21): fill4 1b (author's call, applied on "Apply all"): the Riemann hypothesis repository's result restored (cut in v22 at the page limit): pairs 11-15 (18%) and 11-13 (8%) over 1,636 StepFun-labelled proofs (Appendix wt:rh); transfer -1.13 [-1.53, -0.73] against the other StepFun-labelled repositories and +0.07 [-0.21, +0.40] against Mathlib's destination frequencies, 585 switches (results/rebuild/transfer/REPORT.md supplementary run; differences.csv rows rh,switch)
+\paragraph{The Riemann hypothesis repository.} Under the StepFun judge's labels its switches are most often between
+number theory and linear algebra (11 and 15; 18\% of switches) or commutative algebra (13; 8\%), and Mathlib's
+consensus matrix predicts them better than a matrix from the other repositories ($-1.13$ [$-1.53$, $-0.73$] bits),
+though no better than Mathlib's destination frequencies ($+0.07$ [$-0.21$, $+0.40$]); the comparison crosses judges
+(Appendices~\ref{app:transfer} and~\ref{app:wt:rh}).

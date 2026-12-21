@@ -57,8 +57,9 @@ The other five judges have false positive rates of at most 2.7\% in every area.
   (A)~True positive rate (recall) per gold area; the number of problems of each area is under its code.
   (B)~False positive rate, the percentage of problems from other areas that the judge gives this code.
 % DRAFT v23 (Dec 20): 'half' corrected; recall 0.45 to 0.73 on 11 problems is 3 to 6 missed (results/judge_families/analysis/REPORT.md).
-  All judges miss the two logic problems (03) and three to six of the eleven sequences-and-series problems (40); the lower
-  rows (Nemotron, MiniMax) add errors the other judges do not make.}
+% DRAFT v26 (Dec 20): Nemotron is the third row, not a lower one.
+  All judges miss the two logic problems (03) and three to six of the eleven sequences-and-series problems (40); the
+  Nemotron and MiniMax rows add errors the other judges do not make.}
   \label{fig:judge-families-areas}
 \end{figure*}
 
@@ -73,13 +74,14 @@ Of the 143 wrong answers, 76\% [61\%, 86\%] fall on problems that a majority of 
 Pairs within the Claude family are not closer than pairs across families: Haiku and Sonnet have a kappa of
 0.72 [0.53, 0.87], while Sonnet and GLM have 0.90 [0.76, 1.00].
 
+% DRAFT v26 (Dec 20): Rudin 3.21 is the nested closed sets theorem, 3.22 the Baire category theorem.
 The shared errors concentrate on 15 \emph{contested} problems, where a majority of the judges agree on one code
 that is not the gold code; 96 of the 143 wrong answers are on them.
 Eleven are ProofNet textbook exercises whose gold area is the textbook's subject while the Lean statement is
 about something else: two exercises from the first chapter of an abstract algebra textbook (gold: group theory)
 state facts about congruences of integers, which every judge labels number theory; two exercises from the
-sequences chapter of an analysis textbook (gold: 40) state the Baire category theorem for complete metric
-spaces, which every judge labels general topology (54).
+sequences chapter of an analysis textbook (gold: 40) state the nested closed sets theorem and the Baire category
+theorem for complete metric spaces, which every judge labels general topology (54).
 On these problems the gold label records where the exercise sits in the book, and the judges record what the
 statement is about; we read most shared errors as disagreements about the label's definition rather than as
 judge mistakes.
@@ -88,9 +90,12 @@ that do not (+0.20 [0.05, 0.35]); ProofNet problems have a higher error rate tha
 0.00), and no judge errs on the 12 miniF2F problems.
 
 \paragraph{Where Claude differs from the other families.}
+% DRAFT v26 (Dec 20): "nine" -> "ten" (complex analysis, +0.05, is inside the range); the two areas named are
+% those whose interval lies above 0 (judge_families/analysis/REPORT.md).
 We compare the mean recall of the two Claude judges with the mean recall of the five other judges on the same
 problems (Figure~\ref{fig:judge-families-errors}C).
-In nine of the eleven areas the difference lies between $-0.06$ and $+0.10$; Claude is higher on fields and
+In ten of the eleven areas the difference lies between $-0.06$ and $+0.10$; Claude is higher, with an interval
+above 0, on fields and
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result.
 polynomials (+0.17 [0.04, 0.36], 7 problems) and complex analysis (+0.05 [0.01, 0.10], 12 problems).
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
@@ -118,7 +123,8 @@ problems it labelled).
   \label{fig:judge-families-errors}
 \end{figure*}
 
-\paragraph{What the errors do to the switch ratio.}
+% DRAFT v26 (Dec 20): heading names the quantity ($\rho_{\mathrm{wp}}$), not "switch ratio" (used for the raw ratio elsewhere).
+\paragraph{What the errors do to $\rho_{\mathrm{wp}}$.}
 An area switch is a change of label between two steps of a proof; $\rho_{\mathrm{wp}}$ is the switch rate of
 adjacent steps divided by the switch rate of far-apart steps with matched content, within the same proof.
 To see how a judge's errors would move it, we take the Claude consensus labels of the pilot set, the Mathlib proofs both Claude judges labelled, replace
@@ -141,8 +147,10 @@ Neither kind of corruption lowers the mean of $\rho_{\mathrm{wp}}$ over draws by
 draw is 0.885): judge errors move it toward 1 or leave it about where it was,
 % DRAFT v24 (Dec 20): condition of the cited appendix restored (independent errors; sections/confound.tex), and
 % persistent errors pointed to, so this does not conflict with the main text's 0.745 to 1.011 over all error settings.
+% DRAFT v27 (Dec 21): round 11: "or none" added, since the 0.96 end is the labeller without errors (sections/confound.tex;
+% results/review3/calibration/REPORT.md: 0.957 at noise 0, 0.973 to 1.003 with independent errors).
 in line with the calibration in Appendix~\ref{app:confound-calibration}, where synthetic labels without an
-order effect and with independent errors give ratios between 0.96 and 1.00; errors that persist along a proof can
+order effect and with independent errors or none give ratios between 0.96 and 1.00; errors that persist along a proof can
 reach the judges' 0.90 with no order (Appendix~\ref{app:error_persistence}).
 
 \begin{figure}[t]

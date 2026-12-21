@@ -2,15 +2,16 @@
 % Suggested table-of-contents entry: "Area paths of proof-search attempts".
 % Numbers from: python -m markov_lean.search_paths (results/search_paths/REPORT.md, 2,000 bootstrap resamples);
 % judge paragraph from the same run with --judge-labels and --human-judge-labels (see results/search_paths/README.md).
-% Figure: paper/figures/search_paths.pdf. Speculative statements are marked [speculative].
+% Figure: paper/figures/search_paths.pdf. Speculative statements end with (speculative), as in the other appendices.
 \section{Area paths of proof-search attempts}
 \label{app:search-paths}
 
 % DRAFT: wording is the author's to set.
 
 % DRAFT v23 (Dec 20): appendix references read "Appendix" (they read "Section T").
+% DRAFT v27 (Dec 21): round 7: "leaves the solve rate where it was" / "unchanged" to "barely changes", as Section 7 (Appendix T: +0.8 [+0.0, +2.0] points on miniF2F, 4 fewer lemmas at full weight).
 Appendix~\ref{sec:search} reports that reweighting candidate tactics by area
-leaves the solve rate where it was. This appendix reads the saved search trees
+barely changes the solve rate. This appendix reads the saved search trees
 of those runs to ask how the search itself moves between areas, and whether
 that movement says anything about which attempts fail.
 
@@ -75,7 +76,9 @@ dominant area (the area most of their labelled steps have; Appendix~\ref{app:dyn
 it, has no room to appear.
 
 % DRAFT v24 (Dec 20): "wander" replaced, as in the title.
-\paragraph{Failed attempts neither stall in one area nor move between areas.}
+% DRAFT v26 (Dec 20): '[speculative]' marker moved to the end of the sentence as '(speculative)', as in the other appendices;
+% heading 'neither stall ... nor move' -> 'show no clear sign of' (the constant-label interval is [0.0, +17.5]).
+\paragraph{Failed attempts show no clear sign of stalling in one area or of moving between areas.}
 To compare attempts of equal length we take the first four expansions of
 every miniF2F attempt not yet solved after them: 833 attempts on 123
 theorems, of which 638 end unsolved and 195 are solved later. With confident
@@ -84,10 +87,12 @@ expansions off the root area is 0 for both groups. With constant labels the
 share is 5.2\% for attempts that end unsolved and 0 for those solved later, a
 difference of +5.2 points [0.0, +17.5]; over eight expansions (614 attempts,
 % DRAFT v23 (Dec 20): upper end corrected to results/search_paths/README.md (first 8 expansions, constants: +0.074 [0.000, 0.227]).
-only 34 solved later) it is +7.4 points [0.0, +22.7]. \emph{[speculative]}
-The direction would fit failed attempts drifting slightly, but both intervals
-reach zero and the label covers few states.
+only 34 solved later) it is +7.4 points [0.0, +22.7].
+Both intervals reach zero and the label covers few states; the direction would
+% DRAFT v27 (Dec 21): trim2 5c (author's call: drop the tag): "(speculative)" removed; "would fit" carries the hedge
+fit failed attempts drifting slightly.
 
+% DRAFT v26 (Dec 20): '[speculative]' marker moved to the end of the sentence as '(speculative)', as in the other appendices.
 \paragraph{Judge labels show the same picture.}
 The free labels cover few search states, so we also asked two of the judges,
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
@@ -121,13 +126,14 @@ AUROC by $-0.033$
 between judges rather than noise within one: on the 130 windows StepFun answered
 in both runs, at the same prompt and temperature 0, it gave the same window
 area 96.9\% of the time. On the 61\% of window states where the two judges
-agree, no attempt changes area. \emph{[speculative]} As a rough
+agree, no attempt changes area. As a rough
 scale, the same judges' labels of the first four steps of human research
 formalisations (Carleson's theorem, the prime number theorem and sphere
 packing) span two areas in 26.5\% [22.9, 30.3] of proofs under Nemotron and
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 14.7\% [11.7, 18.0] under StepFun. Those judges saw whole proofs, and the
 material is research mathematics rather than competition problems, so the
+% DRAFT v27 (Dec 21): trim2 5c (author's call: drop the tag): "(speculative)" removed; "only suggests" carries the hedge
 gap only suggests that search windows move less than human proofs do.
 
 \paragraph{What does separate failed attempts early.}
@@ -158,18 +164,22 @@ area priors and the fifth under random scores (medians). The 12-expansion run
 and PutnamBench give the same picture (Table~\ref{tab:search-paths-divergence}).
 % DRAFT v24 (Dec 20): "null result" reworded; "less than" -> "no more than", to match the heading (identical
 % sequences 59.9% and 59.9% against 52.8% for random scores, intervals overlapping).
-Together with the previous paragraphs this explains why the area priors leave the solve rate unchanged in
+% DRAFT v27 (Dec 21): round 7: "leaves the solve rate where it was" / "unchanged" to "barely changes", as Section 7 (Appendix T: +0.8 [+0.0, +2.0] points on miniF2F, 4 fewer lemmas at full weight).
+Together with the previous paragraphs this explains why the area priors barely change the solve rate in
 Appendix~\ref{sec:search}: the eight candidates at a node rarely lead to
 different areas, so an area score has little to choose between, and the
 prior changes the search no more than random scores do.
 
+% DRAFT v26 (Dec 20): '[speculative]' marker moved to the end of the sentence as '(speculative)', as in the other appendices.
 \paragraph{What this means for steering search by area.}
-\emph{[speculative]} At the scale of competition problems a search attempt
+At the scale of competition problems a search attempt
 does not stall in one area in any way these labels can see, because solved
 attempts stay in one area too. A tool that watches for a search stuck in one
-area would need longer,
+% DRAFT v27 (Dec 21): trim2 5c (author's call: drop the tag): "(speculative)" removed; "would need" to "may need"
+area may need longer,
 Mathlib-scale proofs, where human proofs do move between areas, and labels
 % DRAFT v23 (Dec 20): stale sentence replaced; the judges have labelled the 833 windows (paragraph on judge labels above).
+% DRAFT v27 (Dec 21): trim2 5c (author's call: drop the tag): "(speculative)" removed
 that hold up on the goals the prover produces. The judge labels of the 833
 four-expansion windows above are a first such check on competition goals, and
 they too find almost no movement.
@@ -185,6 +195,8 @@ edges that keep the goal's target (the statement still to be proved; open marker
 proofs of one to six tactics whose labelled states span two or more areas,
 with confident classifier labels (probability $\geq 0.5$) and constant labels.
 % DRAFT v24 (Dec 20): panel C's last row (All four) explained.
+% DRAFT v26 (Dec 20): figure redrawn from results/search_paths/summary.json; panel C label 'LM log-prob.' ->
+% 'Language-model log-prob.' (LM was undefined); values unchanged.
 \textbf{C}: AUROC for an attempt ending unsolved, from its first four
 expansions, among the 833 miniF2F attempts still open after them; the last row is the logistic model on all four
 features; dashed line at chance. Bars are 95\% bootstrap intervals over theorems.}

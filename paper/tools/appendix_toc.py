@@ -37,14 +37,15 @@ SUPPORTS = {
     "app:haiku-noise": r"noise and Haiku's context gap, Sec.~\ref{sec:switches}",
     "app:label-alignment": r"off-by-one labels, Sec.~\ref{sec:switches}",
     "app:paired-stats": r"paired tree contrasts and shift curve, Sec.~\ref{sec:switches}",
-    "app:proof-view-step": r"one step per request, Sec.~\ref{sec:switches}",
-    # DRAFT r34: the Haiku one-step-per-request run, a subsection next to app:proof-view-step.
-    "app:haiku-proof-view": r"one step per request, Haiku, Sec.~\ref{sec:switches}",
+    # DRAFT v27 (Dec 21): trim 8a: the StepFun and Haiku one-step runs and the no-proof-label control are one
+    # subsection; app:haiku-proof-view, app:proof-view-wide and app:haiku-no-proof-label are now subsubsections.
+    "app:proof-view-step": r"one step per request; no proof-level label, Sec.~\ref{sec:switches}",
     "app:reading-order": r"copying along the reading order, Sec.~\ref{sec:switches}",
     "app:repo-order-compare": r"repositories against Mathlib, Sec.~\ref{sec:cases}",
     "app:rerun-blocks": r"measured one-step shifts, Sec.~\ref{sec:switches}",
     "app:shift-joint": r"shift share and the no-order range, Sec.~\ref{sec:switches}",
-    "app:tree-null-ratio": r"tree ratio against its permutation, Sec.~\ref{sec:tree}",
+    # DRAFT v26 (Dec 20): title and support line no longer cut off after "permutation".
+    "app:tree-null-ratio": r"tree ratio against its permutation baseline, Sec.~\ref{sec:tree}",
     "app:wt:rh": r"Riemann hypothesis walkthrough, Sec.~\ref{sec:cases}",
     "app:repro": r"data, code and the source of every number, Sec.~\ref{sec:data}",
     # DRAFT r17: every appendix subsection the main text cites is now listed (A.1, A.2, C.3, C.5, C.6, G.1, V.1, X.3).
@@ -52,33 +53,40 @@ SUPPORTS = {
     "app:data-flow": r"the population behind each count",
     "app:area-chord": r"prevalence by rule and merged codes, Secs.~\ref{sec:reliability} and~\ref{sec:discussion}",
     "app:confound": r"$\rho_{\mathrm{wp}}$, Sec.~\ref{sec:coherence-def}",
-    "app:review-checks": r"Table~\ref{tab:three-ratios}, Sec.~\ref{sec:switches}",
-    "app:spec-resampling": r"resampling units; shuffled order by judge, Sec.~\ref{sec:switches}",
+    # DRAFT v26 (Dec 20): round 4: Tables three-ratios and contexts now sit in Appendix B, so no line names them as a
+    # main-text claim (review-checks, error_persistence, names-hidden-vs-batched, one-goal, claude-one-goal, judge-free-agree); subject-notation has no
+    # main-text claim (Sec. 7 cites only Appendix B for MSC classes).
+    "app:review-checks": r"coherence checks, Sec.~\ref{sec:switches}",
+    # DRAFT v26 (Dec 20): round 6: D.2 is cited only in Sec. reliability (disagreements at switches), not Sec. switches.
+    "app:spec-resampling": r"disagreements at switches, Sec.~\ref{sec:reliability}; resampling units",
     # DRAFT r24: the relabelling sentence left Section switches; pointer now names the use that still holds.
     "app:order_trims": r"per-area error profiles, App.~\ref{app:error_persistence}",
-    "app:noise_lag": r"noise and the one-goal gap, Sec.~\ref{sec:switches}",
+    # DRAFT v26 (Dec 20): round 3: support lines checked against where the main text cites each appendix (C.5 for
+    # the matched subset, Sec. 2.3; G.3, L.6 and H.2 have no main-text claim or sit in Table 1 or Table three-ratios;
+    # N.1 to N.3 are background; O.2 holds the area filter; F.3's long proofs belong to Sec. 2's 48-step rule).
+    "app:noise_lag": r"matched subset and the one-goal gap, Secs.~\ref{sec:coherence-def} and~\ref{sec:switches}",
     "app:rechecks": r"judge-free chance level, StepFun goal tree, Sec.~\ref{sec:switches}",
     "app:context-free": r"goal-only labellers, Secs.~\ref{sec:reliability} and~\ref{sec:switches}",
     # DRAFT r24: pointers checked against where the main text cites each appendix (sections/reframe/*.tex).
-    "app:error_persistence": r"no-order range, Sec.~\ref{sec:switches} and Table~\ref{tab:three-ratios}",
+    "app:error_persistence": r"no-order range, Sec.~\ref{sec:switches}",
     "app:goal_focus": r"where label coherence sits, Sec.~\ref{sec:switches}",
     "app:goal_tree": r"goal tree, Sec.~\ref{sec:tree}",
     "app:tree-no-order": r"no-order range for tree edges, Sec.~\ref{sec:tree}",
     "app:routine-tactics": r"routine steps removed, Sec.~\ref{sec:switches}",
-    "app:names-hidden-vs-batched": r"StepFun rows of Table~\ref{tab:three-ratios}",
-    "app:claude-one-goal": r"Claude rows of Table~\ref{tab:contexts}, Sec.~\ref{sec:switches}",
+    "app:names-hidden-vs-batched": r"StepFun whole-proof and goal-only labels, Sec.~\ref{sec:switches}",
+    "app:claude-one-goal": r"Claude one-goal labels, Sec.~\ref{sec:switches}",
     # DRAFT r24: new subsection with the population checks.
-    "app:population-checks": r"reweighting, long proofs, Secs.~\ref{sec:switches} and~\ref{sec:discussion}",
+    "app:population-checks": r"reweighting, Sec.~\ref{sec:switches}; long proofs, Sec.~\ref{sec:method}",
     "app:two-judge-model": r"latent-class model, Sec.~\ref{sec:reliability} and Figure~\ref{fig:reliability}A",
     "app:third-judge": r"judge choice and the StepFun judge, Secs.~\ref{sec:method} and~\ref{sec:reliability}",
     "app:judge-switch-replication": r"single switches replicate poorly, Sec.~\ref{sec:reliability}",
-    "app:judge-families": r"judges from other developers, Sec.~\ref{sec:reliability}",
+    "app:judge-families": r"judges from other families, Sec.~\ref{sec:reliability}",  # round 5: "families", as the main text
     "app:gold-by-area": r"accuracy by area, Sec.~\ref{sec:reliability}",
     # DRAFT r20: two subsections the main text now cites.
     "app:gold-by-source": r"accuracy without name cues, Sec.~\ref{sec:reliability}",
-    "app:folder-echo": r"labels and the theorem's folder, Sec.~\ref{sec:reliability}",
-    "app:goal-constants": r"a judge-free labeller, Sec.~\ref{sec:prev-mathlib}",
-    "app:judge-free-agree": r"judge-free agreement with switches, Sec.~\ref{sec:switches}",  # r14: "floor" dropped
+    "app:folder-echo": r"labels and the theorem's folder; no main-text claim",
+    "app:goal-constants": r"judge-free labellers, Table~\ref{tab:depends}",  # v27 trim 8i: plural
+    "app:judge-free-agree": r"judge-free agreement with switches, Table~\ref{tab:depends}",  # r14: "floor" dropped; round 4: Table 1 prints its 22.1%
     "app:expert": r"expert check, Sec.~\ref{sec:reliability}",
     "app:ppi_exact": r"exact intervals, expert-corrected rate, Secs.~\ref{sec:coherence-def} and~\ref{sec:reliability}",
     "app:dynamics": r"detours and dominant area, Sec.~\ref{sec:home}",
@@ -98,8 +106,9 @@ SUPPORTS = {
     # DRAFT r17: the prover results now sit in Sec. 4.4, and the walkthroughs support the case studies of Sec. 4.5.
     "sec:search": r"provers, Sec.~\ref{sec:premises}",
     "app:search-paths": r"background to the provers, Sec.~\ref{sec:premises}",
-    "sec:suggest": r"next-area prediction, Sec.~\ref{sec:home}",
-    "app:next-area-heldout": r"next area from one-goal labels, Sec.~\ref{sec:transitions}",
+    # DRAFT v26 (Dec 20): Section 5 no longer makes a next-area prediction claim (next_area_heldout.tex:116).
+    "sec:suggest": r"no main-text claim",
+    "app:next-area-heldout": r"no main-text claim",
     "app:move-bonus": r"no main-text claim",
     "app:embed": r"no main-text claim",
     "app:formal": r"definitions behind Sec.~\ref{sec:coherence-def}",
@@ -107,49 +116,49 @@ SUPPORTS = {
     "app:lean": r"no main-text claim",
     "app:related": r"Sec.~\ref{sec:related}",
     # DRAFT r27: subsections that hold text moved out of the main body, and the Figure 2A proof.
-    "app:related-main": r"related work in full, Sec.~\ref{sec:related}",
+    # DRAFT v27 (Dec 21): trim 8l: app:related-main and app:related-more merged into app:related (one list).
     "app:tree-view-proof": r"Figure~\ref{fig:tree-view}A, Appendix~\ref{app:main-figures}",
     "app:main-full": r"every check behind Secs.~\ref{sec:reliability} and~\ref{sec:switches}",
-    "app:downstream": r"retrieval and proof search, Sec.~\ref{sec:premises}",
+    # DRAFT v27 (Dec 21): trim 8n: app:downstream cut (its content is in app:retrieval, app:retrieval-recall, sec:search).
     # r33: entries checked against where sections/reframe/*.tex cites each label (judge-prompt, area-chord,
     # claude-one-goal, third-judge, goal-constants, ppi_exact, projects-like, main-full corrected).
     # r31: every appendix subsection is listed, including those the main text reaches only through their section.
     "app:order_sim": r"persistent errors without order, Sec.~\ref{sec:switches}",
     "app:coherence-robustness": r"ratio across label sources and codes, Sec.~\ref{sec:switches}",
-    "app:one-goal": r"StepFun one goal per call, Table~\ref{tab:three-ratios}",
+    # DRAFT v26 (Dec 20): the 269-proof run is the StepFun row of Table contexts, not of Table three-ratios (review_checks.tex).
+    "app:one-goal": r"StepFun one goal per call, Sec.~\ref{sec:switches}",
     "app:bridge": r"no main-text claim",
     "app:context-pull": r"one goal read in different proofs, Sec.~\ref{sec:switches}",
     "app:propensity": r"propensity weights for $\rho_{\mathrm{wp}}$, Sec.~\ref{sec:switches}",
-    "app:subject-notation": r"subject or notation at switches, Sec.~\ref{sec:discussion}",
+    "app:subject-notation": r"no main-text claim",
     "app:ts-order": r"order beyond the area mix, Sec.~\ref{sec:transitions}",
     "app:ts-direction": r"direction and potentials, Figure~\ref{fig:transitions}B",
-    "app:ts-clusters": r"two groups of areas, Sec.~\ref{sec:groups}",
+    "app:ts-clusters": r"two groups of areas, Table~\ref{tab:depends}",
     "app:ts-mixing": r"how fast the area is forgotten, Figure~\ref{fig:transitions}C",
     "app:ts-hubs": r"hubs and bridges, Figure~\ref{fig:transitions}D",
     # DRAFT rebuild v1 (Dec 16): subsections added with the main-text rebuild.
-    "app:ts-main-map": r"main text and long versions, Secs.~\ref{sec:reliability} and~\ref{sec:transitions}",
-    "app:judge-stability": r"structure across judges, Sec.~\ref{sec:groups}",
+    # DRAFT v27 (Dec 21): trim 8g: app:ts-main-map merged into app:data-flow.
+    "app:judge-stability": r"structure across judges, Sec.~\ref{sec:transitions}",
     "app:transfer": r"Figure~\ref{fig:repositories}C, Sec.~\ref{sec:projects}",
     # DRAFT v17: subsections cited from the main text.
     "app:context-structure": r"structure by reading context, Sec.~\ref{sec:transitions}",
     "app:one-goal-wide": r"Table~\ref{tab:depends}, every Mathlib proof, Secs.~\ref{sec:switches} and~\ref{sec:transitions}",
     "app:arrival-baseline": r"arrival against base rates, Sec.~\ref{sec:transitions}",
     "app:transfer-human": r"transfer from human-written repositories, Sec.~\ref{sec:projects}",
-    "app:haiku-no-proof-label": r"no proof-level label, Sec.~\ref{sec:switches}",
-    "app:embedding-cells": r"sentence-encoder cells, Sec.~\ref{sec:switches}",
-    "app:proof-view-wide": r"one step per request on random proofs, Sec.~\ref{sec:switches}",
-    "app:retrieval-recall": r"transition-aware retrieval, Sec.~\ref{sec:premises}",
+    # DRAFT v27 (Dec 21): trim2 3b: Section 4 no longer mentions sentence-encoder cells; Section 2.3 (sec:coherence-def) cites this appendix.
+    "app:embedding-cells": r"sentence-encoder cells, Sec.~\ref{sec:coherence-def}",
+    "app:retrieval-recall": r"area filter and transition-aware retrieval, Sec.~\ref{sec:premises}",
     "app:main-figures": r"reading contexts and goal tree in full, Secs.~\ref{sec:reliability} and~\ref{sec:switches}",
     "app:triggers-terms": r"definitions for App.~\ref{app:triggers}",
     "app:triggers-families": r"no main-text claim",
     "app:triggers-length": r"no main-text claim",
     "app:triggers-disagree": r"judge disagreements, Sec.~\ref{sec:reliability}",
     "app:triggers-noise": r"disagreements and the ratio, Proposition~\ref{prop:noise}",
-    "app:triggers-equal-goals": r"different areas for equal goals, Sec.~\ref{sec:reliability}",
-    "app:triggers-limits": r"limits of App.~\ref{app:triggers}",
-    "app:lh-reuse": r"reuse of crossing lemmas, Sec.~\ref{sec:premises}",
-    "app:lh-at-switch": r"lemmas cited at switches, Sec.~\ref{sec:premises}",
-    "app:lh-history": r"switching by file age and depth, Sec.~\ref{sec:premises}",
+    "app:triggers-equal-goals": r"different areas for equal goals; no main-text claim",
+    "app:triggers-limits": r"scope of App.~\ref{app:triggers}",  # v27 trim 8h: heading now "Scope"
+    "app:lh-reuse": r"reuse of crossing lemmas, background to Sec.~\ref{sec:premises}",
+    "app:lh-at-switch": r"lemmas cited at switches, background to Sec.~\ref{sec:premises}",
+    "app:lh-history": r"switching by file age and depth, background to Sec.~\ref{sec:premises}",
     "app:wt:navier_stokes": r"Navier--Stokes walkthrough, Sec.~\ref{sec:cases}",
     "app:wt:euler": r"Euler equations walkthrough, Sec.~\ref{sec:cases}",
     "app:wt:sphere_packing": r"sphere packing walkthrough, Sec.~\ref{sec:cases}",
@@ -165,19 +174,18 @@ SUPPORTS = {
     "app:formal-premise": r"definitions behind App.~\ref{app:bridge}",
     "app:formal-prior": r"area prior, Sec.~\ref{sec:premises}",
     "app:formal-embed": r"definitions behind App.~\ref{app:embed}",
-    "app:related-more": r"earlier provers and further strands, Sec.~\ref{sec:related}",
 }
 
 # DRAFT r18: shorter contents-page titles for the two sections whose full titles overran the line.
 SHORT = {
-    "app:claude-one-goal": r"The Claude judges on one goal, with neighbours or lemmas",
+    # DRAFT v26 (Dec 20): round 3: the subsection's own title (rows wrap under a hanging indent since r18).
+    "app:claude-one-goal": r"The Claude judges one goal at a time and with neighbours or lemmas",
     "app:rerun-blocks": r"Two identical Haiku calls: shifted labels and blocks",
     "app:shift-joint": r"Labels one step off: three estimates together",
-    "app:tree-null-ratio": r"The goal-tree ratio against its permutation",
+    "app:tree-null-ratio": r"The goal-tree ratio against its permutation baseline",
     "app:paired-stats": r"Paired tree contrasts and the shift curve",
     "app:rechecks": r"Four further checks",
     "app:routine-tactics": r"The headline without routine tactics or classes 03, 06 and 68",
-    "app:haiku-proof-view": r"Haiku with the whole proof shown, one step per request",
 }
 
 INPUT = re.compile(
@@ -217,7 +225,10 @@ def main():
         "% DRAFT (Dec 14 r13): contents page turned into a map: each line names the main-text claim it supports.",
         "\\noindent{\\large\\bfseries Appendix contents}\\par\\medskip",
         "{\\small\\setlength{\\parindent}{0pt}",
-        "Each line gives the appendix, its page and, in italics, the main-text section or claim it supports.\\par",
+        "Each line gives the appendix, its page and, in italics, the main-text section or claim it supports. "
+        # DRAFT v26 (Dec 20): round 3: the appendix-only word in titles glossed at its first use (defined in App. A).
+        "In titles, \\emph{coherence} is the main text's order within proofs (Section~\\ref{sec:switches}); "
+        "Appendix~\\ref{app:data-flow} defines this and the other words used only in the appendix.\\par",
     ]
     for sub, title, label in sections():
         if label in GROUPS:

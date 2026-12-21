@@ -3,6 +3,10 @@
     python -m markov_lean.home_model --consensus /tmp/work/consensus.parquet \\
         --transitions /tmp/work/transitions.parquet --out results/robustness/home_model
 
+From a clean checkout, ``--from-repro DIR`` first writes those two tables in DIR from the committed
+``data/repro`` labels and steps (``build_inputs``); ``--figure-only`` redraws the figure from the committed
+``simulation.csv``.
+
 No API call and no deep learning: counting and expectation-maximisation (EM) in numpy, about 20 minutes on
 one core (half of it the each-judge-alone check). The input is the sequence of consensus areas of each proof (the two-digit Mathematics Subject
 Classification (MSC) code on which both Claude judges agree, in step order), the same sequences as
@@ -1100,6 +1104,21 @@ def run(consensus: str, transitions: str, out: str, folds: int = 5, reps: int = 
     return summary
 
 
+def build_inputs(labels: str, steps: str, out_dir: str | Path) -> tuple[str, str]:
+    """Write the two input tables from committed files: the consensus areas of each step (``area_dynamics``,
+    steps where both Claude judges agree) and each proof's Mathlib file and folder (from its file path)."""
+    from . import area_dynamics as AD
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    lab, st = pd.read_parquet(labels), pd.read_parquet(steps)
+    areas = AD.consensus_areas(lab)
+    areas[KEY + ["area"]].to_parquet(out_dir / "consensus.parquet", index=False)
+    t = AD.transitions(areas, st)
+    t.rename(columns={"proof_id": "pid"})[["pid", "file", "folder"]].drop_duplicates("pid").to_parquet(
+        out_dir / "transitions.parquet", index=False)
+    return str(out_dir / "consensus.parquet"), str(out_dir / "transitions.parquet")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--consensus", default="/tmp/work/consensus.parquet")
@@ -1113,7 +1132,13 @@ def main(argv: list[str] | None = None) -> int:
                     help="judge labels for the each-judge-alone check ('' to skip)")
     ap.add_argument("--steps", default="data/pilot3/sample_steps.parquet")
     ap.add_argument("--figure-only", action="store_true", help="redraw the figure from simulation.csv in --out")
+    ap.add_argument("--from-repro", metavar="DIR", default=None,
+                    help="first build --consensus and --transitions in DIR from data/repro/pilot_judge_labels.parquet "
+                         "and data/repro/pilot_steps.parquet (and use those two files for --labels and --steps)")
     a = ap.parse_args(argv)
+    if a.from_repro:
+        a.labels, a.steps = "data/repro/pilot_judge_labels.parquet", "data/repro/pilot_steps.parquet"
+        a.consensus, a.transitions = build_inputs(a.labels, a.steps, a.from_repro)
     if a.figure_only:
         names = list(make_models(1))[:4]
         obs, sims = curves_from_table(pd.read_csv(Path(a.out) / "simulation.csv"), names)

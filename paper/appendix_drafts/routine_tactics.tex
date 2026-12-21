@@ -49,13 +49,23 @@ ratio of a variant to all steps uses a paired bootstrap over the same resampled 
 
 % DRAFT (Dec 14 r13): sample B described with the complete run (1,000 sampled, 982 labelled whole, all 1,000 one
 % goal at a time); the hidden items stated as in the names-hidden appendix; 'still going' sentence removed.
+% DRAFT v26 (Dec 20): why Haiku's and Sonnet's all-steps values (0.846, 0.865) differ from Table depends (0.845,
+% 0.863): scored on all their own steps (results/rebuild/one_goal_wide/RHO.md, haiku/A vs sonnet/A row). r2: why the
+% StepFun sample A values (0.911, 0.977) differ from Appendix one-goal (0.860, 0.945): C.build_matrices on all pilot
+% steps (routine_tactics.py) and one-goal labels scored on all 5,160 steps (REPORT.md) against 4,237 shared steps.
 \paragraph{Labellers.} Besides the consensus and the two Claude judges, we use the StepFun judge of
 Appendix~\ref{app:one-goal} on its two samples of Mathlib proofs: on sample A (269 proofs labelled whole) it read
 each proof whole and, separately, one goal per call; on sample B (1{,}000 sampled proofs, 982 labelled whole and all
 1{,}000 one goal per call) it read each proof whole and, separately, one goal per call with the theorem's name, its
 statement and the other steps hidden (Appendix~\ref{app:names-hidden-vs-batched}). Each labeller is scored on all
 the steps it labelled, so the sample B values differ slightly from those of Table~\ref{tab:three-ratios}, which keeps
-the \resOGBSteps{} steps labelled in both conditions.
+the \resOGBSteps{} steps labelled in both conditions. For the same reason Haiku's and Sonnet's all-steps values
+(0.846 and 0.865) differ slightly from the 0.845 and 0.863 of Table~\ref{tab:depends}, which keep the steps the
+goal-only labels share.
+% DRAFT v27 (Dec 21): round 13: 'gap is larger' read as the whole-proof/one-goal gap, which is smaller here; both values are higher.
+On sample A both values are higher (0.911 and 0.977 here against 0.860 and 0.945 in
+Appendix~\ref{app:one-goal}), because this run fits the similarity measures, and so the cells, on all pilot proofs
+rather than on the 300 sampled, and scores the one-goal labels on all 5{,}160 of their steps.
 
 \paragraph{The headline ratio.} Table~\ref{tab:routine-tactics} and Figure~\ref{fig:routine-tactics}(A) give
 $\rho_{\mathrm{wp}}$ under each rule. For the consensus, removing routine steps (16{,}009 labelled steps, 17.6\%;
@@ -74,12 +84,13 @@ both rules (0.983 [0.904, 1.062]); on sample A, 0.911 [0.810, 1.021] with all st
 both rules.
 
 % DRAFT (Dec 14 r13): names-hidden values and the paired ratios on sample B from the complete run.
+% DRAFT v26 (Dec 20): "shows some order" softened: both one-goal intervals without routine steps include 1.
 \paragraph{Against a labeller that reads one goal at a time.} The one-goal labels move the other way from where
 % DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
 they start. On sample B the statement-hidden one-goal labels give 0.997 [0.949, 1.047] with all steps and 0.961
 [0.905, 1.017] without routine steps (ratio 0.963 [0.924, 1.004]); on sample A the one-goal labels give 0.977
-[0.900, 1.064] and 0.926 [0.845, 1.020]. A labeller that sees one goal at a time thus shows some order once routine
-steps are gone, as expected if goal content alone makes the non-routine steps of a proof look alike. To compare
+[0.900, 1.064] and 0.926 [0.845, 1.020]. A labeller that sees one goal at a time thus moves toward order once routine
+steps are gone (both intervals still include 1), as expected if goal content alone makes the non-routine steps of a proof look alike. To compare
 the consensus with a one-goal labeller on identical pairs, we keep the steps labelled by both, remove a step
 under a rule when either label calls for it, and divide the consensus ratio by the one-goal ratio, with a paired
 bootstrap. On sample B this ratio is 0.847 [0.787, 0.912] with all steps, 0.890 [0.819, 0.972] without routine
@@ -88,10 +99,11 @@ without closing steps. On sample A it is 0.884 [0.775, 1.006] with all steps, 0.
 routine steps and 0.998 [0.845, 1.195] with both rules.
 % DRAFT (Dec 14 r13): share of the gap restated from the complete run (about a quarter at routine steps, about
 % three quarters at closing steps).
+% DRAFT v27 (Dec 21): round 9: mechanism hedged ("labels" to "may label"), as the Reading below gives it only as a suggestion
 So the consensus ratio itself does not depend on routine steps, but part of its gap to a one-goal labeller sits at
 routine and closing steps: on sample B, about a quarter of the gap goes without routine steps and about three
-quarters without closing steps. There a judge that reads the whole proof labels the step with its neighbours' area,
-and a judge that reads only the goal does not.
+quarters without closing steps. There a judge that reads the whole proof may label the step with its neighbours' area,
+where a judge that reads only the goal does not.
 
 \paragraph{Proof-level prevalence.} Figure~\ref{fig:routine-tactics}(B) gives the share of proofs with a switch.
 % DRAFT (Dec 14 r13): the all-steps interval is the main text's (\resSwitchJudgeHasLo{} to \resSwitchJudgeHasHi{});
@@ -116,19 +128,22 @@ whose 03/06/68 labels make up a larger part of its switches.
 % DRAFT (Dec 14 r13): reading restated from the complete run: without routine steps the interval no longer includes
 % 1 on sample B; without closing steps it does on both samples.
 % DRAFT (Dec 14 r15): wording: label coherence, not an established order effect.
+% DRAFT v26 (Dec 20): the conclusion from the 15/11/7/4/5% comparison stated as a suggestion (no paired interval).
 The coherence relative to a one-goal labeller is smaller without routine steps (about 11\% fewer switches
 instead of 15\% on sample B, whose interval still excludes 1; 7\% on sample A, whose interval includes 1) and
-smaller still without closing steps (4\% and 5\%, both intervals including 1), so part of what the whole-proof
-judges add is carrying an area through side-condition and closing steps. The
+smaller still without closing steps (4\% and 5\%, both intervals including 1). These differences have no paired
+interval, but they suggest that part of what the whole-proof judges add is carrying an area through side-condition
+and closing steps. The
 list of routine tactics is a choice; the narrow list of arithmetic closers and the list-free rule on closing steps
 bracket it and give the same picture.
 
 \begin{table*}[t]
   \centering
   \footnotesize
+  % DRAFT v27 (Dec 21): round 9: "about 1% or less" to "2% or less" (pairs form, consensus -1.7%; no closing steps, Sonnet -1.8%; routine_tactics REPORT)
   \caption{The within-proof matched ratio $\rho_{\mathrm{wp}}$ (adjacent steps against far steps of the same proof
-  at matched goal similarity; below 1 means neighbours switch less than their content predicts) changes by about
-  1\% or less for the Claude labellers when routine tactics or the MSC classes 03, 06 and 68 are left out. Removed:
+  at matched goal similarity; below 1 means neighbours switch less than their content predicts) changes by 2\% or
+  less for the Claude labellers when routine tactics or the MSC classes 03, 06 and 68 are left out. Removed:
   labelled steps and proofs (with fewer than two labelled steps left) removed from the consensus (the area both
   Claude judges give a step). StepFun B: the StepFun judge on sample B reading whole proofs (982 proofs) and one goal
   % DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
@@ -162,12 +177,15 @@ bracket it and give the same picture.
   \centering
   % DRAFT v24 (Dec 20): figure legend renamed (``Step batched'' to ``Step whole proof'', ``names hidden'' to
   % ``statement hidden''; routine_tactics.display_name); plotted values unchanged (plot area pixel-identical).
+  % DRAFT v26 (Dec 20): legend redrawn from summary.json with ``StepFun'' for ``Step'' (routine_tactics.redraw), so the
+  % caption gloss is dropped; the StepFun samples' readings named with the context macros.
   \includegraphics[width=\textwidth]{figures/fig_routine_tactics.pdf}
   \caption{Leaving out routine tactics or the MSC classes 03, 06 and 68 moves the headline ratio little and the
   share of proofs with a switch by a few points. (A) Within-proof matched ratio $\rho_{\mathrm{wp}}$ under each
-  rule for the Claude consensus, each Claude judge and the StepFun judge (``Step'' in the panels) on its two samples
+  rule for the Claude consensus, each Claude judge and the StepFun judge on its two samples
   % DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
-  (whole proof, one goal per call, and one goal per call with the theorem name and statement hidden); dashed line at 1 (no order effect).
+  (\cWhole{} on both, one goal per call with the statement shown, \cStmt, on sample A, and one goal per call with the
+  theorem name and statement hidden on sample B); dashed line at 1 (no order effect).
   % DRAFT (Dec 14 r14): figure redrawn from the complete run's saved values; the partial-run note removed.
   All values are from the complete runs, as in Table~\ref{tab:routine-tactics}.
   (B) Share of proofs with at least two labelled steps that have at least one switch. Bars are 95\% bootstrap

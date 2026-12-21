@@ -43,7 +43,8 @@ remain open to the context effect of Section~\ref{sec:switches}.
 
 % DRAFT blind: results/reframe/blind_check/REPORT.md and summary.json; design in data/expert/blind/design.json
 % (expert_labels.py sample-blind); exact intervals from ppi_exact.py. No labelling time reported.
-\subsection{A second pass with the goal alone}
+% DRAFT v26 (Dec 20): "second pass" renamed "blind pass", the main text's and Figure 2C's name, here and below.
+\subsection{The blind pass: the goal alone}
 \label{app:expert-blind}
 The same author labelled a fresh sample of 100 adjacent pairs of consensus-labelled steps, 50 drawn uniformly with
 replacement from the 9{,}069 judge switches and 50 from the 74{,}200 judge stays, 200 distinct steps in all. A local
@@ -58,21 +59,22 @@ The expert's area equals the consensus on 80.0\% [71.1, 86.7] of the steps from 
 of the steps at the ends of a judge switch (Wilson intervals). The expert also labels a switch in 7 of 50 judge
 switches (14\% [7, 26]) and in 2 of 50 judge stays (4\% [1, 13]).
 % DRAFT r32: the two units told apart (data/expert/blind/labels.csv and design.csv, stratum A1).
+% DRAFT v27 (Dec 21): round 11: Jeffreys interval glossed at first use (defined in app:ppi_exact).
 The 37.0\% counts steps, each end of a switch on its own; the 14\% counts switches, which the expert confirms only by
 giving the two ends different areas. At the 50 judge switches the expert matches the consensus at both ends of 1, at
 one end of 35 and at neither end of 14; at 34 of those 35 it gives the other end the same area, so it agrees on a
 step without confirming the switch. With known stratum weights, the difference
-(prediction-powered) estimator of Appendix~\ref{app:ppi_exact} gives this second, blind goal-only pass an adjacent switch rate of 0.051, exact interval
-[0.011, 0.131] (Jeffreys [0.021, 0.125]), against the judges' 0.109; the ratio of the two is 0.47 [0.10, 1.20]. On
-the 61 pairs with neither step marked unsure (26 switches, 35 stays) the second pass gives 0.004 [0.000, 0.090]. The labeller
+(prediction-powered) estimator of Appendix~\ref{app:ppi_exact} gives this blind goal-only pass an adjacent switch rate of 0.051, exact interval
+[0.011, 0.131] (Bayesian Jeffreys interval of Appendix~\ref{app:ppi_exact}: [0.021, 0.125]), against the judges' 0.109; the ratio of the two is 0.47 [0.10, 1.20]. On
+the 61 pairs with neither step marked unsure (26 switches, 35 stays) the blind pass gives 0.004 [0.000, 0.090]. The labeller
 chose that subset, so it is not a random sample of moves. A percentile bootstrap within strata gives narrower
 intervals ([0.011, 0.107] and [0.000, 0.013]) but under-covers when a stratum holds few switches
 (Appendix~\ref{app:ppi_exact}), so we report the exact ones.
 
 % DRAFT v24 (Dec 20): who labels pointed to Section 3, what they read to Section 4; the second rater named as the
-% check on the one-labeller limit.
+% check on the one-labeller limit. DRAFT v26 (Dec 20): "second pass" -> "blind pass".
 Two readings fit these numbers. The judges may split goals that a reader of the goal alone keeps in one area, or one
-person reading goals alone may keep returning to the areas they know best. Either way the second pass agrees with the
+person reading goals alone may keep returning to the areas they know best. Either way the blind pass agrees with the
 first and with Sections~\ref{sec:reliability} and~\ref{sec:switches}: the switch rate depends on who labels and what
 they read. The pass has one labeller and samples adjacent pairs only, so it cannot estimate the within-proof ratio
 $\rho_{\mathrm{wp}}$, and on its own it does not tell which reading is right; Appendix~\ref{app:second-rater} gives
@@ -121,18 +123,21 @@ areas and of 1 of the 50 judge stays, a corrected adjacent switch rate of 0.027 
 Appendix~\ref{app:ppi_exact}) against 0.051 for the expert and 0.109 for the judges.
 
 % DRAFT v25 (Dec 20): weighted agreement from results/rebuild/blind_weighted/REPORT.md (no API call).
+% DRAFT v26 (Dec 20): over-weighting corrected: 0.5 against 0.109 is about 4.6 times (8.2 was the odds ratio); one-step coverage sentence reworded ("proofs the one-step run labelled"); "slightly more" replaced by the values (no paired interval).
 \paragraph{Agreement weighted to all adjacent moves.} The blind design draws judge switches and stays in equal numbers,
 while switches are 10.9\% of the 83{,}269 adjacent moves, so the plain mean over the 200 goals gives switches about
-eight times their weight. Weighting each goal by its stratum's share of adjacent moves, with a bootstrap over pairs
+four and a half times their weight (0.5 against 0.109). Weighting each goal by its stratum's share of adjacent moves, with a bootstrap over pairs
 within each stratum, gives Table~\ref{tab:blind-weighted}. Both people agree with the consensus on about 75\% of
-goals once weighted, and slightly more with Haiku's goal-only labels, which read the goal alone as the people did;
-the difference is at the judges' switches, where the goal-only labels agree with each person on 62\% to 66\% of goals
-against 37\% to 41\% for the consensus. Haiku's one-step labels cover 76 of the goals, those in proofs that run labelled.
+goals once weighted, and on about 80\% with Haiku's goal-only labels, which read the goal alone as the people did
+(overlapping intervals; no paired difference is estimated); the contrast is at the judges' switches, where the goal-only labels agree with each person on 62\% to 66\% of goals
+against 37\% to 41\% for the consensus. Haiku's one-step labels cover 76 of the goals, those in the proofs the one-step run labelled.
 
 \begin{table}[h]
+  % DRAFT v26 (Dec 20): reading contexts set with the context macros.
+  % DRAFT v27 (Dec 21): trim 8o: "Agreement, not accuracy." cut from the caption; the Reading paragraph says it.
   \caption{Agreement of each person with three machine labellings on the blind goals: at the ends of judge switches,
   at judge stays, and weighted by the share of switches (10.9\%) and stays (89.1\%) among adjacent moves; 95\%
-  bootstrap intervals over pairs within each stratum. Agreement, not accuracy.}
+  bootstrap intervals over pairs within each stratum.}
   \label{tab:blind-weighted}
   \centering\footnotesize
   \setlength{\tabcolsep}{3pt}
@@ -140,11 +145,11 @@ against 37\% to 41\% for the consensus. Haiku's one-step labels cover 76 of the 
     \toprule
     Person & Labels & Goals & Switches & Stays & Weighted \\
     \midrule
-    Expert & consensus, whole proof & 200 & 0.370 & 0.800 & 0.753 [0.651, 0.844] \\
-     & Haiku, goal only & 194 & 0.615 & 0.816 & 0.794 [0.704, 0.876] \\
+    Expert & consensus, \cWhole{} & 200 & 0.370 & 0.800 & 0.753 [0.651, 0.844] \\
+     & Haiku, \cGoal{} & 194 & 0.615 & 0.816 & 0.794 [0.704, 0.876] \\
      & Haiku, one step per request & 76 & 0.722 & 0.800 & 0.792 [0.637, 0.924] \\
-    Second rater & consensus, whole proof & 200 & 0.410 & 0.790 & 0.749 [0.644, 0.844] \\
-     & Haiku, goal only & 194 & 0.656 & 0.827 & 0.808 [0.718, 0.888] \\
+    Second rater & consensus, \cWhole{} & 200 & 0.410 & 0.790 & 0.749 [0.644, 0.844] \\
+     & Haiku, \cGoal{} & 194 & 0.656 & 0.827 & 0.808 [0.718, 0.888] \\
      & Haiku, one step per request & 76 & 0.667 & 0.825 & 0.808 [0.651, 0.940] \\
     Expert vs second rater & & 200 & 0.880 & 0.990 & 0.978 [0.956, 0.992] \\
     \bottomrule

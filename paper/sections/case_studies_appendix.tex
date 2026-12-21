@@ -10,15 +10,18 @@
 % (the last sentence of the next paragraph says it).
 % DRAFT v23 (Dec 20): the seven cases tied to Section 6, which traces all seven repositories (RH with StepFun labels
 % only); RH lemmas enter the prover test of App. search, not Section 7.
-We walk through seven cases, the six research repositories of Section~\ref{sec:projects} (the four human-written ones
-and the two AI-written parts of one repository) and the Riemann hypothesis repository, which that section traces with
+% DRAFT v26 (Dec 20): "six research repositories" -> projects (two of the six are parts of one repository).
+% DRAFT v27 (Dec 21): trim2 5d: cut "of one repository" (the next paragraph says it)
+We walk through seven cases, the six research projects of Section~\ref{sec:projects} (the four human-written
+repositories and the two AI-written parts) and the Riemann hypothesis repository, which that section traces with
 StepFun labels only and whose lemmas also enter the prover test of Appendix~\ref{sec:search}. For each a fixed rule picks five proofs, listed in a table per case; we walk through one of them, the typical switching proof, step by step, with every judge's area label for each step and a short note on the mathematics at each switch. Table~\ref{tab:wt-stats} gives each case's switch rate under the judge used for its walkthroughs (StepFun, the only judge that labelled every project except PFR; for PFR, the steps where Claude Haiku and Claude Sonnet agree), and Table~\ref{tab:wt-judges} gives $\rho$ under every judge.
 
 % DRAFT r23: the two AI-written cases share one repository revision (configs/cases/navier_stokes.yaml, euler.yaml);
 % what each project formalizes, who wrote it and any open-problem claim are the repositories' own statements.
+% DRAFT v27 (Dec 21): trim3 4b: "; we did not check them" cut, pointer to Appendix projects-like, which states the limit
 Navier--Stokes and Euler are two parts of one revision of one repository, so the AI-written group is in effect one
 project. What each project formalizes, how much of it an AI system wrote, and any claim it makes about an open
-problem are as its repository states them; we did not check them.
+problem are as its repository states them (Appendix~\ref{app:projects-like}).
 
 Proofs are chosen by a fixed rule on the case's main judge's labels, never by hand. A proof's length is its number of labelled steps and its switch rate is switches per move between consecutive labelled steps. The pool is the proofs of 4 to 60 labelled steps (and at most 100 steps in all) that every judge covering the case labelled, falling back to two judges, then one, when fewer than 30 qualify. From it we take, in order: the proof of 6 to 20 labelled steps whose switch rate is nearest the case's median (typical); the same among proofs with at least one switch, against the median of switching proofs (typical switching); the least-switching, then longest, proof of at least max(12, the pool's 90th percentile) labelled steps (long, coherent); the proof of 10 to 40 labelled steps with the highest switch rate (frequent switcher); and the proof of 8 to 40 labelled steps with the most immediate returns, a switch from area A to B followed at once by B back to A (back and forth). Each proof is used once and remaining ties go to the smallest SHA-1 hash of the proof's name.
 
@@ -34,11 +37,12 @@ pair, include those, as does the mean agreement of every case. For proofs of mor
 \begin{table}[h]
 \centering
 \small
+% DRAFT v26 (Dec 20): column head "[95\% CI]" -> "[95\%]" (CI never defined; 95\% interval as in the caption).
 \caption{Case-study switch rates with the judge used for the walkthroughs. The raw ratio $\rho$ is the mean switch rate over the mean within-proof shuffled rate, with a 95\% bootstrap interval over proofs; returns are the share of switches that go straight back to the area they left, observed and in shuffled proofs.}
 \label{tab:wt-stats}
 \begin{tabular}{l l l r r r l r r}
 \toprule
-Case & Written & Judge & Proofs & Switch & Shuffle & $\rho$ [95\% CI] & Returns & Shuffled \\
+Case & Written & Judge & Proofs & Switch & Shuffle & $\rho$ [95\%] & Returns & Shuffled \\
 \midrule
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 Riemann hypothesis & mixed & StepFun & 1,636 & 0.128 & 0.151 & 0.85 [0.82, 0.88] & 0.25 & 0.38 \\
@@ -98,6 +102,7 @@ Mathlib's switch matrix predicts where this repository's switches go better than
 The lemma shows that nonzero points of a scaled lattice in the real coordinates of a CM field have norm at least m, that the sum of their inverse norms raised to the power 2q converges, and that it is at most (5/m) to the power 2q. Most steps stay in number theory (11); the proof leaves it once, for a dimension count labelled linear algebra (15), before closing with a packing estimate for separated points.
 
 {\scriptsize
+\def\theHtable{wt.\arabic{table}}% DRAFT v26 (Dec 20): own link anchor (hyperref), so the undo below leaves no duplicate.
 \begin{longtable}{r p{0.46\textwidth} c}
 \toprule
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
@@ -118,6 +123,8 @@ $\triangleright$\,5 & \raggedright\texttt{simpa \allowbreak{}[finrank\_real\_of\
 $\triangleright$\,6 & \raggedright\texttt{exact \allowbreak{}$\langle$h\_far,\allowbreak{} \allowbreak{}tsum\_inv\_pow\_le\_of\_separated \allowbreak{}hm\_pos \allowbreak{}h\_sep \allowbreak{}h\_far \allowbreak{}h\_dim$\rangle$} & \textbf{11} \\
 \bottomrule
 \end{longtable}}
+% DRAFT v26 (Dec 20): uncaptioned longtable steps the table counter; undo so table numbers have no gaps.
+\addtocounter{table}{-1}
 
 \begin{itemize}\setlength\itemsep{1pt}\small
 
@@ -166,6 +173,7 @@ This project, written largely by an AI system, formalizes a construction for the
 The lemma shows that a quantity built from the covariance of a state with zero mean is smooth on the slow domain of a region, for every index n. The proof establishes a support condition for each covariance entry, rewrites the quantity as a combination of radial divergence, axial derivative and inverse-radius terms, and concludes smoothness; it moves once from partial differential equations (35) to real functions (26) and back, and the judges disagree throughout.
 
 {\scriptsize
+\def\theHtable{wt.\arabic{table}}% DRAFT v26 (Dec 20): own link anchor (hyperref), so the undo below leaves no duplicate.
 \begin{longtable}{r p{0.46\textwidth} c c c c c c}
 \toprule
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
@@ -188,6 +196,8 @@ $\triangleright$\,6 & \raggedright\texttt{rw \allowbreak{}[zeroMean\_gr \allowbr
 8 & \raggedright\texttt{exact \allowbreak{}hgr.smooth} & 35 & 76 & 26 & 35 & 58 & 0.4 \\
 \bottomrule
 \end{longtable}}
+% DRAFT v26 (Dec 20): uncaptioned longtable steps the table counter; undo so table numbers have no gaps.
+\addtocounter{table}{-1}
 
 \begin{itemize}\setlength\itemsep{1pt}\small
 
@@ -198,7 +208,7 @@ $\triangleright$\,6 & \raggedright\texttt{rw \allowbreak{}[zeroMean\_gr \allowbr
 
 \end{itemize}
 
-\begin{table}[!htbp]
+\begin{table}[!bp]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -238,6 +248,7 @@ This project, written largely by an AI system, formalizes constructions for the 
 The lemma says that translating a function supported in a set S on the cylinder gives a function supported in $\Omega$, when the shifted set lies inside $\Omega$. The proof restates support as an almost-everywhere vanishing condition, transports it along the measure-preserving translation and then checks the pointwise implication, moving from functional analysis (46) to measure and integration (28) and back.
 
 {\scriptsize
+\def\theHtable{wt.\arabic{table}}% DRAFT v26 (Dec 20): own link anchor (hyperref), so the undo below leaves no duplicate.
 \begin{longtable}{r p{0.46\textwidth} c c c c c c}
 \toprule
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
@@ -258,6 +269,8 @@ $\triangleright$\,3 & \raggedright\texttt{rw \allowbreak{}[hx]} & \textbf{46} & 
 6 & \raggedright\texttt{exact \allowbreak{}hnot \allowbreak{}(\allowbreak{}hsub \allowbreak{}hs)} & 46 & 46 & 28 & 28 & 28 & 0.6 \\
 \bottomrule
 \end{longtable}}
+% DRAFT v26 (Dec 20): uncaptioned longtable steps the table counter; undo so table numbers have no gaps.
+\addtocounter{table}{-1}
 
 \begin{itemize}\setlength\itemsep{1pt}\small
 
@@ -294,8 +307,8 @@ Back and forth & \texttt{mean\_\allowbreak{}summable} & 17 & 5 & 2 & 0.31 & 0.44
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 Sphere packing in dimension 8 (human-written; \texttt{thefundamentaltheor3m/\allowbreak{}Sphere-\allowbreak{}Packing-\allowbreak{}Lean}). With StepFun as the judge, the 209 labelled proofs switch area at 0.135 per move against 0.183 when each proof's own labels are shuffled, a raw ratio $\rho$ of 0.74 [0.67, 0.80] (95\% bootstrap interval over proofs). The other judges give Nemotron 0.80 [0.75, 0.86], Claude Haiku 0.76 [0.73, 0.79], Claude Sonnet 0.75 [0.72, 0.79], Claude 0.74 [0.70, 0.78]. The median proof has 5 labelled steps and 33\% of proofs switch at least once. The most frequent pairs of areas at a switch are 26$\leftrightarrow$30 (11\%), 30$\leftrightarrow$33 (10\%), 26$\leftrightarrow$40 (8\%). Of the switches, 16\% go straight back to the area they left, against 38\% in shuffled proofs.
 
-% DRAFT v23 (Dec 20): 'led by' (configs/cases/sphere_packing.yaml: the human-led project), since Section 6 says an
-% autoformalization system finished its last stages.
+% DRAFT v23 (Dec 20): 'led by' (configs/cases/sphere_packing.yaml: the human-led project at rev 03cb63c,
+% with some proofs still open; the AI-finished Math Inc repository is a different one, Appendix E).
 This project, led by human contributors, formalizes Viazovska's solution of the sphere packing problem in dimension 8, with modular forms, Jacobi theta functions and the radial integrals that build the magic function. In the walkthroughs the proofs sit in number theory (11), functions of a complex variable (30) and special functions (33); switches go to sequences and series (40) when a theta series is summed, to group theory (20) when generators of a modular group are used, and to real functions (26) for a limit of a real exponential. The judges disagree often about whether theta-function identities are number theory or complex analysis.
 
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
@@ -306,6 +319,7 @@ This project, led by human contributors, formalizes Viazovska's solution of the 
 The lemma says that the theta function $\Theta{}_2$ tends to 0 as the imaginary part of its argument tends to infinity. The proof writes $\Theta{}_2$ as an exponential factor times a Jacobi theta function, uses a known limit for the theta factor, and shows the norm of the exponential factor, a real exponential of $-{}\pi$ Im z / 4, tends to 0, moving from special functions (33) to functions of a complex variable (30) and then to real functions (26).
 
 {\scriptsize
+\def\theHtable{wt.\arabic{table}}% DRAFT v26 (Dec 20): own link anchor (hyperref), so the undo below leaves no duplicate.
 \begin{longtable}{r p{0.46\textwidth} c c c c c c}
 \toprule
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
@@ -327,6 +341,8 @@ $\triangleright$\,1 & \raggedright\texttt{refine \allowbreak{}Tendsto.mul \allow
 $\triangleright$\,7 & \raggedright\texttt{exact \allowbreak{}(\allowbreak{}Real.tendsto\_exp\_atBot).comp \allowbreak{}\textless{}\textbar{} \allowbreak{}(\allowbreak{}tendsto\_div\_const\_atBot\_of\_pos \allowbreak{}zero\_lt\_four).mpr \allowbreak{}(\allowbreak{}tendsto\_im\_atImInft\ldots{}} & \textbf{26} & 26 & -- & 26 & 26 & 1.0 \\
 \bottomrule
 \end{longtable}}
+% DRAFT v26 (Dec 20): uncaptioned longtable steps the table counter; undo so table numbers have no gaps.
+\addtocounter{table}{-1}
 
 \begin{itemize}\setlength\itemsep{1pt}\small
 
@@ -361,7 +377,8 @@ Back and forth & \texttt{slashaction\_\allowbreak{}generators'} & 18 & 6 & 3 & 0
 \label{app:wt:pnt}
 
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
-The Prime Number Theorem and more (PNT+) (human-written; \texttt{AlexKontorovich/\allowbreak{}PrimeNumberTheoremAnd}). With StepFun as the judge, the 527 labelled proofs switch area at 0.115 per move against 0.162 when each proof's own labels are shuffled, a raw ratio $\rho$ of 0.71 [0.66, 0.76] (95\% bootstrap interval over proofs). The other judges give Nemotron 0.76 [0.73, 0.79], Claude Haiku 0.74 [0.72, 0.76], Claude Sonnet 0.73 [0.71, 0.76], Claude 0.69 [0.66, 0.71]. The median proof has 6 labelled steps and 31\% of proofs switch at least once. The most frequent pairs of areas at a switch are 11$\leftrightarrow$26 (15\%), 26$\leftrightarrow$30 (10\%), 06$\leftrightarrow$26 (9\%). Of the switches, 21\% go straight back to the area they left, against 38\% in shuffled proofs.
+% DRAFT v26 (Dec 20): PNT+ expanded as in Section 6 (the prime number theorem and beyond).
+The prime number theorem and beyond (PNT+) (human-written; \texttt{AlexKontorovich/\allowbreak{}PrimeNumberTheoremAnd}). With StepFun as the judge, the 527 labelled proofs switch area at 0.115 per move against 0.162 when each proof's own labels are shuffled, a raw ratio $\rho$ of 0.71 [0.66, 0.76] (95\% bootstrap interval over proofs). The other judges give Nemotron 0.76 [0.73, 0.79], Claude Haiku 0.74 [0.72, 0.76], Claude Sonnet 0.73 [0.71, 0.76], Claude 0.69 [0.66, 0.71]. The median proof has 6 labelled steps and 31\% of proofs switch at least once. The most frequent pairs of areas at a switch are 11$\leftrightarrow$26 (15\%), 26$\leftrightarrow$30 (10\%), 06$\leftrightarrow$26 (9\%). Of the switches, 21\% go straight back to the area they left, against 38\% in shuffled proofs.
 
 This project, written by human contributors, formalizes the prime number theorem and related results, including the Brun--Titchmarsh bound via the Selberg sieve, smoothed Chebyshev functions with Mellin transforms, and Hadamard factorization of entire functions. In the walkthroughs the proofs live in number theory (11) or functions of a complex variable (30); most switches go to real functions (26) or order (06) whenever a side inequality is closed by \texttt{linarith}, and the analytic proofs move through measure and integration (28) and integral transforms (44).
 
@@ -373,6 +390,7 @@ This project, written by human contributors, formalizes the prime number theorem
 The lemma bounds a sifted sum over an interval of length y by 2y divided by log z plus an error term of order z times a power of log z. The proof applies the simple Selberg sieve bound and checks its three inputs, staying in number theory (11) except for one switch to real functions (26) to show log z / 2 is positive.
 
 {\scriptsize
+\def\theHtable{wt.\arabic{table}}% DRAFT v26 (Dec 20): own link anchor (hyperref), so the undo below leaves no duplicate.
 \begin{longtable}{r p{0.46\textwidth} c c c c c c}
 \toprule
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
@@ -394,6 +412,8 @@ $\triangleright$\,5 & \raggedright\texttt{rfl} & \textbf{11} & 11 & -- & 11 & 11
 7 & \raggedright\texttt{exact \allowbreak{}primeSieve\_rem\_sum\_le \allowbreak{}x \allowbreak{}y \allowbreak{}z \allowbreak{}hx \allowbreak{}hy \allowbreak{}\_} & 11 & 11 & -- & 11 & 11 & 1.0 \\
 \bottomrule
 \end{longtable}}
+% DRAFT v26 (Dec 20): uncaptioned longtable steps the table counter; undo so table numbers have no gaps.
+\addtocounter{table}{-1}
 
 \begin{itemize}\setlength\itemsep{1pt}\small
 
@@ -408,7 +428,8 @@ $\triangleright$\,5 & \raggedright\texttt{rfl} & \textbf{11} & 11 & -- & 11 & 11
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
-\caption{The Prime Number Theorem and more (PNT+): the five proofs chosen by the fixed rule, with StepFun as the judge, and for each its labelled steps, switches, immediate returns, and the switch rate against the rate when the proof's own labels are shuffled.}
+% DRAFT v26 (Dec 20): PNT+ expanded as in Section 6.
+\caption{The prime number theorem and beyond (PNT+): the five proofs chosen by the fixed rule, with StepFun as the judge, and for each its labelled steps, switches, immediate returns, and the switch rate against the rate when the proof's own labels are shuffled.}
 \label{tab:wt-chosen:pnt}
 \begin{tabular}{l l r r r r r}
 \toprule
@@ -443,6 +464,7 @@ Over all 666 proofs, though, the most frequent pair is 06$\leftrightarrow$28 (24
 The lemma says that a tile in the positive part of the tile collection has positive density. The proof unfolds the density as a supremum, picks a witness scale where a certain set has positive volume, and checks positivity of the ratio and a ball inclusion. The primary judge opens with convex geometry (52), which looks like a misreading since the other judges say measure and integration (28), then moves to 28 and to general topology (54).
 
 {\scriptsize
+\def\theHtable{wt.\arabic{table}}% DRAFT v26 (Dec 20): own link anchor (hyperref), so the undo below leaves no duplicate.
 \begin{longtable}{r p{0.46\textwidth} c c c c c c}
 \toprule
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
@@ -467,6 +489,8 @@ $\triangleright$\,8 & \raggedright\texttt{change \allowbreak{}ball\_(\allowbreak
 10 & \raggedright\texttt{simp} & 54 & 00 & -- & 11 & 26 & 0.2 \\
 \bottomrule
 \end{longtable}}
+% DRAFT v26 (Dec 20): uncaptioned longtable steps the table counter; undo so table numbers have no gaps.
+\addtocounter{table}{-1}
 
 \begin{itemize}\setlength\itemsep{1pt}\small
 
@@ -511,6 +535,7 @@ This project, written by human contributors, formalizes the proof of the polynom
 The lemma bounds the sum of three conditional mutual informations I$_1$, I$_2$ and I$_3$ for a $\tau$-minimizing pair and independent copies by an expression in $\eta$ and the Ruzsa distance k. The proof identifies I$_3$ with I$_2$, invokes the second estimate and solves the resulting linear inequality. Its information-theory (94) steps are interrupted by measurability side goals labelled probability (60) and an inequality labelled real functions (26), so most switches are side-goal bookkeeping.
 
 {\scriptsize
+\def\theHtable{wt.\arabic{table}}% DRAFT v26 (Dec 20): own link anchor (hyperref), so the undo below leaves no duplicate.
 \begin{longtable}{r p{0.46\textwidth} c c c}
 \toprule
 \# & Tactic & Haiku & Sonnet & Agr. \\
@@ -538,6 +563,8 @@ $\triangleright$\,12 & \raggedright\texttt{have \allowbreak{}: \allowbreak{}0 \a
 15 & \raggedright\texttt{linarith} & 26 & 26 & 1.0 \\
 \bottomrule
 \end{longtable}}
+% DRAFT v26 (Dec 20): uncaptioned longtable steps the table counter; undo so table numbers have no gaps.
+\addtocounter{table}{-1}
 
 \begin{itemize}\setlength\itemsep{1pt}\small
 

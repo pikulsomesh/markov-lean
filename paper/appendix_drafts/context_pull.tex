@@ -38,15 +38,19 @@ one that copies the context has pull 100 percentage points. Intervals are 95\% p
 few points and changes no sign. As references we use two labellers that read one goal state and nothing
 % DRAFT v23 (Dec 20): the classifier pointed to Section 2.3, where it is defined; the labeller of Appendix
 % goal-constants called by that appendix's name, with the short name used here and in the figure.
+% DRAFT v27 (Dec 21): round 7: "on every target" replaced by the interval bound (the target-only check gives 0.0 [0.0, 0.1] on
+% targets whose file areas do not differ; context_pull REPORT).
 else: the goal-only classifier of Section~\ref{sec:coherence-def}, which sees the hypotheses as well as the target,
 and the constant labeller of Appendix~\ref{app:goal-constants} (\emph{goal constants} below and in
 Figure~\ref{fig:context-pull}), which reads the areas of the definitions a goal mentions. Goal constants restricted
-to the target have pull 0.0 on every target, a check that the estimator is centred.
+to the target have pull 0.0 (95\% upper end at most 0.1 point), a check that the estimator is centred.
 
+% DRAFT v26 (Dec 20): "no more than" softened to "about as much as": the differences' intervals reach 12.3 and 8.7
+% points (results/robustness/context_pull/REPORT.md).
 \paragraph{Result.} Figure~\ref{fig:context-pull} shows the pulls. With the judge-free file area as context
 (107 targets, 417 steps), Haiku's pull is 20.9 points [14.5, 28.0] and Sonnet's 18.4 [11.9, 24.9], close to
 the goal-only classifier's 18.0 [10.9, 25.2]; the differences are 2.9 [$-$5.9, 12.3] and 0.4 [$-$7.7, 8.7].
-The hypotheses printed above a target carry its file's area, and the judges lean toward it no more than a
+The hypotheses printed above a target carry its file's area, and the judges lean toward it about as much as a
 labeller that reads only that goal state. With the other-steps area as context (238 targets, 1{,}042
 steps), Haiku's pull is 30.5 [24.2, 36.5] and Sonnet's 19.1 [13.9, 24.6], against 3.7 [$-$2.1, 9.6] for the
 classifier and 11.1 [7.1, 14.9] for goal constants: 26.8 [18.1, 35.5] and 15.5 [8.2, 22.7] points more than
@@ -63,12 +67,13 @@ rest of the proof, Haiku more than Sonnet (difference 11.3 [4.1, 17.9] over all 
 \paragraph{Reading.} The pull measures how much a judge carries the proof's area onto a goal whose text is
 fixed: 15.5 (Sonnet) to 26.8 (Haiku) points more than a goal-only classifier over all 238 targets, and 13.6 to
 28.1 points against the classifier's $-4.5$ in proofs from one library area.
+% DRAFT v26 (Dec 20): r5: Sonnet's shuffled change 'does not move' -> 'stays near 0' with its interval (Table context-free).
 A pull toward the area of the whole proof makes a proof's labels more alike at every distance, so by itself it
 lowers switch rates and the share of proofs with a switch, and moves adjacent and far pairs of one proof
 together; it changes the within-proof matched ratio $\rho_{\mathrm{wp}}$ only if it is stronger toward nearby
 steps than toward distant ones, which this design does not separate. The shuffled-order relabel
 (Appendix~\ref{app:context-free}) keeps the whole proof in view and changes only the order of reading; there
-Haiku's ratio rises by $+0.090$ [0.011, 0.175] and Sonnet's does not move, the same ranking of the two judges as
+Haiku's ratio rises by $+0.090$ [0.011, 0.175] and Sonnet's stays near 0 ($+0.000$ [$-0.061$, 0.065]), the same ranking of the two judges as
 here. Three further limits apply. The other-steps context is built from the judges' own labels, so a judge's
 reading of a whole request enters both the context and the label; that is the effect of interest, but it cannot
 be told apart from content in the other goals that a judge reads and the classifier does not. The goal-only

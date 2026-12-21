@@ -366,8 +366,8 @@ def draw(S: dict, carry: pd.DataFrame, raw: pd.DataFrame):
             ax.errorbar(xs, ys, xerr=[xs - lo, hi - xs], fmt=mk, color=col, ms=4.5, lw=1.1, capsize=0, label=lab)
         ax.axvline(1.0, **style.REFERENCE_LINE)
         ax.set_yticks(range(len(names)))
-        short = {"consensus": "Consensus", "haiku": "Haiku", "sonnet": "Sonnet", "qwen": "Qwen 7B",
-                 "step": "Step", "glm": "GLM"}
+        short = {"consensus": "Consensus", "haiku": "Haiku", "sonnet": "Sonnet", "qwen": "Qwen 2.5 7B",
+                 "step": "StepFun", "glm": "GLM"}  # v26: names as in the text (Qwen 2.5 7B, the StepFun judge)
         ax.set_yticklabels([short[n] for n in names])
         ax.set_ylim(len(names) + 0.9, -0.5)          # room under the last row for the legend
         ax.set_xlabel("Matched ratio (adjacent / far)")
@@ -380,13 +380,27 @@ def draw(S: dict, carry: pd.DataFrame, raw: pd.DataFrame):
         v = S["labellers"]["consensus"]["read"] if "consensus" in S["labellers"] else None
         if v:
             ax.axhspan(v["ci"][0], v["ci"][1], color=style.COLORS["red"], alpha=0.15, lw=0)
-            ax.axhline(v["ratio"], color=style.COLORS["red"], lw=1.1, label="Observed (95% CI)")
+            ax.axhline(v["ratio"], color=style.COLORS["red"], lw=1.1, label="Observed (95% interval)")
         ax.axhline(1.0, **style.REFERENCE_LINE)
         ax.set_xlabel("Steps given the previously read area (%)")
         ax.set_ylabel(r"$\rho_{\mathrm{read}}$, consensus")
         ax.legend(loc="lower left", frameon=False, fontsize=7.5)
         style.panel_labels(axes, xs=[-0.2, -0.25])
     return fig
+
+
+def redraw(out: str | Path = DEFAULT_OUT, figures: str | Path | None = DEFAULT_FIGURES) -> list[Path]:
+    """Redraw the figure from the saved ``summary.json``, ``carryover.csv`` and ``raw_by_read_distance.csv``
+    (no labels or states read)."""
+    from . import style
+    out = Path(out)
+    fig = draw(json.loads((out / "summary.json").read_text()), pd.read_csv(out / "carryover.csv"),
+               pd.read_csv(out / "raw_by_read_distance.csv"))
+    paths = style.save(fig, out / "reading_order")
+    if figures:
+        paths += style.save(fig, Path(figures) / "fig_reading_order", png=False)
+    style.check(fig, out / "reading_order")
+    return paths
 
 
 # --------------------------------------------------------------------------- run

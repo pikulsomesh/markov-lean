@@ -50,28 +50,33 @@ the consensus and with simpler rules. Keeping every step, 55.5\% [53.9, 60.6]
 % DRAFT r21: the bracket said to be a range over near-equal fits (see How well the model is determined).
 of proofs change area (the bracket spans refits from near-equal optima, so it is a range over fits, not a confidence
 interval), against 35.9\% [34.8, 37.0] under the consensus. On the 7{,}781 proofs the consensus counts, the model's
+% DRAFT v27 (Dec 21): round 9: 56.5% [55.4, 57.6] and 54.9-61.3% over refits from results/rebuild/fig_reliability_context/panel_a.json; reproduced in results/rebuild/two_judge_ci/panel_a.json.
 prevalence is 56.5\% ([55.4, 57.6] with the fit held fixed; 54.9\% to 61.3\% over refits). The
 consensus loses 642 proofs that keep fewer than two consensus steps (43.3\% of
 them change area under the model), and on the proofs both rules count it
 misses a switch in 1{,}603 proofs; no proof loses a switch, because a rule
 that keeps the agreed codes can only add switches.
 % DRAFT r22: population named (Table two-judge: every all-steps rule is on the 8,423 proofs).
-Every rule that keeps all steps lands between 50.0\% and 60.3\% of all 8{,}423 proofs, so the consensus figure is closer to a
-lower count than to a middle estimate (speculative).
+% DRAFT v27 (Dec 21): trim2 5c (author's call: drop the tag): "(speculative)" removed; "is closer" to "may be closer"
+Every rule that keeps all steps lands between 50.0\% and 60.3\% of all 8{,}423 proofs, so the consensus figure may be closer to a
+lower count than to a middle estimate.
 
+% DRAFT v26 (Dec 20): range scoped to labellings that keep all steps (the consensus 0.895 lies outside it).
 The order statistic changes less. The model gives $\rho_{\mathrm{wp}} =
 0.855$ [0.842, 0.870], against 0.895 [0.873, 0.917] under the consensus, and
-every labelling stays between 0.845 and 0.869. Part of the consensus value
+every labelling that keeps all steps stays between 0.845 and 0.869. Part of the consensus value
 comes from how it counts positions: with consensus labels but positions over
 all labelled steps, the ratio is 0.810 [0.783, 0.837], while model-labelled
 pairs that include a disagreement step give 0.910 [0.895, 0.924]. Disagreement
-steps therefore add switches at adjacent and distant pairs alike, which moves
-the ratio toward 1 without removing the effect (speculative).
+% DRAFT v27 (Dec 21): trim2 5c (author's call: drop the tag): "(speculative)" removed; "therefore add" to "may therefore add", "moves" to "would move"
+steps may therefore add switches at adjacent and distant pairs alike, which would move
+the ratio toward 1 without removing the effect.
 % DRAFT (Dec 14 r14): why the consensus row reads 0.895 here and 0.897 in the main text; per-judge populations.
+% DRAFT v26 (Dec 20): "differ" -> "can differ slightly" (0.845 and 0.864 here against 0.845 and 0.863); single-judge reason given as the cells.
 The consensus row of Table~\ref{tab:two-judge} reads 0.895 rather than the headline 0.897 because the matched pairs
 % DRAFT (Dec 14 r15): 125,470 named as steps at least one judge labelled; 125,469 are labelled by both.
 here draw their similarity features from the 125{,}470 steps at least one judge labelled; the main analysis draws them from all
-128{,}559 sampled steps. The single-judge rows use every step of the 8{,}423 proofs, so they differ from the main
+128{,}559 sampled steps. The single-judge rows use the same cells, so they can differ slightly from the main
 text's per-judge ratios (0.845 for Haiku, 0.863 for Sonnet, on all 8{,}423 proofs with the main analysis's cells).
 
 \begin{table}[t]
@@ -93,7 +98,8 @@ text's per-judge ratios (0.845 for Haiku, 0.863 for Sonnet, on all 8{,}423 proof
     Sonnet alone & 8{,}423 & 54.3 [53.2, 55.4] & 0.864 [0.849, 0.879] \\
     More confident judge & 8{,}423 & 50.0 [48.9, 51.1] & 0.845 [0.830, 0.860] \\
     \midrule
-    Two-judge model & 8{,}423 & 55.5 [53.9, 60.6] & 0.855 [0.842, 0.870] \\
+    % DRAFT v26 (Dec 20): row named latent-class model, as in the text and figure.
+    Latent-class model & 8{,}423 & 55.5 [53.9, 60.6] & 0.855 [0.842, 0.870] \\
     \quad other-family raters added & 8{,}423 & 54.6 [53.4, 60.6] & 0.859 [0.841, 0.872] \\
     \quad competence by confidence band & 8{,}423 & 52.1 [50.7, 53.3] & 0.854 [0.839, 0.869] \\
     \quad prior per proof$^{a}$ & 8{,}423 & 52.4 [50.7, 53.1] & 0.860 [0.842, 0.873] \\
@@ -108,9 +114,10 @@ text's per-judge ratios (0.845 for Haiku, 0.863 for Sonnet, on all 8{,}423 proof
   \includegraphics[width=\linewidth]{figures/fig_two_judge.pdf}
   \caption{Keeping the steps the judges disagree on. (A) Share of proofs that
   % DRAFT v24 (Dec 20): model-row brackets named as ranges over refits, as in the table caption and text.
+  % DRAFT v26 (Dec 20): "two-judge model" -> "latent-class model" (the text's name); figure row relabelled from summary.json.
   change area and (B) within-proof matched ratio $\rho_{\mathrm{wp}}$, with 95\%
   bootstrap intervals over proofs (for the model rows, ranges over refits from near-equal optima). Blue: the consensus rule; grey: single-judge
-  and confidence rules; red: the two-judge model and its variants. The dashed
+  and confidence rules; red: the latent-class model and its variants. The dashed
   line marks a ratio of 1.}
   \label{fig:two-judge}
 \end{figure}
@@ -127,6 +134,7 @@ ratios of 0.85 to 0.86. Adding the third judges of other model families
 steps they labelled changes 5.1\% of picks.
 
 \paragraph{How well the model is determined.}
+% DRAFT v26 (Dec 20): optimum range given over the six best optima the bootstrap uses (0.852 to 0.859).
 With only two judges the model is weakly identified: EM started from
 different points reaches several optima of nearly equal likelihood that
 resolve the disagreements differently. The two best optima (log-likelihoods
@@ -134,7 +142,7 @@ within 13.1) send 56.8\% and 59.8\% of disagreements to Sonnet, and the next
 two (within 42.1) send 42.4\% and 39.9\%, with prevalences of 54.9\% to
 60.5\%. The bootstrap refits each resample from the six best optima, so the
 upper end of the model's prevalence interval reflects this ambiguity. The
-ratio barely moves across optima (0.852 to 0.858). Adding the other-family
+ratio barely moves across optima (0.852 to 0.859 over the six best optima). Adding the other-family
 judges as raters favours the optima that side with Sonnet more often.
 
 \paragraph{Check against other judges.}
@@ -145,13 +153,15 @@ It gives Sonnet's code 47.3\% [37.7, 56.4] of the time and Haiku's 22.8\%
 [16.6, 30.2]. A model fitted with the other-family judges, but cross-fitted so
 that each half of the proofs is resolved without its own third-judge labels,
 picks the same codes on these steps. On consensus steps the third judges give
-the agreed code 78.4\% of the time, so a disagreement step is one whose area is
-unclear to every judge, not only to the Claude pair (speculative).
+% DRAFT v27 (Dec 21): trim2 5c (author's call: drop the tag): "(speculative)" removed; "is one" to "may be one"
+the agreed code 78.4\% of the time, so a disagreement step may be one whose area is
+unclear to every judge, not only to the Claude pair.
 
+% DRAFT v27 (Dec 21): trim2 5b: "the third judges agree with the model's pick on about a third of them" cut to a pointer to the paragraph above, which gives the 36.1%
 \paragraph{Limits.}
 The model treats a judge's errors as independent across steps given the true
 areas, so an error that both judges repeat over neighbouring steps stays in
-its labels. The resolution of single disagreement steps is uncertain: the
-third judges agree with the model's pick on about a third of them. The
+its labels. The resolution of single disagreement steps is uncertain
+(\emph{Check against other judges}, above). The
 prevalence and ratio, which pool many steps, vary much less across rules and
 optima than the single picks do.

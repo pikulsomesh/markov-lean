@@ -16,10 +16,12 @@ to $b$; the switch matrix $Q$ drops the diagonal of $P$ and renormalises each ro
 % DRAFT v23 (Dec 20): undefined "pilot sample" replaced by the proof set of Table 3 (81,652 moves, 8,987 switches).
 % DRAFT v24 (Dec 20): authorship of the projects stated as Section 6 does (one repository for Navier--Stokes and
 % Euler; sphere packing finished by an autoformalization system).
-goes when it leaves $a$. We estimate $P$ and $Q$ on the 7{,}779 consensus-labelled Mathlib proofs of
-Table~\ref{tab:proofsets} (81{,}652 moves, 8{,}987 switches) and ask how well they predict the next area in the research projects (proofs of eight or more tactics): the
-prime number theorem project (PNT+), Carleson's theorem, sphere packing and the polynomial Freiman--Ruzsa
-conjecture (PFR), written mostly by people (sphere packing's last stages by an autoformalization system), and the
+% DRAFT v26 (Dec 20): the 7,779 named by their selection (nested blocks once); PNT+ expanded as in Section 6; r5: sphere packing
+% described as the human-led revision traced (configs/cases/sphere_packing.yaml), not as finished by an AI system.
+goes when it leaves $a$. We estimate $P$ and $Q$ on the 7{,}779 consensus-labelled Mathlib proofs with nested blocks
+counted once (Table~\ref{tab:proofsets}; 81{,}652 moves, 8{,}987 switches) and ask how well they predict the next area in the research projects (proofs of eight or more tactics): the
+prime number theorem and beyond (PNT+), Carleson's theorem, sphere packing and the polynomial Freiman--Ruzsa
+conjecture (PFR), written mostly by people (sphere packing at an earlier, human-led revision with some proofs open), and the
 Navier--Stokes and Euler parts of one repository, written by AI systems (Section~\ref{sec:projects}).
 
 % DRAFT: models and scores.
@@ -53,9 +55,10 @@ smoothing gives these areas a small probability under every Mathlib-based model,
 another project uses them. When we drop the project steps in areas Mathlib does not use, Mathlib minus LOPO on
 switches becomes $-0.10$ [$-0.40$, $+0.23$] bits for the AI-written projects and $-0.46$ [$-0.62$, $-0.31$] for the
 % DRAFT v24 (Dec 20): Navier--Stokes and Euler described as two parts of one repository, as Section 6.
-human-written ones. LOPO for Navier--Stokes includes Euler and the reverse, two parts of one repository on fluid
-equations, so
-LOPO has the missing areas and Mathlib does not (reading). With smoothing of 0.1 instead of 1 per cell, Mathlib
+% DRAFT v27 (Dec 21): trim 8m: ", two parts of one repository on fluid equations" cut (Appendix walkthroughs).
+% DRAFT v27 (Dec 21): round 9: "(reading)" tag removed (undefined; same choice as for "(speculative)"); a fact of the design
+human-written ones. LOPO for Navier--Stokes includes Euler and the reverse, so
+LOPO has the missing areas and Mathlib does not. With smoothing of 0.1 instead of 1 per cell, Mathlib
 minus LOPO on switches is $-0.51$ [$-0.68$, $-0.30$] bits (human-written) and $+2.06$ [$+1.61$, $+2.54$] (AI-written).
 
 \begin{table*}[t]
@@ -95,6 +98,7 @@ the AI-written projects' 0.14 [$-0.27$, 0.64] (6 areas). Over the four human-wri
 [0.01, 0.65] (sphere packing, 8 areas) to 0.75 [0.41, 0.97] (Carleson, 9 areas). With six or fewer areas a rank correlation is coarse.
 
 % DRAFT: where projects differ (Jensen-Shannon divergence).
+% DRAFT v27 (Dec 21): round 9: "(reading)" tag removed (undefined; same choice as for "(speculative)"); "likeliest" keeps the deviations sentence below a hedge
 To find where projects leave Mathlib's pattern we compare, for each source area with 20 or more switches out of it
 in both corpora, the destination distributions by the Jensen--Shannon divergence (JSD, in bits: 0 for the same
 distribution, 1 for disjoint ones), minus a floor, the mean JSD of two samples of the same sizes drawn from
@@ -104,11 +108,14 @@ of measure and integration (28) go to probability (60) in 44\% against 9\% (JSD 
 PNT+, switches out of number theory (11) go to real functions (26) in 68\% against 21\% (JSD 0.38 [0.32, 0.44]); in
 Navier--Stokes, 42\% of switches out of real functions (26) go to partial differential equations, and in Euler
 28\% go to ordinary differential equations (34), against none in Mathlib. These are the subjects of the projects, so a project's own topic, not a different way of
-moving between areas, is the likeliest source of the deviations (reading).
+moving between areas, is the likeliest source of the deviations.
 
 % DRAFT: the mixed Riemann hypothesis project, only under the StepFun judge.
+% DRAFT v26 (Dec 20): only the AI-written gap keeps the consensus sign; the human-written gap is near 0 (transfer REPORT.md,
+% supplementary table: -0.04 [-0.36, +0.29] against -0.40 [-0.53, -0.23] under the consensus).
+% DRAFT v27 (Dec 21): round 9: "(reading)" tag removed (undefined; same choice as for "(speculative)"); the clause restates -0.04 [-0.36, +0.29]
 The mixed Riemann hypothesis (RH) project has no Claude labels. Under the StepFun judge's labels of the projects
 (PFR has none and is left out; Mathlib still under the Claude consensus, so the comparison also crosses judges), Mathlib's $Q$ gives RH switches
 4.47 [4.21, 4.77] bits against 5.60 [5.28, 5.92] for LOPO (difference $-1.13$ [$-1.53$, $-0.73$]), and Mathlib minus
-LOPO is $-0.04$ [$-0.36$, $+0.29$] for the human-written and $+1.04$ [$+0.73$, $+1.37$] for the AI-written projects,
-the same direction as under the consensus (reading).
+LOPO is $-0.04$ [$-0.36$, $+0.29$] for the human-written and $+1.04$ [$+0.73$, $+1.37$] for the AI-written projects:
+the AI-written gap has the same sign as under the consensus, and the human-written gap is near 0.

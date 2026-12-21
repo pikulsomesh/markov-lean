@@ -19,7 +19,9 @@ between different areas and a \emph{stay} one within an area. A \emph{third
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 % DRAFT v23 (Dec 20): model name capitalised as in the main text (Step 5 Preview).
 judge} is a model from another family (Nemotron~3.5 Super, StepFun's Step~5 Preview,
-GLM~5.3 Flash) that labelled the same steps on a subsample of 125 proofs. It
+GLM~5.3 Flash) that labelled the same steps on a random subsample of proofs; the 125 of them with a consensus move are used here
+% DRAFT v27 (Dec 21): round 13: judges labelled 96 to 128 proofs each (judge_switch summary propensity); the pooled analysis uses the 125 with a consensus move (REPORT section 1).
+(Nemotron labelled 128 proofs, StepFun 108 and GLM 96). It
 \emph{replicates} a move when it gives both of the Claude areas at its two
 steps. The \emph{confusability} of an area pair is the number of steps one
 Claude judge labels with one area of the pair and the other judge with the
@@ -32,9 +34,9 @@ judge with the whole proof and with one goal
 (Appendix~\ref{app:names-hidden-vs-batched}); the Claude judges one goal at a
 time and with neighbours or lemmas, with checks on the sample and on the
 matching (Appendices~\ref{app:claude-one-goal} to~\ref{app:embedding-cells});
+% DRAFT v27 (Dec 21): trim 8a: the one-step runs and the no-proof-label control are now one subsection.
 one step labelled per request with the whole proof in view, and the whole proof
-without the proof-level label (Appendices~\ref{app:proof-view-step}
-to~\ref{app:haiku-no-proof-label}); label noise, goal-tree contrasts and labels
+without the proof-level label (Appendix~\ref{app:proof-view-step}); label noise, goal-tree contrasts and labels
 one step off (Appendices~\ref{app:haiku-noise} to~\ref{app:shift-joint}); the
 research repositories in one step order with Mathlib
 (Appendix~\ref{app:repo-order-compare}); and a model of both judges that keeps
@@ -49,16 +51,22 @@ Claude judges. The same ratio holds inside one family: Sonnet gives both of
 Haiku's areas at Haiku's own switches at a ratio of 0.26 to 0.35 to stays.
 Third judges that change code rarely (2.4\% of moves) and often (13.2\%)
 reach similar ratios (0.22 to 0.28). The exact step and pair of codes at a
-field boundary is therefore poorly defined for any judge (speculative).
+% DRAFT v27 (Dec 21): trim2 5c (author's call: drop the tag): "(speculative)" removed; "is therefore" to "may therefore be"
+field boundary may therefore be poorly defined for any judge.
 
+% DRAFT v26 (Dec 20): lasting move and detour defined at first use; their difference stated with its interval
+% including 0 (results/robustness/judge_switch/REPORT.md, bullet 3).
 \paragraph{Proof level.}
 When a third judge sees a proof change area, the Claude consensus agrees in
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 68\% [51, 80] of proofs for Nemotron (37 proofs), 89\% [67, 97] for StepFun
 (18) and 100\% [72, 100] for GLM (10) (Wilson). When a third judge switches on
 a consensus move, the Claude judges switch there too in 50.5\% [37.2, 64.3]
-of cases, against a base rate of 9.3\%. Lasting moves replicate more often
-than detours (25.5\% against 16.0\%; difference $+9.5$ points [$-3.8$, 18.9]).
+of cases, against a base rate of 9.3\%. Lasting moves (switches after which
+the proof never returns to the area it left) replicate more often than detours
+(switches after which it does) in the point estimates, 25.5\% against 16.0\%,
+but the difference, $+9.5$ points [$-3.8$, 18.9], has an interval that
+includes 0.
 
 \paragraph{Confusable pairs.}
 % DRAFT v23 (Dec 20): Spearman named as a rank correlation.
@@ -76,9 +84,11 @@ That a proof leaves its starting area is reproduced across model families;
 the exact step and code pair at which it does so is not.
 % DRAFT v23 (Dec 20): stale pointer to the old main text and to an expert relabel that now exists replaced
 % (reframe/reliability.tex: two raters split the ends of 7 and 4 of the 50 judge switches).
-The main text therefore treats whether a single switch is right as the least
-certain part of the measurement (Section~\ref{sec:reliability}). People check
+% DRAFT v27 (Dec 21): round 9: stale pointer cut (trim 2h removed "least certain" from Section 3); the sentence now states it here
+Whether a single switch is right is therefore the least
+certain part of the measurement. People check
 it on 50 judge switches: the expert and a second rater give the two ends of
 only 7 and 4 of them different areas (Appendices~\ref{app:expert-blind}
 and~\ref{app:second-rater}). Two raters do not settle whether the other
-switches are judge errors or goals that no single code fits (speculative).
+% DRAFT v27 (Dec 21): trim2 5c (author's call: drop the tag): "(speculative)" removed; "do not settle whether" carries the hedge
+switches are judge errors or goals that no single code fits.

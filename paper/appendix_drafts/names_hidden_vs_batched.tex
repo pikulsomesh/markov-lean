@@ -61,12 +61,15 @@ Figure~\ref{fig:names-hidden-compare} splits the ratio and the agreement.
 % DRAFT v23 (Dec 20): the dominant area is defined in Appendix dynamics, not in Section 5; "lowest" and "highest
 % agreement" corrected (results/names_hidden_compare/splits.csv: dominant area 26 ratio 0.803 [0.678, 0.919],
 % 28 0.812 [0.732, 0.897]; agreement 13: 0.94 and 18: 0.92 above 28: 0.91).
+% DRAFT v26 (Dec 20): "only" scoped to dominant areas, and the one folder whose interval lies below 1 added
+% (results/names_hidden_compare/numbers.tex, MeasureTheory 0.82 [0.74, 0.89]).
 The split by area uses the proof's dominant area (Appendix~\ref{app:dynamics}), the
 code the Claude consensus gives most of its steps, a third labelling, so the split does not select on
 either compared labelling. The ratio is below 1 in most groups and its intervals overlap the overall value
-in all of them. Its interval lies below 1 only for proofs whose dominant area is real functions (MSC~26),
+in all of them. Among dominant areas, its interval lies below 1 only for real functions (MSC~26),
 \nhcHomeAreaTwoSixRatio{} \nhcHomeAreaTwoSixRatioCI{}, and measure and integration (MSC~28),
-\nhcHomeAreaTwoEightRatio{} \nhcHomeAreaTwoEightRatioCI{}, the largest group. By the place of the earlier step in the proof, the ratio is
+\nhcHomeAreaTwoEightRatio{} \nhcHomeAreaTwoEightRatioCI{}, the largest group; among folders, only for
+\texttt{MeasureTheory}, \nhcFolderMeasureTheoryRatio{} \nhcFolderMeasureTheoryRatioCI{}. By the place of the earlier step in the proof, the ratio is
 \nhcPositionFirstThirdRatio{} \nhcPositionFirstThirdRatioCI{} in the first third,
 \nhcPositionMiddleThirdRatio{} \nhcPositionMiddleThirdRatioCI{} in the middle third and
 \nhcPositionLastThirdRatio{} \nhcPositionLastThirdRatioCI{} in the last third, and agreement falls from
@@ -88,8 +91,8 @@ proof, \nhcPfHiddenGivenBatched\% \nhcPfHiddenGivenBatchedCI{} of the proofs who
 % DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
 area also change area with the theorem name and statement hidden. A batched switch is thus usually seen without the context; most
 % DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
-extra statement-hidden switches are single steps that a whole-proof reader keeps in the surrounding area
-(speculative).
+% DRAFT v27 (Dec 21): trim2 5c (author's call: drop the tag): "(speculative)" removed; "are" to "may be"
+extra statement-hidden switches may be single steps that a whole-proof reader keeps in the surrounding area.
 % DRAFT (Dec 14 r13): the 306 proofs explained (292 of that run's 300 sampled proofs plus 14 proofs in which it
 % labelled only expert items; checked against the label files of both runs).
 The extra switches come from labelling one goal at a time, not from hiding the names: on the
@@ -118,14 +121,16 @@ differ.
 % DRAFT (Dec 14): caption defines the matched ratio and the consensus so it stands alone.
 % DRAFT (Dec 14 r13): judge renamed.
 % DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
-\caption{Batched against statement-hidden labels of the same steps (the StepFun judge, one model and prompt).
+% DRAFT v26 (Dec 20): the batched labels named as the whole-proof reading they are (Tables 9 and 11); axis label
+% redrawn from summary.json as ``whole proof / statement hidden'' (names_hidden_compare.redraw).
+\caption{Whole-proof (batched) against statement-hidden labels of the same steps (the StepFun judge, one model and prompt).
 (A--C) Ratio of the within-proof matched ratio $\rho_{\mathrm{wp}}$ (adjacent steps against equally similar far
 % DRAFT (Dec 14 r16): "home area" replaced by dominant area; figure panel B relabelled to match.
 % DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
 % DRAFT v23 (Dec 20): nested parentheses removed; "order coherence" shortened to "order".
-steps of the same proof), batched over statement-hidden, by Mathlib folder, by dominant area (the code that the
+steps of the same proof), whole proof over statement-hidden, by Mathlib folder, by dominant area (the code that the
 Claude consensus, the area both Claude judges give a step, gives most often in the proof) and by the place of the
-earlier step of each pair in the proof; below 1, the batched labels hold more order than their content
+earlier step of each pair in the proof; below 1, the whole-proof labels hold more order than their content
 explains. (D--F) Share of steps with the same code in both labellings. Points: estimates; bars: 95\%
 bootstrap intervals over proofs; dashed line: all steps. Groups with fewer than 25 proofs are pooled as
 ``other''.}

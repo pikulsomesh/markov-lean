@@ -16,6 +16,7 @@
   % DRAFT r33: which no-order range the claim uses named (the shaded band is the range over all error settings,
   % results/error_persistence/no_order_null.csv; the joint range 0.934-0.992 is results/reframe/shift_joint;
   % repository values rho_wp_all3 of results/robustness/projects_compare/projects.csv, 8+ tactics).
+  % DRAFT v26 (Dec 20): figure redrawn (projects_compare --redraw path) with "Navier--Stokes" (en dash) row labels; caption unchanged.
   \caption{In research formalizations, as in Mathlib, adjacent labels share an area more than equally similar far
   ones, and more of their proofs switch at all. Every $\rho_{\mathrm{wp}}$ value lies inside Mathlib's no-order range over all error
   settings (0.745 to 1.011); all but sphere packing (0.935) lie below Mathlib's no-order range at the error and
@@ -59,7 +60,9 @@ Appendix~\ref{app:repo-order-compare}), and 0.855 to 0.889 when any one project 
   proofs fall below 8 tactics; everything is recomputed on them (8{,}942 switches): the ratios round to the same values and 36.3\% switch against 35.9\%.
   % DRAFT r20: rho_wp to three decimals under both rules (results/robustness/projects_compare/projects.csv; recomputed
   % with src/markov_lean/projects_compare.py, same values; main rule from the confound summary.json).
-  To three decimals $\rho_{\mathrm{wp}}$ is 0.897 [0.873, 0.921] here and 0.897 [0.874, 0.919] under the main rule.
+  % DRAFT v26 (Dec 20): lower end said to differ from Table repo-order-compare's own resamples (rho.csv 0.8737).
+  To three decimals $\rho_{\mathrm{wp}}$ is 0.897 [0.873, 0.921] here (0.897 [0.874, 0.921] in
+  Table~\ref{tab:repo-order-compare}, from its own resamples; its repository intervals differ from these by up to 0.01 for the same reason) and 0.897 [0.874, 0.919] under the main rule.
   % DRAFT r19: the equal detour shares checked (results/robustness/projects_compare/projects.csv, detour_share 0.5955;
   % results/robustness/area_dynamics/summary.json, 0.5962): two computations that round alike.
   Detours are 59.55\% of these 8{,}942 switches and 59.62\% of the main analysis's 9{,}069, both 59.6\% when rounded.}
@@ -82,8 +85,11 @@ Appendix~\ref{app:repo-order-compare}), and 0.855 to 0.889 when any one project 
 
 % DRAFT v24 (Dec 20): "grows with length" -> "rises from the shortest to the longest proofs" (PFR and Navier--Stokes
 % dip between two bins; results/robustness/projects_compare/REPORT.md section 5).
+% DRAFT v26 (Dec 20): the human-written repositories' 16 of 16 bins stated, as Section 6 cites (REPORT.md section 5:
+% the one exception is Navier--Stokes at 32+ tactics, 59.1% of 22 proofs against Mathlib's 62.5%).
 The share of switching proofs rises from the shortest to the longest proofs in every corpus, but within tactic-count bins of 8 or more a project
-switches in more proofs than Mathlib in 23 of 24 bins, so the gap is not a length effect. Among proofs of 8 or more
+switches in more proofs than Mathlib in 23 of 24 bins, all 16 bins of the human-written projects among them (the
+exception is Navier--Stokes at 32 or more tactics, 22 proofs), so the gap is not a length effect. Among proofs of 8 or more
 tactics, 64\% of Mathlib proofs never switch against 20\% to 52\% in the projects. The AI $-$ human difference in the
 raw ratio, projects weighted equally, is $+0.078$ [$+0.050$, $+0.106$] over all lengths and $+0.031$ [$-0.009$,
 $+0.075$] at 8 or more tactics, because the AI-written projects hold many more short proofs and proofs of 1 to 7
@@ -163,8 +169,10 @@ dropped before labelling.
 
 % DRAFT: process wording removed; says why the per-judge rows are not comparable with Mathlib.
 % DRAFT v24 (Dec 20): "passes" -> "meets"; PFR is not in the figure.
-Figure~\ref{fig:projects} gives a per-judge view: the raw ratio and $\rho_{\mathrm{wp}}$ for each project but PFR
-under each judge that meets the judge check of Appendix~\ref{app:third-judge}. Its rows keep each project's own length
+% DRAFT v26 (Dec 20): judges named (GLM meets the check but its project run was stopped, so it is not shown). GLM: "too few proofs of most projects" (it labelled many Navier--Stokes and Euler proofs).
+Figure~\ref{fig:projects} gives a per-judge view: the raw ratio for each project but PFR under the Claude
+consensus, Nemotron and StepFun, and $\rho_{\mathrm{wp}}$ under the last two (GLM, which also meets the judge check of
+Appendix~\ref{app:third-judge}, labelled too few proofs of most projects). Its rows keep each project's own length
 filter rather than the rule above, so they are not comparable with Mathlib.
 
 \begin{figure*}[h]
@@ -172,15 +180,20 @@ filter rather than the rule above, so they are not comparable with Mathlib.
   \includegraphics[width=\textwidth]{figures/fig_projects.pdf}
   % DRAFT v24 (Dec 20): "shown" added and the legend's names tied to the text's (no redraw: the judges' run
   % folders are not in the repository).
-  \caption{Every research formalization shown keeps its areas in runs under every judge. (A) Switch rate between adjacent
+  % DRAFT v26 (Dec 20): first sentence limited to panel A (in B sphere packing under StepFun reaches 1); B's missing
+  % Claude points said; judges named (GLM's run was stopped).
+  % DRAFT v27 (Dec 21): trim2 6c: "(GLM's run was stopped;" to "(GLM covers too few project proofs;"
+  \caption{Every research formalization shown switches less often than its shuffle under every judge (A). (A) Switch rate between adjacent
   labelled steps over its shuffle expectation (the rate expected when the proof's own labels are shuffled), per project
   and judge. Carleson, the prime number theorem and beyond
   (PNT+) and sphere packing are human-written; Navier--Stokes and Euler are AI-written; the Riemann hypothesis
   % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
   project (RH) mixes both and was labelled by the StepFun judge only. (B) Within-proof matched ratio
-  $\rho_{\mathrm{wp}}$ (adjacent steps against equally similar steps further apart in the same proof). (C) The ratio of A by proof length for each kind of author, all judges pooled. Judges: the
-  Claude consensus (the area both Claude judges give a step) and each judge from another model family that meets the judge check
-  (Appendix~\ref{app:third-judge}). Lines are 95\% bootstrap intervals over proofs; dashed lines at 1. Proof length
+  $\rho_{\mathrm{wp}}$ (adjacent steps against equally similar steps further apart in the same proof); the Claude
+  consensus is not shown (Table~\ref{tab:projects-like} gives it), and sphere packing under StepFun reaches 1. (C) The ratio of A by proof length for each kind of author, all judges pooled. Judges: the
+  Claude consensus (the area both Claude judges give a step), Nemotron and StepFun, the judges from other model
+  families that meet the judge check and labelled enough project proofs (GLM covers too few project proofs;
+  Appendix~\ref{app:third-judge}). Lines are 95\% bootstrap intervals over proofs; dashed lines at 1. Proof length
   filters differ by project here; Table~\ref{tab:projects-like} uses one rule. In the legend, Claude judge is the
   consensus and Step judge is StepFun; PFR is not shown.}
   \label{fig:projects}

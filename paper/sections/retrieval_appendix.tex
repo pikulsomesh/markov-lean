@@ -18,8 +18,10 @@ BM25 a weight $\gamma = 0.3$ times the premise's log citation count in the train
 step's cited lemmas among the $k$ ranked highest; recall@all under a filter is the share the filter lets through.
 % DRAFT r23: the two further retrievers and the controls of results/reframe/retrieval/REPORT.md now reported here
 % (Table retrieval-more); 'BM25 only' no longer true.
-The LeanDojo dense retriever could not be downloaded in our environment. As a stand-in we add latent semantic
-analysis (LSA: TF-IDF weights projected on 256 directions by a truncated singular value decomposition and ranked by
+% DRAFT v26 (Dec 20): TF-IDF spelled out at its first use in this appendix.
+% DRAFT v27 (Dec 21): trim2 6e: "The LeanDojo dense retriever could not be downloaded in our environment. As a stand-in" to "In place of a neural dense retriever"
+In place of a neural dense retriever we add latent semantic
+analysis (LSA: term frequency-inverse document frequency, TF-IDF, weights projected on 256 directions by a truncated singular value decomposition and ranked by
 cosine similarity), which is a linear model and not a neural retriever, and the reciprocal-rank fusion of BM25 and
 LSA (Table~\ref{tab:retrieval-more}).
 % DRAFT r23: the switch-step grouping named as an oracle quantity, and the leakage through tactic text stated.
@@ -29,12 +31,13 @@ that read the tactic text, which can name the cited lemmas, so the area label ma
 targets.
 
 % DRAFT (Dec 14): new paragraph on the four notions of area and the two new filters (statement area, lemma content area).
+% DRAFT v26 (Dec 20): TF-IDF expansion moved to its first use above.
 Four notions of area enter the filters, and we keep them apart. The first two belong to the step: the area of the
 current goal, which is the two Claude judges' consensus label of the step, and the area of the theorem statement,
 which is their consensus label for the whole proof (the judge prompt asks for the area of the theorem's statement).
 The other two belong to a lemma: the area of the folder it is filed in within Mathlib, and the area of its own
 content. The content area is the top area that a goal-text model gives the lemma's statement; the model is a logistic
-regression on TF-IDF features (term frequency times inverse document frequency) of the identifiers in a goal,
+regression on TF-IDF features of the identifiers in a goal,
 trained on the judged step goals of the other folds. A fifth anchor, the folder area of the theorem's own file, is the
 file-area baseline. A filter keeps a lemma when its area, in the stated sense, equals the step's area, in the stated
 sense; the whitelist always allows infrastructure lemmas (glue folders, casts and coercions, algebra maps and about
@@ -178,74 +181,10 @@ by $-0.0$ [$-0.4$, $+0.3$] on stays and by $+0.2$ [$-0.1$, $+0.5$] over all step
 on switch steps, an upper bound since a prover does not know which steps switch, it changes their recall@10 by $+0.2$
 [$-0.4$, $+0.9$] points.
 
-% DRAFT r27: the former main-text Section 6 on retrieval and proof search, moved here unchanged (its research
-% projects paragraph is now in Section 5); the main text keeps one sentence (Section 7).
-\subsection{Area labels in retrieval and proof search}
-\label{app:downstream}
-% DRAFT (Dec 15 reframe): new Section 6 for the author's wording, assembled from the old Sections 4.5 to 4.7.
-% Numbers: results/reframe/annotation_matrix/projects.csv (consensus rows), results/reframe/retrieval/REPORT.md,
-% results/robustness/prover_bounds/summary.json, App. lemma-kinds and App. retrieval.
-
-% DRAFT (Dec 15 reframe): summary table for RQ4 and RQ5 (results/reframe/annotation_matrix/projects.csv consensus
-% rows; results/reframe/retrieval/REPORT.md, BM25 with popularity; results/robustness/prover_bounds/summary.json).
-\begin{table}[t]
-  \centering
-  \caption{Outside Mathlib and downstream. Research projects: areas both
-  % DRAFT r23: consensus spelled out in the caption.
-  Claude judges give, proofs of 8 or more tactics.
-  % DRAFT mixed: BM25 and recall@10 explained where first used; the prover bound named as the upper end of a
-  % two-sided exact interval (App. search).
-  Retrieval: recall@10 (share of cited lemmas in the top ten) of BM25, a bag-of-words ranking, with a popularity
-  prior on 15{,}322 steps, and paired changes in points. Provers: upper ends of exact 95\% intervals for the share
-  of problems an area prior changes.}
-  \label{tab:downstream}
-  \small
-  \setlength{\tabcolsep}{3pt}
-  \begin{tabular}{@{}ll@{}}
-    \toprule
-    Setting & Value [95\%] \\
-    \midrule
-    \multicolumn{2}{@{}l}{\emph{Share of proofs that change area}} \\
-    \quad Mathlib & 36.3\% [35.2, 37.4] \\
-    \quad Human-written projects (4) & 67\% to 80\% \\
-% DRAFT r24: the two AI-written cases are one repository revision (configs/cases/navier_stokes.yaml, euler.yaml).
-    \quad AI-written, one repository (2 parts) & 48\% to 55\% \\
-    \quad $\rho_{\mathrm{wp}}$, all six projects & 0.83 to 0.93 \\
-    \multicolumn{2}{@{}l}{\emph{Retrieval, recall@10}} \\
-    \quad No area information & 28.6\% [27.6, 29.5] \\
-    \quad Hard filter to the step's area & $-4.6$ [$-5.4$, $-4.0$] \\
-    \quad Filter, then fill from the rest & $-4.2$ [$-4.8$, $-3.5$] \\
-    \quad Bonus for the step's area & $+0.2$ [$-0.1$, $+0.5$] \\
-    \quad \quad on steps before a switch & $+1.5$ [$+0.4$, $+2.7$] \\
-% DRAFT r24: row says which areas get the bonus (results/reframe/retrieval/REPORT.md, boost_cross).
-    \quad Bonus for areas other than the step's & $-3.3$ [$-3.7$, $-3.0$] \\
-    \multicolumn{2}{@{}l}{\emph{Provers, share of problems changed}} \\
-% DRAFT mixed: 212 of the 244 miniF2F problems are those whose statements Lean accepts (App. search).
-    \quad miniF2F, 212 of 244 problems & at most 2.6\% to 3.4\% \\
-    \quad research lemmas, 404 & at most 1.4\% \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\paragraph{Cited lemmas mix areas.}
-% DRAFT feedback: shortened for space.
-Premise areas show no runs (within-proof ratio 1.02 [1.00, 1.04] on 16{,}298 LeanDojo proofs), though they agree with
-the judges on only 60\% of steps, and noise of that size alone could put them near 1
-(Appendix~\ref{app:context-free}). Limiting retrieval to the goal's own area would exclude a cited lemma on 33.1\%
-[31.9, 34.4] of the steps that cite a lemma placed exactly in a Mathlib folder (Appendix~\ref{app:lemma-kinds}).
-
-% DRAFT r24: retrieval and prover paragraphs shortened for space; values left to Table 3 and the appendices.
-\paragraph{Retrieval.} BM25, a bag-of-words ranking of the 61{,}540 Mathlib lemmas by the goal's text, with a prior
-on how often each lemma is cited, finds 28.6\% of cited lemmas among its top ten (recall@10) on 15{,}322 steps.
-Filtering to the step's area costs 4.6 [4.0, 5.4] points (3.9 to 5.0 for three other retrievers); a soft bonus
-for the step's area gains $+1.5$ [0.4, 2.7] only on steps just before a switch, 2.6 [1.6, 3.7] more than a bonus for
-a random area of the proof (Table~\ref{tab:downstream}; Appendix~\ref{app:retrieval}). The step's area comes from
-judges that read the tactic text, which can name the cited lemma, and steps before a switch are found with the next
-step's label, so these gains are upper bounds.
-
-% DRAFT mixed: the 212 problems named as those whose statements Lean accepts; the bound called the upper end of an
-% exact two-sided interval (App. search).
-\paragraph{Provers.} Area priors, which reweight candidate tactics in best-first search by the area of the goal each
-leads to, changed at most 2 of the 212 miniF2F problems whose statements Lean accepts (a 4-bit DeepSeek-Prover-V1.5-RL, one seed) and, with Claude Haiku 5.5
-proposing tactics, at most 1 of 404 research lemmas at prior weight 0.3 (at full weight the priors solve 4 fewer): no detectable gain in a small experiment (upper
-ends of exact 95\% intervals 2.6\% to 3.4\% and 1.4\%; Appendix~\ref{sec:search}).
+% DRAFT v27 (Dec 21): trim 8n: the subsection "Area labels in retrieval and proof search" (app:downstream, Table
+% downstream) cut. Its repository rows repeat Figure 4 and Appendix projects-like (36.3%, 67.4% to 80.4%, 48.4% to 55%,
+% rho_wp 0.83 to 0.93); its retrieval rows and "Retrieval" paragraph repeat Tables retrieval and retrieval-more and
+% Appendix retrieval-recall (28.6%, -4.6 [-5.4, -4.0], -4.2, +0.2, +1.5, -3.3, 2.6, 3.9 to 5.0); its "Cited lemmas mix
+% areas" paragraph repeats Appendices goal-constants (premise-folder labels, 1.02), context-free (60%) and lemma-kinds
+% (33.1%); its "Provers" paragraph and rows repeat Appendix search (2 of 212, 1 of 404, 2.6% and 3.4%, 1.4%, 4 fewer).
+% Which retriever gives 5.0 and which 4.6 is said once, in Appendix retrieval-recall.

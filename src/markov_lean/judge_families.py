@@ -61,7 +61,8 @@ JUDGES: dict[str, tuple[str, str, str]] = {
     "claude-sonnet-5-5": ("Sonnet", "Claude", "Anthropic"),
     "nim/nvidia/nemotron-3.5-super-vl-120b-a12b": ("Nemotron", "Nemotron", "NVIDIA"),
     "nim/z-ai/glm-5.3-flash": ("GLM", "GLM", "Z.ai"),
-    "nim/stepfun-ai/step-5-preview": ("Step", "Step", "StepFun"),
+    # v26: displayed as StepFun, the name the paper uses (Step clashed with "proof step")
+    "nim/stepfun-ai/step-5-preview": ("StepFun", "StepFun", "StepFun"),
     "nim/mistralai/mistral-large-4-1t-a52b": ("Mistral", "Mistral", "Mistral AI"),
     "nim/minimaxai/minimax-m3.1-flash": ("MiniMax", "MiniMax", "MiniMax"),
     "nim/nvidia/nemotron-3.5-lightning-30b-a3b": ("Nemotron 30B", "Nemotron", "NVIDIA"),
@@ -74,7 +75,7 @@ JUDGES: dict[str, tuple[str, str, str]] = {
 # models added by judge-families.yml are named from their id: family = the vendor prefix
 VENDOR_FAMILY = {"meta": "Llama", "qwen": "Qwen", "deepseek-ai": "DeepSeek", "nvidia": "Nemotron",
                  "google": "Gemma", "microsoft": "Phi", "ibm": "Granite", "moonshotai": "Kimi",
-                 "openai": "GPT-OSS", "mistralai": "Mistral", "z-ai": "GLM", "stepfun-ai": "Step",
+                 "openai": "GPT-OSS", "mistralai": "Mistral", "z-ai": "GLM", "stepfun-ai": "StepFun",
                  "minimaxai": "MiniMax"}
 LEVELS = {-1: "statement", 0: "goal"}
 PREVIEW = Path(DEFAULT_OUT) / "preview"   # grayscale and deuteranopia previews of the figures
@@ -1025,14 +1026,21 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--expert-items", default=DEFAULT_EXPERT)
     s.add_argument("--pilot-steps", default="data/pilot3/sample_steps.parquet")
     s.add_argument("--out-dir", default="data/judge_families")
-    d = sub.add_parser("redraw", help="redraw the switch figure from <out>/switch_sim.csv and summary.json")
+    d = sub.add_parser("redraw", help="redraw the three figures from <out>/summary.json and switch_sim.csv")
     d.add_argument("--out", default=DEFAULT_OUT)
     d.add_argument("--figures", default=DEFAULT_FIGURES)
     a = ap.parse_args(argv)
     if a.cmd == "redraw":
         global PREVIEW
         PREVIEW = Path(a.out) / "preview"
-        judges = json.loads((Path(a.out) / "summary.json").read_text())["sets"]["shared"]["judges"]
+        S0 = json.loads((Path(a.out) / "summary.json").read_text())["sets"]["shared"]
+        judges = S0["judges"]
+        figp = Path(a.figures)
+        for p in figure_areas(pd.DataFrame(S0["per_area"]), pd.DataFrame(S0["accuracy"]), judges,
+                              figp / "judge_families_areas", S0["n_items"]):
+            print(p)
+        for p in figure_errors(S0["overlap"], pd.DataFrame(S0["gaps"]), figp / "judge_families_errors"):
+            print(p)
         for p in figure_switch(pd.read_csv(Path(a.out) / "switch_sim.csv"), Path(a.figures) / "judge_families_switch",
                                judges):
             print(p)

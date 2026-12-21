@@ -493,7 +493,8 @@ def draw(S: dict, C: pd.DataFrame, grid: pd.DataFrame, noise: float = MAIN_NOISE
         ax.axvline(1.0, **style.REFERENCE_LINE)
         ax.set_xlabel(r"$\rho_{\mathrm{wp}}$ at $\gamma=0$ (no order effect)")
         ax.set_ylabel("replicates")
-        ax.legend(frameon=False, loc="upper left", title="rejected at 5%", alignment="left", handlelength=1.6,
+        # v26 (Dec 20): neutral legend title (was "rejected at 5%"): share of replicates below the null's 5% quantile
+        ax.legend(frameon=False, loc="upper left", title="below null 5% quantile", alignment="left", handlelength=1.6,
                   borderaxespad=0.1)
         ax.set_ylim(top=ax.get_ylim()[1] * 2.0)
 

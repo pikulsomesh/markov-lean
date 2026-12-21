@@ -26,16 +26,18 @@ We use two kinds of gold and keep them apart, because they measure different thi
 % DRAFT v23 (Dec 20): pointer to Section 3, where the main text describes the gold set (was Section 2).
 \emph{Statement gold} is the strict benchmark set of Section~\ref{sec:reliability}: 533 miniF2F, ProofNet and
 PutnamBench statements whose benchmark metadata names one MSC class, labelled by ten judges (two Claude models, Haiku
-and Sonnet, and eight models from other developers served through NVIDIA's hosted interface: Nemotron at three sizes,
+and Sonnet, and eight models from other model families served through NVIDIA's hosted interface: Nemotron at three sizes,
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
-30B, 120B and 550B parameters, GLM, StepFun, Mistral, MiniMax and Kimi). Each judge covers 507 to 533 of the statements.
+% DRAFT v26 (Dec 20): sizes tied to the version names of Table 5; StepFun "one goal" defined as the statement-shown run; r5: 'other developers' -> 'other model families'.
+30B (3.5 Lightning), 120B (3.5 Super) and 550B (3 Ultra) parameters (Table~\ref{tab:judge-models}), GLM, StepFun, Mistral, MiniMax and Kimi). Each judge covers 507 to 533 of the statements.
 % DRAFT (Dec 14 r15): counts made consistent: 303 drawn, 301 labelled, 254 sure from 137 proofs (results/gold_by_area/REPORT.md).
 \emph{Step gold} is the set of expert step labels of Appendix~\ref{app:expert}: an author drew 303 Mathlib proof
 steps from 150 proofs and labelled 301 of them; we use the 254 steps (137 proofs) the author marked as sure.
 These steps were drawn where Haiku and Sonnet agree, so the two Claude judges give the same label on every one of
 them and appear as one row, \emph{Claude}.
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
-Step gold exists for nine labellers: Claude, StepFun labelling one goal at a time (\emph{one goal}) and the whole proof at
+Step gold exists for nine labellers: Claude, StepFun labelling one goal at a time with the theorem statement shown (\emph{one goal} below; the
+\cStmt{} context) and the whole proof at
 % DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
 once, Nemotron at the three sizes, GLM, Mistral, and StepFun on one goal with the theorem name and statement hidden (27 sure steps; see
 % DRAFT (Dec 14 r14): snapshot stated plainly instead of "so far".
@@ -51,8 +53,9 @@ Intervals are 95\% Wilson score intervals, an interval for a proportion that sta
 coverage at small counts. Expert steps come in clusters of up to a few steps per proof, so for them we also resample
 % DRAFT v24 (Dec 20): the 0.04 agreement has one exception, the statement-hidden StepFun row (Wilson [0.817, 0.993],
 % proof bootstrap [0.885, 1.000]; results/gold_by_area/accuracy_step_sure.csv).
+% DRAFT v26 (Dec 20): "the REPORT" (internal file) -> "the code release".
 whole proofs (2{,}000 bootstrap draws); the two intervals agree to within 0.04 for every overall accuracy but the
-statement-hidden StepFun row (27 steps; 0.07), and the REPORT lists both for every area.
+statement-hidden StepFun row (27 steps; 0.07), and the code release lists both for every area.
 We rank a judge's areas only where the area has at least 10 gold items; below that we show the counts and say
 nothing more.
 
@@ -73,7 +76,9 @@ On the expert steps (circles), Claude has 0.81 [0.76, 0.86], StepFun one goal 0.
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 On the steps that both labelled, StepFun one goal is $+0.06$ [$-0.00$, $+0.12$] above Claude and Mistral $+0.10$
 [$+0.04$, $+0.18$] (96 steps); Nemotron 120B is $-0.08$ [$-0.15$, $-0.01$] below.
-Accuracy on steps is lower than on statements for every judge but Mistral (0.93 and 0.94): by 0.04 to 0.10 for
+% DRAFT v26 (Dec 20): second exception named, the statement-hidden StepFun row (0.96 on 27 steps).
+Accuracy on steps is lower than on statements for every judge but Mistral (0.93 and 0.94) and the
+statement-hidden StepFun row (0.96 on 27 steps): by 0.04 to 0.10 for
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 Claude, GLM, StepFun and Nemotron 550B, by 0.18 for Nemotron 120B and by 0.32 for Nemotron 30B.
 
@@ -132,9 +137,10 @@ The expert steps were drawn in four strata: both steps of a sampled adjacent or 
 switches area, and such pairs where it stays (Appendix~\ref{app:expert}).
 % DRAFT r17: one interval per figure: exact (Clopper-Pearson) intervals, as in Appendix rechecks and the main text
 % (results/robustness/rechecks/REPORT.md, part 4); were Wilson intervals.
+% DRAFT v26 (Dec 20): StepFun stays interval set to the exact one, [0.81, 0.91] (was Wilson [0.82, 0.91]).
 Claude's accuracy is 0.90 [0.84, 0.94] on the 193 sure steps of stays and 0.56 [0.42, 0.68] on the 61 sure steps at
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
-switch endpoints; StepFun one goal has 0.87 [0.82, 0.91] and 0.87 [0.76, 0.94] (exact 95\% intervals).
+switch endpoints; StepFun one goal has 0.87 [0.81, 0.91] and 0.87 [0.76, 0.94] (exact 95\% intervals).
 So area by area accuracy, which pools both strata, is not the accuracy at the switches the paper counts; that is
 measured directly in Appendix~\ref{app:expert}.
 
@@ -145,10 +151,10 @@ The expert steps are a stratified draw that over-represents switch endpoints, so
 drawn steps, not all Mathlib steps.
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 % DRAFT (Dec 14 r14): the names-hidden row is from an earlier snapshot of that run; stated plainly, not as work under way.
-GLM, Mistral and StepFun on the whole proof labelled part of the steps (we stopped the GLM and Mistral runs). The
 % DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
-statement-hidden StepFun row uses an earlier snapshot of its run, with 27 sure steps; the finished run reaches 36 of the
-254 sure steps (45 expert steps in all, the ones inside its 1{,}000 sampled proofs), and this analysis was not rerun on it.
+% DRAFT v27 (Dec 21): trim2 6d: "(we stopped the GLM and Mistral runs)" and "this analysis was not rerun on it" cut; coverage and the snapshot fact kept (plan's wording)
+GLM, Mistral and StepFun on the whole proof labelled part of the steps. The
+statement-hidden StepFun row covers 27 of the 254 sure steps (an earlier snapshot of a run that reaches 36).
 
 \begin{figure*}[t]
   \centering

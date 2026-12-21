@@ -23,6 +23,7 @@ bootstrap over proofs. The area set differs slightly from Appendix~\ref{app:one-
 common to both labellings, so the arrival correlation there is 0.88 and here 0.87.
 
 \begin{table}[h]
+  % DRAFT v26 (Dec 20): row labels set with the reading-context macros.
   \caption{Where switches arrive, with and without base rates. Rank correlations over 22 core areas; 95\% bootstrap
   intervals over proofs. Base: arrival share against step share within the reference labelling.}
   \label{tab:arrival-baseline}
@@ -32,14 +33,15 @@ common to both labellings, so the arrival correlation there is 0.88 and here 0.8
     \toprule
     Reference vs other & Proofs & Arrival & Lift & Base & Codes merged \\
     \midrule
-    Haiku whole vs goal only & 8{,}184 & 0.87 [0.82, 0.88] & 0.63 [0.53, 0.68] & 0.84 [0.82, 0.88] & 0.86 [0.82, 0.88] \\
-    Haiku vs Sonnet, whole & 8{,}191 & 0.94 [0.91, 0.96] & 0.91 [0.85, 0.93] & 0.84 [0.82, 0.88] & 0.96 [0.93, 0.97] \\
-    Consensus vs goal only & 7{,}571 & 0.80 [0.74, 0.83] & 0.66 [0.54, 0.71] & 0.70 [0.64, 0.74] & 0.82 [0.76, 0.85] \\
+    Haiku \cWhole{} vs \cGoal & 8{,}184 & 0.87 [0.82, 0.88] & 0.63 [0.53, 0.68] & 0.84 [0.82, 0.88] & 0.86 [0.82, 0.88] \\
+    Haiku vs Sonnet, \cWhole & 8{,}191 & 0.94 [0.91, 0.96] & 0.91 [0.85, 0.93] & 0.84 [0.82, 0.88] & 0.96 [0.93, 0.97] \\
+    Consensus vs \cGoal & 7{,}571 & 0.80 [0.74, 0.83] & 0.66 [0.54, 0.71] & 0.70 [0.64, 0.74] & 0.82 [0.76, 0.85] \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 % DRAFT
+% DRAFT v27 (Dec 21): round 12: the consensus's largest lifts added, as Section 5 cites them (arrival_baseline summary.json, reference consensus, top_lift_a).
 \paragraph{Results.} Base rates carry much of the arrival ranking: within Haiku's whole-proof labels, arrival shares
 rank the areas like step shares at 0.84 (Table~\ref{tab:arrival-baseline}). Lifts still agree across judges (0.91
 between Haiku and Sonnet) and, less, across reading contexts (0.63 between Haiku's whole-proof and goal-only labels;
@@ -47,17 +49,22 @@ between Haiku and Sonnet) and, less, across reading contexts (0.63 between Haiku
 whole-proof labels the largest lifts are sequences and series (40, 2.2), real functions (26, 1.5), logic (03, 1.5),
 order and lattices (06, 1.4) and functions of a complex variable (30, 1.3); the largest arrival shares are logic
 (16.3\%), real functions (13.7\%), measure and integration (9.4\%), general topology (9.4\%) and number theory (8.2\%).
+Under the consensus the largest lifts are sequences and series (40, 3.4), real functions (26, 2.0), probability (60, 1.9)
+and functions of a complex variable (30, 1.8).
 
 % DRAFT
+% DRAFT v26 (Dec 20): "about half as strongly" -> the two lift correlations (0.63 is about 70% of 0.91).
 \paragraph{Reading.} Where switches arrive is partly where steps are. The part beyond base rates is shared by two
-judges reading the whole proof and, about half as strongly by rank, by one judge reading the whole proof and one goal.
+judges reading the whole proof and, less strongly by rank (0.63 against 0.91), by one judge reading the whole proof and one goal.
 
 \subsection{Transfer from human-written repositories only}
 \label{app:transfer-human}
 
 % DRAFT
+% DRAFT v26 (Dec 20): "five other repositories" -> projects (two of the five are parts of one repository).
 \paragraph{Design.} The leave-one-out matrix of Appendix~\ref{app:transfer} for a human-written repository is
-estimated on the five other repositories, two of which are AI-written. Here each human-written repository is scored by
+% DRAFT v27 (Dec 21): trim 8m: "parts of one repository" cut (Appendix walkthroughs).
+estimated on the five other research projects, two of which are AI-written. Here each human-written repository is scored by
 a switch matrix estimated on the other three human-written repositories only, against Mathlib's consensus matrix
 (add-one smoothing over the 63 MSC codes, 1{,}000 joint bootstrap resamples of proofs). The second column drops steps
 in areas that no Mathlib consensus label uses.

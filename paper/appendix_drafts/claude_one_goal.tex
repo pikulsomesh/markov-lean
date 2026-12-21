@@ -10,10 +10,14 @@
 \label{app:claude-one-goal}
 
 % DRAFT r23: what the runs are and how the proofs were drawn.
-\paragraph{Runs.} The contrasts of Section~\ref{sec:switches}, for switches and for runs along the goal tree, between
+% DRAFT v26 (Dec 20): scoped to the 2,114- and 2,000-proof samples (Section 4's all-proof contrast comes from
+% Appendix one-goal-wide and its one-step contrast from Appendix proof-view-wide); "label-stratified" -> "area-stratified"
+% (the main text's and Table proofsets' name).
+\paragraph{Runs.} The contrasts of Section~\ref{sec:switches} on the 2{,}114- and 2{,}000-proof samples, for
+switches and for runs along the goal tree, between
 whole-proof and one-goal labels of one judge come from three runs of the Claude judges, sent through the Message Batches interface with the
 production system prompt, user prompt, answer schema, effort and output limit of the main labels
-(Appendix~\ref{app:judge-prompt}). The proofs are the first 2{,}000 of the label-stratified order from which the
+(Appendix~\ref{app:judge-prompt}). The proofs are the first 2{,}000 of the area-stratified order from which the
 context controls draw (the order of Appendix~\ref{app:names-hidden-vs-batched}, seed 0), so they are not a simple
 random sample; the StepFun judge's 1{,}000 statement-hidden proofs are the first 1{,}000 of them. To these the runs
 add the steps of the expert sample (Appendix~\ref{app:expert}).
@@ -26,8 +30,10 @@ add the steps of the expert sample (Appendix~\ref{app:expert}).
   \item \emph{Claude Sonnet 5.5, \cStmt{} and \cGoal}: the first 300 of the 2{,}000 proofs and the expert sample, 5{,}456
   steps in 445 proofs, each step once in each context.
   % DRAFT r24: the StepFun overlap stated with both counts (Table data-flow: 445 one-goal, 269 also whole).
-  These are the 445 proofs of the StepFun judge's statement-shown one-goal run, 269 of which it also labelled
-  whole (Table~\ref{tab:data-flow}).
+  % DRAFT v26 (Dec 20): the 445 split as Table data-flow gives it (sample A's 300 plus the expert sample;
+  % results/reframe/annotation_matrix/REPORT.md, step/B row: 445 proofs).
+  These are the 445 proofs of the StepFun judge's statement-shown one-goal run (the 300 of its sample A and the
+  expert sample); it labelled 269 of the 300 whole (Table~\ref{tab:data-flow}).
   \item \emph{Claude Haiku 5.5, \cNbr{} and \cLem}: the 30{,}535 steps of the 2{,}000 proofs, once each. In \cNbr{} the
   judged step is shown between the steps before and after it, numbered 1 to 3, and only the middle label is kept;
   in \cLem{} the request of \cGoal{} adds, under the tactic, the names of the lemmas the tactic cites. Both hide the
@@ -35,18 +41,21 @@ add the steps of the expert sample (Appendix~\ref{app:expert}).
 \end{itemize}
 A one-goal request holds one step: its tactic and the goal before it, with the goal after it hidden, so the judge
 sees no other step. The whole-proof labels compared with each run are the production labels (\cWhole) of the
-same steps. The one-goal run cost \$19.51 for Haiku and \$33.77 for Sonnet, and the context run \$10.29 for Haiku;
+same steps.
 % DRAFT r23: request counts named by file, so every figure here has a source the audit reads.
-the request counts are in \texttt{data/\allowbreak{}repro/\allowbreak{}claude\_one\_goal} and
+% DRAFT v27 (Dec 21): trim 8c: the three costs ($19.51, $33.77, $10.29) moved to Table compute-cost (Appendix repro).
+The costs are in Table~\ref{tab:compute-cost} and the request counts in \texttt{data/\allowbreak{}repro/\allowbreak{}claude\_one\_goal} and
 \texttt{data/\allowbreak{}repro/\allowbreak{}claude\_contexts}.
 
 % DRAFT r23: why 2,114 and 2,000 give the same ratios.
 % DRAFT r33: tree edges told apart (results/reframe/tree_edges_contexts{,_de}/haiku_A/summary.json: 33,234 and
 % 30,535 labelled steps, 28,429 and 26,151 tree edges; results/reframe/paired_stats/REPORT.md Part 1, set abc: A on
 % the 26,209 tree edges shared with B and C, 0.728 [0.664, 0.799]).
+% DRAFT v26 (Dec 20): "agree to the third decimal" corrected to within 0.001 and the whole-proof pair added
+% (results/reframe/annotation_matrix/pairs.csv: haiku/A 0.85455 and 0.85406, haiku/B 0.98931 and 0.99005).
 \paragraph{Two populations.} The 114 proofs outside the 2{,}000 carry one-goal labels on two steps each, which hold no
 pair of steps 3 or more apart, so they add no matched pair to $\rho_{\mathrm{wp}}$, and the ratios on 2{,}114 and on
-2{,}000 proofs agree to the third decimal (\cGoal: 1.019 on both; \cStmt: 0.989 and 0.990). The \cWhole{} tree-edge
+2{,}000 proofs agree to within 0.001 (\cGoal: 1.019 on both; \cStmt: 0.989 and 0.990; \cWhole: 0.855 and 0.854). The \cWhole{} tree-edge
 value on the 2{,}114 proofs (0.749 in Table~\ref{tab:claude-one-goal}, against 0.728 on the 2{,}000 in
 Table~\ref{tab:contexts}) differs because that run keeps Haiku's whole-proof labels on every step of the 114 proofs
 (28{,}429 tree edges against 26{,}151); on the steps that carry one-goal labels the 2{,}114 proofs give 0.728 [0.664,
@@ -56,12 +65,13 @@ Table~\ref{tab:contexts}) differs because that run keeps Haiku's whole-proof lab
 The 114 proofs do enter the shares of proofs that change area, which Appendix~\ref{app:population-checks} gives on both.
 
 % DRAFT r23: table of the main estimates; every value from the files named in the comment at the top.
+% DRAFT v26 (Dec 20): caption notes the Haiku \cNbr{} exception (rates differ by about one point either way).
 \begin{table}[h]
   \caption{The Claude runs one goal at a time and in \cNbr{} and \cLem. Trace: the within-proof matched ratio
   $\rho_{\mathrm{wp}}$ (adjacent steps against far steps of the same proof with equally similar goals) of each label
   set on the proofs shown, and the paired ratio of the whole-proof value to the
   other context's (below 1: in whole-proof labels adjacent pairs switch less often relative to far pairs; for Haiku
-  and Sonnet whole-proof labels switch more often at both distances, most at far pairs, and for the StepFun judge
+  and Sonnet whole-proof labels switch more often at both distances, most at far pairs, except against Haiku's \cNbr{} labels (about one point either way), and for the StepFun judge
   less often at both, most at adjacent pairs, Appendix~\ref{app:adjacent-far}). Tree edges: the matched ratio of goal-tree edges
   (a step and a step that works on a goal it produced) against pairs 3 to 10 tree edges apart, divided by the
   ratio of a classifier that reads one goal on the same pairs (classifier-adjusted). 95\% bootstrap intervals over proofs
@@ -120,8 +130,10 @@ whole-proof labels. Each run covers one draw of proofs and one prompt; the inter
 
 % DRAFT r32: which proofs the 2,114 and the 2,000 are, from data/repro/claude_one_goal, data/repro/claude_contexts
 % and data/expert/items.json and design.csv (150 expert proofs, 36 inside the 2,000; strata A1/F1 are judge switches).
+% DRAFT v26 (Dec 20): "equals ... to the third decimal" corrected to "within 0.001" (pairs.csv: 0.855/0.854, 0.989/0.990);
+% "label-stratified" -> "area-stratified".
 \paragraph{Two-step proofs.} The Haiku one-goal run holds 2{,}114 proofs: the 2{,}000 proofs of the context run (the
-first 2{,}000 of the label-stratified order) and 114 proofs that come from the expert sample alone. The expert sample
+first 2{,}000 of the area-stratified order) and 114 proofs that come from the expert sample alone. The expert sample
 of the first pass (Appendix~\ref{app:expert}) draws 152 pairs of steps from 150 proofs with judge switches
 over-sampled: in 48 of its pairs the two steps carry different consensus areas (24 adjacent, 24 far), against
 10.9\% of adjacent pairs in the population. Of its 150 proofs, 36 lie inside the 2{,}000 and 114 outside; each of these 114 holds one sampled pair,
@@ -131,8 +143,8 @@ have one-goal labels. Dropping the 114 proofs raises each share by 0.9 to 1.5 po
 whole-minus-one-goal differences within their intervals. Figure~\ref{fig:tree-view}C gives the changes on the
 2{,}114 proofs for \cStmt{} and \cGoal{} (15.0 and 18.7 points below \cWhole) and on the 2{,}000 for \cNbr{} and
 \cLem, which were run on the 2{,}000 only; Appendix~\ref{app:main-full} gives the shares on the 2{,}000. Haiku's
-$\rho_{\mathrm{wp}}$ in the \cWhole, \cStmt{} and \cGoal{} contexts is given on the 2{,}114, and equals its value on
-the 2{,}000 to the third decimal, because two labelled steps hold no matched pair.
+$\rho_{\mathrm{wp}}$ in the \cWhole, \cStmt{} and \cGoal{} contexts is given on the 2{,}114, and is within 0.001 of
+its value on the 2{,}000, because two labelled steps hold no matched pair.
 
 \paragraph{Sample design and reweighting.} The order behind the 2{,}000 proofs allocates shown steps across the 41
 proof-label areas of the pilot proofs with two or more shown steps, so it is not proportional to proof area: five
@@ -197,20 +209,23 @@ coarse cell of 25 (the target Jaccard bin by the quintile of the full-goal cosin
 estimators use the same pairs and bootstrap draws, so the whole-over-one-goal ratios are paired. The propensity model
 is fitted once and not refitted inside the bootstrap, so the intervals leave out its fitting error.
 
+% DRAFT v26 (Dec 20): exact-cell row relabelled (main text's matching, not its values: these intervals are this
+% table's own draws, 0.825/0.908 and 0.798/0.882 in Table claude-one-goal).
 \begin{table}[h]
   \caption{Haiku's \cWhole{} over \cStmt{} and \cGoal{} $\rho_{\mathrm{wp}}$ under three ways
   of matching adjacent to far pairs, on 2{,}114 proofs. S: \cStmt; G: \cGoal. Balance: the largest absolute standardised mean difference
   % DRAFT v23 (Dec 20): the four balance variables named (results/robustness/propensity_ratio/REPORT.md), since the
   % main text speaks of three similarity measures.
   between adjacent pairs and far pairs as weighted, over four similarity variables, the three measures of the cells
-  and whether the two targets are identical (0 is balanced; 0.870 with no matching). 95\% bootstrap intervals over proofs.}
+  and whether the two targets are identical (0 is balanced; 0.870 with no matching). 95\% bootstrap intervals over
+  proofs, from this table's own draws.}
   \label{tab:propensity}
   \centering\small
   \begin{tabular}{@{}lllll@{}}
     \toprule
     Matching & Over S & Over G & Adjacent pairs kept & Balance \\
     \midrule
-    Exact cells (main text) & 0.864 [0.823, 0.907] & 0.838 [0.796, 0.881] & 48.0\% & 0.023 \\
+    Exact cells (main text's matching) & 0.864 [0.823, 0.907] & 0.838 [0.796, 0.881] & 48.0\% & 0.023 \\
     Weights within proof & 0.802 [0.771, 0.831] & 0.814 [0.783, 0.845] & 99.6\% & 0.307 \\
     Weights within proof and coarse cell & 0.825 [0.787, 0.862] & 0.828 [0.791, 0.869] & 69.4\% & 0.050 \\
     \bottomrule

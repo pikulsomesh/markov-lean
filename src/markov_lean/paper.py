@@ -81,7 +81,7 @@ INPUTS = ("pilot", "synthetic", "full", "msm", "search", "robustness", "signific
 
 # Search conditions of configs/search_eval.yaml: row label in the table, short label in the figure.
 CONDITION_LABELS = {
-    "lm": (r"LM only ($\lambda = 0$)", "LM only"),
+    "lm": (r"Language model only ($\lambda = 0$)", "LM only"),
     "full": (r"Area prior, all three terms ($\lambda = 0.3$)", "area prior"),
     "area_l0.1": (r"MSM areas ($\lambda = 0.1$)", r"area, $\lambda$ = 0.1"),
     "area_l0.3": (r"MSM areas ($\lambda = 0.3$)", r"area, $\lambda$ = 0.3"),

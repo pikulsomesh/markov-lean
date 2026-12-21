@@ -2,11 +2,16 @@
 \label{app:related}
 % DRAFT r27: the former main-text related work (sections/related.tex) moved here as the first subsection, wording
 % unchanged, with a closing paragraph added; the earlier appendix paragraphs follow as the second subsection.
-\subsection{Related work in detail}
-\label{app:related-main}
+% DRAFT v27 (Dec 21): trim 8l: the two subsections ("Related work in detail", app:related-main, and "Further strands",
+% app:related-more; neither label is cited) merged into one list, one paragraph per strand: judges (with "Judges,
+% agreement and corrected inference"), runs and segmentation (with "Segmentation, cohesion and persistent states"),
+% provers (with "Earlier and concurrent provers"), premise selection (with "Premise retrieval and proof-step data"),
+% mapping mathematics (with "Formal libraries as organized knowledge" and "Movement between fields"). Cut as repeats:
+% the second definition of prediction-powered inference, the second LeanSearch v2 sentence, and the closing sentence on
+% small person-labelled samples (the judges paragraph and Section 7 say it). Every other sentence and citation kept.
+% Every key is in related_work.bib. No em dashes.
 
-% DRAFT (reframe-labelling): paragraph order changed so the labelling and runs paragraphs come first; their
-% wording is unchanged.
+% DRAFT v27 (Dec 21): trim 8l: judges strand, two paragraphs merged.
 \paragraph{LLMs as judges and inference from their labels.}
 LLMs now annotate text at scale \citep{gilardi2023chatgpt,ziems2024can}, and
 their known failures as judges include position bias, preference for their
@@ -17,7 +22,7 @@ Panels of judges from several model families reduce one family's bias
 \citep{verga2024replacing}, which motivates our checks with judges from other
 families (Section~\ref{sec:method}), and we report chance-corrected agreement
 \citep{cohen1960coefficient,fleiss1971measuring}. Prediction-powered
-inference and design-based supervised learning turn model labels plus a small
+inference (PPI) and design-based supervised learning turn model labels plus a small
 gold sample into valid intervals for population quantities
 \citep{angelopoulos2023prediction,egami2023using}. They need gold labels drawn
 from the same population as the model labels. Our gold set checks benchmark
@@ -28,225 +33,6 @@ cannot anchor such a correction.
 Two small samples of steps labelled by people, one per pass of an author acting as the expert, with a second rater on
 the second sample (Appendices~\ref{app:expert}, \ref{app:expert-blind} and~\ref{app:second-rater}), give corrections
 for the switch rate.
-
-\paragraph{Runs, segmentation and local coherence.}
-Whether labels come in runs is an old question. The runs test counts them against
-random order \citep{wald1940test}, text segmentation places topic boundaries
-where similarity between neighbouring blocks dips \citep{hearst1997texttiling}
-and scores boundaries by whether positions $k$ apart share a segment
-\citep{beeferman1999statistical,pevzner2002critique}, and entity-grid models
-test coherence against shuffled sentence orders \citep{barzilay2008modeling}.
-Psychologists score clusters and switches in verbal-fluency lists the same way
-\citep{troyer1997clustering,hills2012optimal}. A confound runs through this
-literature: neighbouring units look alike, so similarity alone produces
-runs. Source code is more repetitive than natural language, and much of the
-repetition is local \citep{hindle2012naturalness,tu2014localness}. A shuffle therefore overstates
-coherence, which is why our main statistic compares adjacent steps with
-equally similar steps further apart in the same proof
-(Section~\ref{sec:coherence-def}).
-
-\paragraph{Neural theorem proving in Lean.}
-Language-model provers either generate one tactic at a time and search the
-resulting tree, or write a whole proof and repair it with compiler feedback.
-Step-level search goes back to GPT-f \citep{polu2020generative}, ASTactic
-\citep{yang2019learning} and HyperTree Proof Search \citep{lample2022hypertree}.
-In Lean 4 \citep{demoura2021lean4}, LeanDojo traced Mathlib \citep{mathlib2020}
-into goal and tactic pairs \citep{yang2023leandojo}, and recent step-level
-provers guide best-first search, which expands the most promising partial
-proof first, with a critic or with plain likelihood
-% DRAFT r18: LeanProgress named (in App. related).
-\citep{wu2024internlm25stepprover,xin2025bfsprover} or with predicted progress \citep{george2025leanprogress}. Whole-proof provers
-train with reinforcement learning and tree search \citep{xin2025deepseekproverv15},
-subgoal decomposition \citep{ren2025deepseekproverv2} or self-correction
-\citep{lin2026goedelproverv2}, and Seed-Prover, AlphaProof and Aristotle write proofs of olympiad problems
-\citep{chen2025seedprover,hubert2025alphaproof,achim2025aristotle}.
-miniCTX evaluates provers on theorems drawn from real projects, with their
-surrounding definitions \citep{hu2025minictx}. All of these systems read the
-goal as text and have no notion of area. We measure how the goals of one proof
-move through areas, and test whether that signal helps search.
-
-\paragraph{Premise selection.}
-Premise selection exploits the structure of a library directly, from DeepMath
-and the HOL Light inference graphs \citep{irving2016deepmath,kaliszyk2015learning}
-to contrastive retrieval \citep{mikula2024magnushammer} and graph models of new
-definitions \citep{blaauwbroek2024graph2tac}. For Lean, retrievers rank
-% DRAFT mixed: premises defined here, as Section 1 no longer defines them.
-Mathlib premises, the lemmas a step cites, by statement features or by learned embeddings of the goal
-% DRAFT r18: LeanSearch v2 named (in App. related).
-\citep{piotrowski2023premise,yang2023leandojo,zhu2026leanhammer} or search the whole library
-\citep{gao2026leansearchv2}.
-% DRAFT: area-filter result cut here; it is in Section 4.4.
-These retrievers do not condition on a goal's area.
-
-\paragraph{Mining and mapping mathematics.}
-Other work measures libraries without proving anything: dependencies and proof
-style in the Isabelle Archive of Formal Proofs \citep{blanchette2015mining},
-item-level dependencies in Mizar \citep{alama2011mizar}, metrics for proof
-developments \citep{aspinall2016metrics}, and the dependency network of
-Mathlib, in which about half of the declaration-level edges cross namespaces
-\citep{li2026network}. For informal mathematics, \citet{cerinsek2015network}
-map the field through MSC codes in zbMATH, and classifiers, including general
-LLMs, assign MSC codes to papers \citep{schubotz2020automsc,ion2024llmmsc}.
-We found area labels on formal mathematics only for whole problems or
-libraries: MSC-180 picks
-benchmark problems by MSC branch \citep{li2025msc180}, FormalMATH sorts its
-problems into domains with an LLM \citep{yu2025formalmath}, and Lean Census
-compares AI-written Lean libraries with Mathlib's top-level areas
-\citep{asher2026census}. These works label or connect whole statements,
-problems and libraries. We label every step of a proof and study the order of
-the labels.
-
-% DRAFT
-\paragraph{Where this paper sits.} The strands above meet in one question that none of them asks: how the order of
-step labels depends on what an LLM labeller reads. Work on LLM judges studies agreement on whole items, work on runs
-and segmentation assumes the labels are given, and work on provers and premise selection uses goals without areas. We
-hold the proofs and the judge fixed, vary the reading context (Section~\ref{sec:method}), and measure order against
-references that keep goal similarity (Section~\ref{sec:coherence-def}) and against labels with errors but no order
-(Appendix~\ref{app:error_persistence}). Markov state models (MSMs), which model jumps between clusters of goal states
-without labels, are the subject of Appendix~\ref{app:msm}.
-
-\subsection{Further strands}
-\label{app:related-more}
-% Appendix companion to sections/related.tex. Every key is in related_work.bib.
-% No em dashes. About 700 words.
-
-\paragraph{Earlier and concurrent provers.}
-Before LeanDojo, learned provers chose tactics in HOL4 with Monte Carlo tree
-search \citep{gauthier2021tactictoe}, in HOL Light through the HOList
-environment \citep{bansal2019holist}, and in Lean by co-training on data mined
-from proof terms \citep{han2022pact}. Expert iteration over a curriculum of
-formal statements \citep{polu2023curriculum}, calls to Sledgehammer from a
-language model \citep{jiang2022thor} and informal sketches closed by automated
-provers \citep{jiang2023dsp} followed. Lean-STaR writes an informal thought
-before each tactic \citep{lin2025leanstar}, and Lean Copilot brings tactic
-suggestion and premise selection into the Lean editor
-\citep{song2025leancopilot}. Whole-proof provers train on autoformalized
-competition problems \citep{xin2024deepseekprover,lin2025goedelprover}, write
-long informal reasoning before the proof \citep{wang2025kiminaprover}, or learn
-from their own attempts \citep{chen2025seedprover15}. LeanAgent orders
-theorems by difficulty for lifelong learning across repositories
-\citep{kumarappan2025leanagent}, and agents that split goals recursively or
-drive a general coding agent with Lean tools now help formalize research
-results \citep{varambally2026hilbert,liu2026numinaleanagent}. \citet{li2024survey}
-survey the field.
-% DRAFT (related-work refresh): 2025--2026 benchmarks.
-Benchmarks now report solve rates by domain, which differ sharply across 13
-domains in MathAdv \citep{yuan2026mathadv}, while research-level algebra in
-FATE is almost unsolved \citep{jiang2026fate}. Others probe single areas, such as combinatorics
-\citep{liu2025combibench} and compositional inequalities
-\citep{zhao2025ineqcomp}, or take open goals from real Lean projects
-\citep{letson2026sorrydb}; provers lose about a quarter of their successes
-when Mathlib's definitions are rebuilt from scratch \citep{taylor2026taobench},
-and an audit of five Lean benchmarks finds defects
-that move reported solve rates \citep{ammanamanchi2026faults}. These works
-report solve rates; none labels the area of a step.
-
-\paragraph{Premise retrieval and proof-step data.}
-HolStep released proof steps from HOL Light labelled by whether they were used
-\citep{kaliszyk2017holstep}, and graph encodings of higher-order formulas
-improved premise selection on HOList \citep{paliwal2020graph}. For Lean 4,
-recent retrievers rank premises by the similarity of expression trees without
-training \citep{wang2025treepremise} or by contrastively trained embeddings of
-proof states \citep{tao2025premiseretrieval}. CoqGym collects tactic-level data
-from 123 Coq projects \citep{yang2019learning}.
-% DRAFT (related-work refresh): Lean search tools and step-level signals.
-LeanSearch v2 retrieves premises from the whole library
-\citep{gao2026leansearchv2}, and Lean Finder tunes semantic search to what Mathlib users ask for
-\citep{lu2026leanfinder}. LeanProgress predicts how many steps remain in a
-proof and reports better search when the prediction guides it
-\citep{george2025leanprogress}, a step-level signal of a different kind from
-our area prior. Adding a knowledge graph of Mathlib to a prover's prompt
-changes average solve rates by at most three points \citep{nabi2026structured},
-the closest test of structured context to our area prior that we found. Our step labels add an area to
-each goal of this kind of data.
-
-\paragraph{Autoformalization and labelled formal corpora.}
-Autoformalization translates informal statements into formal ones
-\citep{szegedy2020promising,wu2022autoformalization}. Its benchmarks and
-corpora record a source or subject per problem
-\citep{zheng2022minif2f,azerbayev2023proofnet,ying2024leanworkbook,tsoukalas2024putnambench},
-and Herald pairs Mathlib statements with LLM-written natural-language
-descriptions \citep{gao2025herald}. Our gold set uses the subjects recorded by the
-miniF2F, PutnamBench and ProofNet authors.
-% DRAFT (related-work refresh): subject labels in 2026 benchmarks.
-AnnalsChallenge gives hand-written Lean statements of the central results of
-50 recent Annals of Mathematics papers \citep{browning2026annals}. Recent
-research-level benchmarks use an LLM to assign MSC codes to their problems
-\citep{ma2026eternalmath,son2026soohak}, and voting ensembles of LLMs
-classify mathematical concepts \citep{bercic2026mathswitch}; these label
-problems or concepts, not proof steps.
-
-\paragraph{Formal libraries as organized knowledge.}
-ML4PG clusters Coq proofs by statistical proof patterns
-\citep{heras2014recycling}, and REPLica records how experts write and repair
-Coq proofs over time \citep{ringer2020replica}, which studies the process of
-proving rather than its result. Six proof-assistant libraries have been
-exported to a common format for cross-library knowledge management
-\citep{kohlhase2021exporting}, and \citet{carette2021bigmath} argue that large
-bodies of mathematics need explicit organization beyond inference. For informal
-mathematics, network studies map the linked content of Wikipedia, MathWorld
-% DRAFT v24 (Dec 20): DLMF spelled out.
-and the Digital Library of Mathematical Functions (DLMF) \citep{gonzaga2014network} and follow how concept networks grow
-as a textbook proceeds \citep{christianson2020semantic}. The last is the
-closest informal analogue to our question, since it studies order inside one
-document.
-% DRAFT (related-work refresh): Mathlib as a maintained library.
-Mathlib's maintainers describe how the library is kept consistent as it grows
-\citep{baanen2026growing}, and a study of about half a million Mathlib
-declarations models mathematics as compression \citep{aksenov2026compression}.
-Dependency graphs now link Lean projects with the papers they formalize
-\citep{kurgan2026theoremgraph} and are generated automatically for project
-blueprints \citep{zhu2026leanarchitect}.
-
-\paragraph{Research formalizations and AI-written libraries.}
-% DRAFT (related-work refresh): written sources for the case-study projects.
-Several of the projects we study have their own write-ups: Carleson's theorem
-\citep{becker2026carleson}, sphere packing in dimension 8, whose last stages
-were finished by an autoformalization system \citep{hariharan2026spherepacking},
-Fermat's Last Theorem for regular primes \citep{best2024fltregular} and sphere
-eversion \citep{vandoorn2023sphereeversion}. AI systems now write such
-libraries at scale. An agent wrote most of a 25{,}000-line formalization of
-the strong prime number theorem \citep{mathinc2025strongpnt}, many cooperating
-agents produced a formal proof of Fermat's Last Theorem of about 13 million
-lines \citep{anthropic2026flt}, and agentic pipelines formalize whole research
-papers \citep{bai2026paper2lean} or work under one mathematician's supervision
-\citep{ilin2026semiautonomous}. Under a proof-theoretic measure, AI-written
-Lean proofs compress far less than Mathlib's \citep{aryal2026proofdata}. The Equational Theories Project settled every
-implication between 4{,}694 laws of magmas with human and automated
-contributions, all checked in Lean \citep{bolan2025etp}; it stays inside one
-area. LeanTrail uses an LLM judge to check whether Lean declarations match a
-paper's statements \citep{venturim2026leantrail}. None of these works asks
-how a proof moves between areas.
-
-\paragraph{Movement between fields.}
-Scientometrics measures how far work reaches across fields. Diversity indices
-combine the number of fields, their balance and how different they are
-\citep{stirling2007diversity}, and integration scores over subject categories
-track interdisciplinarity over time \citep{porter2009interdisciplinary}. These
-measures summarize the set of fields a paper draws on. Our switch statistics
-concern the order in which one proof visits them.
-
-\paragraph{Segmentation, cohesion and persistent states.}
-Cohesion theory explains why neighbouring units of text resemble each other
-\citep{halliday1976cohesion}, and lexical chains computed from a thesaurus
-follow the structure of a text \citep{morris1991lexical}. Segmenters build on
-this, from similarity-matrix ranking \citep{choi2000advances} and lexical chains
-in meeting transcripts \citep{galley2003discourse} to Bayesian segment models
-\citep{eisenstein2008bayesian}, tiling over topic labels rather than words
-\citep{riedl2012topictiling}, and supervised neural segmentation
-\citep{koshorek2018text}. Tiling over topic labels is the closest in design to
-ours, since it reads runs from per-unit labels. Window metrics for segmentation
-have known biases, and boundary edit distance was proposed to correct them
-\citep{fournier2013evaluating}. On the modelling side, hidden topic Markov
-models give each sentence its predecessor's topic unless a switch fires
-% DRAFT v24 (Dec 20): HDP-HMM spelled out.
-\citep{gruber2007hidden}, and the sticky hierarchical Dirichlet process hidden Markov model (HDP-HMM) adds a
-self-transition bias
-because a plain hidden Markov model switches states too often
-\citep{fox2011sticky}. Both models build persistence in; our statistics
-measure it.
-
-\paragraph{Judges, agreement and corrected inference.}
 Early studies found LLM ratings close to expert ratings
 \citep{chiang2023can}; later ones show that percent agreement can hide
 disagreement that $\kappa$ reveals \citep{thakur2025judging}, and
@@ -268,8 +54,7 @@ annotators, an author and one second rater, too few for this test. Verbal bands 
 \citep{landis1977measurement}; we report the values themselves. When several imperfect raters label the
 same items, their confusion matrices and the true labels can be estimated
 jointly without gold labels \citep{dawid1979maximum}, an alternative to the
-consensus rule we use. Prediction-powered inference (PPI) corrects estimates from model labels with
-a small gold sample. For population estimates, PPI++ tunes how much weight
+consensus rule we use. For population estimates, PPI++ tunes how much weight
 the model labels receive \citep{angelopoulos2023ppiplusplus}, cross-prediction
 allows a predictor trained on the gold data \citep{zrnic2024cross}, stratified
 PPI helps when label quality varies across strata such as areas
@@ -280,13 +65,223 @@ model is unsure of to human annotators \citep{gligoric2025unconfident}.
 noisy judges, and
 \citet{ludwig2024econometric} show that variables measured by LLMs need
 validation data to avoid biased downstream estimates.
-% DRAFT v23 (Dec 20): the existing person-labelled samples acknowledged (small, drawn by stratum).
-Our person-labelled steps are small samples drawn by stratum; a larger step-level gold sample drawn at random from
-Mathlib would let these methods correct our prevalence and switch-rate estimates.
 
+% DRAFT v27 (Dec 21): trim 8l: runs and segmentation strand, two paragraphs merged.
+\paragraph{Runs, segmentation and local coherence.}
+Whether labels come in runs is an old question. The runs test counts them against
+random order \citep{wald1940test}, text segmentation places topic boundaries
+where similarity between neighbouring blocks dips \citep{hearst1997texttiling}
+and scores boundaries by whether positions $k$ apart share a segment
+\citep{beeferman1999statistical,pevzner2002critique}, and entity-grid models
+test coherence against shuffled sentence orders \citep{barzilay2008modeling}.
+Psychologists score clusters and switches in verbal-fluency lists the same way
+\citep{troyer1997clustering,hills2012optimal}. A confound runs through this
+literature: neighbouring units look alike, so similarity alone produces
+runs. Source code is more repetitive than natural language, and much of the
+repetition is local \citep{hindle2012naturalness,tu2014localness}. A shuffle therefore overstates
+coherence, which is why our main statistic compares adjacent steps with
+equally similar steps further apart in the same proof
+(Section~\ref{sec:coherence-def}).
+Cohesion theory explains why neighbouring units of text resemble each other
+\citep{halliday1976cohesion}, and lexical chains computed from a thesaurus
+follow the structure of a text \citep{morris1991lexical}. Segmenters build on
+this, from similarity-matrix ranking \citep{choi2000advances} and lexical chains
+in meeting transcripts \citep{galley2003discourse} to Bayesian segment models
+\citep{eisenstein2008bayesian}, tiling over topic labels rather than words
+\citep{riedl2012topictiling}, and supervised neural segmentation
+\citep{koshorek2018text}. Tiling over topic labels is the closest in design to
+ours, since it reads runs from per-unit labels. Window metrics for segmentation
+have known biases, and boundary edit distance was proposed to correct them
+\citep{fournier2013evaluating}. On the modelling side, hidden topic Markov
+models give each sentence its predecessor's topic unless a switch fires
+% DRAFT v24 (Dec 20): HDP-HMM spelled out.
+\citep{gruber2007hidden}, and the sticky hierarchical Dirichlet process hidden Markov model (HDP-HMM) adds a
+self-transition bias
+because a plain hidden Markov model switches states too often
+\citep{fox2011sticky}. Both models build persistence in; our statistics
+measure it.
+
+% DRAFT v27 (Dec 21): trim 8l: provers strand, two paragraphs merged; the closing sentence moved to the end.
+\paragraph{Neural theorem proving in Lean.}
+Language-model provers either generate one tactic at a time and search the
+resulting tree, or write a whole proof and repair it with compiler feedback.
+Step-level search goes back to GPT-f \citep{polu2020generative}, ASTactic
+\citep{yang2019learning} and HyperTree Proof Search \citep{lample2022hypertree}.
+In Lean 4 \citep{demoura2021lean4}, LeanDojo traced Mathlib \citep{mathlib2020}
+into goal and tactic pairs \citep{yang2023leandojo}, and recent step-level
+provers guide best-first search, which expands the most promising partial
+proof first, with a critic or with plain likelihood
+% DRAFT r18: LeanProgress named (in App. related).
+\citep{wu2024internlm25stepprover,xin2025bfsprover} or with predicted progress \citep{george2025leanprogress}. Whole-proof provers
+train with reinforcement learning and tree search \citep{xin2025deepseekproverv15},
+subgoal decomposition \citep{ren2025deepseekproverv2} or self-correction
+\citep{lin2026goedelproverv2}, and Seed-Prover, AlphaProof and Aristotle write proofs of olympiad problems
+\citep{chen2025seedprover,hubert2025alphaproof,achim2025aristotle}.
+miniCTX evaluates provers on theorems drawn from real projects, with their
+surrounding definitions \citep{hu2025minictx}. 
+Before LeanDojo, learned provers chose tactics in HOL4 with Monte Carlo tree
+search \citep{gauthier2021tactictoe}, in HOL Light through the HOList
+environment \citep{bansal2019holist}, and in Lean by co-training on data mined
+from proof terms \citep{han2022pact}. Expert iteration over a curriculum of
+formal statements \citep{polu2023curriculum}, calls to Sledgehammer from a
+language model \citep{jiang2022thor} and informal sketches closed by automated
+provers \citep{jiang2023dsp} followed. Lean-STaR writes an informal thought
+before each tactic \citep{lin2025leanstar}, and Lean Copilot brings tactic
+suggestion and premise selection into the Lean editor
+\citep{song2025leancopilot}. Whole-proof provers train on autoformalized
+competition problems \citep{xin2024deepseekprover,lin2025goedelprover}, write
+long informal reasoning before the proof \citep{wang2025kiminaprover}, or learn
+from their own attempts \citep{chen2025seedprover15}. LeanAgent orders
+theorems by difficulty for lifelong learning across repositories
+\citep{kumarappan2025leanagent}, and agents that split goals recursively or
+drive a general coding agent with Lean tools now help formalize research
+results \citep{varambally2026hilbert,liu2026numinaleanagent}. \citet{li2024survey}
+survey the field.
+% DRAFT (related-work refresh): 2025--2026 benchmarks.
+% DRAFT v27 (Dec 21): round 7: "All of these systems" (the provers' closer, now after the benchmarks) tied to the provers.
+Benchmarks now report solve rates by domain, which differ sharply across 13
+domains in MathAdv \citep{yuan2026mathadv}, while research-level algebra in
+FATE is almost unsolved \citep{jiang2026fate}. Others probe single areas, such as combinatorics
+\citep{liu2025combibench} and compositional inequalities
+\citep{zhao2025ineqcomp}, or take open goals from real Lean projects
+\citep{letson2026sorrydb}; provers lose about a quarter of their successes
+when Mathlib's definitions are rebuilt from scratch \citep{taylor2026taobench},
+and an audit of five Lean benchmarks finds defects
+that move reported solve rates \citep{ammanamanchi2026faults}. These works
+report solve rates; none labels the area of a step, and the provers above all
+read the goal as text with no notion of area. We measure how the goals of one proof
+move through areas, and test whether that signal helps search.
+
+% DRAFT v27 (Dec 21): trim 8l: premise strand, two paragraphs merged; LeanSearch v2 cited once.
+\paragraph{Premise selection and proof-step data.}
+Premise selection exploits the structure of a library directly, from DeepMath
+and the HOL Light inference graphs \citep{irving2016deepmath,kaliszyk2015learning}
+to contrastive retrieval \citep{mikula2024magnushammer} and graph models of new
+definitions \citep{blaauwbroek2024graph2tac}. For Lean, retrievers rank
+% DRAFT mixed: premises defined here, as Section 1 no longer defines them.
+Mathlib premises, the lemmas a step cites, by statement features or by learned embeddings of the goal
+% DRAFT r18: LeanSearch v2 named (in App. related).
+\citep{piotrowski2023premise,yang2023leandojo,zhu2026leanhammer} or search the whole library
+\citep{gao2026leansearchv2}.
+HolStep released proof steps from HOL Light labelled by whether they were used
+\citep{kaliszyk2017holstep}, and graph encodings of higher-order formulas
+improved premise selection on HOList \citep{paliwal2020graph}. For Lean 4,
+recent retrievers rank premises by the similarity of expression trees without
+training \citep{wang2025treepremise} or by contrastively trained embeddings of
+proof states \citep{tao2025premiseretrieval}. CoqGym collects tactic-level data
+from 123 Coq projects \citep{yang2019learning}.
+% DRAFT (related-work refresh): Lean search tools and step-level signals.
+Lean Finder tunes semantic search to what Mathlib users ask for
+\citep{lu2026leanfinder}. LeanProgress predicts how many steps remain in a
+proof and reports better search when the prediction guides it
+\citep{george2025leanprogress}, a step-level signal of a different kind from
+our area prior. Adding a knowledge graph of Mathlib to a prover's prompt
+changes average solve rates by at most three points \citep{nabi2026structured},
+the closest test of structured context to our area prior that we found.
+% DRAFT: area-filter result cut here; it is in Section 4.4.
+% DRAFT v27 (Dec 21): round 7: "These retrievers" and "this kind of data" given antecedents (trim 8l put other works between).
+The retrievers above do not condition on a goal's area, and our step labels add an area to
+each goal of proof-step data such as HolStep's and CoqGym's.
+
+% DRAFT v27 (Dec 21): trim 8l: mapping strand, three paragraphs merged; the closing sentence moved to the end.
+\paragraph{Mining and mapping mathematics.}
+Other work measures libraries without proving anything: dependencies and proof
+style in the Isabelle Archive of Formal Proofs \citep{blanchette2015mining},
+item-level dependencies in Mizar \citep{alama2011mizar}, metrics for proof
+developments \citep{aspinall2016metrics}, and the dependency network of
+Mathlib, in which about half of the declaration-level edges cross namespaces
+\citep{li2026network}. For informal mathematics, \citet{cerinsek2015network}
+map the field through MSC codes in zbMATH, and classifiers, including general
+LLMs, assign MSC codes to papers \citep{schubotz2020automsc,ion2024llmmsc}.
+We found area labels on formal mathematics only for whole problems or
+libraries: MSC-180 picks
+benchmark problems by MSC branch \citep{li2025msc180}, FormalMATH sorts its
+problems into domains with an LLM \citep{yu2025formalmath}, and Lean Census
+compares AI-written Lean libraries with Mathlib's top-level areas
+\citep{asher2026census}. 
+
+% DRAFT
+ML4PG clusters Coq proofs by statistical proof patterns
+\citep{heras2014recycling}, and REPLica records how experts write and repair
+Coq proofs over time \citep{ringer2020replica}, which studies the process of
+proving rather than its result. Six proof-assistant libraries have been
+exported to a common format for cross-library knowledge management
+\citep{kohlhase2021exporting}, and \citet{carette2021bigmath} argue that large
+bodies of mathematics need explicit organization beyond inference. For informal
+mathematics, network studies map the linked content of Wikipedia, MathWorld
+% DRAFT v24 (Dec 20): DLMF spelled out.
+and the Digital Library of Mathematical Functions (DLMF) \citep{gonzaga2014network} and follow how concept networks grow
+as a textbook proceeds \citep{christianson2020semantic}. The last is the
+closest informal analogue to our question, since it studies order inside one
+document.
+% DRAFT (related-work refresh): Mathlib as a maintained library.
+Mathlib's maintainers describe how the library is kept consistent as it grows
+\citep{baanen2026growing}, and a study of about half a million Mathlib
+declarations models mathematics as compression \citep{aksenov2026compression}.
+Dependency graphs now link Lean projects with the papers they formalize
+\citep{kurgan2026theoremgraph} and are generated automatically for project
+blueprints \citep{zhu2026leanarchitect}.
+Scientometrics measures how far work reaches across fields. Diversity indices
+combine the number of fields, their balance and how different they are
+\citep{stirling2007diversity}, and integration scores over subject categories
+track interdisciplinarity over time \citep{porter2009interdisciplinary}. These
+measures summarize the set of fields a paper draws on. Our switch statistics
+concern the order in which one proof visits them.
+All these works label or connect whole statements,
+problems and libraries. We label every step of a proof and study the order of
+the labels.
+
+\paragraph{Autoformalization and labelled formal corpora.}
+Autoformalization translates informal statements into formal ones
+\citep{szegedy2020promising,wu2022autoformalization}. Its benchmarks and
+corpora record a source or subject per problem
+\citep{zheng2022minif2f,azerbayev2023proofnet,ying2024leanworkbook,tsoukalas2024putnambench},
+and Herald pairs Mathlib statements with LLM-written natural-language
+descriptions \citep{gao2025herald}. Our gold set uses the subjects recorded by the
+miniF2F, PutnamBench and ProofNet authors.
+% DRAFT (related-work refresh): subject labels in 2026 benchmarks.
+AnnalsChallenge gives hand-written Lean statements of the central results of
+50 recent Annals of Mathematics papers \citep{browning2026annals}. Recent
+research-level benchmarks use an LLM to assign MSC codes to their problems
+\citep{ma2026eternalmath,son2026soohak}, and voting ensembles of LLMs
+classify mathematical concepts \citep{bercic2026mathswitch}; these label
+problems or concepts, not proof steps.
+
+\paragraph{Research formalizations and AI-written libraries.}
+% DRAFT (related-work refresh): written sources for the case-study projects.
+% DRAFT v26 (Dec 20): r5: sphere packing's traced revision named as the earlier, human-written one (Section 6, App. E).
+Several of the projects we study have their own write-ups: Carleson's theorem
+\citep{becker2026carleson}, sphere packing in dimension 8, whose last stages
+were finished by an autoformalization system \citep{hariharan2026spherepacking}
+(we trace an earlier, human-written revision), Fermat's Last Theorem for regular primes \citep{best2024fltregular} and sphere
+eversion \citep{vandoorn2023sphereeversion}. AI systems now write such
+libraries at scale. An agent wrote most of a 25{,}000-line formalization of
+the strong prime number theorem \citep{mathinc2025strongpnt}, many cooperating
+agents produced a formal proof of Fermat's Last Theorem of about 13 million
+lines \citep{anthropic2026flt}, and agentic pipelines formalize whole research
+papers \citep{bai2026paper2lean} or work under one mathematician's supervision
+\citep{ilin2026semiautonomous}. Under a proof-theoretic measure, AI-written
+Lean proofs compress far less than Mathlib's \citep{aryal2026proofdata}. The Equational Theories Project settled every
+implication between 4{,}694 laws of magmas with human and automated
+contributions, all checked in Lean \citep{bolan2025etp}; it stays inside one
+area. LeanTrail uses an LLM judge to check whether Lean declarations match a
+paper's statements \citep{venturim2026leantrail}. None of these works asks
+how a proof moves between areas.
+
+% DRAFT v27 (Dec 21): round 7: the closing paragraph's second MSM definition cut; its "label-free, goal states" point moved here.
 \paragraph{Markov state models.}
 Markov state models (MSMs) summarize long molecular simulations as jumps between discrete states and
 are validated by implied-timescale convergence and the Chapman--Kolmogorov
 test \citep{prinz2011markov,husic2018markov}. PCCA+ groups states into
 metastable sets with soft memberships \citep{deuflhard2005pcca,roblitz2013fuzzy}.
-We use the deeptime implementation \citep{hoffmann2022deeptime} (Appendix~\ref{app:msm}).
+We use the deeptime implementation \citep{hoffmann2022deeptime} for a label-free model of jumps between
+clusters of goal states (Appendix~\ref{app:msm}).
+
+% DRAFT
+% DRAFT v27 (Dec 21): round 7: last sentence (MSMs defined a second time) cut; the point is in the paragraph above.
+\paragraph{Where this paper sits.} The strands above meet in one question that none of them asks: how the order of
+step labels depends on what an LLM labeller reads. Work on LLM judges studies agreement on whole items, work on runs
+and segmentation assumes the labels are given, and work on provers and premise selection uses goals without areas. We
+hold the proofs and the judge fixed, vary the reading context (Section~\ref{sec:method}), and measure order against
+references that keep goal similarity (Section~\ref{sec:coherence-def}) and against labels with errors but no order
+(Appendix~\ref{app:error_persistence}).

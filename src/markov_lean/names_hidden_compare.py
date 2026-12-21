@@ -580,8 +580,9 @@ def figure(res: dict, figures: Path, partial: str | None) -> list[Path]:
             pad = 0.04 * (hi - lo)
             for ax in axes[i]:
                 ax.set_xlim(lo - pad, hi + pad)
-        # the one-goal run hides the theorem's name and statement: "statement hidden" in the paper
-        axes[0, 1].set_xlabel("batched / statement hidden (ratio of $\\rho_{\\mathrm{wp}}$)")
+        # the one-goal run hides the theorem's name and statement: "statement hidden" in the paper; the batched
+        # labels are the judge's whole-proof reading (v26: named as in the text)
+        axes[0, 1].set_xlabel("whole proof / statement hidden (ratio of $\\rho_{\\mathrm{wp}}$)")
         axes[1, 1].set_xlabel("step agreement")
         handles = [Line2D([], [], **style.REFERENCE_LINE),
                    Line2D([], [], color=style.COLORS["gray_light"], lw=0.8)]
@@ -604,6 +605,14 @@ def figure(res: dict, figures: Path, partial: str | None) -> list[Path]:
         out += style.check(fig, figures / "preview" / "names_hidden_compare")
         plt.close(fig)
     return out
+
+
+def redraw(out: str | Path = "results/names_hidden_compare", figures: str | Path = "paper/figures") -> list[Path]:
+    """Redraw the figure from the saved ``summary.json`` (no labels read); groups without a ratio are left out,
+    as in the run."""
+    res = json.loads((Path(out) / "summary.json").read_text())
+    res["splits"] = [{k: (np.nan if v is None else v) for k, v in r.items()} for r in res["splits"]]
+    return figure(res, Path(figures), res.get("partial"))
 
 
 def _jsonable(o):

@@ -79,7 +79,7 @@ def composition_heatmap(comp: pd.DataFrame, share: pd.Series, nmi: float):
     ax.set_yticklabels(ax.get_yticklabels(), rotation=0, fontsize=8)
     ax.tick_params(length=0)
     big = int(share.idxmax())
-    ax.set_xlabel(f"Macrostate (M{big + 1} holds {100 * share.max():.0f}% of steps)", fontsize=9)
+    ax.set_xlabel(f"Macrostate (M{big + 1}: {100 * share.max():.0f}% of consensus steps)", fontsize=9)
     ax.set_ylabel("")
     fig.nmi = nmi
     return fig

@@ -21,8 +21,9 @@ argument are hops that the six coarse groups of Appendix~\ref{app:area-chord} me
   shuffled (ratio 0.71 [0.70, 0.72]). (C) Share of a step's moves into each area, eight areas with most steps; stays
   (boxed diagonal) printed, outside the colour scale. (D) Share of steps in the area
   % DRAFT (Dec 14 r15): the per-proof chain (App. home-nulls, cache chain) replaces the pooled chain; zoomed axis.
-  of the step $k$ labelled steps earlier: observed, a per-proof chain (a pooled area chain mixed with the proof's own
-  past areas; Appendix~\ref{app:home-nulls}), a model with a hidden home area per proof
+  % DRAFT v26 (Dec 20): per-proof chain named as the cache chain of App. home-nulls.
+  of the step $k$ labelled steps earlier: observed, a per-proof chain (the cache chain of Appendix~\ref{app:home-nulls}:
+  a pooled area chain mixed with the proof's own past areas), a model with a hidden home area per proof
   % DRAFT v23 (Dec 20): home-area model pointed to J.1 (Section 5 has no such model); the 0.022 bound said to be the
   % shuffle's and the other two gaps given (results/robustness/home_nulls/simulation.csv, lags 2 to 8).
   % DRAFT v24 (Dec 20): shuffle gap 0.0214 over lags 2 to 10 (home_nulls simulation.csv), so 0.021.
@@ -56,12 +57,13 @@ tends to stay. The chance of returning to the first area falls from 0.36 one ste
 0.19 and 0.11 after two, three, four and five or more steps away (4{,}220 steps at risk one step away, 997 at four and 3{,}096 at five or more).
 
 \begin{table}[h]
+  % DRAFT v26 (Dec 20): column head "[95\% CI]" -> "[95\% interval]" (CI is never defined).
   \caption{Kinds of switch in Mathlib, observed and under a shuffle of each proof's own areas.}
   \label{tab:detours}
   \centering\small
   \begin{tabular}{@{}lll@{}}
     \toprule
-    Kind of switch & Observed [95\% CI] & Shuffle \\
+    Kind of switch & Observed [95\% interval] & Shuffle \\
     \midrule
     Detour (the proof later returns) & 59.6\% [58.6, 60.6] & 73.5\% \\
     \quad immediate return & 25.8\% [24.9, 26.7] & 39.6\% \\
@@ -71,48 +73,13 @@ tends to stay. The chance of returning to the first area falls from 0.36 one ste
   \end{tabular}
 \end{table}
 
-% DRAFT: "Memory" paragraph renamed and rephrased after the heterogeneity-aware baselines; confidence rule stated.
-\paragraph{Persistence beyond a first-order chain.} A first-order area chain is a Markov chain on areas: the next area depends only on the current
-one, with one transition matrix $T$ pooled over proofs. A Chapman--Kolmogorov test checks whether $k$ steps of the
-data match $T^k$: if proofs followed the chain, the share of steps in the same area as the step $k$ labelled steps
-earlier would be the one $T^k$ gives. Table~\ref{tab:ck} compares the two. The observed share decays far more slowly, so
-a proof's next area depends on more than its current area. The gap holds for labels whose consensus confidence, the
-mean of the two judges' confidences, is at least 0.7 (0.969 observed against 0.886 predicted at lag 6, 4{,}995 proofs;
-the stricter rule of Table~\ref{tab:prevalence}, both judges at least 0.7, keeps 3{,}437) and for Haiku alone (0.680 against
-% DRAFT v24 (Dec 20): appendix cross-reference worded "Appendix".
-0.331) and Sonnet alone (0.708 against 0.376). A shuffle of each proof's own areas reproduces the observed share from
-lag 2 on (Appendix~\ref{app:home-nulls}), so the slow decay mostly reflects each proof's own mix of areas, with a
-dominant area in most proofs, rather than the order of its steps. This also fits the label-free Markov state model of
-Appendix~\ref{app:msm}, whose slowest sets were single proofs.
+% DRAFT v27 (Dec 21): trim 8j: the paragraph "Persistence beyond a first-order chain" and Table ck moved to
+% Appendix ts-mixing, merged with the total-variation curve there (one finding, one table).
+How fast a proof forgets its area, by the Chapman--Kolmogorov test and by total-variation distance, is in
+Appendix~\ref{app:ts-mixing}.
 
-\begin{table}[h]
-  % DRAFT: caption says how the chain row is computed.
-  % DRAFT v24 (Dec 20): appendix cross-reference worded "Appendix".
-  \caption{Share of labelled steps in the same area as the step $k$ labelled steps earlier, observed and as $T^k$
-  predicts for the pooled first-order chain (simulating that chain with the observed proof lengths gives 0.546 at
-  $k = 6$; Appendix~\ref{app:home-nulls}).}
-  \label{tab:ck}
-  \centering\small
-  \begin{tabular}{@{}lrrrr@{}}
-    \toprule
-    $k$ & 2 & 3 & 4 & 6 \\
-    \midrule
-    Observed & 0.855 & 0.842 & 0.832 & 0.819 \\
-    First-order chain & 0.799 & 0.724 & 0.660 & 0.559 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-% DRAFT: base switch rate labelled as pooled over moves.
-% DRAFT v23 (Dec 20): corrected-test wording replaced by one-way shares (results/robustness/area_dynamics/pairs.csv).
-\paragraph{Direction and tactics.} Among the 18 area pairs with at least 50 moves each way, the larger direction
-holds at most 60.5\% of a pair's moves (measure and integration to logic, 98 against 64). Of the pairs with most
-moves, measure and integration to real functions runs 503 against 385 (57\%), and functional analysis to real
-functions (193 against 130) and probability to measure and integration (187 against 126) both run 60\% one way. The tactic that carries a move predicts whether it switches. Against a base switch
-rate of 10.9\% (pooled over moves), the rate is 17\% to 27\% for \texttt{exact}, \texttt{filter\_upwards}, \texttt{simpa},
-\texttt{positivity}, \texttt{linarith}, \texttt{convert}, \texttt{ring} and \texttt{norm\_num}, and 3\% to 5\% for
-\texttt{intro}, \texttt{rintro}, \texttt{constructor}, \texttt{by\_cases}, \texttt{ext} and \texttt{use}; areas
-change when a step closes a side goal or applies a lemma, not during setup.
+% DRAFT v27 (Dec 21): trim 8k: the paragraph "Direction and tactics" split: one-way shares of area pairs moved to
+% Appendix ts-direction, switch rates by tactic to Appendix triggers-families.
 
 \paragraph{Next-area prediction.} Table~\ref{tab:next-area} scores models of the next area with five folds grouped by
 Mathlib file, so no file is in both the training and the test fold. Log loss is the average of minus the log
@@ -147,7 +114,8 @@ features. 59.6\% of switch destinations are areas the proof has already visited.
     \bottomrule
   \end{tabular}\\[2pt]
   % DRAFT: footnote says the folds differ.
-  {\footnotesize The M2 row comes from the evaluation of Appendix~\ref{app:home-model}, with other folds, where the second-order chain scores 0.527.\\ $^{*}$ A separate goal-text model of whether the next step switches, with the area and the time spent in it.}
+  % DRAFT v26 (Dec 20): other-fold destination top-1 of both chains given (0.298, 0.451; home_model REPORT.md section 1), so J.1's 0.254 and 0.102 can be checked.
+  {\footnotesize The M2 row comes from the evaluation of Appendix~\ref{app:home-model}, with other folds, where the second-order chain scores 0.527 and the destination top-1 is 0.298 for the first-order chain and 0.451 for the second-order chain.\\ $^{*}$ A separate goal-text model of whether the next step switches, with the area and the time spent in it.}
 \end{table}
 
 \subsection{A home-and-excursion model}

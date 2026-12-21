@@ -14,8 +14,9 @@ error it repeats, neighbouring steps would share an area for a reason that has n
 in-order labelling the order in which the judge reads the steps is the proof's order, so this carry-over and order in
 the proofs cannot be told apart. The shuffled-order control (Appendix~\ref{app:context-free}) separates them. There,
 % DRAFT r20: how the 300 proofs were drawn (not at random; App. names-hidden-vs-batched).
-both Claude judges labelled 300 proofs (5{,}166 steps; the first 300 of the context controls' order, stratified by
-Haiku's proof-level area, Appendix~\ref{app:names-hidden-vs-batched}) a second time with the steps shown in a random order and with
+% DRAFT v27 (Dec 21): round 8: Haiku's shuffled-order labels cover 280 proofs and 4,573 steps (results/robustness/reading_order/REPORT.md; data-flow table); "labelled" to "were sent", Haiku's coverage added
+both Claude judges were sent 300 proofs (5{,}166 steps; the first 300 of the context controls' order, stratified by
+Haiku's proof-level area, Appendix~\ref{app:names-hidden-vs-batched}; Haiku answered on 280 proofs and 4{,}573 steps) a second time with the steps shown in a random order and with
 random three-digit step numbers in place of the true ones. The random order was drawn once per proof, was the same for
 both judges, and is stored with the run. We call it the \emph{reading order}.
 
@@ -25,10 +26,12 @@ apart they are in the proof. Both count the steps shown to the judge, labelled o
 drawn at random, $d_{\mathrm{read}}$ is independent of the proof, so a comparison along $d_{\mathrm{read}}$ at fixed
 $d_{\mathrm{proof}}$ measures only what the judge does with the order it reads.
 
+% DRAFT v26 (Dec 20): cells said to be fitted on these 300 proofs, as the paragraph below states.
 \paragraph{Estimands.} Both use the within-proof matched ratio of Equation~\eqref{eq:within-proof}: the share of
 adjacent pairs (distance 1) whose two steps have different areas, divided by the share among far pairs (distance 3 to
 10) of the same proof, after reweighting far pairs to the adjacent pairs' strata. A stratum is a proof crossed with a
-goal-similarity cell (the cells of the main analysis that use all three similarity measures) and with a band of the
+goal-similarity cell (cells built as in the main analysis from all three similarity measures, but fitted on these
+300 proofs) and with a band of the
 other distance (1, 2, 3--4, 5--8, 9--16, 17 or more).
 \begin{itemize}
   \item $\rho_{\mathrm{read}}$: adjacent and far \emph{in reading order}, at fixed proof distance. Below 1 means the
@@ -45,11 +48,12 @@ Appendix~\ref{app:spec-resampling}, which use the main analysis's cells and the 
 (Table~\ref{tab:shuffled-variants} sets them side by side). 95\% intervals come from one bootstrap over proofs (2{,}000 resamples) shared by all
 estimates, so differences between them are paired. The consensus keeps a step when both judges give it the same area.
 
+% DRAFT v26 (Dec 20): matched pairs' 234 proofs named; Qwen described as run locally (was 'the first context control').
 \paragraph{Results.} The judges do not carry areas along the order they read (Figure~\ref{fig:reading-order}A).
-For the consensus, $\rho_{\mathrm{read}} = 1.01$ [0.91, 1.11] (1{,}448 matched adjacent pairs, 271 proofs); for
+For the consensus, $\rho_{\mathrm{read}} = 1.01$ [0.91, 1.11] (1{,}448 matched adjacent pairs in 234 of the 271 proofs with consensus labels); for
 Haiku alone 1.03 [0.99, 1.08] and for Sonnet alone 0.98 [0.94, 1.02]. Keeping only pairs 3 or more positions apart
 in the proof, so that reading neighbours are never proof neighbours, gives 1.00 [0.91, 1.10] for the consensus. A
-small local judge (Qwen 2.5 7B, the first context control) given the same reading order gives 0.97 [0.89, 1.05]. Two
+small local judge (Qwen 2.5 7B, run locally; Table~\ref{tab:judge-models}) given the same reading order gives 0.97 [0.89, 1.05]. Two
 judges from other families hosted by NVIDIA answered on too few proofs (18 and 10) for an estimate worth reporting;
 their values are in the run's report. Without matching, the share of pairs that switch is flat in reading distance
 (consensus, pairs 3 or more apart in the proof: 20.0\% at reading distance 1, 20.7\% at 2, 21.2\% at 3).
@@ -75,6 +79,7 @@ Each of these differences sets $\rho_{\mathrm{proof}}$ in the shuffled labels ag
 fresh in-order labels, so it also carries the change of estimand. Holding the reading distance fixed leaves fewer matched pairs (645 for the
 consensus); without the reading-distance bands the shuffled consensus gives 0.97 [0.82, 1.13].
 
+% DRAFT v26 (Dec 20): r5: Sonnet's coherence 'the same in both views' -> 'differs little' with its difference interval.
 \paragraph{Reading.} What a judge reads just before a step does not pull that step's label toward its area: no judge
 shows carry-over along the random reading order, and carry-over of the size needed to make the main effect would
 have shown in the per-judge estimates. This removes one of the two routes by which the judges could make runs with
@@ -83,20 +88,22 @@ unrelated, whereas in the in-order view they continue one argument, and a judge 
 % DRAFT (Dec 14 r15): wording: label coherence, not an established order effect.
 % DRAFT v24 (Dec 20): 'test identifies' replaced.
 shuffled control measures carry-over in the shuffled view only. Haiku's in-order labels show a coherence that its shuffled
-labels do not, which points to such a use of the in-order context by Haiku; Sonnet's coherence is the same in both
-views. For the consensus the interval of $\rho_{\mathrm{proof}}$ in the shuffled labels is too wide to separate these
+labels do not, which points to such a use of the in-order context by Haiku; Sonnet's coherence differs little between
+the views (0.001 [$-0.070$, 0.074]). For the consensus the interval of $\rho_{\mathrm{proof}}$ in the shuffled labels is too wide to separate these
 readings.
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_reading_order.pdf}
+  % DRAFT v26 (Dec 20): ``Qwen 7B'' -> ``Qwen 2.5 7B'' (Table 5's name); figure redrawn from the saved results
+  % (reading_order.redraw) with that name and the legend ``Observed (95% interval)'' (was ``95% CI'').
   \caption{The judges do not carry areas along the random order in which they read the steps of 300 proofs.
   (A) Within-proof matched ratios (the share of adjacent pairs whose areas differ over that of far pairs of the same
   proof at matched goal similarity; below 1 means adjacent steps share an area more often) with 95\% intervals from
   a bootstrap over proofs. Circles: adjacent and far in the order the judge read the steps, at fixed proof distance.
   Squares: adjacent and far in proof order, at fixed reading distance, in the same shuffled labels. Diamonds: proof
   order in a fresh in-order labelling of the same proofs. Consensus: steps both Claude judges give the same area.
-  Qwen 7B: a small local judge shown the same reading order. (B) The consensus reading-order ratio when the area
+  Qwen 2.5 7B: a small local judge shown the same reading order. (B) The consensus reading-order ratio when the area
   of the step read just before is copied onto a share of steps (mean and $\pm1.96$ standard deviations over 20
   replicates), against the observed value and its 95\% interval (band); dashed line at 1.}
   \label{fig:reading-order}

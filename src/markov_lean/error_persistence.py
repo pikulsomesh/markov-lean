@@ -525,8 +525,8 @@ def draw(S: dict, out: Path, figures) -> None:
     M = S["measures"]
     order = [k for k in ("expert", "one_goal", "one_goal_bare", "haiku_sonnet", "retest_haiku", "retest_sonnet",
                          "order_haiku", "order_sonnet") if k in M]
-    short = {"expert": "consensus vs expert", "one_goal": "Step: whole vs one goal",
-             "one_goal_bare": "Step: whole vs one goal, bare", "haiku_sonnet": "Haiku vs Sonnet",
+    short = {"expert": "consensus vs expert", "one_goal": "StepFun: whole vs one goal",
+             "one_goal_bare": "StepFun: whole vs one goal, bare", "haiku_sonnet": "Haiku vs Sonnet",
              "retest_haiku": "Haiku: rerun", "retest_sonnet": "Sonnet: rerun", "order_haiku": "Haiku: shuffled",
              "order_sonnet": "Sonnet: shuffled"}
     cols = {"expert": style.COLORS["red"], "one_goal": style.COLORS["blue"], "one_goal_bare": style.COLORS["blue_light"],

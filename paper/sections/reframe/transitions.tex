@@ -15,25 +15,27 @@
 % (results/rebuild/one_goal_wide/REPORT.md, 8,184 proofs: arrival rank 0.88, potentials 0.51 vs Sonnet 0.69,
 % effective destinations 10.91 -> 8.19, asymmetry explained 0.51 -> 0.30, lag-1 excess 0.083 -> 0.019); relaxation
 % time, betweenness values and the MSC-section comparison left to Appendix ts-*. Other numbers as v14.
+% DRAFT v26 (Dec 20): caption: "first-order chain" defined where the caption first uses it; repeated "Mathlib, consensus labels" and "and then by" cut to keep length; round 3: bold areas are those named for direction; panel A parenthesis shortened
 \begin{figure*}[!t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_transitions.pdf}
   % DRAFT rebuild v1: src/markov_lean/fig_transitions.py, checked against results/robustness/transition_structure
   % (reproduction_check in results/rebuild/fig_transitions/fig_transitions.json).
   % DRAFT rebuild v2: zero cells, potential's zero, grouping, named areas and betweenness paths stated.
+  % DRAFT v27 (Dec 21): trim 5d: "a grouping that judges of other families do not reproduce" cut; points to Table 1, whose groups row states it
+  % DRAFT v27 (Dec 21): trim2 2a: cut "; of these, where switches arrive holds best ... (Table 1; Appendix context-structure)" (Section 5's opener and Table 1 carry it)
   \caption{Under the consensus whole-proof labels, Mathlib's area switches have a preferred direction, a short memory of
-  order, and a few analysis areas at their centre; of these, where switches arrive holds best when the judge answers
-  one step per request or reads one goal (Table~\ref{tab:depends}; Appendix~\ref{app:context-structure}). Mathlib, consensus labels, 7{,}779 proofs, 22 core
+  order, and a few analysis areas at their centre. 7{,}779 proofs, 22 core
   areas (each at least 0.5\% of labelled steps). (A) Where switches go: each row gives the share of that area's
-  switches that go to each column (log scale, cells of 30\% or more printed; grey: none observed; staying in the area
-  is left out), and the column on the right counts them. Rows and columns are ordered by group and then by
+  switches that go to each column (log scale; cells of 30\% or more printed; grey: none; stays
+  left out), and the column on the right counts them. Rows and columns are ordered by group, then
   potential; the lines separate the two groups that spectral clustering \citep{vonluxburg2007tutorial} finds under
-  the Claude labels, a grouping that judges of other families do not reproduce (Section~\ref{sec:groups}). (B)
+  the Claude labels (Table~\ref{tab:depends}). (B)
   Potential of each area with its 95\% interval, in natural-log odds with the switch-weighted mean of the areas at 0:
-  proofs switch from lower to higher potential more often than back; bold, the areas Section~\ref{sec:transitions}
+  proofs switch from lower to higher potential more often than back; bold, areas whose direction Section~\ref{sec:transitions}
   names. (C) Total-variation distance between the area $k$ labelled steps ahead and the overall mix of areas,
   averaged over steps (0: the current area says nothing about step $k$ ahead): observed with 95\% band, predicted by
-  a first-order chain fitted to the same moves, and with each proof's steps shuffled. (D) Share of switch endpoints
+  a first-order chain (next area set by the current one) fitted to the same moves, and with each proof's steps shuffled. (D) Share of switch endpoints
   (each switch counted at both ends) at each area against its betweenness, the share of most-probable switch paths between two other areas that pass through it. Intervals: 1{,}000 bootstrap resamples of proofs.}
   \label{fig:transitions}
 \end{figure*}
@@ -47,54 +49,58 @@
 \label{sec:transitions}
 
 % DRAFT
-We now describe how the consensus labels, written by judges that read the whole proof, move between areas in
-Mathlib: 7{,}578 proofs of 8 or more tactics with two or more consensus-labelled steps, 80{,}708
-moves, of which 11.1\% are switches; potentials, endpoint shares, the mixing curve and the groups use all 7{,}779
-consensus proofs. A \emph{core area} holds at least 0.5\% of labelled steps (22 areas). $N(a\to
-b)$ counts moves from area $a$ to area $b$; the \emph{transition matrix} has rows $P_{ab} = N(a\to b)/\sum_c N(a\to
-c)$, and the \emph{switch matrix} $Q$ is the same with the stays left out (Figure~\ref{fig:transitions}A). Every quantity below belongs to these labels and this reading;
-Table~\ref{tab:depends} gives how each moves with the reading context and the judge.
+% DRAFT v26 (Dec 20): proof counts tied to nested blocks counted once (why 7,578 and 7,779, not Section 3's 7,781); "mixing curve" named as the distance curve of Figure 3C; opening clause shortened to keep length; round 3: the 7,779 described (8+ tactics before nesting counted once, Table 3), not "all consensus proofs"; sum index b' (c is a similarity cell); Table 1 pointer says it uses Haiku's labels
+% DRAFT v27 (Dec 21): trim 4c: the 7,578 and 7,779 proof sets, 80,708 moves and 11.1% switches moved to Appendix data-flow; proof sets pointed to Table tab:proofsets
+We describe how the consensus whole-proof labels of Mathlib proofs move between areas (proof sets in
+Appendix Table~\ref{tab:proofsets}). A \emph{core area} holds at least 0.5\% of labelled steps (22 areas). $N(a\to
+b)$ counts moves from area $a$ to area $b$; the \emph{transition matrix} has rows $P_{ab} = N(a\to b)/\sum_{b'} N(a\to
+b')$, and the \emph{switch matrix} $Q$ is the same with the stays left out (Figure~\ref{fig:transitions}A). Each quantity below belongs to these labels;
+Table~\ref{tab:depends} shows, on Haiku's labels, how it moves with context and judge.
 
 % DRAFT
-\paragraph{Where switches arrive.} Counting each switch at both its ends, three analysis areas account for 43\% of
+% DRAFT v26 (Dec 20): merged-code value set beside its own unmerged 0.87 (another run than the 0.88 above); two phrases shortened to keep length; round 2: 0.87 said to be over the 22 core areas (K.9; the 0.88 of K.12 uses the areas both labellings share), pointers to K.5 (endpoint shares) and K.12 (0.88) added, three phrases shortened; round 3: 0.88 is on shared areas (21; one_goal_wide REPORT), 0.87 on all 22 core areas (arrival_baseline REPORT); two phrases shortened; round 4: the 35 pairs are on shared proofs or steps (6 Claude-consensus pairs are proofs-matched, judge_stability REPORT), "compared" and "their" cut to keep length
+% DRAFT v27 (Dec 21): fill4 5a: the 35 pairs scoped where the evidence is thin (Mathlib pairs with Nemotron and StepFun share 104 to 127 proofs; Appendix judge-stability table, results/rebuild/judge_stability/REPORT.md); the plan's "(...)" folded into the existing parenthesis
+% DRAFT v27 (Dec 21): fill4 4d: consensus lifts (results/rebuild/arrival_baseline/summary.json, consensus vs goal only, top_lift_a: 40 3.40, 26 2.02, 60 1.91, 30 1.78; no intervals in the file)
+% DRAFT v27 (Dec 21): trim 4d: the parenthetical "0.87 unmerged on all 22 core areas" cut (Appendix arrival-baseline gives it); pointers kept
+\paragraph{Where switches arrive.} Counting each switch at both ends, three analysis areas account for 43\% of
 switch endpoints: real functions (26, 16.6\%), measure and integration (28, 13.9\%) and general topology (54, 12.4\%; Figure~\ref{fig:transitions}D).
-The ranking of areas by their share of switch arrivals is the most stable result we have: its rank correlation is
-positive, with an interval above 0, for every one of 35 pairs of label sets compared on shared proofs and steps
-(0.30 [0.01, 0.60] to 0.97), and 0.88 [0.85, 0.92] between Haiku's whole-proof and goal-only labels on all proofs. Part of this is how common
+The ranking of areas by share of switch arrivals is our steadiest result: its rank correlation has
+an interval above 0 for all 35 pairs of label sets on shared proofs or steps
+(0.30 [0.01, 0.60] to 0.97; on Mathlib, the pairs with judges of other families share 104 to 127 proofs), and is 0.88 [0.85, 0.92] between Haiku's whole-proof and goal-only labels on shared areas. Part of this is how common
 each area is: under Haiku's whole-proof labels, arrival shares rank the areas like their shares of labelled steps
-(0.84 [0.82, 0.88]). An area's \emph{lift}, its arrival share over its step share, removes that base rate, and lifts
+(0.84 [0.82, 0.88]). An area's \emph{lift}, its arrival share over its step share, removes that base rate; lifts
 still rank alike, at 0.63 [0.53, 0.68] against Haiku's goal-only labels and 0.91 [0.85, 0.93] against Sonnet's;
+under the consensus the largest lifts are sequences and series (40, 3.4), real functions (2.0), probability (60, 1.9)
+and functions of a complex variable (30, 1.8);
 merging the codes that Mathlib's conventions split, \{26, 28, 54\} and \{12, 13, 16\}, leaves the arrival ranking
-against the goal-only labels at 0.86 [0.82, 0.88] (Appendices~\ref{app:judge-stability} and~\ref{app:arrival-baseline}).
+against the goal-only labels at 0.86 [0.82, 0.88] (Appendices~\ref{app:ts-hubs}, \ref{app:judge-stability}, \ref{app:arrival-baseline} and~\ref{app:one-goal-wide}).
 
 % DRAFT
-\paragraph{Concentration and direction.} A switch out of an area has an \emph{effective number of destinations}, two
+% DRAFT v26 (Dec 20): round 2: the 51\% named as Haiku's whole-proof value, "the areas" and "two" shortened to keep length; "alike" softened to "partly alike" (0.51 [0.20, 0.74]; Table 1 says moved by context and judge); verb agreement fixed; "by area" and "labels written" shortened to keep length; round 3: whole proof via macro; "unrelated" to "with no clear relation" (interval to 0.49); two phrases shortened; round 5: 30% and 51% marked as having no intervals; two phrases shortened to keep length
+% DRAFT v27 (Dec 21): trim 5a: "no intervals" cut; trim 5b: the stratified-sample potentials sentence cut (Table 1's potentials row prints both values)
+% DRAFT v27 (Dec 21): trim2 2b: the goal-only and Sonnet values (30%, 51%, 0.51 [0.20, 0.74], 0.69 [0.55, 0.79]) replaced by a pointer to Table 1, whose asymmetry and potentials rows print them
+\paragraph{Concentration and direction.} A switch out of an area has an \emph{effective number of destinations}, 2
 to the power of the entropy of where it goes, of 8.3 [8.0, 8.5]. The \emph{irreversibility}, the net flow $\sum_{a<b}|N(a\to b)-N(b\to a)|$ as a share
-of all switches, exceeds its shuffle value by 0.094 [0.083, 0.104]. To summarise direction by area we give each area a \emph{potential} $\phi_a$, a score such that switches go
+of all switches, exceeds its shuffle value by 0.094 [0.083, 0.104]. For direction we give each area a \emph{potential} $\phi_a$, a score such that switches go
 more often from lower to higher scores than back: $\phi_b-\phi_a$ approximates $\log N(a\to b)/N(b\to a)$ by weighted
 least squares over the 83 pairs of areas with at least 20 switches \citep{jiang2011statistical}. It explains 74\% [66, 82] of the pairwise asymmetry (Figure~\ref{fig:transitions}B):
-switches enter logic (03), order and lattices (06), real functions and number theory more often than they leave them,
+switches enter logic (03), order and lattices (06), real functions and number theory more often than they leave,
 and leave probability, commutative algebra (13), category theory (18), algebraic geometry (14) and measure and
-integration more often. Under Haiku's goal-only labels, potentials explain 30\% of the asymmetry
-against 51\% but rank the areas alike (0.51 [0.20, 0.74]; Sonnet 0.69 [0.55, 0.79]). On the stratified sample, labels written one step per request give potentials
-unrelated to the whole-proof ones (0.02 [$-0.48$, 0.49], 1{,}787 proofs), but so are goal-only ones there (0.22
-[$-0.22$, 0.65]), so these samples cannot tell reading from answer format (Appendices~\ref{app:ts-order},
+integration more often. Table~\ref{tab:depends} gives the \cGoal{} and Sonnet values (Appendices~\ref{app:ts-order},
 \ref{app:ts-direction}, \ref{app:one-goal-wide} and~\ref{app:context-structure}).
 
 % DRAFT
-\paragraph{A proof keeps its mix of areas, not their order.}
+% DRAFT v26 (Dec 20): "first-order chain" defined at first use in the text; round 5: "the most context-bound quantity of all" (no common scale across Table 1's quantities) to "a strongly context-bound quantity"
+% DRAFT v27 (Dec 21): trim2 2c: cut ", a strongly context-bound quantity" (Table 1's next-step order row says it is moved by reading context)
+% DRAFT v27 (Dec 21): fill4 5d: heading "A proof keeps its mix of areas, not their order." to "...; order reaches only a few steps." (the paragraph ends "only the next few steps depend on the order")
+% DRAFT v27 (Dec 21): fill4 4e: dropped to fit page 8 (second in the drop order; Appendix home-nulls, "Held-out prediction", gives the 0.044 [0.040, 0.047] nats per move)
+\paragraph{A proof keeps its mix of areas; order reaches only a few steps.}
 \label{sec:home}
 Figure~\ref{fig:transitions}C compares the area $k$ labelled steps ahead with the overall mix of areas by
-total-variation distance. A first-order chain fitted to the same moves predicts that the distance falls from 0.824 at
+total-variation distance. A first-order chain (each area depending only on the one before) fitted to the same moves predicts that the distance falls from 0.824 at
 lag 1 to 0.455 at lag 10; the observed distance falls only to 0.735 [0.722, 0.748], close to the shuffle control
 (0.750). So a proof stays among its own areas, a
-first-order chain (each area depending only on the one before) fits poorly, and only the next few steps depend on the
-order, the most context-bound quantity of all (Table~\ref{tab:depends}; Appendices~\ref{app:home-nulls} and~\ref{app:ts-mixing}).
+first-order chain fits poorly, and only the next few steps depend on the
+order (Table~\ref{tab:depends}; Appendices~\ref{app:home-nulls} and~\ref{app:ts-mixing}).
 
-% DRAFT
-\paragraph{Groups of areas, under the Claude labels only.}
-\label{sec:groups}
-Spectral clustering \citep{vonluxburg2007tutorial} of the symmetric switch counts splits the core areas into an
-analysis group \{26, 28, 30, 40, 46, 54, 60\} and the rest (\emph{modularity} 0.264, against 0.251 with each proof's steps shuffled), but only 2 of 26 other-family
-comparisons agree beyond chance, so the groups describe the Claude labels, not Mathlib
-(Appendix~\ref{app:judge-stability}).
+% DRAFT v27 (Dec 21): trim 5c: the paragraph "Groups of areas, under the Claude labels only" moved to Appendix ts-clusters; Table 1's groups row is the one main-text statement

@@ -58,8 +58,9 @@ intervals and do not test hypotheses.
 % DRAFT (Dec 13, data-flow check): the 7,781 are the proofs with 2+ consensus steps, not the 8+ tactic filter.
 % DRAFT v23 (Dec 20): the consensus proof set used here named (move_triggers difficulty.csv terciles sum to 7,779;
 % 81,652 moves, as transition_structure).
+% DRAFT v26 (Dec 20): the 7,779 named by their selection (nested blocks once), not as "the consensus proofs" (7,781).
 The corpora are the Mathlib sample (all 8{,}423 proofs of 8 or more tactics; the consensus results use the 7{,}779
-consensus proofs of Section~\ref{sec:transitions} and Table~\ref{tab:proofsets}, 81{,}652 moves) and the six research projects of Section~\ref{sec:projects}. No competition benchmark in the paper has step-level labels, so the
+consensus-labelled proofs with nested blocks counted once, as in Section~\ref{sec:transitions} and Table~\ref{tab:proofsets}, 81{,}652 moves) and the six research projects of Section~\ref{sec:projects}. No competition benchmark in the paper has step-level labels, so the
 comparison across corpora is between the library and research projects only.
 
 \subsection{Which tactics go with a move}
@@ -68,6 +69,7 @@ comparison across corpora is between the library and research projects only.
 \begin{figure}[t]
   \centering
   \maybefigure{move_triggers_triggers}{\linewidth}
+  % DRAFT v26 (Dec 20): PNT+ in panel D expanded as in Section 6 (the prime number theorem and beyond).
   \caption{Tactics, position and moves in the Mathlib sample.
   \textbf{(A)} Switches divided by the shuffle expectation (the rate expected when the proof's own labels are shuffled), by the family of the tactic that makes
   the move, for the consensus (the area both Claude judges give a step) and for each Claude judge alone.
@@ -75,7 +77,7 @@ comparison across corpora is between the library and research projects only.
   the same proofs with their areas shuffled.
   \textbf{(C)} Ratio by the move's relative position in the proof (tenths).
   \textbf{(D)} Share of steps in the area of the theorem's statement, by relative position, for
-  Mathlib and the prime number theorem project (PNT+), each against its own shuffled steps (dashed).
+  Mathlib and PNT+ (the prime number theorem and beyond), each against its own shuffled steps (dashed).
   Bands and bars are 95\% bootstrap intervals over proofs.}
   \label{fig:triggers}
 \end{figure}
@@ -87,7 +89,9 @@ and exact/apply at 0.81 [0.78, 0.83]; the two automation families are near 0.8 w
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result.
 The order holds for Sonnet alone (structural 0.53, exact/apply 0.84); with Haiku's labels claims (0.63) and
 rewrites (0.62) are more coherent than structural tactics (0.67), and exact/apply stays near the end (0.78).
-Structural tactics are also the most coherent family in each research project with enough moves:
+% DRAFT v26 (Dec 20): scoped to the human-written projects (in Navier--Stokes rewrite 0.56 and in Euler claim 0.60 are
+% more coherent than structural 0.60 and 0.64; move_triggers families.csv, consensus rows).
+Structural tactics are also the most coherent family in each human-written research project:
 PNT+ (0.50 [0.44, 0.56]), Carleson (0.45 [0.40, 0.50]), sphere packing (0.47) and the
 % DRAFT v24 (Dec 20): scoped; in sphere packing arithmetic automation (267 moves, 0.90) is above exact/apply
 % (428 moves, 0.75) (move_triggers families.csv, consensus rows).
@@ -95,6 +99,14 @@ polynomial Freiman--Ruzsa project (PFR, 0.47). Exact/apply is the least coherent
 Carleson and PFR (0.74 to 0.79); in sphere packing arithmetic automation is less coherent (0.90, 267 moves) than
 exact/apply (0.75, 428 moves). Introducing variables or splitting cases keeps the goal's subject; closing a goal
 with a lemma, or handing it to automation, is where a different area is most likely to appear next.
+% DRAFT v27 (Dec 21): trim 8k: moved here from Appendix dynamics ("Direction and tactics"), wording kept; rates are
+% switches per move on the 7,781 consensus proofs (results/robustness/area_dynamics).
+% DRAFT v27 (Dec 21): round 9: the 7,781 named by selection (2+ consensus steps), apart from this appendix's 7,779 set
+By single tactic, against a base switch rate of 10.9\% (switches per move, pooled over the moves of
+the 7{,}781 proofs with two or more consensus steps, Table~\ref{tab:proofsets}), the rate is 17\% to 27\% for \texttt{exact}, \texttt{filter\_upwards},
+\texttt{simpa}, \texttt{positivity}, \texttt{linarith}, \texttt{convert}, \texttt{ring} and \texttt{norm\_num}, and
+3\% to 5\% for \texttt{intro}, \texttt{rintro}, \texttt{constructor}, \texttt{by\_cases}, \texttt{ext} and
+\texttt{use}; areas change when a step closes a side goal or applies a lemma, not during setup.
 
 The families differ more in what happens after a switch (Figure~\ref{fig:triggers}B). A switch made by
 a claim (\texttt{have}, \texttt{show}) is almost always a detour: 12.6\% [10.9, 14.3] of eligible
@@ -121,13 +133,14 @@ exact/apply, a cross-area non-plumbing citation raises the switch rate to 19.6\%
 cited lemma from another area is a good sign that a move is coming, but it does not make a proof less
 coherent than its own areas would suggest.
 
+% DRAFT v27 (Dec 21): round 10: "A typical Mathlib proof ... drifts away for good" to "Mathlib proofs ... drift away from it" (lasting moves go into the statement's area 43% against out 37%, and 64% of 8+-tactic proofs never switch; results/robustness/move_triggers/REPORT.md)
 \paragraph{Position in the proof.}
 Proofs are most coherent at their start: the ratio rises from 0.55 [0.52, 0.58] in the first tenth of
 a proof to 0.72 in the last (Figure~\ref{fig:triggers}C). The share of steps in the statement's own
 area falls from 91\% in the first tenth to 78\% in the last, against a flat 84\% when the steps are
 shuffled (Figure~\ref{fig:triggers}D). Lasting moves are also commoner late (20\%, 25\% and 37\% of
-eligible switches in the three thirds, against 9\%, 13\% and 21\% in the shuffle). A typical Mathlib
-proof starts in the statement's area and drifts away for good towards its end. Lasting moves go into
+eligible switches in the three thirds, against 9\%, 13\% and 21\% in the shuffle). Mathlib proofs start
+in the statement's area and drift away from it towards their end. Lasting moves go into
 the statement's area 43\% [41, 46] of the time and out of it 37\% [35, 40]; detours leave it 52\%
 [50, 53] of the time. The research projects look different: in PNT+ the share of steps in the
 statement's area is U-shaped (77\% in the first tenth, about 50\% in the middle, 61\% in the last),
@@ -155,12 +168,13 @@ steps, the first third has a ratio of 0.60 and the last third 0.89. In long proo
 alike. Short proofs often end with one closing step in another area, which is a large share of their
 moves; long proofs have room for runs that the shuffle breaks.
 
+% DRAFT v26 (Dec 20): "no effect" of statement size replaced by "changes the odds little" (interval 0.98 to 1.05).
 A logistic regression of whether a move switches separates these factors
 (Figure~\ref{fig:triggers-length}B). Holding the proof's shuffle expectation, length and position
 fixed, a structural move has 0.76 [0.69, 0.83] times the odds of a rewrite of switching and an
 exact/apply move 1.58 [1.46, 1.72] times; the automation families are near 1.7. Each doubling of the
 labelled length multiplies the odds by 0.85 [0.82, 0.88], and the last third of a proof has 1.19
-[1.10, 1.28] times the odds of the first. The size of the statement has no effect (1.02 [0.98, 1.05]
+[1.10, 1.28] times the odds of the first. The size of the statement changes the odds little (1.02 [0.98, 1.05]
 per doubling).
 
 \paragraph{Difficulty.}
@@ -207,19 +221,22 @@ We classify each step that both judges labelled by its \emph{context}: a \emph{b
 between consensus steps of different areas, an \emph{interior} step between consensus steps of the
 same area, and an \emph{edge} step has a consensus neighbour on one side only.
 
+% DRAFT v26 (Dec 20): "once context is fixed" dropped: the tenths are not split by context.
 \paragraph{Disagreement concentrates at boundaries.}
 In Mathlib the judges disagree on 34.5\% [33.5, 35.7] of boundary steps and on 15.3\% [14.8, 15.8] of
 interior steps, a relative risk of 2.26 [2.16, 2.36]. The relative risk is above 1 in every research
 project, from 1.33 [1.16, 1.51] in PFR to 1.88 [1.72, 2.08] in PNT+ (Figure~\ref{fig:triggers-disagree}A).
-Disagreement does not depend on position in the proof once context is fixed (26--28\% in every tenth
+Disagreement barely depends on position in the proof (26--28\% in every tenth
 of a Mathlib proof).
 
-\paragraph{Boundary disagreements are about where the switch happens.}
+% DRAFT v26 (Dec 20): "most" -> "many (41.5% in Mathlib)": the exact before/after split is under half; 92% only says a
+% neighbour's area is given. Heading softened to match; "null" -> "under permutation".
+\paragraph{Many boundary disagreements are about where the switch happens.}
 At 41.5\% of Mathlib's boundary disagreements, one judge gives the area of the run before and the other
 the area of the run after, against 1.7\% [1.4, 2.2] if the judges' codes were permuted among
 disagreeing steps. In 92\% of them at least one judge gives a neighbour's area (26\% under
-permutation). The same pattern holds in every project (exact split 25--42\% against a null of 4--11\%).
-So most boundary disagreements are not about whether the proof changes area, but about at which step
+permutation). The same pattern holds in every project (exact split 25--42\% against 4--11\% under permutation).
+So many boundary disagreements (41.5\% in Mathlib) are not about whether the proof changes area, but about at which step
 the change counts as happening. Moving a switch by one step changes neither the number of switches nor
 the shuffle expectation, so this kind of disagreement leaves the ratio almost unchanged.
 
@@ -248,13 +265,16 @@ non-plumbing lemma (29.1\% [28.2, 30.1] against 25.4\% [24.5, 26.3]); a step who
 placed non-plumbing lemma is disputed 22.6\% of the time. Plumbing adds some ambiguity, but it is not
 where most disagreements come from.
 
-\paragraph{The hosted judges.}
+% DRAFT v26 (Dec 20): GLM's stopped run stated (it is mostly absent outside Navier--Stokes, Euler and part of
+% Carleson; results/robustness/move_triggers/REPORT.md, judges_per_step); "hosted" -> "NVIDIA-hosted".
+\paragraph{The NVIDIA-hosted judges.}
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
-On the research projects, three further judges labelled the same steps (Nemotron, StepFun and GLM).
+On the research projects, NVIDIA-hosted judges also labelled the steps: Nemotron and StepFun, and GLM on
+Navier--Stokes, Euler and part of Carleson.
 All judges agree on 52\% [46, 58] of interior steps in PNT+ and on 26\% [22, 30] of boundary steps;
-in Carleson the figures are 42\% and 19\%. Among the hosted judges alone, disagreement is also higher at
+in Carleson the figures are 42\% and 19\%. Among the NVIDIA-hosted judges alone, disagreement is also higher at
 boundaries in PNT+ (relative risk 1.47 [1.27, 1.74]) and Carleson (1.38 [1.24, 1.56]), so the
-boundary effect is not specific to the Claude judges there. In Navier--Stokes and Euler the hosted
+boundary effect is not specific to the Claude judges there. In Navier--Stokes and Euler the NVIDIA-hosted
 judges disagree among themselves on about two thirds of steps wherever they are (relative risk 1.04
 [0.97, 1.12] and 1.09 [0.98, 1.20]), which says more about those judges on those projects than about
 boundaries.
@@ -268,10 +288,14 @@ ratio towards 1. The judges' disagreements are not independent: they cluster alo
 concentrate at boundaries. Two questions follow. Could disagreements of this shape manufacture the
 runs the paper reports, and how far could they move the ratio?
 
+% DRAFT v26 (Dec 20): proof sets named (fill.csv: 7,779 for the dropped version, 8,423 for one judge's code) and the
+% third-decimal difference from Table 7 (0.710 on 7,781; 0.722 and 0.711 on every shown step) stated.
 We answer by keeping the disagreeing steps and filling them in several ways
-(Figure~\ref{fig:triggers-disagree}C). Dropping them, as the paper does, gives 0.71 [0.70, 0.73].
+(Figure~\ref{fig:triggers-disagree}C). Dropping them, as the paper does, gives 0.71 [0.70, 0.73] on these 7{,}779
+proofs (0.71 [0.70, 0.72] on the 7{,}781 of Table~\ref{tab:prevalence}).
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result.
-Using Haiku's code or Sonnet's code throughout gives 0.72 and 0.72, and taking one of the two at random
+Using Haiku's code or Sonnet's code throughout gives 0.72 and 0.72 on all 8{,}423 proofs (Table~\ref{tab:prevalence}'s
+single-judge rows, 0.722 and 0.711, differ in the third decimal), and taking one of the two at random
 for each step gives 0.82 [0.82, 0.83]. Filling each disagreeing step with the area of its consensus
 neighbours manufactures runs and gives 0.50 [0.49, 0.51]; this is how far noise that copies context
 could push the ratio down. The opposite extreme takes, at each disagreeing step, whichever of the two
@@ -290,8 +314,8 @@ A small piece of evidence on real ambiguity comes from the expert labels. In the
 (Appendix~\ref{app:expert}) the expert answered
 ``unsure'' on 34\% [25, 44] of the steps in pairs where the judges saw a switch (32 of 95 steps) and on 7\% [4, 12] of
 the steps in pairs where they saw none (15 of 208). The sample is small and the expert saw each goal with the
-theorem's statement but no neighbouring step, so we read this only as a hint that switch points are harder for a person too
-(speculative).
+% DRAFT v27 (Dec 21): trim2 5c (author's call: drop the tag): "(speculative)" removed; "we read this only as a hint" carries the hedge
+theorem's statement but no neighbouring step, so we read this only as a hint that switch points are harder for a person too.
 
 \subsection{Switches between equal goals}
 \label{app:triggers-equal-goals}
@@ -321,8 +345,10 @@ leaves the headline where it is. If no pair with the same target may switch, the
 [0.872, 0.916] against \resExpRhoAllJudge{} [\resExpRhoAllJudgeLo, \resExpRhoAllJudgeHi]; dropping those pairs gives the same 0.894. With the same
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result.
 % DRAFT v23 (Dec 20): same-state values per treatment (results/robustness/unchanged_goals: zero 0.897, drop 0.896).
+% DRAFT v26 (Dec 20): single-judge values scoped to the steps both Claude judges label (Table 1's 0.845 and 0.863 use
+% the steps shared with the goal-only labels; one_goal_wide RHO.md).
 state as the definition, the two treatments give 0.897 and 0.896. Each judge alone moves by less than 0.01
-(Haiku 0.846 to 0.853, Sonnet 0.865 to 0.870).
+(on the steps both Claude judges label: Haiku 0.846 to 0.853, Sonnet 0.865 to 0.870).
 
 A stronger reading takes the switch rate between equal targets as a noise rate $c$ that every pair
 carries, the additive noise of Proposition~\ref{prop:noise}, and removes it from both sides:
@@ -343,23 +369,13 @@ Haiku, 0.84 [0.79, 0.90] for Sonnet). Because the target is the same in both cas
 from the hypotheses or from the judges' context rather than from the target; the classifier-adjusted ratio of
 the main text addresses the context.
 
-\subsection{Limitations and next data}
+% DRAFT v27 (Dec 21): trim 8h: heading "Limitations and next data" made "Scope"; the paragraph on goal-only labels
+% not yet used for the boundary comparison cut, and the difficulty and competition-benchmark sentence cut (the
+% Difficulty paragraph and Appendix triggers-terms say both).
+\subsection{Scope}
 \label{app:triggers-limits}
 
 Tactic families are a coarse grouping by the tactic's first word; a \texttt{have} that closes its goal
 with \texttt{exact} counts as a claim. The move is credited to the tactic that produces the next goal,
 but the judges label goals, not tactics, so the analysis says which tactics are followed by a change
-of label, not that a tactic causes it. The difficulty proxies are weak, and no competition benchmark
-% DRAFT v23 (Dec 20): "Section T" made "Appendix T".
-in the paper has step labels; the search trajectories of Appendix~\ref{sec:search} are the natural place
-to add one.
-
-% DRAFT: process note and command-line flags replaced by the test they describe.
-% DRAFT v23 (Dec 20): stale "would test" updated; goal-only labels now exist but this comparison was not rerun
-% (no boundary analysis outside results/robustness/move_triggers).
-Labels that show a judge a single goal without the rest of the proof would test whether boundary
-disagreements come from context: if they do, such a judge should agree with the Claude pair as often at
-boundaries as in interiors. Such labels now exist, Haiku's goal-only labels of every Mathlib proof
-(Appendix~\ref{app:one-goal-wide}) and, for a person, the blind expert pass and the second rater
-(Appendices~\ref{app:expert-blind} and~\ref{app:second-rater}), but the comparison of
-Appendix~\ref{app:triggers-disagree} has not been recomputed with them.
+of label, not that a tactic causes it.

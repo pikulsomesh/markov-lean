@@ -5,9 +5,10 @@
 
 \subsection{Robustness of the coherence ratio}
 \label{app:coherence-robustness}
-For a proof with $L$ labelled steps and area counts $n_i$, the expected switch
-rate under a within-proof shuffle is $e = 1 - \sum_i n_i(n_i-1)/(L(L-1))$; we
-summarise coherence by $\rho = \overline{r}/\overline{e}$, the mean observed
+% DRAFT v26 (Dec 20): round 3: the raw ratio no longer redefined with new symbols (L, n_i, r, e); pointed to
+% Equations switch-main and shuffle-main of Section 2.3.
+We summarise coherence by the raw ratio $\rho = \bar s/\bar s_{\mathrm{shuf}}$ of
+Section~\ref{sec:coherence-def} (Equations~\ref{eq:switch-main} and~\ref{eq:shuffle-main}), the mean observed
 switch rate over the mean shuffle expectation (proofs weighted equally).
 The raw ratio $\rho = 0.71$ [0.70, 0.72] barely moves with the label source
 (Haiku alone 0.72, Sonnet alone 0.71, a full-coverage tie-break consensus
@@ -45,11 +46,12 @@ observed (both averaged per proof), so a proof's mix of areas matters far more t
 \IfFileExists{figures/coherence_checks.pdf}%
   {\includegraphics{figures/coherence_checks.pdf}}%
   {\fbox{\scriptsize coherence\_checks not rendered yet}}
+% DRAFT v26 (Dec 20): round 3: panel B's two series named (the panel's legend: Consensus; Sonnet, k in tactics).
 \caption{Robustness of area coherence. (A) $\rho$ with 95\% bootstrap
 intervals across label sources, confidence filters, granularities of the Mathematics Subject Classification (MSC),
 labelled lengths, goal counts and goal-similarity thinning (dashed: $\rho=1$;
 dotted: the raw ratio of the consensus labels, the areas both judges give a step). (B) Excess of $P(a_t=a_{t+k})$ over the within-proof
-shuffle; the pair-weighted excess sums to zero in each proof, so it must turn
+shuffle, for the consensus and for Sonnet alone with $k$ counted in tactics; the pair-weighted excess sums to zero in each proof, so it must turn
 negative at long lags. (C) $\rho$ per Mathlib folder ($\geq$100 proofs).}
 \label{fig:coherence-robustness}
 \end{figure*}
@@ -105,38 +107,28 @@ Largest far lag & 6 & 0.859 & 0.789--0.937 \\
 % DRAFT v23 (Dec 20): file and folder intervals of the matched ratio taken from the same run as the
 % classifier-adjusted ones (results/robustness/reviewer/REPORT.md, part 2: file [0.873, 0.922], namespace
 % [0.874, 0.919], folder [0.863, 0.927]); the old file and folder values mixed in another run's bootstrap.
+% DRAFT v26 (Dec 20): the 30 folders are 29 of Mathlib plus Batteries/Aesop as one (data_flow/counts.csv head_folders).
 \paragraph{Resampling unit.} Proofs from one Mathlib file or namespace share
 definitions, so an interval that resamples proofs may be too narrow. Resampling
 2{,}116 files gives [0.873, 0.922] for the matched ratio and [0.899, 0.980] for
 % DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
 the classifier-adjusted ratio (0.937); resampling 2{,}387 namespaces gives [0.874,
-0.919] and [0.900, 0.973]; resampling the 30 top-level Mathlib folders gives
-[0.863, 0.927] and [0.889, 0.978]. The share of proofs that switch area,
+0.919] and [0.900, 0.973]; resampling the 30 top-level folders (29 of Mathlib, and Batteries with Aesop as
+one) gives [0.863, 0.927] and [0.889, 0.978]. The share of proofs that switch area,
 35.9\%, has the interval [34.1, 37.8] when files are resampled.
 
 \paragraph{Which steps count.} Dropping goal states longer than 1{,}500
 characters, which the judges saw cut in the middle, gives 0.893 [0.871, 0.917];
 dropping the long proofs shown to the judges as a sample of 48 steps gives
 0.894 [0.870, 0.919]. Counting only consecutive tactics as neighbours gives
-0.820 [0.792, 0.848]. Of the step pairs both judges labelled, 27.3\% disagree;
+% DRAFT v27 (Dec 21): round 12: "step pairs" -> "steps" (27.3% is a share of 125,469 steps; judge_switch REPORT).
+0.820 [0.792, 0.848]. Of the steps both judges labelled, 27.3\% disagree;
 a disagreement sits between two consecutive agreed steps in 34.3\% of consensus
 switches and in 8.7\% of stays, so switches tend to lie where the area is
 ambiguous.
 
-% DRAFT: this labeller is named and told apart from the definition labeller of App. H.
-\paragraph{A label that uses no judge.} The \emph{identifier-file labeller} works as follows. Each identifier in a goal, other than
-names bound in the goal itself, is placed in the Mathlib file that declares it,
-% DRAFT v23 (Dec 20): which ratio is divided by which made explicit (results/robustness/reviewer/REPORT.md, part 3:
-% 0.969 on all 7,304 proofs it covers; on shared pairs judges 0.895, this labeller 0.959, ratio 0.933); the labeller
-% of Appendix goal-constants called by the name that appendix uses.
-and the step takes the most common MSC code of those files. This labels 85.6\%
-of steps and agrees with the consensus on 60.8\% of the steps both label (Cohen's $\kappa$
-0.58). As a content-only labeller it gives a matched ratio of 0.969 [0.921,
-1.020] on the 7{,}304 proofs it covers. On the adjacent and far pairs that both it and the consensus label, the
-judges' ratio (0.895) divided by its ratio (0.959) is 0.933 [0.872,
-% DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
-0.997], close to the 0.937 obtained with the goal-only classifier. It differs from the constant labeller of
-Appendix~\ref{app:goal-constants}, which reads the area of the definitions a goal mentions and gives its own ratio.
+% DRAFT v27 (Dec 21): trim 8i: the paragraph "A label that uses no judge." (identifier-file labeller) moved to
+% Appendix goal-constants, which now gathers every labeller that uses no language model.
 
 % DRAFT: denominators per judge.
 % DRAFT r19: every version of the shuffled-order control gathered in one table (Table shuffled-variants), each with
@@ -199,10 +191,11 @@ toward 1, a shift of about $+0.10$. The comparison with the production labels ex
 comparison with the fresh in-order run does not, and the 0.05 between the two comparisons is the judges' own
 run-to-run variation.
 % DRAFT v24 (Dec 20): narrowed to the reading order; the one-answer share as in Section switches ('Two readings').
+% DRAFT v26 (Dec 20): round 6: App. one-goal "removes the other steps from the request" (was "the context altogether"; the statement stays shown)
 This control speaks only to the order in which the judges read the steps: it argues against, but does not rule out,
 a coherence made by that reading order. It does not speak to labels written together in one answer, which account
 for 31\% to 65\% of the gap between whole-proof and goal-only labels (Section~\ref{sec:switches});
-Appendix~\ref{app:one-goal} removes the context altogether.
+Appendix~\ref{app:one-goal} removes the other steps from the request.
 
 \subsection{Is coherence made by the judge's context?}
 \label{app:context-free}
@@ -211,6 +204,7 @@ of the surrounding argument, so runs of one area could come from the judge's
 context rather than from the goals. Four checks use no judge at prediction
 time.
 
+% DRAFT v26 (Dec 20): folder-held-out accuracy 57.8% added (results/reframe/annotation_matrix/REPORT.md), as the stability paragraph of main_full_appendix.tex cites it.
 \emph{(i) Context-free labellers.} A linear classifier on TF-IDF over Lean
 identifiers predicts each step's area from that step's goal alone,
 cross-fitted over Mathlib files so that no proof is labelled by a model that
@@ -220,7 +214,8 @@ saw its file. Trained on judge labels it reaches 74.6\% accuracy against them
 (51.9\% from the target alone; the classifier of Appendix~\ref{app:confound}, a separate fit, reaches 74.3\%,
 % DRAFT r23: the calibration error of that classifier moved here from Section 4 (results/reframe/annotation_matrix
 % REPORT.md, file cross-fit).
-with expected calibration error 0.072 [0.067, 0.078], the mean gap between confidence and accuracy over 15 bins);
+with expected calibration error 0.072 [0.067, 0.078], the mean gap between confidence and accuracy over 15 bins,
+and 57.8\% [56.7, 58.9] with top-level folders held out);
 trained on the theorem's file area, with no judge involved, 63.1\%. On the judges' steps its sequences are as coherent as
 the judges' (ratio 0.69 [0.68, 0.70]; file-area classifier 0.67 [0.66, 0.68];
 judges 0.71 [0.70, 0.72]). This does not show that areas cohere: the same
@@ -292,8 +287,9 @@ errors are themselves correlated along a proof, which weakens this argument.
 \IfFileExists{figures/context_free.pdf}%
   {\includegraphics{figures/context_free.pdf}}%
   {\fbox{\scriptsize context\_free not rendered yet}}
+% DRAFT v26 (Dec 20): round 3: the legend's abbreviations Clf. and Neg. expanded.
 \caption{Context-free controls. (A) Switch rate over the within-proof shuffle expectation (the rate if the proof's own labels were in random order), with 95\% bootstrap intervals over proofs; hollow markers: target-only input (the target is the statement after a goal's hypotheses), judges on premise-labelled steps (steps whose cited lemmas, their premises, have a known area), true tactic sequence;
-grey: negative controls. (B) Full-state cosine distance between consecutive
+grey: negative controls (Neg.); Clf.: the context-free classifier of check (i). (B) Full-state cosine distance between consecutive
 goals at judge switch and non-switch moves; within proof, the distance separates switch from non-switch moves with an area under the receiver operating characteristic curve (AUROC) of 0.64. (C) Share of pairs with the same
 area against the pair's goal distance, for adjacent (lag 1) and far
 (lag $\geq 3$) pairs.}
@@ -302,7 +298,8 @@ area against the pair's goal distance, for adjacent (lag 1) and far
 
 % DRAFT: new subsection, one goal per call (results/one_goal, PR 132; numbers/one-goal.tex).
 % DRAFT (Dec 14): kept as the names-shown run; the main text now uses the larger names-hidden run.
-\subsection{One goal per call, theorem name shown}
+% DRAFT v26 (Dec 20): round 3: heading names what the run shows, the theorem statement (as Table data-flow and Table contexts).
+\subsection{One goal per call, theorem statement shown}
 \label{app:one-goal}
 The judges read a whole proof in one call, so a judge can give neighbouring steps one area because it reads them
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
@@ -330,7 +327,8 @@ whole-proof labels \resOGRhoAllBatchedCons{} [\resOGRhoAllBatchedConsLo, \resOGR
 one-goal labels \resOGRhoAllOneGoalCons{} [\resOGRhoAllOneGoalConsLo, \resOGRhoAllOneGoalConsHi].
 
 % DRAFT (Dec 14 r15): wording: label coherence, not an established order effect.
-Reading one goal at a time thus weakens the coherence, and its interval holds 1, while the
+% DRAFT v26 (Dec 20): round 5: "weakens" to "points to weaker" (the paired ratio holds both 1 and the full gap)
+Reading one goal at a time thus points to weaker coherence (its interval holds 1), while the
 whole-proof labels of the same judge keep one. The sample is small: the ratio of the two conditions holds both
 1 and the full gap. One goal per call also makes the errors of different steps independent, so this run
 speaks to the persistent-error explanation of Appendix~\ref{app:order_sim} as well. The judge still sees the

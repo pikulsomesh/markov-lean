@@ -10,6 +10,7 @@
 \label{app:home-nulls}
 
 % DRAFT v23 (Dec 20): "This appendix" made "This subsection" (it is Appendix J.2).
+% DRAFT v26 (Dec 20): r5: 'tests the two explanations against each other' -> 'compares the two explanations'.
 \paragraph{Question.} A step's \emph{area} is the two-digit class of the Mathematics Subject Classification
 (MSC 2020) on which both Claude judges agree (the \emph{consensus} label); a \emph{move} is a pair of consecutive
 consensus-labelled steps of one proof, and a \emph{switch} is a move whose two areas differ. A switch away from area
@@ -20,9 +21,12 @@ returns to, with chances that depend on the time spent at home or away. A simple
 \emph{heterogeneity}: each proof has its own dominant area, or its own mix of areas, and pooling proofs with
 different mixes makes the share of steps in the same area $k$ steps apart fall slowly, with no hidden home and no
 excursion structure. This explanation predicts what the data already show in part: 64.1\% of the 7{,}781 proofs never
+% DRAFT v27 (Dec 21): trim 8j: the shuffle's match to the same-area share is stated in Appendix ts-mixing (Table ck)
+% and its gap (0.013) in "Simulated against observed" below; here only a pointer. Round 7: the pointer to ts-mixing
+% went in a circle (ts-mixing points back here); now the gap and the paragraph below.
 switch, and a shuffle of each proof's own areas, which keeps the mix and destroys the order, matches the observed
-same-area share from lag 2 onwards (mean absolute gap 0.013 over lags 2 to 10). This subsection tests the two
-explanations against each other on the same data and the same evaluation.
+same-area share from lag 2 onwards (mean absolute gap 0.013 over lags 2 to 10; ``Simulated against observed'' below). This subsection compares the two
+explanations on the same data and the same evaluation.
 
 \paragraph{Models.} M0 is the first-order area chain (the next area depends only on the current area, one
 transition matrix pooled over proofs) and M1 the second-order chain; both, and M2, are unchanged from
@@ -67,9 +71,11 @@ more often (0.623 and 0.632 against 0.552). The folder chain gains on M0 (0.513 
 M2, so the proof's own areas carry information that its folder does not.
 
 % DRAFT: caption says which folds the table uses.
+% DRAFT v26 (Dec 20): the claim scoped to three models; the dominant-area model with the pooled prior is worse than M2.
 \begin{table*}[t]
-  \caption{Models with a per-proof area mix and no home state predict the next area at least as well as the
-  home-and-excursion model (M2), and the cache chain reproduces the observed detour share, which M2 does not.
+  \caption{The mixture, the dominant-area model with a folder prior and the cache chain, which learn a per-proof area
+  % DRAFT v27 (Dec 21): round 8: "reproduces ... which M2 does not" to "comes close to ... which M2 misses" (cache chain 0.621 against observed 0.596 [0.586, 0.606], home_nulls REPORT section 2; as the text says)
+  mix and have no home state, predict the next area at least as well as the home-and-excursion model (M2), and the cache chain comes close to the observed detour share, which M2 misses.
   Log loss in nats per move, held out by Mathlib file, with 95\% bootstrap intervals over proofs; ``minus M2'' is
   paired (negative is better than M2). AUROC: area under the receiver operating characteristic curve for whether the
   next step switches. Dest.\ top-1: share of switches whose destination is ranked first. Simulated columns: mean of 20
@@ -116,12 +122,13 @@ against 0.891 of moves staying in the same area) and has too few proofs that nev
 mixture matches the share that never switch (0.640) and the stay rate (0.893) but has too few detours.
 
 % DRAFT: wording aligned with the renamed persistence paragraph.
+% DRAFT v26 (Dec 20): round 6: only the cache chain comes close to the detour share (mixture 0.522 too few, dominant-area 0.716 too many)
 \paragraph{Reading.} On these data, the evidence supports ``each proof has its own dominant area, or mix of
 areas'' more than ``each proof keeps a hidden home area it returns to''. Models that learn a proof's area mix, with
-no home state and no dependence on the time spent away, match or improve on M2 in held-out prediction and reproduce
-the detour share that M2 misses. The slow decay of the same-area share, which Appendix~\ref{app:dynamics} first read
-as dependence on more than the current area, is reproduced by the within-proof shuffle from lag 2 onwards, so it is largely what each proof's own mix of
-areas implies. Order still matters at short range: the observed share of moves that stay in the same area (0.891)
+no home state and no dependence on the time spent away, match or improve on M2 in held-out prediction, and the
+% DRAFT v27 (Dec 21): trim 8j: the sentence on the slow decay of the same-area share (reproduced by the shuffle) cut;
+% Appendix ts-mixing states it with Table ck.
+cache chain comes close to the detour share that M2 misses. Order still matters at short range: the observed share of moves that stay in the same area (0.891)
 is well above the shuffle's 0.834, and a first-order chain term is needed to reproduce it. What these models leave
 open is the timing of switches. The dwell hazard, the chance of leaving an area as a function of the time already
 spent in it, is described by M2 (Appendix~\ref{app:home-model}) and was not compared for the models here. We
@@ -131,8 +138,9 @@ home-and-excursion model as one description of that structure rather than as evi
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_home_nulls.pdf}
-  \caption{Models that learn each proof's own area mix, with no hidden home area, predict and reproduce Mathlib area
-  sequences at least as well as the home-and-excursion model (M2). (A) Held-out log loss of the next area, in nats
+  % DRAFT v26 (Dec 20): "Three models", since the pooled-prior variant predicts worse than M2; claim limited to prediction (M2 matches the same-area curve better).
+  \caption{Three models that learn each proof's own area mix, with no hidden home area, predict the next area at least
+  as well as the home-and-excursion model (M2). (A) Held-out log loss of the next area, in nats
   per move (lower is better), with 95\% bootstrap intervals over proofs; folds are grouped by Mathlib file. (B) Share
   of labelled steps in the same area as the step $k$ labelled steps earlier (the Chapman--Kolmogorov test checks whether this curve matches the $k$-th power of a chain's transition
   matrix): observed with 95\% bootstrap intervals, the within-proof shuffle (each proof's own areas in random order),

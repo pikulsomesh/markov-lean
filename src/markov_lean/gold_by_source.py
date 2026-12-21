@@ -53,7 +53,7 @@ JUDGES = {
     "nim/nvidia/nemotron-3.5-super-vl-120b-a12b": "Nemotron 120B",
     "nim/nvidia/nemotron-3-ultra-550b-a55b": "Nemotron 550B",
     "nim/nvidia/nemotron-3.5-lightning-30b-a3b": "Nemotron 30B",
-    "nim/z-ai/glm-5.3-flash": "GLM", "nim/stepfun-ai/step-5-preview": "Step",
+    "nim/z-ai/glm-5.3-flash": "GLM", "nim/stepfun-ai/step-5-preview": "StepFun",  # v26: name the paper uses
     "nim/mistralai/mistral-large-4-1t-a52b": "Mistral", "nim/minimaxai/minimax-m3.1-flash": "MiniMax",
     "nim/moonshotai/kimi-k3.1-pro": "Kimi",
 }

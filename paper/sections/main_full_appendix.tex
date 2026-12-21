@@ -31,8 +31,8 @@ Appendix~\ref{app:walkthroughs} walks through one switching proof of each reposi
   and both move from measure and integration (28) to real functions (26). The proof is picked by a fixed rule
   (Appendix~\ref{app:tree-view-proof}). (B) Share of proofs of 8 or more tactics that change area at least once,
   under the consensus and each Claude judge alone; a judge alone keeps more proofs with two labelled steps than the
-  consensus (8{,}191 Mathlib proofs against 7{,}578). Navier--Stokes and Euler are two parts of one AI-written
-  repository. (C) Change in that share on the same Mathlib proofs when a judge reads another context instead of the
+  % DRAFT v27 (Dec 21): trim 8m: "Navier--Stokes and Euler are two parts of one AI-written repository." cut (Appendix walkthroughs).
+  consensus (8{,}191 Mathlib proofs against 7{,}578). (C) Change in that share on the same Mathlib proofs when a judge reads another context instead of the
   \cWhole, markers as in Figure~\ref{fig:overview}C: Haiku on 2{,}114 proofs (the 2{,}000-proof sample and 114 expert-sample proofs; 2{,}000 for \cNbr{} and \cLem), Sonnet
   on 445, the StepFun judge on 982 (\cGoal) and 269 (\cStmt). Lines: 95\% bootstrap intervals over proofs (paired in
   C).}
@@ -45,9 +45,11 @@ Appendix~\ref{app:walkthroughs} walks through one switching proof of each reposi
   % DRAFT r28: two rows of two panels; contexts named with the markers of Figures 1 and 2; panel A's no-order
   % ranges drawn as bars under the rho_wp row; panel D's dotted line named; r29: the expert-chosen sure-pair subset left to
 % the appendix. r32: panel A's dark bar is shift_joint's joint no-order range; panel B's markers dodged apart.
-  \caption{Reading the whole proof lowers the switch ratio and reading one goal does not; the runs lie on
-  goal-tree edges. Switch ratio: switch rate of adjacent steps over that of equally similar steps further apart in
-  the same proof; 1 (dashed) is no order, below 1 means runs. (A) Mathlib consensus labels against each proof's
+  % DRAFT v26 (Dec 20): round 3: "switch ratio" (the axis title) defined for both ratios it covers, raw and matched,
+  % so it no longer names rho_wp alone.
+  \caption{Reading the whole proof lowers $\rho_{\mathrm{wp}}$ and reading one goal does not; the runs lie on
+  goal-tree edges. Switch ratio (axes): the adjacent switch rate over the shuffle's for the raw ratio, and over that
+  of equally similar steps further apart in the same proof for $\rho_{\mathrm{wp}}$; 1 (dashed) is no order, below 1 means runs. (A) Mathlib consensus labels against each proof's
   shuffle, as $\rho_{\mathrm{wp}}$, and divided by a goal-only classifier's $\rho_{\mathrm{wp}}$; bars under the
   $\rho_{\mathrm{wp}}$ row: no-order range at the error and shift rates the labels allow, if trace pairs off the goal
   % DRAFT v23 (Dec 20): 0.934 to 0.992 is the off-tree restriction read jointly with the switch timing; off-tree alone
@@ -93,9 +95,10 @@ Appendix~\ref{app:walkthroughs} walks through one switching proof of each reposi
 \subsection{The proof drawn in the goal-tree figure}
 \label{app:tree-view-proof}
 % DRAFT
+% DRAFT v27 (Dec 21): round 9: the first step is the tree's root and has no parent (tree_view_figure.py checks par[1:])
 Figure~\ref{fig:tree-view}A draws one proof of the sphere-packing project, chosen by a fixed rule in
 the figure script, never by hand. Among the project's proofs of 8 to 14 tactics, nested
-tactic blocks counted once, whose every step has a consensus label and a goal-tree parent, it takes the proof with the
+tactic blocks counted once, whose every step has a consensus label and every step after the first a goal-tree parent, it takes the proof with the
 most area switches on edges out of a step that produced several goals, then the fewest steps, then the first by name.
 The tree is rebuilt from the traced goals with the rules of Appendix~\ref{app:goal_tree}, and each node shows the
 first word of its tactic.
@@ -116,14 +119,17 @@ Figures~\ref{fig:tree-view} and~\ref{fig:progression}.
   % second: the goal alone, blind).
   % DRAFT v23 (Dec 20): second rater added (results/reframe/second_raters/REPORT.md: agreement with the expert 0.935
   % [0.892, 0.962], kappa 0.930; corrected rate 0.027, exact interval [0.004, 0.099]), as in Section 3.
+  % DRAFT v26 (Dec 20): round 3: "second pass" renamed "blind pass", the main text's and Appendix I.1's name.
+  % DRAFT v27 (Dec 21): round 11: Fleiss' kappa defined at its first use (defined before only in Appendix E).
   \caption{The judges name statement areas well and repeat their labels; on steps, two people reading one goal put
   the switch rate lower, the expert with an interval that includes the judges' rate and a second rater with one that
   excludes it. Accuracy against gold areas is a check on statements; the other rows are on proof steps. 95\%
   bootstrap intervals (exact for the rate rows, Wilson for the second rater's agreement). Gold
   accuracy is on 533 problems, after 13 that both judges got wrong moved to a label naming a group of classes (88.8\%
   and 87.5\% on all 546). Vote: the 158 problems all seven judges labelled. Expert, first pass: goal, tactic and
-  statement shown; second pass: the goal alone. Second rater, not an author: the second pass's 200 goals alone.
-  Repeat: \cStmt; \cGoal.}
+  statement shown; blind pass: the goal alone. Second rater, not an author: the blind pass's 200 goals alone.
+  Repeat: \cStmt; \cGoal. Fleiss $\kappa$: Cohen's $\kappa$ extended to more than two raters, here the seven
+  judges' errors.}
   \label{tab:reliability}
   \small
   \setlength{\tabcolsep}{3pt}
@@ -142,7 +148,7 @@ Figures~\ref{fig:tree-view} and~\ref{fig:progression}.
     \quad splits a switch & 6 of 23 [10, 48]\% & 23 switches \\
     \quad rate & 4.6\% [1.1, 12.2] & judges: 10.9\% \\
 % DRAFT blind: goal-only expert pass (results/reframe/blind_check/REPORT.md); exact interval.
-    Expert, second pass: rate & 5.1\% [1.1, 13.1] & judges: 10.9\% \\
+    Expert, blind pass: rate & 5.1\% [1.1, 13.1] & judges: 10.9\% \\
     Second rater: rate & 2.7\% [0.4, 9.9] & judges: 10.9\% \\
     \quad agrees with expert ($\kappa$) & 0.930 (93.5\% [89.2, 96.2]) & 200 steps \\
 % DRAFT r23: rows shortened so the table fits its column (it was 39pt too wide).
@@ -171,24 +177,18 @@ little accuracy (Table~\ref{tab:reliability}; Appendix~\ref{app:third-judge}).
 % DRAFT mixed: the first pass's far pairs named, so the step count adds up (App. expert); the goal-only rate read
 % against its interval, which includes the judges' rate, and the unsure-free subset said to be the expert's choice.
 % DRAFT feedback: single-annotator limitation stated (one author, both passes, aims known, no second rater).
-\paragraph{Agreement with an expert.} One author, acting as the expert and knowing the study's aims, labelled steps
-from consensus-labelled pairs in two passes, judge switches over-sampled, with no judge label shown; a second rater later
-labelled the 200 blind goals (Appendix~\ref{app:second-rater}). Given goal, tactic and statement
-(301 steps from adjacent and far pairs), the expert mostly labelled the theorem's area and split 6 of 23 judge switches. Given the goal alone (200
-steps from 50 switches and 50 stays), the expert agrees with the consensus on 80\% [71, 87] of steps at stays and
-37\% [28, 47] at switch ends; the population-weighted adjacent switch rate is 0.051, exact 95\% interval [0.011,
-0.131], which includes the judges' 0.109 (0.004 [0.000, 0.090] on the 61 pairs with no step marked unsure, a subset
-the expert chose; Appendix~\ref{app:expert-blind}).
-% DRAFT v23 (Dec 20): second rater's results added (results/reframe/second_raters/REPORT.md), as Section 3 gives them.
-The second rater gives the same area as the expert on 93.5\% [89.2, 96.2] of the 200 goals (Cohen's $\kappa = 0.93$),
-and each of the two agrees with the judges on about 60\% (0.600 and 0.585); the second rater splits the ends of 4 of
-the 50 judge switches (the expert 7), a corrected switch rate of 0.027, exact 95\% interval [0.004, 0.099], which
-excludes the judges' rate (Appendix~\ref{app:second-rater}).
+% DRAFT v27 (Dec 21): trim 8d: the expert and second-rater numbers (80%, 37%, 0.051, 93.5%, 0.027, 6 of 23, 61 pairs)
+% cut here; Section 3 and Appendices expert, expert-blind and second-rater give them.
+\paragraph{Agreement with an expert.} One author, acting as the expert, labelled steps in two passes, first with the
+theorem's statement and then with the goal alone, and a second rater labelled the 200 goals of the blind pass. Their
+agreement with the judges and with each other, and the corrected switch rates, are in
+Appendices~\ref{app:expert}, \ref{app:expert-blind} and~\ref{app:second-rater}.
 
 % DRAFT r24: stability and goal-text paragraphs merged and shortened for space (values in Table 1).
 % DRAFT feedback: first sentence shortened for space.
+% DRAFT v26 (Dec 20): round 3: the 85.1% pointed to the appendix that measures it (rerun_blocks.tex: calls disagree on 14.9%).
 \paragraph{Stability and goal text.} Haiku repeats its one-goal labels on 95.5\% and 95.9\% of steps, and two
-whole-proof runs agree on 85.1\%; this bounds noise between runs only. A classifier that sees only a step's goal matches the consensus on 74.3\%
+whole-proof runs agree on 85.1\% (Appendices~\ref{app:claude-one-goal} and~\ref{app:rerun-blocks}); this bounds noise between runs only. A classifier that sees only a step's goal matches the consensus on 74.3\%
 of steps with Mathlib files held out and 57.8\% with folders held out (Appendix~\ref{app:context-free}): most of an
 area label is in the goal itself.
 
@@ -232,11 +232,13 @@ the goal-only classifier's ratio on the same pairs \resCoherenceCal{} [\resCoher
 % DRAFT r32: rates named as the main text names them (error rates assumed from gold statements; the 4.6% shift
 % inferred from switch timing); the joint range of results/reframe/shift_joint/REPORT.md (F likelihood x timing
 % asymmetry: shifted share 1.5% [0.1, 4.6], no-order 0.934 to 0.992, gap 0.067 [0.030, 0.103]) as the main one.
-With no order at all, errors at rates assumed from the gold statements (9.7\% of labels wrong, an error continuing
+% DRAFT v26 (Dec 20): round 3: the shift interval given as the bounds it leaves open, 20.2% early or 10.3% late
+% (results/reframe/tree_no_order/REPORT.md calibration line; -10.8% divided the lower end by the early slope).
+With no order at all, errors at rates assumed from the gold statements and from agreement between labellings (9.7\% of labels wrong, an error continuing
 to the next step with probability 0.039) and no shifted labels give 0.963 to 0.989 (means over three goal-only
 labellers), which excludes the observed 0.897 [0.874, 0.919]. Labels one step off move this range most. Their
 share is not observed on steps: the timing of switches infers 4.6\% of consensus labels one step early, with an
-interval from $-10.8$\% to 20.2\% (Appendix~\ref{app:label-alignment}), and at that 4.6\% the assumed error rates give
+interval that leaves open up to 20.2\% early or 10.3\% late (Appendix~\ref{app:label-alignment}), and at that 4.6\% the assumed error rates give
 0.923 to 0.946 (the \emph{central setting}), 52\% to 75\% of the observed gap below 1. Error rates that leave trace
 pairs off the goal tree at their observed ratio, read jointly with the switch timing, put the consensus labels'
 shifted share at 1.5\% [0.1, 4.6] and give the \emph{no-order range at the error and shift rates the labels allow},
@@ -252,12 +254,17 @@ labellers pooled; Table~\ref{tab:shift-joint}), and the range over all error set
 % of the 2,000 plus the expert sample (Table data-flow); why noise matching differs between StepFun and the consensus
 % (App. noise_lag); Sonnet's shuffle difference beside Haiku's (Table shuffled-variants); 0.847 and 0.993 defined
 % (App. routine-tactics, sample B; Table claude-one-goal); contexts D and E (annotation_matrix/pairs.csv).
-\paragraph{Labeller context.} The largest remaining factor is what the labeller reads
+% DRAFT v26 (Dec 20): round 5: "The largest remaining factor" (no comparison made) to "A large remaining factor"; answer format named (the paragraph ends on it)
+\paragraph{Labeller context.} A large remaining factor is what the labeller reads and how it answers
 % DRAFT v23 (Dec 20): 'the same 2,114 proofs' given its sample; the two ratios named by context; the
 % one-step-per-request results added (results/reframe/haiku_proof_view/REPORT.md: 0.907 [0.869, 0.951] between 0.857
 % and 1.022 on 1,826 proofs; results/rebuild/proof_view_wide/RHO.md: 0.915 [0.884, 0.951] between 0.828 and 0.960,
 % share of the gap 0.65), as Section 4 gives them.
-(Figure~\ref{fig:progression}B). Claude Haiku 5.5, on the 2{,}114 proofs of the one-goal sample, gives
+% DRAFT v26 (Dec 20): round 3: the 2,114 named as the area-stratified sample (the Claude one-goal sample is its first
+% 2,000, App. data-flow); the shuffled-order sentence no longer reads intervals that include 0 as no effect (Table
+% shuffled-variants); the bookkeeping-line ratio bounded, not called unchanged, with its set named (Table
+% claude-one-goal: 2,000 proofs); lemma names "little", not "none" (1.000 against 1.019 and 0.854).
+(Figure~\ref{fig:progression}B). Claude Haiku 5.5, on the 2{,}114 proofs of the area-stratified sample, gives
 $\rho_{\mathrm{wp}} = 0.855$ [0.826, 0.880] in the \cWhole{} context, 0.989 [0.950, 1.027] in \cStmt{} and 1.019
 [0.978, 1.063] in \cGoal; whole over \cStmt{} is 0.864 [0.825, 0.908] and whole over \cGoal{} 0.838 [0.798, 0.882].
 Asking for one step's label per request with the whole proof in view gives 0.907 [0.869, 0.951] on the 1{,}826 of
@@ -276,19 +283,20 @@ pairs by a fitted probability of being adjacent, instead of exact cells, gives 0
 (Table~\ref{tab:three-ratios}), and Sonnet, on 445 proofs (the first 300 of the 2{,}000 and the expert sample's),
 gives 0.923 whole against 0.973 and 1.054 (ratios 0.949 [0.861, 1.053] and 0.876 [0.791, 0.970]).
 % DRAFT feedback: noise sentence shortened for space; the consensus detail left to Appendix noise_lag.
-One-goal labels are noisier, which pulls $\rho_{\mathrm{wp}}$ toward 1, but noise added to StepFun's whole-proof
+% DRAFT v26 (Dec 20): 'noisier' limited to StepFun's one-goal labels (Haiku's whole-proof labels switch more; App. haiku-noise).
+StepFun's one-goal labels are noisier, which pulls $\rho_{\mathrm{wp}}$ toward 1, but noise added to its whole-proof
 labels until they switch as often as its one-goal labels explains 45\% [30, 67] to 72\% [49, 107] of its gap, by
-matching target, and 0 to 1\% for the consensus (Appendix~\ref{app:noise_lag}). Shuffling the order in which the judge reads the steps moves Haiku
-($+0.090$ [0.011, 0.175]) but not Sonnet ($+0.000$ [$-0.061$, 0.065]) or the consensus
-(Table~\ref{tab:shuffled-variants}).
+matching target, and 0 to 1\% for the consensus (Appendix~\ref{app:noise_lag}). Shuffling the order in which the judge reads the steps moves Haiku's
+$\rho_{\mathrm{wp}}$ ($+0.090$ [0.011, 0.175]); Sonnet's interval ($+0.000$ [$-0.061$, 0.065]) and the consensus's include
+0, and the consensus's against a fresh in-order run also includes $+0.10$ (Table~\ref{tab:shuffled-variants}).
 % DRAFT feedback: the closing-steps sentence left to Appendix routine-tactics for space.
 % DRAFT mixed: bookkeeping goals defined as the prompt defines them (App. judge-prompt).
 Dropping the prompt's
-instruction to give bookkeeping goals (introducing variables, splitting conjunctions) the surrounding area leaves Haiku's whole-proof $\rho_{\mathrm{wp}}$ unchanged
-(with over without, 0.993 [0.961, 1.028]). On the 2{,}000 proofs Haiku gives 0.941 [0.913, 0.972]
+instruction to give bookkeeping goals (introducing variables, splitting conjunctions) the surrounding area keeps Haiku's whole-proof $\rho_{\mathrm{wp}}$ within 4\%
+(with over without, 0.993 [0.961, 1.028] on the 2{,}000 proofs). On the same proofs Haiku gives 0.941 [0.913, 0.972]
 in \cNbr{} and 1.000 [0.962, 1.040] in \cLem, against
 0.854 in the \cWhole{} context and 1.019 in \cGoal: nearby goals produce about half of the whole-proof runs
-(\cNbr{} is 0.078 [0.024, 0.130] below \cGoal) and lemma names none. A neighbouring goal can show a goal's area or invite the judge to repeat it; these
+(\cNbr{} is 0.078 [0.024, 0.130] below \cGoal) and lemma names little. A neighbouring goal can show a goal's area or invite the judge to repeat it; these
 data do not separate the two.
 
 % DRAFT r24: paragraph shortened for space (the next-area tool sentence left to its appendices).
@@ -305,7 +313,7 @@ excursions from it predicts held-out next areas no better than chains that learn
   2{,}000 bootstrap draws; Table~\ref{tab:contexts} gives the whole-proof row as 0.867 [0.811, 0.928] from 1{,}000
   draws on the same steps. No-order rows: labels with no order and with label errors. Rates the labels allow: error
   and shift rates weighted by the observed ratio of trace pairs off the goal tree and by the switch timing (2.5\% to
-  97.5\% quantiles; Appendix~\ref{app:shift-joint}); 4.6\% shifted: error rates assumed from gold statements and the
+  97.5\% quantiles; Appendix~\ref{app:shift-joint}); 4.6\% shifted: error share from gold statements, continuation from agreement between labellings, and the
   shift share inferred from switch timing (means over three goal-only labellers); all error settings: Appendix~\ref{app:error_persistence}.}
   \label{tab:three-ratios}
   \centering\small
@@ -325,11 +333,12 @@ excursions from it predicts held-out next areas no better than chains that learn
     \quad 4.6\% shifted, assumed error rates & 0.923--0.946 & 6{,}578 \\
     \quad all error settings & 0.745--1.011 & 6{,}578 \\
     \midrule
-    Haiku, whole proof & 0.855 [0.826, 0.880] & 2{,}114 \\
+% DRAFT v26 (Dec 20): whole-proof context set with \cWhole, as the other context rows.
+    Haiku, \cWhole{} & 0.855 [0.826, 0.880] & 2{,}114 \\
     Haiku, \cStmt & 0.989 [0.950, 1.027] & 2{,}114 \\
     Haiku, \cGoal & 1.019 [0.978, 1.063] & 2{,}114 \\
-    Haiku, whole / \cStmt & 0.864 [0.825, 0.908] & 2{,}114 \\
-    StepFun, whole proof & \resOGBRhoAllBatched{} [\resOGBRhoAllBatchedLo, \resOGBRhoAllBatchedHi] & \resOGBProofsUsed \\
+    Haiku, \cWhole{} / \cStmt & 0.864 [0.825, 0.908] & 2{,}114 \\
+    StepFun, \cWhole{} & \resOGBRhoAllBatched{} [\resOGBRhoAllBatchedLo, \resOGBRhoAllBatchedHi] & \resOGBProofsUsed \\
     StepFun, \cGoal & \resOGBRhoAllOneGoalBare{} [\resOGBRhoAllOneGoalBareLo, \resOGBRhoAllOneGoalBareHi] & \resOGBProofsUsed \\
     \bottomrule
   \end{tabular}
@@ -411,8 +420,9 @@ rows), whole-proof labels give tree edges a classifier-adjusted ratio of 0.728 [
   % DRAFT r23: consensus and the goal-only classifier spelled out in the caption.
   % DRAFT feedback: caption shortened for space; the bootstrap covers all 7,781 proofs, of which 6,578 hold a
   % matched trace pair (Table 2).
+  % DRAFT v26 (Dec 20): rho dropped from panel A and the figure's axes (rho alone is the raw ratio, Table estimands).
   \caption{Area coherence sits on goal-tree edges. Consensus labels; bootstrap over all \resSwitchJudgeProofs{}
-  proofs. (A) Matched ratio $\rho$ by relation, against pairs 3 to 10 tree edges apart in the same proof and
+  proofs. (A) Matched ratio by relation, against pairs 3 to 10 tree edges apart in the same proof and
   goal-similarity cell, for the judges (filled) and a goal-only classifier (open diamonds). (B) Tree-edge and trace
   ratios against 200 permutations of labels within proof, tree depth and similarity bin. (C) $\rho_{\mathrm{wp}}$ of
   five orders of the same trees (largest child subtree first is a depth-first order); band: the tree-edge ratio.
@@ -423,41 +433,30 @@ rows), whole-proof labels give tree edges a classifier-adjusted ratio of 0.728 [
 
 % DRAFT r24: limitations shortened for space; the one-goal sample's stratification and its reweighted contrast
 % added (results/reframe/population_hygiene/REPORT.md part 2).
-% DRAFT feedback: Mathlib API layering and the merged-code check added (results/robustness/grouped_ratio/REPORT.md,
-% api_idioms and coarse6 rows, switches table); the expert limitation states one author, both passes, no second
-% rater, aims known; the one-goal sample's skew moved to Section 5; unlinked steps point to Section 6's checks;
-% the matched-pair coverage sentence cut here, since Section 3 states it.
-\paragraph{Limitations.} Switch rates per move reflect Mathlib's proof style as much as the mathematics, and MSC
-classes mix subject with library idiom: Mathlib puts filters in 54 (general topology), measures in 28 and finite sets
-in 05, so some switches are between interfaces, not areas. Merging the codes \{26, 28, 54\} and \{12, 13, 16\}
-removes 24.2\% of the 9{,}069 adjacent consensus switches (22.7\% and 1.5\%); prevalence falls from 35.9\% to
-30.6\% and $\rho_{\mathrm{wp}}$ is 0.880 [0.853, 0.906] against 0.897; six broad groups of codes
-give 23.5\% and 0.902 [0.870, 0.933] (Appendix~\ref{app:area-chord}). The whole-proof
-judges see the theorem's name and the tactic text, which names cited lemmas; their prompt gives bookkeeping goals the
-area of the surrounding argument (Appendix~\ref{app:judge-prompt}), and they may have seen Mathlib in training.
-Independent errors pull one-goal $\rho_{\mathrm{wp}}$ toward 1 and can hide a small order effect, and the
-classifier's own errors (Proposition~\ref{prop:noise}) can make classifier-adjusted values under-correct. One author
-labelled all 501 expert steps in both passes, knowing the study's aims; a second rater labelled only the 200 blind goals
-(Appendix~\ref{app:second-rater}).
+% DRAFT v27 (Dec 21): trim 8e: the appendix Limitations paragraph cut. Its idiom-merge numbers (24.2%, 22.7%, 1.5%,
+% 7,913, 30.6%, 0.880, 0.897, 23.5%, 0.902) are in Appendix area-chord ("Library idioms"); tactic text, bookkeeping
+% prompt and "may have seen Mathlib in training" in Appendix judge-prompt; the classifier under-correction in Appendix
+% confound-calibration; one author, aims known, and the second rater in Section 7 and Appendix expert.
 
 % DRAFT rebuild v1 (Dec 16): the v13 paragraphs on other sequences and the labelling protocol, kept here unchanged
 % when the rebuilt main text dropped them for space.
-\paragraph{Beyond Lean.} A judge that reads the whole proof sees each goal next to the goals around it and labels
-them in one answer, so its labels of nearby steps can depend on each other; a judge that reads one goal cannot. The same
-set-up arises wherever an LLM labels the steps of a sequence in one call, such as code edits, dialogue turns or the
-steps of a reasoning trace. Our evidence comes from Lean alone and from three judges, two of one family, so it
-suggests, and does not show, that runs in such labels are a joint property of the sequence and the labeller. Testing
-% DRAFT v23 (Dec 20): the one-label request has now been run here, for Haiku only (Appendices F.7, F.8).
-it elsewhere needs the same paired contrast with judges from several developers, a request that shows the whole
-sequence but asks for one label (run here for Haiku alone; Appendices~\ref{app:haiku-proof-view}
-and~\ref{app:proof-view-wide}), and a similarity-matched comparison like
-$\rho_{\mathrm{wp}}$, which Isabelle's and Coq's printed goals would also allow.
-
-\paragraph{A protocol for labelling proof steps with LLMs.} Five practices follow from these results on Lean; each
-needs testing before it is applied to other sequences.
+% DRAFT v27 (Dec 21): trim 8f: "Beyond Lean" and "A protocol for labelling proof steps with LLMs" merged into one
+% paragraph with one hedge (was "suggests, and does not show" plus "each needs testing before it is applied to other
+% sequences"); the one-label pointer now names the merged Appendix proof-view-step; the five practices unchanged.
+\paragraph{Beyond Lean, and a protocol for labelling steps.} A judge that reads the whole proof sees each goal next
+to the goals around it and labels them in one answer, so its labels of nearby steps can depend on each other; a judge
+that reads one goal cannot. The same set-up arises wherever an LLM labels the steps of a sequence in one call, such as
+code edits, dialogue turns or the steps of a reasoning trace. Our evidence comes from Lean alone and from three
+judges, two of one family, so whether runs in such labels are a joint property of the sequence and the labeller
+elsewhere, and whether the practices below carry over, is untested. Testing it needs the same paired contrast with
+judges from several developers, a request that shows the whole sequence but asks for one label (run here for Haiku
+and the StepFun judge; Appendix~\ref{app:proof-view-step}), and a similarity-matched comparison like
+$\rho_{\mathrm{wp}}$, which Isabelle's and Coq's printed goals would also allow. Five practices follow from the
+results on Lean:
 \begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
-  \item Report the reading context, the judge and the prompt with every label set: the context alone moved Haiku's
-  $\rho_{\mathrm{wp}}$ from 0.855 to 1.019 on the same proofs.
+  % DRAFT v27 (Dec 21): round 8: the sample named (0.855 and 1.019 are on the 2,114 area-stratified proofs, Table three-ratios; annotation_matrix REPORT), since "the same proofs" had no antecedent
+  \item Report the reading context, the judge and the prompt with every label set: the reading context and answer format together moved Haiku's
+  $\rho_{\mathrm{wp}}$ from 0.855 to 1.019 on the same 2{,}114 area-stratified proofs (Table~\ref{tab:three-ratios}).
   \item For claims about order between steps, label each step from its own input alone, compare adjacent and far switch rates, and treat runs in labels
   made from the whole sequence as a property of the labeller until shown otherwise.
   \item Measure noise with two calls or two judges on the same steps, and carry the measured error rates into a

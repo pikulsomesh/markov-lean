@@ -15,6 +15,7 @@ gives the main comparisons under both cell definitions. Every ratio moves by at 
 direction: the whole-proof reading keeps its lower ratio, and labelling one step per request still sits between the
 whole-proof and the goal-only readings.
 
+% DRAFT v26 (Dec 20): row names use the reading-context macros (whole -> whole proof, goal only -> goal only).
 \begin{table}[h]
   \caption{Within-proof matched ratio with cells from TF-IDF vectors (as in the main text) or from all-MiniLM-L6-v2
   vectors, paired on the steps both labellings label; 95\% bootstrap intervals over proofs.}
@@ -25,13 +26,13 @@ whole-proof and the goal-only readings.
     \toprule
     Labelling a against b (proofs) & Cells & $\rho_{\mathrm{wp}}$ a & $\rho_{\mathrm{wp}}$ b & a over b \\
     \midrule
-    Haiku whole vs goal only (8{,}423) & TF-IDF & 0.845 [0.831, 0.859] & 0.986 [0.966, 1.004] & 0.857 [0.837, 0.879] \\
+    Haiku \cWhole{} vs \cGoal{} (8{,}423) & TF-IDF & 0.845 [0.831, 0.859] & 0.986 [0.966, 1.004] & 0.857 [0.837, 0.879] \\
      & encoder & 0.842 [0.828, 0.858] & 0.996 [0.977, 1.014] & 0.846 [0.826, 0.865] \\
-    Consensus whole vs Haiku goal only (7{,}781) & TF-IDF & 0.892 [0.869, 0.915] & 0.989 [0.963, 1.016] & 0.902 [0.871, 0.936] \\
+    Consensus \cWhole{} vs Haiku \cGoal{} (7{,}781) & TF-IDF & 0.892 [0.869, 0.915] & 0.989 [0.963, 1.016] & 0.902 [0.871, 0.936] \\
      & encoder & 0.871 [0.847, 0.894] & 1.009 [0.983, 1.038] & 0.863 [0.832, 0.892] \\
-    One step per request vs whole (2{,}000) & TF-IDF & 0.915 [0.884, 0.951] & 0.828 [0.800, 0.857] & 1.104 [1.057, 1.159] \\
+    One step per request vs \cWhole{} (2{,}000) & TF-IDF & 0.915 [0.884, 0.951] & 0.828 [0.800, 0.857] & 1.104 [1.057, 1.159] \\
      & encoder & 0.927 [0.895, 0.964] & 0.847 [0.820, 0.877] & 1.094 [1.044, 1.150] \\
-    One step per request vs goal only (2{,}000) & TF-IDF & 0.915 [0.884, 0.951] & 0.960 [0.926, 0.998] & 0.952 [0.905, 1.007] \\
+    One step per request vs \cGoal{} (2{,}000) & TF-IDF & 0.915 [0.884, 0.951] & 0.960 [0.926, 0.998] & 0.952 [0.905, 1.007] \\
      & encoder & 0.927 [0.895, 0.964] & 0.997 [0.963, 1.033] & 0.929 [0.884, 0.974] \\
     \bottomrule
   \end{tabular}

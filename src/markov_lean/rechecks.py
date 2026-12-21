@@ -66,7 +66,7 @@ DEFAULT_OUT = "results/robustness/rechecks"
 DEFAULT_FIGURES = "paper/figures"
 LABELLINGS = ("consensus", "batched", "one_goal_bare")
 NAMES = {"consensus": "Claude consensus", "batched": "StepFun, whole proof",
-         "one_goal_bare": "StepFun, one goal, names hidden"}
+         "one_goal_bare": "StepFun, goal only"}
 RELATIONS = ("moves", "moves_edge", "moves_not_edge", "moves_same", "moves_focus", "tree_edges", "siblings")
 REL_NAMES = {"moves": "trace moves (all)", "moves_edge": "trace moves that are tree edges",
              "moves_not_edge": "trace moves that are not tree edges", "moves_same": "same-goal moves",

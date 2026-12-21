@@ -667,6 +667,8 @@ def draw(tab: pd.DataFrame, out: Path, name: str = "projects", band: tuple[float
     from . import style
 
     t = tab[tab["view"] == "8+ tactics"].reset_index(drop=True)
+    # v26: row labels use the en dash of the paper's text (Navier–Stokes); the CSV keeps its ASCII name
+    t = t.assign(name=t["name"].str.replace("Navier-Stokes", "Navier–Stokes", regex=False))
     colour = {"human (library)": style.ROLE["control"], "human": style.ROLE["baseline"],
               "AI": style.ROLE["result"], "mixed": style.ROLE["context"]}
     key = {"human (library)": "Library", "human": "Human-written",

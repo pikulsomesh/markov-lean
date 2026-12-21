@@ -473,7 +473,7 @@ def draw(N: dict, R: pd.DataFrame, out: Path, figures) -> None:
     sty = {"sampled": (style.COLORS["red"], "o"), "argmax": (style.COLORS["blue"], "s"),
            "target": (style.COLORS["gray_dark"], "^")}
     obs = {g: N["envelope"][g] for g in OBS_NAME}
-    short = {"claude": "Claude consensus", "step_whole": "Step, whole proofs", "step_one_goal": "Step, one goal"}
+    short = {"claude": "Claude consensus", "step_whole": "StepFun, whole proofs", "step_one_goal": "StepFun, one goal"}
     with style.context():
         fig, axes = plt.subplots(1, 3, figsize=(style.TEXT_WIDTH, 2.45), layout="constrained",
                                  gridspec_kw={"width_ratios": [1.0, 1.0, 0.7]})

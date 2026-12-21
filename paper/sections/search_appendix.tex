@@ -6,14 +6,15 @@
 \paragraph{Search.}
 % DRAFT v23 (Dec 20): HTPS spelled out at first use.
 % DRAFT v24 (Dec 20): best-first search and top-p glossed at first use in the appendix.
+% DRAFT v26 (Dec 20): candidate tactic written t (a(s) is the area distribution below); GGUF defined at first use.
 We use best-first search over goal states (it always expands the highest-scoring state found so far) in the style of GPT-f and HyperTree Proof Search (HTPS)
 \citep{polu2020generative,lample2022hypertree}. Expanding a node asks the
 prover, DeepSeek-Prover-V1.5-RL \citep{xin2025deepseekproverv15}, for 8
 tactic samples (temperature 1.0, nucleus sampling with top-$p$ 0.95), runs each in Lean, and pushes
-every new goal state with score $\log \pi(a \mid s)$ added to its parent's,
-where $\pi$ is a prior over the candidates that produced a new state. With
+every new goal state with score $\log \pi(t \mid s)$ added to its parent's,
+where $\pi$ is a prior over the candidate tactics $t$ that produced a new state. With
 the baseline prior, $\pi$ is the softmax of the language model's
-log-probabilities. The prover is a 4-bit quantization (GGUF, Q4\_K\_M) run by
+log-probabilities. The prover is a 4-bit quantization (Q4\_K\_M, stored as GGUF, a file format for quantized local models) run by
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result.
 llama.cpp on an Apple M2 chip with 16 GB of memory (its integrated GPU, through Metal), so absolute solve rates are
 below published ones and not comparable with them. Each theorem gets at most
@@ -64,8 +65,10 @@ it shares with the language model, a change of
 against random scores. The language model and the three reweighted
 conditions disagree on at most 2 of the 244 problems: the MSM prior solves 2
 problems the language model misses and loses none, the classifier prior and
-random scores 1 each. Neither prior
-changes search by more than random reweighting does at this budget.
+random scores 1 each.
+% DRAFT v26 (Dec 20): 'no more than random reweighting' -> at most one problem more (MSM +2 problems, random +1).
+Neither prior changes search by more than one problem beyond what random
+reweighting does at this budget.
 % DRAFT r17: bootstrap intervals over 1 or 2 discordant problems are rough, so an exact bound is added: Clopper-Pearson
 % 95% upper bounds on the share of discordant problems, from the counts above (2 and 1 of 244; scipy.stats.beta).
 These paired bootstrap intervals rest on 2 and 1 discordant problems, too few for a bootstrap to be reliable. An
@@ -128,29 +131,37 @@ only with Haiku's ranking and none only with the prior.
 % (Clopper-Pearson upper bound for 1 of 1,032; scipy.stats.beta).
 % DRAFT r21: the exact bound moved to the sentence on the 402 lemmas where the prior can act, below
 % (results/robustness/prover_bounds/summary.json).
+% DRAFT v26 (Dec 20): counts reconciled (564 and 66 are under Haiku's ranking; the 404 are lemmas where at least
+% one of the four rankings did neither, haiku_search.py order_matters, so 2 more than 1,032 - 564 - 66 = 402).
+% Also: last sentence 'does not change which lemmas search proves' -> 'changes at most one lemma' (one discordant
+% lemma above; miniF2F: the MSM prior solves 2 problems the language model misses). Round 6: 'at this budget' ->
+% 'at $\lambda = 0.3$' (at full weight the classifier prior changes 4 lemmas, below).
 That interval rests on one discordant lemma. Much of this agreement is forced. A prior only changes which
 state is expanded next, so it cannot change a search that expands every state
-it reaches (\resHSExhausted{} lemmas) or one that closes the goal at the first
+it reaches (\resHSExhausted{} lemmas under Haiku's ranking) or one that closes the goal at the first
 expansion (\resHSFirstExpansion{}). On the \resHSRoomGoals{} lemmas where the
-order could matter, the two conditions solve \resHSRoomLm{} and
+order could matter under at least one of the four rankings we ran (Haiku's ranking, this prior and the two full-weight priors below; two more than under Haiku's ranking alone), the two conditions solve \resHSRoomLm{} and
 % DRAFT r21: exact bound moved here and taken over these lemmas.
 \resHSRoomCls{}, and the upper end of the Clopper--Pearson 95\% interval on the share of these lemmas on which the
 two rankings disagree, and so on the size of the change, is 1.4\% (1 of \resHSRoomGoals; 0.5\% over all
-\resHSGoals{} lemmas). As on miniF2F, knowing a goal's area as the judges see it
-does not change which lemmas search proves at this budget.
+\resHSGoals{} lemmas). As on miniF2F (at most 2 of 212 problems), knowing a goal's area as the judges see it
+changes at most one lemma at $\lambda = 0.3$.
 % DRAFT v15 (Dec 19): full-weight priors (results/ingest/haiku-search/reports/pooled/report.json, arms area_l1.0 and
 % classifier_l1.0, run 49685030371, approved by the author).
+% DRAFT v26 (Dec 20): interval upper end -0.0 printed as -0.01 (report.json ci95 [-0.0077, -0.0001]).
 A stronger prior does not help either. With the prior at full weight ($\lambda = 1$, so the area scores alone rank
 % DRAFT v23 (Dec 20): the second full-weight arm is the MSM prior (arm area_l1.0, built from results/pilot3/msm in
 % src/markov_lean/search/haiku_search.py ARMS), not a judges' prior.
 the candidates), the classifier prior and the MSM prior each solve 152 of the \resHSGoals{} lemmas
-(14.7\%), 4 fewer than Haiku's ranking (paired change $-0.4$ points [$-0.8$, $-0.0$]); no lemma is solved only
-with a prior. The runs cost
-\$\resHSUsd{} in API fees.
+(14.7\%), 4 fewer than Haiku's ranking (paired change $-0.4$ points [$-0.8$, $-0.01$]); no lemma is solved only
+with a prior.
+% DRAFT v27 (Dec 21): trim 8c: the API cost (resHSUsd) moved to Table compute-cost (Appendix repro).
+The API cost of these runs is in Table~\ref{tab:compute-cost}.
 
 \subsection{Search details}
 \label{app:search}
 
+% DRAFT v26 (Dec 20): first table row 'LM only' -> 'Language model only' (LM was undefined; paper.py and snapshot).
 \begin{table}[t]
   \caption{Problems solved (\%) on the miniF2F test set under the same budget,
   \resSearchSeeds{} seed. Area priors mix their scores with the language
@@ -191,14 +202,15 @@ further factors for the target, a count of visits to each area and a term
 that pushes the search out of an area where it has stalled; both are off in
 every run reported here, so $g(s)$ is the first factor alone.
 
+% DRAFT v26 (Dec 20): queue written $\mathcal{Q}$, not $Q$ (Q is the switch matrix in Section 5 and a stay chain in App. Y).
 \begin{algorithm}[t]
   \caption{Best-first search with an area prior.}
   \label{alg:search}
   \begin{algorithmic}[1]
     \REQUIRE theorem $s_0$, prover $p_{\mathrm{LM}}$, coarse matrix $\T_{\mathrm{c}}$, mix $\lambda$
-    \STATE $Q \gets \{(s_0, 0)\}$
-    \WHILE{$Q \neq \emptyset$ and budget remains}
-      \STATE pop the highest-scoring $(s, c)$ from $Q$
+    \STATE $\mathcal{Q} \gets \{(s_0, 0)\}$
+    \WHILE{$\mathcal{Q} \neq \emptyset$ and budget remains}
+      \STATE pop the highest-scoring $(s, c)$ from $\mathcal{Q}$
       \STATE $g \gets a(s)\,\T_{\mathrm{c}}$, normalized
       \FORALL{tactic $t$ among 8 samples from $p_{\mathrm{LM}}(\cdot \mid s)$}
         \STATE run $t$ in Lean; skip it on error or a repeated state
@@ -206,7 +218,7 @@ every run reported here, so $g(s)$ is the first factor alone.
           \STATE \textbf{return} the proof
         \ENDIF
         \STATE $\pi(t) \gets (1-\lambda)\,p_{\mathrm{LM}}(t \mid s) + \lambda\,p_{\mathrm{area}}(t)$, with $p_{\mathrm{area}} \propto a(s')^{\top} g$
-        \STATE push $(s', c + \log \pi(t))$ onto $Q$
+        \STATE push $(s', c + \log \pi(t))$ onto $\mathcal{Q}$
       \ENDFOR
     \ENDWHILE
     \STATE \textbf{return} failure
