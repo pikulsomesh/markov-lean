@@ -90,21 +90,23 @@ and the printed states, but no position; LeanDojo Benchmark~4 stores start and e
 per-tactic positions exist only in a traced copy of Mathlib, which is not part of the released data. We therefore
 do not report a source-order value; it needs a new extraction.
 
+% DRAFT v26 (Dec 20): round 6: StepFun one-goal run named as the statement-shown (goal + statement) run
 \paragraph{Accuracy at switches and stays.} On the expert's sure steps (Appendix~\ref{app:expert}), the consensus
 is right on 173 of 193 steps of stays, 0.896 (exact [0.844, 0.936]), and on 34 of 61 switch endpoints, 0.557
 (exact [0.424, 0.685]); the difference is 0.339 [0.219, 0.450] with a bootstrap over the 137 proofs, since the two
-steps of a sampled pair share a proof. StepFun labelling one goal shows no such drop: 0.870 (exact [0.815, 0.914])
+steps of a sampled pair share a proof. StepFun labelling one goal with the theorem statement shown
+(\cStmt, Appendix~\ref{app:one-goal}) shows no such drop: 0.870 (exact [0.815, 0.914])
 and 0.869 (exact [0.758, 0.942]), difference 0.002 [$-0.102$, 0.112] (Figure~\ref{fig:rechecks}C).
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_rechecks.pdf}
-  % DRAFT v26 (Dec 20): round 5: legend's stale "names hidden" glossed as goal only (figure generator not in this applier's files)
+  % DRAFT v26 (Dec 20): round 5: legend's stale "names hidden" glossed as goal only (figure generator not in this applier's files); round 6: gloss now explains panel C's "StepFun one goal" (the goal + statement run)
   \caption{(A) Within-proof matched ratio $\rho_{\mathrm{wp}}$ (the matched ratio), 1 meaning no order, of trace moves that are or are not goal-tree edges, and of same-goal moves and
   focus changes, on the 11{,}701 steps that the Claude consensus (the area both Claude judges give a step) and both StepFun runs label; dashed line at 1.
   (B) Share of proofs with a switch that the labeller without a language model confirms (dots with 95\% bootstrap
   intervals) and the same share for 1{,}000 random placements of its switches within each proof (grey). (C)
-  Accuracy against the expert on sure steps of stays and at switch endpoints, with exact 95\% intervals. In the legend,
-  ``one goal, names hidden'' is the \cGoal{} context.}
+  Accuracy against the expert on sure steps of stays and at switch endpoints, with exact 95\% intervals. In panel C,
+  ``StepFun one goal'' is that judge's \cStmt{} run (Appendix~\ref{app:one-goal}).}
   \label{fig:rechecks}
 \end{figure*}

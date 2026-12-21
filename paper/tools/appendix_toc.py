@@ -57,7 +57,8 @@ SUPPORTS = {
     # main-text claim (review-checks, error_persistence, names-hidden-vs-batched, one-goal, claude-one-goal, judge-free-agree); subject-notation has no
     # main-text claim (Sec. 7 cites only Appendix B for MSC classes).
     "app:review-checks": r"coherence checks, Sec.~\ref{sec:switches}",
-    "app:spec-resampling": r"resampling units; shuffled order by judge, Sec.~\ref{sec:switches}",
+    # DRAFT v26 (Dec 20): round 6: D.2 is cited only in Sec. reliability (disagreements at switches), not Sec. switches.
+    "app:spec-resampling": r"disagreements at switches, Sec.~\ref{sec:reliability}; resampling units",
     # DRAFT r24: the relabelling sentence left Section switches; pointer now names the use that still holds.
     "app:order_trims": r"per-area error profiles, App.~\ref{app:error_persistence}",
     # DRAFT v26 (Dec 20): round 3: support lines checked against where the main text cites each appendix (C.5 for
