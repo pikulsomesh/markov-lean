@@ -41,10 +41,11 @@ order, these areas form an \emph{area sequence} (Figure~\ref{fig:overview}), and
 % problem (0.71 raw against 0.90 matched, Section 4), the central finding, four contributions; the machine-learning
 % lesson moved to the end of the introduction. Numbers as Sections 3 to 6.
 % DRAFT
+% DRAFT v26 (Dec 20): round 3: "two choices" to "choices such as" (answer format is a third)
 No Lean source records the area of a goal, so large language model (LLM) judges label the goals of
-\resNumProofs{} proofs from Mathlib, Lean's community library \citep{mathlib2020}. Their labels are not ground truth, and depend on two choices: the
-\emph{labelling rule} that resolves disagreement between judges, and the \emph{reading context}, what a judge sees in
-one request.
+\resNumProofs{} proofs from Mathlib, Lean's community library \citep{mathlib2020}. Their labels are not ground truth, and depend on choices such as the
+\emph{labelling rule} that resolves disagreement between judges, and the \emph{reading context}, what a judge sees per
+request.
 
 % DRAFT
 Measuring whether switches are ordered within a proof is the harder problem. Consecutive goals are near copies, so
@@ -55,35 +56,37 @@ equally similar; the ratio of their switch rates, $\rho_{\mathrm{wp}}$, is 1 whe
 consensus labels.
 
 % DRAFT
-% DRAFT v26 (Dec 20): "every proof" scoped to Haiku; Sonnet and the StepFun judge on subsets (445 and 982 proofs); "central" to "main" to keep length; round 2: Sonnet dropped from the subset clause (Section 4 shows only the StepFun judge's contrast, 982 proofs)
-This comparison exposes the main finding: the same Lean goals show order or little depending on what the judge
+% DRAFT v26 (Dec 20): "every proof" scoped to Haiku; Sonnet and the StepFun judge on subsets (445 and 982 proofs); "central" to "main" to keep length; round 2: Sonnet dropped from the subset clause (Section 4 shows only the StepFun judge's contrast, 982 proofs); round 3: "order or little" to "order or almost none"; 31% to 65% of each sample's own gap; contribution 3 points to Sections 4 and 5; item 4 "as ordered as Mathlib's"; two phrases shortened
+This comparison shows the main finding: the same Lean goals show order or almost none depending on what the judge
 reads. On all proofs, Claude Haiku's labels have $\rho_{\mathrm{wp}} = 0.845$ when it reads the whole proof
 and 0.986 when it reads one goal, and on a subset a judge of another family moves the same way; asked for one
-step at a time with the whole proof in view, Haiku closes 31\% to 65\% of that gap on two samples. We contribute:
+step at a time with the whole proof in view, Haiku closes 31\% to 65\% of two samples' own gaps. We contribute:
 \begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=2pt]
   \item a characterization of area switches in Mathlib proofs under stated labelling rules and readings: how often,
   where to and, under whole-proof labels, in which direction (Sections~\ref{sec:reliability} and~\ref{sec:transitions});
-  \item a within-proof matched comparison that separates order from the similarity of neighbouring goals
+  \item a within-proof matched comparison that separates order from neighbouring goals' similarity
   (Section~\ref{sec:method});
-  \item evidence that labelling every step in one answer accounts for 31\% to 65\% of the gap between whole-proof and goal-only labels, while where switches
-  arrive holds across judges and contexts (Section~\ref{sec:switches}, Table~\ref{tab:depends});
-  \item a comparison with research repositories, where more proofs switch with Mathlib's order within proofs
+  \item evidence that labelling every step in one answer accounts for 31\% to 65\% of the whole-proof to goal-only gap, while where switches
+  arrive holds across judges and contexts (Sections~\ref{sec:switches} and~\ref{sec:transitions}, Table~\ref{tab:depends});
+  \item a comparison with research repositories, where more proofs switch, as ordered within proofs as Mathlib's
   (Section~\ref{sec:projects}).
 \end{enumerate}
 
 % DRAFT v21 (Dec 20): fills the column gap the author saw on page 2; no new claim beyond the paper's results.
 % DRAFT
+% DRAFT v26 (Dec 20): answer format defined at first use; two phrases shortened to keep length
 \paragraph{Why the reader matters.} LLM judges now sort formal mathematics by subject and by step. When a property of
-a labelled sequence changes with the labelling rule or with whether the labels share one answer, conclusions drawn
-from those labels inherit that choice. Two precautions help wherever an LLM labels the steps of a sequence: compare
+a labelled sequence changes with the labelling rule or the answer format (whether labels share one answer), conclusions
+from those labels inherit that choice. Two precautions help wherever an LLM labels a sequence's steps: compare
 neighbours with equally similar distant items, not a shuffle, and report the reading context and the answer format.
 
 % DRAFT
 \paragraph{Related work.}
 \label{sec:related}
 % DRAFT rebuild v2: shortened for the page limit; each strand is in Appendix related.
-Lean provers and premise retrievers (which pick the library lemmas a step should cite) read goals as text without areas
-\citep{yang2023leandojo,mikula2024magnushammer}; MSC classes have been assigned to papers
+% DRAFT v26 (Dec 20): Lean premise selection cited (Piotrowski et al. 2023) in place of Magnushammer, an Isabelle tool; "library" cut
+Lean provers and premise retrievers (which pick the lemmas a step should cite) read goals as text without areas
+\citep{yang2023leandojo,piotrowski2023premise}; MSC classes have been assigned to papers
 \citep{schubotz2020automsc}, problems \citep{li2025msc180} and libraries \citep{asher2026census}, not to proof
 steps. LLMs annotate text at scale \citep{gilardi2023chatgpt,ziems2024can} with known biases as judges
 \citep{zheng2023judging,panickssery2024llm}, answers given together in one call depend on each other

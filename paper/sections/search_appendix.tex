@@ -132,6 +132,8 @@ only with Haiku's ranking and none only with the prior.
 % (results/robustness/prover_bounds/summary.json).
 % DRAFT v26 (Dec 20): counts reconciled (564 and 66 are under Haiku's ranking; the 404 are lemmas where at least
 % one of the four rankings did neither, haiku_search.py order_matters, so 2 more than 1,032 - 564 - 66 = 402).
+% Also: last sentence 'does not change which lemmas search proves' -> 'changes at most one lemma' (one discordant
+% lemma above; miniF2F: the MSM prior solves 2 problems the language model misses).
 That interval rests on one discordant lemma. Much of this agreement is forced. A prior only changes which
 state is expanded next, so it cannot change a search that expands every state
 it reaches (\resHSExhausted{} lemmas under Haiku's ranking) or one that closes the goal at the first
@@ -140,8 +142,8 @@ order could matter under at least one of the four rankings we ran (Haiku's ranki
 % DRAFT r21: exact bound moved here and taken over these lemmas.
 \resHSRoomCls{}, and the upper end of the Clopper--Pearson 95\% interval on the share of these lemmas on which the
 two rankings disagree, and so on the size of the change, is 1.4\% (1 of \resHSRoomGoals; 0.5\% over all
-\resHSGoals{} lemmas). As on miniF2F, knowing a goal's area as the judges see it
-does not change which lemmas search proves at this budget.
+\resHSGoals{} lemmas). As on miniF2F (at most 2 of 212 problems), knowing a goal's area as the judges see it
+changes at most one lemma at this budget.
 % DRAFT v15 (Dec 19): full-weight priors (results/ingest/haiku-search/reports/pooled/report.json, arms area_l1.0 and
 % classifier_l1.0, run 49685030371, approved by the author).
 % DRAFT v26 (Dec 20): interval upper end -0.0 printed as -0.01 (report.json ci95 [-0.0077, -0.0001]).
@@ -197,14 +199,15 @@ further factors for the target, a count of visits to each area and a term
 that pushes the search out of an area where it has stalled; both are off in
 every run reported here, so $g(s)$ is the first factor alone.
 
+% DRAFT v26 (Dec 20): queue written $\mathcal{Q}$, not $Q$ (Q is the switch matrix in Section 5 and a stay chain in App. Y).
 \begin{algorithm}[t]
   \caption{Best-first search with an area prior.}
   \label{alg:search}
   \begin{algorithmic}[1]
     \REQUIRE theorem $s_0$, prover $p_{\mathrm{LM}}$, coarse matrix $\T_{\mathrm{c}}$, mix $\lambda$
-    \STATE $Q \gets \{(s_0, 0)\}$
-    \WHILE{$Q \neq \emptyset$ and budget remains}
-      \STATE pop the highest-scoring $(s, c)$ from $Q$
+    \STATE $\mathcal{Q} \gets \{(s_0, 0)\}$
+    \WHILE{$\mathcal{Q} \neq \emptyset$ and budget remains}
+      \STATE pop the highest-scoring $(s, c)$ from $\mathcal{Q}$
       \STATE $g \gets a(s)\,\T_{\mathrm{c}}$, normalized
       \FORALL{tactic $t$ among 8 samples from $p_{\mathrm{LM}}(\cdot \mid s)$}
         \STATE run $t$ in Lean; skip it on error or a repeated state
@@ -212,7 +215,7 @@ every run reported here, so $g(s)$ is the first factor alone.
           \STATE \textbf{return} the proof
         \ENDIF
         \STATE $\pi(t) \gets (1-\lambda)\,p_{\mathrm{LM}}(t \mid s) + \lambda\,p_{\mathrm{area}}(t)$, with $p_{\mathrm{area}} \propto a(s')^{\top} g$
-        \STATE push $(s', c + \log \pi(t))$ onto $Q$
+        \STATE push $(s', c + \log \pi(t))$ onto $\mathcal{Q}$
       \ENDFOR
     \ENDWHILE
     \STATE \textbf{return} failure

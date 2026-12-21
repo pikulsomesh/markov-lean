@@ -15,7 +15,7 @@
 % (results/rebuild/one_goal_wide/REPORT.md, 8,184 proofs: arrival rank 0.88, potentials 0.51 vs Sonnet 0.69,
 % effective destinations 10.91 -> 8.19, asymmetry explained 0.51 -> 0.30, lag-1 excess 0.083 -> 0.019); relaxation
 % time, betweenness values and the MSC-section comparison left to Appendix ts-*. Other numbers as v14.
-% DRAFT v26 (Dec 20): caption: "first-order chain" defined where the caption first uses it; repeated "Mathlib, consensus labels" and "and then by" cut to keep length
+% DRAFT v26 (Dec 20): caption: "first-order chain" defined where the caption first uses it; repeated "Mathlib, consensus labels" and "and then by" cut to keep length; round 3: bold areas are those named for direction; panel A parenthesis shortened
 \begin{figure*}[!t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_transitions.pdf}
@@ -26,12 +26,12 @@
   order, and a few analysis areas at their centre; of these, where switches arrive holds best when the judge answers
   one step per request or reads one goal (Table~\ref{tab:depends}; Appendix~\ref{app:context-structure}). 7{,}779 proofs, 22 core
   areas (each at least 0.5\% of labelled steps). (A) Where switches go: each row gives the share of that area's
-  switches that go to each column (log scale, cells of 30\% or more printed; grey: none observed; staying in the area
-  is left out), and the column on the right counts them. Rows and columns are ordered by group, then
+  switches that go to each column (log scale; cells of 30\% or more printed; grey: none; stays
+  left out), and the column on the right counts them. Rows and columns are ordered by group, then
   potential; the lines separate the two groups that spectral clustering \citep{vonluxburg2007tutorial} finds under
   the Claude labels, a grouping that judges of other families do not reproduce (Section~\ref{sec:groups}). (B)
   Potential of each area with its 95\% interval, in natural-log odds with the switch-weighted mean of the areas at 0:
-  proofs switch from lower to higher potential more often than back; bold, the areas Section~\ref{sec:transitions}
+  proofs switch from lower to higher potential more often than back; bold, areas whose direction Section~\ref{sec:transitions}
   names. (C) Total-variation distance between the area $k$ labelled steps ahead and the overall mix of areas,
   averaged over steps (0: the current area says nothing about step $k$ ahead): observed with 95\% band, predicted by
   a first-order chain (next area set by the current one) fitted to the same moves, and with each proof's steps shuffled. (D) Share of switch endpoints
@@ -48,40 +48,40 @@
 \label{sec:transitions}
 
 % DRAFT
-% DRAFT v26 (Dec 20): proof counts tied to nested blocks counted once (why 7,578 and 7,779, not Section 3's 7,781); "mixing curve" named as the distance curve of Figure 3C; opening clause shortened to keep length
-We now describe how the consensus whole-proof labels move between areas in
-Mathlib, nested tactic blocks counted once: 7{,}578 proofs of 8 or more tactics with two or more consensus-labelled steps, 80{,}708
-moves, 11.1\% of them switches; potentials, endpoint shares, the distance curve and the groups use all 7{,}779
-consensus proofs. A \emph{core area} holds at least 0.5\% of labelled steps (22 areas). $N(a\to
-b)$ counts moves from area $a$ to area $b$; the \emph{transition matrix} has rows $P_{ab} = N(a\to b)/\sum_c N(a\to
-c)$, and the \emph{switch matrix} $Q$ is the same with the stays left out (Figure~\ref{fig:transitions}A). Every quantity below belongs to these labels and this reading;
-Table~\ref{tab:depends} gives how each moves with the reading context and the judge.
+% DRAFT v26 (Dec 20): proof counts tied to nested blocks counted once (why 7,578 and 7,779, not Section 3's 7,781); "mixing curve" named as the distance curve of Figure 3C; opening clause shortened to keep length; round 3: the 7,779 described (8+ tactics before nesting counted once, Table 3), not "all consensus proofs"; sum index b' (c is a similarity cell); Table 1 pointer says it uses Haiku's labels
+We describe how the consensus whole-proof labels move between areas in
+Mathlib, nested blocks counted once: 7{,}578 proofs of 8 or more tactics with two or more consensus labels, 80{,}708
+moves, 11.1\% of them switches; potentials, endpoint shares, the distance curve and the groups use the 7{,}779
+with 8+ tactics before nesting is counted once. A \emph{core area} holds at least 0.5\% of labelled steps (22 areas). $N(a\to
+b)$ counts moves from area $a$ to area $b$; the \emph{transition matrix} has rows $P_{ab} = N(a\to b)/\sum_{b'} N(a\to
+b')$, and the \emph{switch matrix} $Q$ is the same with the stays left out (Figure~\ref{fig:transitions}A). Each quantity below belongs to these labels;
+Table~\ref{tab:depends} shows, on Haiku's labels, how it moves with context and judge.
 
 % DRAFT
-% DRAFT v26 (Dec 20): merged-code value set beside its own unmerged 0.87 (another run than the 0.88 above); two phrases shortened to keep length; round 2: 0.87 said to be over the 22 core areas (K.9; the 0.88 of K.12 uses the areas both labellings share), pointers to K.5 (endpoint shares) and K.12 (0.88) added, three phrases shortened
+% DRAFT v26 (Dec 20): merged-code value set beside its own unmerged 0.87 (another run than the 0.88 above); two phrases shortened to keep length; round 2: 0.87 said to be over the 22 core areas (K.9; the 0.88 of K.12 uses the areas both labellings share), pointers to K.5 (endpoint shares) and K.12 (0.88) added, three phrases shortened; round 3: 0.88 is on shared areas (21; one_goal_wide REPORT), 0.87 on all 22 core areas (arrival_baseline REPORT); two phrases shortened
 \paragraph{Where switches arrive.} Counting each switch at both ends, three analysis areas account for 43\% of
 switch endpoints: real functions (26, 16.6\%), measure and integration (28, 13.9\%) and general topology (54, 12.4\%; Figure~\ref{fig:transitions}D).
-The ranking of areas by their share of switch arrivals is our most stable result: its rank correlation has
+The ranking of areas by their share of switch arrivals is our steadiest result: its rank correlation has
 an interval above 0 for all 35 pairs of label sets compared on shared steps
-(0.30 [0.01, 0.60] to 0.97), and is 0.88 [0.85, 0.92] between Haiku's whole-proof and goal-only labels on all proofs. Part of this is how common
+(0.30 [0.01, 0.60] to 0.97), and is 0.88 [0.85, 0.92] between Haiku's whole-proof and goal-only labels on shared areas. Part of this is how common
 each area is: under Haiku's whole-proof labels, arrival shares rank the areas like their shares of labelled steps
-(0.84 [0.82, 0.88]). An area's \emph{lift}, its arrival share over its step share, removes that base rate, and lifts
+(0.84 [0.82, 0.88]). An area's \emph{lift}, its arrival share over its step share, removes that base rate; lifts
 still rank alike, at 0.63 [0.53, 0.68] against Haiku's goal-only labels and 0.91 [0.85, 0.93] against Sonnet's;
 merging the codes that Mathlib's conventions split, \{26, 28, 54\} and \{12, 13, 16\}, leaves the arrival ranking
-against the goal-only labels at 0.86 [0.82, 0.88] (0.87 unmerged, 22 core areas; Appendices~\ref{app:ts-hubs}, \ref{app:judge-stability}, \ref{app:arrival-baseline} and~\ref{app:one-goal-wide}).
+against the goal-only labels at 0.86 [0.82, 0.88] (0.87 unmerged on all 22 core areas; Appendices~\ref{app:ts-hubs}, \ref{app:judge-stability}, \ref{app:arrival-baseline} and~\ref{app:one-goal-wide}).
 
 % DRAFT
-% DRAFT v26 (Dec 20): round 2: the 51\% named as Haiku's whole-proof value, "the areas" and "two" shortened to keep length; "alike" softened to "partly alike" (0.51 [0.20, 0.74]; Table 1 says moved by context and judge); verb agreement fixed; "by area" and "labels written" shortened to keep length
+% DRAFT v26 (Dec 20): round 2: the 51\% named as Haiku's whole-proof value, "the areas" and "two" shortened to keep length; "alike" softened to "partly alike" (0.51 [0.20, 0.74]; Table 1 says moved by context and judge); verb agreement fixed; "by area" and "labels written" shortened to keep length; round 3: whole proof via macro; "unrelated" to "with no clear relation" (interval to 0.49); two phrases shortened
 \paragraph{Concentration and direction.} A switch out of an area has an \emph{effective number of destinations}, 2
 to the power of the entropy of where it goes, of 8.3 [8.0, 8.5]. The \emph{irreversibility}, the net flow $\sum_{a<b}|N(a\to b)-N(b\to a)|$ as a share
-of all switches, exceeds its shuffle value by 0.094 [0.083, 0.104]. To summarise direction we give each area a \emph{potential} $\phi_a$, a score such that switches go
+of all switches, exceeds its shuffle value by 0.094 [0.083, 0.104]. For direction we give each area a \emph{potential} $\phi_a$, a score such that switches go
 more often from lower to higher scores than back: $\phi_b-\phi_a$ approximates $\log N(a\to b)/N(b\to a)$ by weighted
 least squares over the 83 pairs of areas with at least 20 switches \citep{jiang2011statistical}. It explains 74\% [66, 82] of the pairwise asymmetry (Figure~\ref{fig:transitions}B):
-switches enter logic (03), order and lattices (06), real functions and number theory more often than they leave them,
+switches enter logic (03), order and lattices (06), real functions and number theory more often than they leave,
 and leave probability, commutative algebra (13), category theory (18), algebraic geometry (14) and measure and
 integration more often. Under Haiku's goal-only labels potentials explain 30\% of the asymmetry
-(whole proof: 51\%) and rank areas partly alike (0.51 [0.20, 0.74]; Sonnet 0.69 [0.55, 0.79]). On the stratified sample, one-step-per-request labels give potentials
-unrelated to the whole-proof ones (0.02 [$-0.48$, 0.49], 1{,}787 proofs), but so do goal-only labels there (0.22
+(\cWhole: 51\%) and rank areas partly alike (0.51 [0.20, 0.74]; Sonnet 0.69 [0.55, 0.79]). On the stratified sample, one-step-per-request labels give potentials
+with no clear relation to the whole-proof ones (0.02 [$-0.48$, 0.49], 1{,}787 proofs), but so do goal-only labels there (0.22
 [$-0.22$, 0.65]), so these samples cannot tell reading from answer format (Appendices~\ref{app:ts-order},
 \ref{app:ts-direction}, \ref{app:one-goal-wide} and~\ref{app:context-structure}).
 

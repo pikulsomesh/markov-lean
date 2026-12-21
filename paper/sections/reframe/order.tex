@@ -42,20 +42,20 @@ a one-goal run moves $\rho_{\mathrm{wp}}$ by up to 0.034 (Appendices~\ref{app:co
 \ref{app:error_persistence}, \ref{app:claude-one-goal} and~\ref{app:shift-joint}).
 
 % DRAFT
-% DRAFT v26 (Dec 20): Table 1 pointer moved to the values it prints; "close the gap" (used for the other direction below) replaced by "adds order"
+% DRAFT v26 (Dec 20): Table 1 pointer moved to the values it prints; "close the gap" (used for the other direction below) replaced by "adds order"; round 3: lemma names add "little" (1.000 against 1.019); the adjacent/far rates named as whole proof against goal only on the 2,114 proofs (adjacent_far REPORT); StepFun lowers "its own" rate; two phrases cut
 \paragraph{The reading context.} On all \resNumProofs{} Mathlib proofs, Haiku's whole-proof labels have
-$\rho_{\mathrm{wp}} = 0.845$ [0.831, 0.859] and its goal-only labels of the same steps 0.986 [0.966, 1.004] (Table~\ref{tab:depends}), a
-paired ratio of 0.857 [0.837, 0.879]. On the 2{,}114-proof sample, showing the statement
+$\rho_{\mathrm{wp}} = 0.845$ [0.831, 0.859] and its goal-only labels 0.986 [0.966, 1.004] (Table~\ref{tab:depends}), a
+paired ratio of 0.857 [0.837, 0.879]. On the 2{,}114-proof sample, the statement
 adds little order (\cStmt, 0.989); on 2{,}000 of these proofs, two neighbouring goals add about half (\cNbr, 0.941 [0.913, 0.972]) and
-cited lemma names none (\cLem, 1.000). Reading the whole proof raises
-Haiku's matched switch rate more at distant pairs (14.8\% to 26.1\%) than at adjacent ones (15.1\% to 22.3\%). The
-StepFun judge, of another family, lowers it more at adjacent pairs (16.4\% to 8.0\%, distant 16.2\% to 9.2\%), for a
+cited lemma names little (\cLem, 1.000). Reading the whole proof, not one goal, raises
+Haiku's matched switch rate on the 2{,}114 proofs more at distant pairs (14.8\% to 26.1\%) than at adjacent ones (15.1\% to 22.3\%). The
+StepFun judge lowers its own more at adjacent pairs (16.4\% to 8.0\%, distant 16.2\% to 9.2\%), for a
 paired ratio of \cWhole{} over \cGoal{} of 0.853 [0.792, 0.919] on 982 proofs
 (Appendices~\ref{app:one-goal-wide}, \ref{app:claude-one-goal} and~\ref{app:adjacent-far}).
 
 % DRAFT
-% DRAFT v26 (Dec 20): round 2: the proof-area ratio is now 0.988 (Appendix F.9, no label against no bookkeeping line; 0.997 drops both lines) and the request is said to be an extra one for a whole-proof area; "proof-level label" (undefined) replaced; bookkeeping ratio now the 1,826-proof value of the cited Appendix F.7 (0.992, as F.9's 0.997); "between whole-proof and goal-only labels" cut to keep length
-\paragraph{Two readings.} On one reading, the context tells the judge something true: a bookkeeping goal has no area
+% DRAFT v26 (Dec 20): round 2: the proof-area ratio is now 0.988 (Appendix F.9, no label against no bookkeeping line; 0.997 drops both lines) and the request is said to be an extra one for a whole-proof area; "proof-level label" (undefined) replaced; bookkeeping ratio now the 1,826-proof value of the cited Appendix F.7 (0.992, as F.9's 0.997); "between whole-proof and goal-only labels" cut to keep length; round 3: "readings" to "accounts" (reading means the reading context); "unchanged" to "within 5%" (intervals reach 0.957)
+\paragraph{Two accounts.} On one account, the context tells the judge something true: a bookkeeping goal has no area
 of its own, and its neighbours show which argument it serves. On the other, the labels depend on each other because
 the judge writes them in one answer. Asking for one step's label per request with the whole proof in view separates
 the two. On 2{,}000 Mathlib proofs drawn at random, Haiku's labels then give $\rho_{\mathrm{wp}} = 0.915$ [0.884,
@@ -64,7 +64,7 @@ the same proofs: answering one step at a time closes 65\% [37\%, 106\%] of the g
 remains against the goal-only labels is 0.952 [0.905, 1.007], or 0.929 [0.884, 0.974] with sentence-encoder cells. On
 the 1{,}826 stratified proofs labelled in full it closes 31\% [1\%, 61\%] (0.907, between 0.857 and 1.022). The dependence is not plain copying: shown 300 proofs' steps in a
 random order, no Claude judge carries an area along the order it reads (0.98 to 1.03). Dropping the prompt's bookkeeping
-instruction, or its extra request for a whole-proof area, leaves Haiku's whole-proof $\rho_{\mathrm{wp}}$ unchanged (ratios 0.992
+instruction, or its extra request for a whole-proof area, leaves Haiku's whole-proof $\rho_{\mathrm{wp}}$ within 5\% (ratios 0.992
 [0.957, 1.030] and 0.988 [0.958, 1.021]). Writing every step's label in one answer thus accounts for 31\% to 65\% of
 the gap (Appendices~\ref{app:proof-view-wide}, \ref{app:reading-order}, \ref{app:haiku-proof-view}
 and~\ref{app:haiku-no-proof-label}).
@@ -73,6 +73,7 @@ and~\ref{app:haiku-no-proof-label}).
 \label{sec:tree}
 % DRAFT v18: shortened for length; numbers unchanged.
 % DRAFT
-The consensus tree-edge ratio is 0.680 [0.652, 0.709] against pairs 3 to 10 tree edges apart, but 0.911 [0.893, 0.930]
-against labels permuted within tree depth and similarity bin, and Haiku's \cWhole{} tree-edge ratio, 0.694 [0.660, 0.729]
-(0.728 classifier-adjusted, Figure~\ref{fig:reliability}B), is 0.75 to 0.78 times its one-goal values after the same adjustment (Appendices~\ref{app:paired-stats}, \ref{app:tree-null-ratio} and~\ref{app:goal_tree}).
+% DRAFT v26 (Dec 20): round 3: Haiku's tree-edge ratio named on its 2,000 stratified proofs (tree_null_ratio REPORT); phrases shortened to keep length
+The consensus tree-edge ratio is 0.680 [0.652, 0.709] against pairs 3 to 10 edges apart, but 0.911 [0.893, 0.930]
+against labels permuted within depth and similarity bin, and Haiku's \cWhole{} tree-edge ratio on 2{,}000 stratified proofs, 0.694 [0.660, 0.729]
+(0.728 classifier-adjusted, Figure~\ref{fig:reliability}B), is 0.75 to 0.78 of its one-goal values so adjusted (Appendices~\ref{app:paired-stats}, \ref{app:tree-null-ratio} and~\ref{app:goal_tree}).

@@ -23,7 +23,9 @@ Eight models from other developers label the strict set itself (Appendix~\ref{ap
 and three more that, like MiniMax and Mistral, labelled no Mathlib proofs (Nemotron at 30B and 550B parameters, and
 Kimi; the Nemotron above is the 120B model).
 % DRAFT (Dec 14 r13): the StepFun judge named; figure panels made by code still say Step.
-The StepFun judge is Step 5 Preview (Table~\ref{tab:judge-models}); figure panels in these appendices label it ``Step''.
+% DRAFT v26 (Dec 20): "figure panels ... label it Step" -> "some figure panels" (figures being redrawn with StepFun).
+The StepFun judge is Step 5 Preview (Table~\ref{tab:judge-models}); some figure panels in these appendices label it
+``Step''.
 % DRAFT (Dec 13): values rerun after 5 of the 176 problems became ring-theory family labels
 % (appendix gold-by-source); results/gold_by_source/same_set.csv. Wording for the author.
 % DRAFT (Dec 14 r15): gold sets named once and used consistently (strict set 533, judge sample 171, shared sample 158).
@@ -83,13 +85,15 @@ AI-written and human-written projects under premise labels.
 % DRAFT: Math Inc's project scope stated.
 % DRAFT v23 (Dec 20): AI side described as the main text does (two AI-written parts of one repository, mostly
 % written by an AI system by its own description); the stale "two AI-written projects" replaced.
-% DRAFT v26 (Dec 20): FLT regular and LeanAPAP glossed at first use (configs/cases/apap.yaml: Kelley-Meka bounds).
+% DRAFT v26 (Dec 20): FLT regular and LeanAPAP glossed at first use (configs/cases/apap.yaml: Kelley-Meka bounds);
+% Math Inc's sphere packing named as the later completed repository (configs/cases/sphere_packing_gauss.yaml), separate
+% from the human-led revision of Section 6 (configs/cases/sphere_packing.yaml).
 On the AI side, Navier--Stokes
 and Euler are two parts of one repository in one field (partial differential
 equations) that, by its own description, an AI system mostly wrote; the main text's AI-written side is these two
-parts. Math Inc's completion of sphere packing, a separate repository
-from the human-written project of Section~\ref{sec:projects}, was written
-largely by its own system; it has no Claude labels, so it enters only this premise-label comparison and not the
+parts. Math Inc's completed sphere-packing repository, in which its own system finished the project and which
+that system largely wrote, is separate from the earlier, human-written revision of Section~\ref{sec:projects};
+it has no Claude labels, so it enters only this premise-label comparison and not the
 Claude-consensus comparison of Appendix~\ref{app:projects-like}. FLT regular (Fermat's Last Theorem for regular
 primes), sphere eversion and LeanAPAP (additive combinatorics) add human-written projects that have premise labels only; the Riemann
 hypothesis project mixes AI and human authorship and sits in neither group.
@@ -113,7 +117,8 @@ ordered than Mathlib's.
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 % DRAFT v23 (Dec 20): the proof-bootstrap interval given (results/robustness/case/REPORT.md, part 1: Step, RH,
 % 0.847 [0.818, 0.876]) and said to cover proof sampling only; the old text said no interval exists.
-The Riemann hypothesis project (RH) has a raw StepFun judge ratio of
+% DRAFT v26 (Dec 20): "raw StepFun judge ratio" -> "raw ratio under the StepFun judge".
+The Riemann hypothesis project (RH) has a raw ratio under the StepFun judge of
 \resPJStepRH{} [0.82, 0.88]; that interval resamples its proofs and, with one project, says nothing about other
 projects of mixed authorship. The StepFun judge labelled 1{,}658 of the
 % DRAFT (Dec 14 r14): RH coverage and the length difference stated (results/robustness/case/REPORT.md, part 3).
@@ -130,16 +135,18 @@ coherent than reported, not less.
   \includegraphics[width=\columnwidth]{figures/fig_project_gaps.pdf}
   % DRAFT v24 (Dec 20): the undefined 'margin' dropped; the clause now says which gap size cannot be ruled out
   % (upper ends +0.065, +0.064, +0.068; snapshot/results_macros.tex resPJ*AIHHi).
+  % DRAFT v26 (Dec 20): "switch ratio" -> "raw ratio" (the quantity defined in Section 2.3); the legend's ``Step''
+  % glossed. Not redrawn: the Claude row's source (ai_human/ai_human.json, judge labels) is not in the repository.
   \caption{Under every judge the AI $-$ human difference is small and its
   interval includes 0 but reaches past $+0.05$, so the design
   can neither find a gap nor rule out one of that size; the mixed-authorship Riemann
   hypothesis project (RH) is less coherent than both groups. Differences in the
-  switch ratio (switch rate between adjacent labelled steps over its
+  raw ratio (switch rate between adjacent labelled steps over its
   shuffle expectation, the rate if the proof's own labels were in random
   order) after reweighting each project's proofs
   to a common mix of labelled lengths: AI $-$ human under each judge, and
   % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
-  RH $-$ human and RH $-$ AI under the StepFun judge, the only judge that
+  RH $-$ human and RH $-$ AI under the StepFun judge (``Step'' in the legend), the only judge that
   labelled RH. Positive means fewer runs. Lines are 95\% bootstrap intervals
   % DRAFT v23 (Dec 20): the AI side named as in the main text (two parts of one repository).
   over proofs within projects, which understate the uncertainty about

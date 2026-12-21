@@ -840,7 +840,8 @@ def draw(S: dict, out: Path, figures) -> list[Path]:
 
     keys = [("consensus", "Consensus (drops disagreements)", "baseline"), ("haiku", "Haiku alone", "control"),
             ("sonnet", "Sonnet alone", "control"), ("confident", "More confident judge", "control"),
-            ("ds", "Two-judge model", "result"), ("ds3", "Model, other-family raters added", "result"),
+            # v26: the paper's name for this model is the latent-class model
+            ("ds", "Latent-class model", "result"), ("ds3", "Model, other-family raters added", "result"),
             ("ds_conf", "Model, confidence bands", "result"),
             ("ds_proof", "Model, prior per proof", "result"), ("ds_soft", "Model, soft labels", "result")]
     keys = [k for k in keys if k[0] in S.get("prevalence", {})]

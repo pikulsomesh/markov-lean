@@ -604,7 +604,7 @@ def draw(S: dict):
         axes = [fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[0, 1]), fig.add_subplot(gs[1, 0]),
                 fig.add_subplot(gs[1, 1])]
         short = {"far": "far rate", "adjacent": "adjacent rate", "disagreement": "disagreement"}
-        for ax, key, clean_name in ((axes[0], "step", "Step, whole proof"), (axes[1], "cons", "Claude consensus")):
+        for ax, key, clean_name in ((axes[0], "step", "StepFun, whole proof"), (axes[1], "cons", "Claude consensus")):
             N = S["noise"][key]
             b = N["base"]
             rows = [(clean_name, b["rho_clean"], b["rho_clean_ci"], None, style.ROLE["baseline"])]
@@ -614,10 +614,10 @@ def draw(S: dict):
                 lab = f"+ noise, {short[r['target']]}, {DIST_SHORT[r['dist']]}"
                 rows.append((lab, r["rho_noised_expected"], r["rho_noised_ci"], r["rho_noised_range"],
                              style.ROLE["context"]))
-            rows.append(("Step, one goal", b["rho_ref"], b["rho_ref_ci"], None, style.ROLE["result"]))
+            rows.append(("StepFun, one goal", b["rho_ref"], b["rho_ref_ci"], None, style.ROLE["result"]))
             if key == "step":
                 dn = S["denoise"]
-                rows.append(("Step, one goal, denoised", dn["rho_denoised"], dn["rho_denoised_ci"], None,
+                rows.append(("StepFun, one goal, denoised", dn["rho_denoised"], dn["rho_denoised_ci"], None,
                              style.ROLE["secondary"]))
             y = np.arange(len(rows))[::-1]
             for yy, (lab, v, ci, rng_, (col, mk)) in zip(y, rows):
@@ -628,13 +628,13 @@ def draw(S: dict):
             ax.axvline(1, **style.REFERENCE_LINE)
             ax.set_yticks(y, [r[0] for r in rows], fontsize=7)
             ax.set_xlabel(r"$\rho_{\mathrm{wp}}$")
-            ax.set_title(("Step judge" if key == "step" else "consensus subset") + f", {b['steps']:,} steps", fontsize=9)
+            ax.set_title(("StepFun judge" if key == "step" else "consensus subset") + f", {b['steps']:,} steps", fontsize=9)
         lag = pd.DataFrame(S["lag"])
         ax = axes[2]
         main = lag[lag["band"] == f"{FAR[0]}-{FAR[1]}"]
         for (setname, lab), role, txt in ((("pilot", "consensus"), "baseline", "Claude consensus (pilot)"),
-                                           (("step", "batched"), "context", "Step, whole proof"),
-                                           (("step", "one_goal_bare"), "result", "Step, one goal")):
+                                           (("step", "batched"), "context", "StepFun, whole proof"),
+                                           (("step", "one_goal_bare"), "result", "StepFun, one goal")):
             g = main[(main["set"] == setname) & (main["labeller"] == lab)].sort_values("lag")
             col, mk = style.ROLE[role]
             off = {"baseline": -0.15, "context": 0.0, "result": 0.15}[role]

@@ -334,8 +334,16 @@ def report(S: dict, rows: pd.DataFrame, tac: pd.DataFrame, mix: pd.DataFrame, Pd
 
 def display_name(labeller: str) -> str:
     """Legend name of a labeller as the paper words it (v24): a ``batched`` label set is the judge reading the whole
-    proof, and ``names hidden`` is the run that hides the theorem's name and statement (statement hidden)."""
-    return labeller.replace("batched", "whole proof").replace("names hidden", "statement hidden")
+    proof, and ``names hidden`` is the run that hides the theorem's name and statement (statement hidden). v26: the
+    NVIDIA-hosted ``Step`` label sets are named for the StepFun judge, as in the text."""
+    name = labeller.replace("batched", "whole proof").replace("names hidden", "statement hidden")
+    return "StepFun " + name[len("Step "):] if name.startswith("Step ") else name
+
+
+def redraw(out: str = OUT, fig_stem: str | None = FIG) -> None:
+    """Redraw the figure from the saved ``summary.json`` rows (no labels or states read)."""
+    rows = pd.DataFrame(json.loads((Path(out) / "summary.json").read_text())["rows"])
+    figure(rows, Path(out), fig_stem)
 
 
 def figure(rows: pd.DataFrame, out: Path, fig_stem: str | None) -> None:

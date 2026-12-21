@@ -25,7 +25,8 @@ consensus of the two Claude judges and a lemma's area is that of its Mathlib fol
 score, with the BM25 part divided by the query's top BM25 score, a term $\lambda \ln w(a, c)$, where $a$ is the step's area and $c$ the
 candidate's. The \emph{transition-aware} reranker takes $w(a, c) = P_{ac}$, the share of Mathlib moves out of $a$ that
 % DRAFT v23 (Dec 20): the pilot named by pointer (App. data-flow; the 7,779 are a row of Table proofsets).
-go to $c$ (stays included), estimated on the 7{,}779 consensus-labelled Mathlib proofs of the pilot set
+% DRAFT v26 (Dec 20): the 7,779 named by their selection (nested blocks once), not by the pilot set.
+go to $c$ (stays included), estimated on the 7{,}779 consensus-labelled Mathlib proofs with nested blocks counted once
 (Table~\ref{tab:proofsets}; Appendix~\ref{app:data-flow}) with
 add-one smoothing over the 63 codes; a step in fold $f$ uses only the proofs of the other four folds. The
 \emph{destination-frequency} reranker takes $w(a, c)$ as $c$'s share of all arrivals, the same for every $a$. The

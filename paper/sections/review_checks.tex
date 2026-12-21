@@ -5,9 +5,10 @@
 
 \subsection{Robustness of the coherence ratio}
 \label{app:coherence-robustness}
-For a proof with $L$ labelled steps and area counts $n_i$, the expected switch
-rate under a within-proof shuffle is $e = 1 - \sum_i n_i(n_i-1)/(L(L-1))$; we
-summarise coherence by $\rho = \overline{r}/\overline{e}$, the mean observed
+% DRAFT v26 (Dec 20): round 3: the raw ratio no longer redefined with new symbols (L, n_i, r, e); pointed to
+% Equations switch-main and shuffle-main of Section 2.3.
+We summarise coherence by the raw ratio $\rho = \bar s/\bar s_{\mathrm{shuf}}$ of
+Section~\ref{sec:coherence-def} (Equations~\ref{eq:switch-main} and~\ref{eq:shuffle-main}), the mean observed
 switch rate over the mean shuffle expectation (proofs weighted equally).
 The raw ratio $\rho = 0.71$ [0.70, 0.72] barely moves with the label source
 (Haiku alone 0.72, Sonnet alone 0.71, a full-coverage tie-break consensus
@@ -45,11 +46,12 @@ observed (both averaged per proof), so a proof's mix of areas matters far more t
 \IfFileExists{figures/coherence_checks.pdf}%
   {\includegraphics{figures/coherence_checks.pdf}}%
   {\fbox{\scriptsize coherence\_checks not rendered yet}}
+% DRAFT v26 (Dec 20): round 3: panel B's two series named (the panel's legend: Consensus; Sonnet, k in tactics).
 \caption{Robustness of area coherence. (A) $\rho$ with 95\% bootstrap
 intervals across label sources, confidence filters, granularities of the Mathematics Subject Classification (MSC),
 labelled lengths, goal counts and goal-similarity thinning (dashed: $\rho=1$;
 dotted: the raw ratio of the consensus labels, the areas both judges give a step). (B) Excess of $P(a_t=a_{t+k})$ over the within-proof
-shuffle; the pair-weighted excess sums to zero in each proof, so it must turn
+shuffle, for the consensus and for Sonnet alone with $k$ counted in tactics; the pair-weighted excess sums to zero in each proof, so it must turn
 negative at long lags. (C) $\rho$ per Mathlib folder ($\geq$100 proofs).}
 \label{fig:coherence-robustness}
 \end{figure*}
@@ -295,8 +297,9 @@ errors are themselves correlated along a proof, which weakens this argument.
 \IfFileExists{figures/context_free.pdf}%
   {\includegraphics{figures/context_free.pdf}}%
   {\fbox{\scriptsize context\_free not rendered yet}}
+% DRAFT v26 (Dec 20): round 3: the legend's abbreviations Clf. and Neg. expanded.
 \caption{Context-free controls. (A) Switch rate over the within-proof shuffle expectation (the rate if the proof's own labels were in random order), with 95\% bootstrap intervals over proofs; hollow markers: target-only input (the target is the statement after a goal's hypotheses), judges on premise-labelled steps (steps whose cited lemmas, their premises, have a known area), true tactic sequence;
-grey: negative controls. (B) Full-state cosine distance between consecutive
+grey: negative controls (Neg.); Clf.: the context-free classifier of check (i). (B) Full-state cosine distance between consecutive
 goals at judge switch and non-switch moves; within proof, the distance separates switch from non-switch moves with an area under the receiver operating characteristic curve (AUROC) of 0.64. (C) Share of pairs with the same
 area against the pair's goal distance, for adjacent (lag 1) and far
 (lag $\geq 3$) pairs.}
@@ -305,7 +308,8 @@ area against the pair's goal distance, for adjacent (lag 1) and far
 
 % DRAFT: new subsection, one goal per call (results/one_goal, PR 132; numbers/one-goal.tex).
 % DRAFT (Dec 14): kept as the names-shown run; the main text now uses the larger names-hidden run.
-\subsection{One goal per call, theorem name shown}
+% DRAFT v26 (Dec 20): round 3: heading names what the run shows, the theorem statement (as Table data-flow and Table contexts).
+\subsection{One goal per call, theorem statement shown}
 \label{app:one-goal}
 The judges read a whole proof in one call, so a judge can give neighbouring steps one area because it reads them
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.

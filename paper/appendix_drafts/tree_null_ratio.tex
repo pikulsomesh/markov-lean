@@ -65,21 +65,23 @@ from the consensus rule, each Claude judge alone is also read on all pilot proof
 \end{table*}
 
 % DRAFT r30: reading of the baseline-relative ratio.
+% DRAFT v26 (Dec 20): "raw ratio(s)/values" -> "unadjusted tree-edge ratio(s)/values" ("raw ratio" is rho of Section 2.3).
 \paragraph{Against the permutation baseline.} The consensus tree-edge ratio of 0.680 is 0.911 [0.893, 0.930] of its
 permutation baseline (Table~\ref{tab:tree-null-ratio}, top). Most of the distance from 1 is therefore reproduced by
 labels that keep only each proof's area mix at each tree depth and similarity bin; the part beyond that baseline is
-about a 9\% lower switch rate on tree edges, not the 32\% that the raw ratio suggests. Haiku's \cWhole{} labels give
+about a 9\% lower switch rate on tree edges, not the 32\% that the unadjusted tree-edge ratio suggests. Haiku's \cWhole{} labels give
 the same picture (0.917 [0.892, 0.942]). In the one-goal contexts the baseline itself is close to 1 (0.942 and
 0.965), and the observed ratios sit at it (0.975 [0.949, 1.001] for \cStmt{}, 1.000 [0.974, 1.025] for \cGoal{}).
 Paired over the same proofs, the \cWhole{} baseline-relative ratio is 0.940 [0.905, 0.978] of the \cStmt{} value and
-0.917 [0.887, 0.948] of the \cGoal{} value, against 0.755 and 0.719 for the raw ratios. The baseline is not a neutral
+0.917 [0.887, 0.948] of the \cGoal{} value, against 0.755 and 0.719 for the unadjusted ratios. The baseline is not a neutral
 reference for \cWhole{} labels: on identical goals and permutation groups it drops from 0.942 and 0.965 to 0.757, so it
 keeps an association between area and tree depth that the whole-proof reading itself adds. Dividing by it removes
 part of the context effect along with any depth structure in the goals, so the baseline-relative values are the
-cautious reading and the raw values the generous one. Both say that whole-proof labels switch less on tree edges
+cautious reading and the unadjusted values the generous one. Both say that whole-proof labels switch less on tree edges
 than one-goal labels; the size of that difference beyond the baseline is 6\% to 8\%.
 
 % DRAFT r30: reading of the prompt-adjacency split.
+% DRAFT v26 (Dec 20): "lower raw ratio" -> "lower unadjusted ratio".
 \paragraph{Prompt adjacency.} Of the 74{,}470 consensus tree edges, 54{,}132 are prompt-adjacent. Tree edges that
 the prompt did not put side by side still switch less than distant pairs: 0.738 [0.704, 0.775] for consensus labels
 and 0.607 [0.549, 0.668] for Haiku's \cWhole{} labels, and their baseline-relative ratios are 0.943 [0.922, 0.965]
@@ -87,7 +89,7 @@ and 0.928 [0.884, 0.970]. Restricting the reference pairs to pairs that are not 
 changes these values by at most 0.005. Among consensus labels the effect is stronger on prompt-adjacent edges (0.606
 [0.564, 0.649]; over baseline 0.863 [0.834, 0.895]), and the non-adjacent edges' baseline-relative ratio is 1.092
 [1.050, 1.137] times the adjacent edges' value. Neither judge alone shows this: for Haiku and Sonnet on all pilot
-proofs the non-adjacent edges have the lower raw ratio, and the baseline-relative ratio of non-adjacent over adjacent
+proofs the non-adjacent edges have the lower unadjusted ratio, and the baseline-relative ratio of non-adjacent over adjacent
 edges is 0.984 [0.960, 1.008] and 0.964 [0.938, 0.991]. The extra weight on prompt-adjacent edges is a property of
 the consensus rule, which keeps a step only where both judges agree, rather than of either judge's reading. The
 tree result is therefore not only a result about what the prompt puts side by side. It does remain a result about

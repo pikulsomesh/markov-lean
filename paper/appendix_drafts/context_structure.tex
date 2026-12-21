@@ -66,8 +66,9 @@ requests sent a second time, and Claude Sonnet's \cWhole{} labels of the same st
 % which follow the answer format on this sample, from direction, which these samples cannot assign to reading or to
 % answer format (as Section 5); consensus order-information range scoped (no-bookkeeping row -0.001 [-0.018, 0.016]).
 % DRAFT v26 (Dec 20): JSD-excess and effective-destination ranges scoped to the contexts other than goal + neighbours
-% (its JSD excess is 0.024, Delta D -0.05; REPORT.md section 1).
-\paragraph{Which areas receive switches holds; direction, concentration and order do not.} The areas' shares of
+% (its JSD excess is 0.024, Delta D -0.05; REPORT.md section 1). Heading: "do not" -> "mostly do not" (goal +
+% neighbours keeps concentration; goal + lemmas keeps a potential correlation above 0).
+\paragraph{Which areas receive switches holds; direction, concentration and order mostly do not.} The areas' shares of
 switch arrivals keep their ranking in every context (rank correlation 0.70 to 0.98 with the \cWhole{} labels,
 Table~\ref{tab:context-structure}), and every one-goal context keeps measure and integration (28) as an area proofs
 leave ($\phi = -0.11$ under \cWhole{} and $-0.12$ under \cStmt, $-0.10$ and $-0.12$ under \cGoal). Real functions
@@ -106,12 +107,16 @@ a proof keeps its mix of areas and not their order (Section~\ref{sec:home}) ther
 the context changes is how much the next one to three steps depend on the order.
 
 % DRAFT: classifier control.
+% DRAFT v26 (Dec 20): consensus values of this run's resamples tied to the values printed in Table ts-scalars and
+% Section 5 (0.32 [0.31, 0.34]; 0.094 [0.083, 0.104]; REPORT.md section 0 lists both).
 \paragraph{Order against the goal-only classifier.} The goal-only classifier (a linear support vector machine, SVM,
 on term frequency-inverse document frequency, TF-IDF, features of the goal's Lean tokens, trained on consensus labels
 and cross-fitted by Mathlib file; accuracy 0.743 against the consensus) labels each goal alone, so its order
 information is what consecutive goals that look alike give. On the 7{,}578 consensus proofs its order information is
-0.257 [0.243, 0.272] bits per move against the consensus's 0.321 [0.304, 0.338], a difference of 0.064 [0.045,
-0.084] bits; its irreversibility excess is 0.065 [0.053, 0.079] against 0.092 [0.082, 0.102], a difference of 0.027
+0.257 [0.243, 0.272] bits per move against the consensus's 0.321 [0.304, 0.338] in these resamples (0.32 [0.31,
+0.34] in Table~\ref{tab:ts-scalars}), a difference of 0.064 [0.045,
+0.084] bits; its irreversibility excess is 0.065 [0.053, 0.079] against 0.092 [0.082, 0.102] (0.094 [0.083, 0.104] in
+Section~\ref{sec:transitions}, from that section's own resamples), a difference of 0.027
 [0.010, 0.042]. So about a fifth of the order information and about 30\% of the irreversibility excess of
 Section~\ref{sec:transitions} remain beyond this control. The classifier is a strict control: it gives near-copies of a goal the same label every
 time and switches rarely (5{,}265 switches on the steps where the consensus has 8{,}942), so its order information
@@ -150,9 +155,11 @@ shares stand, and the direction rests on far fewer switches than its count sugge
 \begin{figure}[h]
   \centering
   \includegraphics{figures/context_structure.pdf}
+  % DRAFT v26 (Dec 20): the four labellings of (B) named; legend "proof view" -> "one step per request" (figure redrawn
+  % from results/rebuild/context_structure/summary.json, label change only).
   \caption{(A) Potentials of Haiku's \cWhole{} and \cGoal{} labels of the same steps (2{,}065 Mathlib proofs; areas
   with 0.5\% or more of the steps under both, fitted on the 30 area pairs with 20 or more switches under both). The
   dashed line is equality. (B) Distance from the proof's mix of areas $k$ labelled steps on, observed minus shuffled,
-  for four labellings of the same 1{,}787 proofs and steps; bands are 95\% bootstrap intervals.}
+  for Haiku's \cWhole, \cStmt, \cGoal{} and one-step-per-request labels of the same 1{,}787 proofs and steps; bands are 95\% bootstrap intervals.}
   \label{fig:context-structure}
 \end{figure}

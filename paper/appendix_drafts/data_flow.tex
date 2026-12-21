@@ -6,10 +6,16 @@
 \subsection{Where each Mathlib count comes from}
 \label{app:data-flow}
 
+% DRAFT v26 (Dec 20): round 3: the appendix-only words pilot, coherence and headline defined against the main
+% text's terms; "premise label" given as the other name of the cited-lemma label; "label-stratified order" renamed
+% "area-stratified order", the main text's name for the sample it gives (Table proofsets).
 The paper reports results on several populations of LeanDojo Benchmark 4 proofs, and each is cut from the one
-above it by a single filter. Table~\ref{tab:data-flow} lists them in that order. A few terms recur. A
+above it by a single filter. Table~\ref{tab:data-flow} lists them in that order. A few terms recur. Three
+words appear in the appendix only: the \emph{pilot} is the main text's 8{,}423 labelled proofs; \emph{coherence}
+is its order within proofs, a ratio ($\rho$ or $\rho_{\mathrm{wp}}$) below 1; and \emph{headline} marks the main
+text's own choice or estimate, as in the 7{,}781 \emph{headline proofs}, those with two or more consensus steps. A
 \emph{consensus step} is a step to which both Claude judges give the same two-digit Mathematics Subject
-Classification (MSC 2020) code. A \emph{cited-lemma label} is the majority area of the Mathlib lemmas a tactic
+Classification (MSC 2020) code. A \emph{cited-lemma label} (or \emph{premise label}) is the majority area of the Mathlib lemmas a tactic
 cites, read from the folder of the file that defines each lemma, with no judge involved. The plain variant places
 a cited name in a file by four rules in turn (the theorem's own namespaces, the exact name, the majority file of
 its namespace, a unique name suffix); the \emph{strict} variant keeps only the first two, so it labels fewer steps.
@@ -61,16 +67,16 @@ judges label, and 130 of the 7{,}781 headline proofs.
     % 4,237 steps of 269 proofs; App. one-goal) added; the statement-hidden sample renamed sample B.
     % DRAFT v24 (Dec 20): 'context test' renamed 'context controls'; the 269-proof row is in Table contexts, the
     % 259-proof pairs in App. noise_lag and the 280-proof rows in Table shuffled-variants, not Table three-ratios.
-    \quad\quad\quad StepFun sample A$^\ddagger$ & first 300, label-stratified order & 300 & & context controls \\
+    \quad\quad\quad StepFun sample A$^\ddagger$ & first 300, area-stratified order & 300 & & context controls \\
     & \quad whole and one goal, statement shown & 269 & 4{,}237 & Table~\ref{tab:contexts} \\
-    \quad\quad\quad StepFun sample B$^\ddagger$ & first 1{,}000, label-stratified order & 1{,}000 & & context controls \\
+    \quad\quad\quad StepFun sample B$^\ddagger$ & first 1{,}000, area-stratified order & 1{,}000 & & context controls \\
     & \quad whole and one goal, statement hidden & 982 & 15{,}258 & Table~\ref{tab:three-ratios} \\
     & \quad also consensus-labelled & 941 & 11{,}701 & noise matching \\
     & \quad second one-goal call (names shown) & 306 & 4{,}840 & \\
     & \quad\quad both calls agree, matched pairs & 259 & 1{,}770 pairs & App.~\ref{app:noise_lag} \\
     % DRAFT r23: populations of the Claude one-goal and context D/E runs (data/repro/claude_one_goal,
     % data/repro/claude_contexts; App. claude-one-goal).
-    \quad\quad\quad Claude one-goal sample$^\ddagger$ & first 2{,}000, label-stratified order & 2{,}000 & & context controls \\
+    \quad\quad\quad Claude one-goal sample$^\ddagger$ & first 2{,}000, area-stratified order & 2{,}000 & & context controls \\
     & \quad Haiku, one goal, + expert steps & 2{,}114 & 30{,}763 & Table~\ref{tab:three-ratios} \\
     & \quad Haiku, neighbours, lemmas & 2{,}000 & 30{,}535 & Sec.~\ref{sec:switches} \\
     % DRAFT v23 (Dec 20): the Sonnet sample now enters the appendix only (Table contexts); the 1,826 proofs of the
@@ -106,7 +112,7 @@ judges label, and 130 of the 7{,}781 headline proofs.
     \quad\quad\quad cited lemmas & 2+ cited-lemma steps (plain) & 6{,}662 & 29.9\% labelled & Table~\ref{tab:switches} \\
     % DRAFT r20: not a random sample: the first 300 of the context controls' label-stratified order (the StepFun
     % sample's first 300; App. names-hidden-vs-batched).
-    \quad\quad\quad shuffled order$^\dagger$ & first 300, label-stratified; shuffled & 300 & & judge-order control \\
+    \quad\quad\quad shuffled order$^\dagger$ & first 300, area-stratified; shuffled & 300 & & judge-order control \\
     & \quad consensus in both orders & 265 & 2{,}978 & \\
     & \quad consensus in every run & 257 & 2{,}763 & \\
     % DRAFT (Dec 14 r16): Haiku shuffled-order population added (Table 1 row).
@@ -133,7 +139,7 @@ proof-level area), were relabelled; 265 have consensus steps in both reading ord
 population for the raw ratio, and 257 have consensus steps in every run, which is the population for the
 comparisons across runs.
 % DRAFT r22: the two StepFun samples told apart, and the 306 proofs explained.
-The two StepFun samples are cut from the same label-stratified order: sample A is its first 300 proofs, labelled
+The two StepFun samples are cut from the same area-stratified order: sample A is its first 300 proofs, labelled
 whole and one goal at a time with the theorem statement shown (Appendix~\ref{app:one-goal}), and sample B its first
 1{,}000, labelled whole and one goal at a time with the statement and name hidden
 (Appendix~\ref{app:names-hidden-vs-batched}). The 306 proofs and 4{,}840 steps of sample B's second one-goal call are

@@ -822,7 +822,7 @@ def draw(S: dict, pairs: pd.DataFrame, figure: Path, preview: Path) -> list:
             if c in keys:
                 name, m, colr, filled = style.READING_CONTEXTS[keys[c]]
             else:
-                name, m, colr, filled = "proof view", "v", style.COLORS["gray"], True
+                name, m, colr, filled = "one step per request", "v", style.COLORS["gray"], True
             y = np.array([v[f"mix_excess_{k}"] for k in lags])
             lo_ = np.array([v[f"mix_excess_{k}_ci"][0] for k in lags])
             hi_ = np.array([v[f"mix_excess_{k}_ci"][1] for k in lags])

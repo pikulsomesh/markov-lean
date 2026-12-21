@@ -72,6 +72,7 @@ import time
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -979,7 +980,6 @@ def cluster_names(s: Structure) -> list:
 
 def draw(main: Structure, corpora: pd.DataFrame, st: dict, figdir: Path, preview: Path | None = None) -> list:
     import matplotlib.pyplot as plt
-    from matplotlib.lines import Line2D
 
     from . import style
 
@@ -1032,11 +1032,30 @@ def draw(main: Structure, corpora: pd.DataFrame, st: dict, figdir: Path, preview
         out += style.save(fig, figdir / "transition_structure")
         style.check(fig, Path(preview or figdir) / "transition_structure")
         plt.close(fig)
+    out += draw_dynamics(main.table, main.k, pd.DataFrame(main.extra["mixing"]), corpora, figdir, preview)
+    return out
 
+
+def draw_dynamics(tt: pd.DataFrame, k: int, mix: pd.DataFrame, corpora: pd.DataFrame, figdir: Path,
+                  preview: Path | None = None) -> list:
+    """Figure transition_dynamics: mixing curve, order information per corpus and judge, hubs and bridges.
+
+    Needs only the area table (areas.csv), the mixing curve (mixing.csv) and the corpus rows (corpora.csv), so it
+    can be redrawn from the committed results with ``--redraw-dynamics``."""
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+
+    from . import style
+
+    figdir.mkdir(parents=True, exist_ok=True)
+    out = []
+    names = cluster_names(SimpleNamespace(k=k, table=tt))
+    roles = [style.ROLE["result"], style.ROLE["baseline"], style.ROLE["control"], style.ROLE["secondary"],
+             style.ROLE["context"]] * 2
+    with style.context():
         fig, axes = plt.subplots(1, 3, figsize=(style.TEXT_WIDTH, 2.55), layout="constrained",
                                  gridspec_kw={"width_ratios": [1, 1.25, 1]})
         ax = axes[0]
-        mix = pd.DataFrame(main.extra["mixing"])
         c, m = style.ROLE["result"]
         ax.fill_between(mix["lag"], mix["observed_lo"], mix["observed_hi"], color=c, alpha=0.25, lw=0)
         ax.plot(mix["lag"], mix["observed"], marker=m, color=c, ms=3, label="Observed")
@@ -1075,8 +1094,7 @@ def draw(main: Structure, corpora: pd.DataFrame, st: dict, figdir: Path, preview
         ax.legend(handles=handles, frameon=False, fontsize=6.5, loc="lower center", bbox_to_anchor=(0.5, 1.0),
                   handletextpad=0.1, ncol=3, columnspacing=0.5, borderaxespad=0.1)
         ax = axes[2]
-        tt = main.table
-        for cl in range(main.k):
+        for cl in range(len(names)):
             col, m = roles[cl]
             sel = tt["cluster"] == cl
             ax.scatter(tt["switch_share"][sel] * 100, tt["betweenness"][sel], marker=m, color=col, s=14,
@@ -1219,6 +1237,17 @@ def render(S: dict, corpora: pd.DataFrame, st: dict, comp: dict, figs: list) -> 
     return "\n".join(L) + "\n"
 
 
+def redraw_dynamics(out: str, figures: str) -> list:
+    """Redraw transition_dynamics from the committed areas.csv, mixing.csv and corpora.csv (no data needed)."""
+    outp = Path(out)
+    tt = pd.read_csv(outp / "areas.csv", dtype={"area": str})
+    mix = pd.read_csv(outp / "mixing.csv")
+    corpora = pd.read_csv(outp / "corpora.csv")
+    corpora["MI_minus_shuffle_ci"] = list(zip(corpora["MI_minus_shuffle_ci_lo"], corpora["MI_minus_shuffle_ci_hi"]))
+    k = int(tt["cluster"].max()) + 1
+    return draw_dynamics(tt, k, mix, corpora, Path(figures), outp / "preview")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--mathlib-labels", default="data/pilot3/judge_labels.parquet")
@@ -1232,7 +1261,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--n-shuffle", type=int, default=10)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--redraw-dynamics", action="store_true",
+                    help="only redraw transition_dynamics from the CSVs already in --out")
     a = ap.parse_args(argv)
+    if a.redraw_dynamics:
+        print("\n".join(map(str, redraw_dynamics(a.out, a.figures))))
+        return 0
     cmd = "python -m markov_lean.transition_structure " + " ".join(argv if argv is not None else __import__("sys").argv[1:])
     run(a.mathlib_labels, a.mathlib_steps, a.cases_root, a.nim_root, a.out, a.figures, n_boot=a.n_boot,
         n_boot_cluster=a.n_boot_cluster, n_shuffle=a.n_shuffle, seed=a.seed, workers=a.workers, command=cmd,

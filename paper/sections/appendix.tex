@@ -28,6 +28,10 @@
 \end{table}
 
 % DRAFT v15 (Dec 19): moved here from the Method section; the main text points to it.
+% DRAFT v26 (Dec 20): rows added for the sets the main text names but the table did not list (8,191: Haiku vs Sonnet,
+% results/rebuild/arrival_baseline/REPORT.md; 7,312: constant labels, results/robustness/judge_free_agree/REPORT.md;
+% 2,065 and 1,787: results/rebuild/context_structure/REPORT.md; 300: shuffled-order control, Table data-flow); the
+% 445; 982 row named as Sonnet's one-goal sample and StepFun's sample B.
 \begin{table}[t]
   \caption{The Mathlib proof sets of the main text, all within the \resNumProofs{} labelled proofs.}
   \label{tab:proofsets}
@@ -43,13 +47,17 @@
     8{,}423 & 2+ labelled steps; agreement, latent-class fit, Haiku's $\rho_{\mathrm{wp}}$ \\
     7{,}781 & 2+ consensus steps; prevalence by rule, consensus $\rho_{\mathrm{wp}}$ \\
     8{,}184 & nested blocks once, then 8+ tactics, both Haiku labellings; Table~\ref{tab:depends}, Sec.~\ref{sec:transitions} \\
+    8{,}191 & nested blocks once, then 8+ tactics, Haiku's and Sonnet's \cWhole{} labels; Sonnet comparisons, Table~\ref{tab:depends} \\
     7{,}578 & as 8{,}184, 2+ consensus steps; moves and switch rates, Sec.~\ref{sec:transitions}, \ref{sec:projects} \\
     7{,}779 & as 7{,}578, no second length filter; potentials, endpoints, mixing, groups (Figure~\ref{fig:transitions}); transfer \\
+    7{,}312 & of the 7{,}781, 2+ steps with consensus labels and labels from the labeller with no language model; Table~\ref{tab:depends} \\
     2{,}114 & area-stratified sample; three reading contexts \\
     2{,}000 & of the 2{,}114; two more contexts, tree edges \\
     1{,}826 & of the 2{,}114; one step per request \\
+    2{,}065; 1{,}787 & of the 2{,}114; 2+ steps in both labellings (\cGoal; one step per request); potentials, Table~\ref{tab:depends} \\
     2{,}000 & drawn at random from the other 6{,}309; one step per request \\
-    445; 982 & one-goal samples of Sonnet; StepFun judge \\
+    300 & first 300 of the area-stratified order, steps shown shuffled; copying control, Sec.~\ref{sec:switches} \\
+    445; 982 & Sonnet's one-goal sample; the StepFun judge's sample B, labelled \cWhole{} and \cGoal{} \\
     104--127 & other-family judges' Mathlib samples \\
     \bottomrule
   \end{tabular}
@@ -61,9 +69,10 @@
   % Section 4.4 on the 16,298 LeanDojo proofs, confound summary.json, premise_leandojo_info).
   % DRAFT v23 (Dec 20): caption reordered; the 7,781 said to be the consensus proofs with 2+ consensus steps (not all
   % proofs of 8+ tactics, which are 8,423; results/data_flow/REPORT.md), other label sets pointed to Table proofsets.
+  % DRAFT v26 (Dec 20): "premise areas" glossed as the areas of cited lemmas (the rows below use the term).
   \caption{The quantities we estimate, averaged over the unit given; intervals are 95\% bootstrap intervals over
   proofs. Consensus values are on the \resSwitchJudgeProofs{} Mathlib proofs with two or more consensus steps, and
-  other label sets on the proofs Table~\ref{tab:proofsets} names. For the areas of cited lemmas, switch rates use
+  other label sets on the proofs Table~\ref{tab:proofsets} names. For the areas of cited lemmas (premise areas), switch rates use
   \resSwitchPremiseProofs{} of the \resNumProofs{} training-split proofs of 8 or more tactics, and the ratio at matched
   goal similarity a wider pool, the 16{,}298 of all 61{,}544 traced LeanDojo proofs, of every split and length, with
   two or more steps whose cited lemmas carry an area.
@@ -194,11 +203,12 @@ endpoint (\texttt{integrate.api.nvidia.com/v1}), with one model pinned per label
 through Ollama on a local computer. Both of these request temperature 0, and 0.3 on a retry after an answer that
 does not parse. The code records the identifiers below and no finer version.
 
-% DRAFT v26 (Dec 20): Haiku's uses no longer counted as six (the \cWhole variants of app:claude-one-goal, app:spec-resampling and app:haiku-no-proof-label added).
+% DRAFT v26 (Dec 20): Haiku's uses no longer counted as six (the \cWhole variants of app:claude-one-goal, app:spec-resampling and app:haiku-no-proof-label added); round 3: the one-step-per-request appendices (app:haiku-proof-view to app:haiku-no-proof-label) included in the pointer.
 \begin{table}[h]
   \caption{Judges, their model identifiers as sent by the code, the API that served them, and where they enter the
   paper. Anthropic batches: the Anthropic Message Batches API; NVIDIA hosted: NVIDIA's hosted API. Haiku's readings: five contexts, one step per request, and variants of the \cWhole{} request
-  (Appendices~\ref{app:claude-one-goal}, \ref{app:spec-resampling} and~\ref{app:haiku-no-proof-label}). Gold: the 533
+  (Appendices~\ref{app:claude-one-goal}, \ref{app:spec-resampling} and~\ref{app:haiku-proof-view}
+  to~\ref{app:haiku-no-proof-label}). Gold: the 533
   strict gold statements, the 171-problem judge sample or the 158-problem vote (Appendix~\ref{app:third-judge}).
   Nemotron at 120B (Super), 550B (Ultra) and 30B (Lightning) parameters.}
   \label{tab:judge-models}
@@ -279,13 +289,14 @@ idiom.
   Each row's share is of its own proofs (the Proofs column): the proofs with two or more steps the rule keeps, so the
   rows are not one population (1.8\% is of 1{,}873 proofs, 60.3\% of all 8{,}423).
   % DRAFT r22: same-population ranges stated.
+  % DRAFT v26 (Dec 20): column head "[95% CI]" -> "[95%]" (CI was never defined; as Tables 10 and 11).
   On one population the share still moves: 22.6\% to 35.9\% of the 7{,}781 headline proofs with coarse or full codes,
   and 54.3\% to 60.3\% of all 8{,}423 proofs with one judge alone. }
   \label{tab:prevalence}
   \centering\small
   \begin{tabular}{@{}lrrl@{}}
     \toprule
-    Variant & Proofs & Change area & Raw ratio [95\% CI] \\
+    Variant & Proofs & Change area & Raw ratio [95\%] \\
     \midrule
     Consensus, 8+ tactics (headline) & 7{,}781 & 35.9\% & 0.710 [0.699, 0.720] \\
     Haiku alone, every shown step & 8{,}423 & 60.3\% & 0.722 [0.714, 0.729] \\

@@ -45,9 +45,11 @@ Appendix~\ref{app:walkthroughs} walks through one switching proof of each reposi
   % DRAFT r28: two rows of two panels; contexts named with the markers of Figures 1 and 2; panel A's no-order
   % ranges drawn as bars under the rho_wp row; panel D's dotted line named; r29: the expert-chosen sure-pair subset left to
 % the appendix. r32: panel A's dark bar is shift_joint's joint no-order range; panel B's markers dodged apart.
-  \caption{Reading the whole proof lowers the switch ratio and reading one goal does not; the runs lie on
-  goal-tree edges. Switch ratio: switch rate of adjacent steps over that of equally similar steps further apart in
-  the same proof; 1 (dashed) is no order, below 1 means runs. (A) Mathlib consensus labels against each proof's
+  % DRAFT v26 (Dec 20): round 3: "switch ratio" (the axis title) defined for both ratios it covers, raw and matched,
+  % so it no longer names rho_wp alone.
+  \caption{Reading the whole proof lowers $\rho_{\mathrm{wp}}$ and reading one goal does not; the runs lie on
+  goal-tree edges. Switch ratio (axes): the adjacent switch rate over the shuffle's for the raw ratio, and over that
+  of equally similar steps further apart in the same proof for $\rho_{\mathrm{wp}}$; 1 (dashed) is no order, below 1 means runs. (A) Mathlib consensus labels against each proof's
   shuffle, as $\rho_{\mathrm{wp}}$, and divided by a goal-only classifier's $\rho_{\mathrm{wp}}$; bars under the
   $\rho_{\mathrm{wp}}$ row: no-order range at the error and shift rates the labels allow, if trace pairs off the goal
   % DRAFT v23 (Dec 20): 0.934 to 0.992 is the off-tree restriction read jointly with the switch timing; off-tree alone
@@ -116,13 +118,14 @@ Figures~\ref{fig:tree-view} and~\ref{fig:progression}.
   % second: the goal alone, blind).
   % DRAFT v23 (Dec 20): second rater added (results/reframe/second_raters/REPORT.md: agreement with the expert 0.935
   % [0.892, 0.962], kappa 0.930; corrected rate 0.027, exact interval [0.004, 0.099]), as in Section 3.
+  % DRAFT v26 (Dec 20): round 3: "second pass" renamed "blind pass", the main text's and Appendix I.1's name.
   \caption{The judges name statement areas well and repeat their labels; on steps, two people reading one goal put
   the switch rate lower, the expert with an interval that includes the judges' rate and a second rater with one that
   excludes it. Accuracy against gold areas is a check on statements; the other rows are on proof steps. 95\%
   bootstrap intervals (exact for the rate rows, Wilson for the second rater's agreement). Gold
   accuracy is on 533 problems, after 13 that both judges got wrong moved to a label naming a group of classes (88.8\%
   and 87.5\% on all 546). Vote: the 158 problems all seven judges labelled. Expert, first pass: goal, tactic and
-  statement shown; second pass: the goal alone. Second rater, not an author: the second pass's 200 goals alone.
+  statement shown; blind pass: the goal alone. Second rater, not an author: the blind pass's 200 goals alone.
   Repeat: \cStmt; \cGoal.}
   \label{tab:reliability}
   \small
@@ -142,7 +145,7 @@ Figures~\ref{fig:tree-view} and~\ref{fig:progression}.
     \quad splits a switch & 6 of 23 [10, 48]\% & 23 switches \\
     \quad rate & 4.6\% [1.1, 12.2] & judges: 10.9\% \\
 % DRAFT blind: goal-only expert pass (results/reframe/blind_check/REPORT.md); exact interval.
-    Expert, second pass: rate & 5.1\% [1.1, 13.1] & judges: 10.9\% \\
+    Expert, blind pass: rate & 5.1\% [1.1, 13.1] & judges: 10.9\% \\
     Second rater: rate & 2.7\% [0.4, 9.9] & judges: 10.9\% \\
     \quad agrees with expert ($\kappa$) & 0.930 (93.5\% [89.2, 96.2]) & 200 steps \\
 % DRAFT r23: rows shortened so the table fits its column (it was 39pt too wide).
@@ -187,8 +190,9 @@ excludes the judges' rate (Appendix~\ref{app:second-rater}).
 
 % DRAFT r24: stability and goal-text paragraphs merged and shortened for space (values in Table 1).
 % DRAFT feedback: first sentence shortened for space.
+% DRAFT v26 (Dec 20): round 3: the 85.1% pointed to the appendix that measures it (rerun_blocks.tex: calls disagree on 14.9%).
 \paragraph{Stability and goal text.} Haiku repeats its one-goal labels on 95.5\% and 95.9\% of steps, and two
-whole-proof runs agree on 85.1\%; this bounds noise between runs only. A classifier that sees only a step's goal matches the consensus on 74.3\%
+whole-proof runs agree on 85.1\% (Appendix~\ref{app:rerun-blocks}); this bounds noise between runs only. A classifier that sees only a step's goal matches the consensus on 74.3\%
 of steps with Mathlib files held out and 57.8\% with folders held out (Appendix~\ref{app:context-free}): most of an
 area label is in the goal itself.
 
@@ -232,11 +236,13 @@ the goal-only classifier's ratio on the same pairs \resCoherenceCal{} [\resCoher
 % DRAFT r32: rates named as the main text names them (error rates assumed from gold statements; the 4.6% shift
 % inferred from switch timing); the joint range of results/reframe/shift_joint/REPORT.md (F likelihood x timing
 % asymmetry: shifted share 1.5% [0.1, 4.6], no-order 0.934 to 0.992, gap 0.067 [0.030, 0.103]) as the main one.
+% DRAFT v26 (Dec 20): round 3: the shift interval given as the bounds it leaves open, 20.2% early or 10.3% late
+% (results/reframe/tree_no_order/REPORT.md calibration line; -10.8% divided the lower end by the early slope).
 With no order at all, errors at rates assumed from the gold statements (9.7\% of labels wrong, an error continuing
 to the next step with probability 0.039) and no shifted labels give 0.963 to 0.989 (means over three goal-only
 labellers), which excludes the observed 0.897 [0.874, 0.919]. Labels one step off move this range most. Their
 share is not observed on steps: the timing of switches infers 4.6\% of consensus labels one step early, with an
-interval from $-10.8$\% to 20.2\% (Appendix~\ref{app:label-alignment}), and at that 4.6\% the assumed error rates give
+interval that leaves open up to 20.2\% early or 10.3\% late (Appendix~\ref{app:label-alignment}), and at that 4.6\% the assumed error rates give
 0.923 to 0.946 (the \emph{central setting}), 52\% to 75\% of the observed gap below 1. Error rates that leave trace
 pairs off the goal tree at their observed ratio, read jointly with the switch timing, put the consensus labels'
 shifted share at 1.5\% [0.1, 4.6] and give the \emph{no-order range at the error and shift rates the labels allow},
@@ -257,7 +263,11 @@ labellers pooled; Table~\ref{tab:shift-joint}), and the range over all error set
 % one-step-per-request results added (results/reframe/haiku_proof_view/REPORT.md: 0.907 [0.869, 0.951] between 0.857
 % and 1.022 on 1,826 proofs; results/rebuild/proof_view_wide/RHO.md: 0.915 [0.884, 0.951] between 0.828 and 0.960,
 % share of the gap 0.65), as Section 4 gives them.
-(Figure~\ref{fig:progression}B). Claude Haiku 5.5, on the 2{,}114 proofs of the one-goal sample, gives
+% DRAFT v26 (Dec 20): round 3: the 2,114 named as the area-stratified sample (the Claude one-goal sample is its first
+% 2,000, App. data-flow); the shuffled-order sentence no longer reads intervals that include 0 as no effect (Table
+% shuffled-variants); the bookkeeping-line ratio bounded, not called unchanged, with its set named (Table
+% claude-one-goal: 2,000 proofs); lemma names "little", not "none" (1.000 against 1.019 and 0.854).
+(Figure~\ref{fig:progression}B). Claude Haiku 5.5, on the 2{,}114 proofs of the area-stratified sample, gives
 $\rho_{\mathrm{wp}} = 0.855$ [0.826, 0.880] in the \cWhole{} context, 0.989 [0.950, 1.027] in \cStmt{} and 1.019
 [0.978, 1.063] in \cGoal; whole over \cStmt{} is 0.864 [0.825, 0.908] and whole over \cGoal{} 0.838 [0.798, 0.882].
 Asking for one step's label per request with the whole proof in view gives 0.907 [0.869, 0.951] on the 1{,}826 of
@@ -279,17 +289,17 @@ gives 0.923 whole against 0.973 and 1.054 (ratios 0.949 [0.861, 1.053] and 0.876
 % DRAFT v26 (Dec 20): 'noisier' limited to StepFun's one-goal labels (Haiku's whole-proof labels switch more; App. haiku-noise).
 StepFun's one-goal labels are noisier, which pulls $\rho_{\mathrm{wp}}$ toward 1, but noise added to its whole-proof
 labels until they switch as often as its one-goal labels explains 45\% [30, 67] to 72\% [49, 107] of its gap, by
-matching target, and 0 to 1\% for the consensus (Appendix~\ref{app:noise_lag}). Shuffling the order in which the judge reads the steps moves Haiku
-($+0.090$ [0.011, 0.175]) but not Sonnet ($+0.000$ [$-0.061$, 0.065]) or the consensus
-(Table~\ref{tab:shuffled-variants}).
+matching target, and 0 to 1\% for the consensus (Appendix~\ref{app:noise_lag}). Shuffling the order in which the judge reads the steps moves Haiku's
+$\rho_{\mathrm{wp}}$ ($+0.090$ [0.011, 0.175]); Sonnet's interval ($+0.000$ [$-0.061$, 0.065]) and the consensus's include
+0, and the consensus's against a fresh in-order run also includes $+0.10$ (Table~\ref{tab:shuffled-variants}).
 % DRAFT feedback: the closing-steps sentence left to Appendix routine-tactics for space.
 % DRAFT mixed: bookkeeping goals defined as the prompt defines them (App. judge-prompt).
 Dropping the prompt's
-instruction to give bookkeeping goals (introducing variables, splitting conjunctions) the surrounding area leaves Haiku's whole-proof $\rho_{\mathrm{wp}}$ unchanged
-(with over without, 0.993 [0.961, 1.028]). On the 2{,}000 proofs Haiku gives 0.941 [0.913, 0.972]
+instruction to give bookkeeping goals (introducing variables, splitting conjunctions) the surrounding area keeps Haiku's whole-proof $\rho_{\mathrm{wp}}$ within 4\%
+(with over without, 0.993 [0.961, 1.028] on the 2{,}000 proofs). On the same proofs Haiku gives 0.941 [0.913, 0.972]
 in \cNbr{} and 1.000 [0.962, 1.040] in \cLem, against
 0.854 in the \cWhole{} context and 1.019 in \cGoal: nearby goals produce about half of the whole-proof runs
-(\cNbr{} is 0.078 [0.024, 0.130] below \cGoal) and lemma names none. A neighbouring goal can show a goal's area or invite the judge to repeat it; these
+(\cNbr{} is 0.078 [0.024, 0.130] below \cGoal) and lemma names little. A neighbouring goal can show a goal's area or invite the judge to repeat it; these
 data do not separate the two.
 
 % DRAFT r24: paragraph shortened for space (the next-area tool sentence left to its appendices).

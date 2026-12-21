@@ -58,8 +58,9 @@ intervals and do not test hypotheses.
 % DRAFT (Dec 13, data-flow check): the 7,781 are the proofs with 2+ consensus steps, not the 8+ tactic filter.
 % DRAFT v23 (Dec 20): the consensus proof set used here named (move_triggers difficulty.csv terciles sum to 7,779;
 % 81,652 moves, as transition_structure).
+% DRAFT v26 (Dec 20): the 7,779 named by their selection (nested blocks once), not as "the consensus proofs" (7,781).
 The corpora are the Mathlib sample (all 8{,}423 proofs of 8 or more tactics; the consensus results use the 7{,}779
-consensus proofs of Section~\ref{sec:transitions} and Table~\ref{tab:proofsets}, 81{,}652 moves) and the six research projects of Section~\ref{sec:projects}. No competition benchmark in the paper has step-level labels, so the
+consensus-labelled proofs with nested blocks counted once, as in Section~\ref{sec:transitions} and Table~\ref{tab:proofsets}, 81{,}652 moves) and the six research projects of Section~\ref{sec:projects}. No competition benchmark in the paper has step-level labels, so the
 comparison across corpora is between the library and research projects only.
 
 \subsection{Which tactics go with a move}
@@ -68,6 +69,7 @@ comparison across corpora is between the library and research projects only.
 \begin{figure}[t]
   \centering
   \maybefigure{move_triggers_triggers}{\linewidth}
+  % DRAFT v26 (Dec 20): PNT+ in panel D expanded as in Section 6 (the prime number theorem and beyond).
   \caption{Tactics, position and moves in the Mathlib sample.
   \textbf{(A)} Switches divided by the shuffle expectation (the rate expected when the proof's own labels are shuffled), by the family of the tactic that makes
   the move, for the consensus (the area both Claude judges give a step) and for each Claude judge alone.
@@ -75,7 +77,7 @@ comparison across corpora is between the library and research projects only.
   the same proofs with their areas shuffled.
   \textbf{(C)} Ratio by the move's relative position in the proof (tenths).
   \textbf{(D)} Share of steps in the area of the theorem's statement, by relative position, for
-  Mathlib and the prime number theorem project (PNT+), each against its own shuffled steps (dashed).
+  Mathlib and PNT+ (the prime number theorem and beyond), each against its own shuffled steps (dashed).
   Bands and bars are 95\% bootstrap intervals over proofs.}
   \label{fig:triggers}
 \end{figure}
@@ -217,12 +219,14 @@ project, from 1.33 [1.16, 1.51] in PFR to 1.88 [1.72, 2.08] in PNT+ (Figure~\ref
 Disagreement does not depend on position in the proof once context is fixed (26--28\% in every tenth
 of a Mathlib proof).
 
-\paragraph{Boundary disagreements are about where the switch happens.}
+% DRAFT v26 (Dec 20): "most" -> "many (41.5% in Mathlib)": the exact before/after split is under half; 92% only says a
+% neighbour's area is given. Heading softened to match; "null" -> "under permutation".
+\paragraph{Many boundary disagreements are about where the switch happens.}
 At 41.5\% of Mathlib's boundary disagreements, one judge gives the area of the run before and the other
 the area of the run after, against 1.7\% [1.4, 2.2] if the judges' codes were permuted among
 disagreeing steps. In 92\% of them at least one judge gives a neighbour's area (26\% under
-permutation). The same pattern holds in every project (exact split 25--42\% against a null of 4--11\%).
-So most boundary disagreements are not about whether the proof changes area, but about at which step
+permutation). The same pattern holds in every project (exact split 25--42\% against 4--11\% under permutation).
+So many boundary disagreements (41.5\% in Mathlib) are not about whether the proof changes area, but about at which step
 the change counts as happening. Moving a switch by one step changes neither the number of switches nor
 the shuffle expectation, so this kind of disagreement leaves the ratio almost unchanged.
 
@@ -274,10 +278,14 @@ ratio towards 1. The judges' disagreements are not independent: they cluster alo
 concentrate at boundaries. Two questions follow. Could disagreements of this shape manufacture the
 runs the paper reports, and how far could they move the ratio?
 
+% DRAFT v26 (Dec 20): proof sets named (fill.csv: 7,779 for the dropped version, 8,423 for one judge's code) and the
+% third-decimal difference from Table 7 (0.710 on 7,781; 0.722 and 0.711 on every shown step) stated.
 We answer by keeping the disagreeing steps and filling them in several ways
-(Figure~\ref{fig:triggers-disagree}C). Dropping them, as the paper does, gives 0.71 [0.70, 0.73].
+(Figure~\ref{fig:triggers-disagree}C). Dropping them, as the paper does, gives 0.71 [0.70, 0.73] on these 7{,}779
+proofs (0.71 [0.70, 0.72] on the 7{,}781 of Table~\ref{tab:prevalence}).
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result.
-Using Haiku's code or Sonnet's code throughout gives 0.72 and 0.72, and taking one of the two at random
+Using Haiku's code or Sonnet's code throughout gives 0.72 and 0.72 on all 8{,}423 proofs (Table~\ref{tab:prevalence}'s
+single-judge rows, 0.722 and 0.711, differ in the third decimal), and taking one of the two at random
 for each step gives 0.82 [0.82, 0.83]. Filling each disagreeing step with the area of its consensus
 neighbours manufactures runs and gives 0.50 [0.49, 0.51]; this is how far noise that copies context
 could push the ratio down. The opposite extreme takes, at each disagreeing step, whichever of the two

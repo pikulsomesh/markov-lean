@@ -13,12 +13,12 @@
 \subsection{Proofs, goals and the goal tree}
 \label{sec:data}
 % DRAFT
-% DRAFT v26 (Dec 20): nested blocks are counted once by the analysis, not by the extractor (Appendix P)
+% DRAFT v26 (Dec 20): nested blocks are counted once by the analysis, not by the extractor (Appendix P); round 3: short proofs can still change area ("very short"); Table 3 lists the main sets, not all
 Each proof is a sequence of goal states $\state_0,\dots,\state_n$, where $\state_t$ is the pretty-printed goal before
 tactic $t$, from the random training split of LeanDojo Benchmark 4, which records each goal and tactic of a
-Mathlib proof \citep{yang2023leandojo}; this ordered list is the \emph{trace}. Most traced proofs are too short to
-change area, so we keep the \resNumProofs{} proofs with at least 8 tactics (\resNumSteps{} steps;
-Appendix Table~\ref{tab:data}). Each result names its subset of these proofs; Appendix Table~\ref{tab:proofsets} lists them all, including an
+Mathlib proof \citep{yang2023leandojo}; this ordered list is the \emph{trace}. Most traced proofs are very short,
+so we keep the \resNumProofs{} proofs with at least 8 tactics (\resNumSteps{} steps;
+Appendix Table~\ref{tab:data}). Each result names its subset of these proofs; Appendix Table~\ref{tab:proofsets} lists the main ones, including an
 area-stratified sample of 2{,}114 and 2{,}000 further proofs drawn at random. A step works on one goal and leaves new ones, so a proof is a tree of goals that the trace
 writes down in one order. We recover the tree by matching printed goals to
 the step that created them; 8.7\% of the steps after a proof's first, mostly goals made inside terms, stay unlinked
@@ -34,7 +34,7 @@ the same order (Appendices~\ref{app:projects-like} and~\ref{app:repo-order-compa
 % results/rebuild/transfer/REPORT.md, results/reframe/annotation_matrix/pairs.csv, results/reframe/haiku_proof_view
 % and results/rebuild/judge_stability/REPORT.md).
 % DRAFT
-% DRAFT v26 (Dec 20): round 2: the four per-step contexts named "one-goal" at first use (Section 4 uses the term); "held" cut to keep length
+% DRAFT v26 (Dec 20): round 2: the four per-step contexts named "one-goal" at first use (Section 4 uses the term); "held" cut to keep length; round 3: one-goal contexts label one goal per request (goal + neighbours shows three goals)
 Each judge assigns a two-digit MSC 2020 code to each step (48 evenly spaced steps in the few longer proofs). The prompt
 asks for the area of the goal's mathematics, not of the tactic, and gives \emph{bookkeeping goals}, such as
 introducing variables or splitting a conjunction, the area of the surrounding argument
@@ -43,8 +43,8 @@ smaller samples, NVIDIA's Nemotron~3.5 Super and Z.ai's GLM~5.3 Flash label from
 Appendix Table~\ref{tab:judge-models}). All were queried in
 November and December 2026. What a judge reads in one request, its \emph{reading context}, is a variable we set with
 judge and proofs fixed (Figure~\ref{fig:overview}C). In the \cWhole{} context a judge gets one request per proof
-and answers with every step's label; these are the main labels. In the four \emph{one-goal} contexts it gets one request per
-step showing the goal and its tactic, plus the statement in \cStmt, the two neighbouring goals in \cNbr{} and cited
+and answers with every step's label; these are the main labels. In the four \emph{one-goal} contexts it labels one goal per
+request, shown with its tactic, plus the statement in \cStmt, the two neighbouring goals in \cNbr{} and cited
 lemma names in \cLem.
 
 % DRAFT
@@ -61,13 +61,13 @@ use the consensus unless they say otherwise.
 % results/rebuild/one_goal_wide/REPORT.md (8,184 proofs of 8+ kept tactics); arrival across 35 judge pairs and groups,
 % results/rebuild/judge_stability/REPORT.md; expert, Appendix expert-blind. The old proof-set table moved to the
 % appendix (label tab:proofsets kept).
-% DRAFT v26 (Dec 20): Table 1: ARI row says 0 of 7 pairs on Mathlib; last row shortened to one line ("confirm") to keep the table height; round 2: the Sonnet lift 0.91 is on 8,191 proofs (arrival_baseline), "(beyond base rates)" cut (the caption defines lift)
+% DRAFT v26 (Dec 20): Table 1: ARI row says 0 of 7 pairs on Mathlib; last row shortened to one line ("confirm") to keep the table height; round 2: the Sonnet lift 0.91 is on 8,191 proofs (arrival_baseline), "(beyond base rates)" cut (the caption defines lift); round 3: next-step order defined as Figure 3C's lag-1 distance minus the shuffle's (one_goal_wide REPORT, lag-1 mixing excess); goal only in italics macro; "whole" to "one answer" as in row 1; order moved by "answer format and context" (the two samples rank them differently); lift values are lift-rank correlations, 0.63 against goal only, 0.91 against Sonnet (arrival_baseline REPORT)
 \begin{table*}[t]
   \caption{What each result depends on. Each row compares the same Mathlib proofs and steps (a subset where a row names one) under a reference
   labelling, whole-proof labels of Claude Haiku or of the consensus (second column), and the labellings in the fourth
-  column. Goal only: Haiku reads one goal per request, theorem name and statement hidden. One step per request: Haiku sees the whole proof and labels one step per request. Potential: a score per area, higher where switches go more than they leave; effective destinations: 2 to the entropy of where switches go; next-step order: excess over a shuffle (Section~\ref{sec:transitions}). Rankings: rank correlation
+  column. \ctx{Goal only}: Haiku reads one goal per request, theorem name and statement hidden. One step per request: Haiku sees the whole proof and labels one step per request. Potential: a score per area, higher where switches go more than they leave; effective destinations: 2 to the entropy of where switches go; next-step order: the lag-1 distance of Figure~\ref{fig:transitions}C minus its shuffle value. Rankings: rank correlation
   over areas of the potentials, or of the shares of switches arriving in each area, with the reference labels (1: same
-  order). Lift: an area's share of switch arrivals over its share of labelled steps. Modularity: share of switches inside groups beyond chance. ARI: adjusted Rand index (0 chance, 1 identical). Brackets: 95\% bootstrap intervals over proofs.}
+  order). Lift: an area's share of switch arrivals over its share of labelled steps. Modularity: share of switches inside groups beyond chance. ARI: adjusted Rand index (0 chance, 1 identical). Brackets: 95\% intervals.}
   \label{tab:depends}
   \centering\footnotesize
   \setlength{\tabcolsep}{4pt}
@@ -75,13 +75,13 @@ use the consensus unless they say otherwise.
     \toprule
     Result (proofs) & Reference & Reference value & Other labellings & Moved by \\
     \midrule
-    Proofs that switch (7{,}781) & consensus & 35.9\% [34.8, 37.0] & one judge 55.4\% to 61.2\%; latent-class 56.5\%; a labeller with no language model, on consensus steps, 22.1\% (7{,}312); Haiku on 1{,}826 stratified proofs, one answer 59.8\%, one step per request 40.4\%, goal only 41.2\% & labelling rule, answer format \\
-    Order, $\rho_{\mathrm{wp}}$ (8{,}423) & Haiku & 0.845 [0.831, 0.859] & goal only 0.986 [0.966, 1.004]; Sonnet 0.863; on 2{,}000 random proofs, one step per request 0.915 between whole 0.828 and goal only 0.960 & answer format, then context \\
-    Next-step order beyond a shuffle (8{,}184) & Haiku & 0.083 & goal only 0.019; Sonnet 0.070 & reading context \\
-    Effective destinations (8{,}184) & Haiku & 10.9 & goal only 8.2 ($-2.7$ [$-3.0$, $-2.4$]); Sonnet 9.9 & reading context \\
-    Asymmetry explained by potentials (8{,}184) & Haiku & 51\% & goal only 30\%; Sonnet 58\% & reading context \\
-    Ranking of potentials (8{,}184) & Haiku & -- & goal only 0.51 [0.20, 0.74]; Sonnet 0.69 [0.55, 0.79]; on the stratified sample, one step per request 0.02 [$-0.48$, 0.49] (1{,}787) and goal only 0.22 [$-0.22$, 0.65] (2{,}065) & context and judge \\
-    Where switches arrive (8{,}184) & Haiku & -- & goal only 0.88 [0.85, 0.92]; Sonnet 0.94; lift 0.63 and 0.91 (Sonnet, 8{,}191) & least \\
+    Proofs that switch (7{,}781) & consensus & 35.9\% [34.8, 37.0] & one judge 55.4\% to 61.2\%; latent-class 56.5\%; a labeller with no language model, on consensus steps, 22.1\% (7{,}312); Haiku on 1{,}826 stratified proofs, one answer 59.8\%, one step per request 40.4\%, \cGoal{} 41.2\% & labelling rule, answer format \\
+    Order, $\rho_{\mathrm{wp}}$ (8{,}423) & Haiku & 0.845 [0.831, 0.859] & \cGoal{} 0.986 [0.966, 1.004]; Sonnet 0.863; on 2{,}000 random proofs, one step per request 0.915 (one answer 0.828, \cGoal{} 0.960) & answer format and context \\
+    Next-step order beyond a shuffle (8{,}184) & Haiku & 0.083 & \cGoal{} 0.019; Sonnet 0.070 & reading context \\
+    Effective destinations (8{,}184) & Haiku & 10.9 & \cGoal{} 8.2 ($-2.7$ [$-3.0$, $-2.4$]); Sonnet 9.9 & reading context \\
+    Asymmetry explained by potentials (8{,}184) & Haiku & 51\% & \cGoal{} 30\%; Sonnet 58\% & reading context \\
+    Ranking of potentials (8{,}184) & Haiku & -- & \cGoal{} 0.51 [0.20, 0.74]; Sonnet 0.69 [0.55, 0.79]; on the stratified sample, one step per request 0.02 [$-0.48$, 0.49] (1{,}787) and \cGoal{} 0.22 [$-0.22$, 0.65] (2{,}065) & context and judge \\
+    Where switches arrive (8{,}184) & Haiku & -- & \cGoal{} 0.88 [0.85, 0.92]; Sonnet 0.94; lift ranks 0.63; Sonnet's 0.91 (8{,}191) & least \\
     Two groups of areas (7{,}779) & consensus & modularity 0.264 & ARI above 0 in 2 of 26 other-family pairs (0 of 7 on Mathlib) & judge family \\
     A given switch is right (50) & consensus & -- & two raters confirm 7 and 4 of 50 switches & not validated \\
     \bottomrule
