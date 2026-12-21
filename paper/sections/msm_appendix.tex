@@ -22,18 +22,16 @@ $t_i(\lag) = -\lag/\ln |\lambda_i(\lag)|$ should stop changing with $\lag$
 if the dynamics are Markovian, and the Chapman--Kolmogorov test checks that
 $\T(\lag)^k \approx \T(k\lag)$ \citep{prinz2011markov}. We also required a
 spectral gap (the ratio $t_{10}/t_{11}$ at least 1.5, with $t_1$ the infinite
-timescale of the stationary process, as in Figure~\ref{fig:its}A). A proof runs one way, from its statement to no goals, so we refit every
-setting with a non-reversible estimate coarse-grained by G-PCCA, the
-generalization of PCCA+ to non-reversible dynamics, and with an
-absorbing end state. We then compare the macrostates with the judges'
+timescale of the stationary process, as in Figure~\ref{fig:its}A).
+% DRAFT v28 (Dec 21): non-reversible (G-PCCA) and absorbing-state refits cut: no results file in the repo or on the author's Mac.
+We then compare the macrostates with the judges'
 consensus by normalized mutual information (NMI, Equation~\ref{eq:nmi}), against a baseline that labels each proof by its Mathlib
 folder.
 
 \subsection{Results}
 \label{sec:msm-results}
 % DRAFT v26 (Dec 20): slowest timescale against the longest proof (128 steps, msm_report.json); 43% -> 41% of proofs
-% in one microstate (3,462 of 8,423, results/pilot3/msm/assignments.parquet). Absorbing end state moves the large
-% set's share by more than 1.5 points (results/real-nonrev/README.md, per-setting table); sentence split by fit. Failed checks named
+% in one microstate (3,462 of 8,423, data/repro/pilot_msm/assignments.parquet). Failed checks named
 % (3 of 9 in data/repro/pilot_msm/msm_report.json: its_converged, spectral_gap, chapman_kolmogorov).
 % DRAFT v27 (Dec 21): round 11: Chapman-Kolmogorov failure traced to M9 (micro_to_macro.npy: microstate 55 alone;
 % assignments.parquet: 0 transitions into it at lags 2 to 4; ck_test.csv: 0.848 at lag 2, M9 to M9, every pair out
@@ -44,26 +42,25 @@ timescales still change with the lag, the slowest (\resSlowestTimescale{}
 steps) is longer than every proof in the fit (at most 128 steps), and \resChecksFailed{} of the nine model
 checks (settled timescales, spectral gap and Chapman--Kolmogorov) are not met, the last only at macrostate M9,
 whose one microstate no other microstate enters at lags 2 to 4, so it drops out of the connected set $\T(k\lag)$ is
-estimated on; every probability out of the other macrostates agrees within 0.011. One macrostate holds 86--98\% of steps over 12 settings of
-microstate count and lag, the spectral gap ratio stays between 1.01 and 1.24
-against the 1.5 we asked for. A non-reversible fit with G-PCCA changes the
-large set's share by at most 1.5 points; an absorbing end state lowers it to
-76--90\% only at 100 microstates and lags 1 to 3, and moves it by at most 2.3
-points elsewhere.
+estimated on; every probability out of the other macrostates agrees within 0.011.
+% DRAFT v28 (Dec 21): the 12-setting sweep, the non-reversible and absorbing-state fits, the AMI ranges and the
+% detailed-balance check had no results file in the repo or on the author's Mac (results/real-nonrev never committed);
+% replaced by the chosen fit's values: macrostate M10 holds 96.3% of the 128,559 steps (assignments.parquet), spectral
+% gap ratio 1.086 against 1.5 (msm_report.json checks.spectral_gap).
+One macrostate holds 96\% of steps, and the spectral gap ratio is 1.09 against the 1.5 we asked for.
 Against the judges the macrostates reach NMI \resMacroNMI{}, below the
 \resFolderNMI{} of the Mathlib-folder baseline
 (Table~\ref{tab:areas}, Figure~\ref{fig:areas}).
 % DRAFT: unmeasured k-means comparison removed.
-The failure lies in the
-coarse-graining, not in the geometry of goal states. The microstates carry
-area signal against the Mathlib folder: their adjusted mutual information
-(AMI), the NMI corrected for chance, is 0.37--0.40, and on full goal
+% DRAFT v28 (Dec 21): round 18: microstate NMI 0.381 on the same 113,952 steps (data/repro/significance.json pilot_score.microstates).
+The failure appears to lie in the
+coarse-graining rather than in the geometry of goal states: the fit's 200 microstates reach NMI 0.38 against
+the judges on the same steps, against \resMacroNMI{} for the macrostates, and on full goal
 states 68\% of a step's nearest neighbours from other files share its area
 (Appendix~\ref{app:embed}). PCCA+ looks for sets that the dynamics leave
 slowly, and goal-state text changes far more between proofs than within one:
 41\% of proofs never leave their microstate. The slow sets it finds are
-therefore a few long proofs and one large remainder, and the macrostates keep
-little of the microstates' signal (AMI 0.10--0.18).
+therefore a few long proofs and one large remainder.
 
 \subsection{Model checks}
 \label{app:checks}
@@ -77,8 +74,7 @@ Figure~\ref{fig:ck-full} the test for every pair. The nine small macrostates
 % DRAFT v26 (Dec 20): 'the baselines' -> one baseline and two nulls, as in the table; small macrostates are one or
 % two microstates each (micro_to_macro.npy sizes 2,1,...,1,190).
 are one or two microstates each (two for M1), made slow by a few long proofs,
-not areas, and our
-check finds no departure from detailed balance on the macrostate chain.
+not areas.
 Table~\ref{tab:areas} scores the macrostates, the Mathlib-folder baseline and two
 shuffled-label nulls against the judges' consensus areas.
 
