@@ -38,6 +38,7 @@
 % DRAFT
 % DRAFT v26 (Dec 20): round 5: sphere packing is traced at the human-led revision 03cb63c with open proofs (configs/cases/sphere_packing.yaml; Appendices E, Q.1, R.4), not the AI-finished one
 % DRAFT v27 (Dec 21): trim 4b: the extractor sentence moved here from Section 2.1 (wording kept; "extractor order" defined where it is used)
+% DRAFT v27 (Dec 21): round 8: closing pointer adds Appendix R.1 (app:wt:rh), where the Riemann hypothesis repository's results are; Q.1 gives only its revision
 \paragraph{Which repositories.} We trace research formalizations, each at one revision, with our own extractor,
 not LeanDojo, and label them with the Claude judges reading whole proofs. The extractor lists the tactics of a \texttt{have} block (a local lemma proved inside the proof) right after it (\emph{extractor order});
 we count nested tactic blocks once (Appendices~\ref{app:projects-like} and~\ref{app:repo-order-compare}). Four are mostly written by people: the prime number theorem and beyond (PNT+),
@@ -45,7 +46,7 @@ Carleson's theorem, sphere packing in dimension 8 (a human-led revision with som
 polynomial Freiman--Ruzsa conjecture (PFR), well known projects rather than a random sample. Two more are the Navier--Stokes and Euler parts of one repository on finite-time
 blowup that, by its own description, an AI system mostly wrote, and a repository on the Riemann hypothesis has StepFun
 labels only. For these three we checked only that no traced tactic contains \texttt{sorry}, Lean's placeholder for a
-missing proof, and treat them as corpora of proof steps, not as checked claims (Appendix~\ref{app:case-pairs}).
+missing proof, and treat them as corpora of proof steps, not as checked claims (Appendices~\ref{app:case-pairs} and~\ref{app:wt:rh}).
 
 % DRAFT v26 (Dec 20): duplicated "a repository" removed; single-judge claim scoped to what Appendix Q shows (overall, not binned)
 \paragraph{More proofs change area.} Under the consensus, 67.4\% to 80.4\% of the proofs in the human-written
@@ -56,19 +57,20 @@ parts), and more proofs switch with either Claude judge alone (Appendix~\ref{app
 
 % DRAFT
 % DRAFT v26 (Dec 20): the 5% bound attributed to the pooled interval
+% DRAFT v27 (Dec 21): trim2 4d: cut the parenthesis "(the four human-written repositories and the two AI-written parts)" ("Which repositories" and the Figure 4 caption define the six)
 \paragraph{The same order within proofs.} Figure~\ref{fig:repositories}B gives each repository's $\rho_{\mathrm{wp}}$
 over Mathlib's, with Mathlib's steps in extractor order (0.862 [0.839, 0.885]) as the repositories are traced. Pooled
-over the six (the four human-written repositories and the two AI-written parts) the ratio is 1.009 [0.972, 1.047]; no repository's interval excludes 1, and the pooled one excludes a
+over the six the ratio is 1.009 [0.972, 1.047]; no repository's interval excludes 1, and the pooled one excludes a
 difference in order from Mathlib above about 5\% (Appendix~\ref{app:repo-order-compare}).
 
 % DRAFT v26 (Dec 20): the leave-one-out matrix is estimated on five corpora (two are parts of one repository); round 2: "higher" to "similar" top-3 accuracy (paired difference -3.0 [-6.4, +0.5] points, Appendix K.8); round 3: "leave one project out" to "leave one out"; 56.5% is the frequencies', 53.5% the matrix's (transfer REPORT)
 % DRAFT v27 (Dec 21): trim 6d: run-in heading shortened (the claim is in the first result sentence)
+% DRAFT v27 (Dec 21): trim2 4c: "With either leave-one-out matrix the intervals of Carleson's theorem and sphere packing include 0, and" cut to "PFR contributes most (Figure 4C)"; the full statement is in Appendices transfer and transfer-human
 \paragraph{Transfer from Mathlib.} We score how well a switch matrix
 predicts the area a switch goes to, by log loss in bits per switch, using Mathlib's consensus matrix or one estimated
 on the other five corpora (leave one out). Mathlib's log loss minus the other's is $-0.40$ [$-0.53$,
 $-0.23$] bits for the human-written repositories (Figure~\ref{fig:repositories}C), $-0.43$ [$-0.57$, $-0.27$] when the
-leave-one-out matrix uses only the other human-written ones. With either leave-one-out matrix the intervals of Carleson's
-theorem and sphere packing include 0, and PFR contributes most; Mathlib's destination frequencies alone have similar
+leave-one-out matrix uses only the other human-written ones. PFR contributes most (Figure~\ref{fig:repositories}C); Mathlib's destination frequencies alone have similar
 top-3 accuracy (56.5\%; matrix 53.5\%; Appendices~\ref{app:transfer} and~\ref{app:transfer-human}).
 
 % DRAFT v27 (Dec 21): trim 6b: heading "A bounded note on the AI-written repository." renamed; trim 6c: ", from one repository," cut (said in "Which repositories")

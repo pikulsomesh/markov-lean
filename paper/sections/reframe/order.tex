@@ -28,9 +28,7 @@
 \section{Order depends on how the judge reads and answers}
 \label{sec:switches}
 
-% DRAFT
-Here we ask whether the order of switches depends on how the judge reads and answers, comparing a judge that labels all goals of
-a proof in one answer with one that reads one goal, on the same steps.
+% DRAFT v27 (Dec 21): trim2 3d: the opening sentence ("Here we ask whether the order of switches depends on how the judge reads and answers, ...") cut; it restates the title and Section 2.2's contexts
 
 % DRAFT
 % DRAFT v26 (Dec 20): pointer to Appendix C, which states 0.71, 0.90 and 0.94 (C.1 is the simulation check); round 2: the two conditions of 0.934 to 0.992 as Appendix F.15 states them (no order in F pairs, no error runs along the tree), "the first assumption" to "those assumptions"
@@ -44,26 +42,27 @@ one-step label shifts the data allow, give 0.934 to 0.992 if steps not joined by
 % DRAFT
 % DRAFT v26 (Dec 20): Table 1 pointer moved to the values it prints; "close the gap" (used for the other direction below) replaced by "adds order"; round 3: lemma names add "little" (1.000 against 1.019); the adjacent/far rates named as whole proof against goal only on the 2,114 proofs (adjacent_far REPORT); StepFun lowers "its own" rate; two phrases cut; round 5: StepFun paired ratio pointer to F.1 (names-hidden-vs-batched), where it is printed; "Mathlib" cut to keep length
 % DRAFT v27 (Dec 21): trim 3d: Haiku's adjacent and distant matched switch rates moved to Appendix adjacent-far; the StepFun sentence kept, its subject named
+% DRAFT v27 (Dec 21): trim2 3a: StepFun's four matched switch rates (16.4% to 8.0%, distant 16.2% to 9.2%) moved to Appendix adjacent-far, whose table prints them; the sentence keeps the paired ratio
 \paragraph{The reading context.} On all \resNumProofs{} proofs, Haiku's whole-proof labels have
 $\rho_{\mathrm{wp}} = 0.845$ [0.831, 0.859] and its goal-only labels 0.986 [0.966, 1.004] (Table~\ref{tab:depends}), a
 paired ratio of 0.857 [0.837, 0.879]. On the 2{,}114-proof sample, the statement
 adds little order (\cStmt, 0.989); on 2{,}000 of these proofs, two neighbouring goals add about half (\cNbr, 0.941 [0.913, 0.972]) and
-cited lemma names little (\cLem, 1.000). Reading the whole proof, not one goal, lowers the
-StepFun judge's matched switch rate more at adjacent pairs (16.4\% to 8.0\%, distant 16.2\% to 9.2\%), for a
-paired ratio of \cWhole{} over \cGoal{} of 0.853 [0.792, 0.919] on 982 proofs
+cited lemma names little (\cLem, 1.000). The StepFun judge moves the same way: its paired ratio of \cWhole{} over
+\cGoal{} is 0.853 [0.792, 0.919] on 982 proofs
 (Appendices~\ref{app:one-goal-wide}, \ref{app:names-hidden-vs-batched}, \ref{app:claude-one-goal} and~\ref{app:adjacent-far}).
 
 % DRAFT
 % DRAFT v26 (Dec 20): round 2: the proof-area ratio is now 0.988 (Appendix F.9, no label against no bookkeeping line; 0.997 drops both lines) and the request is said to be an extra one for a whole-proof area; "proof-level label" (undefined) replaced; bookkeeping ratio now the 1,826-proof value of the cited Appendix F.7 (0.992, as F.9's 0.997); "between whole-proof and goal-only labels" cut to keep length; round 3: "readings" to "accounts" (reading means the reading context); "unchanged" to "within 5%" (intervals reach 0.957); round 5: copying control given per judge with intervals (D.7: Haiku 1.03 [0.99, 1.08], Sonnet 0.98 [0.94, 1.02]); four phrases shortened to keep length
 % DRAFT v27 (Dec 21): trim 3e: the bookkeeping and whole-proof-area controls compressed to one clause (ratios 0.992 and 0.988 in Appendices haiku-proof-view and haiku-no-proof-label); trim 3b: the closing 31% to 65% restatement cut, pointers moved to the previous sentence
+% DRAFT v27 (Dec 21): trim2 3b: cut ", or 0.929 [0.884, 0.974] with sentence-encoder cells" (Appendices proof-view-step and embedding-cells); trim2 3c: cut "labelled in full"
 \paragraph{Two accounts.} On one account, the context tells the judge something true: a bookkeeping goal has no area
 of its own, and its neighbours show which argument it serves. On the other, the labels depend on each other because
 the judge writes them in one answer. Asking for one step's label per request with the whole proof in view separates
 the two. On 2{,}000 random Mathlib proofs, Haiku's labels then give $\rho_{\mathrm{wp}} = 0.915$ [0.884,
 0.951], against 0.828 [0.800, 0.857] for its whole-proof labels and 0.960 [0.926, 0.998] for its goal-only labels of
 the same proofs: answering one step at a time closes 65\% [37\%, 106\%] of the gap (paired ratio 1.104 [1.057, 1.159]; Figure~\ref{fig:reliability}B), and what
-remains against the goal-only labels is 0.952 [0.905, 1.007], or 0.929 [0.884, 0.974] with sentence-encoder cells. On
-the 1{,}826 stratified proofs labelled in full it closes 31\% [1\%, 61\%] (0.907, between 0.857 and 1.022). The dependence is not plain copying: shown 300 proofs' steps
+remains against the goal-only labels is 0.952 [0.905, 1.007]. On
+the 1{,}826 stratified proofs it closes 31\% [1\%, 61\%] (0.907, between 0.857 and 1.022). The dependence is not plain copying: shown 300 proofs' steps
 shuffled, neither Claude judge carries an area along the order it reads (0.98 [0.94, 1.02] and 1.03 [0.99, 1.08]), nor do the prompt's bookkeeping
 instruction or its extra whole-proof area request explain it (Appendices~\ref{app:proof-view-wide}, \ref{app:reading-order}, \ref{app:haiku-proof-view}
 and~\ref{app:haiku-no-proof-label}).

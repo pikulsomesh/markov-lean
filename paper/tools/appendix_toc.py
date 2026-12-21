@@ -145,7 +145,8 @@ SUPPORTS = {
     "app:one-goal-wide": r"Table~\ref{tab:depends}, every Mathlib proof, Secs.~\ref{sec:switches} and~\ref{sec:transitions}",
     "app:arrival-baseline": r"arrival against base rates, Sec.~\ref{sec:transitions}",
     "app:transfer-human": r"transfer from human-written repositories, Sec.~\ref{sec:projects}",
-    "app:embedding-cells": r"sentence-encoder cells, Sec.~\ref{sec:switches}",
+    # DRAFT v27 (Dec 21): trim2 3b: Section 4 no longer mentions sentence-encoder cells; Section 2.3 (sec:coherence-def) cites this appendix.
+    "app:embedding-cells": r"sentence-encoder cells, Sec.~\ref{sec:coherence-def}",
     "app:retrieval-recall": r"area filter and transition-aware retrieval, Sec.~\ref{sec:premises}",
     "app:main-figures": r"reading contexts and goal tree in full, Secs.~\ref{sec:reliability} and~\ref{sec:switches}",
     "app:triggers-terms": r"definitions for App.~\ref{app:triggers}",

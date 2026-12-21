@@ -54,7 +54,7 @@
     7{,}578 & as 8{,}184, 2+ consensus steps; moves and switch rates, Sec.~\ref{sec:transitions}, \ref{sec:projects} \\
     7{,}779 & as 7{,}578, no second length filter; potentials, endpoints, mixing, groups (Figure~\ref{fig:transitions}); transfer \\
 % DRAFT v27 (Dec 21): round 7: the 7,312 row names the constant labeller (three labellers in Appendix goal-constants use no language model).
-    7{,}312 & of the 7{,}781, 2+ steps with consensus labels and labels from the constant labeller, which uses no language model; Table~\ref{tab:depends} \\
+    7{,}312 & of the 7{,}781, 2+ steps with consensus and constant-labeller labels; Table~\ref{tab:depends} \\
     2{,}114 & first 2{,}000 of the area-stratified order and 114 with expert-sample steps; three reading contexts \\
     2{,}000 & of the 2{,}114; two more contexts, tree edges \\
     1{,}826 & of the 2{,}114; one step per request \\
@@ -125,14 +125,15 @@ on an Apple M2 computer with 16 GB of memory, the prover on its integrated graph
 % DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
 and non-reversible fits of that model (Appendix~\ref{app:msm}), the matched-ratio analysis of Appendix~\ref{app:confound} and its goal-only classifier ran on
 4-core cloud machines without a GPU. The Claude judges ran through the
+% DRAFT v27 (Dec 21): round 8: the small local judge (Qwen 2.5 7B) ran through Ollama, not a hosted endpoint (Table judge-models; judge-prompt paragraph); said here and in the cost sentence below
 Anthropic Message Batches application programming interface (API), and the judges from other families through
-hosted inference endpoints.
+hosted inference endpoints or, for the small local judge, Ollama.
 % DRAFT v27 (Dec 21): trim 8c: the API costs of the paid runs, gathered here from Appendices claude-one-goal,
 % proof-view-step and search (values unchanged: claude_one_goal.tex, haiku_proof_view.tex, the no-proof-label run and
 % numbers/haiku-search.tex resHSUsd). The random-proof one-step run has no cost in the text, so it has no row.
 % DRAFT v27 (Dec 21): round 7: row added for the random-proof one-step run (15.10, data/repro/claude_proof_view_wide/summary.json,
 % 29,237 requests); text and caption now claim only the seven runs listed (other paid runs, such as the production labelling, have no row).
-Table~\ref{tab:compute-cost} gives the API cost of seven paid runs; the judges from other families ran on free hosted endpoints.
+Table~\ref{tab:compute-cost} gives the API cost of seven paid runs; the judges from other families ran on free hosted endpoints or locally.
 
 \begin{table}[h]
   \caption{API cost of the paid runs listed (not every paid run), in US dollars, with the appendix of each run; the labelling runs used the batch interface.}
@@ -142,7 +143,8 @@ Table~\ref{tab:compute-cost} gives the API cost of seven paid runs; the judges f
     \toprule
     Run & Appendix & Cost (\$) \\
     \midrule
-    Haiku, one goal per request & \ref{app:claude-one-goal} & 19.51 \\
+    % DRAFT v27 (Dec 21): round 8: the $19.51 run also relabelled the 2,000 proofs whole without the bookkeeping line (claude_one_goal.tex; data/repro/README.md, #no_bookkeeping); row label says so
+    Haiku, one goal per request; \cWhole{} without the bookkeeping line & \ref{app:claude-one-goal} & 19.51 \\
     Sonnet, one goal per request & \ref{app:claude-one-goal} & 33.77 \\
     Haiku, \cNbr{} and \cLem{} & \ref{app:claude-one-goal} & 10.29 \\
     Haiku, one step per request, 1{,}826 area-stratified proofs & \ref{app:haiku-proof-view} & 15.83 \\

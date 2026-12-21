@@ -62,6 +62,7 @@ use the consensus unless they say otherwise.
 % DRAFT v26 (Dec 20): Table 1: ARI row says 0 of 7 pairs on Mathlib; last row shortened to one line ("confirm") to keep the table height; round 2: the Sonnet lift 0.91 is on 8,191 proofs (arrival_baseline), "(beyond base rates)" cut (the caption defines lift); round 3: next-step order defined as Figure 3C's lag-1 distance minus the shuffle's (one_goal_wide REPORT, lag-1 mixing excess); goal only in italics macro; "whole" to "one answer" as in row 1; order moved by "answer format and context" (the two samples rank them differently); lift values are lift-rank correlations, 0.63 against goal only, 0.91 against Sonnet (arrival_baseline REPORT); round 5: asymmetry row marked "no intervals" (none exists in one_goal_wide REPORT or K.12)
 % DRAFT v27 (Dec 21): round 7: last row "ARI above 0" to "ARI beyond chance" (the count is of pairs whose whole interval lies above 0; judge_stability REPORT section 0); "of" counts to slashes to keep length
 % DRAFT v27 (Dec 21): trim 5a: "(no intervals)" cut from the asymmetry row; trim 2i: last row ("A given switch is right", "not validated") cut (Section 3 reports the two raters)
+% DRAFT v27 (Dec 21): round 8: groups row leads with the Mathlib count, as the caption says rows are on Mathlib proofs (judge_stability REPORT section 0: ARI above 0 in 0 of 7 Mathlib, 2 of 7 human-written, 0 of 12 AI-written other-family pairs)
 \begin{table*}[t]
   \caption{What each result depends on. Each row compares the same Mathlib proofs and steps (a subset where a row names one) under a reference
   labelling, whole-proof labels of Claude Haiku or of the consensus (second column), and the labellings in the fourth
@@ -82,7 +83,7 @@ use the consensus unless they say otherwise.
     Asymmetry explained by potentials (8{,}184) & Haiku & 51\% & \cGoal{} 30\%; Sonnet 58\% & reading context \\
     Ranking of potentials (8{,}184) & Haiku & -- & \cGoal{} 0.51 [0.20, 0.74]; Sonnet 0.69 [0.55, 0.79]; on the stratified sample, one step per request 0.02 [$-0.48$, 0.49] (1{,}787) and \cGoal{} 0.22 [$-0.22$, 0.65] (2{,}065) & context and judge \\
     Where switches arrive (8{,}184) & Haiku & -- & \cGoal{} 0.88 [0.85, 0.92]; Sonnet 0.94; lift ranks 0.63; Sonnet's 0.91 (8{,}191) & least \\
-    Two groups of areas (7{,}779) & consensus & modularity 0.264 & ARI beyond chance in 2/26 other-family pairs (0/7 on Mathlib) & judge family \\
+    Two groups of areas (7{,}779) & consensus & modularity 0.264 & ARI beyond chance in 0/7 other-family pairs on Mathlib (2/26 with repositories) & judge family \\
     \bottomrule
   \end{tabular}
 \end{table*}
@@ -102,11 +103,12 @@ a shuffle of the proof's own labels are
 \end{align}
 % DRAFT
 % DRAFT v26 (Dec 20): round 2: Section 5 gives a shuffle value only for some quantities ("each" to "several"); the sentence-encoder check covers the main ratios of Appendix F.5, not every ratio
+% DRAFT v27 (Dec 21): trim2 3e: "but consecutive goals are near copies, so a labeller that reads one goal also gives runs. We therefore" shortened to a clause pointing to Section 1, which makes the argument
 The \emph{shuffle control} puts each proof's labelled steps in a random order: it keeps which areas a proof uses and
 how often, and loses only their order. Section~\ref{sec:transitions} compares several structural quantities with
 their values under this control, so that what remains is carried by the order of steps. The raw ratio
-$\rho = \bar s / \bar s_{\mathrm{shuf}}$ (bars average over proofs) is below 1 when areas come in runs, but
-consecutive goals are near copies, so a labeller that reads one goal also gives runs. We therefore compare adjacent
+$\rho = \bar s / \bar s_{\mathrm{shuf}}$ (bars average over proofs) is below 1 when areas come in runs, which a
+labeller that reads one goal also gives (Section~\ref{sec:intro}). We compare adjacent
 steps only with steps of the same proof whose goals are equally similar. Each pair $(t,u)$ of labelled steps at most
 10 positions apart goes into a cell $c$ set by three similarity measures of its goals: the Jaccard similarity of the
 two targets (the statements after the hypotheses; five bins), and the cosine distances of term frequency--inverse
