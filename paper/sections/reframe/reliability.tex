@@ -22,38 +22,39 @@ judges' disagreements, two people's step labels and repeated calls, none of whic
   % DRAFT rebuild v1: every plotted value and its source field is in results/rebuild/fig_reliability_context/
   % fig_reliability_context.json.
   % DRAFT rebuild v2: panel B splits the three rho_wp values from the tree-edge ratio; interval kinds named.
+  % DRAFT v27 (Dec 21): trim 4f: the 5.1% other-family sentence moved to Appendix two-judge-model (already stated there)
+  % DRAFT v27 (Dec 21): trim 2j: cut ", an author" (Section 3 says it) and the Wilson aside; Wilson citation added here because trim 4e moves Section 2's citation to the appendix
   \caption{How many proofs change area depends on the labelling rule, and whether the changes come in runs depends on
   how the judge reads and answers. (A) Share of the 7{,}781 Mathlib proofs with two or more consensus-labelled steps that
   change area at least once, under four labelling rules on the same proofs. Latent-class model: line, 95\% interval
   with the fitted model held fixed; light bar, range over refits from near-equal optima (a range over fits, not a
-  confidence interval). Adding the three judges of other families as raters changes the model's
-  pick on 5.1\% of disagreement steps. (B) Top: Haiku's $\rho_{\mathrm{wp}}$ (Equation~\ref{eq:within-proof}) when it labels the \cWhole{} in
+  confidence interval). (B) Top: Haiku's $\rho_{\mathrm{wp}}$ (Equation~\ref{eq:within-proof}) when it labels the \cWhole{} in
   one answer, one step per request with the whole proof in view, or the \cGoal, on 2{,}000 random Mathlib proofs and
   on the 1{,}826 stratified proofs labelled in full, on the steps all three label; 1 (dashed) is no order, below 1
   means runs. Bottom,
   a different quantity: the classifier-adjusted ratio on goal-tree edges of its \cWhole{} labels (2{,}000 stratified proofs).
   (C) Top: adjacent switch rate of the judges' consensus labels (dotted) and the rate corrected with an expert's labels,
-  first pass (goal, tactic and statement shown; 75 pairs) and blind pass (goal alone; 100 pairs), by one expert, an
-  author; exact 95\% intervals over the two strata. Bottom: share of the expert's blind labels that equal the consensus where the
-  judges stay in one area and at a judge switch, with Wilson score 95\% intervals, which
-  stay inside 0 to 1 for small counts. Lines in A and B: 95\% bootstrap intervals over proofs.}
+  first pass (goal, tactic and statement shown; 75 pairs) and blind pass (goal alone; 100 pairs), by one expert; exact 95\% intervals over the two strata. Bottom: share of the expert's blind labels that equal the consensus where the
+  judges stay in one area and at a judge switch, with Wilson score 95\% intervals \citep{wilson1927probable}. Lines in A and B: 95\% bootstrap intervals over proofs.}
   \label{fig:reliability}
 \end{figure*}
 
 % DRAFT
+% DRAFT v27 (Dec 21): trim 2c: cut "None of these counts is the true one." (Section 3 opener states it)
 \paragraph{Labelling rules.} On the same 7{,}781 proofs, the consensus finds a switch in 35.9\% [34.8, 37.0],
 Sonnet alone in 55.4\% [54.3, 56.5] and Haiku alone in 61.2\% [60.1, 62.3] (Figure~\ref{fig:reliability}A). The
 consensus is low because it drops every disagreement step, and disagreements sit at the boundary between two areas,
-where switches are (Appendices~\ref{app:spec-resampling} and~\ref{app:two-judge-model}). None of these counts is the true one.
+where switches are (Appendices~\ref{app:spec-resampling} and~\ref{app:two-judge-model}).
 
 % DRAFT v15: tightened (the 1,603 added switches moved to the appendix); numbers unchanged.
 % DRAFT
 % DRAFT v26 (Dec 20): round 5: the 36.1% pools the other-family judges (Appendix two-judge-model), not one third judge; "does not supply" to "is not" to keep length
+% DRAFT v27 (Dec 21): trim 2d: cut "as two judges identify the model only weakly" (Appendix two-judge-model, "How well the model is determined") and "It is not ground truth:"
 \paragraph{A model of both judges.} To keep every step we fit the latent-class model of \citet{dawid1979maximum}, in
 the restricted form of \citet{hovy2013mace}: one unobserved true area per step, a judge- and area-specific chance of
 naming it, and errors independent across steps given the true areas. Under these assumptions Haiku is right on
-84.0\% of steps, Sonnet on 87.8\%, and 56.5\% of the 7{,}781 proofs switch (54.9\% to 61.3\% over refits, as two
-judges identify the model only weakly; Appendix~\ref{app:two-judge-model}). It is not ground truth: at disagreement steps other-family judges give the
+84.0\% of steps, Sonnet on 87.8\%, and 56.5\% of the 7{,}781 proofs switch (54.9\% to 61.3\% over refits;
+Appendix~\ref{app:two-judge-model}). At disagreement steps other-family judges give the
 model's pick in 36.1\% [28.0, 44.0] of 1{,}248 judgements (90 proofs, resampled by proof).
 
 % DRAFT
@@ -64,25 +65,27 @@ model's pick in 36.1\% [28.0, 44.0] of 1{,}248 judgements (90 proofs, resampled 
 % sentence left to Appendix gold-by-source. Numbers unchanged.
 % DRAFT
 % DRAFT v26 (Dec 20): pre-correction accuracies are on 546 statements; "both of the expert's intervals" shortened to keep length; round 2: "it marks" (the expert, a person) to "the expert marks"; round 5: the 41.8% majority baseline is printed in B.3 (main-full), which points on to G.2; pointer changed from gold-by-source to main-full
+% DRAFT v27 (Dec 21): trim 2e: pre-fix accuracies (88.8%, 87.5% on 546) cut, already in Appendix main-full and gold-by-source; main-full pointer moved to the gold sentence
+% DRAFT v27 (Dec 21): trim 2f: "the expert marks 64 of 200 labels unsure" cut, already in Appendix expert-blind
 \paragraph{Expert labels.} On 533 statements whose metadata names one MSC class, Haiku and Sonnet name it for 91.0\%
-and 89.7\% (88.8\% and 87.5\% on 546 before 13 mislabelled ring-theory exercises were fixed), against \resGoldMajority\% for always naming the most common area.
+and 89.7\%, against \resGoldMajority\% for always naming the most common area (Appendix~\ref{app:main-full}).
 Statements are not steps, so one author, acting as the expert, labelled steps with no judge label shown, in two
 passes (Figure~\ref{fig:reliability}C). Reweighting the judges' switches and stays by the share the expert confirms in each, the adjacent switch rate is 0.046, exact interval
 [0.011, 0.122], in the first pass (goal, tactic and statement shown) and 0.051 [0.011, 0.131] in the blind pass (goal
 alone), against the judges' 0.109; both expert intervals include the judges' rate. In the blind pass the expert agrees with
 the consensus on 80\% [71.1, 86.7] of steps where the judges stay and on 37\% [28.2, 46.8] at a judge switch, and
-gives the two ends of a judge switch different areas at 7 of 50 switches; the expert marks 64 of 200 labels unsure.
+gives the two ends of a judge switch different areas at 7 of 50 switches.
 % DRAFT v20 (Dec 20): second rater on the same 200 blind goals (results/reframe/second_raters/REPORT.md, rater R1,
 % data/expert/blind/second_raters/answers-R1.xlsx); the author chose to use the file as returned. Agreement between
 % two people, not accuracy; all 200 goals lead, the unsure split is secondary.
 % DRAFT v25: Figure 1B top now shows the three readings on both samples (results/rebuild/gap_share_ci).
 % DRAFT v25: weighted agreement from results/rebuild/blind_weighted/REPORT.md (0.753 and 0.749; goal only 0.794, 0.808).
+% DRAFT v27 (Dec 21): trim 2g: "86.7% of the 98 that either marked unsure" cut, already in Table tab:second-rater
+% DRAFT v27 (Dec 21): trim 2h: "whether a single switch is right remains the least certain part of the measurement" cut; pointers cut to expert-blind and second-rater
 A second rater who is not an author labelled the same 200 goals from the same written rules, with no judge label shown.
-The two people give the same area on 93.5\% [89.2, 96.2] of them (Cohen's $\kappa = 0.93$), 86.7\% of the 98 that
-either marked unsure, and each agrees with the judges on about 60\% (0.600 and 0.585), or 75\% weighted to all adjacent moves. The second rater splits the
+The two people give the same area on 93.5\% [89.2, 96.2] of them (Cohen's $\kappa = 0.93$), and each agrees with the judges on about 60\% (0.600 and 0.585), or 75\% weighted to all adjacent moves. The second rater splits the
 ends of 4 of the 50 judge switches, a corrected switch rate of 0.027 [0.004, 0.099], an interval that excludes the judges' rate. Two people agreeing with each
-other more than with the judges is agreement, not accuracy; whether a single switch is right remains the least certain
-part of the measurement (Appendices~\ref{app:main-full}, \ref{app:expert}, \ref{app:expert-blind}
+other more than with the judges is agreement, not accuracy (Appendices~\ref{app:expert-blind}
 and~\ref{app:second-rater}).
 
 % DRAFT

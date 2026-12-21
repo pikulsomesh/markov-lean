@@ -24,21 +24,23 @@
   \includegraphics[width=\textwidth]{figures/fig_repositories.pdf}
   % DRAFT rebuild v1
   % DRAFT rebuild v2: pooled prevalences drawn in A; plain reference tags; the PFR point explained.
+  % DRAFT v27 (Dec 21): trim 6a: "so any human versus AI contrast rests on one source" cut (Section 7 states the one-repository limit); trim 4g: the PFR sentence moved to Appendix transfer-human (already stated there)
   \caption{Research repositories change area in more proofs than Mathlib, are as ordered within proofs, and
   Mathlib's switch matrix predicts human-written repositories' switches better than one from the other repositories. Consensus whole-proof labels, proofs of 8
-  or more tactics; Navier--Stokes and Euler are the two AI-written parts of one repository, so any human versus AI
-  contrast rests on one source. (A) Share of proofs that change area at least once, with the number of proofs. (B) $\rho_{\mathrm{wp}}$ of each repository divided by Mathlib's in extractor order (1, dashed: as
+  or more tactics; Navier--Stokes and Euler are the two AI-written parts of one repository. (A) Share of proofs that change area at least once, with the number of proofs. (B) $\rho_{\mathrm{wp}}$ of each repository divided by Mathlib's in extractor order (1, dashed: as
   ordered as Mathlib). (C) Log loss, in bits per switch,
   of Mathlib's switch matrix minus that of a matrix estimated on the other five corpora (below 0: Mathlib
-  predicts better), on all switches (filled) and without steps in areas that no Mathlib consensus label uses (open). For PFR, 27\% of whose moves touch such areas, dropping them widens Mathlib's advantage most.
+  predicts better), on all switches (filled) and without steps in areas that no Mathlib consensus label uses (open).
   Grey: all six pooled (not in C). Lines: 95\% intervals.}
   \label{fig:repositories}
 \end{figure*}
 
 % DRAFT
 % DRAFT v26 (Dec 20): round 5: sphere packing is traced at the human-led revision 03cb63c with open proofs (configs/cases/sphere_packing.yaml; Appendices E, Q.1, R.4), not the AI-finished one
-\paragraph{Which repositories.} We trace research formalizations, each at one revision, and label them with the
-Claude judges reading whole proofs. Four are mostly written by people: the prime number theorem and beyond (PNT+),
+% DRAFT v27 (Dec 21): trim 4b: the extractor sentence moved here from Section 2.1 (wording kept; "extractor order" defined where it is used)
+\paragraph{Which repositories.} We trace research formalizations, each at one revision, with our own extractor,
+not LeanDojo, and label them with the Claude judges reading whole proofs. The extractor lists the tactics of a \texttt{have} block (a local lemma proved inside the proof) right after it (\emph{extractor order});
+we count nested tactic blocks once (Appendices~\ref{app:projects-like} and~\ref{app:repo-order-compare}). Four are mostly written by people: the prime number theorem and beyond (PNT+),
 Carleson's theorem, sphere packing in dimension 8 (a human-led revision with some proofs open) and the
 polynomial Freiman--Ruzsa conjecture (PFR), well known projects rather than a random sample. Two more are the Navier--Stokes and Euler parts of one repository on finite-time
 blowup that, by its own description, an AI system mostly wrote, and a repository on the Riemann hypothesis has StepFun
@@ -60,7 +62,8 @@ over the six (the four human-written repositories and the two AI-written parts) 
 difference in order from Mathlib above about 5\% (Appendix~\ref{app:repo-order-compare}).
 
 % DRAFT v26 (Dec 20): the leave-one-out matrix is estimated on five corpora (two are parts of one repository); round 2: "higher" to "similar" top-3 accuracy (paired difference -3.0 [-6.4, +0.5] points, Appendix K.8); round 3: "leave one project out" to "leave one out"; 56.5% is the frequencies', 53.5% the matrix's (transfer REPORT)
-\paragraph{Mathlib's switch matrix predicts human-written repositories' switches better than a leave-one-out matrix.} We score how well a switch matrix
+% DRAFT v27 (Dec 21): trim 6d: run-in heading shortened (the claim is in the first result sentence)
+\paragraph{Transfer from Mathlib.} We score how well a switch matrix
 predicts the area a switch goes to, by log loss in bits per switch, using Mathlib's consensus matrix or one estimated
 on the other five corpora (leave one out). Mathlib's log loss minus the other's is $-0.40$ [$-0.53$,
 $-0.23$] bits for the human-written repositories (Figure~\ref{fig:repositories}C), $-0.43$ [$-0.57$, $-0.27$] when the
@@ -68,6 +71,7 @@ leave-one-out matrix uses only the other human-written ones. With either leave-o
 theorem and sphere packing include 0, and PFR contributes most; Mathlib's destination frequencies alone have similar
 top-3 accuracy (56.5\%; matrix 53.5\%; Appendices~\ref{app:transfer} and~\ref{app:transfer-human}).
 
-\paragraph{A bounded note on the AI-written repository.} The two AI-written parts, from one repository, change area
+% DRAFT v27 (Dec 21): trim 6b: heading "A bounded note on the AI-written repository." renamed; trim 6c: ", from one repository," cut (said in "Which repositories")
+\paragraph{The AI-written repository.} The two AI-written parts change area
 in 48.4\% and 54.6\% of proofs, and Mathlib's matrix predicts their switches worse ($+1.42$ [$+1.04$, $+1.84$] bits),
 mostly through areas no Mathlib consensus label uses.

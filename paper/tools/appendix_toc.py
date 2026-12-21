@@ -133,12 +133,12 @@ SUPPORTS = {
     "app:subject-notation": r"no main-text claim",
     "app:ts-order": r"order beyond the area mix, Sec.~\ref{sec:transitions}",
     "app:ts-direction": r"direction and potentials, Figure~\ref{fig:transitions}B",
-    "app:ts-clusters": r"two groups of areas, Sec.~\ref{sec:groups}",
+    "app:ts-clusters": r"two groups of areas, Table~\ref{tab:depends}",
     "app:ts-mixing": r"how fast the area is forgotten, Figure~\ref{fig:transitions}C",
     "app:ts-hubs": r"hubs and bridges, Figure~\ref{fig:transitions}D",
     # DRAFT rebuild v1 (Dec 16): subsections added with the main-text rebuild.
     "app:ts-main-map": r"main text and long versions, Secs.~\ref{sec:reliability} and~\ref{sec:transitions}",
-    "app:judge-stability": r"structure across judges, Sec.~\ref{sec:groups}",
+    "app:judge-stability": r"structure across judges, Sec.~\ref{sec:transitions}",
     "app:transfer": r"Figure~\ref{fig:repositories}C, Sec.~\ref{sec:projects}",
     # DRAFT v17: subsections cited from the main text.
     "app:context-structure": r"structure by reading context, Sec.~\ref{sec:transitions}",
