@@ -3,6 +3,7 @@
 % Moved from the main text (Sections 3.4 and 4.5 of the earlier draft).
 \subsection{Model}
 \label{sec:msm}
+% DRAFT v26 (Dec 20): spectral-gap ratio named t_10/t_11 (msm_report.json spectral_gap 51.45/47.37), the numbering of fig:its.
 A Markov state model (MSM) describes a process as jumps between a few
 discrete states. We ask whether such a model finds areas without any labels. We map each goal state
 % DRAFT v23 (Dec 20): TF-IDF and NMI tied to their definitions (Section 2.3; Equation nmi of App. formal).
@@ -20,8 +21,8 @@ metastable sets, the macrostates. The implied timescales
 $t_i(\lag) = -\lag/\ln |\lambda_i(\lag)|$ should stop changing with $\lag$
 if the dynamics are Markovian, and the Chapman--Kolmogorov test checks that
 $\T(\lag)^k \approx \T(k\lag)$ \citep{prinz2011markov}. We also required a
-spectral gap (the ratio of the ninth to the tenth implied timescale at least
-1.5). A proof runs one way, from its statement to no goals, so we refit every
+spectral gap (the ratio $t_{10}/t_{11}$ at least 1.5, with $t_1$ the infinite
+timescale of the stationary process, as in Figure~\ref{fig:its}A). A proof runs one way, from its statement to no goals, so we refit every
 setting with a non-reversible estimate coarse-grained by G-PCCA, the
 generalization of PCCA+ to non-reversible dynamics, and with an
 absorbing end state. We then compare the macrostates with the judges'
@@ -30,10 +31,12 @@ folder.
 
 \subsection{Results}
 \label{sec:msm-results}
+% DRAFT v26 (Dec 20): slowest timescale against the longest proof (128 steps, msm_report.json); 43% -> 41% of proofs
+% in one microstate (3,462 of 8,423, results/pilot3/msm/assignments.parquet).
 The Markov state model does not describe the goal dynamics well, judged on
 the goals alone without any label (Appendix~\ref{app:checks}). At the chosen lag the slow implied
 timescales still change with the lag, the slowest (\resSlowestTimescale{}
-steps) is longer than almost every proof, and \resChecksFailed{} of the model
+steps) is longer than every proof in the fit (at most 128 steps), and \resChecksFailed{} of the model
 checks are not met. One macrostate holds 86--98\% of steps over 12 settings of
 microstate count and lag, the spectral gap ratio stays between 1.01 and 1.24
 against the 1.5 we asked for, and neither a non-reversible fit with G-PCCA nor
@@ -49,7 +52,7 @@ area signal against the Mathlib folder: their adjusted mutual information
 states 68\% of a step's nearest neighbours from other files share its area
 (Appendix~\ref{app:embed}). PCCA+ looks for sets that the dynamics leave
 slowly, and goal-state text changes far more between proofs than within one:
-43\% of proofs never leave their microstate. The slow sets it finds are
+41\% of proofs never leave their microstate. The slow sets it finds are
 therefore a few long proofs and one large remainder, and the macrostates keep
 little of the microstates' signal (AMI 0.10--0.18).
 
@@ -62,16 +65,21 @@ its implied timescales and transition matrix, Figure~\ref{fig:ck} the
 Chapman--Kolmogorov test for staying in each macrostate, and
 Figure~\ref{fig:ck-full} the test for every pair. The nine small macrostates
 % DRAFT v23 (Dec 20): test wording ('never rejected') replaced.
+% DRAFT v26 (Dec 20): 'the baselines' -> one baseline and two nulls, as in the table.
 are single microstates made slow by a few long proofs, not areas, and our
 check finds no departure from detailed balance on the macrostate chain.
-Table~\ref{tab:areas} scores the macrostates and the baselines against the
-judges' consensus areas.
+Table~\ref{tab:areas} scores the macrostates, the Mathlib-folder baseline and two
+shuffled-label nulls against the judges' consensus areas.
 
 % DRAFT: table limited to the measured rows (unmeasured baselines and the AMI column removed).
 \begin{table}[t]
+  % DRAFT v26 (Dec 20): scored steps stated (113,952 with the step's or else the proof's consensus, pilot.py score;
+  % folder row on 112,289; results/pilot3/pilot_report.json).
   \caption{Agreement with the judges' consensus codes (the code of the Mathematics Subject Classification, MSC, that
-  both judges give a step), scored by normalized mutual information (NMI; 0 for unrelated groupings, 1 for identical)
-  and the adjusted Rand index (ARI; 0 for chance agreement, 1 for identical), on the same labelled steps. Brackets
+  both judges give a step, or else the one both give the whole proof), scored by normalized mutual information (NMI;
+  0 for unrelated groupings, 1 for identical) and the adjusted Rand index (ARI; 0 for chance agreement, 1 for
+  identical), on the 113{,}952 steps with such a code (the folder row on the 112{,}289 of these with a Mathlib
+  folder). Brackets
   are 95\% bootstrap intervals over proofs. The folder row labels each step by its Mathlib folder. The null rows give
   % DRAFT v23 (Dec 20): p-values dropped; the comparison said in words (observed 0.05 against null means 0.00 and 0.05).
   the macrostates' mean NMI when their labels are shuffled over all steps or within each proof; the observed NMI is
@@ -98,6 +106,7 @@ judges' consensus areas.
   \lettered{A}{msm_timescales}\hfill
   \lettered{B}{msm_transitions}
   % DRAFT (figure pass, Dec 13): caption rewritten for the real figure (no bootstrap bands are drawn).
+  % DRAFT v26 (Dec 20): last sentence of the caption replaced by the lag-1 staying probabilities (ck_test.csv).
   % DRAFT (Dec 13, consistency): all four model figures now come from the run the NMI table scores (results/pilot3/msm); (B) shows the test's one-step estimates, which agree with Figures ck and ck-full, in place of PCCA+'s coarse-grained matrix (diagonal 0.98 to 1.00 because it removes the overlap of the fuzzy memberships).
   \caption{The slow timescales do not settle with the lag. (A) Implied timescales of the six slowest processes
   ($t_2$ is the slowest; $t_1$, the stationary one, is infinite) against the lag $\lag$, both in proof steps;
@@ -106,7 +115,8 @@ judges' consensus areas.
   macrostates (sets of goal states that a Markov state model, a model of jumps between clusters of goal
   states, treats as one state) is in each macrostate \resLag{} step later, each microstate weighted by its
   membership in the macrostate; these are the first points of the Chapman--Kolmogorov test
-  (Figures~\ref{fig:ck} and~\ref{fig:ck-full}). Only M10, which holds 96\% of steps, is mostly kept.}
+  (Figures~\ref{fig:ck} and~\ref{fig:ck-full}). M10, which holds 96\% of steps, keeps 0.88 of them; five small
+  macrostates (M2, M4, M5, M6, M9) keep 0.58 to 0.85 and the other four less than a third.}
   \label{fig:its}
 \end{figure*}
 
@@ -114,6 +124,7 @@ judges' consensus areas.
   \centering
   \lettered{A}{msm_areas}\hfill
   \lettered{B}{msm_area_network}
+  % DRAFT v26 (Dec 20): 12 flows cover 32.5% of area changes (msm_figures.py --edges 12 on pilot_judge_labels), not 33%.
   % DRAFT (figure pass, Dec 13): panel A now shows each macrostate's mix of areas; numbers in (B) match the redrawn figure.
   \caption{The label-free macrostates (sets of goal states that a Markov state model, a model of jumps between
   clusters of goal states, treats as one state) do not track areas, and the moves between areas concentrate in
@@ -122,7 +133,7 @@ judges' consensus areas.
   named and the rest are pooled as Other. One macrostate, M10, holds 97\% of the 91{,}195 consensus steps and
   mixes every area, while each small one sits mostly in one or two. Normalized mutual information (NMI) with the
   areas is \resMacroNMI. (B) The 12 largest flows between the 8 areas with the most area changes within
-  proofs, covering 33\% of area changes. An arrow's width and opacity give the probability that a proof
+  proofs, covering 32\% of area changes. An arrow's width and opacity give the probability that a proof
   leaving the source area moves next to the destination area, printed where it is at least 0.3; node area is
   proportional to the number of steps.}
   \label{fig:areas}

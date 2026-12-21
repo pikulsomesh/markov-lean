@@ -72,7 +72,8 @@ ones: a switch out of an area in a research project has fewer likely targets.
 \begin{table*}[t]
 \centering
 % DRAFT v24 (Dec 20): appendix cross-references worded "Appendix".
-\caption{Order information, irreversibility and relaxation time
+% DRAFT v26 (Dec 20): caption names the effective-destinations column.
+\caption{Order information, irreversibility, effective destinations and relaxation time
 (Appendices~\ref{app:ts-order}--\ref{app:ts-mixing}). Proofs of eight or more
 tactics; 95\% intervals from 1{,}000 bootstrap resamples of proofs. Order
 information is MI minus its value with each proof's steps shuffled;
@@ -126,7 +127,8 @@ geometry ($-0.34$), 18 Category theory and 13 Commutative algebra ($-0.20$ and
 $-0.19$), 28 Measure and integration ($-0.14$) and 46 Functional analysis
 ($-0.11$) (Figure~\ref{fig:ts-structure}B).
 % DRAFT v23 (Dec 20): the low-potential areas with few switches named (transition_structure REPORT.md, section 4).
-Three areas with few switches sit lower still, 68 Computer science ($-0.78$ [$-1.72$, $-0.24$]), 17 Nonassociative
+% DRAFT v26 (Dec 20): "sit lower still" -> "also have low potentials" (17 ties 60; 52 is above 60 and 14).
+Three areas with few switches also have low potentials, 68 Computer science ($-0.78$ [$-1.72$, $-0.24$]), 17 Nonassociative
 rings ($-0.44$ [$-1.04$, $-0.07$]) and 52 Convex geometry ($-0.32$), each with at most 1.0\% of switch endpoints.
 One reading is that a proof starts
 in the area of its statement and moves toward the logic, order and real-number
@@ -229,12 +231,13 @@ switches.
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/transition_dynamics.pdf}
+  % DRAFT v26 (Dec 20): caption says the panel-B legend's Step is StepFun (figure not redrawn: needs data outside the repo).
   \caption{Dynamics of area switches. \textbf{A}~Total-variation distance
   between the area $k$ labelled steps ahead and the overall mix of areas, in
   Mathlib (consensus (the area both Claude judges give a step)): observed with 95\% band, predicted by a first-order
   chain, and with each proof's steps shuffled. \textbf{B}~Order information
   (MI minus shuffle) per corpus and judge, proofs of eight or more tactics,
-  with 95\% intervals. \textbf{C}~Hubs and bridges in Mathlib: share of switch
+  with 95\% intervals; StepFun is labelled Step in the legend. \textbf{C}~Hubs and bridges in Mathlib: share of switch
   endpoints at each area against its betweenness on most-probable switch
   paths.}
   \label{fig:ts-dynamics}
@@ -244,6 +247,7 @@ switches.
 \label{app:ts-hubs}
 
 % DRAFT v23 (Dec 20): "most of the switching" corrected; the three shares sum to 42.9%, as Section 5 says (43%).
+% DRAFT v26 (Dec 20): relay rate: the named areas are the four largest excesses and 60 the largest deficit ("furthest").
 Three analysis areas carry the largest shares of the switching, 43\% of switch endpoints together: 26 Real
 functions (16.6\%), 28 Measure and integration (13.9\%) and 54 General topology (12.4\%). We define the \emph{betweenness} of an area as the share of
 most-probable switch paths between two other areas that pass through it, with
@@ -252,10 +256,10 @@ highest betweenness (0.138), followed by 11 Number theory (0.107) and 15 Linear
 algebra (0.095), which carry fewer switches (8.0\% and 4.1\%) but sit on many
 of the routes between the two groups (Figure~\ref{fig:ts-dynamics}C). The
 \emph{relay rate}, the share of an area's runs that sit between runs in two
-different clusters, is above its shuffle value for 06 Order and lattices (0.084
+different clusters, is furthest above its shuffle value for 06 Order and lattices (0.084
 against 0.041), 51 Geometry (0.077 against 0.031), 46 Functional analysis
 (0.109 against 0.083) and 28 Measure and integration (0.107 against 0.083), and
-below it for 60 Probability (0.070 against 0.099). We have no intervals for
+furthest below it for 60 Probability (0.070 against 0.099). We have no intervals for
 the relay rate, so we read these as descriptive (speculative).
 
 \paragraph{Limits.}

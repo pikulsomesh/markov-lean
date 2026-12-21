@@ -73,13 +73,14 @@ Of the 143 wrong answers, 76\% [61\%, 86\%] fall on problems that a majority of 
 Pairs within the Claude family are not closer than pairs across families: Haiku and Sonnet have a kappa of
 0.72 [0.53, 0.87], while Sonnet and GLM have 0.90 [0.76, 1.00].
 
+% DRAFT v26 (Dec 20): Rudin 3.21 is the nested closed sets theorem, 3.22 the Baire category theorem.
 The shared errors concentrate on 15 \emph{contested} problems, where a majority of the judges agree on one code
 that is not the gold code; 96 of the 143 wrong answers are on them.
 Eleven are ProofNet textbook exercises whose gold area is the textbook's subject while the Lean statement is
 about something else: two exercises from the first chapter of an abstract algebra textbook (gold: group theory)
 state facts about congruences of integers, which every judge labels number theory; two exercises from the
-sequences chapter of an analysis textbook (gold: 40) state the Baire category theorem for complete metric
-spaces, which every judge labels general topology (54).
+sequences chapter of an analysis textbook (gold: 40) state the nested closed sets theorem and the Baire category
+theorem for complete metric spaces, which every judge labels general topology (54).
 On these problems the gold label records where the exercise sits in the book, and the judges record what the
 statement is about; we read most shared errors as disagreements about the label's definition rather than as
 judge mistakes.
@@ -88,9 +89,12 @@ that do not (+0.20 [0.05, 0.35]); ProofNet problems have a higher error rate tha
 0.00), and no judge errs on the 12 miniF2F problems.
 
 \paragraph{Where Claude differs from the other families.}
+% DRAFT v26 (Dec 20): "nine" -> "ten" (complex analysis, +0.05, is inside the range); the two areas named are
+% those whose interval lies above 0 (judge_families/analysis/REPORT.md).
 We compare the mean recall of the two Claude judges with the mean recall of the five other judges on the same
 problems (Figure~\ref{fig:judge-families-errors}C).
-In nine of the eleven areas the difference lies between $-0.06$ and $+0.10$; Claude is higher on fields and
+In ten of the eleven areas the difference lies between $-0.06$ and $+0.10$; Claude is higher, with an interval
+above 0, on fields and
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result.
 polynomials (+0.17 [0.04, 0.36], 7 problems) and complex analysis (+0.05 [0.01, 0.10], 12 problems).
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.

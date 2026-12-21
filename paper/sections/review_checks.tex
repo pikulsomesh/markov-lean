@@ -105,13 +105,14 @@ Largest far lag & 6 & 0.859 & 0.789--0.937 \\
 % DRAFT v23 (Dec 20): file and folder intervals of the matched ratio taken from the same run as the
 % classifier-adjusted ones (results/robustness/reviewer/REPORT.md, part 2: file [0.873, 0.922], namespace
 % [0.874, 0.919], folder [0.863, 0.927]); the old file and folder values mixed in another run's bootstrap.
+% DRAFT v26 (Dec 20): the 30 folders are 29 of Mathlib plus Batteries/Aesop as one (data_flow/counts.csv head_folders).
 \paragraph{Resampling unit.} Proofs from one Mathlib file or namespace share
 definitions, so an interval that resamples proofs may be too narrow. Resampling
 2{,}116 files gives [0.873, 0.922] for the matched ratio and [0.899, 0.980] for
 % DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
 the classifier-adjusted ratio (0.937); resampling 2{,}387 namespaces gives [0.874,
-0.919] and [0.900, 0.973]; resampling the 30 top-level Mathlib folders gives
-[0.863, 0.927] and [0.889, 0.978]. The share of proofs that switch area,
+0.919] and [0.900, 0.973]; resampling the 30 top-level folders (29 of Mathlib, and Batteries with Aesop as
+one) gives [0.863, 0.927] and [0.889, 0.978]. The share of proofs that switch area,
 35.9\%, has the interval [34.1, 37.8] when files are resampled.
 
 \paragraph{Which steps count.} Dropping goal states longer than 1{,}500
@@ -211,6 +212,7 @@ of the surrounding argument, so runs of one area could come from the judge's
 context rather than from the goals. Four checks use no judge at prediction
 time.
 
+% DRAFT v26 (Dec 20): folder-held-out accuracy 57.8% added (results/reframe/annotation_matrix/REPORT.md), as the stability paragraph of main_full_appendix.tex cites it.
 \emph{(i) Context-free labellers.} A linear classifier on TF-IDF over Lean
 identifiers predicts each step's area from that step's goal alone,
 cross-fitted over Mathlib files so that no proof is labelled by a model that
@@ -220,7 +222,8 @@ saw its file. Trained on judge labels it reaches 74.6\% accuracy against them
 (51.9\% from the target alone; the classifier of Appendix~\ref{app:confound}, a separate fit, reaches 74.3\%,
 % DRAFT r23: the calibration error of that classifier moved here from Section 4 (results/reframe/annotation_matrix
 % REPORT.md, file cross-fit).
-with expected calibration error 0.072 [0.067, 0.078], the mean gap between confidence and accuracy over 15 bins);
+with expected calibration error 0.072 [0.067, 0.078], the mean gap between confidence and accuracy over 15 bins,
+and 57.8\% [56.7, 58.9] with top-level folders held out);
 trained on the theorem's file area, with no judge involved, 63.1\%. On the judges' steps its sequences are as coherent as
 the judges' (ratio 0.69 [0.68, 0.70]; file-area classifier 0.67 [0.66, 0.68];
 judges 0.71 [0.70, 0.72]). This does not show that areas cohere: the same

@@ -67,9 +67,10 @@ more often (0.623 and 0.632 against 0.552). The folder chain gains on M0 (0.513 
 M2, so the proof's own areas carry information that its folder does not.
 
 % DRAFT: caption says which folds the table uses.
+% DRAFT v26 (Dec 20): the claim scoped to three models; the dominant-area model with the pooled prior is worse than M2.
 \begin{table*}[t]
-  \caption{Models with a per-proof area mix and no home state predict the next area at least as well as the
-  home-and-excursion model (M2), and the cache chain reproduces the observed detour share, which M2 does not.
+  \caption{The mixture, the dominant-area model with a folder prior and the cache chain, which learn a per-proof area
+  mix and have no home state, predict the next area at least as well as the home-and-excursion model (M2), and the cache chain reproduces the observed detour share, which M2 does not.
   Log loss in nats per move, held out by Mathlib file, with 95\% bootstrap intervals over proofs; ``minus M2'' is
   paired (negative is better than M2). AUROC: area under the receiver operating characteristic curve for whether the
   next step switches. Dest.\ top-1: share of switches whose destination is ranked first. Simulated columns: mean of 20
@@ -131,7 +132,8 @@ home-and-excursion model as one description of that structure rather than as evi
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_home_nulls.pdf}
-  \caption{Models that learn each proof's own area mix, with no hidden home area, predict and reproduce Mathlib area
+  % DRAFT v26 (Dec 20): "Three models", since the pooled-prior variant predicts worse than M2.
+  \caption{Three models that learn each proof's own area mix, with no hidden home area, predict and reproduce Mathlib area
   sequences at least as well as the home-and-excursion model (M2). (A) Held-out log loss of the next area, in nats
   per move (lower is better), with 95\% bootstrap intervals over proofs; folds are grouped by Mathlib file. (B) Share
   of labelled steps in the same area as the step $k$ labelled steps earlier (the Chapman--Kolmogorov test checks whether this curve matches the $k$-th power of a chain's transition

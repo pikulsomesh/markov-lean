@@ -18,8 +18,9 @@ BM25 a weight $\gamma = 0.3$ times the premise's log citation count in the train
 step's cited lemmas among the $k$ ranked highest; recall@all under a filter is the share the filter lets through.
 % DRAFT r23: the two further retrievers and the controls of results/reframe/retrieval/REPORT.md now reported here
 % (Table retrieval-more); 'BM25 only' no longer true.
+% DRAFT v26 (Dec 20): TF-IDF spelled out at its first use in this appendix.
 The LeanDojo dense retriever could not be downloaded in our environment. As a stand-in we add latent semantic
-analysis (LSA: TF-IDF weights projected on 256 directions by a truncated singular value decomposition and ranked by
+analysis (LSA: term frequency-inverse document frequency, TF-IDF, weights projected on 256 directions by a truncated singular value decomposition and ranked by
 cosine similarity), which is a linear model and not a neural retriever, and the reciprocal-rank fusion of BM25 and
 LSA (Table~\ref{tab:retrieval-more}).
 % DRAFT r23: the switch-step grouping named as an oracle quantity, and the leakage through tactic text stated.
@@ -29,12 +30,13 @@ that read the tactic text, which can name the cited lemmas, so the area label ma
 targets.
 
 % DRAFT (Dec 14): new paragraph on the four notions of area and the two new filters (statement area, lemma content area).
+% DRAFT v26 (Dec 20): TF-IDF expansion moved to its first use above.
 Four notions of area enter the filters, and we keep them apart. The first two belong to the step: the area of the
 current goal, which is the two Claude judges' consensus label of the step, and the area of the theorem statement,
 which is their consensus label for the whole proof (the judge prompt asks for the area of the theorem's statement).
 The other two belong to a lemma: the area of the folder it is filed in within Mathlib, and the area of its own
 content. The content area is the top area that a goal-text model gives the lemma's statement; the model is a logistic
-regression on TF-IDF features (term frequency times inverse document frequency) of the identifiers in a goal,
+regression on TF-IDF features of the identifiers in a goal,
 trained on the judged step goals of the other folds. A fifth anchor, the folder area of the theorem's own file, is the
 file-area baseline. A filter keeps a lemma when its area, in the stated sense, equals the step's area, in the stated
 sense; the whitelist always allows infrastructure lemmas (glue folders, casts and coercions, algebra maps and about

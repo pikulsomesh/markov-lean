@@ -128,11 +128,13 @@ only with Haiku's ranking and none only with the prior.
 % (Clopper-Pearson upper bound for 1 of 1,032; scipy.stats.beta).
 % DRAFT r21: the exact bound moved to the sentence on the 402 lemmas where the prior can act, below
 % (results/robustness/prover_bounds/summary.json).
+% DRAFT v26 (Dec 20): counts reconciled (564 and 66 are under Haiku's ranking; the 404 are lemmas where at least
+% one of the four rankings did neither, haiku_search.py order_matters, so 2 more than 1,032 - 564 - 66 = 402).
 That interval rests on one discordant lemma. Much of this agreement is forced. A prior only changes which
 state is expanded next, so it cannot change a search that expands every state
-it reaches (\resHSExhausted{} lemmas) or one that closes the goal at the first
+it reaches (\resHSExhausted{} lemmas under Haiku's ranking) or one that closes the goal at the first
 expansion (\resHSFirstExpansion{}). On the \resHSRoomGoals{} lemmas where the
-order could matter, the two conditions solve \resHSRoomLm{} and
+order could matter under at least one of the four rankings we ran (Haiku's ranking, this prior and the two full-weight priors below; two more than under Haiku's ranking alone), the two conditions solve \resHSRoomLm{} and
 % DRAFT r21: exact bound moved here and taken over these lemmas.
 \resHSRoomCls{}, and the upper end of the Clopper--Pearson 95\% interval on the share of these lemmas on which the
 two rankings disagree, and so on the size of the change, is 1.4\% (1 of \resHSRoomGoals; 0.5\% over all
@@ -140,11 +142,12 @@ two rankings disagree, and so on the size of the change, is 1.4\% (1 of \resHSRo
 does not change which lemmas search proves at this budget.
 % DRAFT v15 (Dec 19): full-weight priors (results/ingest/haiku-search/reports/pooled/report.json, arms area_l1.0 and
 % classifier_l1.0, run 49685030371, approved by the author).
+% DRAFT v26 (Dec 20): interval upper end -0.0 printed as -0.01 (report.json ci95 [-0.0077, -0.0001]).
 A stronger prior does not help either. With the prior at full weight ($\lambda = 1$, so the area scores alone rank
 % DRAFT v23 (Dec 20): the second full-weight arm is the MSM prior (arm area_l1.0, built from results/pilot3/msm in
 % src/markov_lean/search/haiku_search.py ARMS), not a judges' prior.
 the candidates), the classifier prior and the MSM prior each solve 152 of the \resHSGoals{} lemmas
-(14.7\%), 4 fewer than Haiku's ranking (paired change $-0.4$ points [$-0.8$, $-0.0$]); no lemma is solved only
+(14.7\%), 4 fewer than Haiku's ranking (paired change $-0.4$ points [$-0.8$, $-0.01$]); no lemma is solved only
 with a prior. The runs cost
 \$\resHSUsd{} in API fees.
 

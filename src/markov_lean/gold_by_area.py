@@ -52,23 +52,23 @@ AREA_NAMES = {
     "57": "Manifolds", "58": "Global analysis", "60": "Probability", "68": "Computer science",
 }
 
-# display names; order is the row order in tables and figures
+# display names; order is the row order in tables and figures (v26: StepFun, the name the paper uses)
 PROBLEM_JUDGES = {
     "claude-haiku-5-5": "Haiku", "claude-sonnet-5-5": "Sonnet",
     "nim/nvidia/nemotron-3.5-super-vl-120b-a12b": "Nemotron 120B",
     "nim/nvidia/nemotron-3-ultra-550b-a55b": "Nemotron 550B",
     "nim/nvidia/nemotron-3.5-lightning-30b-a3b": "Nemotron 30B",
-    "nim/z-ai/glm-5.3-flash": "GLM", "nim/stepfun-ai/step-5-preview": "Step",
+    "nim/z-ai/glm-5.3-flash": "GLM", "nim/stepfun-ai/step-5-preview": "StepFun",
     "nim/mistralai/mistral-large-4-1t-a52b": "Mistral", "nim/minimaxai/minimax-m3.1-flash": "MiniMax",
     "nim/moonshotai/kimi-k3.1-pro": "Kimi",
 }
 STEP_JUDGES = {
-    "claude": "Claude", "step_one_goal": "Step, one goal", "step_whole": "Step, whole proof",
+    "claude": "Claude", "step_one_goal": "StepFun, one goal", "step_whole": "StepFun, whole proof",
     "nim/nvidia/nemotron-3.5-super-vl-120b-a12b": "Nemotron 120B",
     "nim/nvidia/nemotron-3-ultra-550b-a55b": "Nemotron 550B",
     "nim/nvidia/nemotron-3.5-lightning-30b-a3b": "Nemotron 30B",
     "nim/z-ai/glm-5.3-flash": "GLM", "nim/mistralai/mistral-large-4-1t-a52b": "Mistral",
-    "step_one_goal_bare": "Step, one goal, names hidden",
+    "step_one_goal_bare": "StepFun, one goal, names hidden",
 }
 
 

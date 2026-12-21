@@ -18,6 +18,7 @@
 \label{sec:projects}
 \label{sec:cases}
 
+% DRAFT v26 (Dec 20): caption: "five corpora" (two are parts of one repository)
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_repositories.pdf}
@@ -28,7 +29,7 @@
   or more tactics; Navier--Stokes and Euler are the two AI-written parts of one repository, so any human versus AI
   contrast rests on that single source. (A) Share of proofs that change area at least once, with the number of proofs. (B) $\rho_{\mathrm{wp}}$ of each repository divided by Mathlib's in extractor order (1, dashed: as
   ordered as Mathlib). (C) Log loss, in bits per switch,
-  of Mathlib's switch matrix minus that of a matrix estimated on the other five repositories (below 0: Mathlib
+  of Mathlib's switch matrix minus that of a matrix estimated on the other five corpora (below 0: Mathlib
   predicts better), on all switches (filled) and without steps in areas that no Mathlib consensus label uses (open). For PFR, 27\% of whose moves touch such an area, dropping those steps widens Mathlib's advantage most.
   Lines: 95\% bootstrap intervals.}
   \label{fig:repositories}
@@ -43,21 +44,24 @@ blowup that, by its own description, an AI system mostly wrote, and a repository
 labels only. For these three we checked only that no traced tactic contains \texttt{sorry}, Lean's placeholder for a
 missing proof, and treat them as corpora of proof steps, not as checked claims (Appendix~\ref{app:case-pairs}).
 
+% DRAFT v26 (Dec 20): duplicated "a repository" removed; single-judge claim scoped to what Appendix Q shows (overall, not binned)
 \paragraph{More proofs change area.} Under the consensus, 67.4\% to 80.4\% of the proofs in the human-written
 repositories change area, against 36.3\% [35.2, 37.4] of Mathlib's 7{,}578 proofs under the same counting
-(Figure~\ref{fig:repositories}A). The gap is not one of proof length: within bins of tactic count a repository
-a human-written repository switches in more proofs than Mathlib in all 16 of their bins (23 of 24 with the AI-written
-parts), and the same holds with either Claude judge alone (Appendix~\ref{app:projects-like}).
+(Figure~\ref{fig:repositories}A). The gap is not one of proof length: within bins of tactic count a
+human-written repository switches in more proofs than Mathlib in all 16 of their bins (23 of 24 with the AI-written
+parts), and more proofs switch with either Claude judge alone (Appendix~\ref{app:projects-like}).
 
 % DRAFT
+% DRAFT v26 (Dec 20): the 5% bound attributed to the pooled interval
 \paragraph{The same order within proofs.} Figure~\ref{fig:repositories}B gives each repository's $\rho_{\mathrm{wp}}$
 over Mathlib's, with Mathlib's steps in extractor order (0.862 [0.839, 0.885]) as the repositories are traced. Pooled
-over the six (the four human-written repositories and the two AI-written parts) the ratio is 1.009 [0.972, 1.047], and no repository's interval excludes 1: within a proof we detect no
-difference in order from Mathlib larger than about 5\% (Appendix~\ref{app:repo-order-compare}).
+over the six (the four human-written repositories and the two AI-written parts) the ratio is 1.009 [0.972, 1.047]; no repository's interval excludes 1, and the pooled one excludes a
+difference in order from Mathlib above about 5\% (Appendix~\ref{app:repo-order-compare}).
 
+% DRAFT v26 (Dec 20): the leave-one-out matrix is estimated on five corpora (two are parts of one repository)
 \paragraph{Mathlib's switch matrix predicts human-written repositories' switches better than a leave-one-out matrix.} We score how well a switch matrix
 predicts the area a switch goes to, by log loss in bits per switch, using Mathlib's consensus matrix or one estimated
-on the other five repositories (leave one project out). Mathlib's log loss minus the other's is $-0.40$ [$-0.53$,
+on the other five corpora (leave one project out). Mathlib's log loss minus the other's is $-0.40$ [$-0.53$,
 $-0.23$] bits for the human-written repositories (Figure~\ref{fig:repositories}C), $-0.43$ [$-0.57$, $-0.27$] when the
 leave-one-out matrix uses only the other human-written ones. With either leave-one-out matrix the intervals of Carleson's
 theorem and sphere packing include 0, and PFR contributes most; Mathlib's destination frequencies alone have higher

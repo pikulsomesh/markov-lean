@@ -13,6 +13,7 @@
 \subsection{Proofs, goals and the goal tree}
 \label{sec:data}
 % DRAFT
+% DRAFT v26 (Dec 20): nested blocks are counted once by the analysis, not by the extractor (Appendix P)
 Each proof is a sequence of goal states $\state_0,\dots,\state_n$, where $\state_t$ is the pretty-printed goal before
 tactic $t$, from the random training split of LeanDojo Benchmark 4, which records each goal and tactic of a
 Mathlib proof \citep{yang2023leandojo}; this ordered list is the \emph{trace}. Most traced proofs are too short to
@@ -23,8 +24,8 @@ writes down in one order. We recover the tree by matching printed goals to
 the step that created them; 8.7\% of the steps after a proof's first, mostly goals made inside terms, stay unlinked
 (Appendix~\ref{app:goal_tree}). A \emph{tree
 edge} joins a step to the step that works on a goal it produced. Research repositories are traced with our own
-extractor, not LeanDojo: it lists the tactics of a \texttt{have} block (a local lemma proved inside the proof) right after it (\emph{extractor order}) and
-counts nested tactic blocks once; Section~\ref{sec:projects} compares order within proofs with Mathlib's steps put in
+extractor, not LeanDojo: it lists the tactics of a \texttt{have} block (a local lemma proved inside the proof) right after it (\emph{extractor order});
+we count nested tactic blocks once; Section~\ref{sec:projects} compares order within proofs with Mathlib's steps put in
 the same order (Appendices~\ref{app:projects-like} and~\ref{app:repo-order-compare}).
 
 \subsection{Area labels}
@@ -59,6 +60,7 @@ use the consensus unless they say otherwise.
 % results/rebuild/one_goal_wide/REPORT.md (8,184 proofs of 8+ kept tactics); arrival across 35 judge pairs and groups,
 % results/rebuild/judge_stability/REPORT.md; expert, Appendix expert-blind. The old proof-set table moved to the
 % appendix (label tab:proofsets kept).
+% DRAFT v26 (Dec 20): Table 1: ARI row says 0 of 7 pairs on Mathlib; last row shortened to one line ("confirm") to keep the table height
 \begin{table*}[t]
   \caption{What each result depends on. Each row compares the same Mathlib proofs and steps (a subset where a row names one) under a reference
   labelling, whole-proof labels of Claude Haiku or of the consensus (second column), and the labellings in the fourth
@@ -79,8 +81,8 @@ use the consensus unless they say otherwise.
     Asymmetry explained by potentials (8{,}184) & Haiku & 51\% & goal only 30\%; Sonnet 58\% & reading context \\
     Ranking of potentials (8{,}184) & Haiku & -- & goal only 0.51 [0.20, 0.74]; Sonnet 0.69 [0.55, 0.79]; on the stratified sample, one step per request 0.02 [$-0.48$, 0.49] (1{,}787) and goal only 0.22 [$-0.22$, 0.65] (2{,}065) & context and judge \\
     Where switches arrive (8{,}184) & Haiku & -- & goal only 0.88 [0.85, 0.92]; Sonnet 0.94; lift (beyond base rates) 0.63 and 0.91 & least \\
-    Two groups of areas (7{,}779) & consensus & modularity 0.264 & ARI above 0 in 2 of 26 other-family pairs & judge family \\
-    A given switch is right (50) & consensus & -- & two raters split the ends of 7 and 4 of 50 judge switches & not validated \\
+    Two groups of areas (7{,}779) & consensus & modularity 0.264 & ARI above 0 in 2 of 26 other-family pairs (0 of 7 on Mathlib) & judge family \\
+    A given switch is right (50) & consensus & -- & two raters confirm 7 and 4 of 50 switches & not validated \\
     \bottomrule
   \end{tabular}
 \end{table*}
@@ -118,7 +120,8 @@ adjacent pairs and $F_{pc}$ the pairs at least 3 apart of proof $p$ in cell $c$,
   \label{eq:within-proof}
 \end{equation}
 % DRAFT
-In words, it is the adjacent switch rate divided by the switch rate of equally similar distant pairs: 1 when
+% DRAFT v26 (Dec 20): small-count shares in the main text use Wilson score intervals (Clopper-Pearson only in appendices); "applied to adjacent and far rates" shortened to "for both rates" and "the switch rate" to "that" in the first sentence, to keep length
+In words, it is the adjacent switch rate divided by that of equally similar distant pairs: 1 when
 whether two steps share an area depends only on how similar their goals are, below 1 when adjacent steps switch less.
 It measures order beyond what the similarity of goal texts gives, so its reference is a labeller that reads one goal,
 which need not give exactly 1: the goal-only classifier below gives 0.96.
@@ -128,6 +131,6 @@ by that of a goal-only classifier (a linear model on TF-IDF features of one goal
 cross-fitted over Mathlib files) on the same pairs; it is 1 if the judge's labels show no more order than those of a
 labeller that reads one goal. Computed on tree edges against pairs 3 to 10 tree edges apart, the same ratio says whether
 areas persist along the tree. Independent label errors pull $\rho_{\mathrm{wp}}$ toward 1
-(the argument of Proposition~\ref{prop:noise}, Appendix~\ref{app:formal}, applied to adjacent and far rates), and errors repeated on neighbouring steps pull it below 1.
-Intervals are 95\% percentile bootstraps over proofs and cover proof sampling, not judge or prompt choice; for small counts we give exact intervals, Clopper--Pearson \citep{clopper1934use} for a share and, for the expert-corrected switch rate, the inversion of an exact test (Appendix~\ref{app:ppi_exact}). Every analysis
+(the argument of Proposition~\ref{prop:noise}, Appendix~\ref{app:formal}, for both rates), and errors repeated on neighbouring steps pull it below 1.
+Intervals are 95\% percentile bootstraps over proofs and cover proof sampling, not judge or prompt choice; for small counts we give Wilson score \citep{wilson1927probable} or exact Clopper--Pearson \citep{clopper1934use} intervals for a share and, for the expert-corrected switch rate, the inversion of an exact test (Appendix~\ref{app:ppi_exact}). Every analysis
 is descriptive (Appendix Table~\ref{tab:estimands}).

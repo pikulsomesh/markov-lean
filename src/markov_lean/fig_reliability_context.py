@@ -24,9 +24,9 @@ A. Share of Mathlib proofs whose labels change area at least once (the *prevalen
    picks on disagreement steps that change when the three other-family judges are added as raters, is read from
    ``results/robustness/two_judge/summary.json`` (``model.ds3_same_pick_on_disagreements``).
 B. Haiku's within-proof matched ratio rho_wp (adjacent switch rate over that of equally similar steps 3 to 10
-   positions apart in the same proof; 1 is no order) in three reading contexts on the same 2,114 proofs
-   (``results/reframe/annotation_matrix/pairs.csv``), and, set apart because it is another quantity, the
-   classifier-adjusted tree-edge ratio of Haiku's whole-proof labels on 2,000 proofs
+   positions apart in the same proof; 1 is no order) in three reading contexts on 2,000 random proofs and on the
+   1,826 stratified proofs labelled in full (``results/rebuild/gap_share_ci``), and, set apart because it is another
+   quantity, the classifier-adjusted tree-edge ratio of Haiku's whole-proof labels on 2,000 of the stratified proofs
    (``results/reframe/tree_edges_contexts_de/summary.csv``).
 C. One expert's labels against the judges': the corrected adjacent switch rate of the first pass (goal, tactic and
    statement shown; ``results/robustness/ppi_exact/summary.json``) and of the second, blind pass (goal alone;
@@ -368,7 +368,8 @@ def draw(A: dict, B: list[dict], C: dict):
             _point(ax, r["value"], 0, r["ci"], c, "D", mfc="white")
             ax.text(r["ci"][1] + 0.01, 0, f"{r['value']:.3f}", ha="left", va="center", fontsize=7, color=c)
         ax.axvline(1, **style.REFERENCE_LINE)
-        ax.set_yticks([0], [f"whole proof,\n{tree[0]['n']:,} proofs"])
+        # v26 (Dec 20): the tree-edge proofs are 2,000 of the stratified sample, not the random 2,000 above
+        ax.set_yticks([0], [f"whole proof,\n{tree[0]['n']:,} stratified proofs"])
         ax.set_ylim(-0.6, 0.6)
         ax.set_xlim(0.6, 1.15)
         ax.set_xticks([0.6, 0.7, 0.8, 0.9, 1.0, 1.1])

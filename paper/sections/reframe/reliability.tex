@@ -11,9 +11,11 @@
 \label{sec:prev-mathlib}
 
 % DRAFT
+% DRAFT v26 (Dec 20): two people, not one expert, label steps (stale since the second rater)
 No step has a known true area, so we compare labelling rules on the same proofs and check them with a model of the
-judges' disagreements, one expert's step labels and repeated calls, none of which supplies ground truth.
+judges' disagreements, two people's step labels and repeated calls, none of which supplies ground truth.
 
+% DRAFT v26 (Dec 20): B bottom on 2,000 of the stratified proofs (figure label regenerated to match); Wilson citation now in Section 2, dropped here to keep length
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_reliability_context.pdf}
@@ -29,11 +31,11 @@ judges' disagreements, one expert's step labels and repeated calls, none of whic
   one answer, one step per request with the whole proof in view, or the \cGoal, on 2{,}000 random Mathlib proofs and
   on the 1{,}826 stratified proofs labelled in full, on the steps all three label; 1 (dashed) is no order, below 1
   means runs. Bottom,
-  a different quantity: the classifier-adjusted ratio on goal-tree edges of its \cWhole{} labels (2{,}000 proofs).
+  a different quantity: the classifier-adjusted ratio on goal-tree edges of its \cWhole{} labels (2{,}000 stratified proofs).
   (C) Top: adjacent switch rate of the consensus labels (dotted) and the rate corrected with an expert's labels,
   first pass (goal, tactic and statement shown; 75 pairs) and blind pass (goal alone; 100 pairs), by one expert, an
   author; exact 95\% intervals from inverting an exact test over the two strata. Bottom: share of the expert's blind labels that equal the consensus where the
-  judges stay in one area and at a judge switch, with Wilson score 95\% intervals \citep{wilson1927probable}, which
+  judges stay in one area and at a judge switch, with Wilson score 95\% intervals, which
   stay inside 0 to 1 for small counts. Lines in A and B: 95\% percentile bootstrap intervals over proofs.}
   \label{fig:reliability}
 \end{figure*}
@@ -60,12 +62,13 @@ model's pick in 36.1\% [28.0, 44.0] of 1{,}248 judgements (90 proofs, resampled 
 % DRAFT v15: the single rater stated as a ceiling on validation (outside reader's ask); the cross-developer gold
 % sentence left to Appendix gold-by-source. Numbers unchanged.
 % DRAFT
+% DRAFT v26 (Dec 20): pre-correction accuracies are on 546 statements; "both of the expert's intervals" shortened to keep length
 \paragraph{Expert labels.} On 533 statements whose metadata names one MSC class, Haiku and Sonnet name it for 91.0\%
-and 89.7\% (88.8\% and 87.5\% before 13 mislabelled ring-theory exercises were corrected), against \resGoldMajority\% for always naming the most common area.
+and 89.7\% (88.8\% and 87.5\% on 546 before 13 mislabelled ring-theory exercises were fixed), against \resGoldMajority\% for always naming the most common area.
 Statements are not steps, so one author, acting as the expert, labelled steps with no judge label shown, in two
 passes (Figure~\ref{fig:reliability}C). Reweighting the judges' switches and stays by the share the expert confirms in each, the adjacent switch rate is 0.046, exact interval
 [0.011, 0.122], in the first pass (goal, tactic and statement shown) and 0.051 [0.011, 0.131] in the blind pass (goal
-alone), against the judges' 0.109; both of the expert's intervals include the judges' rate. In the blind pass the expert agrees with
+alone), against the judges' 0.109; both expert intervals include the judges' rate. In the blind pass the expert agrees with
 the consensus on 80\% [71.1, 86.7] of steps where the judges stay and on 37\% [28.2, 46.8] at a judge switch, and
 gives the two ends of a judge switch different areas at 7 of 50 switches; it marks 64 of its 200 blind labels unsure.
 % DRAFT v20 (Dec 20): second rater on the same 200 blind goals (results/reframe/second_raters/REPORT.md, rater R1,

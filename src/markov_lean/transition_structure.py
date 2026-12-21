@@ -1069,7 +1069,9 @@ def draw(main: Structure, corpora: pd.DataFrame, st: dict, figdir: Path, preview
         ax.set_xlabel("Order information (bits per move)")
         ax.set_xlim(0, None)
         handles = [Line2D([], [], marker=mk[j], color=cols[j], ls="", ms=3.5,
-                          label=j.replace("Claude consensus", "Consensus")) for j in judges if j in set(d["judge"])]
+                          # v26: StepFun, the name the paper uses
+                          label={"Claude consensus": "Consensus", "Step": "StepFun"}.get(j, j))
+                   for j in judges if j in set(d["judge"])]
         ax.legend(handles=handles, frameon=False, fontsize=6.5, loc="lower center", bbox_to_anchor=(0.5, 1.0),
                   handletextpad=0.1, ncol=3, columnspacing=0.5, borderaxespad=0.1)
         ax = axes[2]

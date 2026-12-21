@@ -2,7 +2,7 @@
 % Suggested table-of-contents entry: "Area paths of proof-search attempts".
 % Numbers from: python -m markov_lean.search_paths (results/search_paths/REPORT.md, 2,000 bootstrap resamples);
 % judge paragraph from the same run with --judge-labels and --human-judge-labels (see results/search_paths/README.md).
-% Figure: paper/figures/search_paths.pdf. Speculative statements are marked [speculative].
+% Figure: paper/figures/search_paths.pdf. Speculative statements end with (speculative), as in the other appendices.
 \section{Area paths of proof-search attempts}
 \label{app:search-paths}
 
@@ -75,6 +75,7 @@ dominant area (the area most of their labelled steps have; Appendix~\ref{app:dyn
 it, has no room to appear.
 
 % DRAFT v24 (Dec 20): "wander" replaced, as in the title.
+% DRAFT v26 (Dec 20): '[speculative]' marker moved to the end of the sentence as '(speculative)', as in the other appendices.
 \paragraph{Failed attempts neither stall in one area nor move between areas.}
 To compare attempts of equal length we take the first four expansions of
 every miniF2F attempt not yet solved after them: 833 attempts on 123
@@ -84,10 +85,11 @@ expansions off the root area is 0 for both groups. With constant labels the
 share is 5.2\% for attempts that end unsolved and 0 for those solved later, a
 difference of +5.2 points [0.0, +17.5]; over eight expansions (614 attempts,
 % DRAFT v23 (Dec 20): upper end corrected to results/search_paths/README.md (first 8 expansions, constants: +0.074 [0.000, 0.227]).
-only 34 solved later) it is +7.4 points [0.0, +22.7]. \emph{[speculative]}
-The direction would fit failed attempts drifting slightly, but both intervals
-reach zero and the label covers few states.
+only 34 solved later) it is +7.4 points [0.0, +22.7].
+Both intervals reach zero and the label covers few states; the direction would
+fit failed attempts drifting slightly (speculative).
 
+% DRAFT v26 (Dec 20): '[speculative]' marker moved to the end of the sentence as '(speculative)', as in the other appendices.
 \paragraph{Judge labels show the same picture.}
 The free labels cover few search states, so we also asked two of the judges,
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
@@ -121,14 +123,14 @@ AUROC by $-0.033$
 between judges rather than noise within one: on the 130 windows StepFun answered
 in both runs, at the same prompt and temperature 0, it gave the same window
 area 96.9\% of the time. On the 61\% of window states where the two judges
-agree, no attempt changes area. \emph{[speculative]} As a rough
+agree, no attempt changes area. As a rough
 scale, the same judges' labels of the first four steps of human research
 formalisations (Carleson's theorem, the prime number theorem and sphere
 packing) span two areas in 26.5\% [22.9, 30.3] of proofs under Nemotron and
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 14.7\% [11.7, 18.0] under StepFun. Those judges saw whole proofs, and the
 material is research mathematics rather than competition problems, so the
-gap only suggests that search windows move less than human proofs do.
+gap only suggests that search windows move less than human proofs do (speculative).
 
 \paragraph{What does separate failed attempts early.}
 Over the same four expansions, the share of sampled tactics that Lean rejected
@@ -163,14 +165,15 @@ Appendix~\ref{sec:search}: the eight candidates at a node rarely lead to
 different areas, so an area score has little to choose between, and the
 prior changes the search no more than random scores do.
 
+% DRAFT v26 (Dec 20): '[speculative]' marker moved to the end of the sentence as '(speculative)', as in the other appendices.
 \paragraph{What this means for steering search by area.}
-\emph{[speculative]} At the scale of competition problems a search attempt
+At the scale of competition problems a search attempt
 does not stall in one area in any way these labels can see, because solved
 attempts stay in one area too. A tool that watches for a search stuck in one
 area would need longer,
 Mathlib-scale proofs, where human proofs do move between areas, and labels
 % DRAFT v23 (Dec 20): stale sentence replaced; the judges have labelled the 833 windows (paragraph on judge labels above).
-that hold up on the goals the prover produces. The judge labels of the 833
+that hold up on the goals the prover produces (speculative). The judge labels of the 833
 four-expansion windows above are a first such check on competition goals, and
 they too find almost no movement.
 

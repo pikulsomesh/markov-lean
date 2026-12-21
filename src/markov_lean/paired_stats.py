@@ -403,7 +403,7 @@ def draw(S: dict, out: Path = OUT, figures: str | None = "paper/figures") -> Non
             key = r.context[-1]
             name, mk, color, filled = style.READING_CONTEXTS[key]
             y = len(T) - 1 - k
-            for v, ci, dy, c, m, lab in ((r.cal_ratio, r.cal_ratio_ci, 0.13, style.COLORS["red"], "o", "calibrated"),
+            for v, ci, dy, c, m, lab in ((r.cal_ratio, r.cal_ratio_ci, 0.13, style.COLORS["red"], "o", "classifier-adjusted"),
                                          (r.ratio, r.ratio_ci, -0.13, style.COLORS["blue"], "s", "raw")):
                 ax.plot(ci, [y + dy, y + dy], color=c, lw=1.3)
                 ax.plot(v, y + dy, marker=m, color=c, ms=4.5, ls="", label=lab if k == 0 else None)

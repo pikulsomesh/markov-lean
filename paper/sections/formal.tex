@@ -49,6 +49,7 @@ of its row and column sums.
 
 % DRAFT v24 (Dec 20): gap-check index corrected to the code (deeptime timescales start at lambda_2, so
 % ts[m-2]/ts[m-1] = t_m/t_{m+1}; the ninth against the tenth for m = 10, as in Appendix msm).
+% DRAFT v26 (Dec 20): 'with bootstrap intervals over proofs' dropped from the CK test (ck_test.csv saves none).
 \paragraph{Metastable sets.}
 With $\lambda_1 = 1 > |\lambda_2| \ge \dots$ the eigenvalues of $\hat\T(\lag)$,
 the implied timescales are $t_i(\lag) = -\lag / \ln|\lambda_i(\lag)|$ and the
@@ -65,8 +66,7 @@ coarse-grained matrix is
   \label{eq:coarse}
 \end{equation}
 and the Chapman--Kolmogorov test compares $\T_{\mathrm{c}}(\lag)^k$ with
-$\T_{\mathrm{c}}(k\lag)$ estimated directly, macrostate by macrostate, with
-bootstrap intervals over proofs.
+$\T_{\mathrm{c}}(k\lag)$ estimated directly, macrostate by macrostate.
 
 \paragraph{Agreement with the judges.}
 For two partitions $U, V$ of the same steps, with entropies $H$ and mutual
@@ -117,11 +117,8 @@ lengths:
   replaced by an area drawn from the overall area frequencies with
   $\hat a_p$ excluded.
 \end{itemize}
-For a statistic $\bar u$ and draws $\bar u^{(1)},\dots,\bar u^{(R)}$, the
-one-sided permutation $p$-value is
-% DRAFT r17: plain parentheses so the numerator's grouping survives text extraction (the formula is unchanged).
-$p_{<} = (1 + \#\{r: \bar u^{(r)} \le \bar u\}) / (R + 1)$, and the
-two-sided value is $\min(1, 2\min(p_<, p_>))$. Intervals are percentile
+% DRAFT v26 (Dec 20): stale permutation p-value definition removed (no p-value is reported).
+Intervals are percentile
 bootstraps that resample proofs with multinomial weights. The coherence ratio
 \begin{equation}
   \rho = \frac{\bar s}{\bar s_{\mathrm{shuf}}},
@@ -251,10 +248,12 @@ produces in expectation.
 
 % DRAFT v24 (Dec 20): test and detection-power wording replaced by the paired change, its interval and the exact
 % bound that Appendix search uses (the power sentence there was removed; eq:mde had no other reference).
+% DRAFT v26 (Dec 20): research-lemma interval named as normal approximation (haiku_search.py; numbers/haiku-search.tex).
 \paragraph{Paired comparison.}
 On $n$ problems, let $b$ and $c'$ count the problems solved only by the prior
 under test and only by the language model. The paired change in solve rate is
-$(b - c')/n$, with a bootstrap interval over problems. Because
+$(b - c')/n$, with a paired bootstrap interval over problems (a normal-approximation interval for the
+research lemmas). Because
 $|b - c'| \le b + c'$, the change is at most the discordance rate
 $\delta = (b + c')/n$ in size, and we report the upper end of the
 Clopper--Pearson 95\% interval on $\delta$ as an exact bound, taken over the

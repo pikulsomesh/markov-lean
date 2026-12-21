@@ -163,8 +163,10 @@ dropped before labelling.
 
 % DRAFT: process wording removed; says why the per-judge rows are not comparable with Mathlib.
 % DRAFT v24 (Dec 20): "passes" -> "meets"; PFR is not in the figure.
-Figure~\ref{fig:projects} gives a per-judge view: the raw ratio and $\rho_{\mathrm{wp}}$ for each project but PFR
-under each judge that meets the judge check of Appendix~\ref{app:third-judge}. Its rows keep each project's own length
+% DRAFT v26 (Dec 20): judges named (GLM meets the check but its project run was stopped, so it is not shown).
+Figure~\ref{fig:projects} gives a per-judge view: the raw ratio for each project but PFR under the Claude
+consensus, Nemotron and StepFun, and $\rho_{\mathrm{wp}}$ under the last two (GLM, which also meets the judge check of
+Appendix~\ref{app:third-judge}, labelled too few project proofs). Its rows keep each project's own length
 filter rather than the rule above, so they are not comparable with Mathlib.
 
 \begin{figure*}[h]
@@ -172,15 +174,19 @@ filter rather than the rule above, so they are not comparable with Mathlib.
   \includegraphics[width=\textwidth]{figures/fig_projects.pdf}
   % DRAFT v24 (Dec 20): "shown" added and the legend's names tied to the text's (no redraw: the judges' run
   % folders are not in the repository).
-  \caption{Every research formalization shown keeps its areas in runs under every judge. (A) Switch rate between adjacent
+  % DRAFT v26 (Dec 20): first sentence limited to panel A (in B sphere packing under StepFun reaches 1); B's missing
+  % Claude points said; judges named (GLM's run was stopped).
+  \caption{Every research formalization shown switches less often than its shuffle under every judge (A). (A) Switch rate between adjacent
   labelled steps over its shuffle expectation (the rate expected when the proof's own labels are shuffled), per project
   and judge. Carleson, the prime number theorem and beyond
   (PNT+) and sphere packing are human-written; Navier--Stokes and Euler are AI-written; the Riemann hypothesis
   % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
   project (RH) mixes both and was labelled by the StepFun judge only. (B) Within-proof matched ratio
-  $\rho_{\mathrm{wp}}$ (adjacent steps against equally similar steps further apart in the same proof). (C) The ratio of A by proof length for each kind of author, all judges pooled. Judges: the
-  Claude consensus (the area both Claude judges give a step) and each judge from another model family that meets the judge check
-  (Appendix~\ref{app:third-judge}). Lines are 95\% bootstrap intervals over proofs; dashed lines at 1. Proof length
+  $\rho_{\mathrm{wp}}$ (adjacent steps against equally similar steps further apart in the same proof); the Claude
+  consensus is not shown (Table~\ref{tab:projects-like} gives it), and sphere packing under StepFun reaches 1. (C) The ratio of A by proof length for each kind of author, all judges pooled. Judges: the
+  Claude consensus (the area both Claude judges give a step), Nemotron and StepFun, the judges from other model
+  families that meet the judge check and labelled enough project proofs (GLM's run was stopped;
+  Appendix~\ref{app:third-judge}). Lines are 95\% bootstrap intervals over proofs; dashed lines at 1. Proof length
   filters differ by project here; Table~\ref{tab:projects-like} uses one rule. In the legend, Claude judge is the
   consensus and Step judge is StepFun; PFR is not shown.}
   \label{fig:projects}

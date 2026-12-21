@@ -24,6 +24,8 @@ order: a \texttt{have} step is followed at once by the tactics of its body. Appe
 the order alone moves Mathlib's $\rho_{\mathrm{wp}}$ from 0.897 to 0.817, a larger change than the gap between
 Mathlib and the repositories. We therefore recompute Mathlib's value in the repositories' step order.
 
+% DRAFT v26 (Dec 20): the main text's name "extractor order" given for the author-order, extractor-rule view; the
+% merge-after-consensus check split into rho_wp (0.015) and ratios to Mathlib (0.028, under 0.03) (rho.csv).
 \paragraph{Method.} Every table goes through the rules of Appendix~\ref{app:projects-like}: tactic steps only; the
 \emph{consensus}, the two-digit code of the Mathematics Subject Classification (MSC 2020) that both Claude judges (Haiku 5.5 and Sonnet 5.5) give a step; a
 \emph{nested parent}, a step whose tactic text contains the next step's tactic inside a block it opens, is dropped,
@@ -33,7 +35,7 @@ goal tree is rebuilt from the printed goal states and written depth first, with 
 right after the \texttt{have} and other children in trace order; it equals the trace in 54.2\% of proofs. We report
 Mathlib in four views, all on the same 7{,}578 proofs. \emph{Trace order} is the paper's value. \emph{Author order,
 all steps} keeps the trace view's steps and labels and only reorders them. \emph{Author order, extractor rule}
-reorders all traced steps first and then drops nested parents in the new order, as the repositories' pipeline does
+(the main text's \emph{extractor order}) reorders all traced steps first and then drops nested parents in the new order, as the repositories' pipeline does
 on its own extraction: in this order a \texttt{have} written with its body is followed by its body's first tactic,
 so it is dropped (5.1\% of Mathlib's steps are dropped, against 1.5\% in trace order). \emph{Trace order, extractor
 rule's steps} keeps the steps of the previous view in trace order, which separates the effect of the dropped steps
@@ -41,7 +43,8 @@ from that of the order. The Riemann hypothesis repository has StepFun labels onl
 everything with the library-idiom groups of Appendix~\ref{app:area-chord} merged in each judge's code before the
 consensus is formed: \{26, 28, 54\} (real functions, measure and integration, general topology, where Mathlib places
 filters and measures) and \{12, 13, 16\} (field theory, commutative algebra, associative rings), other codes
-unchanged; merging after the consensus gives values within 0.015 of these (\texttt{rho.csv}). Intervals are 95\%
+unchanged; merging after the consensus gives $\rho_{\mathrm{wp}}$ values within 0.015 of these and ratios to Mathlib within
+0.03 (\texttt{rho.csv}). Intervals are 95\%
 percentile intervals from 2{,}000 bootstrap resamples of proofs. Mathlib's views share proofs and resamples, so
 their contrasts are paired. The repositories share no proofs with Mathlib, so a repository-over-Mathlib ratio is
 formed from independent resamples of the two sides, one pair of resamples at a time. The pooled value sums, over the six repositories,

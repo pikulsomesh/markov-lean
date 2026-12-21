@@ -20,7 +20,7 @@ An \emph{area} is a top-level code of the Mathematics Subject Classification (MS
 area between consecutive labelled steps. For each pair of labellings we keep the steps both labelled, in proofs of 8
 or more tactics with two or more such steps. Potentials are compared over the areas with at least 0.5\% of the steps
 under both labellings, fitted on the area pairs with 20 or more switches under both (the same pairs in every
-resample). The \emph{Jensen-Shannon divergence} (JSD, in bits) compares the rows of the two switch matrices, weighted
+resample). The \emph{Jensen--Shannon divergence} (JSD, in bits) compares the rows of the two switch matrices, weighted
 by their switches, over source areas with 20 or more switches under both. As its reference we split the proofs into
 two random halves and subtract the JSD between the reference labelling on the two halves from the JSD between the
 other labelling on one half and the reference on the other (averaged over both directions and 200 splits), so
@@ -33,7 +33,7 @@ requests sent a second time, and Claude Sonnet's \cWhole{} labels of the same st
   % DRAFT v24 (Dec 20): run named "one step per request", as in Table 1 and Sections 4-5.
   \caption{Transition structure of Haiku's labels in each reading context against its \cWhole{} labels of the same
   steps (Mathlib). Switches: \cWhole{} / other. $r_\phi$: Spearman correlation of the potentials. Arrivals: Spearman
-  correlation of the areas' shares of switch arrivals. JSD excess: matched-halves Jensen-Shannon divergence of the
+  correlation of the areas' shares of switch arrivals. JSD excess: matched-halves Jensen--Shannon divergence of the
   switch-matrix rows minus its within-\cWhole{} value. $\Delta$: other minus \cWhole, for the effective number of
   destinations ($D$) and the order information ($I$, bits per move). In brackets: 95\% intervals from 1{,}000 paired
   bootstrap resamples of proofs. One step per request: the whole proof shown, one step's label asked per request. No bookkeeping line: \cWhole{} without the instruction to give bookkeeping goals the surrounding area. \cGoal, again: the same \cGoal{} requests sent a second time, compared with \cGoal.}
@@ -63,6 +63,8 @@ requests sent a second time, and Claude Sonnet's \cWhole{} labels of the same st
 % nbr 0.29, lemmas 0.52; 0.02 is the one-step-per-request run); the conclusion now separates order and concentration,
 % which follow the answer format on this sample, from direction, which these samples cannot assign to reading or to
 % answer format (as Section 5); consensus order-information range scoped (no-bookkeeping row -0.001 [-0.018, 0.016]).
+% DRAFT v26 (Dec 20): JSD-excess and effective-destination ranges scoped to the contexts other than goal + neighbours
+% (its JSD excess is 0.024, Delta D -0.05; REPORT.md section 1).
 \paragraph{Which areas receive switches holds; direction, concentration and order do not.} The areas' shares of
 switch arrivals keep their ranking in every context (rank correlation 0.70 to 0.98 with the \cWhole{} labels,
 Table~\ref{tab:context-structure}), and every one-goal context keeps measure and integration (28) as an area proofs
@@ -72,8 +74,8 @@ $-0.01$). The rest moves with the context. The potentials of the one-goal contex
 \cWhole{} potentials at 0.22 to 0.52, with intervals that include 0 for every context except \cLem, below Sonnet's
 \cWhole{} labels of the same steps (0.55 [0.22, 0.84]) and far below a repeat of the same one-goal requests (0.91
 [0.50, 1.00]); commutative algebra (13) and functional analysis (46), clear sources under \cWhole{} ($-0.18$ and
-$-0.22$ against \cStmt), have potentials near 0 when Haiku reads one goal. Switch destinations differ beyond sampling
-(JSD excess 0.097 to 0.118) and become more concentrated: 1.1 to 1.6 fewer effective destinations. Order information
+$-0.22$ against \cStmt), have potentials near 0 when Haiku reads one goal. In the other one-goal contexts, switch destinations differ beyond sampling
+(JSD excess 0.097 to 0.118, against 0.024 with \cNbr) and become more concentrated: 1.1 to 1.6 fewer effective destinations. Order information
 falls by 0.23 to 0.28 bits per move, from 0.381 [0.351, 0.408] bits under \cWhole{} to 0.106 [0.088, 0.124] under
 \cStmt{} and 0.114 [0.095, 0.133] under \cGoal, and the irreversibility in excess of the shuffle falls from 0.055
 [0.042, 0.068] to 0.015 [0.002, 0.028] under \cGoal. The analysis hubs lose weight: real functions, measure and
@@ -116,11 +118,12 @@ Haiku's \cWhole{} labels keep 0.121 [0.086, 0.155] bits more than the classifier
 does not exceed the classifier's ($-0.018$ [$-0.043$, 0.007]).
 
 % DRAFT: transfer at matched size.
+% DRAFT v26 (Dec 20): the all-Mathlib interval said to come from this run's resamples (App. transfer gives [-0.53, -0.23]).
 \paragraph{Transfer at matched size.} Mathlib's switch matrix is estimated from 8{,}987 switches, each
 leave-one-project-out (LOPO) matrix from 4{,}810 to 6{,}756. With Mathlib subsampled by proof to the switch count of
 each LOPO training set (50 subsamples), Mathlib still predicts the switch destinations of the human-written projects
-better than LOPO: $-0.35$ [$-0.50$, $-0.16$] bits per switch, against $-0.40$ [$-0.54$, $-0.24$] with all of
-Mathlib (range over subsamples $-0.40$ to $-0.26$). Matching the training size moves the gap by 0.05 [$-0.01$, 0.14] bits.
+better than LOPO: $-0.35$ [$-0.50$, $-0.16$] bits per switch, against $-0.40$ with all of Mathlib ([$-0.54$,
+$-0.24$] in these resamples, [$-0.53$, $-0.23$] in Appendix~\ref{app:transfer}; range over subsamples $-0.40$ to $-0.26$). Matching the training size moves the gap by 0.05 [$-0.01$, 0.14] bits.
 On the AI-written projects LOPO stays better (1.38 [1.02, 1.78] bits).
 
 % DRAFT: label-error sensitivity.

@@ -103,11 +103,12 @@ conditions. The proof sample, the clustering, the permutations and the
 bootstraps use fixed seeds. The model fit, the gold check and the search ran
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result.
 % DRAFT v23 (Dec 20): GPU defined at first use.
+% DRAFT v26 (Dec 20): API defined at first use.
 on an Apple M2 computer with 16 GB of memory, the prover on its integrated graphics processor (GPU); the stability sweep, the
 % DRAFT (Dec 13, author's yes): 'calibrated' renamed so it is not read as ML calibration.
 non-reversible fits, the content-matched analysis and its goal-only classifier ran on
 4-core cloud machines without a GPU. The Claude judges ran through the
-Anthropic Message Batches API, and the judges from other families through
+Anthropic Message Batches application programming interface (API), and the judges from other families through
 hosted inference endpoints.
 % DRAFT r17: reproducibility claim narrowed to what holds: macros and run tables are written by one command; typed
 % numbers are listed and searched by scripts/numbers_audit.py; population counts traced by scripts/data_flow.py,
@@ -193,9 +194,11 @@ endpoint (\texttt{integrate.api.nvidia.com/v1}), with one model pinned per label
 through Ollama on a local computer. Both of these request temperature 0, and 0.3 on a retry after an answer that
 does not parse. The code records the identifiers below and no finer version.
 
+% DRAFT v26 (Dec 20): Haiku's uses no longer counted as six (the \cWhole variants of app:claude-one-goal, app:spec-resampling and app:haiku-no-proof-label added).
 \begin{table}[h]
   \caption{Judges, their model identifiers as sent by the code, the API that served them, and where they enter the
-  paper. Anthropic batches: the Anthropic Message Batches API; NVIDIA hosted: NVIDIA's hosted API. Haiku's six readings: five contexts and one step per request. Gold: the 533
+  paper. Anthropic batches: the Anthropic Message Batches API; NVIDIA hosted: NVIDIA's hosted API. Haiku's readings: five contexts, one step per request, and variants of the \cWhole{} request
+  (Appendices~\ref{app:claude-one-goal}, \ref{app:spec-resampling} and~\ref{app:haiku-no-proof-label}). Gold: the 533
   strict gold statements, the 171-problem judge sample or the 158-problem vote (Appendix~\ref{app:third-judge}).
   Nemotron at 120B (Super), 550B (Ultra) and 30B (Lightning) parameters.}
   \label{tab:judge-models}
@@ -206,7 +209,7 @@ does not parse. The code records the identifiers below and no finer version.
     \toprule
     Judge & Model identifier & API & Used for \\
     \midrule
-    Claude Haiku 5.5 & \texttt{claude-haiku-5-5} & Anthropic batches & Mathlib, 6 readings; gold \\
+    Claude Haiku 5.5 & \texttt{claude-haiku-5-5} & Anthropic batches & Mathlib, all readings; gold \\
     Claude Sonnet 5.5 & \texttt{claude-sonnet-5-5} & Anthropic batches & Mathlib, 3 contexts; gold \\
     StepFun Step 5 Preview & \texttt{stepfun-ai/step-5-preview} & NVIDIA hosted & Mathlib subsets; gold \\
     Nemotron 3.5 Super & \texttt{nvidia/nemotron-3.5-super-vl-120b-a12b} & NVIDIA hosted & Mathlib subsets; gold \\

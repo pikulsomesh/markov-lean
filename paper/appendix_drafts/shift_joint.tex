@@ -8,12 +8,14 @@
 % asymmetry results/robustness/label_alignment/summary.json and the shift grid results/reframe/paired_stats/
 % shift_ranges.csv; numbers results/reframe/shift_joint/REPORT.md, summary.json, readings.csv, rerun_parts.csv.
 % CPU only, no API call:  PYTHONPATH=src python -m markov_lean.shift_joint --out results/reframe/shift_joint
+% DRAFT v26 (Dec 20): lower end of estimate (i) converted with the per-point slope for late moves, as in the
+% caption and Appendix label-alignment (10.3% late, not -10.8%; results/robustness/label_alignment/REPORT.md).
 \paragraph{Three estimates of three quantities.} A label is \emph{one step off} (shifted) when the label meant for
 step $i$ is written at step $i-1$ or $i+1$; the no-order simulation of Appendix~\ref{app:error_persistence} lays such
 shifts, with label errors, over labels that have no order, and asks what $\rho_{\mathrm{wp}}$ they give. The paper
 has three estimates of the shifted share. (i) The switch-timing asymmetry of the consensus labels
-(Appendix~\ref{app:label-alignment}) reads as 4.6\% of labels one step early, with an interval from $-10.8$\% to
-20.2\%; it concerns the whole shifted share of the consensus labels and assumes that aligned labels give a symmetric
+(Appendix~\ref{app:label-alignment}) reads as 4.6\% of labels one step early, with an interval that leaves open up
+to 20.2\% early or 10.3\% late; it concerns the whole shifted share of the consensus labels and assumes that aligned labels give a symmetric
 profile. (ii) Two identical Haiku calls (Appendix~\ref{app:rerun-blocks}) give 7.5\% [3.3, 11.7] per call; this
 concerns only the part of one judge's shifting that changes from one call to the next, and it counts a step that the
 two calls give to different sides of an area boundary as a shift, so it bounds that part from above. (iii) Keeping

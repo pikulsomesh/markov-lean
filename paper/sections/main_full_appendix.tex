@@ -276,7 +276,8 @@ pairs by a fitted probability of being adjacent, instead of exact cells, gives 0
 (Table~\ref{tab:three-ratios}), and Sonnet, on 445 proofs (the first 300 of the 2{,}000 and the expert sample's),
 gives 0.923 whole against 0.973 and 1.054 (ratios 0.949 [0.861, 1.053] and 0.876 [0.791, 0.970]).
 % DRAFT feedback: noise sentence shortened for space; the consensus detail left to Appendix noise_lag.
-One-goal labels are noisier, which pulls $\rho_{\mathrm{wp}}$ toward 1, but noise added to StepFun's whole-proof
+% DRAFT v26 (Dec 20): 'noisier' limited to StepFun's one-goal labels (Haiku's whole-proof labels switch more; App. haiku-noise).
+StepFun's one-goal labels are noisier, which pulls $\rho_{\mathrm{wp}}$ toward 1, but noise added to its whole-proof
 labels until they switch as often as its one-goal labels explains 45\% [30, 67] to 72\% [49, 107] of its gap, by
 matching target, and 0 to 1\% for the consensus (Appendix~\ref{app:noise_lag}). Shuffling the order in which the judge reads the steps moves Haiku
 ($+0.090$ [0.011, 0.175]) but not Sonnet ($+0.000$ [$-0.061$, 0.065]) or the consensus
@@ -411,8 +412,9 @@ rows), whole-proof labels give tree edges a classifier-adjusted ratio of 0.728 [
   % DRAFT r23: consensus and the goal-only classifier spelled out in the caption.
   % DRAFT feedback: caption shortened for space; the bootstrap covers all 7,781 proofs, of which 6,578 hold a
   % matched trace pair (Table 2).
+  % DRAFT v26 (Dec 20): rho dropped from panel A and the figure's axes (rho alone is the raw ratio, Table estimands).
   \caption{Area coherence sits on goal-tree edges. Consensus labels; bootstrap over all \resSwitchJudgeProofs{}
-  proofs. (A) Matched ratio $\rho$ by relation, against pairs 3 to 10 tree edges apart in the same proof and
+  proofs. (A) Matched ratio by relation, against pairs 3 to 10 tree edges apart in the same proof and
   goal-similarity cell, for the judges (filled) and a goal-only classifier (open diamonds). (B) Tree-edge and trace
   ratios against 200 permutations of labels within proof, tree depth and similarity bin. (C) $\rho_{\mathrm{wp}}$ of
   five orders of the same trees (largest child subtree first is a depth-first order); band: the tree-edge ratio.
@@ -427,11 +429,12 @@ rows), whole-proof labels give tree edges a classifier-adjusted ratio of 0.728 [
 % api_idioms and coarse6 rows, switches table); the expert limitation states one author, both passes, no second
 % rater, aims known; the one-goal sample's skew moved to Section 5; unlinked steps point to Section 6's checks;
 % the matched-pair coverage sentence cut here, since Section 3 states it.
+% DRAFT v26 (Dec 20): 30.6% and 0.880 named as merged before the consensus (7,913 proofs; grouped_ratio api_idioms/before).
 \paragraph{Limitations.} Switch rates per move reflect Mathlib's proof style as much as the mathematics, and MSC
 classes mix subject with library idiom: Mathlib puts filters in 54 (general topology), measures in 28 and finite sets
 in 05, so some switches are between interfaces, not areas. Merging the codes \{26, 28, 54\} and \{12, 13, 16\}
-removes 24.2\% of the 9{,}069 adjacent consensus switches (22.7\% and 1.5\%); prevalence falls from 35.9\% to
-30.6\% and $\rho_{\mathrm{wp}}$ is 0.880 [0.853, 0.906] against 0.897; six broad groups of codes
+removes 24.2\% of the 9{,}069 adjacent consensus switches (22.7\% and 1.5\%); merged before the consensus (7{,}913 proofs),
+prevalence falls from 35.9\% to 30.6\% and $\rho_{\mathrm{wp}}$ is 0.880 [0.853, 0.906] against 0.897; six broad groups of codes
 give 23.5\% and 0.902 [0.870, 0.933] (Appendix~\ref{app:area-chord}). The whole-proof
 judges see the theorem's name and the tactic text, which names cited lemmas; their prompt gives bookkeeping goals the
 area of the surrounding argument (Appendix~\ref{app:judge-prompt}), and they may have seen Mathlib in training.
@@ -442,6 +445,7 @@ labelled all 501 expert steps in both passes, knowing the study's aims; a second
 
 % DRAFT rebuild v1 (Dec 16): the v13 paragraphs on other sequences and the labelling protocol, kept here unchanged
 % when the rebuilt main text dropped them for space.
+% DRAFT v26 (Dec 20): the one-label request is credited to Haiku and, in part, the StepFun judge (Appendices F.6 to F.8).
 \paragraph{Beyond Lean.} A judge that reads the whole proof sees each goal next to the goals around it and labels
 them in one answer, so its labels of nearby steps can depend on each other; a judge that reads one goal cannot. The same
 set-up arises wherever an LLM labels the steps of a sequence in one call, such as code edits, dialogue turns or the
@@ -449,8 +453,8 @@ steps of a reasoning trace. Our evidence comes from Lean alone and from three ju
 suggests, and does not show, that runs in such labels are a joint property of the sequence and the labeller. Testing
 % DRAFT v23 (Dec 20): the one-label request has now been run here, for Haiku only (Appendices F.7, F.8).
 it elsewhere needs the same paired contrast with judges from several developers, a request that shows the whole
-sequence but asks for one label (run here for Haiku alone; Appendices~\ref{app:haiku-proof-view}
-and~\ref{app:proof-view-wide}), and a similarity-matched comparison like
+sequence but asks for one label (run here for Haiku and, in part, for the StepFun judge;
+Appendices~\ref{app:proof-view-step} to~\ref{app:proof-view-wide}), and a similarity-matched comparison like
 $\rho_{\mathrm{wp}}$, which Isabelle's and Coq's printed goals would also allow.
 
 \paragraph{A protocol for labelling proof steps with LLMs.} Five practices follow from these results on Lean; each

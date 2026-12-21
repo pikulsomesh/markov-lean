@@ -49,13 +49,17 @@ ratio of a variant to all steps uses a paired bootstrap over the same resampled 
 
 % DRAFT (Dec 14 r13): sample B described with the complete run (1,000 sampled, 982 labelled whole, all 1,000 one
 % goal at a time); the hidden items stated as in the names-hidden appendix; 'still going' sentence removed.
+% DRAFT v26 (Dec 20): why Haiku's and Sonnet's all-steps values (0.846, 0.865) differ from Table depends (0.845,
+% 0.863): scored on all their own steps (results/rebuild/one_goal_wide/RHO.md, haiku/A vs sonnet/A row).
 \paragraph{Labellers.} Besides the consensus and the two Claude judges, we use the StepFun judge of
 Appendix~\ref{app:one-goal} on its two samples of Mathlib proofs: on sample A (269 proofs labelled whole) it read
 each proof whole and, separately, one goal per call; on sample B (1{,}000 sampled proofs, 982 labelled whole and all
 1{,}000 one goal per call) it read each proof whole and, separately, one goal per call with the theorem's name, its
 statement and the other steps hidden (Appendix~\ref{app:names-hidden-vs-batched}). Each labeller is scored on all
 the steps it labelled, so the sample B values differ slightly from those of Table~\ref{tab:three-ratios}, which keeps
-the \resOGBSteps{} steps labelled in both conditions.
+the \resOGBSteps{} steps labelled in both conditions. For the same reason Haiku's and Sonnet's all-steps values
+(0.846 and 0.865) differ slightly from the 0.845 and 0.863 of Table~\ref{tab:depends}, which keep the steps the
+goal-only labels share.
 
 \paragraph{The headline ratio.} Table~\ref{tab:routine-tactics} and Figure~\ref{fig:routine-tactics}(A) give
 $\rho_{\mathrm{wp}}$ under each rule. For the consensus, removing routine steps (16{,}009 labelled steps, 17.6\%;
@@ -74,12 +78,13 @@ both rules (0.983 [0.904, 1.062]); on sample A, 0.911 [0.810, 1.021] with all st
 both rules.
 
 % DRAFT (Dec 14 r13): names-hidden values and the paired ratios on sample B from the complete run.
+% DRAFT v26 (Dec 20): "shows some order" softened: both one-goal intervals without routine steps include 1.
 \paragraph{Against a labeller that reads one goal at a time.} The one-goal labels move the other way from where
 % DRAFT r21: 'names hidden' renamed: the run hides the theorem's name and statement (statement-hidden).
 they start. On sample B the statement-hidden one-goal labels give 0.997 [0.949, 1.047] with all steps and 0.961
 [0.905, 1.017] without routine steps (ratio 0.963 [0.924, 1.004]); on sample A the one-goal labels give 0.977
-[0.900, 1.064] and 0.926 [0.845, 1.020]. A labeller that sees one goal at a time thus shows some order once routine
-steps are gone, as expected if goal content alone makes the non-routine steps of a proof look alike. To compare
+[0.900, 1.064] and 0.926 [0.845, 1.020]. A labeller that sees one goal at a time thus moves toward order once routine
+steps are gone (both intervals still include 1), as expected if goal content alone makes the non-routine steps of a proof look alike. To compare
 the consensus with a one-goal labeller on identical pairs, we keep the steps labelled by both, remove a step
 under a rule when either label calls for it, and divide the consensus ratio by the one-goal ratio, with a paired
 bootstrap. On sample B this ratio is 0.847 [0.787, 0.912] with all steps, 0.890 [0.819, 0.972] without routine

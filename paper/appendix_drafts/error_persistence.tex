@@ -42,16 +42,19 @@ The one-goal labels and the expert see one goal at a time, so departures from th
 proof changes; the other references carry errors of their own.
 
 % DRAFT (Dec 14): relative-risk range and the names-hidden excess refreshed from the rerun on the complete run.
+% DRAFT v26 (Dec 20): the ranges named as the seven non-expert comparisons; the expert's upper bound sets the 0.16 top.
 \paragraph{Results.} Departures are 10 to 27\% of steps and cluster: a departure makes one at the next step 3.14 to
 6.59 times as likely, and carry-over at lag 1 is 0.30 to 0.53. Most of it, however, does not fade with distance
-(Figure~\ref{fig:error-persistence}A): at lags 3 to 10 of the same proof and cell it is 0.23 to 0.49. The adjacent
+(Figure~\ref{fig:error-persistence}A): at lags 3 to 10 of the same proof and cell it is 0.23 to 0.49 (ranges over
+the seven comparisons other than the expert's, whose small sample gives a relative risk of 11.8 and 0.70 at lags 3
+to 10). The adjacent
 excess is small in every comparison (Figure~\ref{fig:error-persistence}B): 0.047 [0.038, 0.055] for Haiku against
 Sonnet, 0.018 [$-$0.068, 0.108] and 0.018 [$-$0.021, 0.057] for whole-proof against one-goal labels, 0.063
 [$-$0.014, 0.130] and 0.022 [$-$0.046, 0.096] for the Haiku and Sonnet reruns, and 0.067 [0.020, 0.114] and 0.023
 [$-$0.032, 0.077] against shuffled order. The precision-weighted average is 0.045; it treats the comparisons as
 independent, though they share labels, so we carry the range of their 95\% bounds, 0 to 0.16, forward instead.
-The expert sample is too small to add to this (excess $-$0.20 [$-$0.69, 0.16], 14 adjacent pairs with a
-consensus error). For comparison, the runs of 1 to 4 steps of Appendix~\ref{app:order_sim}, measured the same way
+The expert comparison is too small to say more on its own (excess $-$0.20 [$-$0.69, 0.16], 14 adjacent pairs with
+a consensus error), but its upper bound sets the top of that range. For comparison, the runs of 1 to 4 steps of Appendix~\ref{app:order_sim}, measured the same way
 on simulated labels, have an excess of 0.43, above every measured upper bound.
 % DRAFT (Dec 13): rerun at the corrected gold error rate (0.097); pi range and fixed-share values updated.
 
@@ -85,10 +88,11 @@ The no-order range below shows that the same ratios also arise with no order, so
 
 % DRAFT (Dec 14): new paragraphs, the no-order null with errors at measured rates (REPORT.md, Part 3); Step judge
 % values, sample size and shares refreshed from the complete names-hidden run (dd68b38).
+% DRAFT v26 (Dec 20): 'real pilot proofs' replaced by the 7,781 headline proofs (cs.prepare population).
 \paragraph{A no-order null with measured errors.} The simulation above asks which true effect reproduces the
 judges' value. We also ask the converse question, as a sensitivity analysis rather than a test: with no order
 effect ($\tau = 1$), how far below 1 can label errors at their measured rates bring $\rho_{\mathrm{wp}}$? The three
-goal-only labellers give the content on the real pilot proofs, and three kinds of error are laid over it, each over
+goal-only labellers give the content on the 7{,}781 headline proofs of the pilot, and three kinds of error are laid over it, each over
 its measured range. The \emph{error share} is 0.0965 for the Claude consensus (one minus the judges' gold accuracy),
 % DRAFT (Dec 14 r13): the 520 problems named (the strict gold statements this judge answered) and set against its
 % 85.4% on the 171-problem comparison set; the 941 proofs explained; judge renamed.
@@ -187,9 +191,10 @@ which have no shifts and no shared context, lie at or above what goal-only conte
   \includegraphics[width=\textwidth]{figures/fig_no_order_null.pdf}
   \caption{With no order effect, label errors at their measured rates allow $\rho_{\mathrm{wp}}$ from about 1 down to
   % DRAFT v24 (Dec 20): 'calibration setting' renamed 'error setting'.
+  % DRAFT v26 (Dec 20): panel A names the 7,781 headline proofs.
   below the observed values. Each row is an error setting of the error share, the run persistence $\pi$ and the
   share of off-by-one labels; markers are means and lines 2.5\% to 97.5\% quantiles over 1{,}000 replicates, for the
-  three goal-only labellers. (A) Claude consensus on the pilot proofs; dashed line and grey band, the judges'
+  three goal-only labellers. (A) Claude consensus on the 7{,}781 headline proofs; dashed line and grey band, the judges'
   0.897 and its 95\% interval.
   % DRAFT (Dec 14 r13): judge renamed; the panel labels still read ``Step''.
   (B) The StepFun judge's sample of proofs (``Step'' in the panel); dashed lines and bands, its whole-proof 0.867 (left)
