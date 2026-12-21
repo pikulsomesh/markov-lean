@@ -68,12 +68,13 @@ difference in order from Mathlib above about 5\% (Appendix~\ref{app:repo-order-c
 % DRAFT v26 (Dec 20): the leave-one-out matrix is estimated on five corpora (two are parts of one repository); round 2: "higher" to "similar" top-3 accuracy (paired difference -3.0 [-6.4, +0.5] points, Appendix K.8); round 3: "leave one project out" to "leave one out"; 56.5% is the frequencies', 53.5% the matrix's (transfer REPORT)
 % DRAFT v27 (Dec 21): trim 6d: run-in heading shortened (the claim is in the first result sentence)
 % DRAFT v27 (Dec 21): trim2 4c: "With either leave-one-out matrix the intervals of Carleson's theorem and sphere packing include 0, and" cut to "PFR contributes most (Figure 4C)"; the full statement is in Appendices transfer and transfer-human
+% DRAFT v27 (Dec 21): trim5 1b: added that Mathlib's matrix beats its destination frequencies in log loss, -0.31 [-0.40, -0.22] bits (Appendix transfer, Table tab:transfer, human-written pooled; results/rebuild/transfer/REPORT.md), top-3 53.5% vs 56.5% kept
 \paragraph{Transfer from Mathlib.} We score how well a switch matrix
 predicts the area a switch goes to, by log loss in bits per switch, using Mathlib's consensus matrix or one estimated
 on the other five corpora (leave one out). Mathlib's log loss minus the other's is $-0.40$ [$-0.53$,
 $-0.23$] bits for the human-written repositories (Figure~\ref{fig:repositories}C), $-0.43$ [$-0.57$, $-0.27$] when the
-leave-one-out matrix uses only the other human-written ones. PFR contributes most (Figure~\ref{fig:repositories}C); Mathlib's destination frequencies alone have similar
-top-3 accuracy (56.5\%; matrix 53.5\%; Appendices~\ref{app:transfer} and~\ref{app:transfer-human}).
+leave-one-out matrix uses only the other human-written ones. PFR contributes most (Figure~\ref{fig:repositories}C). Mathlib's matrix also beats its destination frequencies
+alone ($-0.31$ [$-0.40$, $-0.22$] bits), with similar top-3 accuracy (53.5\% against 56.5\%; Appendices~\ref{app:transfer} and~\ref{app:transfer-human}).
 
 % DRAFT v27 (Dec 21): fill4 1a: new paragraph, what each repository switches between (Appendix Table tab:case-pairs, results/robustness/projects_compare/bridges.csv: top pairs 26-30 PNT+ and sphere packing, 26-28 Carleson, 28-60, 60-94, 28-94 PFR, 26-35 Navier-Stokes); departures from Mathlib (results/rebuild/transfer/REPORT.md section c: number theory to real functions 68% vs 21% PNT+, group theory to information theory 39% vs 0% PFR, real functions to PDEs 42% vs 0% Navier-Stokes); potentials Spearman 0.75 [0.58, 0.88] on 13 areas (same REPORT section b); the last sentence was in Section 6 until v18 (cut for length then)
 % DRAFT v27 (Dec 21): round 12: "depart most" -> "depart strongly" (PNT+'s and Navier-Stokes's examples are among their three largest excesses, not the largest; transfer REPORT (c)); the 13 areas are those with a potential in both (14 shared core areas, 13 with both potentials; transfer REPORT (b)).
