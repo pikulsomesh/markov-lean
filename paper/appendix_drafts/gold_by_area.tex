@@ -76,7 +76,9 @@ On the expert steps (circles), Claude has 0.81 [0.76, 0.86], StepFun one goal 0.
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 On the steps that both labelled, StepFun one goal is $+0.06$ [$-0.00$, $+0.12$] above Claude and Mistral $+0.10$
 [$+0.04$, $+0.18$] (96 steps); Nemotron 120B is $-0.08$ [$-0.15$, $-0.01$] below.
-Accuracy on steps is lower than on statements for every judge but Mistral (0.93 and 0.94): by 0.04 to 0.10 for
+% DRAFT v26 (Dec 20): second exception named, the statement-hidden StepFun row (0.96 on 27 steps).
+Accuracy on steps is lower than on statements for every judge but Mistral (0.93 and 0.94) and the
+statement-hidden StepFun row (0.96 on 27 steps): by 0.04 to 0.10 for
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 Claude, GLM, StepFun and Nemotron 550B, by 0.18 for Nemotron 120B and by 0.32 for Nemotron 30B.
 
@@ -135,9 +137,10 @@ The expert steps were drawn in four strata: both steps of a sampled adjacent or 
 switches area, and such pairs where it stays (Appendix~\ref{app:expert}).
 % DRAFT r17: one interval per figure: exact (Clopper-Pearson) intervals, as in Appendix rechecks and the main text
 % (results/robustness/rechecks/REPORT.md, part 4); were Wilson intervals.
+% DRAFT v26 (Dec 20): StepFun stays interval set to the exact one, [0.81, 0.91] (was Wilson [0.82, 0.91]).
 Claude's accuracy is 0.90 [0.84, 0.94] on the 193 sure steps of stays and 0.56 [0.42, 0.68] on the 61 sure steps at
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
-switch endpoints; StepFun one goal has 0.87 [0.82, 0.91] and 0.87 [0.76, 0.94] (exact 95\% intervals).
+switch endpoints; StepFun one goal has 0.87 [0.81, 0.91] and 0.87 [0.76, 0.94] (exact 95\% intervals).
 So area by area accuracy, which pools both strata, is not the accuracy at the switches the paper counts; that is
 measured directly in Appendix~\ref{app:expert}.
 

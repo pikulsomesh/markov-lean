@@ -122,17 +122,17 @@ adjacent pairs and $F_{pc}$ the pairs at least 3 apart of proof $p$ in cell $c$,
   \label{eq:within-proof}
 \end{equation}
 % DRAFT
-% DRAFT v26 (Dec 20): small-count shares in the main text use Wilson score intervals (Clopper-Pearson only in appendices); "applied to adjacent and far rates" shortened to "for both rates" and "the switch rate" to "that" in the first sentence, to keep length; round 2: the Table 4 pointer says it lists the estimands; "those of a labeller that reads one goal" to "a one-goal labeller's" to keep length
-In words, it is the adjacent switch rate divided by that of equally similar distant pairs: 1 when
+% DRAFT v26 (Dec 20): small-count shares in the main text use Wilson score intervals (Clopper-Pearson only in appendices); "applied to adjacent and far rates" shortened to "for both rates" and "the switch rate" to "that" in the first sentence, to keep length; round 2: the Table 4 pointer says it lists the estimands; "those of a labeller that reads one goal" to "a one-goal labeller's" to keep length; round 4: transition-structure intervals are bias-corrected percentile (said in the Intervals sentence); "In words, ", "a labeller that reads one goal" to "a one-goal labeller", "whose goals change from step to step" to "with changing goals" and "tree edges apart" to "edges apart" cut to keep length
+It is the adjacent switch rate divided by that of equally similar distant pairs: 1 when
 whether two steps share an area depends only on how similar their goals are, below 1 when adjacent steps switch less.
-It measures order beyond what the similarity of goal texts gives, so its reference is a labeller that reads one goal,
+It measures order beyond what the similarity of goal texts gives, so its reference is a one-goal labeller,
 which need not give exactly 1: the goal-only classifier below gives 0.96.
 It describes the matched pairs only: 44.5\% of the consensus labels' adjacent pairs have a distant partner in their
-cell, mostly in longer proofs whose goals change from step to step (Appendix~\ref{app:noise_lag}). The \emph{classifier-adjusted} ratio divides a judge's $\rho_{\mathrm{wp}}$
+cell, mostly in longer proofs with changing goals (Appendix~\ref{app:noise_lag}). The \emph{classifier-adjusted} ratio divides a judge's $\rho_{\mathrm{wp}}$
 by that of a goal-only classifier (a linear model on TF-IDF features of one goal, trained on the judges' labels and
 cross-fitted over Mathlib files) on the same pairs; it is 1 if the judge's labels show no more order than a
-one-goal labeller's. Computed on tree edges against pairs 3 to 10 tree edges apart, the same ratio says whether
+one-goal labeller's. Computed on tree edges against pairs 3 to 10 edges apart, the same ratio says whether
 areas persist along the tree. Independent label errors pull $\rho_{\mathrm{wp}}$ toward 1
 (the argument of Proposition~\ref{prop:noise}, Appendix~\ref{app:formal}, for both rates), and errors repeated on neighbouring steps pull it below 1.
-Intervals are 95\% percentile bootstraps over proofs and cover proof sampling, not judge or prompt choice; for small counts we give Wilson score \citep{wilson1927probable} or exact Clopper--Pearson \citep{clopper1934use} intervals for a share and, for the expert-corrected switch rate, the inversion of an exact test (Appendix~\ref{app:ppi_exact}). Every analysis
+Intervals are 95\% percentile bootstraps over proofs (bias-corrected for transition structure) and cover proof sampling, not judge or prompt choice; for small counts we give Wilson score \citep{wilson1927probable} or exact Clopper--Pearson \citep{clopper1934use} intervals for a share and, for the expert-corrected switch rate, the inversion of an exact test (Appendix~\ref{app:ppi_exact}). Every analysis
 is descriptive (estimands in Appendix Table~\ref{tab:estimands}).

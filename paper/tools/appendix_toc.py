@@ -53,7 +53,10 @@ SUPPORTS = {
     "app:data-flow": r"the population behind each count",
     "app:area-chord": r"prevalence by rule and merged codes, Secs.~\ref{sec:reliability} and~\ref{sec:discussion}",
     "app:confound": r"$\rho_{\mathrm{wp}}$, Sec.~\ref{sec:coherence-def}",
-    "app:review-checks": r"Table~\ref{tab:three-ratios}, Sec.~\ref{sec:switches}",
+    # DRAFT v26 (Dec 20): round 4: Tables three-ratios and contexts now sit in Appendix B, so no line names them as a
+    # main-text claim (review-checks, error_persistence, names-hidden-vs-batched, one-goal, claude-one-goal, judge-free-agree); subject-notation has no
+    # main-text claim (Sec. 7 cites only Appendix B for MSC classes).
+    "app:review-checks": r"coherence checks, Sec.~\ref{sec:switches}",
     "app:spec-resampling": r"resampling units; shuffled order by judge, Sec.~\ref{sec:switches}",
     # DRAFT r24: the relabelling sentence left Section switches; pointer now names the use that still holds.
     "app:order_trims": r"per-area error profiles, App.~\ref{app:error_persistence}",
@@ -64,13 +67,13 @@ SUPPORTS = {
     "app:rechecks": r"judge-free chance level, StepFun goal tree, Sec.~\ref{sec:switches}",
     "app:context-free": r"goal-only labellers, Secs.~\ref{sec:reliability} and~\ref{sec:switches}",
     # DRAFT r24: pointers checked against where the main text cites each appendix (sections/reframe/*.tex).
-    "app:error_persistence": r"no-order range, Sec.~\ref{sec:switches} and Table~\ref{tab:three-ratios}",
+    "app:error_persistence": r"no-order range, Sec.~\ref{sec:switches}",
     "app:goal_focus": r"where label coherence sits, Sec.~\ref{sec:switches}",
     "app:goal_tree": r"goal tree, Sec.~\ref{sec:tree}",
     "app:tree-no-order": r"no-order range for tree edges, Sec.~\ref{sec:tree}",
     "app:routine-tactics": r"routine steps removed, Sec.~\ref{sec:switches}",
-    "app:names-hidden-vs-batched": r"StepFun rows of Table~\ref{tab:three-ratios}",
-    "app:claude-one-goal": r"Claude rows of Table~\ref{tab:contexts}, Sec.~\ref{sec:switches}",
+    "app:names-hidden-vs-batched": r"StepFun whole-proof and goal-only labels, Sec.~\ref{sec:switches}",
+    "app:claude-one-goal": r"Claude one-goal labels, Sec.~\ref{sec:switches}",
     # DRAFT r24: new subsection with the population checks.
     "app:population-checks": r"reweighting, Sec.~\ref{sec:switches}; long proofs, Sec.~\ref{sec:method}",
     "app:two-judge-model": r"latent-class model, Sec.~\ref{sec:reliability} and Figure~\ref{fig:reliability}A",
@@ -82,7 +85,7 @@ SUPPORTS = {
     "app:gold-by-source": r"accuracy without name cues, Sec.~\ref{sec:reliability}",
     "app:folder-echo": r"labels and the theorem's folder; no main-text claim",
     "app:goal-constants": r"a judge-free labeller, Table~\ref{tab:depends}",
-    "app:judge-free-agree": r"judge-free agreement with switches, Table~\ref{tab:three-ratios}",  # r14: "floor" dropped
+    "app:judge-free-agree": r"judge-free agreement with switches, Table~\ref{tab:depends}",  # r14: "floor" dropped; round 4: Table 1 prints its 22.1%
     "app:expert": r"expert check, Sec.~\ref{sec:reliability}",
     "app:ppi_exact": r"exact intervals, expert-corrected rate, Secs.~\ref{sec:coherence-def} and~\ref{sec:reliability}",
     "app:dynamics": r"detours and dominant area, Sec.~\ref{sec:home}",
@@ -122,11 +125,11 @@ SUPPORTS = {
     "app:order_sim": r"persistent errors without order, Sec.~\ref{sec:switches}",
     "app:coherence-robustness": r"ratio across label sources and codes, Sec.~\ref{sec:switches}",
     # DRAFT v26 (Dec 20): the 269-proof run is the StepFun row of Table contexts, not of Table three-ratios (review_checks.tex).
-    "app:one-goal": r"StepFun one goal per call, Table~\ref{tab:contexts}",
+    "app:one-goal": r"StepFun one goal per call, Sec.~\ref{sec:switches}",
     "app:bridge": r"no main-text claim",
     "app:context-pull": r"one goal read in different proofs, Sec.~\ref{sec:switches}",
     "app:propensity": r"propensity weights for $\rho_{\mathrm{wp}}$, Sec.~\ref{sec:switches}",
-    "app:subject-notation": r"subject or notation at switches, Sec.~\ref{sec:discussion}",
+    "app:subject-notation": r"no main-text claim",
     "app:ts-order": r"order beyond the area mix, Sec.~\ref{sec:transitions}",
     "app:ts-direction": r"direction and potentials, Figure~\ref{fig:transitions}B",
     "app:ts-clusters": r"two groups of areas, Sec.~\ref{sec:groups}",

@@ -44,6 +44,9 @@
 % DRAFT v23 (Dec 20): uses completed (Haiku's rho_wp on all 8,423, results/rebuild/proof_view_wide/RHO.md; consensus
 % rho_wp on 7,781, results/robustness/grouped_ratio/REPORT.md; 7,779 for Section 5's structure, main text and
 % results/rebuild/context_structure/REPORT.md section 0).
+% DRAFT v26 (Dec 20): round 4: the 2,114 named as the first 2,000 of the area-stratified order plus 114 expert-sample
+% proofs; other-family range 92--128 (GLM 96 proofs, 92 in common with the consensus; Nemotron 128; judge_switch and
+% judge_stability REPORTs), was 104--127.
     8{,}423 & 2+ labelled steps; agreement, latent-class fit, Haiku's $\rho_{\mathrm{wp}}$ \\
     7{,}781 & 2+ consensus steps; prevalence by rule, consensus $\rho_{\mathrm{wp}}$ \\
     8{,}184 & nested blocks once, then 8+ tactics, both Haiku labellings; Table~\ref{tab:depends}, Sec.~\ref{sec:transitions} \\
@@ -51,14 +54,14 @@
     7{,}578 & as 8{,}184, 2+ consensus steps; moves and switch rates, Sec.~\ref{sec:transitions}, \ref{sec:projects} \\
     7{,}779 & as 7{,}578, no second length filter; potentials, endpoints, mixing, groups (Figure~\ref{fig:transitions}); transfer \\
     7{,}312 & of the 7{,}781, 2+ steps with consensus labels and labels from the labeller with no language model; Table~\ref{tab:depends} \\
-    2{,}114 & area-stratified sample; three reading contexts \\
+    2{,}114 & first 2{,}000 of the area-stratified order and 114 with expert-sample steps; three reading contexts \\
     2{,}000 & of the 2{,}114; two more contexts, tree edges \\
     1{,}826 & of the 2{,}114; one step per request \\
     2{,}065; 1{,}787 & of the 2{,}114; 2+ steps in both labellings (\cGoal; one step per request); potentials, Table~\ref{tab:depends} \\
     2{,}000 & drawn at random from the other 6{,}309; one step per request \\
     300 & first 300 of the area-stratified order, steps shown shuffled; copying control, Sec.~\ref{sec:switches} \\
     445; 982 & Sonnet's one-goal sample; the StepFun judge's sample B, labelled \cWhole{} and \cGoal{} \\
-    104--127 & other-family judges' Mathlib samples \\
+    92--128 & Nemotron's, StepFun's and GLM's Mathlib samples and their overlaps with other label sets \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -136,6 +139,7 @@ The code, configurations and result tables are \codelink.
 \label{app:judge-prompt}
 % DRAFT v23 (Dec 20): scoped to the whole proof context and the Claude judges (the other contexts send one request
 % per step, Section 2.2; other families run through NVIDIA's API, below); configs/judge.yaml.
+% DRAFT v26 (Dec 20): round 4: the small local judge (Qwen 2.5 7B) ran through Ollama with the same prompt and schema (ollama_judge.py: default prompt v1 is the API judges').
 In the \cWhole{} context each Claude judge gets one request per proof through the Anthropic Message Batches
 API, at effort \texttt{low} with at most 4{,}096 output tokens. A proof with
 more than 48 tactics shows an even sample of 48 steps. Goal states longer than
@@ -143,7 +147,7 @@ more than 48 tactics shows an even sample of 48 steps. Goal states longer than
 start and the target at the end, and tactics are cut at 400 characters. The
 answer must follow a JSON schema in which the step labels come before the
 whole-proof label. The judges from other model families get the same system
-prompt, user message and schema through NVIDIA's hosted API. The
+prompt, user message and schema, through NVIDIA's hosted API or, for the small local judge, Ollama. The
 system prompt, with the list of codes elided, is:
 {\small
 \begin{verbatim}

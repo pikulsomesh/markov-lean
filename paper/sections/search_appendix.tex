@@ -6,14 +6,15 @@
 \paragraph{Search.}
 % DRAFT v23 (Dec 20): HTPS spelled out at first use.
 % DRAFT v24 (Dec 20): best-first search and top-p glossed at first use in the appendix.
+% DRAFT v26 (Dec 20): candidate tactic written t (a(s) is the area distribution below); GGUF defined at first use.
 We use best-first search over goal states (it always expands the highest-scoring state found so far) in the style of GPT-f and HyperTree Proof Search (HTPS)
 \citep{polu2020generative,lample2022hypertree}. Expanding a node asks the
 prover, DeepSeek-Prover-V1.5-RL \citep{xin2025deepseekproverv15}, for 8
 tactic samples (temperature 1.0, nucleus sampling with top-$p$ 0.95), runs each in Lean, and pushes
-every new goal state with score $\log \pi(a \mid s)$ added to its parent's,
-where $\pi$ is a prior over the candidates that produced a new state. With
+every new goal state with score $\log \pi(t \mid s)$ added to its parent's,
+where $\pi$ is a prior over the candidate tactics $t$ that produced a new state. With
 the baseline prior, $\pi$ is the softmax of the language model's
-log-probabilities. The prover is a 4-bit quantization (GGUF, Q4\_K\_M) run by
+log-probabilities. The prover is a 4-bit quantization (Q4\_K\_M, stored as GGUF, a file format for quantized local models) run by
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result.
 llama.cpp on an Apple M2 chip with 16 GB of memory (its integrated GPU, through Metal), so absolute solve rates are
 below published ones and not comparable with them. Each theorem gets at most

@@ -33,12 +33,13 @@ folder.
 \label{sec:msm-results}
 % DRAFT v26 (Dec 20): slowest timescale against the longest proof (128 steps, msm_report.json); 43% -> 41% of proofs
 % in one microstate (3,462 of 8,423, results/pilot3/msm/assignments.parquet). Absorbing end state moves the large
-% set's share by more than 1.5 points (results/real-nonrev/README.md, per-setting table); sentence split by fit.
+% set's share by more than 1.5 points (results/real-nonrev/README.md, per-setting table); sentence split by fit. Failed checks named
+% (3 of 9 in data/repro/pilot_msm/msm_report.json: its_converged, spectral_gap, chapman_kolmogorov).
 The Markov state model does not describe the goal dynamics well, judged on
 the goals alone without any label (Appendix~\ref{app:checks}). At the chosen lag the slow implied
 timescales still change with the lag, the slowest (\resSlowestTimescale{}
-steps) is longer than every proof in the fit (at most 128 steps), and \resChecksFailed{} of the model
-checks are not met. One macrostate holds 86--98\% of steps over 12 settings of
+steps) is longer than every proof in the fit (at most 128 steps), and \resChecksFailed{} of the nine model
+checks (settled timescales, spectral gap and Chapman--Kolmogorov) are not met. One macrostate holds 86--98\% of steps over 12 settings of
 microstate count and lag, the spectral gap ratio stays between 1.01 and 1.24
 against the 1.5 we asked for. A non-reversible fit with G-PCCA changes the
 large set's share by at most 1.5 points; an absorbing end state lowers it to
@@ -111,7 +112,8 @@ shuffled-label nulls against the judges' consensus areas.
   \lettered{A}{msm_timescales}\hfill
   \lettered{B}{msm_transitions}
   % DRAFT (figure pass, Dec 13): caption rewritten for the real figure (no bootstrap bands are drawn).
-  % DRAFT v26 (Dec 20): last sentence of the caption replaced by the lag-1 staying probabilities (ck_test.csv).
+  % DRAFT v26 (Dec 20): last sentence of the caption replaced by the lag-1 staying probabilities (ck_test.csv). M10's 96% said to be of
+  % all 128,559 steps in the fit (assignments.parquet), against 97% of consensus steps in Figure areas; that axis label redrawn.
   % DRAFT (Dec 13, consistency): all four model figures now come from the run the NMI table scores (results/pilot3/msm); (B) shows the test's one-step estimates, which agree with Figures ck and ck-full, in place of PCCA+'s coarse-grained matrix (diagonal 0.98 to 1.00 because it removes the overlap of the fuzzy memberships).
   \caption{The slow timescales do not settle with the lag. (A) Implied timescales of the six slowest processes
   ($t_2$ is the slowest; $t_1$, the stationary one, is infinite) against the lag $\lag$, both in proof steps;
@@ -120,7 +122,7 @@ shuffled-label nulls against the judges' consensus areas.
   macrostates (sets of goal states that a Markov state model, a model of jumps between clusters of goal
   states, treats as one state) is in each macrostate \resLag{} step later, each microstate weighted by its
   membership in the macrostate; these are the first points of the Chapman--Kolmogorov test
-  (Figures~\ref{fig:ck} and~\ref{fig:ck-full}). M10, which holds 96\% of steps, keeps 0.88 of them; five small
+  (Figures~\ref{fig:ck} and~\ref{fig:ck-full}). M10, which holds 96\% of all steps in the fit (97\% of the consensus steps of Figure~\ref{fig:areas}), keeps 0.88 of them; five small
   macrostates (M2, M4, M5, M6, M9) keep 0.58 to 0.85 and the other four less than a third.}
   \label{fig:its}
 \end{figure*}
