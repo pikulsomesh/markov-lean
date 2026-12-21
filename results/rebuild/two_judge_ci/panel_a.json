@@ -1,0 +1,126 @@
+{
+ "command": "python -m markov_lean.fig_reliability_context --recompute",
+ "inputs": {
+  "labels": "data/repro/pilot_judge_labels.parquet",
+  "steps": "data/repro/pilot_steps.parquet"
+ },
+ "seed": 0,
+ "n_boot": 1000,
+ "n_starts": 20,
+ "proof_set": "Mathlib pilot proofs of 8 or more tactics with two or more consensus-labelled steps (every step that at least one Claude judge labelled, nested tactic blocks kept)",
+ "data": {
+  "steps": 125470,
+  "proofs_with_two_labelled_steps": 8423,
+  "common_proofs": 7781
+ },
+ "common_set": {
+  "consensus": {
+   "value": 0.35869425523711607,
+   "n_proofs": 7781,
+   "ci": [
+    0.3477074132496263,
+    0.3698368103216159
+   ]
+  },
+  "ds": {
+   "value": 0.564708906310243,
+   "n_proofs": 7781,
+   "ci": [
+    0.553554737870562,
+    0.5758176353582526
+   ],
+   "ci_fixed_model": [
+    0.553554737870562,
+    0.5758176353582526
+   ],
+   "range_over_refits": [
+    0.5493333072310258,
+    0.6133497899575953
+   ],
+   "ci_kind": "ci_fixed_model: 95% percentile bootstrap over proofs, fitted model held fixed; range_over_refits: 2.5% to 97.5% over resamples refitted from the six best optima (two_judge's bracket, a range over fits)"
+  },
+  "haiku": {
+   "value": 0.6118750803238658,
+   "n_proofs": 7781,
+   "ci": [
+    0.6007474843467502,
+    0.6225912590263983
+   ]
+  },
+  "sonnet": {
+   "value": 0.5536563423724457,
+   "n_proofs": 7781,
+   "ci": [
+    0.5429487563167268,
+    0.5648267919879152
+   ]
+  }
+ },
+ "all_proofs": {
+  "consensus": {
+   "value": 0.35869425523711607,
+   "n_proofs": 7781,
+   "ci": [
+    0.3477074132496263,
+    0.3698368103216159
+   ]
+  },
+  "ds": {
+   "value": 0.5546717321619375,
+   "n_proofs": 8423,
+   "ci": [
+    0.5433930903478571,
+    0.5650065297399975
+   ],
+   "ci_fixed_model": [
+    0.5433930903478571,
+    0.5650065297399975
+   ],
+   "range_over_refits": [
+    0.5393446515493292,
+    0.6063160394158851
+   ],
+   "ci_kind": "ci_fixed_model: 95% percentile bootstrap over proofs, fitted model held fixed; range_over_refits: 2.5% to 97.5% over resamples refitted from the six best optima (two_judge's bracket, a range over fits)"
+  },
+  "haiku": {
+   "value": 0.6026356405081325,
+   "n_proofs": 8423,
+   "ci": [
+    0.5919506114211088,
+    0.6133266057224266
+   ]
+  },
+  "sonnet": {
+   "value": 0.5433930903478571,
+   "n_proofs": 8423,
+   "ci": [
+    0.5324706161700107,
+    0.554081087498516
+   ]
+  }
+ },
+ "reconciliation_haiku": {
+  "haiku_every_step_all_proofs": {
+   "proofs": 8423,
+   "prevalence": 0.6026356405081325
+  },
+  "haiku_every_step_on_fig2b_proofs": {
+   "proofs": 8191,
+   "prevalence": 0.607251861799536
+  },
+  "haiku_nested_once_on_fig2b_proofs": {
+   "proofs": 8191,
+   "prevalence": 0.6067635209376144
+  },
+  "proofs_dropped_by_counting_nested_once": {
+   "proofs": 232,
+   "prevalence_every_step": 0.4396551724137931
+  },
+  "fig2b_proofs_switch_status_changed": {
+   "gain": 0,
+   "loss": 4
+  },
+  "note": "Both values are Haiku-alone prevalences of the same labels.  60.3% counts every labelled step of the 8,423 pilot proofs of 8+ tactics.  Figure 2B (annotation_matrix.mathlib_judges) first drops nested-parent steps (projects_compare.prepare(denest=True), the rule used for the research repositories), then keeps proofs that still have 8+ tactics: 8,191 proofs."
+ },
+ "seconds": 116.9
+}

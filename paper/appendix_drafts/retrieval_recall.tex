@@ -72,6 +72,7 @@ BM25 + popularity & base retrieval & 28.6 [27.6, 29.5] & 53.9 [52.7, 55.0] & 0.1
 % points of Recall@10, intervals across 0; REPORT.md).
 % DRAFT v27 (Dec 21): trim 8n: which retriever gives which filter cost said once, here (Section 7 quotes the BM25
 % value; the cut Table downstream gave the BM25 + popularity value with Table retrieval's interval).
+% DRAFT v27 (Dec 21): round 9: "(reading)" tag removed (undefined; same choice as for "(speculative)"); the clause restates the table (+0.1 and -0.0 points)
 Filtering to the current area costs 5.0 [4.4, 5.6] points of Recall@10 with BM25, the value Section~\ref{sec:discussion}
 quotes, and 4.6 [4.0, 5.3] with BM25 + popularity, the point estimates of Table~\ref{tab:retrieval} with intervals
 from this run's own resamples. A soft reranker by Mathlib's transition matrix changes Recall@10 on
@@ -82,7 +83,7 @@ $+0.2$ [$+0.0$, $+0.3$] (BM25) and $+2.2$ [$+1.9$, $+2.6$] (BM25 + popularity) p
 destination frequency it gains on switch steps with BM25 + popularity ($+1.6$ [$+0.5$, $+2.7$] points of Recall@10)
 but not on all steps ($-0.1$ [$-0.4$, $+0.2$]). So on the steps before a switch the area structure in $P$ carries some information about which
 lemmas a step cites, beyond how common each area is, but at the weights tuned on fold~0 it does not raise overall
-recall by more than a fraction of a point (reading). The tuned weights are small: at $\lambda = 0.1$ the
+recall by more than a fraction of a point. The tuned weights are small: at $\lambda = 0.1$ the
 transition-aware reranker's Recall@10 falls to 24.9 [24.1, 26.0] (BM25) and 26.7 [25.8, 27.7] (BM25 + popularity),
 200 resamples.
 
