@@ -1,57 +1,179 @@
-% DRAFT r29: new subsection, wording is the author's to rewrite. Partial results of a free run still under way.
-% Sources: design src/markov_lean/proof_view.py (target_view, parse_answer, echo_summary) and
-% src/markov_lean/proof_bare_compare.py; labels origin/proof-view-labels:results/one_goal/
-% stepfun-ai_step-5-preview_proof (pass 1 of run 49624921410); numbers results/reframe/proof_view_step/REPORT.md,
-% views.csv and pairs.csv (PARTIAL). Free NVIDIA endpoint; no paid API call.
+% DRAFT r29: new subsection, wording is the author's to rewrite.
+% DRAFT v27 (Dec 21): trim 8a/8b/8c/8p: the four subsections on the one-step-per-request design (this file,
+% haiku_proof_view.tex, v18_proof_view_wide.tex and the no-proof-level-label subsection of sections/appendix.tex)
+% merged here: one design paragraph, one table with a panel per run, short result blocks. The two other files stay
+% on disk but are no longer \input. Every number is copied unchanged from them. Subsubsections keep the three old
+% labels distinct, so the main text's pointers still print different numbers. Sources:
+% - StepFun: design src/markov_lean/proof_view.py (target_view, parse_answer, echo_summary) and
+%   src/markov_lean/proof_bare_compare.py; labels origin/proof-view-labels:results/one_goal/
+%   stepfun-ai_step-5-preview_proof (pass 1 of run 49624921410); numbers results/reframe/proof_view_step/REPORT.md,
+%   views.csv and pairs.csv (labels saved by Dec 19 14:32Z; 1,000 bootstrap resamples). Free NVIDIA endpoint. NVIDIA's
+%   endpoint stopped answering on Dec 18; the author decided on Dec 20 not to wait for the rest, so these are final.
+% - Haiku, stratified: design src/markov_lean/claude_one_goal.py (PROOF_VIEW_DESIGN); labels, cost and trim
+%   data/repro/claude_proof_view; numbers results/reframe/haiku_proof_view/REPORT.md, views.csv, pairs.csv,
+%   adjacent_far.csv and tree_edges.csv (python -m markov_lean.haiku_proof_view_compare --tree; 2,000 resamples,
+%   seed 0; tree edges 500).
+% - Haiku, random: labels data/repro/claude_proof_view_wide (run approved by the author on Dec 19 2026, 29,237
+%   requests, 0 failed); numbers results/rebuild/proof_view_wide/RHO.md (1,000 paired resamples).
+% - Haiku, no proof-level label: design src/markov_lean/claude_one_goal.py (NO_PROOF_LABEL_DESIGN); labels and cost
+%   data/repro/claude_no_proof_label; numbers results/reframe/haiku_no_proof_label/REPORT.md (--n-boot 2000 --seed 0).
+%   Its production and goal rows differ from the stratified panel in the third digit at most because one step of the
+%   second call is missing (27,868 steps there, 27,869 here).
+% No API call for any number here.
 
 \subsection{The whole proof shown, one step labelled per request}
 \label{app:proof-view-step}
 
-% DRAFT r29
+% DRAFT v27 (Dec 21): trim 8a: one design paragraph for all runs (was one per subsection); 8b: the partial StepFun run
+% said once, here; 8c: "To keep the cost within budget" cut, costs moved to Table compute-cost (Appendix repro).
 \paragraph{Design.} Whole-proof labels differ from one-goal labels in two ways at once: the judge sees the other
-goals, and it writes every step's label in one answer. This run separates the two. Each request shows the whole
-proof, with the theorem's name hidden and every goal and tactic as in the whole-proof request, marks one target step,
-and asks for that step's area alone; the judge also writes back the number of the step it labelled. The judge is the
-% DRAFT v23 (Dec 20): pointer moved to the appendix that describes the statement-hidden run.
-StepFun model (Step 5 Preview) on the free NVIDIA endpoint, on the 1{,}000 statement-hidden proofs of
-Appendix~\ref{app:names-hidden-vs-batched}, each step asked twice: once at temperature 0 and once sampled, which gives the
-agreement expected from sampling alone. We compare the temperature-0 labels with the same judge's whole-proof and
-one-goal labels on the steps all three labelled, with 95\% percentile bootstrap intervals over proofs.
+goals, and it writes every step's label in one answer. Each request here shows the whole proof, with the theorem's
+name hidden and every goal and tactic as in the whole-proof request, marks one target step, asks for that step's area
+alone and asks the judge to write back the number of the step it labelled. If the whole-proof order comes from the
+context revealing each goal's area, these labels should keep the whole-proof $\rho_{\mathrm{wp}}$; if it comes from
+the judge making its labels agree within one answer, they should move to the one-goal values. Three runs use this
+request (Table~\ref{tab:proof-view-step}). The StepFun model (Step 5 Preview), on the free NVIDIA endpoint, labelled
+the 1{,}000 statement-hidden proofs of Appendix~\ref{app:names-hidden-vs-batched}, each step asked twice, once at
+temperature 0 and once sampled, which gives the agreement expected from sampling alone; the run stopped after
+23{,}666 of about 32{,}450 requests, and results use the 698 proofs answered. Claude Haiku~5.5, with the theorem's
+statement shown and the production system prompt minus the line on bookkeeping goals and with the whole-proof line
+replaced by the one-target instruction, labelled the 2{,}000 area-stratified proofs of its one-goal runs, without the
+expert steps (Appendix~\ref{app:claude-one-goal}), and 2{,}000 Mathlib proofs drawn uniformly (seed 0) from the
+6{,}309 outside the 2{,}114 of that run. Every answer of every run wrote back the step it was asked for, so no label
+had to be moved or dropped. Each run is compared with the same judge's whole-proof and one-goal labels of the same
+steps. Intervals are 95\% percentile bootstraps over proofs.
 
-% DRAFT v22 (Dec 20): final wording for a partial run. Numbers from src/markov_lean/proof_bare_compare.py on the
-% labels saved by Dec 19 14:32Z (23,666 of about 32,450 requests; results/reframe/proof_view_step/REPORT.md, 1,000
-% bootstrap resamples). NVIDIA's endpoint stopped answering on Dec 18; the author decided on Dec 20 not to wait for the
-% rest, so these numbers are final for this paper.
-\paragraph{Results on the answered requests (partial run).} The run stopped when the free endpoint stopped
-answering, after 23{,}666 of about 32{,}450 requests. The answered requests cover 11{,}111 steps of 698 of the 1{,}000
-% DRAFT v23 (Dec 20): the pairwise ratios and agreements use the steps each pair shares, not only the 11,111
-% (results/reframe/proof_view_step/pairs.csv: 11,112 steps of 698 proofs, 11,574 of 711 and 11,567 of 710).
-proofs in all three labellings, and Table~\ref{tab:proof-view-step} is on those steps. The paired ratios and
-agreements below use the steps each pair shares: 11{,}112 steps of 698 proofs against the whole-proof labels, and
-11{,}574 and 11{,}567 steps of 711 and 710 proofs against the one-goal labels and between the two answers. The
-judge wrote back the asked step in every answer, so these labels cannot be shifted by one step. Labels written one per request with the whole proof in view lie
-between the judge's whole-proof and one-goal labels: their ratio to the whole-proof labels' $\rho_{\mathrm{wp}}$ is
-1.142 [1.070, 1.229] and to the one-goal labels' 0.940 [0.884, 1.000], the pattern Haiku shows
-(Appendix~\ref{app:haiku-proof-view}). They switch area in about twice as many proofs as the whole-proof labels
-(difference 35.1 [31.2, 38.7] points). The temperature-0 and sampled answers agree on 89.6\% [88.5, 90.5] of steps,
-against 83.9\% [82.4, 85.3] between these labels and the whole-proof ones, so the whole-proof labels differ from them
-by more than sampling alone.
-
-% DRAFT v26 (Dec 20): first row's reading context set with the macro, as in Table haiku-proof-view.
+% DRAFT v27 (Dec 21): trim 8a: one table with a panel per run (Tables proof-view-step, haiku-proof-view,
+% proof-view-wide and haiku-no-proof-label merged; all four labels kept here so every \ref resolves).
 \begin{table}[h]
-\centering
-\caption{The StepFun judge's labels of the same 11{,}111 steps (698 proofs) under three requests; partial run, 698 of the
-1{,}000 proofs. $\rho_{\mathrm{wp}}$: within-proof matched ratio (1 means no order). Switch share: share of proofs with at
-least one area change. 95\% bootstrap intervals over proofs.}
-\label{tab:proof-view-step}
-\small
-\begin{tabular}{lcc}
-\toprule
-Request & $\rho_{\mathrm{wp}}$ & Switch share \\
-\midrule
-\cWhole, all labels in one answer & 0.840 [0.781, 0.899] & 0.317 [0.281, 0.352] \\
-Whole proof, one step per request & 0.959 [0.911, 1.007] & 0.668 [0.633, 0.702] \\
-One goal, statement hidden & 1.031 [0.974, 1.092] & 0.524 [0.489, 0.564] \\
-\bottomrule
-\end{tabular}
+  \caption{Labels of the same steps under each request, one panel per run. $\rho_{\mathrm{wp}}$: within-proof
+  matched ratio (1 means no order). One step / row: paired ratio of the $\rho_{\mathrm{wp}}$ of the
+  one-step-per-request labels to the row's. Switch share: share of proofs with at least one area change. $a$, $f$:
+  matched adjacent and far switch rates (Appendix~\ref{app:adjacent-far}). Tree edge: classifier-adjusted goal-tree
+  edge ratio on the same proofs (23{,}872 tree-edge pairs, 500 resamples). StepFun: 11{,}111 steps of 698 proofs;
+  its ratios ($^\dagger$) use the steps each pair shares (11{,}112 and 11{,}574). Haiku, stratified: 27{,}869 steps
+  of 1{,}826 proofs; rows marked $^\ddagger$ are the request without the proof-level label, on the 27{,}868 steps it
+  shares (there \cGoal{} gives 1.023 [0.983, 1.067]). Haiku, random: each ratio paired on the steps both labellings
+  label. In brackets: 95\% percentile intervals from 1{,}000 (StepFun, random) or 2{,}000 (stratified) bootstrap
+  resamples of proofs.}
+  \label{tab:proof-view-step}
+  \label{tab:haiku-proof-view}
+  \label{tab:proof-view-wide}
+  \label{tab:haiku-no-proof-label}
+  \centering\scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lllllll@{}}
+    \toprule
+    Request & $\rho_{\mathrm{wp}}$ & One step / row & Switch share & $a$ (\%) & $f$ (\%) & Tree edge \\
+    \midrule
+    \multicolumn{7}{@{}l}{\emph{StepFun judge, 698 statement-hidden proofs}} \\
+    Whole proof, one step per request & 0.959 [0.911, 1.007] & & 0.668 [0.633, 0.702] & & & \\
+    \cWhole, all labels in one answer & 0.840 [0.781, 0.899] & 1.142 [1.070, 1.229]$^\dagger$ & 0.317 [0.281, 0.352] & & & \\
+    One goal, statement hidden & 1.031 [0.974, 1.092] & 0.940 [0.884, 1.000]$^\dagger$ & 0.524 [0.489, 0.564] & & & \\
+    \midrule
+    \multicolumn{7}{@{}l}{\emph{Claude Haiku 5.5, 1{,}826 area-stratified proofs}} \\
+    Whole proof, one step per request & 0.907 [0.869, 0.951] & & 0.404 [0.382, 0.427] & 14.1 [12.9, 15.4] & 15.6 [14.1, 17.0] & 0.850 [0.755, 0.960] \\
+    \cWhole, all labels in one answer & 0.857 [0.827, 0.888] & 1.059 [1.002, 1.123] & 0.598 [0.576, 0.620] & 22.6 [21.4, 24.0] & 26.4 [24.9, 28.0] & 0.726 [0.648, 0.809] \\
+    \cWhole, no bookkeeping line & 0.864 [0.834, 0.893] & 1.051 [0.996, 1.112] & 0.590 [0.567, 0.613] & 23.9 [22.5, 25.3] & 27.7 [26.1, 29.4] & 0.705 [0.636, 0.786] \\
+    \cWhole, no proof-level label$^\ddagger$ & 0.854 [0.825, 0.884] & & 0.582 [0.560, 0.604] & & & \\
+    \quad second call$^\ddagger$ & 0.854 [0.822, 0.884] & & 0.566 [0.544, 0.589] & & & \\
+    \cStmt & 0.988 [0.948, 1.029] & 0.919 [0.870, 0.972] & 0.449 [0.428, 0.472] & 16.4 [15.0, 17.7] & 16.6 [15.1, 18.0] & 0.942 [0.825, 1.061] \\
+    \cGoal & 1.022 [0.982, 1.066] & 0.888 [0.838, 0.942] & 0.412 [0.391, 0.435] & 15.6 [14.3, 17.0] & 15.2 [13.9, 16.6] & 1.012 [0.906, 1.152] \\
+    \midrule
+    \multicolumn{7}{@{}l}{\emph{Claude Haiku 5.5, 2{,}000 random proofs}} \\
+    Whole proof, one step per request & 0.915 [0.884, 0.951] & & & & & \\
+    \cWhole, all labels in one answer & 0.828 [0.800, 0.857] & 1.104 [1.057, 1.159] & & & & \\
+    \cGoal & 0.960 [0.926, 0.998] & 0.952 [0.905, 1.007] & & & & \\
+    \bottomrule
+  \end{tabular}
 \end{table}
+
+% DRAFT v27 (Dec 21): trim 8a: StepFun results (was "Results on the answered requests (partial run)").
+\subsubsection{The StepFun judge}
+The paired ratios and agreements use the steps each pair shares: 11{,}112 steps of 698 proofs against the whole-proof
+labels, and 11{,}574 and 11{,}567 steps of 711 and 710 proofs against the one-goal labels and between the two
+answers. Labels written one per request lie between the judge's whole-proof and one-goal labels: their ratio to the
+whole-proof labels' $\rho_{\mathrm{wp}}$ is 1.142 [1.070, 1.229] and to the one-goal labels' 0.940 [0.884, 1.000].
+They switch area in about twice as many proofs as the whole-proof labels (difference 35.1 [31.2, 38.7] points),
+unlike Haiku's below. The temperature-0 and sampled answers agree on 89.6\% [88.5, 90.5] of steps, against 83.9\%
+[82.4, 85.3] between these labels and the whole-proof ones, so the whole-proof labels differ from them by more than
+sampling alone.
+
+% DRAFT v27 (Dec 21): trim 8a/8c/8p: Haiku on the stratified sample ("What it separates", "Switch levels" and "What it
+% does not separate" kept as three paragraphs without headings; the budget clause and the last sentence cut).
+\subsubsection{Claude Haiku on the area-stratified proofs}
+\label{app:haiku-proof-view}
+The run was cut to 28{,}025 requests after its trial batch by dropping 174 proofs at random from the requests not yet
+sent (seed 20261216). The 95 dropped proofs that the trial batch had already touched keep 1 to 6 labelled steps each
+and are left out, so the comparison uses the 1{,}826 proofs labelled in full; 0 of the 28{,}025 answers wrote back
+another step, and the code stores the written-back step beside each label. The rows of the panel are Haiku's labels
+of the same 27{,}869 steps under four other requests: \cWhole{} with the production prompt, \cWhole{} without the
+bookkeeping line (the request whose prompt differs from this one only in asking for every step), \cStmt{} and
+\cGoal.
+
+The labels fully match neither of the two readings that the design separates. Their $\rho_{\mathrm{wp}}$, 0.907
+[0.869, 0.951], lies between the whole-proof and the one-goal values: the paired ratio to the production whole-proof
+labels is 1.059 [1.002, 1.123] and to the prompt-matched ones 1.051 [0.996, 1.112], while the ratios to \cStmt{} and
+\cGoal{} are 0.919 [0.870, 0.972] and 0.888 [0.838, 0.942]. The classifier-adjusted goal-tree edge ratio
+(Appendix~\ref{app:claude-one-goal}), 0.850 [0.755, 0.960], also lies between the whole-proof and one-goal values.
+Both sources thus appear to contribute; on $\rho_{\mathrm{wp}}$ these labels sit nearer the whole-proof values, since
+the interval of the ratio to the prompt-matched whole-proof labels includes 1 and those of the ratios to the one-goal
+labels do not.
+
+The amount of switching follows the request, not the context: labels written one per request switch area in 40.4\%
+[38.2, 42.7] of proofs, as \cGoal{} labels do (difference $-$0.8 [$-$2.8, 1.3] points), against 59.8\% [57.6, 62.0]
+for the production whole-proof labels. Both matched rates fall to one-goal levels: the production whole-proof labels
+switch more often by 8.5 [7.1, 10.0] points at adjacent pairs and by 10.8 [9.2, 12.5] points at far pairs, so writing
+all labels in one answer makes Haiku switch more at both distances rather than making neighbouring labels agree. The
+labels written one per request agree with the one-goal labels on 83.7\% [82.6, 84.8] (\cGoal, Cohen's $\kappa$
+0.807 [0.794, 0.819]) and 83.8\% [82.7, 84.9] (\cStmt, $\kappa$ 0.808 [0.796, 0.821]) of steps, and with the
+production whole-proof labels on 74.8\% [73.4, 76.1] ($\kappa$ 0.706 [0.691, 0.720]).
+
+The one-step request also changes what the judge has just written: it labels each step without its own earlier labels
+in view, so the contrast with \cWhole{} cannot tell agreement enforced within an answer from any other effect of
+writing many labels at once. The \cStmt{} and \cGoal{} requests keep the bookkeeping line that this request drops, and
+the production and prompt-matched whole-proof labels give $\rho_{\mathrm{wp}}$ within 5\% of each other (ratio 0.992
+[0.957, 1.030]); with the proof-level label also dropped, the one-step contrast remains (0.942 [0.889, 0.995],
+Appendix~\ref{app:haiku-no-proof-label}), so that line does not explain the gap.
+
+% DRAFT v27 (Dec 21): trim 8a: Haiku on random proofs (was Appendix proof-view-wide, "One step per request on random
+% proofs"); its all-proof row is Table one-goal-wide's Haiku row (0.845, 0.986, 0.857), so it is not repeated here.
+\subsubsection{Claude Haiku on random proofs}
+\label{app:proof-view-wide}
+The run sent 29{,}237 requests through the batch interface; none failed. The same proofs carry Haiku's whole-proof
+labels and its goal-only labels (Appendix~\ref{app:one-goal-wide}). Asked one step at a time, Haiku's labels sit
+65\% of the way from its whole-proof labels to its goal-only labels; one bootstrap over proofs that resamples all
+three labellings on the 29{,}237 steps all three label gives 65\% [37\%, 106\%]. On the 1{,}826 stratified proofs the
+same request closes 31\% [1\%, 61\%] of the gap (0.907, between 0.857 and 1.022), so the share differs between the
+two samples. Both intervals are wide because the gap itself is small, 0.132 [0.087, 0.174] and 0.165 [0.117, 0.215].
+On these 2{,}000 proofs both whole-proof and goal-only values sit somewhat lower than on all 8{,}423 proofs (0.828
+against 0.845, 0.960 against 0.986; the intervals overlap; Appendix~\ref{app:one-goal-wide}); the comparison is
+paired, so this does not affect the contrasts. Writing every step's label in one answer thus accounts for 31\% to
+65\% of the gap between Haiku's whole-proof and goal-only labels on the two samples. What seeing the whole proof adds
+when each step is asked alone is small on these proofs: the ratio of the one-step-per-request labels to the goal-only
+labels is 0.952 [0.905, 1.007] with TF-IDF cells, an interval that includes 1, and 0.929 [0.884, 0.974] with
+sentence-encoder cells, one that does not (Appendix~\ref{app:embedding-cells}).
+
+% DRAFT v27 (Dec 21): trim 8a: the control run without the proof-level label (was Appendix haiku-no-proof-label, a
+% subsection of sections/appendix.tex); its table rows are the ddagger rows of Table proof-view-step.
+\subsubsection{Claude Haiku without the proof-level label}
+\label{app:haiku-no-proof-label}
+Every \cWhole{} request of the main runs also asks for one area for the whole proof, after the step labels
+(Appendix~\ref{app:judge-prompt}). If that request pulled the step labels toward one area, it, and not answering
+every step in one request, could produce the order of the \cWhole{} labels. This control sends Claude Haiku~5.5 the
+\cWhole{} request for the 2{,}000 proofs of its one-goal runs, twice per proof (4{,}000 requests), with the
+production system prompt minus two lines, the line on bookkeeping goals and the line that asks for the proof's area,
+and an output schema without the proof-level field. It therefore differs from the \cWhole{} request without the
+bookkeeping line only in not asking for the proof's area. It is compared on the 1{,}826 proofs that the
+one-step-per-request run labelled in full, on the 27{,}868 steps that all six labellings share.
+
+Without the proof-level label, $\rho_{\mathrm{wp}}$ is 0.854 [0.825, 0.884], against 0.857 [0.827, 0.888] for the
+production prompt (paired ratio 0.997 [0.962, 1.033]) and 0.864 [0.835, 0.893] for the request that differs only in
+the proof-level label (0.988 [0.958, 1.021]). The second call gives the same value (ratio 1.000 [0.972, 1.031]) and
+agrees with the first on 89.1\% [88.3, 90.0] of steps (Cohen's $\kappa$ 0.876 [0.866, 0.885]). The labels switch in
+about as many proofs as the production labels (58.2\% against 59.8\%, difference $-1.6$ [$-3.3$, 0.1] points),
+against 40.4\% with one step per request and 41.2\% under \cGoal. Asking for the proof's area therefore produces
+neither the order nor the amount of switching of the \cWhole{} labels; both go with answering every step of a proof in
+one request, the one feature these labels share with the production labels and not with the one-step-per-request
+labels ($\rho_{\mathrm{wp}}$ ratio of these labels to them 0.942 [0.889, 0.995]) or the \cGoal{} labels (0.835
+[0.792, 0.880]).

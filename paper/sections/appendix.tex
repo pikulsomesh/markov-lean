@@ -126,6 +126,28 @@ and non-reversible fits of that model (Appendix~\ref{app:msm}), the matched-rati
 4-core cloud machines without a GPU. The Claude judges ran through the
 Anthropic Message Batches application programming interface (API), and the judges from other families through
 hosted inference endpoints.
+% DRAFT v27 (Dec 21): trim 8c: the API costs of the paid runs, gathered here from Appendices claude-one-goal,
+% proof-view-step and search (values unchanged: claude_one_goal.tex, haiku_proof_view.tex, the no-proof-label run and
+% numbers/haiku-search.tex resHSUsd). The random-proof one-step run has no cost in the text, so it has no row.
+Table~\ref{tab:compute-cost} gives the API cost of each paid run; the other judges ran on free hosted endpoints.
+
+\begin{table}[h]
+  \caption{API cost of the paid runs, in US dollars, as each appendix reports it; the labelling runs used the batch interface.}
+  \label{tab:compute-cost}
+  \centering\small
+  \begin{tabular}{@{}llr@{}}
+    \toprule
+    Run & Appendix & Cost (\$) \\
+    \midrule
+    Haiku, one goal per request & \ref{app:claude-one-goal} & 19.51 \\
+    Sonnet, one goal per request & \ref{app:claude-one-goal} & 33.77 \\
+    Haiku, \cNbr{} and \cLem{} & \ref{app:claude-one-goal} & 10.29 \\
+    Haiku, one step per request, 1{,}826 area-stratified proofs & \ref{app:haiku-proof-view} & 15.83 \\
+    Haiku, \cWhole{} without the proof-level label & \ref{app:haiku-no-proof-label} & 1.89 \\
+    Haiku proposing tactics in proof search & \ref{sec:search} & \resHSUsd \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 % DRAFT r17: reproducibility claim narrowed to what holds: macros and run tables are written by one command; typed
 % numbers are listed and searched by scripts/numbers_audit.py; population counts traced by scripts/data_flow.py,
 % whose double-dagger rows of Table 4 are still read from appendix reports.
@@ -194,7 +216,9 @@ State after the last shown step:
 <goal state>
 \end{verbatim}}
 % DRAFT v27 (Dec 21): trim 7a: moved from the main-text limitations (Section 7)
-\noindent Requests show the tactic text, which names cited lemmas.
+% DRAFT v27 (Dec 21): trim 8e: "may have seen Mathlib in training" moved here from the Limitations paragraph of
+% Appendix main-full (cut).
+\noindent Requests show the tactic text, which names cited lemmas, and the judges may have seen Mathlib in training.
 \noindent The output schema, with every field required and no others allowed, is:
 {\small
 \begin{verbatim}
@@ -213,12 +237,12 @@ endpoint (\texttt{integrate.api.nvidia.com/v1}), with one model pinned per label
 through Ollama on a local computer. Both of these request temperature 0, and 0.3 on a retry after an answer that
 does not parse. The code records the identifiers below and no finer version.
 
+% DRAFT v27 (Dec 21): trim 8a: one-step pointer now the merged Appendix proof-view-step.
 % DRAFT v26 (Dec 20): Haiku's uses no longer counted as six (the \cWhole variants of app:claude-one-goal, app:spec-resampling and app:haiku-no-proof-label added); round 3: the one-step-per-request appendices (app:haiku-proof-view to app:haiku-no-proof-label) included in the pointer; round 5: "strict" (defined later, and used for cited-lemma labels in A.2) replaced by the main text's definition.
 \begin{table}[h]
   \caption{Judges, their model identifiers as sent by the code, the API that served them, and where they enter the
   paper. Anthropic batches: the Anthropic Message Batches API; NVIDIA hosted: NVIDIA's hosted API. Haiku's readings: five contexts, one step per request, and variants of the \cWhole{} request
-  (Appendices~\ref{app:claude-one-goal}, \ref{app:spec-resampling} and~\ref{app:haiku-proof-view}
-  to~\ref{app:haiku-no-proof-label}). Gold: the 533
+  (Appendices~\ref{app:claude-one-goal}, \ref{app:spec-resampling} and~\ref{app:proof-view-step}). Gold: the 533
   gold statements whose metadata names one MSC class, the 171-problem judge sample or the 158-problem vote (Appendix~\ref{app:third-judge}).
   Nemotron at 120B (Super), 550B (Ultra) and 30B (Lightning) parameters.}
   \label{tab:judge-models}
@@ -424,65 +448,9 @@ behind Figure~\ref{fig:area-moves}C (Appendix~\ref{app:dynamics}).
 % DRAFT v21 (Dec 20): the cells with sentence-encoder similarity.
 \input{appendix_drafts/v21_embedding_cells}
 \input{appendix_drafts/proof_view_step}
-% DRAFT r34: the same one-step request with Claude Haiku (paid run of Dec 16), a subsection next to it.
-\input{appendix_drafts/haiku_proof_view}
-% DRAFT v18 (Dec 20): one step per request on 2,000 random proofs.
-\input{appendix_drafts/v18_proof_view_wide}
-% DRAFT rebuild v3 (Dec 16): the same whole-proof request without the proof-level label (paid run of Dec 16), a
-% subsection next to the one-step-per-request run. Sources: design src/markov_lean/claude_one_goal.py
-% (NO_PROOF_LABEL_DESIGN); labels and cost data/repro/claude_no_proof_label (labels.parquet, summary.json,
-% state.json); numbers results/reframe/haiku_no_proof_label/REPORT.md, views.csv and pairs.csv, written by
-% PYTHONPATH=src python -m markov_lean.haiku_no_proof_label_compare --out results/reframe/haiku_no_proof_label
-% --n-boot 2000 --seed 0 (no API call). The production and goal rows differ from Table haiku-proof-view in the
-% third digit at most because one step of the second call is missing (27,868 steps here, 27,869 there).
-\subsection{Claude Haiku with the whole proof shown and no proof-level label}
-\label{app:haiku-no-proof-label}
-
-% DRAFT
-\paragraph{Design.} Every \cWhole{} request of the main runs also asks for one area for the whole proof, after the
-step labels (Appendix~\ref{app:judge-prompt}). If that request pulled the step labels toward one area, it, and not
-answering every step in one request, could produce the order of the \cWhole{} labels. This run sends Claude Haiku~5.5
-the \cWhole{} request for the 2{,}000 proofs of its one-goal runs (Appendix~\ref{app:claude-one-goal}), twice per
-proof, with the production system prompt minus two lines, the line on bookkeeping goals and the line that asks for
-the proof's area, and an output schema without the proof-level field. It therefore differs from the \cWhole{} request
-without the bookkeeping line (Appendix~\ref{app:haiku-proof-view}) only in not asking for the proof's area. The run
-took 4{,}000 requests and cost \$1.89 at the batch price. We compare its labels on the 1{,}826 proofs that the
-one-step-per-request run labelled in full, on the 27{,}868 steps that all six labellings of
-Table~\ref{tab:haiku-no-proof-label} share; intervals are 95\% percentile intervals from 2{,}000 bootstrap resamples
-of proofs.
-
-% DRAFT
-\paragraph{Result.} Without the proof-level label, $\rho_{\mathrm{wp}}$ is 0.854 [0.825, 0.884], against 0.857
-[0.827, 0.888] for the production prompt (paired ratio 0.997 [0.962, 1.033]) and 0.864 [0.835, 0.893] for the
-request that differs only in the proof-level label (0.988 [0.958, 1.021]). The second call gives the same value
-(ratio 1.000 [0.972, 1.031]) and agrees with the first on 89.1\% [88.3, 90.0] of steps (Cohen's $\kappa$ 0.876
-[0.866, 0.885]). The labels switch in about as many proofs as the production labels (58.2\% against 59.8\%,
-difference $-1.6$ [$-3.3$, 0.1] points), against 40.4\% with one step per request and 41.2\% under \cGoal.
-Asking for the proof's area therefore produces neither the order nor the amount of switching of the \cWhole{} labels;
-both go with answering every step of a proof in one request, the one feature these labels share with the production
-labels and not with the one-step-per-request labels ($\rho_{\mathrm{wp}}$ ratio 0.942 [0.889, 0.995]) or the
-\cGoal{} labels (0.835 [0.792, 0.880]).
-
-\begin{table}[h]
-  \caption{Claude Haiku~5.5's labels of the same 27{,}868 steps in 1{,}826 Mathlib proofs under six requests.
-  Switch share: share of proofs with at least one area change. $\rho_{\mathrm{wp}}$: within-proof matched ratio (1
-  means no order). No label / row: paired ratio of the $\rho_{\mathrm{wp}}$ of the first row to the row's. In
-  brackets: 95\% percentile intervals from 2{,}000 bootstrap resamples of proofs.}
-  \label{tab:haiku-no-proof-label}
-  \centering\small
-  \begin{tabular}{@{}llll@{}}
-    \toprule
-    Request & Switch share & $\rho_{\mathrm{wp}}$ & No label / row \\
-    \midrule
-    \cWhole, no proof-level label & 0.582 [0.560, 0.604] & 0.854 [0.825, 0.884] & \\
-    \cWhole, no proof-level label, second call & 0.566 [0.544, 0.589] & 0.854 [0.822, 0.884] & 1.000 [0.972, 1.031] \\
-    \cWhole, no bookkeeping line & 0.590 [0.567, 0.613] & 0.864 [0.835, 0.893] & 0.988 [0.958, 1.021] \\
-    \cWhole, production prompt & 0.598 [0.576, 0.620] & 0.857 [0.827, 0.888] & 0.997 [0.962, 1.033] \\
-    Whole proof, one step per request & 0.404 [0.382, 0.427] & 0.907 [0.869, 0.951] & 0.942 [0.889, 0.995] \\
-    \cGoal & 0.412 [0.391, 0.435] & 1.023 [0.983, 1.067] & 0.835 [0.792, 0.880] \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+% DRAFT v27 (Dec 21): trim 8a: haiku_proof_view and v18_proof_view_wide (files kept on disk) and the subsection
+% "Claude Haiku with the whole proof shown and no proof-level label" (app:haiku-no-proof-label) merged into
+% appendix_drafts/proof_view_step.tex, one subsection with one design paragraph and one table; every label kept there.
 \input{appendix_drafts/haiku_noise}
 \input{appendix_drafts/paired_stats}
 \input{appendix_drafts/adjacent_far}
@@ -520,7 +488,7 @@ labels and not with the one-step-per-request labels ($\rho_{\mathrm{wp}}$ ratio 
 \input{appendix_drafts/transition_structure}
 \FloatBarrier
 % DRAFT rebuild v1 (Dec 16): main-text map, judge stability and transfer as subsections of Appendix K.
-\input{appendix_drafts/main_text_map}
+% DRAFT v27 (Dec 21): trim 8g: main_text_map (app:ts-main-map) merged into appendix_drafts/data_flow.tex; file kept.
 \FloatBarrier
 \input{appendix_drafts/judge_stability}
 \FloatBarrier

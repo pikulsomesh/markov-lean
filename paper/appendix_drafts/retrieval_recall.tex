@@ -70,8 +70,11 @@ BM25 + popularity & base retrieval & 28.6 [27.6, 29.5] & 53.9 [52.7, 55.0] & 0.1
 % results/robustness/retrieval_check, are [4.4, 5.7] and [4.0, 5.4]; here results/rebuild/retrieval/REPORT.md).
 % DRAFT v26 (Dec 20): the reading scoped to switch steps (on all steps transition minus destination is -0.1 and +0.1
 % points of Recall@10, intervals across 0; REPORT.md).
-Filtering to the current area costs 5.0 [4.4, 5.6] points of Recall@10 with BM25 and 4.6 [4.0, 5.3] with BM25 +
-popularity, the point estimates of Table~\ref{tab:retrieval} with intervals from this run's own resamples. A soft reranker by Mathlib's transition matrix changes Recall@10 on
+% DRAFT v27 (Dec 21): trim 8n: which retriever gives which filter cost said once, here (Section 7 quotes the BM25
+% value; the cut Table downstream gave the BM25 + popularity value with Table retrieval's interval).
+Filtering to the current area costs 5.0 [4.4, 5.6] points of Recall@10 with BM25, the value Section~\ref{sec:discussion}
+quotes, and 4.6 [4.0, 5.3] with BM25 + popularity, the point estimates of Table~\ref{tab:retrieval} with intervals
+from this run's own resamples. A soft reranker by Mathlib's transition matrix changes Recall@10 on
 all steps by $+0.1$ [$-0.1$, $+0.2$] points (BM25) and $-0.0$ [$-0.4$, $+0.3$] (BM25 + popularity), and Recall@100 by
 $+0.6$ [$+0.3$, $+0.9$] and $-1.1$ [$-1.6$, $-0.6$]. Its gains sit on the steps before a switch: $+0.7$ [$+0.0$,
 $+1.4$] and $+1.7$ [$+0.6$, $+2.8$] points of Recall@10. Against the same weight on scrambled transitions it gains

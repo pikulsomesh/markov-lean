@@ -62,9 +62,8 @@ below the human-written ones with four of five judges (consensus 0.36 [0.32,
 0.41]; Haiku 0.59 against 0.72; Sonnet 0.41 against 0.64; Nemotron 0.41 against
 % DRAFT (Dec 14 r13): judge renamed StepFun (was Step), to avoid a clash with proof step.
 % DRAFT v24 (Dec 20): the AI-written group described as two parts of one repository, as Section 6.
-0.53), while StepFun gives 0.40 for both. Two parts of one repository make up the AI-written
-group, so this difference may reflect that repository more than how it
-was written (speculative).
+% DRAFT v27 (Dec 21): trim 8m: the one-repository caveat cut here (Appendix walkthroughs states it once).
+0.53), while StepFun gives 0.40 for both.
 
 The \emph{effective number of destinations}, $2^{H}$ with $H$ the entropy of
 where a switch goes given where it starts, is 8.3 [8.0, 8.5] in Mathlib, 5.9
@@ -137,6 +136,14 @@ One reading is that a proof starts
 in the area of its statement and moves toward the logic, order and real-number
 facts that close goals (speculative).
 
+% DRAFT v27 (Dec 21): trim 8k: moved here from Appendix dynamics ("Direction and tactics"), wording kept; counts are
+% moves between consensus steps of the 7,781 proofs (results/robustness/area_dynamics/pairs.csv).
+Among the 18 area pairs with at least 50 moves each way in the 7{,}781 consensus
+proofs, the larger direction holds at most 60.5\% of a pair's moves (measure and integration to logic, 98 against 64).
+Of the pairs with most moves, measure and integration to real functions runs 503 against 385 (57\%), and functional
+analysis to real functions (193 against 130) and probability to measure and integration (187 against 126) both run
+60\% one way.
+
 % DRAFT v24 (Dec 20): scoped to whole-proof labels; the 0.86 and 0.68 said to be on each labelling's own proofs
 % (transition_structure REPORT.md, section 3) beside the paired 0.90 of Appendix judge-stability; the other readings
 % given as in Section 5 (context_structure REPORT.md section 1; one_goal_wide REPORT.md).
@@ -206,22 +213,52 @@ a narrower set of areas.
 \subsection{How fast a proof forgets its area}
 \label{app:ts-mixing}
 
-For a lag $k$ we compare the distribution of the area $k$ labelled steps later,
-given the current area, with the overall mix of areas, by total-variation
-distance averaged over steps (0 means the current area tells nothing about the
-area $k$ steps on). A first-order chain, which uses $P^k$, predicts that the
+% DRAFT v27 (Dec 21): trim 8j: the Chapman--Kolmogorov paragraph and Table ck of Appendix dynamics ("Persistence beyond
+% a first-order chain") merged with the total-variation curve here; both statistics in Table ck; the restatement in
+% Appendix home-nulls cut. Numbers unchanged (CK: results/robustness/area_dynamics; TV: transition_structure mixing.csv).
+Two statistics compare proofs with a first-order area chain, the pooled matrix $P$, in which the next area depends
+only on the current one. The Chapman--Kolmogorov test checks whether $k$ steps of the data match $P^k$: if proofs
+followed the chain, the share of steps in the same area as the step $k$ labelled steps earlier would be the one $P^k$
+gives. The second compares the distribution of the area $k$ labelled steps later, given the current area, with the
+overall mix of areas, by total-variation distance averaged over steps (0 means the current area tells nothing about
+the area $k$ steps on). Table~\ref{tab:ck} gives both. The observed same-area share decays far more slowly than the
+chain predicts, so a proof's next area depends on more than its current area. The gap holds for labels whose
+consensus confidence, the mean of the two judges' confidences, is at least 0.7 (0.969 observed against 0.886
+predicted at lag 6, 4{,}995 proofs; the stricter rule of Table~\ref{tab:prevalence}, both judges at least 0.7,
+keeps 3{,}437) and for Haiku alone (0.680 against 0.331) and Sonnet alone (0.708 against 0.376).
 % DRAFT (Dec 13, numbers audit): value corrected against the saved result.
-distance falls from 0.82 at lag 1 to 0.45 at lag 10. The observed distance falls
-only to 0.74 [0.72, 0.75], close to the shuffle (0.75)
-(Figure~\ref{fig:ts-dynamics}A). The observed curve is above the shuffle for
-the first three lags and within or slightly below it from lag 4 on. A proof
+The chain predicts that the distance falls from 0.82 at lag 1 to 0.45 at lag 10; the observed distance falls only to
+0.74 [0.72, 0.75], close to the shuffle (0.75) (Figure~\ref{fig:ts-dynamics}A), and the observed curve is above the
+shuffle for the first three lags and within or slightly below it from lag 4 on. A shuffle of each proof's own areas
+also reproduces the observed same-area share from lag 2 on (Appendix~\ref{app:home-nulls}).
 % DRAFT v24 (Dec 20): scoped to the lags measured (1 to 10), as Section 5.
-therefore does not drift toward the corpus-wide mix of areas: it stays in its
-own areas for at least the ten labelled steps we measure, and memory of the order of steps fades within
-% DRAFT (Dec 14 r16): appendix named without "home-area" (one meaning of home area).
-about four labelled steps. This matches the area dynamics of
-Appendix~\ref{app:dynamics}:
-a first-order chain over areas forgets far faster than proofs do.
+A proof therefore does not drift toward the corpus-wide mix of areas: it stays in its own areas, with a dominant area
+in most proofs, for at least the ten labelled steps we measure, and memory of the order of steps fades within about
+four labelled steps. This also fits the label-free Markov state model of Appendix~\ref{app:msm}, whose small slow
+sets were single microstates made slow by a few long proofs.
+
+\begin{table}[h]
+  % DRAFT v27 (Dec 21): trim 8j: Table ck now holds both statistics (rows 3 to 5 from the text above).
+  \caption{How fast a proof forgets its area, observed and as the pooled first-order chain predicts. Same-area share:
+  share of labelled steps in the same area as the step $k$ labelled steps earlier, consensus labels of the 7{,}781
+  Mathlib proofs (simulating the chain with the observed proof lengths gives 0.546 at $k = 6$;
+  Appendix~\ref{app:home-nulls}). Distance: total-variation distance between the area $k$ labelled steps ahead and the
+  overall mix of areas, on the 7{,}779 proofs of Figure~\ref{fig:ts-dynamics}A; shuffle: each proof's own areas in
+  random order.}
+  \label{tab:ck}
+  \centering\small
+  \begin{tabular}{@{}llllllll@{}}
+    \toprule
+    Statistic & & $k = 1$ & 2 & 3 & 4 & 6 & 10 \\
+    \midrule
+    Same-area share & observed & & 0.855 & 0.842 & 0.832 & 0.819 & \\
+     & first-order chain & & 0.799 & 0.724 & 0.660 & 0.559 & \\
+    Distance & observed & & & & & & 0.74 [0.72, 0.75] \\
+     & first-order chain & 0.82 & & & & & 0.45 \\
+     & shuffle & & & & & & 0.75 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 The \emph{relaxation time}, $-1/\ln|\lambda_2|$ with $\lambda_2$ the
 second-largest eigenvalue of $P$ on the core areas, is 67 [47, 102] labelled

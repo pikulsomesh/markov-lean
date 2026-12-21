@@ -150,18 +150,8 @@ both switches and stays, 200 bootstrap resamples).
   \label{fig:coherence-folders}
 \end{figure}
 
-\paragraph{No judge-free replication.}
-% DRAFT: all-three-measures premise ratio added, as in the main text.
-Premise-folder labels, which name the Mathlib folder of the lemmas a step
-uses, show no order effect at fixed similarity: in cosine cells 1.00 [0.97, 1.02] on the
-% DRAFT (Dec 13, data-flow check): pool named for 16,298.
-labelled Mathlib proofs and 1.01 [0.99, 1.03] on all LeanDojo proofs (16,298 proofs of all splits
-with two or more labelled steps; matching covers 21\% of their adjacent
-pairs), and 1.02 [1.00, 1.04] on the LeanDojo proofs with all three measures matched. 
-% DRAFT (Dec 14 r15): 'order effect' replaced by the judges' coherence.
-% DRAFT v26 (Dec 20): round 4: cited-lemma labels "do not reproduce" coherence, and their own noise could hide it (Appendix D.3: 60% agreement, noise explains values near 1)
-Whatever produces the judges' coherence, cited-lemma labels do not reproduce it, though their own noise could hide
-it (Appendix~\ref{app:context-free}).
+% DRAFT v27 (Dec 21): trim 8i: the paragraph "No judge-free replication." moved to Appendix goal-constants as
+% "Premise-folder labels."
 
 
 % `python -m markov_lean.confound_sim --reps 100 --jobs 4`; numbers from results/review3/calibration/summary.json.
@@ -201,7 +191,10 @@ ratio by $-0.08$ to $-0.31$. Read back through these curves, the judges'
 0.90 corresponds to $\tau=0.905$, 0.934 and 0.903 (0.946 for the noise-free
 full-state labeller). Dividing by the classifier's ratio (0.96) is right
 for the full-state labeller ($-0.003$) and overcorrects by about 0.03 for
-the other two. 
+the other two.
+% DRAFT v27 (Dec 21): trim 8e: moved here from the Limitations paragraph of Appendix main-full (cut).
+In the other direction, the classifier's own errors pull its ratio toward 1 (Proposition~\ref{prop:noise}), which can
+make classifier-adjusted values under-correct.
 % DRAFT (Dec 14 r15): conditional on error-free labels; not an established order effect.
 % DRAFT v24 (Dec 20): 5 corrected to 6 (adjusted ratio 0.937, 6.3% fewer; raw 0.897, 10.3% fewer).
 % DRAFT v26 (Dec 20): "the raw" ratio named as rho_wp (elsewhere "raw ratio" is the shuffle ratio 0.71).

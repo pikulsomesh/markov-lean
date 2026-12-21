@@ -99,6 +99,13 @@ polynomial Freiman--Ruzsa project (PFR, 0.47). Exact/apply is the least coherent
 Carleson and PFR (0.74 to 0.79); in sphere packing arithmetic automation is less coherent (0.90, 267 moves) than
 exact/apply (0.75, 428 moves). Introducing variables or splitting cases keeps the goal's subject; closing a goal
 with a lemma, or handing it to automation, is where a different area is most likely to appear next.
+% DRAFT v27 (Dec 21): trim 8k: moved here from Appendix dynamics ("Direction and tactics"), wording kept; rates are
+% switches per move on the 7,781 consensus proofs (results/robustness/area_dynamics).
+By single tactic, against a base switch rate of 10.9\% (switches per move, pooled over the moves of
+the 7{,}781 consensus proofs), the rate is 17\% to 27\% for \texttt{exact}, \texttt{filter\_upwards},
+\texttt{simpa}, \texttt{positivity}, \texttt{linarith}, \texttt{convert}, \texttt{ring} and \texttt{norm\_num}, and
+3\% to 5\% for \texttt{intro}, \texttt{rintro}, \texttt{constructor}, \texttt{by\_cases}, \texttt{ext} and
+\texttt{use}; areas change when a step closes a side goal or applies a lemma, not during setup.
 
 The families differ more in what happens after a switch (Figure~\ref{fig:triggers}B). A switch made by
 a claim (\texttt{have}, \texttt{show}) is almost always a detour: 12.6\% [10.9, 14.3] of eligible
@@ -360,23 +367,13 @@ Haiku, 0.84 [0.79, 0.90] for Sonnet). Because the target is the same in both cas
 from the hypotheses or from the judges' context rather than from the target; the classifier-adjusted ratio of
 the main text addresses the context.
 
-\subsection{Limitations and next data}
+% DRAFT v27 (Dec 21): trim 8h: heading "Limitations and next data" made "Scope"; the paragraph on goal-only labels
+% not yet used for the boundary comparison cut, and the difficulty and competition-benchmark sentence cut (the
+% Difficulty paragraph and Appendix triggers-terms say both).
+\subsection{Scope}
 \label{app:triggers-limits}
 
 Tactic families are a coarse grouping by the tactic's first word; a \texttt{have} that closes its goal
 with \texttt{exact} counts as a claim. The move is credited to the tactic that produces the next goal,
 but the judges label goals, not tactics, so the analysis says which tactics are followed by a change
-of label, not that a tactic causes it. The difficulty proxies are weak, and no competition benchmark
-% DRAFT v23 (Dec 20): "Section T" made "Appendix T".
-in the paper has step labels; the search trajectories of Appendix~\ref{sec:search} are the natural place
-to add one.
-
-% DRAFT: process note and command-line flags replaced by the test they describe.
-% DRAFT v23 (Dec 20): stale "would test" updated; goal-only labels now exist but this comparison was not rerun
-% (no boundary analysis outside results/robustness/move_triggers).
-Labels that show a judge a single goal without the rest of the proof would test whether boundary
-disagreements come from context: if they do, such a judge should agree with the Claude pair as often at
-boundaries as in interiors. Such labels now exist, Haiku's goal-only labels of every Mathlib proof
-(Appendix~\ref{app:one-goal-wide}) and, for a person, the blind expert pass and the second rater
-(Appendices~\ref{app:expert-blind} and~\ref{app:second-rater}), but the comparison of
-Appendix~\ref{app:triggers-disagree} has not been recomputed with them.
+of label, not that a tactic causes it.

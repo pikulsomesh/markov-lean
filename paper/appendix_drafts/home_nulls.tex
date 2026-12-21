@@ -21,8 +21,10 @@ returns to, with chances that depend on the time spent at home or away. A simple
 \emph{heterogeneity}: each proof has its own dominant area, or its own mix of areas, and pooling proofs with
 different mixes makes the share of steps in the same area $k$ steps apart fall slowly, with no hidden home and no
 excursion structure. This explanation predicts what the data already show in part: 64.1\% of the 7{,}781 proofs never
+% DRAFT v27 (Dec 21): trim 8j: the shuffle's match to the same-area share is stated in Appendix ts-mixing (Table ck)
+% and its gap (0.013) in "Simulated against observed" below; here only a pointer.
 switch, and a shuffle of each proof's own areas, which keeps the mix and destroys the order, matches the observed
-same-area share from lag 2 onwards (mean absolute gap 0.013 over lags 2 to 10). This subsection compares the two
+same-area share from lag 2 onwards (Appendix~\ref{app:ts-mixing}). This subsection compares the two
 explanations on the same data and the same evaluation.
 
 \paragraph{Models.} M0 is the first-order area chain (the next area depends only on the current area, one
@@ -122,9 +124,9 @@ mixture matches the share that never switch (0.640) and the stay rate (0.893) bu
 \paragraph{Reading.} On these data, the evidence supports ``each proof has its own dominant area, or mix of
 areas'' more than ``each proof keeps a hidden home area it returns to''. Models that learn a proof's area mix, with
 no home state and no dependence on the time spent away, match or improve on M2 in held-out prediction, and the
-cache chain comes close to the detour share that M2 misses. The slow decay of the same-area share, which Appendix~\ref{app:dynamics} first read
-as dependence on more than the current area, is reproduced by the within-proof shuffle from lag 2 onwards, so it is largely what each proof's own mix of
-areas implies. Order still matters at short range: the observed share of moves that stay in the same area (0.891)
+% DRAFT v27 (Dec 21): trim 8j: the sentence on the slow decay of the same-area share (reproduced by the shuffle) cut;
+% Appendix ts-mixing states it with Table ck.
+cache chain comes close to the detour share that M2 misses. Order still matters at short range: the observed share of moves that stay in the same area (0.891)
 is well above the shuffle's 0.834, and a first-order chain term is needed to reproduce it. What these models leave
 open is the timing of switches. The dwell hazard, the chance of leaving an area as a function of the time already
 spent in it, is described by M2 (Appendix~\ref{app:home-model}) and was not compared for the models here. We

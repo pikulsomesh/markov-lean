@@ -37,9 +37,9 @@ SUPPORTS = {
     "app:haiku-noise": r"noise and Haiku's context gap, Sec.~\ref{sec:switches}",
     "app:label-alignment": r"off-by-one labels, Sec.~\ref{sec:switches}",
     "app:paired-stats": r"paired tree contrasts and shift curve, Sec.~\ref{sec:switches}",
-    "app:proof-view-step": r"one step per request, Sec.~\ref{sec:switches}",
-    # DRAFT r34: the Haiku one-step-per-request run, a subsection next to app:proof-view-step.
-    "app:haiku-proof-view": r"one step per request, Haiku, Sec.~\ref{sec:switches}",
+    # DRAFT v27 (Dec 21): trim 8a: the StepFun and Haiku one-step runs and the no-proof-label control are one
+    # subsection; app:haiku-proof-view, app:proof-view-wide and app:haiku-no-proof-label are now subsubsections.
+    "app:proof-view-step": r"one step per request; no proof-level label, Sec.~\ref{sec:switches}",
     "app:reading-order": r"copying along the reading order, Sec.~\ref{sec:switches}",
     "app:repo-order-compare": r"repositories against Mathlib, Sec.~\ref{sec:cases}",
     "app:rerun-blocks": r"measured one-step shifts, Sec.~\ref{sec:switches}",
@@ -85,7 +85,7 @@ SUPPORTS = {
     # DRAFT r20: two subsections the main text now cites.
     "app:gold-by-source": r"accuracy without name cues, Sec.~\ref{sec:reliability}",
     "app:folder-echo": r"labels and the theorem's folder; no main-text claim",
-    "app:goal-constants": r"a judge-free labeller, Table~\ref{tab:depends}",
+    "app:goal-constants": r"judge-free labellers, Table~\ref{tab:depends}",  # v27 trim 8i: plural
     "app:judge-free-agree": r"judge-free agreement with switches, Table~\ref{tab:depends}",  # r14: "floor" dropped; round 4: Table 1 prints its 22.1%
     "app:expert": r"expert check, Sec.~\ref{sec:reliability}",
     "app:ppi_exact": r"exact intervals, expert-corrected rate, Secs.~\ref{sec:coherence-def} and~\ref{sec:reliability}",
@@ -116,10 +116,10 @@ SUPPORTS = {
     "app:lean": r"no main-text claim",
     "app:related": r"Sec.~\ref{sec:related}",
     # DRAFT r27: subsections that hold text moved out of the main body, and the Figure 2A proof.
-    "app:related-main": r"related work in full, Sec.~\ref{sec:related}",
+    # DRAFT v27 (Dec 21): trim 8l: app:related-main and app:related-more merged into app:related (one list).
     "app:tree-view-proof": r"Figure~\ref{fig:tree-view}A, Appendix~\ref{app:main-figures}",
     "app:main-full": r"every check behind Secs.~\ref{sec:reliability} and~\ref{sec:switches}",
-    "app:downstream": r"retrieval and proof search, Sec.~\ref{sec:premises}",
+    # DRAFT v27 (Dec 21): trim 8n: app:downstream cut (its content is in app:retrieval, app:retrieval-recall, sec:search).
     # r33: entries checked against where sections/reframe/*.tex cites each label (judge-prompt, area-chord,
     # claude-one-goal, third-judge, goal-constants, ppi_exact, projects-like, main-full corrected).
     # r31: every appendix subsection is listed, including those the main text reaches only through their section.
@@ -137,7 +137,7 @@ SUPPORTS = {
     "app:ts-mixing": r"how fast the area is forgotten, Figure~\ref{fig:transitions}C",
     "app:ts-hubs": r"hubs and bridges, Figure~\ref{fig:transitions}D",
     # DRAFT rebuild v1 (Dec 16): subsections added with the main-text rebuild.
-    "app:ts-main-map": r"main text and long versions, Secs.~\ref{sec:reliability} and~\ref{sec:transitions}",
+    # DRAFT v27 (Dec 21): trim 8g: app:ts-main-map merged into app:data-flow.
     "app:judge-stability": r"structure across judges, Sec.~\ref{sec:transitions}",
     "app:transfer": r"Figure~\ref{fig:repositories}C, Sec.~\ref{sec:projects}",
     # DRAFT v17: subsections cited from the main text.
@@ -145,9 +145,7 @@ SUPPORTS = {
     "app:one-goal-wide": r"Table~\ref{tab:depends}, every Mathlib proof, Secs.~\ref{sec:switches} and~\ref{sec:transitions}",
     "app:arrival-baseline": r"arrival against base rates, Sec.~\ref{sec:transitions}",
     "app:transfer-human": r"transfer from human-written repositories, Sec.~\ref{sec:projects}",
-    "app:haiku-no-proof-label": r"no proof-level label, Sec.~\ref{sec:switches}",
     "app:embedding-cells": r"sentence-encoder cells, Sec.~\ref{sec:switches}",
-    "app:proof-view-wide": r"one step per request on random proofs, Sec.~\ref{sec:switches}",
     "app:retrieval-recall": r"area filter and transition-aware retrieval, Sec.~\ref{sec:premises}",
     "app:main-figures": r"reading contexts and goal tree in full, Secs.~\ref{sec:reliability} and~\ref{sec:switches}",
     "app:triggers-terms": r"definitions for App.~\ref{app:triggers}",
@@ -156,7 +154,7 @@ SUPPORTS = {
     "app:triggers-disagree": r"judge disagreements, Sec.~\ref{sec:reliability}",
     "app:triggers-noise": r"disagreements and the ratio, Proposition~\ref{prop:noise}",
     "app:triggers-equal-goals": r"different areas for equal goals; no main-text claim",
-    "app:triggers-limits": r"limits of App.~\ref{app:triggers}",
+    "app:triggers-limits": r"scope of App.~\ref{app:triggers}",  # v27 trim 8h: heading now "Scope"
     "app:lh-reuse": r"reuse of crossing lemmas, background to Sec.~\ref{sec:premises}",
     "app:lh-at-switch": r"lemmas cited at switches, background to Sec.~\ref{sec:premises}",
     "app:lh-history": r"switching by file age and depth, background to Sec.~\ref{sec:premises}",
@@ -175,7 +173,6 @@ SUPPORTS = {
     "app:formal-premise": r"definitions behind App.~\ref{app:bridge}",
     "app:formal-prior": r"area prior, Sec.~\ref{sec:premises}",
     "app:formal-embed": r"definitions behind App.~\ref{app:embed}",
-    "app:related-more": r"earlier provers and further strands, Sec.~\ref{sec:related}",
 }
 
 # DRAFT r18: shorter contents-page titles for the two sections whose full titles overran the line.
@@ -188,7 +185,6 @@ SHORT = {
     "app:paired-stats": r"Paired tree contrasts and the shift curve",
     "app:rechecks": r"Four further checks",
     "app:routine-tactics": r"The headline without routine tactics or classes 03, 06 and 68",
-    "app:haiku-proof-view": r"Haiku with the whole proof shown, one step per request",
 }
 
 INPUT = re.compile(

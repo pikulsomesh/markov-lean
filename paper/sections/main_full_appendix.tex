@@ -31,8 +31,8 @@ Appendix~\ref{app:walkthroughs} walks through one switching proof of each reposi
   and both move from measure and integration (28) to real functions (26). The proof is picked by a fixed rule
   (Appendix~\ref{app:tree-view-proof}). (B) Share of proofs of 8 or more tactics that change area at least once,
   under the consensus and each Claude judge alone; a judge alone keeps more proofs with two labelled steps than the
-  consensus (8{,}191 Mathlib proofs against 7{,}578). Navier--Stokes and Euler are two parts of one AI-written
-  repository. (C) Change in that share on the same Mathlib proofs when a judge reads another context instead of the
+  % DRAFT v27 (Dec 21): trim 8m: "Navier--Stokes and Euler are two parts of one AI-written repository." cut (Appendix walkthroughs).
+  consensus (8{,}191 Mathlib proofs against 7{,}578). (C) Change in that share on the same Mathlib proofs when a judge reads another context instead of the
   \cWhole, markers as in Figure~\ref{fig:overview}C: Haiku on 2{,}114 proofs (the 2{,}000-proof sample and 114 expert-sample proofs; 2{,}000 for \cNbr{} and \cLem), Sonnet
   on 445, the StepFun judge on 982 (\cGoal) and 269 (\cStmt). Lines: 95\% bootstrap intervals over proofs (paired in
   C).}
@@ -174,19 +174,12 @@ little accuracy (Table~\ref{tab:reliability}; Appendix~\ref{app:third-judge}).
 % DRAFT mixed: the first pass's far pairs named, so the step count adds up (App. expert); the goal-only rate read
 % against its interval, which includes the judges' rate, and the unsure-free subset said to be the expert's choice.
 % DRAFT feedback: single-annotator limitation stated (one author, both passes, aims known, no second rater).
-\paragraph{Agreement with an expert.} One author, acting as the expert and knowing the study's aims, labelled steps
-from consensus-labelled pairs in two passes, judge switches over-sampled, with no judge label shown; a second rater later
-labelled the 200 blind goals (Appendix~\ref{app:second-rater}). Given goal, tactic and statement
-(301 steps from adjacent and far pairs), the expert mostly labelled the theorem's area and split 6 of 23 judge switches. Given the goal alone (200
-steps from 50 switches and 50 stays), the expert agrees with the consensus on 80\% [71, 87] of steps at stays and
-37\% [28, 47] at switch ends; the population-weighted adjacent switch rate is 0.051, exact 95\% interval [0.011,
-0.131], which includes the judges' 0.109 (0.004 [0.000, 0.090] on the 61 pairs with no step marked unsure, a subset
-the expert chose; Appendix~\ref{app:expert-blind}).
-% DRAFT v23 (Dec 20): second rater's results added (results/reframe/second_raters/REPORT.md), as Section 3 gives them.
-The second rater gives the same area as the expert on 93.5\% [89.2, 96.2] of the 200 goals (Cohen's $\kappa = 0.93$),
-and each of the two agrees with the judges on about 60\% (0.600 and 0.585); the second rater splits the ends of 4 of
-the 50 judge switches (the expert 7), a corrected switch rate of 0.027, exact 95\% interval [0.004, 0.099], which
-excludes the judges' rate (Appendix~\ref{app:second-rater}).
+% DRAFT v27 (Dec 21): trim 8d: the expert and second-rater numbers (80%, 37%, 0.051, 93.5%, 0.027, 6 of 23, 61 pairs)
+% cut here; Section 3 and Appendices expert, expert-blind and second-rater give them.
+\paragraph{Agreement with an expert.} One author, acting as the expert, labelled steps in two passes, first with the
+theorem's statement and then with the goal alone, and a second rater labelled the 200 goals of the blind pass. Their
+agreement with the judges and with each other, and the corrected switch rates, are in
+Appendices~\ref{app:expert}, \ref{app:expert-blind} and~\ref{app:second-rater}.
 
 % DRAFT r24: stability and goal-text paragraphs merged and shortened for space (values in Table 1).
 % DRAFT feedback: first sentence shortened for space.
@@ -437,41 +430,26 @@ rows), whole-proof labels give tree edges a classifier-adjusted ratio of 0.728 [
 
 % DRAFT r24: limitations shortened for space; the one-goal sample's stratification and its reweighted contrast
 % added (results/reframe/population_hygiene/REPORT.md part 2).
-% DRAFT feedback: Mathlib API layering and the merged-code check added (results/robustness/grouped_ratio/REPORT.md,
-% api_idioms and coarse6 rows, switches table); the expert limitation states one author, both passes, no second
-% rater, aims known; the one-goal sample's skew moved to Section 5; unlinked steps point to Section 6's checks;
-% the matched-pair coverage sentence cut here, since Section 3 states it.
-% DRAFT v26 (Dec 20): 30.6% and 0.880 named as merged before the consensus (7,913 proofs; grouped_ratio api_idioms/before).
-\paragraph{Limitations.} Switch rates per move reflect Mathlib's proof style as much as the mathematics, and MSC
-classes mix subject with library idiom: Mathlib puts filters in 54 (general topology), measures in 28 and finite sets
-in 05, so some switches are between interfaces, not areas. Merging the codes \{26, 28, 54\} and \{12, 13, 16\}
-removes 24.2\% of the 9{,}069 adjacent consensus switches (22.7\% and 1.5\%); merged before the consensus (7{,}913 proofs),
-prevalence falls from 35.9\% to 30.6\% and $\rho_{\mathrm{wp}}$ is 0.880 [0.853, 0.906] against 0.897; six broad groups of codes
-give 23.5\% and 0.902 [0.870, 0.933] (Appendix~\ref{app:area-chord}). The whole-proof
-judges see the theorem's name and the tactic text, which names cited lemmas; their prompt gives bookkeeping goals the
-area of the surrounding argument (Appendix~\ref{app:judge-prompt}), and they may have seen Mathlib in training.
-Independent errors pull one-goal $\rho_{\mathrm{wp}}$ toward 1 and can hide a small order effect, and the
-classifier's own errors (Proposition~\ref{prop:noise}) can make classifier-adjusted values under-correct. One author
-labelled all 501 expert steps in both passes, knowing the study's aims; a second rater labelled only the 200 blind goals
-(Appendix~\ref{app:second-rater}).
+% DRAFT v27 (Dec 21): trim 8e: the appendix Limitations paragraph cut. Its idiom-merge numbers (24.2%, 22.7%, 1.5%,
+% 7,913, 30.6%, 0.880, 0.897, 23.5%, 0.902) are in Appendix area-chord ("Library idioms"); tactic text, bookkeeping
+% prompt and "may have seen Mathlib in training" in Appendix judge-prompt; the classifier under-correction in Appendix
+% confound-calibration; one author, aims known, and the second rater in Section 7 and Appendix expert.
 
 % DRAFT rebuild v1 (Dec 16): the v13 paragraphs on other sequences and the labelling protocol, kept here unchanged
 % when the rebuilt main text dropped them for space.
-% DRAFT v26 (Dec 20): the one-label request is credited to Haiku and, in part, the StepFun judge (Appendices F.6 to F.8).
-\paragraph{Beyond Lean.} A judge that reads the whole proof sees each goal next to the goals around it and labels
-them in one answer, so its labels of nearby steps can depend on each other; a judge that reads one goal cannot. The same
-set-up arises wherever an LLM labels the steps of a sequence in one call, such as code edits, dialogue turns or the
-steps of a reasoning trace. Our evidence comes from Lean alone and from three judges, two of one family, so it
-suggests, and does not show, that runs in such labels are a joint property of the sequence and the labeller. Testing
-% DRAFT v23 (Dec 20): the one-label request has now been run here, for Haiku only (Appendices F.7, F.8).
-it elsewhere needs the same paired contrast with judges from several developers, a request that shows the whole
-sequence but asks for one label (run here for Haiku and, in part, for the StepFun judge;
-Appendices~\ref{app:proof-view-step} to~\ref{app:proof-view-wide}), and a similarity-matched comparison like
-$\rho_{\mathrm{wp}}$, which Isabelle's and Coq's printed goals would also allow.
-
-% DRAFT v26 (Dec 20): round 5: item 1 says reading context and answer format together moved the ratio (one step per request closes 31% to 65% of the gap, F.7 and F.8)
-\paragraph{A protocol for labelling proof steps with LLMs.} Five practices follow from these results on Lean; each
-needs testing before it is applied to other sequences.
+% DRAFT v27 (Dec 21): trim 8f: "Beyond Lean" and "A protocol for labelling proof steps with LLMs" merged into one
+% paragraph with one hedge (was "suggests, and does not show" plus "each needs testing before it is applied to other
+% sequences"); the one-label pointer now names the merged Appendix proof-view-step; the five practices unchanged.
+\paragraph{Beyond Lean, and a protocol for labelling steps.} A judge that reads the whole proof sees each goal next
+to the goals around it and labels them in one answer, so its labels of nearby steps can depend on each other; a judge
+that reads one goal cannot. The same set-up arises wherever an LLM labels the steps of a sequence in one call, such as
+code edits, dialogue turns or the steps of a reasoning trace. Our evidence comes from Lean alone and from three
+judges, two of one family, so whether runs in such labels are a joint property of the sequence and the labeller
+elsewhere, and whether the practices below carry over, is untested. Testing it needs the same paired contrast with
+judges from several developers, a request that shows the whole sequence but asks for one label (run here for Haiku
+and the StepFun judge; Appendix~\ref{app:proof-view-step}), and a similarity-matched comparison like
+$\rho_{\mathrm{wp}}$, which Isabelle's and Coq's printed goals would also allow. Five practices follow from the
+results on Lean:
 \begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt]
   \item Report the reading context, the judge and the prompt with every label set: the reading context and answer format together moved Haiku's
   $\rho_{\mathrm{wp}}$ from 0.855 to 1.019 on the same proofs.
