@@ -34,8 +34,10 @@
 % DRAFT v26 (Dec 20): pointer to Appendix C, which states 0.71, 0.90 and 0.94 (C.1 is the simulation check); round 2: the two conditions of 0.934 to 0.992 as Appendix F.15 states them (no order in F pairs, no error runs along the tree), "the first assumption" to "those assumptions"
 % DRAFT v27 (Dec 21): trim 3c: the range over all settings (0.745 to 1.011), "only under those assumptions" and the 0.034 repeat spread cut; already in Appendices main-full (B.3), shift-joint ("Reading") and claude-one-goal
 % DRAFT v27 (Dec 21): trim3 3a: heading "A shuffle overstates order" to "Order beyond label errors"; the shuffle argument (told in Section 1) cut to a pointer; trim3 1a (author's call, approved): "reaching below 0.90" restores that other settings' no-order range includes the observed ratio (0.800 to 0.978 unrestricted, 0.745 to 1.011 over all settings; Appendices main-full and error_persistence)
+% DRAFT v27 (Dec 21): fill4 4b: the classifier-adjusted value read against its reference ("6% below a classifier reading one goal on the same pairs"; 0.94 from results/review3/confound/summary.json via the macro)
 \paragraph{Order beyond label errors.} At matched goal similarity the consensus ratio is \resCoherenceWP{}
-[\resCoherenceWPLo, \resCoherenceWPHi] (\resCoherenceCal{} classifier-adjusted; 0.71 against a shuffle, Section~\ref{sec:intro}). Labels with no order, under the error rates and
+[\resCoherenceWPLo, \resCoherenceWPHi] (\resCoherenceCal{} classifier-adjusted, 6\% below a classifier reading one goal on the same pairs; 0.71 against a
+shuffle, Section~\ref{sec:intro}). Labels with no order, under the error rates and
 one-step label shifts the data allow, give 0.934 to 0.992 if steps not joined by a tree edge carry no order and errors do not follow the tree, and a wider range, reaching below 0.90, under other settings
 (Appendices~\ref{app:confound}, \ref{app:error_persistence} and~\ref{app:shift-joint}).
 
@@ -57,23 +59,39 @@ cited lemma names little (\cLem, 1.000). The StepFun judge moves the same way: i
 % DRAFT v27 (Dec 21): trim 3e: the bookkeeping and whole-proof-area controls compressed to one clause (ratios 0.992 and 0.988 in Appendices haiku-proof-view and haiku-no-proof-label); trim 3b: the closing 31% to 65% restatement cut, pointers moved to the previous sentence
 % DRAFT v27 (Dec 21): trim2 3b: cut ", or 0.929 [0.884, 0.974] with sentence-encoder cells" (Appendices proof-view-step and embedding-cells); trim2 3c: cut "labelled in full"
 % DRAFT v27 (Dec 21): round 9: "the 1,826 stratified proofs" to "1,826 of the stratified proofs" (a subset of the 2,114; same length)
+% DRAFT v27 (Dec 21): fill4 3d: the 65% gap share read in words (from the three values in the same sentence, (0.915-0.828)/(0.960-0.828); results/rebuild/gap_share_ci/REPORT.md); the paired ratio joined to the same parenthesis
+% DRAFT v27 (Dec 21): fill4 3c (author's call, applied on "Apply all"): StepFun's one-step order on 698 proofs, 0.840 [0.781, 0.899] in one answer to 0.959 [0.911, 1.007], goal only 1.031 [0.974, 1.092] (results/reframe/proof_view_step/REPORT.md, partial run; restores the v17 sentence)
 \paragraph{Two accounts.} On one account, the context tells the judge something true: a bookkeeping goal has no area
 of its own, and its neighbours show which argument it serves. On the other, the labels depend on each other because
 the judge writes them in one answer. Asking for one step's label per request with the whole proof in view separates
 the two. On 2{,}000 random Mathlib proofs, Haiku's labels then give $\rho_{\mathrm{wp}} = 0.915$ [0.884,
 0.951], against 0.828 [0.800, 0.857] for its whole-proof labels and 0.960 [0.926, 0.998] for its goal-only labels of
-the same proofs: answering one step at a time closes 65\% [37\%, 106\%] of the gap (paired ratio 1.104 [1.057, 1.159]; Figure~\ref{fig:reliability}B), and what
+the same proofs: answering one step at a time closes 65\% [37\%, 106\%] of the gap (its $\rho_{\mathrm{wp}}$ lies 65\% of the way from the whole-proof value to the goal-only one; an upper end above
+100\% means the interval allows one-step labels with no more order than goal-only ones; paired ratio 1.104 [1.057, 1.159]; Figure~\ref{fig:reliability}B), and what
 remains against the goal-only labels is 0.952 [0.905, 1.007]. On
-1{,}826 of the stratified proofs it closes 31\% [1\%, 61\%] (0.907, between 0.857 and 1.022). The dependence is not plain copying: shown 300 proofs' steps
+1{,}826 of the stratified proofs it closes 31\% [1\%, 61\%] (0.907, between 0.857 and 1.022). The StepFun judge's one-step labels of 698 proofs move $\rho_{\mathrm{wp}}$ the same way, from 0.840 [0.781, 0.899]
+in one answer to 0.959 [0.911, 1.007] (\cGoal, 1.031 [0.974, 1.092]; Appendix~\ref{app:proof-view-step}). The dependence is not plain copying: shown 300 proofs' steps
 shuffled, neither Claude judge carries an area along the order it reads (0.98 [0.94, 1.02] and 1.03 [0.99, 1.08]), nor do the prompt's bookkeeping
 instruction or its extra whole-proof area request explain it (Appendices~\ref{app:proof-view-wide}, \ref{app:reading-order}, \ref{app:haiku-proof-view}
 and~\ref{app:haiku-no-proof-label}).
+
+% DRAFT v27 (Dec 21): fill4 3a: new paragraph, answer format moves prevalence: Haiku on 1,826 stratified proofs, share of proofs with a switch 0.404 [0.382, 0.427] one step per request, 0.412 [0.391, 0.435] goal only, 0.598 [0.576, 0.620] in one answer (results/reframe/haiku_proof_view/REPORT.md)
+% DRAFT v27 (Dec 21): fill4 3b (author's call, applied on "Apply all"): StepFun's partial run moves prevalence the other way, 0.317 [0.281, 0.352] in one answer to 0.668 [0.633, 0.702] one step per request, 698 proofs (results/reframe/proof_view_step/REPORT.md)
+\paragraph{Answer format also moves prevalence.} On 1{,}826 of the stratified proofs, Haiku's labels written one step
+per request switch in 40.4\% [38.2, 42.7] of proofs, as its \cGoal{} labels do (41.2\% [39.1, 43.5]), against
+59.8\% [57.6, 62.0] when it writes every label in one answer (Appendix~\ref{app:haiku-proof-view}).
+The StepFun judge's partial run moves the other way, from 31.7\% [28.1, 35.2] to 66.8\% [63.3, 70.2] of 698 proofs
+(Appendix~\ref{app:proof-view-step}), so how many proofs switch depends on answer format in a direction that differs
+by judge.
 
 \paragraph{Tree edges switch less, mostly through depth and similarity.}
 \label{sec:tree}
 % DRAFT v18: shortened for length; numbers unchanged.
 % DRAFT
+% DRAFT v27 (Dec 21): fill4 4c: closing sentence reads the tree-edge ratios (0.680: about a third less; 0.911: about a tenth less)
 % DRAFT v26 (Dec 20): round 3: Haiku's tree-edge ratio named on its 2,000 stratified proofs (tree_null_ratio REPORT); phrases shortened to keep length
 The consensus tree-edge ratio is 0.680 [0.652, 0.709] against pairs 3 to 10 edges apart, but 0.911 [0.893, 0.930]
 against labels permuted within depth and similarity bin, and Haiku's \cWhole{} tree-edge ratio on 2{,}000 stratified proofs, 0.694 [0.660, 0.729]
 (0.728 classifier-adjusted, Figure~\ref{fig:reliability}B), is 0.75 to 0.78 of its one-goal values so adjusted (Appendices~\ref{app:paired-stats}, \ref{app:tree-null-ratio} and~\ref{app:goal_tree}).
+A goal and a goal it produces thus switch area about a third less often than goals 3 to 10 edges apart, and about a
+tenth less once depth and goal similarity are matched.

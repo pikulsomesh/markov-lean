@@ -49,12 +49,13 @@ No Lean source records the area of a goal, so large language model (LLM) judges 
 request.
 
 % DRAFT
+% DRAFT v27 (Dec 21): fill4 4a: 0.90 read in words (a tenth less often; results/review3/confound/summary.json gives 12.9% adjacent against 14.4% distant matched pairs)
 Measuring whether switches are ordered within a proof is the harder problem. Consecutive goals are near copies, so
 any labeller, even one that reads a single goal, gives runs of one area, and comparing adjacent steps with a shuffle
 of the proof overstates order: the consensus labels (the steps two Claude judges give the same area) switch at 0.71 of the shuffled rate, close to what a classifier
 reading one goal gives. We therefore compare adjacent steps with distant steps of the same proof whose goals are
 equally similar; the ratio of their switch rates, $\rho_{\mathrm{wp}}$, is 1 when order adds nothing, and 0.90 for the
-consensus labels.
+consensus labels; that is, adjacent steps switch about a tenth less often than equally similar distant ones.
 
 % DRAFT
 % DRAFT v26 (Dec 20): "every proof" scoped to Haiku; Sonnet and the StepFun judge on subsets (445 and 982 proofs); "central" to "main" to keep length; round 2: Sonnet dropped from the subset clause (Section 4 shows only the StepFun judge's contrast, 982 proofs); round 3: "order or little" to "order or almost none"; 31% to 65% of each sample's own gap; contribution 3 points to Sections 4 and 5; item 4 "as ordered as Mathlib's"; two phrases shortened; round 5: "what the judge reads" to "how the judge reads and answers" (part of the gap is answer format, Section 4); "when it reads" to "from" twice to keep length
@@ -71,7 +72,8 @@ and 0.986 from one goal, and on a subset a judge of another family moves the sam
   % DRAFT v27 (Dec 21): trim3 1b: "Haiku's" gap (the one-step-per-request run is Haiku's only); trim3 1f: "holds" to the abstract's measured wording, "stays positively correlated"
   \item evidence that labelling every step in one answer accounts for 31\% to 65\% of Haiku's whole-proof to goal-only gap, while the ranking of where switches
   arrive stays positively correlated across judges and contexts (Sections~\ref{sec:switches} and~\ref{sec:transitions}, Table~\ref{tab:depends});
-  \item a comparison with research repositories, where more proofs switch, as ordered within proofs as Mathlib's
+  % DRAFT v27 (Dec 21): fill4 4g: contribution 4 names the subject result (Section 6, "What each repository switches between")
+  \item a comparison with research repositories, where more proofs switch, between areas that follow each repository's subject, as ordered within proofs as Mathlib's
   (Section~\ref{sec:projects}).
 \end{enumerate}
 
