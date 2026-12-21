@@ -798,15 +798,15 @@ def table_switches_tex(rows: list[tuple[str, dict | None]]) -> str:
     """
     from . import switches as S
 
-    lines = ["% Within-proof area switching: observed [95% bootstrap CI over proofs] and each null's mean",
-             "% (two-sided permutation p in parentheses); red dashes wait on a run.",
+    lines = ["% Within-proof area switching: observed [95% bootstrap CI over proofs] and each null's mean over",
+             "% permutations; red dashes wait on a run.",
              r"\begin{tabular}{ll" + "c" * (1 + len(S.NULLS)) + "}", r"  \toprule",
              "  Areas & Statistic & Observed & " + " & ".join(S.NULL_LABELS[n] for n in S.NULLS) + r" \\",
              r"  \midrule"]
     for i, (src, r) in enumerate(rows):
         if i:
             lines.append(r"  \midrule")
-        lines += _switch_preview_rows(src) if r is None else S.table_rows(src, r, S.NULLS)
+        lines += _switch_preview_rows(src) if r is None else S.table_rows(src, r, S.NULLS, show_p=False)
     lines += [r"  \bottomrule", r"\end{tabular}"]
     return "\n".join(lines) + "\n"
 

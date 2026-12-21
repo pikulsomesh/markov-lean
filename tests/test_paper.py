@@ -773,7 +773,9 @@ def test_premise_rows_without_a_switches_run(tmp_path, paper_dir):
         assert _block(tex, label) == "\n".join(P._switch_preview_rows(src))
     prem = _block(tex, "Premise MSC")
     assert r"\tbd" not in prem
-    assert prem in (run / "table_switches.tex").read_text()
+    # the run's own table keeps each null's permutation p; the paper's table leaves it out
+    own = re.sub(r" \((?:\$<\\!10\^\{-3\}\$|[0-9.]+|--)\)", "", (run / "table_switches.tex").read_text())
+    assert prem in own
     assert tex.count(r"\midrule") == 3 and "Premise (carried)" not in tex  # the main source only
     # the figure is redrawn from the premise run, not the preview
     assert items[("figure", "switches")].status == "real" and items[("figure", "switches")].note == "premise"

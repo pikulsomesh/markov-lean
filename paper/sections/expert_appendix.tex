@@ -120,6 +120,37 @@ same area on 93.5\% of goals and agree with the judges on 60.0\% and 58.5\% (Tab
 areas and of 1 of the 50 judge stays, a corrected adjacent switch rate of 0.027 (exact interval [0.004, 0.099], as in
 Appendix~\ref{app:ppi_exact}) against 0.051 for the expert and 0.109 for the judges.
 
+% DRAFT v25 (Dec 20): weighted agreement from results/rebuild/blind_weighted/REPORT.md (no API call).
+\paragraph{Agreement weighted to all adjacent moves.} The blind design draws judge switches and stays in equal numbers,
+while switches are 10.9\% of the 83{,}269 adjacent moves, so the plain mean over the 200 goals gives switches about
+eight times their weight. Weighting each goal by its stratum's share of adjacent moves, with a bootstrap over pairs
+within each stratum, gives Table~\ref{tab:blind-weighted}. Both people agree with the consensus on about 75\% of
+goals once weighted, and slightly more with Haiku's goal-only labels, which read the goal alone as the people did;
+the difference is at the judges' switches, where the goal-only labels agree with each person on 62\% to 66\% of goals
+against 37\% to 41\% for the consensus. Haiku's one-step labels cover 76 of the goals, those in proofs that run labelled.
+
+\begin{table}[h]
+  \caption{Agreement of each person with three machine labellings on the blind goals: at the ends of judge switches,
+  at judge stays, and weighted by the share of switches (10.9\%) and stays (89.1\%) among adjacent moves; 95\%
+  bootstrap intervals over pairs within each stratum. Agreement, not accuracy.}
+  \label{tab:blind-weighted}
+  \centering\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}llrlll@{}}
+    \toprule
+    Person & Labels & Goals & Switches & Stays & Weighted \\
+    \midrule
+    Expert & consensus, whole proof & 200 & 0.370 & 0.800 & 0.753 [0.651, 0.844] \\
+     & Haiku, goal only & 194 & 0.615 & 0.816 & 0.794 [0.704, 0.876] \\
+     & Haiku, one step per request & 76 & 0.722 & 0.800 & 0.792 [0.637, 0.924] \\
+    Second rater & consensus, whole proof & 200 & 0.410 & 0.790 & 0.749 [0.644, 0.844] \\
+     & Haiku, goal only & 194 & 0.656 & 0.827 & 0.808 [0.718, 0.888] \\
+     & Haiku, one step per request & 76 & 0.667 & 0.825 & 0.808 [0.651, 0.940] \\
+    Expert vs second rater & & 200 & 0.880 & 0.990 & 0.978 [0.956, 0.992] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 % DRAFT
 \paragraph{Reading.} Two people reading the goal alone label most goals alike and differ from the judges in the same
 places, so the judges' switches are where the labels are least shared. Agreement between two people is not accuracy:
