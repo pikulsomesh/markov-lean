@@ -1983,9 +1983,9 @@ def render_reframe(s: dict) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--premise", default="results/premise-switches/all_proofs/labels.parquet")
-    ap.add_argument("--labels", default="data/pilot3/judge_labels.parquet")
-    ap.add_argument("--steps", default="data/pilot3/sample_steps.parquet")
+    ap.add_argument("--premise", default="data/repro/premise_labels.parquet")
+    ap.add_argument("--labels", default="data/repro/pilot_judge_labels.parquet")
+    ap.add_argument("--steps", default="data/repro/pilot_steps.parquet")
     ap.add_argument("--corpus", nargs="+", default=[f"data/leandojo/leandojo_{s}.parquet"
                                                      for s in ("train", "val", "test")])
     ap.add_argument("--out", default=None,

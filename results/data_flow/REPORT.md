@@ -8,7 +8,7 @@ number, including some the paper does not print.
 
 **Result: 75 counts, all 75 reproduce.** No printed count is wrong. Ten places describe a correct count with
 the wrong population or unit; they are listed below with a suggested fix. The draft table is
-`paper/appendix_drafts/data_flow.tex` (not yet included from `appendix.tex`).
+`paper/appendix_drafts/data_flow.tex`, included from `paper/sections/appendix.tex`.
 
 ## The flow
 

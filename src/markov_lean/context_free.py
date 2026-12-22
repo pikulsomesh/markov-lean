@@ -78,9 +78,9 @@ from .bridges import judge_areas, read_table, tactic_name
 from .featurize import lean_tokens
 from .switches import KEY, Sequences, expected_shuffle_rate, per_proof_stats, simulate_shuffle
 
-DEFAULT_LABELS = "data/pilot3/judge_labels.parquet"
-DEFAULT_STEPS = "data/pilot3/sample_steps.parquet"
-DEFAULT_PREMISE = "results/premise-switches/all_proofs/labels.parquet"
+DEFAULT_LABELS = "data/repro/pilot_judge_labels.parquet"
+DEFAULT_STEPS = "data/repro/pilot_steps.parquet"
+DEFAULT_PREMISE = "data/repro/premise_labels.parquet"
 DEFAULT_OUT = "results/review2/context_free"
 DEFAULT_FIGURES = "paper/figures"
 VIEWS = ("full", "target")

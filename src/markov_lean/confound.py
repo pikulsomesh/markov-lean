@@ -67,9 +67,9 @@ from .evaluate import folder_label
 from .significance import holm
 from .switches import KEY
 
-DEFAULT_LABELS = "data/pilot3/judge_labels.parquet"
-DEFAULT_STEPS = "data/pilot3/sample_steps.parquet"
-DEFAULT_PREMISE = "results/premise-switches/all_proofs/labels.parquet"
+DEFAULT_LABELS = "data/repro/pilot_judge_labels.parquet"
+DEFAULT_STEPS = "data/repro/pilot_steps.parquet"
+DEFAULT_PREMISE = "data/repro/premise_labels.parquet"
 DEFAULT_LEANDOJO = "data/leandojo"
 DEFAULT_OUT = "results/review3/confound"
 DEFAULT_FIGURES = "paper/figures"

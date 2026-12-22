@@ -37,8 +37,8 @@ from .area_prior import CLOSED_STATES, AreaPrior
 from .context_free import count_matrix, file_folds, fold_tfidf, full_tokens, scores
 
 KEY = ["proof_id", "step"]
-DEFAULT_LABELS = "results/pilot3/judge/labels.parquet"
-DEFAULT_STEPS = "results/pilot3/judge/sample_steps.parquet"
+DEFAULT_LABELS = "data/repro/pilot_judge_labels.parquet"
+DEFAULT_STEPS = "data/repro/pilot_steps.parquet"
 DEFAULT_OUT = "results/pilot3/classifier_prior"
 ARTIFACT = "classifier_prior.pkl"
 REPORT = "classifier_report.json"

@@ -79,6 +79,8 @@ import pandas as pd
 
 KEY = ["proof_id", "step"]
 LABEL_REF = "origin/one-goal-bare-labels"
+# the same labels (blob 1376e67) with the run's sample.json and summary.json, committed on main
+REPRO_LABELS = "data/repro/error_persistence/step_one_goal_bare_labels.parquet"
 LABEL_BRANCH = "one-goal-bare-labels"
 LABEL_DIR = "results/one_goal/stepfun-ai_step-5-preview_goal"
 JUDGE_SUFFIX = "#one_goal_bare"
@@ -128,8 +130,10 @@ def read_label_run(labels: str | None, ref: str, repo: str = ".") -> dict:
     if labels:
         p = Path(labels)
         lab = pd.read_parquet(p)
-        sample = json.loads((p.parent / "sample.json").read_text())
-        st = p.parent / "summary.json"
+        from . import one_goal as G
+
+        sample = json.loads(G.run_file(p, "sample.json").read_text())
+        st = G.run_file(p, "summary.json")
         status = json.loads(st.read_text()).get("status", {}) if st.exists() else {}
         src = {"labels": str(p), "ref": None, "commit": None}
     else:
@@ -787,7 +791,8 @@ def run(labels: str | None = None, ref: str = LABEL_REF, steps: str = DEFAULT_ST
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--labels", help="a local labels.parquet (with sample.json beside it) instead of --ref")
+    ap.add_argument("--labels", help="a local labels.parquet (with sample.json beside it, or <stem>_sample.json) "
+                                     f"instead of --ref (default {REPRO_LABELS} when it exists and --fetch is not given)")
     ap.add_argument("--ref", default=LABEL_REF, help="git ref holding the one-goal labels")
     ap.add_argument("--fetch", action="store_true", help=f"git fetch the {LABEL_BRANCH} branch first")
     ap.add_argument("--repo", default=".", help="git repository to read --ref from")
@@ -805,6 +810,8 @@ def main(argv: list[str] | None = None) -> int:
         (Path(a.out) / "REPORT.md").write_text(markdown(S))
         draw(S, Path(a.out), a.figures or None)
         return 0
+    if a.labels is None and not a.fetch and Path(REPRO_LABELS).exists():
+        a.labels = REPRO_LABELS
     if a.fetch and not a.labels:
         git_fetch(a.repo)
     cmd = "python -m markov_lean.next_area_heldout " + " ".join(argv if argv is not None else sys.argv[1:])

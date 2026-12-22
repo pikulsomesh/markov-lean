@@ -976,7 +976,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", default=str(DEFAULT_OUT))
     ap.add_argument("--figure", default=None, help="figure path without extension (PDF and PNG are written)")
-    ap.add_argument("--cases-root", default=None, help="the case-labels branch's results folder (analysis 3)")
+    ap.add_argument("--cases-root", default="data/repro/case_labels/results", help="the case-labels branch's results folder (analysis 3; the copy in data/repro/case_labels)")
     ap.add_argument("--repro", default=str(REPRO))
     ap.add_argument("--n-boot", type=int, default=1000)
     ap.add_argument("--n-split", type=int, default=200)

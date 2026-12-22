@@ -50,9 +50,9 @@ import pandas as pd
 
 HAIKU, SONNET = "claude-haiku-5-5", "claude-sonnet-5-5"
 KEY = ["proof_id", "step"]
-DEFAULT_LABELS = "data/pilot3/judge_labels.parquet"
-DEFAULT_STEPS = "data/pilot3/sample_steps.parquet"
-DEFAULT_THIRD = "results/pilot3/judge/nim"
+DEFAULT_LABELS = "data/repro/pilot_judge_labels.parquet"
+DEFAULT_STEPS = "data/repro/pilot_steps.parquet"
+DEFAULT_THIRD = "data/repro/pilot_judge_nim"
 DEFAULT_OUT = "results/robustness/two_judge"
 DEFAULT_FIGURES = "paper/figures"
 BAND_EDGES = (0.7, 0.85)          # confidence bands: below 0.7, 0.7 to 0.85, 0.85 and above

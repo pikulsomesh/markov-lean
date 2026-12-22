@@ -511,8 +511,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--cache", default="/tmp/work/retrieval_cache",
                     help="cache written by markov_lean.retrieval_check (corpus, steps, targets, popularity)")
-    ap.add_argument("--mathlib-labels", default="results/pilot3/judge/labels.parquet")
-    ap.add_argument("--mathlib-steps", default="results/pilot3/judge/sample_steps.parquet")
+    ap.add_argument("--mathlib-labels", default="data/repro/pilot_judge_labels.parquet")
+    ap.add_argument("--mathlib-steps", default="data/repro/pilot_steps.parquet")
     ap.add_argument("--committed", default="results/robustness/retrieval_check/recall.csv")
     ap.add_argument("--out", default="results/rebuild/retrieval")
     ap.add_argument("--n-boot", type=int, default=2000)

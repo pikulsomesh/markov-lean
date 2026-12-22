@@ -53,8 +53,8 @@ from .bridges import read_table
 from .confound import build_matrices
 from .headline_checks import KEY, PairSet, boot_weights, label_column, paired_labels, wp
 
-DEFAULT_LABELS = "data/pilot3/judge_labels.parquet"
-DEFAULT_STEPS = "data/pilot3/sample_steps.parquet"
+DEFAULT_LABELS = "data/repro/pilot_judge_labels.parquet"
+DEFAULT_STEPS = "data/repro/pilot_steps.parquet"
 DEFAULT_CONSTANTS = "results/goal-constants/pilot_labels.parquet"
 DEFAULT_OUT = "results/robustness/judge_free_agree"
 CLEAR_SHARE = 0.75

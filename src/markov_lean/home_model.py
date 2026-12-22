@@ -1128,9 +1128,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--reps", type=int, default=20)
     ap.add_argument("--boot", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--labels", default="data/pilot3/judge_labels.parquet",
+    ap.add_argument("--labels", default="data/repro/pilot_judge_labels.parquet",
                     help="judge labels for the each-judge-alone check ('' to skip)")
-    ap.add_argument("--steps", default="data/pilot3/sample_steps.parquet")
+    ap.add_argument("--steps", default="data/repro/pilot_steps.parquet")
     ap.add_argument("--figure-only", action="store_true", help="redraw the figure from simulation.csv in --out")
     ap.add_argument("--from-repro", metavar="DIR", default=None,
                     help="first build --consensus and --transitions in DIR from data/repro/pilot_judge_labels.parquet "

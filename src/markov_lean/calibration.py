@@ -415,7 +415,7 @@ def run_one_goal(labels_path: str | Path, steps_path: str | None = None, claude_
 
     labels_path = Path(labels_path)
     run_dir = labels_path.parent
-    sample = json.loads((run_dir / G.SAMPLE).read_text())
+    sample = json.loads(G.run_file(labels_path, G.SAMPLE).read_text())
     s_path, l_path = G.data_paths("results/pilot3", steps_path, claude_labels)
     lab = pd.read_parquet(labels_path)
     lab = lab[lab["step"] >= 0].assign(proof_id=lambda d: d["proof_id"].astype(str), step=lambda d: d["step"].astype(int))

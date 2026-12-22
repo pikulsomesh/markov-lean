@@ -461,7 +461,7 @@ def main(argv: list[str] | None = None) -> int:
     b = sub.add_parser("build", help="write predictions.csv from the label tables")
     b.add_argument("--gold", default="data/gold/msc_gold.csv")
     b.add_argument("--problem-table", required=True, help="results/gold_by_area/predictions_problem.csv")
-    b.add_argument("--claude-labels", required=True, help="mac-results: results/gold/api/labels.parquet")
+    b.add_argument("--claude-labels", required=True, help="data/repro/gold/api/labels.parquet (copied from mac-results: results/gold/api/labels.parquet)")
     b.add_argument("--out", default=str(OUT))
     r = sub.add_parser("run", help="report, CSVs and figure from predictions.csv")
     r.add_argument("--out", default=str(OUT))

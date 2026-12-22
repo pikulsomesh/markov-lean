@@ -1,7 +1,7 @@
 """Answers to the reviewer-bank questions that need only the existing labels (cloud, no API call).
 
-    python -m markov_lean.reviewer_checks --labels data/pilot3/judge_labels.parquet \\
-        --steps data/pilot3/sample_steps.parquet --leandojo data/leandojo --out results/reviewer_checks
+    python -m markov_lean.reviewer_checks --labels data/repro/pilot_judge_labels.parquet \\
+        --steps data/repro/pilot_steps.parquet --leandojo data/leandojo --out results/reviewer_checks
 
 Each section names the question it answers (the reviewer bank's ids).
 
@@ -65,6 +65,9 @@ def q(b):
 # --------------------------------------------------------------------------- shared setup
 
 
+PREMISE_LABELS = "data/repro/premise_labels.parquet"
+
+
 def setup(labels, steps, leandojo, log):
     st = read_table(steps)[["proof_id", "step", "file_path", "tactic", "state_before", "theorem"]].copy()
     st["proof_id"] = st.proof_id.astype(str)
@@ -77,6 +80,11 @@ def setup(labels, steps, leandojo, log):
     if leandojo and Path(leandojo).exists():
         ld = pd.concat([pd.read_parquet(f, columns=["proof_id", "step", "theorem", "file_path"])
                         for f in sorted(Path(leandojo).glob("leandojo_*.parquet"))], ignore_index=True)
+    elif Path(PREMISE_LABELS).exists():
+        # without the LeanDojo tables: the committed premise table carries theorem and file_path for every
+        # LeanDojo step (train, val, test), which is all the theorem index and the proof counts read
+        log(f"no LeanDojo tables at {leandojo}; theorem index from {PREMISE_LABELS}")
+        ld = pd.read_parquet(PREMISE_LABELS, columns=["proof_id", "step", "theorem", "file_path"])
     return st, p, M, ld
 
 
@@ -633,8 +641,8 @@ def run(labels, steps, leandojo, out, *, n_boot=2000, seed=0, log=print) -> dict
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--labels", default="data/pilot3/judge_labels.parquet")
-    ap.add_argument("--steps", default="data/pilot3/sample_steps.parquet")
+    ap.add_argument("--labels", default="data/repro/pilot_judge_labels.parquet")
+    ap.add_argument("--steps", default="data/repro/pilot_steps.parquet")
     ap.add_argument("--leandojo", default="data/leandojo")
     ap.add_argument("--out", default=DEFAULT_OUT)
     ap.add_argument("--n-boot", type=int, default=2000)

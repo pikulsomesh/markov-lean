@@ -5,8 +5,10 @@
 #   scripts/names_hidden_compare.sh          # labels saved so far: every output marked PARTIAL
 #   FINAL=1 scripts/names_hidden_compare.sh  # once the names-hidden run is complete
 #
-# Reads branches one-goal-bare-labels (the names-hidden run), one-goal-labels (names shown, 300 proofs, also the
-# expert items) and claude/judge-families-results (Step 5 batched on the expert proofs). The headline is checked
+# Reads the committed copies in data/repro (error_persistence/step_one_goal{,_bare}_{labels.parquet,sample.json,
+# summary.json} and judge_families/expert/stepfun-ai_step-5-preview/labels.parquet); FROM_BRANCHES=1 reads the
+# branches they were copied from instead: one-goal-bare-labels (the names-hidden run), one-goal-labels (names shown,
+# 300 proofs, also the expert items) and claude/judge-families-results (Step 5 batched on the expert proofs). The headline is checked
 # against calibration.py one-goal on the same labels (what scripts/ingest.sh one-goal-bare reports).
 # Writes results/names_hidden_compare/ and paper/figures/names_hidden_compare.pdf. Settings: PY, BOOT, KEEP_TMP=1.
 set -euo pipefail
@@ -28,27 +30,39 @@ fetch() {   # fetch <ref> <dest> <regex>
   git rev-parse FETCH_HEAD
 }
 
-if [ ! -f data/pilot3/sample_steps.parquet ] && [ ! -f results/pilot3/judge/sample_steps.parquet ]; then
-  echo "== pilot steps and Claude labels from mac-results (not committed)"
-  fetch mac-results . '^results/pilot3/judge/(labels|sample_steps)\.parquet$' >/dev/null
-fi
+E=data/repro/error_persistence
+JF=data/repro/judge_families/expert/stepfun-ai_step-5-preview/labels.parquet
+if [ "${FROM_BRANCHES:-0}" != 1 ] && [ -f "$E/step_one_goal_bare_sample.json" ]; then
+  # the same label tables (blobs 1376e67, c82ea23) with each run's sample.json beside them as <stem>_sample.json
+  sha="dd68b38 (committed copy in $E)"
+  labels="$E/step_one_goal_bare_labels.parquet"
+  src="$E"
+  extra=(--shown "$E/step_one_goal_labels.parquet" --context "one goal names shown#one_goal=$E/step_one_goal_labels.parquet")
+  [ -f "$JF" ] && extra+=(--context "batched whole proof=$JF")
+else
+  if [ ! -f data/pilot3/sample_steps.parquet ] && [ ! -f results/pilot3/judge/sample_steps.parquet ]; then
+    echo "== pilot steps and Claude labels from mac-results (not committed)"
+    fetch mac-results . '^results/pilot3/judge/(labels|sample_steps)\.parquet$' >/dev/null
+  fi
 
-sha="$(fetch one-goal-bare-labels "$TMP/ogb" '^results/one_goal/[^/]+_goal/(labels\.parquet|sample\.json|summary\.json)$')"
-src="$(dirname "$(ls "$TMP"/ogb/results/one_goal/*_goal/labels.parquet | head -1)")"
-extra=()
-if fetch one-goal-labels "$TMP/og" '^results/one_goal/[^/]+/(labels\.parquet|sample\.json)$' >/dev/null; then
-  shown="$(ls "$TMP"/og/results/one_goal/*/labels.parquet | grep -vE '_goal/labels\.parquet$' | head -1)"
-  extra+=(--shown "$shown" --context "one goal names shown#one_goal=$shown")
-fi
-if fetch claude/judge-families-results "$TMP/jf" '^results/judge_families/expert/stepfun-ai_step-5-preview/labels\.parquet$' >/dev/null; then
-  extra+=(--context "batched whole proof=$TMP/jf/results/judge_families/expert/stepfun-ai_step-5-preview/labels.parquet")
+  sha="$(fetch one-goal-bare-labels "$TMP/ogb" '^results/one_goal/[^/]+_goal/(labels\.parquet|sample\.json|summary\.json)$')"
+  src="$(dirname "$(ls "$TMP"/ogb/results/one_goal/*_goal/labels.parquet | head -1)")"
+  extra=()
+  if fetch one-goal-labels "$TMP/og" '^results/one_goal/[^/]+/(labels\.parquet|sample\.json)$' >/dev/null; then
+    shown="$(ls "$TMP"/og/results/one_goal/*/labels.parquet | grep -vE '_goal/labels\.parquet$' | head -1)"
+    extra+=(--shown "$shown" --context "one goal names shown#one_goal=$shown")
+  fi
+  if fetch claude/judge-families-results "$TMP/jf" '^results/judge_families/expert/stepfun-ai_step-5-preview/labels\.parquet$' >/dev/null; then
+    extra+=(--context "batched whole proof=$TMP/jf/results/judge_families/expert/stepfun-ai_step-5-preview/labels.parquet")
+  fi
+  labels="$src/labels.parquet"
 fi
 
 echo "== headline as calibration.py one-goal computes it ($src, branch one-goal-bare-labels $sha)"
-"$PY" -m markov_lean.calibration one-goal --labels "$src/labels.parquet" --out "$TMP/calib" --boot "$BOOT" >/dev/null
+"$PY" -m markov_lean.calibration one-goal --labels "$labels" --out "$TMP/calib" --boot "$BOOT" >/dev/null
 
 final=(); [ "${FINAL:-0}" = 1 ] && final=(--final)
 echo "== names_hidden_compare"
-"$PY" -m markov_lean.names_hidden_compare --labels "$src/labels.parquet" --out results/names_hidden_compare \
+"$PY" -m markov_lean.names_hidden_compare --labels "$labels" --out results/names_hidden_compare \
   --calibration-summary "$TMP/calib/summary.json" --figures paper/figures --boot "$BOOT" "${extra[@]}" "${final[@]}"
 printf 'branch one-goal-bare-labels %s\n' "$sha" > results/names_hidden_compare/SOURCE.txt

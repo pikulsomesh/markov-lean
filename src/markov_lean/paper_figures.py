@@ -42,7 +42,20 @@ import pandas as pd
 
 from . import style
 
-PILOT_DIR = Path("/mnt/project-files/data/pilot3")
+PILOT_DIR = Path("data/repro")
+# a pilot folder holds judge_labels.parquet and sample_steps.parquet; data/repro keeps the same tables as
+# pilot_judge_labels.parquet and pilot_steps.parquet
+PILOT_NAMES = {"judge_labels.parquet": "pilot_judge_labels.parquet", "sample_steps.parquet": "pilot_steps.parquet"}
+# per-proof switch tables of the NIM judges' ai_cases runs (work*/<case>/proofs_judge.csv) and of the Claude case
+# runs (cases/<case>/switches/), copied from branch mac-results; see data/repro/README.md
+PROJECTS_REPRO = Path("data/repro/projects_fig")
+
+
+def _pilot(folder: str | Path, name: str) -> Path:
+    """``folder/name``, else the data/repro name of the same table (``PILOT_NAMES``)."""
+    p = Path(folder) / name
+    return p if p.exists() or not (Path(folder) / PILOT_NAMES.get(name, name)).exists() else \
+        Path(folder) / PILOT_NAMES[name]
 CONSENSUS_JUDGES = ("claude-haiku-5-5", "claude-sonnet-5-5")
 LENGTH_BANDS = [(2, 7, "2–7"), (8, 15, "8–15"), (16, 31, "16–31"), (32, 10_000, "32+")]
 # Three proofs for Figure 1A, each titled by what it proves in plain words (the reader need not know Lean): one
@@ -812,6 +825,9 @@ def project_proofs_run(judge: str, run: Path) -> pd.DataFrame:
     """Per-proof judge-label switching of one NIM judge's ``ai_cases`` run (``work_mixed/<case>/proofs_judge.csv``,
     else ``work/<case>/proofs_judge.csv``; exact extraction)."""
     base = run.parent if run.name.startswith("analysis") else run
+    if not any((base / w).is_dir() for w in ("work_mixed", "work")):
+        # an analysis-only folder (results/ingest/ai-cases/analyses/<slug>): the committed per-proof tables
+        base = PROJECTS_REPRO / "ai_vs_human_nim" / base.name
     out = []
     for k, _, au in PROJECTS:
         for w in ("work_mixed", "work"):
@@ -1061,9 +1077,9 @@ def main(argv: list[str] | None = None) -> int:
     ctx = style.context()
     ctx.__enter__()
     if which & {"area_moves", "area_matrix"}:
-        labels = pd.read_parquet(Path(a.pilot) / "judge_labels.parquet")
+        labels = pd.read_parquet(_pilot(a.pilot, "judge_labels.parquet"))
         if "area_moves" in which:
-            steps = pd.read_parquet(Path(a.pilot) / "sample_steps.parquet",
+            steps = pd.read_parquet(_pilot(a.pilot, "sample_steps.parquet"),
                                     columns=["proof_id", "step", "theorem", "file_path", "tactic"])
             home = Path(a.home_model) / "simulation.csv" if a.home_model else None
             dyn = Path(a.area_dynamics) / "summary.json" if a.area_dynamics else None
@@ -1077,7 +1093,7 @@ def main(argv: list[str] | None = None) -> int:
             made += _save(fig_area_matrix(labels), out, "fig_area_matrix", checks)
     if "coherence" in which:
         S = json.loads(Path(a.confound).read_text())
-        labels = pd.read_parquet(Path(a.pilot) / "judge_labels.parquet")
+        labels = pd.read_parquet(_pilot(a.pilot, "judge_labels.parquet"))
         raw = _boot_ratio_ci(switch_stats(proof_sequences(consensus_steps(labels))))
         made += _save(fig_coherence(S, raw), out, "fig_coherence", checks)
         made += _save(fig_coherence_folders(S), out, "fig_coherence_folders", checks)

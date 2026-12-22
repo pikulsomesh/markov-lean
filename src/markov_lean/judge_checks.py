@@ -228,11 +228,11 @@ def run(gold_labels, gold_csv, control, labels, steps, out, *, n_boot=2000, seed
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--gold-labels", default="results/gold")
+    ap.add_argument("--gold-labels", default="data/repro/gold")
     ap.add_argument("--gold", default="data/gold/msc_gold.csv")
-    ap.add_argument("--control", default="results/context_control/claude/labels.parquet")
-    ap.add_argument("--labels", default="data/pilot3/judge_labels.parquet")
-    ap.add_argument("--steps", default="data/pilot3/sample_steps.parquet")
+    ap.add_argument("--control", default="data/repro/context_control/claude_labels.parquet")
+    ap.add_argument("--labels", default="data/repro/pilot_judge_labels.parquet")
+    ap.add_argument("--steps", default="data/repro/pilot_steps.parquet")
     ap.add_argument("--out", default="results/judge_checks")
     ap.add_argument("--n-boot", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=0)

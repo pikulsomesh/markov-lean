@@ -1250,10 +1250,10 @@ def redraw_dynamics(out: str, figures: str) -> list:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--mathlib-labels", default="data/pilot3/judge_labels.parquet")
-    ap.add_argument("--mathlib-steps", default="data/pilot3/sample_steps.parquet")
-    ap.add_argument("--cases-root", default="results", help="folder holding cases/<name>/ and pfr/")
-    ap.add_argument("--nim-root", default="", help="folder holding results/ai_vs_human_nim and data/cases/nim")
+    ap.add_argument("--mathlib-labels", default="data/repro/pilot_judge_labels.parquet")
+    ap.add_argument("--mathlib-steps", default="data/repro/pilot_steps.parquet")
+    ap.add_argument("--cases-root", default="data/repro/case_labels/results", help="folder holding cases/<name>/ and pfr/")
+    ap.add_argument("--nim-root", default="data/repro/case_labels", help="folder holding results/ai_vs_human_nim and data/cases/nim")
     ap.add_argument("--out", default="results/robustness/transition_structure")
     ap.add_argument("--figures", default="paper/figures")
     ap.add_argument("--n-boot", type=int, default=1000)

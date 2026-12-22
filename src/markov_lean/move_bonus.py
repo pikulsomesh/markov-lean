@@ -654,8 +654,8 @@ def run(labels: str, steps: str, rc_cache: str, out: str, work: str, n_boot: int
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--labels", default="data/pilot3/judge_labels.parquet")
-    ap.add_argument("--steps", default="data/pilot3/sample_steps.parquet")
+    ap.add_argument("--labels", default="data/repro/pilot_judge_labels.parquet")
+    ap.add_argument("--steps", default="data/repro/pilot_steps.parquet")
     ap.add_argument("--rc-cache", default="/tmp/work/retrieval_cache")
     ap.add_argument("--work", default="/tmp/work/move_bonus")
     ap.add_argument("--out", default="results/robustness/move_bonus")

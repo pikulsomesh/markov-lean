@@ -144,12 +144,17 @@ def load_project(name: str, cases_root: Path, mathlib: dict) -> dict | None:
             return None
         steps = pd.read_parquet(sp)
         prem = None
+        # the committed case extraction (results/cases/<name>/csv on main) holds the premise table when the
+        # label folder (e.g. data/repro/case_labels) does not
+        csv_prem = next((f for f in (folder / "csv" / "premises.csv",
+                                     Path("results") / folder.relative_to(cases_root) / "csv" / "premises.csv")
+                         if f.exists()), None)
         if (folder / "premises.parquet").exists():
             prem = pd.read_parquet(folder / "premises.parquet", columns=["proof_id", "step", "premises"])
-        elif (folder / "csv" / "premises.csv").exists():
+        elif csv_prem is not None:
             ids = set(labels["proof_id"].astype(str))
             parts = [ch[ch["proof_id"].isin(ids)] for ch in pd.read_csv(
-                folder / "csv" / "premises.csv", usecols=["proof_id", "step", "premises"], dtype=str,
+                csv_prem, usecols=["proof_id", "step", "premises"], dtype=str,
                 keep_default_na=False, chunksize=100000)]
             prem = pd.concat(parts, ignore_index=True)
         if prem is not None:
@@ -1216,10 +1221,10 @@ def run(cases_root: str, mathlib_labels: str, mathlib_steps: str, mathlib_premis
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--cases-root", default="results", help="folder holding cases/<name>/ and pfr/")
-    ap.add_argument("--mathlib-labels", default="data/pilot3/judge_labels.parquet")
-    ap.add_argument("--mathlib-steps", default="data/pilot3/sample_steps.parquet")
-    ap.add_argument("--mathlib-premises", default="results/premise-switches/all_proofs/labels.parquet")
+    ap.add_argument("--cases-root", default="data/repro/case_labels/results", help="folder holding cases/<name>/ and pfr/")
+    ap.add_argument("--mathlib-labels", default="data/repro/pilot_judge_labels.parquet")
+    ap.add_argument("--mathlib-steps", default="data/repro/pilot_steps.parquet")
+    ap.add_argument("--mathlib-premises", default="data/repro/premise_labels.parquet")
     ap.add_argument("--out", default="results/robustness/projects_compare")
     ap.add_argument("--projects", nargs="*", default=None)
     ap.add_argument("--n-boot", type=int, default=1000)

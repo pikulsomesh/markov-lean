@@ -498,8 +498,8 @@ def run(labels_path: str, steps_path: str, out: str, text: bool = True, seed: in
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--labels", default="data/pilot3/judge_labels.parquet")
-    ap.add_argument("--steps", default="data/pilot3/sample_steps.parquet")
+    ap.add_argument("--labels", default="data/repro/pilot_judge_labels.parquet")
+    ap.add_argument("--steps", default="data/repro/pilot_steps.parquet")
     ap.add_argument("--out", default="results/robustness/area_dynamics")
     ap.add_argument("--no-text", action="store_true", help="skip the goal-text models (fast)")
     ap.add_argument("--seed", type=int, default=0)
