@@ -2,7 +2,7 @@
 """Build the anonymous code archive for a double-blind submission.
 
     python scripts/anon_export.py                                  # HEAD -> dist/code-anon.zip
-    python scripts/anon_export.py --results-ref origin/mac-results # add that ref's results/, scrubbed
+    python scripts/anon_export.py --results-ref archive/mac-results # add that ref's results/, scrubbed
     python scripts/anon_export.py --tree /tmp/anon --out /tmp/code-anon.zip   # keep the unpacked tree
     python scripts/anon_export.py --check-only /tmp/anon           # only run the checker on a tree
     ANON_STRINGS="Full Name,username" python scripts/anon_export.py   # more strings to scrub

@@ -12,7 +12,7 @@ A. One proof from the sphere-packing project drawn as its goal tree (``goal_tree
    whose every step has a consensus label and a goal-tree parent, the one with the most area switches on edges
    out of a step that created several goals, then the fewest steps, then the first by name.  The step and label
    tables come from ``data/repro/case_labels`` (copied from the case-labels branch), else from the
-   ``origin/mac-results`` ref through ``annotation_matrix.extract_cases`` (read-only).
+   ``archive/mac-results`` tag through ``annotation_matrix.extract_cases`` (read-only).
 B. Share of proofs (8 or more tactics) that change area at least once, for Mathlib and each research project,
    under the consensus and each Claude judge alone: ``results/reframe/annotation_matrix/projects.csv``, and for
    Mathlib's two judges alone ``mathlib_judges.csv`` (``annotation_matrix --mathlib-judges``).  Judges are told
@@ -38,7 +38,7 @@ import numpy as np
 from . import style
 
 AM = Path("results/reframe/annotation_matrix")
-CASES_REF = "origin/mac-results"
+CASES_REF = "archive/mac-results"
 TREE_PROJECT = "sphere_packing"
 MIN_TAC, MAX_TAC = 8, 14
 LEAF_GAP = 5.4           # horizontal space between leaves of the drawn tree (room for the tactic names)

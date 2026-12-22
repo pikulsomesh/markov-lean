@@ -1019,9 +1019,9 @@ def render(S: dict, pairs: pd.DataFrame, dmat: pd.DataFrame, gacc: pd.DataFrame,
           "complex functions) that are frequent destinations. The second kind is where switch counts are least "
           "trustworthy. The easiest are 18 category theory, 17 nonassociative rings and 28 measure and integration, the "
           "first two also the least likely to be left.", ""]
-    L += ["## Command", "", "The third-judge and gold-set labels live on the `mac-results` branch; copy them into the working "
+    L += ["## Command", "", "The third-judge and gold-set labels live on the `archive/mac-results` tag; copy them into the working "
           "tree (not committed) first, for example "
-          "`git show origin/mac-results:results/pilot3/judge/nim/<judge>/labels.parquet > results/pilot3/judge/nim/<judge>/labels.parquet` "
+          "`git show archive/mac-results:results/pilot3/judge/nim/<judge>/labels.parquet > results/pilot3/judge/nim/<judge>/labels.parquet` "
           "for each of the three judges, and the same for `results/gold/api/labels.parquet` and the five "
           "`results/gold/nim/<provider>/<model>/labels.parquet` files (Mistral Large 4 from `mistralai/mistral-large-4-1t-a52b`). Then:",
           "", "```", S["command"], "```", "", f"Total time {S['seconds']:.0f} s."]

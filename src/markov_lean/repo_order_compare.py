@@ -288,9 +288,9 @@ def load_repos(cases_root: Path | None, log=print) -> tuple[dict, str, Path | No
     tmp = None
     if cases_root is None:
         tmp = Path(tempfile.mkdtemp(prefix="r30repo_"))
-        extract_cases(".", "origin/mac-results", tmp, log)
+        extract_cases(".", "archive/mac-results", tmp, log)
         cases_root = tmp / "results"
-        note = "repository tables read with git show from origin/mac-results (not checked out, not changed)"
+        note = "repository tables read with git show from archive/mac-results (not checked out, not changed)"
     out = {}
     for name in REPOS:
         d = PC.load_project(name, Path(cases_root), {})
@@ -452,7 +452,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--labels", default=DEFAULT_LABELS)
     ap.add_argument("--cases-root", default=None,
                     help="folder holding cases/<project> and pfr/ (default: data/repro/case_labels/results, else "
-                         "read origin/mac-results with git show)")
+                         "read archive/mac-results with git show)")
     ap.add_argument("--out", default=DEFAULT_OUT)
     ap.add_argument("--n-boot", type=int, default=N_BOOT)
     ap.add_argument("--seed", type=int, default=SEED)

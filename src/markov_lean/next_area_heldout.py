@@ -3,7 +3,7 @@
     python -m markov_lean.next_area_heldout --fetch --out results/robustness/next_area_heldout
 
 No API call.  About ten minutes on a 4-vCPU cloud machine.  With ``--fetch`` the command first runs
-``git fetch origin +refs/heads/one-goal-bare-labels:refs/remotes/origin/one-goal-bare-labels``; the labels
+``git fetch origin +refs/tags/archive/one-goal-bare-labels:refs/tags/archive/one-goal-bare-labels``; the labels
 are then read straight from that ref with ``git show`` (nothing is checked out), and the ref's commit is
 recorded in ``summary.json``, so the same command reruns the analysis when the last labels land.
 
@@ -78,10 +78,9 @@ import numpy as np
 import pandas as pd
 
 KEY = ["proof_id", "step"]
-LABEL_REF = "origin/one-goal-bare-labels"
+LABEL_REF = "archive/one-goal-bare-labels"   # tag of the deleted results branch
 # the same labels (blob 1376e67) with the run's sample.json and summary.json, committed on main
 REPRO_LABELS = "data/repro/error_persistence/step_one_goal_bare_labels.parquet"
-LABEL_BRANCH = "one-goal-bare-labels"
 LABEL_DIR = "results/one_goal/stepfun-ai_step-5-preview_goal"
 JUDGE_SUFFIX = "#one_goal_bare"
 DEFAULT_STEPS = "data/repro/pilot_steps.parquet"
@@ -120,8 +119,8 @@ def git_show(ref: str, path: str, repo: str = ".") -> bytes:
     return subprocess.run(["git", "-C", repo, "show", f"{ref}:{path}"], capture_output=True, check=True).stdout
 
 
-def git_fetch(repo: str = ".", branch: str = LABEL_BRANCH) -> None:
-    subprocess.run(["git", "-C", repo, "fetch", "-q", "origin", f"+refs/heads/{branch}:refs/remotes/origin/{branch}"],
+def git_fetch(repo: str = ".", tag: str = LABEL_REF) -> None:
+    subprocess.run(["git", "-C", repo, "fetch", "-q", "origin", f"+refs/tags/{tag}:refs/tags/{tag}"],
                    check=True)
 
 
@@ -794,7 +793,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--labels", help="a local labels.parquet (with sample.json beside it, or <stem>_sample.json) "
                                      f"instead of --ref (default {REPRO_LABELS} when it exists and --fetch is not given)")
     ap.add_argument("--ref", default=LABEL_REF, help="git ref holding the one-goal labels")
-    ap.add_argument("--fetch", action="store_true", help=f"git fetch the {LABEL_BRANCH} branch first")
+    ap.add_argument("--fetch", action="store_true", help=f"git fetch the {LABEL_REF} tag first")
     ap.add_argument("--repo", default=".", help="git repository to read --ref from")
     ap.add_argument("--steps", default=DEFAULT_STEPS)
     ap.add_argument("--claude-labels", default=DEFAULT_CLAUDE, help="Claude labels for the leakage comparison ('' skips)")
