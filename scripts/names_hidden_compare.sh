@@ -37,8 +37,9 @@ else
     fetch mac-results . '^results/pilot3/judge/(labels|sample_steps)\.parquet$' >/dev/null
   fi
 
-  sha="$(fetch one-goal-bare-labels "$TMP/ogb" '^results/one_goal/[^/]+_goal/(labels\.parquet|sample\.json|summary\.json)$')"
-  src="$(dirname "$(ls "$TMP"/ogb/results/one_goal/*_goal/labels.parquet | head -1)")"
+  run=stepfun-ai_step-5-preview_goal   # the branch also holds a Nemotron run; this comparison is of the Step judge
+  sha="$(fetch one-goal-bare-labels "$TMP/ogb" "^results/one_goal/$run/(labels\.parquet|sample\.json|summary\.json)\$")"
+  src="$TMP/ogb/results/one_goal/$run"
   extra=()
   if fetch one-goal-labels "$TMP/og" '^results/one_goal/[^/]+/(labels\.parquet|sample\.json)$' >/dev/null; then
     shown="$(ls "$TMP"/og/results/one_goal/*/labels.parquet | grep -vE '_goal/labels\.parquet$' | head -1)"

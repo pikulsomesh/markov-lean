@@ -71,12 +71,15 @@ do_one_goal() {
   numbers expert
 }
 
+# the branch also holds a Nemotron run; the paper's names-hidden numbers are the Step judge's
+BARE_RUN=stepfun-ai_step-5-preview_goal
+
 do_one_goal_bare() {
   local src="${1:-}" sha="local"
   if [ -z "$src" ]; then
     has_ref one-goal-bare-labels || { echo "no one-goal-bare-labels branch yet (Actions: one-goal-run.yml)"; return 3; }
-    sha="$(fetch one-goal-bare-labels "$TMP/ogb" '^results/one_goal/[^/]+_goal/(labels\.parquet|sample\.json|summary\.json|nim_stats\.json)$')"
-    src="$(dirname "$(ls "$TMP"/ogb/results/one_goal/*_goal/labels.parquet | head -1)")"
+    sha="$(fetch one-goal-bare-labels "$TMP/ogb" "^results/one_goal/$BARE_RUN/(labels\.parquet|sample\.json|summary\.json|nim_stats\.json)\$")"
+    src="$TMP/ogb/results/one_goal/$BARE_RUN"
   fi
   [ -f "$src/labels.parquet" ] && [ -f "$src/sample.json" ] || { echo "no labels.parquet and sample.json in $src" >&2; return 1; }
   need_pilot
