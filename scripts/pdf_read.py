@@ -1,6 +1,6 @@
 """Free-model read of the paper PDF: one request to an NVIDIA-hosted model, answer kept out of git.
 
-The read-through workflow (.github/workflows/pdf-read.yml) builds paper/main.pdf, turns it into text with
+The read-through workflow (docs/archive/workflows/pdf-read.yml) builds paper/main.pdf, turns it into text with
 ``pdftotext -layout`` and runs this script. The model gets the dispatcher's prompt as the system message and
 the paper text as the user message, in a single chat request. The answer goes to ``answer.md`` and the run
 details to ``meta.json``; the workflow uploads both as a short-lived artifact and never commits them.

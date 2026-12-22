@@ -16,4 +16,4 @@ Upper end of the two-sided Clopper-Pearson 95% interval on the share of problems
 
 | prior | discordant | bound over all | bound where order can matter |
 |---|---|---|---|
-| judge-area classifier prior | 1 | 0.5% of 1032 | 1.4% of 402 |
+| judge-area classifier prior | 1 | 0.5% of 1032 | 1.4% of 404 |

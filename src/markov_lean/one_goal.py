@@ -93,13 +93,30 @@ def prompt_for(view: str, prompt: str) -> str:
 
 
 def data_paths(run: str, steps: str | None, labels: str | None) -> tuple[str, str]:
-    """The Mac layout (``<run>/judge/``) when it exists, else the cloud copy in ``data/pilot3``."""
+    """The Mac layout (``<run>/judge/``) when it exists, else the committed copy in ``data/repro`` (the same
+    tables), else the older cloud copy in ``data/pilot3``."""
     s, lab = ncc.ccc.default_paths(run, steps, labels)
-    if steps is None and not Path(s).exists() and Path("data/pilot3/sample_steps.parquet").exists():
-        s = "data/pilot3/sample_steps.parquet"
-    if labels is None and not Path(lab).exists() and Path("data/pilot3/judge_labels.parquet").exists():
-        lab = "data/pilot3/judge_labels.parquet"
+    for cand in ("data/repro/pilot_steps.parquet", "data/pilot3/sample_steps.parquet"):
+        if steps is None and not Path(s).exists() and Path(cand).exists():
+            s = cand
+    for cand in ("data/repro/pilot_judge_labels.parquet", "data/pilot3/judge_labels.parquet"):
+        if labels is None and not Path(lab).exists() and Path(cand).exists():
+            lab = cand
     return s, lab
+
+
+def run_file(labels_path: str | Path, name: str) -> Path:
+    """A run folder's ``sample.json`` or ``summary.json`` for the labels at ``labels_path``: the file beside
+    the labels when it exists (a run folder), else ``<stem>_sample.json`` / ``<stem>_summary.json`` with the
+    ``_labels`` suffix dropped (the copies in ``data/repro/error_persistence``, e.g.
+    ``step_one_goal_bare_labels.parquet`` -> ``step_one_goal_bare_sample.json``)."""
+    labels_path = Path(labels_path)
+    own = labels_path.parent / name
+    if own.exists():
+        return own
+    stem = labels_path.stem[:-len("_labels")] if labels_path.stem.endswith("_labels") else labels_path.stem
+    alt = labels_path.parent / f"{stem}_{name}"
+    return alt if alt.exists() else own
 
 
 # --------------------------------------------------------------------------- units

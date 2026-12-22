@@ -22,27 +22,29 @@ by the paper loop).
 
 ## Commands
 
-Cloud or Mac (needs `data/pilot3/judge_labels.parquet`, `sample_steps.parquet` and the confound summary):
+From main (reads `data/repro/pilot_judge_labels.parquet`, `pilot_steps.parquet` and the confound summary; a `--pilot` folder with `judge_labels.parquet` and `sample_steps.parquet` works too):
 
 ```bash
 python -m markov_lean.paper_figures area_moves area_matrix coherence \
-  --pilot data/pilot3 --confound results/review3/confound/summary.json --out paper/figures
+  --pilot data/repro --confound results/review3/confound/summary.json --out paper/figures
 ```
 
-Projects (cloud, from the `mac-results` branch the Mac pushes; `fig_projects` and `fig_project_gaps` are drawn
-here and committed, so the Mac no longer runs this):
+Projects (from main alone; the per-proof tables are copied from `mac-results` into `data/repro/projects_fig`,
+and the judges' analysis folders are in `results/ingest/ai-cases/analyses`):
 
 ```bash
-git fetch --depth 1 origin mac-results && git worktree add /tmp/macres FETCH_HEAD
-R=/tmp/macres/results
 python -m markov_lean.paper_figures projects --out paper/figures \
-  --claude-cases $R/cases --claude-ai-human $R/ai_human/ai_human.json \
-  --judge-run Nemotron=$R/ai_vs_human_nim/nvidia_nemotron-3.5-super-vl-120b-a12b \
-  --judge-run Step=$R/ai_vs_human_nim/stepfun-ai_step-5-preview
+  --claude-cases data/repro/projects_fig/cases --claude-ai-human data/repro/projects_fig/ai_human.json \
+  --judge-run Nemotron=results/ingest/ai-cases/analyses/nvidia_nemotron-3.5-super-vl-120b-a12b \
+  --judge-run Step=results/ingest/ai-cases/analyses/stepfun-ai_step-5-preview
 ```
 
+(The same figures from a `mac-results` checkout: `--claude-cases $R/cases --claude-ai-human $R/ai_human/ai_human.json
+--judge-run Nemotron=$R/ai_vs_human_nim/nvidia_nemotron-3.5-super-vl-120b-a12b --judge-run
+Step=$R/ai_vs_human_nim/stepfun-ai_step-5-preview` with `R` its `results/`; checked identical Dec 21.)
+
 `--judge-run NAME=DIR` reads `DIR/analysis` and `DIR/analysis_mixed` (RH) for panels A–B and the gaps, and the
-per-proof `DIR/work_mixed/<case>/proofs_judge.csv` (else `work/`) for panel C; the Claude runs give panel C
+per-proof `DIR/work_mixed/<case>/proofs_judge.csv` (else `work/`, else `data/repro/projects_fig/ai_vs_human_nim/<DIR name>/`) for panel C; the Claude runs give panel C
 `results/cases/<case>/switches/proofs.csv` (judge rows). GLM has no analysis yet and is left out. `--judge-report NAME=REPORT.md` draws
 a preview from a report alone. The Claude case runs have no within-proof matched ratio, so panel B shows the NIM
 judges only.

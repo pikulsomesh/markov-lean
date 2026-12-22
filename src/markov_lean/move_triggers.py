@@ -1,6 +1,6 @@
 """What goes with an area move: tactic families, position, proof length and difficulty, and judge disagreement.
 
-    python -m markov_lean.move_triggers --cases-root /mnt/project-files/data/case_labels/results \\
+    python -m markov_lean.move_triggers --cases-root data/repro/case_labels/results \\
         --out results/robustness/move_triggers
 
 No API call: every number comes from labels that already exist (the two Claude judges on the Mathlib sample and
@@ -1264,7 +1264,7 @@ def _md(df: pd.DataFrame, cols: list[str], fmt: int = 3) -> str:
     return "\n".join(lines)
 
 
-def _ci(row, est, lo, hi, fmt=".2f") -> str:
+def _fmt_ci(row, est, lo, hi, fmt=".2f") -> str:
     return f"{row[est]:{fmt}} [{row[lo]:{fmt}}, {row[hi]:{fmt}}]"
 
 
@@ -1380,7 +1380,7 @@ def _jsonable(o):
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--cases-root", default="results", help="folder holding cases/<name>/api and pfr/api")
+    ap.add_argument("--cases-root", default="data/repro/case_labels/results", help="folder holding cases/<name>/api and pfr/api")
     ap.add_argument("--nim-root", default=None, help="folder holding <model>/{ai,human,mixed}/labels.parquet "
                                                      "(default: <cases-root>/ai_vs_human_nim)")
     ap.add_argument("--mathlib-labels", default="data/repro/pilot_judge_labels.parquet")

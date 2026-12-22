@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import json
 import time
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -129,7 +130,9 @@ def project_table(d: pd.DataFrame, *, n_boot: int, seed: int):
         pr = Proofs(g)
         if len(pr.r) < 30:
             continue
-        rng = np.random.default_rng(seed + hash((judge, proj)) % 10_000)
+        # a stable per-(judge, project) offset: Python's hash() of strings changes with every process
+        # (PYTHONHASHSEED), which made the bootstrap intervals differ from run to run
+        rng = np.random.default_rng(seed + zlib.crc32(f"{judge}|{proj}".encode()) % 10_000)
         w = rng.multinomial(len(pr.r), np.full(len(pr.r), 1 / len(pr.r)), size=n_boot).astype(float)
         obj[(judge, proj)], W[(judge, proj)] = pr, w
         rows.append({"judge": judge, "project": proj, "group": "AI" if proj in AI else "mixed" if proj in MIXED else "human",
@@ -174,13 +177,21 @@ def rh_missing(root: Path, labels: pd.DataFrame, obj, W, *, n_steps=20000, seed=
     from . import ollama_judge as oj
     st = pd.read_parquet(root / "data/cases/nim/mixed_steps.parquet")
     st["proof_id"] = st.proof_id.astype(str)
+    if "state_before" in st.columns:
+        st["state_before_chars"] = st["state_before"].fillna("").str.len()
+    else:
+        # the pruned copy in data/repro/case_labels keeps only the goal-state length; the sample does not
+        # depend on the text, so empty text columns give the same proofs
+        for c in ("state_before", "state_after", "theorem"):
+            if c not in st.columns:
+                st[c] = ""
     kept, _ = cs.skip_flagged(st, False)
     cfg = J.load_config(J.DEFAULT_CONFIG)
     sample = {p.proof_id for p in oj.plan_sample(kept, cfg, None, "source", n_steps, seed)}
     lab = set(labels.loc[(labels.judge == "Step") & (labels.project == "rh"), "proof_id"])
     g = st[st.proof_id.isin(sample)]
     per = g.groupby("proof_id").agg(tactics=("step", "size"), nested=("nested_parent", "mean"),
-                                    state_chars=("state_before", lambda s: s.fillna("").str.len().mean()))
+                                    state_chars=("state_before_chars", "mean"))
     per["kept_steps"] = kept[kept.proof_id.isin(sample)].groupby("proof_id").size().reindex(per.index).fillna(0)
     per["labelled"] = per.index.isin(lab)
     rows = []
@@ -279,7 +290,7 @@ def run(root, out, *, n_boot=2000, seed=0, log=print) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--root", default=".")
+    ap.add_argument("--root", default="data/repro/case_labels", help="folder holding the case-labels data (data/cases/nim, results/ai_vs_human_nim, results/cases, results/pfr)")
     ap.add_argument("--out", default="results/case_checks")
     ap.add_argument("--n-boot", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=0)

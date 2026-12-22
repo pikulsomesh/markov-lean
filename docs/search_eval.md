@@ -194,8 +194,8 @@ PutnamBench). To try it without a GPU: `markov-lean search-report --runs tests/f
 ## On the Mac Mini (no GPU)
 
 When there is no GPU, the core comparison runs on the Mac Mini (M2, 16 GB) with the local
-prover from `MAC_SMOKE.md`: a 4-bit GGUF of DeepSeek-Prover-V1.5-RL run by llama.cpp on Metal.
-Do the smoke test (`MAC_SMOKE.md`, steps 1 to 6) first.
+prover from `docs/mac/MAC_SMOKE.md`: a 4-bit GGUF of DeepSeek-Prover-V1.5-RL run by llama.cpp on Metal.
+Do the smoke test (`docs/mac/MAC_SMOKE.md`, steps 1 to 6) first.
 
 ```bash
 scripts/mac_overnight.sh --estimate     # the plan in hours; runs nothing

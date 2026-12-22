@@ -509,8 +509,8 @@ def mapping_rows(decls: pd.DataFrame, consts: list[list[tuple[str, str | None, s
 
 # --------------------------------------------------------------------------- analysis
 
-DEFAULT_PILOT_STEPS = "data/pilot3/sample_steps.parquet"
-DEFAULT_PILOT_LABELS = "data/pilot3/judge_labels.parquet"
+DEFAULT_PILOT_STEPS = "data/repro/pilot_steps.parquet"
+DEFAULT_PILOT_LABELS = "data/repro/pilot_judge_labels.parquet"
 DEFAULT_EXPERT = "data/expert/labels.csv"
 DEFAULT_CASE_STEPS = "data/case_labels/data/cases/nim"
 DEFAULT_CASE_JUDGES = "data/case_labels/results/ai_vs_human_nim"

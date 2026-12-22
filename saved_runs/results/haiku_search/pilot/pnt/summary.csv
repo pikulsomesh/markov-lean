@@ -1,0 +1,65 @@
+proof_id,theorem,source,split,solved,stop_reason,n_tactics,expansions,nodes,elapsed,proof,arm,file_path,ref_length,api_calls,cache_hits,usd_total
+pnt:BrunTitchmarsh.siftedSum_le,BrunTitchmarsh.siftedSum_le,pnt,research,False,exhausted,0,1,1,7.31,,lm,PrimeNumberTheoremAnd/BrunTitchmarsh.lean,8,1,0,0.0004
+pnt:BrunTitchmarsh.siftedSum_le,BrunTitchmarsh.siftedSum_le,pnt,research,False,exhausted,0,1,1,0.033,,classifier_l0.3,PrimeNumberTheoremAnd/BrunTitchmarsh.lean,8,0,1,0.0004
+pnt:sum_eq_integral_add_integral_deriv,sum_eq_integral_add_integral_deriv,pnt,research,False,budget,0,64,112,147.217,,lm,PrimeNumberTheoremAnd/EulerMaclaurin.lean,5,64,0,0.0173
+pnt:sum_eq_integral_add_integral_deriv,sum_eq_integral_add_integral_deriv,pnt,research,False,budget,0,64,106,24.161,,classifier_l0.3,PrimeNumberTheoremAnd/EulerMaclaurin.lean,5,6,58,0.019100000000000002
+pnt:normalized_sinc_kernel_integral_comp_sub_left_sin_div,normalized_sinc_kernel_integral_comp_sub_left_sin_div,pnt,research,False,exhausted,0,3,3,12.412,,lm,PrimeNumberTheoremAnd/LaplaceInversion.lean,4,3,0,0.020200000000000003
+pnt:normalized_sinc_kernel_integral_comp_sub_left_sin_div,normalized_sinc_kernel_integral_comp_sub_left_sin_div,pnt,research,False,exhausted,0,3,3,0.17200000000000001,,classifier_l0.3,PrimeNumberTheoremAnd/LaplaceInversion.lean,4,0,3,0.020200000000000003
+pnt:sin_div_kernel_sub_eq_sin_smul_quotient,sin_div_kernel_sub_eq_sin_smul_quotient,pnt,research,True,solved,1,1,2,5.308,"theorem sin_div_kernel_sub_eq_sin_smul_quotient
+    (f : ℝ → E) (x T u : ℝ) :
+    (if u = 0 then (0 : ℂ) else (Real.sin (T * u) / (π * u) : ℂ)) •
+        (f (x - u) - f x) =
+      (Real.sin (T * u) : ℂ) •
+        (if u = 0 then 0 else (1 / (π * u) : ℂ) • (f (x - u) - f x)) := by
+  split_ifs <;> simp_all [smul_smul, div_eq_inv_mul, mul_comm, mul_left_comm]
+",lm,PrimeNumberTheoremAnd/LaplaceInversion.lean,2,1,0,0.0205
+pnt:sin_div_kernel_sub_eq_sin_smul_quotient,sin_div_kernel_sub_eq_sin_smul_quotient,pnt,research,True,solved,1,1,2,0.371,"theorem sin_div_kernel_sub_eq_sin_smul_quotient
+    (f : ℝ → E) (x T u : ℝ) :
+    (if u = 0 then (0 : ℂ) else (Real.sin (T * u) / (π * u) : ℂ)) •
+        (f (x - u) - f x) =
+      (Real.sin (T * u) : ℂ) •
+        (if u = 0 then 0 else (1 / (π * u) : ℂ) • (f (x - u) - f x)) := by
+  split_ifs <;> simp_all [smul_smul, div_eq_inv_mul, mul_comm, mul_left_comm]
+",classifier_l0.3,PrimeNumberTheoremAnd/LaplaceInversion.lean,2,0,1,0.0205
+pnt:Complex.Hadamard.tsum_rpow_div_norm_divisorZeroIndex₀_eq,Complex.Hadamard.tsum_rpow_div_norm_divisorZeroIndex₀_eq,pnt,research,True,solved,1,1,2,6.016,"lemma tsum_rpow_div_norm_divisorZeroIndex₀_eq
+    {f : ℂ → ℂ} {r τ : ℝ} (hr : 0 ≤ r) :
+    (∑' p : divisorZeroIndex₀ f (Set.univ : Set ℂ),
+        (r / ‖divisorZeroIndex₀_val p‖) ^ τ)
+      = (r ^ τ) * ∑' p : divisorZeroIndex₀ f (Set.univ : Set ℂ),
+          ‖divisorZeroIndex₀_val p‖⁻¹ ^ τ := by
+  simp_rw [div_eq_mul_inv, Real.mul_rpow hr (inv_nonneg.mpr (norm_nonneg _)), tsum_mul_left]
+",lm,PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanMajorantBound.lean,3,1,0,0.020900000000000002
+pnt:Complex.Hadamard.tsum_rpow_div_norm_divisorZeroIndex₀_eq,Complex.Hadamard.tsum_rpow_div_norm_divisorZeroIndex₀_eq,pnt,research,True,solved,1,1,2,0.03,"lemma tsum_rpow_div_norm_divisorZeroIndex₀_eq
+    {f : ℂ → ℂ} {r τ : ℝ} (hr : 0 ≤ r) :
+    (∑' p : divisorZeroIndex₀ f (Set.univ : Set ℂ),
+        (r / ‖divisorZeroIndex₀_val p‖) ^ τ)
+      = (r ^ τ) * ∑' p : divisorZeroIndex₀ f (Set.univ : Set ℂ),
+          ‖divisorZeroIndex₀_val p‖⁻¹ ^ τ := by
+  simp_rw [div_eq_mul_inv, Real.mul_rpow hr (inv_nonneg.mpr (norm_nonneg _)), tsum_mul_left]
+",classifier_l0.3,PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanMajorantBound.lean,3,0,1,0.020900000000000002
+pnt:Complex.Hadamard.differentiable_divisorCanonicalProduct_univ,Complex.Hadamard.differentiable_divisorCanonicalProduct_univ,pnt,research,True,solved,1,1,2,4.7059999999999995,"theorem differentiable_divisorCanonicalProduct_univ (m : ℕ) (f : ℂ → ℂ)
+    (h_sum : Summable (fun p : divisorZeroIndex₀ f (Set.univ : Set ℂ) =>
+      ‖divisorZeroIndex₀_val p‖⁻¹ ^ (m + 1))) :
+    Differentiable ℂ (divisorCanonicalProduct m f (Set.univ : Set ℂ)) := by
+  exact (differentiableOn_univ.mp (differentiableOn_divisorCanonicalProduct_univ m f h_sum))
+",lm,PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization.lean,5,1,0,0.0212
+pnt:Complex.Hadamard.differentiable_divisorCanonicalProduct_univ,Complex.Hadamard.differentiable_divisorCanonicalProduct_univ,pnt,research,True,solved,1,1,2,0.02,"theorem differentiable_divisorCanonicalProduct_univ (m : ℕ) (f : ℂ → ℂ)
+    (h_sum : Summable (fun p : divisorZeroIndex₀ f (Set.univ : Set ℂ) =>
+      ‖divisorZeroIndex₀_val p‖⁻¹ ^ (m + 1))) :
+    Differentiable ℂ (divisorCanonicalProduct m f (Set.univ : Set ℂ)) := by
+  exact (differentiableOn_univ.mp (differentiableOn_divisorCanonicalProduct_univ m f h_sum))
+",classifier_l0.3,PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization.lean,5,0,1,0.0212
+pnt:Complex.Gamma.norm_le_one,Complex.Gamma.norm_le_one,pnt,research,False,exhausted,0,1,1,4.981,,lm,PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Gamma/IntegralBounds.lean,3,1,0,0.021500000000000002
+pnt:Complex.Gamma.norm_le_one,Complex.Gamma.norm_le_one,pnt,research,False,exhausted,0,1,1,0.025,,classifier_l0.3,PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Gamma/IntegralBounds.lean,3,0,1,0.021500000000000002
+pnt:Nat.Primes.norm_cpow_neg_eq_rpow_neg_re,Nat.Primes.norm_cpow_neg_eq_rpow_neg_re,pnt,research,True,solved,1,1,2,4.59,"lemma norm_cpow_neg_eq_rpow_neg_re (p : Nat.Primes) (s : ℂ) :
+    ‖((p : ℕ) : ℂ) ^ (-s)‖ = ((p : ℕ) : ℝ) ^ (-s.re) := by
+  simp [Complex.norm_natCast_cpow_of_pos, Nat.Prime.pos p.prop]
+",lm,PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZeta.lean,2,1,0,0.0217
+pnt:Nat.Primes.norm_cpow_neg_eq_rpow_neg_re,Nat.Primes.norm_cpow_neg_eq_rpow_neg_re,pnt,research,True,solved,1,1,2,0.016,"lemma norm_cpow_neg_eq_rpow_neg_re (p : Nat.Primes) (s : ℂ) :
+    ‖((p : ℕ) : ℂ) ^ (-s)‖ = ((p : ℕ) : ℝ) ^ (-s.re) := by
+  simp [Complex.norm_natCast_cpow_of_pos, Nat.Prime.pos p.prop]
+",classifier_l0.3,PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZeta.lean,2,0,1,0.0217
+pnt:riemannXi_hadamard_factorization_reindex,riemannXi_hadamard_factorization_reindex,pnt,research,False,budget,0,64,138,167.645,,lm,PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaHadamard.lean,2,64,0,0.0361
+pnt:riemannXi_hadamard_factorization_reindex,riemannXi_hadamard_factorization_reindex,pnt,research,False,budget,0,64,133,55.784,,classifier_l0.3,PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaHadamard.lean,2,7,57,0.037700000000000004
+pnt:ZetaPartialSum.tendsto_natCast_cpow_zero_of_neg_re,ZetaPartialSum.tendsto_natCast_cpow_zero_of_neg_re,pnt,research,False,exhausted,0,1,1,8.238,,lm,PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaPartialSum.lean,6,1,0,0.0383
+pnt:ZetaPartialSum.tendsto_natCast_cpow_zero_of_neg_re,ZetaPartialSum.tendsto_natCast_cpow_zero_of_neg_re,pnt,research,False,exhausted,0,1,1,0.084,,classifier_l0.3,PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaPartialSum.lean,6,0,1,0.0383

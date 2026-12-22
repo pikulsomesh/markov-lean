@@ -11,7 +11,8 @@ A. One proof from the sphere-packing project drawn as its goal tree (``goal_tree
    hand: among the project's proofs of 8 to 14 tactics (nested blocks counted once, as in ``projects_compare``)
    whose every step has a consensus label and a goal-tree parent, the one with the most area switches on edges
    out of a step that created several goals, then the fewest steps, then the first by name.  The step and label
-   tables come from the ``origin/mac-results`` ref through ``annotation_matrix.extract_cases`` (read-only).
+   tables come from ``data/repro/case_labels`` (copied from the case-labels branch), else from the
+   ``origin/mac-results`` ref through ``annotation_matrix.extract_cases`` (read-only).
 B. Share of proofs (8 or more tactics) that change area at least once, for Mathlib and each research project,
    under the consensus and each Claude judge alone: ``results/reframe/annotation_matrix/projects.csv``, and for
    Mathlib's two judges alone ``mathlib_judges.csv`` (``annotation_matrix --mathlib-judges``).  Judges are told
@@ -80,6 +81,9 @@ def case_steps(project: str = TREE_PROJECT, dest: Path | None = None):
     from . import projects_compare as PC
 
     lab, stp = am.CASE_FILES[project]
+    repro = am.CASE_LABELS
+    if not dest and (repro / lab).exists() and (repro / stp).exists():  # the committed copy on main
+        return PC.prepare(pd.read_parquet(repro / stp), pd.read_parquet(repro / lab))
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(dest) if dest else Path(tmp)
         missing = am.extract_cases(".", CASES_REF, root, log=lambda *_: None)

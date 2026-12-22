@@ -880,8 +880,8 @@ def analyse_set(name: str, lab: pd.DataFrame, gold: pd.DataFrame, feats: pd.Data
 
 def run(gold_labels: Sequence[str], gold_csv: str = G.DEFAULT_GOLD if hasattr(G, "DEFAULT_GOLD") else "data/gold/msc_gold.csv",
         out: str = DEFAULT_OUT, figures: str | None = DEFAULT_FIGURES, *, expert_items: str = DEFAULT_EXPERT,
-        expert_labels: Sequence[str] = (), pilot_labels: str = "data/pilot3/judge_labels.parquet",
-        pilot_steps: str = "data/pilot3/sample_steps.parquet", n_boot: int = 2000, seed: int = 0, sim_reps: int = 10,
+        expert_labels: Sequence[str] = (), pilot_labels: str = "data/repro/pilot_judge_labels.parquet",
+        pilot_steps: str = "data/repro/pilot_steps.parquet", n_boot: int = 2000, seed: int = 0, sim_reps: int = 10,
         min_items: int = 100, exclude: Sequence[str] = ("ollama/qwen2.5:7b-instruct",), log=print) -> dict:
     t0 = time.time()
     outp = Path(out)
@@ -1005,16 +1005,16 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m markov_lean.judge_families", description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="the analysis, report and figures (no API call)")
-    r.add_argument("--gold-labels", nargs="+", default=["results/gold", "results/judge_families"],
+    r.add_argument("--gold-labels", nargs="+", default=["data/repro/gold"],
                    help="labels files or folders (searched for labels.parquet)")
     r.add_argument("--gold-csv", default="data/gold/msc_gold.csv")
     r.add_argument("--out", default=DEFAULT_OUT)
     r.add_argument("--figures", default=DEFAULT_FIGURES, help="figure folder ('' to skip)")
     r.add_argument("--expert-items", default=DEFAULT_EXPERT)
-    r.add_argument("--expert-labels", nargs="*", default=["results/judge_families/expert"],
+    r.add_argument("--expert-labels", nargs="*", default=["data/repro/judge_families/expert"],
                    help="judge labels of the expert proofs (files or folders)")
-    r.add_argument("--pilot-labels", default="data/pilot3/judge_labels.parquet")
-    r.add_argument("--pilot-steps", default="data/pilot3/sample_steps.parquet")
+    r.add_argument("--pilot-labels", default="data/repro/pilot_judge_labels.parquet")
+    r.add_argument("--pilot-steps", default="data/repro/pilot_steps.parquet")
     r.add_argument("--n-boot", type=int, default=2000)
     r.add_argument("--seed", type=int, default=0)
     r.add_argument("--sim-reps", type=int, default=10, help="corruption draws per judge and model (0 = skip)")
@@ -1024,7 +1024,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--gold-csv", default="data/gold/msc_gold.csv")
     s.add_argument("--done-steps", default="results/gold/steps_strict25.parquet")
     s.add_argument("--expert-items", default=DEFAULT_EXPERT)
-    s.add_argument("--pilot-steps", default="data/pilot3/sample_steps.parquet")
+    s.add_argument("--pilot-steps", default="data/repro/pilot_steps.parquet")
     s.add_argument("--out-dir", default="data/judge_families")
     d = sub.add_parser("redraw", help="redraw the three figures from <out>/summary.json and switch_sim.csv")
     d.add_argument("--out", default=DEFAULT_OUT)

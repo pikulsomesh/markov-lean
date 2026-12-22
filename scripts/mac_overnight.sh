@@ -159,8 +159,8 @@ EOF
 esac
 
 # ---------------------------------------------------------------- checks before any compute
-[ -x "$PY" ] || die "no $PY: run scripts/setup_mac.sh first (MAC_SMOKE.md step 1)"
-[ -f "${MODEL/#\~/$HOME}" ] || die "model file $MODEL not found (MAC_SMOKE.md step 4), or set MODEL=..."
+[ -x "$PY" ] || die "no $PY: run scripts/setup_mac.sh first (docs/mac/MAC_SMOKE.md step 1)"
+[ -f "${MODEL/#\~/$HOME}" ] || die "model file $MODEL not found (docs/mac/MAC_SMOKE.md step 4), or set MODEL=..."
 case " $CONDITIONS " in
   *" area_"*)
     msm="$MSM_DIR"
@@ -178,7 +178,7 @@ if [ ! -e "$bench_path" ]; then
 fi
 if [ "$mode" = run ]; then
   "$PY" -c 'import llama_cpp, sys; sys.exit(0 if llama_cpp.llama_supports_gpu_offload() else 3)' 2>/dev/null \
-    || die "llama-cpp-python is missing or built without Metal (MAC_SMOKE.md step 1)"
+    || die "llama-cpp-python is missing or built without Metal (docs/mac/MAC_SMOKE.md step 1)"
 fi
 
 if [ "$mode" = estimate ]; then

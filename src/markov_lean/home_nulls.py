@@ -792,6 +792,16 @@ def run(out: str, labels: str | None = None, steps: str | None = None, consensus
     return summary
 
 
+
+def _plain_md(df: pd.DataFrame) -> str:
+    """Markdown table without the optional tabulate dependency."""
+    cols = [str(c) for c in df.columns]
+    lines = ["| " + " | ".join(cols) + " |", "|" + "|".join("---" for _ in cols) + "|"]
+    for row in df.itertuples(index=False):
+        lines.append("| " + " | ".join(str(v) for v in row) + " |")
+    return "\n".join(lines)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--labels", default="data/repro/pilot_judge_labels.parquet")
@@ -828,12 +838,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
-
-def _plain_md(df: pd.DataFrame) -> str:
-    """Markdown table without the optional tabulate dependency."""
-    cols = [str(c) for c in df.columns]
-    lines = ["| " + " | ".join(cols) + " |", "|" + "|".join("---" for _ in cols) + "|"]
-    for row in df.itertuples(index=False):
-        lines.append("| " + " | ".join(str(v) for v in row) + " |")
-    return "\n".join(lines)

@@ -78,11 +78,11 @@ from .evaluate import folder_label
 from .significance import _weights, holm, interval
 
 KEY = ["proof_id", "step"]
-DEFAULT_LABELS = "data/pilot3/judge_labels.parquet"
-DEFAULT_STEPS = "data/pilot3/sample_steps.parquet"
+DEFAULT_LABELS = "data/repro/pilot_judge_labels.parquet"
+DEFAULT_STEPS = "data/repro/pilot_steps.parquet"
 DEFAULT_OUT = "results/review2/coherence_checks"
-DEFAULT_REFERENCE = "data/pilot3/switches_a.json"
-DEFAULT_SIGNIFICANCE = "data/pilot3/significance.json"
+DEFAULT_REFERENCE = "data/repro/switches_a.json"
+DEFAULT_SIGNIFICANCE = "data/repro/significance.json"
 DEFAULT_FIGURE_DIR = Path(__file__).resolve().parents[2] / "paper" / "figures"
 HAIKU, SONNET = "claude-haiku-5-5", "claude-sonnet-5-5"
 LENGTH_THRESHOLDS = (8, 12, 16, 24, 32, 49)

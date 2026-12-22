@@ -715,10 +715,10 @@ def render_from(out: str) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--mathlib-labels", default="results/pilot3/judge/labels.parquet")
-    ap.add_argument("--mathlib-steps", default="results/pilot3/judge/sample_steps.parquet")
-    ap.add_argument("--cases-root", default="data/case_labels/results", help="folder holding cases/<name>/ and pfr/")
-    ap.add_argument("--nim-root", default="data/case_labels",
+    ap.add_argument("--mathlib-labels", default="data/repro/pilot_judge_labels.parquet")
+    ap.add_argument("--mathlib-steps", default="data/repro/pilot_steps.parquet")
+    ap.add_argument("--cases-root", default="data/repro/case_labels/results", help="folder holding cases/<name>/ and pfr/")
+    ap.add_argument("--nim-root", default="data/repro/case_labels",
                     help="folder holding results/ai_vs_human_nim and data/cases/nim (StepFun judge, supplementary)")
     ap.add_argument("--out", default="results/rebuild/transfer")
     ap.add_argument("--n-boot", type=int, default=1000)

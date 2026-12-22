@@ -288,9 +288,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--final", action="store_true", help="drop the PARTIAL marks (only when both runs are complete)")
     ap.add_argument("--bare", help="run folder of --view proof_bare (default: results/one_goal/<model>_proof_bare, "
                                    "else the proof-bare-labels branch)")
-    ap.add_argument("--proof-view", help="run folder of --view proof (default as --bare, proof-view-labels branch)")
+    ap.add_argument("--proof-view", help="run folder of --view proof (default: results/one_goal/<model>_proof, else "
+                                         "the committed copy data/repro/step_proof_view, else the proof-view-labels "
+                                         "branch)")
     ap.add_argument("--nh-labels", default=str(NH_LABELS), help="batched and one-goal labels of the same proofs")
     a = ap.parse_args(argv)
+    repro_pv = AM.REPRO / "step_proof_view"
+    if (not a.proof_view and not (run_dir(a.model, "proof") / "labels.parquet").exists()
+            and (repro_pv / "labels.parquet").exists()):
+        a.proof_view = str(repro_pv)
     folders = {"proof_bare": Path(a.bare) if a.bare else None,
                "proof_view": Path(a.proof_view) if a.proof_view else None}
     run(a.out, a.model, a.n_boot, a.seed, a.final, folders=folders, nh_labels=a.nh_labels)

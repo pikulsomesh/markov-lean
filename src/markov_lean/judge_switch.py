@@ -1183,10 +1183,11 @@ def write(res: dict, out: Path, figures: bool = True) -> list[Path]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--labels", default="data/pilot3/judge_labels.parquet")
-    ap.add_argument("--third", nargs="*", default=[], help="third-judge label files or folders (labels.parquet)")
+    ap.add_argument("--labels", default="data/repro/pilot_judge_labels.parquet")
+    ap.add_argument("--third", nargs="*", default=["data/repro/pilot_judge_nim"],
+                    help="third-judge label files or folders (labels.parquet); none with an empty --third")
     ap.add_argument("--gold", default="data/gold/msc_gold.csv")
-    ap.add_argument("--gold-labels", nargs="*", default=[], help="gold-set label files or folders")
+    ap.add_argument("--gold-labels", nargs="*", default=["data/repro/gold"], help="gold-set label files or folders")
     ap.add_argument("--out", default="results/robustness/judge_switch")
     ap.add_argument("--n-boot", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=0)
@@ -1194,7 +1195,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     t0 = time.time()
     labels = pd.read_parquet(a.labels)
-    third = pd.concat([pd.read_parquet(p) for p in _find(a.third)], ignore_index=True) if a.third else None
+    third = pd.concat([pd.read_parquet(p) for p in _find(a.third)], ignore_index=True) if _find(a.third) else None
     gl = [pd.read_parquet(p) for p in _find(a.gold_labels)]
     gold_labels = pd.concat([g[["proof_id", "step", "judge", "msc"]] for g in gl], ignore_index=True) if gl else None
     gold = pd.read_csv(a.gold, dtype=str, keep_default_na=False) if Path(a.gold).exists() else None

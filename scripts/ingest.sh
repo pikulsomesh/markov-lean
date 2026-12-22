@@ -7,7 +7,7 @@
 #   scripts/ingest.sh one-goal [DIR]   # one-goal judge: branch one-goal-labels (or DIR with labels.parquet,
 #                                      #   sample.json) -> calibration one-goal + expert rescored with it
 #   scripts/ingest.sh one-goal-bare [DIR]  # the same with theorem names hidden (view goal): branch
-#                                      #   one-goal-bare-labels (GitHub runner, .github/workflows/one-goal-run.yml)
+#                                      #   one-goal-bare-labels (GitHub runner, docs/archive/workflows/one-goal-run.yml)
 #   scripts/ingest.sh goal-pass [CSV]  # goal-only expert pass: branch expert-labels-goal (or a labels.csv)
 #                                      #   -> goal_pass
 #   scripts/ingest.sh ai-cases [REF..] # AI vs human per judge: analysis folders on case-labels, mac-results and

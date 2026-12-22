@@ -1,17 +1,16 @@
 """Does the area transition structure survive a change of judge? Paired comparison on common proofs and steps.
 
     python -m markov_lean.judge_transition_stability \\
-        --mathlib-labels results/pilot3/judge/labels.parquet --mathlib-steps results/pilot3/judge/sample_steps.parquet \\
-        --mathlib-nim results/pilot3/judge/nim --cases-root data/case_labels/results --nim-root data/case_labels \\
+        --mathlib-labels data/repro/pilot_judge_labels.parquet --mathlib-steps data/repro/pilot_steps.parquet \\
+        --mathlib-nim data/repro/pilot_judge_nim --cases-root data/repro/case_labels/results --nim-root data/repro/case_labels \\
         --out results/rebuild/judge_stability --figure paper/figures/judge_stability
 
 No API call, CPU only, existing labels only (about 5 minutes on an idle 4-vCPU machine).
 
-Data (read from other branches into these folders, never committed): ``results/pilot3/judge`` from branch
-``mac-results`` (``labels.parquet``, ``sample_steps.parquet`` and ``nim/<judge>/labels.parquet``, the NVIDIA-hosted
-judges' whole-proof pilot of Mathlib); ``data/case_labels`` = ``results/cases``, ``results/pfr``,
-``results/ai_vs_human_nim`` and ``data/cases/nim`` of branch ``case-labels`` (the layout
-``transition_structure`` reads).
+Data (committed copies in ``data/repro``, see its README): the pilot labels and steps, ``pilot_judge_nim/<judge>/
+labels.parquet`` (the NVIDIA-hosted judges' whole-proof pilot of Mathlib, from branch ``mac-results``
+``results/pilot3/judge/nim``); ``case_labels`` = ``results/cases``, ``results/pfr``, ``results/ai_vs_human_nim`` and
+``data/cases/nim`` of branch ``case-labels`` (the layout ``transition_structure`` reads).
 
 Why. ``transition_structure`` compares judges on the proofs each judge happened to label; the NVIDIA-hosted
 judges labelled only samples of the research projects, so a difference between two judges there mixes the
@@ -737,11 +736,11 @@ def run(mathlib_labels: str, mathlib_steps: str, mathlib_nim: str | None, cases_
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--mathlib-labels", required=True)
-    ap.add_argument("--mathlib-steps", required=True)
-    ap.add_argument("--mathlib-nim", default=None, help="folder with <judge>/labels.parquet (whole-proof NVIDIA labels)")
-    ap.add_argument("--cases-root", required=True)
-    ap.add_argument("--nim-root", default=None)
+    ap.add_argument("--mathlib-labels", default="data/repro/pilot_judge_labels.parquet")
+    ap.add_argument("--mathlib-steps", default="data/repro/pilot_steps.parquet")
+    ap.add_argument("--mathlib-nim", default="data/repro/pilot_judge_nim", help="folder with <judge>/labels.parquet (whole-proof NVIDIA labels)")
+    ap.add_argument("--cases-root", default="data/repro/case_labels/results")
+    ap.add_argument("--nim-root", default="data/repro/case_labels")
     ap.add_argument("--out", default="results/rebuild/judge_stability")
     ap.add_argument("--figure", default="paper/figures/judge_stability")
     ap.add_argument("--boot", type=int, default=1000)

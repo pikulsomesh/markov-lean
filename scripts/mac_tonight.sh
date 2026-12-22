@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Tonight on the Mac Mini, in one command: everything after `scripts/setup_mac.sh`
-# (MAC_SMOKE.md step 1), ending with the overnight search. Checklist: MAC_TONIGHT.md.
+# (docs/mac/MAC_SMOKE.md step 1), ending with the overnight search. Checklist: docs/mac/MAC_TONIGHT.md.
 #
 #   scripts/mac_tonight.sh             # run every stage that has not finished yet
 #   scripts/mac_tonight.sh --status    # which stages are done, and the search's progress
@@ -8,7 +8,7 @@
 #   scripts/mac_tonight.sh --only N    # run stage N alone, even if it finished before
 #
 # Stages (rerunning the script resumes: a finished stage is skipped, a stopped one goes on):
-#   1  Lean and Mathlib: reuse the tag already pinned in lean/, or pick it as MAC_SMOKE.md
+#   1  Lean and Mathlib: reuse the tag already pinned in lean/, or pick it as docs/mac/MAC_SMOKE.md
 #      does; the tag is saved to results/mac/mathlib_tag.txt (use the same one on EC2)
 #   2  the Lean REPL in ~/repl at the matching Lean version, and a 2 + 2 = 4 check
 #   3  the prover model (4.22 GB, resumable download) and the miniF2F benchmark
@@ -113,7 +113,7 @@ stage1() {  # Lean, Mathlib and the saved tag
       MATHLIB_TAG="$tag" bash "$SETUP_LEAN" || stop "scripts/setup_lean.sh failed (see above)."
     fi
   else
-    say "picking the newest Mathlib tag that the REPL also has (as in MAC_SMOKE.md step 2)"
+    say "picking the newest Mathlib tag that the REPL also has (as in docs/mac/MAC_SMOKE.md step 2)"
     tag=$(comm -12 \
       <(git ls-remote --tags --refs https://github.com/leanprover-community/mathlib4.git | awk -F/ '{print $3}' | grep -E '^v4\.[0-9]+\.0$' | sort) \
       <(git ls-remote --tags --refs https://github.com/leanprover-community/repl.git | awk -F/ '{print $3}' | grep -E '^v4\.[0-9]+\.0$' | sort) \
@@ -280,9 +280,9 @@ fi
 
 # ------------------------------------------------------------------------------ run
 
-[ -x "$PY" ] || { echo "no $PY: run scripts/setup_mac.sh first (MAC_SMOKE.md step 1)" >&2; exit 1; }
+[ -x "$PY" ] || { echo "no $PY: run scripts/setup_mac.sh first (docs/mac/MAC_SMOKE.md step 1)" >&2; exit 1; }
 "$PY" -c 'import llama_cpp, sys; sys.exit(0 if llama_cpp.llama_supports_gpu_offload() else 3)' 2>/dev/null || {
-  echo "llama-cpp-python is missing or built without Metal: redo MAC_SMOKE.md step 1" >&2; exit 1; }
+  echo "llama-cpp-python is missing or built without Metal: redo docs/mac/MAC_SMOKE.md step 1" >&2; exit 1; }
 mkdir -p "$STATE/logs"
 LOG="$STATE/logs/$(date '+%Y%m%d-%H%M%S').log"
 exec > >(tee -ai "$LOG") 2>&1

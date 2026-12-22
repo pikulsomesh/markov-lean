@@ -352,6 +352,39 @@ def test_scrub_that_changes_checksummed_data_refused(tmp_path):
     assert rc == 1 and not out.exists() and "[checksum] data/repro/labels.csv" in log
 
 
+def test_redacted_batch_id_resums_checksummed_record(tmp_path):
+    data = '{"id": "msgbatch_01AbCdEfGhIjKlMn", "n": 2000}\n'
+    repo = make_repo(tmp_path, {
+        "data/repro/run/state.json": data,
+        "data/repro/SHA256SUMS": f"{hashlib.sha256(data.encode()).hexdigest()}  run/state.json\n"})
+    rc, out, log = run_export(repo, tmp_path)
+    assert rc == 0, log
+    files = zip_text(out)
+    new = files["code/data/repro/run/state.json"]
+    assert new == '{"id": "<redacted>", "n": 2000}\n'
+    assert files["code/data/repro/SHA256SUMS"] == f"{hashlib.sha256(new.encode()).hexdigest()}  run/state.json\n"
+
+
+def test_export_drops_copies_and_tex_comments(tmp_path):
+    repo = make_repo(tmp_path, {
+        "paper/sections/a.tex": "% DRAFT note\nText 50\\% of it. % trailing\n  % another\nMore.\n",
+        "paper/figures/f.png": "not really a png\n",
+        "docs/index.html": "<p>site</p>\n",
+        "docs/data/numbers.json": "{}",
+        "docs/archive/workflows/a.yml": "name: a\n",
+        "results/cases/rh/csv/steps_full-001.csv": "a\n",
+        "results/cases/euler/csv/steps_full-001.csv": "a\n",
+    })
+    rc, out, log = run_export(repo, tmp_path)
+    assert rc == 0, log
+    files = zip_text(out)
+    names = {n.split("/", 1)[1] for n in files}
+    assert files["code/paper/sections/a.tex"] == "Text 50\\% of it. % trailing\nMore.\n"
+    assert {"docs/data/numbers.json", "results/cases/euler/csv/steps_full-001.csv"} <= names
+    assert not names & {"paper/figures/f.png", "docs/index.html", "docs/archive/workflows/a.yml",
+                        "results/cases/rh/csv/steps_full-001.csv"}
+
+
 def test_leftover_needle_in_binary_refused(tmp_path):
     repo = make_repo(tmp_path, {"paper/figures/f.pdf": "%PDF-1.4\n\0\0 Author (" + FULL + ")\n"})
     rc, out, log = run_export(repo, tmp_path)

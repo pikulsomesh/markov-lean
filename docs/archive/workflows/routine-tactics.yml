@@ -1,0 +1,66 @@
+# Sensitivity of the headline within-proof matched ratio and the proof-level prevalence to routine tactics and to
+# the MSC areas 03, 06 and 68 (markov_lean.routine_tactics). Reads only saved labels (data/repro and the Step label
+# branches); no API call, no secret. Runs on GitHub-hosted runners only.
+name: Routine tactics sensitivity
+
+on:
+  push:
+    branches: ["claude/routine-tactics"]
+    paths:
+      - "src/markov_lean/routine_tactics.py"
+      - "docs/archive/workflows/routine-tactics.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: routine-tactics-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[figures]"
+      - name: Check the saved inputs
+        run: cd data/repro && sha256sum -c SHA256SUMS
+      - name: Run
+        run: |
+          # the StepFun one-goal label sets and their run samples are committed in data/repro/error_persistence
+          # (copied from one-goal-labels 165b6b5 and one-goal-bare-labels dd68b38; see data/repro/README.md)
+          E=data/repro/error_persistence
+          python -m markov_lean.routine_tactics \
+            --extra "Step batched, sample A=$E/step_one_goal_labels.parquet#batched@$E/step_one_goal_sample.json" \
+            --extra "Step one goal, sample A=$E/step_one_goal_labels.parquet#one_goal@$E/step_one_goal_sample.json" \
+            --extra "Step batched, sample B=$E/step_one_goal_bare_labels.parquet#batched@$E/step_one_goal_bare_sample.json" \
+            --extra "Step one goal names hidden, sample B=$E/step_one_goal_bare_labels.parquet#one_goal_bare@$E/step_one_goal_bare_sample.json" \
+            --note "Step label sets: data/repro/error_persistence (one-goal-labels 165b6b5, one-goal-bare-labels dd68b38)." \
+            2>&1 | tee routine_tactics.log
+          cp routine_tactics.log results/robustness/routine_tactics/run.log
+          cat results/robustness/routine_tactics/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the outputs to this branch
+        if: github.ref == 'refs/heads/claude/routine-tactics'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/robustness/routine_tactics paper/figures/fig_routine_tactics.pdf
+          git commit -m "routine_tactics: outputs of run ${GITHUB_RUN_ID}" || exit 0
+          git push origin HEAD:claude/routine-tactics
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: routine-tactics
+          path: |
+            results/robustness/routine_tactics/
+            paper/figures/fig_routine_tactics.pdf
+            routine_tactics.log
+          retention-days: 14

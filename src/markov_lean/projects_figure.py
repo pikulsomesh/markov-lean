@@ -142,6 +142,10 @@ def _nim(d: Path) -> dict | None:
     return {"projects": proj, "contrasts": contrasts, "file": ", ".join(files)}
 
 
+# copies of ai_vs_human_nim/<slug>/analysis*/ (comparison.csv, ai_cases.json) committed on main by ingest
+INGEST_ANALYSES = Path("ingest") / "ai-cases" / "analyses"
+
+
 def collect(results: str | Path, venue_config: str | Path | None = None) -> dict:
     """Everything the figure and the text need; judges that fail the judge check are left out."""
     results = Path(results)
@@ -149,6 +153,9 @@ def collect(results: str | Path, venue_config: str | Path | None = None) -> dict
 
     cfg = venue.load_config(venue_config)
     root = results / ((cfg.get("judges") or {}).get("nim_root") or "ai_vs_human_nim")
+    if not root.exists() and (results / INGEST_ANALYSES).exists():
+        # main keeps the judges' analysis folders (analysis/, analysis_mixed/) under results/ingest
+        root = results / INGEST_ANALYSES
     roster = venue.judge_roster(cfg, results / "three_judges" / "three_judges.json")
     nim = [j for j in roster if j["judge"] != venue.CLAUDE]
     if nim:

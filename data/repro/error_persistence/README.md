@@ -18,3 +18,9 @@ whole-proof request still being retried; `4eab663` (Dec 13, 18:47 UTC), 23,171 l
 
 The production labels of Haiku and Sonnet come from `../pilot_judge_labels.parquet` and the expert pairs from
 `results/calibration/expert/pairs.csv`.
+
+Each run's `sample.json` and `summary.json` (the proof sample and the final request status) sit beside its labels as
+`step_one_goal_sample.json` / `step_one_goal_summary.json` (branch `one-goal-labels` at `165b6b5`) and
+`step_one_goal_bare_sample.json` / `step_one_goal_bare_summary.json` (branch `one-goal-bare-labels` at `dd68b38`,
+same blobs at its tip). `one_goal.run_file` finds them for `names_hidden_compare`, `calibration one-goal`,
+`next_area_heldout` and `routine_tactics` (see `../README.md`, last section).

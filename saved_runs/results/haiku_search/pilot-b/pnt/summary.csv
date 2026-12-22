@@ -1,0 +1,85 @@
+proof_id,theorem,source,split,solved,stop_reason,n_tactics,expansions,nodes,elapsed,proof,arm,file_path,ref_length,api_calls,cache_hits,usd_total
+pnt:BrunTitchmarsh.siftedSum_le,BrunTitchmarsh.siftedSum_le,pnt,research,False,exhausted,0,63,63,208.739,,lm,PrimeNumberTheoremAnd/BrunTitchmarsh.lean,8,63,0,0.0217
+pnt:BrunTitchmarsh.siftedSum_le,BrunTitchmarsh.siftedSum_le,pnt,research,False,exhausted,0,63,63,24.961,,classifier_l0.3,PrimeNumberTheoremAnd/BrunTitchmarsh.lean,8,0,63,0.0217
+pnt:sum_eq_integral_add_integral_deriv,sum_eq_integral_add_integral_deriv,pnt,research,False,exhausted,0,1,1,12.464,,lm,PrimeNumberTheoremAnd/EulerMaclaurin.lean,5,1,0,0.022
+pnt:sum_eq_integral_add_integral_deriv,sum_eq_integral_add_integral_deriv,pnt,research,False,exhausted,0,1,1,3.442,,classifier_l0.3,PrimeNumberTheoremAnd/EulerMaclaurin.lean,5,0,1,0.022
+pnt:normalized_sinc_kernel_integral_comp_sub_left_sin_div,normalized_sinc_kernel_integral_comp_sub_left_sin_div,pnt,research,False,budget,0,64,144,232.576,,lm,PrimeNumberTheoremAnd/LaplaceInversion.lean,4,64,0,0.0478
+pnt:normalized_sinc_kernel_integral_comp_sub_left_sin_div,normalized_sinc_kernel_integral_comp_sub_left_sin_div,pnt,research,False,budget,0,64,138,79.499,,classifier_l0.3,PrimeNumberTheoremAnd/LaplaceInversion.lean,4,11,53,0.0524
+pnt:sin_div_kernel_sub_eq_sin_smul_quotient,sin_div_kernel_sub_eq_sin_smul_quotient,pnt,research,True,solved,1,1,2,7.695,"theorem sin_div_kernel_sub_eq_sin_smul_quotient
+    (f : ℝ → E) (x T u : ℝ) :
+    (if u = 0 then (0 : ℂ) else (Real.sin (T * u) / (π * u) : ℂ)) •
+        (f (x - u) - f x) =
+      (Real.sin (T * u) : ℂ) •
+        (if u = 0 then 0 else (1 / (π * u) : ℂ) • (f (x - u) - f x)) := by
+  by_cases hu : u = 0 <;> simp only [hu, if_true, if_false, zero_smul, smul_zero] <;> rw [smul_smul, div_eq_mul_one_div, mul_comm]
+",lm,PrimeNumberTheoremAnd/LaplaceInversion.lean,2,1,0,0.0528
+pnt:sin_div_kernel_sub_eq_sin_smul_quotient,sin_div_kernel_sub_eq_sin_smul_quotient,pnt,research,True,solved,1,1,2,1.313,"theorem sin_div_kernel_sub_eq_sin_smul_quotient
+    (f : ℝ → E) (x T u : ℝ) :
+    (if u = 0 then (0 : ℂ) else (Real.sin (T * u) / (π * u) : ℂ)) •
+        (f (x - u) - f x) =
+      (Real.sin (T * u) : ℂ) •
+        (if u = 0 then 0 else (1 / (π * u) : ℂ) • (f (x - u) - f x)) := by
+  by_cases hu : u = 0 <;> simp only [hu, if_true, if_false, zero_smul, smul_zero] <;> rw [smul_smul, div_eq_mul_one_div, mul_comm]
+",classifier_l0.3,PrimeNumberTheoremAnd/LaplaceInversion.lean,2,0,1,0.0528
+pnt:Complex.Hadamard.tsum_rpow_div_norm_divisorZeroIndex₀_eq,Complex.Hadamard.tsum_rpow_div_norm_divisorZeroIndex₀_eq,pnt,research,True,solved,1,1,2,6.428,"lemma tsum_rpow_div_norm_divisorZeroIndex₀_eq
+    {f : ℂ → ℂ} {r τ : ℝ} (hr : 0 ≤ r) :
+    (∑' p : divisorZeroIndex₀ f (Set.univ : Set ℂ),
+        (r / ‖divisorZeroIndex₀_val p‖) ^ τ)
+      = (r ^ τ) * ∑' p : divisorZeroIndex₀ f (Set.univ : Set ℂ),
+          ‖divisorZeroIndex₀_val p‖⁻¹ ^ τ := by
+  simp only [div_eq_mul_inv, Real.mul_rpow hr (inv_nonneg.mpr (norm_nonneg _)), ← tsum_mul_left]
+",lm,PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanMajorantBound.lean,3,1,0,0.0531
+pnt:Complex.Hadamard.tsum_rpow_div_norm_divisorZeroIndex₀_eq,Complex.Hadamard.tsum_rpow_div_norm_divisorZeroIndex₀_eq,pnt,research,True,solved,1,1,2,0.051000000000000004,"lemma tsum_rpow_div_norm_divisorZeroIndex₀_eq
+    {f : ℂ → ℂ} {r τ : ℝ} (hr : 0 ≤ r) :
+    (∑' p : divisorZeroIndex₀ f (Set.univ : Set ℂ),
+        (r / ‖divisorZeroIndex₀_val p‖) ^ τ)
+      = (r ^ τ) * ∑' p : divisorZeroIndex₀ f (Set.univ : Set ℂ),
+          ‖divisorZeroIndex₀_val p‖⁻¹ ^ τ := by
+  simp only [div_eq_mul_inv, Real.mul_rpow hr (inv_nonneg.mpr (norm_nonneg _)), ← tsum_mul_left]
+",classifier_l0.3,PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanMajorantBound.lean,3,0,1,0.0531
+pnt:Complex.Hadamard.differentiable_divisorCanonicalProduct_univ,Complex.Hadamard.differentiable_divisorCanonicalProduct_univ,pnt,research,False,exhausted,0,2,2,7.287,,lm,PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization.lean,5,2,0,0.0536
+pnt:Complex.Hadamard.differentiable_divisorCanonicalProduct_univ,Complex.Hadamard.differentiable_divisorCanonicalProduct_univ,pnt,research,False,exhausted,0,2,2,0.227,,classifier_l0.3,PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization.lean,5,0,2,0.0536
+pnt:Complex.Gamma.norm_le_one,Complex.Gamma.norm_le_one,pnt,research,False,exhausted,0,1,1,6.003,,lm,PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Gamma/IntegralBounds.lean,3,1,0,0.0539
+pnt:Complex.Gamma.norm_le_one,Complex.Gamma.norm_le_one,pnt,research,False,exhausted,0,1,1,0.049,,classifier_l0.3,PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Gamma/IntegralBounds.lean,3,0,1,0.0539
+pnt:Nat.Primes.norm_cpow_neg_eq_rpow_neg_re,Nat.Primes.norm_cpow_neg_eq_rpow_neg_re,pnt,research,True,solved,1,1,2,4.932,"lemma norm_cpow_neg_eq_rpow_neg_re (p : Nat.Primes) (s : ℂ) :
+    ‖((p : ℕ) : ℂ) ^ (-s)‖ = ((p : ℕ) : ℝ) ^ (-s.re) := by
+  (
+    rw [Complex.norm_natCast_cpow_of_pos p.prop.pos]; simp)
+",lm,PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZeta.lean,2,1,0,0.054200000000000005
+pnt:Nat.Primes.norm_cpow_neg_eq_rpow_neg_re,Nat.Primes.norm_cpow_neg_eq_rpow_neg_re,pnt,research,True,solved,1,1,2,0.035,"lemma norm_cpow_neg_eq_rpow_neg_re (p : Nat.Primes) (s : ℂ) :
+    ‖((p : ℕ) : ℂ) ^ (-s)‖ = ((p : ℕ) : ℝ) ^ (-s.re) := by
+  (
+    rw [Complex.norm_natCast_cpow_of_pos p.prop.pos]; simp)
+",classifier_l0.3,PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZeta.lean,2,0,1,0.054200000000000005
+pnt:riemannXi_hadamard_factorization_reindex,riemannXi_hadamard_factorization_reindex,pnt,research,False,exhausted,0,8,8,24.811,,lm,PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaHadamard.lean,2,8,0,0.055900000000000005
+pnt:riemannXi_hadamard_factorization_reindex,riemannXi_hadamard_factorization_reindex,pnt,research,False,exhausted,0,8,8,1.5270000000000001,,classifier_l0.3,PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaHadamard.lean,2,0,8,0.055900000000000005
+pnt:ZetaPartialSum.tendsto_natCast_cpow_zero_of_neg_re,ZetaPartialSum.tendsto_natCast_cpow_zero_of_neg_re,pnt,research,True,solved,1,1,2,7.881,"lemma tendsto_natCast_cpow_zero_of_neg_re (w : ℂ) (hw : w.re < 0) :
+    Tendsto (fun N : ℕ => (N : ℂ) ^ w) atTop (𝓝 0) := by
+  (
+    refine tendsto_zero_iff_norm_tendsto_zero.mpr ?_; exact (tendsto_rpow_neg_atTop (by linarith : 0 < -w.re)).comp tendsto_natCast_atTop_atTop |>.congr' (by filter_upwards [eventually_gt_atTop 0] with N hN; simp [Complex.norm_natCast_cpow_of_pos hN]))
+",lm,PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaPartialSum.lean,6,1,0,0.0563
+pnt:ZetaPartialSum.tendsto_natCast_cpow_zero_of_neg_re,ZetaPartialSum.tendsto_natCast_cpow_zero_of_neg_re,pnt,research,True,solved,1,1,2,0.076,"lemma tendsto_natCast_cpow_zero_of_neg_re (w : ℂ) (hw : w.re < 0) :
+    Tendsto (fun N : ℕ => (N : ℂ) ^ w) atTop (𝓝 0) := by
+  (
+    refine tendsto_zero_iff_norm_tendsto_zero.mpr ?_; exact (tendsto_rpow_neg_atTop (by linarith : 0 < -w.re)).comp tendsto_natCast_atTop_atTop |>.congr' (by filter_upwards [eventually_gt_atTop 0] with N hN; simp [Complex.norm_natCast_cpow_of_pos hN]))
+",classifier_l0.3,PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaPartialSum.lean,6,0,1,0.0563
+pnt:I9Bound,I9Bound,pnt,research,False,budget,0,64,228,187.569,,lm,PrimeNumberTheoremAnd/MediumPNT.lean,6,64,0,0.0718
+pnt:I9Bound,I9Bound,pnt,research,False,budget,0,64,232,53.375,,classifier_l0.3,PrimeNumberTheoremAnd/MediumPNT.lean,6,7,57,0.0734
+pnt:I7GenBound,I7GenBound,pnt,research,False,budget,0,64,158,205.148,,lm,PrimeNumberTheoremAnd/MediumPNT.lean,6,64,0,0.0906
+pnt:I7GenBound,I7GenBound,pnt,research,False,budget,0,64,170,76.306,,classifier_l0.3,PrimeNumberTheoremAnd/MediumPNT.lean,6,12,52,0.0936
+pnt:MellinOf1,MellinOf1,pnt,research,False,statement error: file above the lemma does not elaborate: unexpected end of input; expected '/--',0,0,0,7.721,,lm,PrimeNumberTheoremAnd/MellinCalculus.lean,2,0,0,0.0936
+pnt:MellinOf1,MellinOf1,pnt,research,False,statement error: file above the lemma does not elaborate: unexpected end of input; expected '/--',0,0,0,5.378,,classifier_l0.3,PrimeNumberTheoremAnd/MellinCalculus.lean,2,0,0,0.0936
+pnt:decay_bounds_W21,decay_bounds_W21,pnt,research,False,exhausted,0,1,1,17.284,,lm,PrimeNumberTheoremAnd/Wiener.lean,5,1,0,0.09390000000000001
+pnt:decay_bounds_W21,decay_bounds_W21,pnt,research,False,exhausted,0,1,1,3.465,,classifier_l0.3,PrimeNumberTheoremAnd/Wiener.lean,5,0,1,0.09390000000000001
+pnt:decay_bounds_cor_aux,decay_bounds_cor_aux,pnt,research,False,exhausted,0,2,2,10.693,,lm,PrimeNumberTheoremAnd/Wiener.lean,8,2,0,0.09480000000000001
+pnt:decay_bounds_cor_aux,decay_bounds_cor_aux,pnt,research,False,exhausted,0,2,2,0.28500000000000003,,classifier_l0.3,PrimeNumberTheoremAnd/Wiener.lean,8,0,2,0.09480000000000001
+pnt:limiting_fourier_lim1,limiting_fourier_lim1,pnt,research,False,exhausted,0,11,11,86.34,,lm,PrimeNumberTheoremAnd/Wiener.lean,8,11,0,0.0988
+pnt:limiting_fourier_lim1,limiting_fourier_lim1,pnt,research,False,exhausted,0,11,11,45.205,,classifier_l0.3,PrimeNumberTheoremAnd/Wiener.lean,8,0,11,0.0988
+pnt:limiting_fourier_lim2_aux,limiting_fourier_lim2_aux,pnt,research,False,exhausted,0,1,1,14.784,,lm,PrimeNumberTheoremAnd/Wiener.lean,2,1,0,0.09920000000000001
+pnt:limiting_fourier_lim2_aux,limiting_fourier_lim2_aux,pnt,research,False,exhausted,0,1,1,1.832,,classifier_l0.3,PrimeNumberTheoremAnd/Wiener.lean,2,0,1,0.09920000000000001
+pnt:bound_main,bound_main,pnt,research,False,budget,0,64,140,185.48,,lm,PrimeNumberTheoremAnd/Wiener.lean,3,64,0,0.1198
+pnt:bound_main,bound_main,pnt,research,False,budget,0,64,131,35.381,,classifier_l0.3,PrimeNumberTheoremAnd/Wiener.lean,3,8,56,0.12240000000000001
+pnt:auto_cheby,auto_cheby,pnt,research,False,budget,0,64,102,260.312,,lm,PrimeNumberTheoremAnd/Wiener.lean,3,64,0,0.14020000000000002
+pnt:auto_cheby,auto_cheby,pnt,research,False,budget,0,64,115,97.784,,classifier_l0.3,PrimeNumberTheoremAnd/Wiener.lean,3,12,52,0.1441
+pnt:DerivUpperBnd_aux7_5,DerivUpperBnd_aux7_5,pnt,research,False,exhausted,0,4,4,34.563,,lm,PrimeNumberTheoremAnd/ZetaBounds.lean,5,4,0,0.1457
+pnt:DerivUpperBnd_aux7_5,DerivUpperBnd_aux7_5,pnt,research,False,exhausted,0,4,4,0.47300000000000003,,classifier_l0.3,PrimeNumberTheoremAnd/ZetaBounds.lean,5,0,4,0.1457

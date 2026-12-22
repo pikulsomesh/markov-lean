@@ -280,8 +280,10 @@ def load_mathlib(steps_path: str, labels_path: str, log=print) -> tuple[pd.DataF
 
 
 def load_repos(cases_root: Path | None, log=print) -> tuple[dict, str, Path | None]:
-    from .annotation_matrix import extract_cases
+    from .annotation_matrix import default_cases_root, extract_cases
 
+    if cases_root is None and default_cases_root():
+        cases_root = Path(default_cases_root())
     note = f"repository tables read from {cases_root}"
     tmp = None
     if cases_root is None:
@@ -449,7 +451,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--steps", default=DEFAULT_STEPS)
     ap.add_argument("--labels", default=DEFAULT_LABELS)
     ap.add_argument("--cases-root", default=None,
-                    help="folder holding cases/<project> and pfr/ (default: read origin/mac-results with git show)")
+                    help="folder holding cases/<project> and pfr/ (default: data/repro/case_labels/results, else "
+                         "read origin/mac-results with git show)")
     ap.add_argument("--out", default=DEFAULT_OUT)
     ap.add_argument("--n-boot", type=int, default=N_BOOT)
     ap.add_argument("--seed", type=int, default=SEED)

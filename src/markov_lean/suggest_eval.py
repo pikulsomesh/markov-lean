@@ -946,8 +946,8 @@ def main(argv: list[str] | None = None) -> int:
     import sys
 
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--labels", default="data/pilot3/judge_labels.parquet")
-    ap.add_argument("--steps", default="data/pilot3/sample_steps.parquet")
+    ap.add_argument("--labels", default="data/repro/pilot_judge_labels.parquet")
+    ap.add_argument("--steps", default="data/repro/pilot_steps.parquet")
     ap.add_argument("--rc-cache", help="retrieval_check cache folder (lemma task)")
     ap.add_argument("--cases", help="folder holding results/cases/<case>/api/labels.parquet (project transfer)")
     ap.add_argument("--traces", help="folder searched for miniF2F search trace.parquet files (stall task)")

@@ -57,8 +57,8 @@ from .confound import Pairs, build_matrices, qbin
 from .significance import holm
 
 KEY = ["proof_id", "step"]
-DEFAULT_LABELS = "data/pilot3/judge_labels.parquet"
-DEFAULT_STEPS = "data/pilot3/sample_steps.parquet"
+DEFAULT_LABELS = "data/repro/pilot_judge_labels.parquet"
+DEFAULT_STEPS = "data/repro/pilot_steps.parquet"
 DEFAULT_OUT = "results/headline_checks"
 HEADLINE = {"label": "consensus", "granularity": "msc2", "cells": "all3", "far_min": 3, "max_lag": 10,
             "filter": "none"}

@@ -80,9 +80,9 @@ from .msc import CODES, MSC2020_TOP
 from .premise_areas import STRICT_TIERS, AreaMap, Resolver, build_index
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_PREMISE = "results/premise-switches/all_proofs/labels.parquet"
-DEFAULT_LABELS = "data/pilot3/judge_labels.parquet"
-DEFAULT_STEPS = "data/pilot3/sample_steps.parquet"
+DEFAULT_PREMISE = "data/repro/premise_labels.parquet"
+DEFAULT_LABELS = "data/repro/pilot_judge_labels.parquet"
+DEFAULT_STEPS = "data/repro/pilot_steps.parquet"
 DEFAULT_OUT = "results/review2/bridge_lemmas"
 DEFAULT_FIGURES = ROOT / "paper" / "figures"
 KEY = ["proof_id", "step"]

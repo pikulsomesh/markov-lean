@@ -74,7 +74,7 @@ def load(labels_path: str | Path, steps_path: str | None = None, claude_labels: 
     from . import one_goal as G
 
     labels_path = Path(labels_path)
-    sample = json.loads((labels_path.parent / G.SAMPLE).read_text())
+    sample = json.loads(G.run_file(labels_path, G.SAMPLE).read_text())
     s_path, l_path = G.data_paths("results/pilot3", steps_path, claude_labels)
     lab = pd.read_parquet(labels_path)
     lab = lab[lab["step"] >= 0].assign(proof_id=lambda d: d["proof_id"].astype(str),
@@ -88,7 +88,7 @@ def load(labels_path: str | Path, steps_path: str | None = None, claude_labels: 
         st = st.merge(m, on=KEY, how="left")
     raw_counts = {c: int(lab["judge"].astype(str).str.endswith("#" + c).sum()) for c in CONDS}
     return {"steps": st, "sample": sample, "labels": str(labels_path), "label_rows": raw_counts,
-            "run_summary": _read_json(labels_path.parent / "summary.json")}
+            "run_summary": _read_json(G.run_file(labels_path, "summary.json"))}
 
 
 def _read_json(p: Path) -> dict:
