@@ -30,7 +30,7 @@ What differs, on purpose:
 Only a small surface of ``llama_cpp.Llama`` is used (``tokenize``, ``detokenize``,
 ``eval``, ``n_tokens``, ``input_ids`` and the C call ``llama_get_logits_ith``), wrapped
 in :class:`LlamaCppModel`, so tests swap in a fake model and CI needs no model or
-``llama_cpp``. Install with ``pip install llama-cpp-python`` (see MAC_SMOKE.md).
+``llama_cpp``. Install with ``pip install llama-cpp-python`` (see docs/mac/MAC_SMOKE.md).
 """
 from __future__ import annotations
 
@@ -94,11 +94,11 @@ class LlamaCppModel:
         except ImportError as e:  # pragma: no cover - depends on the machine
             raise ImportError(
                 "the llama_cpp backend needs llama-cpp-python: pip install llama-cpp-python "
-                "(see MAC_SMOKE.md)"
+                "(see docs/mac/MAC_SMOKE.md)"
             ) from e
         path = os.path.expanduser(model_path)
         if not os.path.exists(path):
-            raise FileNotFoundError(f"model file {path} not found (see MAC_SMOKE.md for the download)")
+            raise FileNotFoundError(f"model file {path} not found (see docs/mac/MAC_SMOKE.md for the download)")
         self._lib = llama_cpp
         self._llm = llama_cpp.Llama(
             model_path=path,

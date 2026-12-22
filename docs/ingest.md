@@ -49,7 +49,7 @@ Settings: `PY` (Python, default `.venv/bin/python`), `BOOT` (bootstrap draws), `
 When neither `data/pilot3` nor `results/pilot3/judge` is present, the pilot steps and Claude labels are read
 from the `mac-results` branch (never committed).
 
-The workflow `.github/workflows/ingest.yml` runs the same command on GitHub when the Mac pushes
+The workflow `docs/archive/workflows/ingest.yml` runs the same command on GitHub when the Mac pushes
 `one-goal-labels` or `expert-labels-goal` (only once this file is on main, since those branches start from
 main), and by hand (`result`: one-goal, goal-pass, ai-cases or all). It pushes branch `ingest/<result>` and opens
 a pull request with the diff report in the run summary. Math Inc results are committed by another workflow's

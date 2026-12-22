@@ -1,6 +1,6 @@
 # Case extraction smoke test on GitHub-hosted runners
 
-`.github/workflows/case-extract-smoke.yml` checks, before the Mac spends days on them, that the
+`docs/archive/workflows/case-extract-smoke.yml` checks, before the Mac spends days on them, that the
 exact step extraction works for the three case studies it processes next:
 
 | case | config | Lean | project build |

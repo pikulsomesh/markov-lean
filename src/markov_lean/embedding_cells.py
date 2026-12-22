@@ -3,7 +3,7 @@
     PYTHONPATH=src python -m markov_lean.embedding_cells --out results/rebuild/embedding_cells
 
 Free: no API call. Needs ``sentence-transformers`` and network access to download the encoder once (run on a GitHub
-runner by ``.github/workflows/embedding-cells.yml``). The matched ratio puts each pair of steps in a cell set by the
+runner by ``docs/archive/workflows/embedding-cells.yml``). The matched ratio puts each pair of steps in a cell set by the
 Jaccard similarity of the two targets and by the cosine distances of term frequency-inverse document frequency
 (TF-IDF) vectors of the full goals and of the targets (``confound.build_matrices``). Here the two TF-IDF matrices are
 replaced by unit-normalised sentence embeddings (``--model``, default all-MiniLM-L6-v2) of the same texts, so the

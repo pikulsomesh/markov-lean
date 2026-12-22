@@ -1,4 +1,4 @@
-"""Helpers for .github/workflows/case-extract-smoke.yml (GitHub-hosted runners only).
+"""Helpers for docs/archive/workflows/case-extract-smoke.yml (GitHub-hosted runners only).
 
 The workflow runs the same stage commands as scripts/case_extract.sh, on a few files per case,
 without the Mac's memory guard. This script does the bookkeeping around them:

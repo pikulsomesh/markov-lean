@@ -13,8 +13,11 @@ Steps:
    temporary ``code/`` folder. With ``--results-ref``, ``git archive`` of that ref's ``results/`` is
    laid over it (files the main ref already has win). Nothing is checked out and no branch changes.
 2. Drop what should not travel: the built ``paper/main.pdf``, ``MAC_*.md`` machine notes, patches,
-   this tooling itself (it lists the identity strings), and writing-process material (``skills/``,
-   ``docs/draft_mismatches.md``). Then give internal review-round names neutral ones (``RENAMES``:
+   this tooling itself (it lists the identity strings), writing-process material (``skills/``,
+   ``docs/archive/``, internal notes), and, to keep the upload small, copies nothing in the rebuild
+   reads: PNG copies of the paper figures, the built website (``docs/*.html``, ``docs/assets/``,
+   ``docs/cases/``) and the goal-state dumps of the RH case study. Full-line comments in the paper's
+   ``.tex`` files (drafting notes) are removed. Then give internal review-round names neutral ones (``RENAMES``:
    ``results/review2`` -> ``results/checks2``, ``reviewer_checks.py`` -> ``robustness_extra.py``, ...).
 3. Scrub every text file (and the text inside ``.gz``): the author's names and accounts, repo URLs,
    the named author block of the paper, home folders (``/Users/<u>/...`` and ``/home/<u>/...``
@@ -79,8 +82,18 @@ REDACTED = "<redacted>"
 FAKE_USERS = ("someone", "s", "x", "alex", "ada", "ubuntu")
 ANY_PLACE_USERS = ("ubuntu",)
 
-DROP_EXACT = {"paper/main.pdf": "built paper", "docs/draft_mismatches.md": "writing-process notes"}
-DROP_PREFIX = {"skills/": "writing-process skill"}
+DROP_EXACT = {"paper/main.pdf": "built paper"}
+DROP_EXACT.update({f"docs/{n}": "internal notes" for n in
+                   ("draft_mismatches.md", "submission.md", "cloud_extract.md", "ci_extract.md")})
+DROP_PREFIX = {"skills/": "writing-process skill", "docs/archive/": "internal notes", "docs/mac/": "machine notes",
+               "docs/assets/": "website", "docs/cases/": "website"}
+# size only: copies and dumps that no rebuild stage reads
+DROP_PATTERN = [
+    (re.compile(r"paper/figures/.*\.png"), "PNG copy of a PDF figure"),
+    (re.compile(r"docs/[^/]+\.html|docs/\.nojekyll"), "website"),
+    (re.compile(r"results/cases/rh/csv/steps_full-\d+\.csv"), "RH goal-state dump, not read by the rebuild"),
+]
+TEX_COMMENT_LINE = re.compile(r"(?m)^[ \t]*%[^\n]*(?:\n|$)")
 TOOLING = {"scripts/anon_export.py", "scripts/anon_export.sh", "tests/test_anon_export.py"}
 
 # Neutral names: nothing in the export should read as internal mock-review or rebuttal material.
@@ -198,6 +211,7 @@ NEUTRAL_TEXT = [(re.compile(p), r) for p, r in [
     (r"\brobustness/reviewer\b", "robustness/extra"),
     (r"(robustness/\{[^}\n]*?)\breviewer\b", r"\1extra"),             # results/robustness/{judge,reviewer}/
     (r"\breview_checks\b", "coherence_appendix"),
+    (r"\breview-checks\b", "coherence-checks"),
     (r"\bapp:review-checks\b", "app:coherence-checks"),
 ]]
 QUESTION_IDS = re.compile(r" ?\((?:(?:[A-D]\d+(?:-[A-D]?\d+)?|[A-D]?\d+ of the twelve|twelve-question #\d+)"
@@ -631,6 +645,8 @@ def drop_files(tree: Path) -> list[str]:
                 why = "export tooling"
             elif "/" not in rel and re.match(r"MAC_.*\.md$", name):
                 why = "machine notes"
+            elif not why and (hit := next((w for rx, w in DROP_PATTERN if rx.fullmatch(rel)), None)):
+                why = hit
             elif name.endswith((".patch", ".diff")) or "/patches/" in "/" + rel:
                 why = "patch"
             if why:
@@ -654,6 +670,41 @@ def rename_paths(tree: Path) -> list[str]:
         os.rename(src, dst)
         moved.append(f"{old} -> {new}")
     return moved
+
+
+def strip_tex_comments(tree: Path) -> int:
+    """Remove full-line comments from the paper's ``.tex`` files (LaTeX ignores them, so the build is
+    unchanged). Returns the number of lines removed."""
+    n = 0
+    for p in sorted(tree.glob("paper/**/*.tex")):
+        if p.is_symlink():
+            continue
+        text = p.read_text(encoding="utf-8")
+        new, k = TEX_COMMENT_LINE.subn("", text)
+        if k:
+            p.write_text(new, encoding="utf-8")
+            n += k
+    return n
+
+
+def resum_redacted_ids(tree: Path, before: dict[str, bytes]) -> list[str]:
+    """API batch ids are redacted in a few saved run records under ``data/repro``. Where that is the
+    only change to a file, its line in ``SHA256SUMS`` is rewritten to match; any other change to a
+    checksummed file still fails the check."""
+    swap = {}
+    for rel, old in before.items():
+        new = (tree / rel).read_bytes()
+        if new != old and new == BATCH.sub(REDACTED, old.decode("utf-8")).encode("utf-8"):
+            swap[hashlib.sha256(old).hexdigest()] = (hashlib.sha256(new).hexdigest(), rel)
+    done = []
+    for sums in sorted(tree.glob("data/repro/**/SHA256SUMS")):
+        text = sums.read_text()
+        for old, (new, rel) in swap.items():
+            if old in text:
+                text = text.replace(old, new)
+                done.append(rel)
+        sums.write_text(text)
+    return sorted(set(done))
 
 
 def scrub_tree(tree: Path, scrubber: Scrubber) -> dict[str, Counter]:
@@ -720,7 +771,11 @@ def export(ref: str, out: Path | None, tree: Path, needles: list[str], results_r
         log(f"results from {results_ref}: added {added} file(s), kept {kept} from {ref} where both have one")
     dropped = drop_files(tree)
     moved = rename_paths(tree)
+    n_comments = strip_tex_comments(tree)
+    saved = {p.relative_to(tree).as_posix(): p.read_bytes() for p in tree.glob("data/repro/**/*.json*")
+             if p.is_file() and not p.is_symlink()}
     changed = scrub_tree(tree, Scrubber(needles))
+    resummed = resum_redacted_ids(tree, saved)
     findings = check_tree(tree, needles)
     fails = [f for f in findings if f.level == "FAIL"]
     warns = [f for f in findings if f.level == "WARN"]
@@ -731,6 +786,9 @@ def export(ref: str, out: Path | None, tree: Path, needles: list[str], results_r
     log(f"renamed {len(moved)} path(s):")
     for m in moved:
         log("  " + m)
+    log(f"removed {n_comments} comment line(s) from paper/*.tex")
+    if resummed:
+        log("updated SHA256SUMS for redacted batch ids: " + ", ".join(resummed))
     total = Counter()
     for c in changed.values():
         total.update(c)

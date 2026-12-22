@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Whole-project step extraction on a Linux cloud machine (4 vCPU, ~15 GB RAM, ~30 GB free disk),
 # for the case studies (configs/cases/<name>.yaml): the same stage commands as
-# scripts/case_extract.sh and .github/workflows/case-extract-smoke.yml, without the Mac's memory
+# scripts/case_extract.sh and docs/archive/workflows/case-extract-smoke.yml, without the Mac's memory
 # guard (Mac machinery) and without GitHub runners. Resumable: rerun the same command after a stop.
 # Spends nothing; no API key is read.
 #

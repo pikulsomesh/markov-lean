@@ -324,7 +324,7 @@ def test_mac_config_matches_the_ec2_conditions():
 
 
 def test_mac_smoke_doc_uses_real_flags():
-    text = (ROOT / "MAC_SMOKE.md").read_text()
+    text = (ROOT / "docs/mac/MAC_SMOKE.md").read_text()
     known = {a for act in se.build_parser()._actions for a in act.option_strings}
     for line in text.splitlines():
         if "search-eval" in line and line.lstrip().startswith(("markov-lean", ".venv", "$E", "E=")):

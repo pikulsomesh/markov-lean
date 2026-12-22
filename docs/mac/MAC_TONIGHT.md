@@ -36,7 +36,7 @@ The times are estimates, except the model's size.
 
 | stage | what | time |
 |---|---|---|
-| 1 | Lean and Mathlib: reuses the tag already in `lean/`, or picks it as `MAC_SMOKE.md` does. Saves it to `results/mac/mathlib_tag.txt` | a few minutes if the earlier setup finished, 10 to 20 if not |
+| 1 | Lean and Mathlib: reuses the tag already in `lean/`, or picks it as `docs/mac/MAC_SMOKE.md` does. Saves it to `results/mac/mathlib_tag.txt` | a few minutes if the earlier setup finished, 10 to 20 if not |
 | 2 | Lean REPL in `~/repl` at the matching version, then a `2 + 2 = 4` check | 2 to 5 min |
 | 3 | prover model, 4.22 GB, to `~/models` (resumes a partial download), then miniF2F | 5 to 15 min, depending on your connection |
 | 4 | `search --check`, then the 10-problem smoke search and its report in `results/mac_smoke` | up to about 35 min |
