@@ -161,15 +161,16 @@ Read by: `claude_context_control compare --out <dir>` with `claude_labels.parque
 |---|---|---|
 | `context_control/claude_sample.json` | `mac-results:results/context_control/claude/sample.json` | `fe74651dcb28` |
 
-### `data/repro/pilot_msm/micro_T.npy` (1 files, 0.32 MB), from mac-results (0e7660f)
+### `data/repro/pilot_msm/micro_T.npy`, `centers.npy` (2 files, 0.42 MB), from mac-results (0e7660f)
 
-the pilot state model's microstate transition matrix (`results/pilot3/msm/micro_T.npy`).
+the pilot state model's microstate transition matrix and microstate centres (`results/pilot3/msm/micro_T.npy`, `centers.npy`).
 
-Read by: `python -m markov_lean.significance --run <dir>` with `<dir>/msm` = `data/repro/pilot_msm`.
+Read by: `markov-lean significance --run <dir>` with `<dir>/msm` = `data/repro/pilot_msm` and `<dir>/judge/{labels,sample_steps}.parquet` = the pilot tables (the tree `scripts/paper_snapshot.sh` assembles).
 
 | file | source path on the branch | blob sha |
 |---|---|---|
 | `pilot_msm/micro_T.npy` | `mac-results:results/pilot3/msm/micro_T.npy` | `5130afcae164` |
+| `pilot_msm/centers.npy` | `mac-results:results/pilot3/msm/centers.npy` | `7cefc3b469b6` |
 
 ### `data/repro/projects_fig/` (22 files, 2.94 MB), from mac-results (0e7660f)
 
@@ -215,4 +216,4 @@ Read by: `markov-lean paper --search results/mac_overnight_b64` (the `\resSearch
 | `results/mac_overnight_b64/minif2f/classifier_l0.3/seed0/summary.jsonl` | `mac-results:results/mac_overnight_b64/minif2f/classifier_l0.3/seed0/summary.jsonl` | `b93609c2c530` |
 | `results/mac_overnight_b64/minif2f/random_l0.3/seed0/summary.jsonl` | `mac-results:results/mac_overnight_b64/minif2f/random_l0.3/seed0/summary.jsonl` | `9b0263a5872b` |
 
-In all 83 files, 39.0 MB.
+In all 84 files, 39.1 MB.
