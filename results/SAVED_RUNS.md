@@ -1,7 +1,8 @@
 # Saved runs
 
 Model answers and search records that the analyses were run on, kept at the paths the code writes them to.
-None of this is needed to rebuild the figures from `data/repro/`; it is here so the raw records are not only on a side branch.
+The rebuild from `data/repro/` does not need these. The search appendix does (`search_paths`, which also needs LeanDojo, and the Haiku search reports); the rest are raw records kept so that they are not only on a side branch.
+The Haiku reports rebuild with `python -m markov_lean.search.haiku_search report results/haiku_search/full/<case>`, then `pool` over the six case folders.
 Checksums: `sha256sum -c results/SAVED_RUNS.sha256` from the repository root.
 
 | folder | files | MB | copied from branch (commit) |
