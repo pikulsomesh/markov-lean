@@ -24,16 +24,16 @@
 #     results/real-labelfree/full (full_report.json)
 #   - PREMISE_RUN: the premise-label switch run on proofs of 8+ tactics, default
 #     results/premise-switches/proofs_8plus/switches/train (switches.json)
-# FROM_BRANCH=1 uses results/ of branch mac-results instead (MAC_RESULTS_REF, default
-# origin/mac-results; fetched if missing). Without FULL_RUN or PREMISE_RUN the macros that need them
+# FROM_BRANCH=1 uses results/ of the archived mac-results branch instead (MAC_RESULTS_REF, default
+# tag archive/mac-results; fetched if missing). Without FULL_RUN or PREMISE_RUN the macros that need them
 # print red dashes; the script says which and refuses to write unless ALLOW_MISSING=1.
 #
-# Makes no API calls and downloads nothing (with FROM_BRANCH=1, only the mac-results branch). Standard
+# Makes no API calls and downloads nothing (with FROM_BRANCH=1, only the archive/mac-results tag). Standard
 # tools plus the markov-lean package (pip install -e ".[figures]").
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-REF="${MAC_RESULTS_REF:-origin/mac-results}"
+REF="${MAC_RESULTS_REF:-archive/mac-results}"
 OUT="$ROOT/paper/snapshot"
 CHECK=0
 [ "${1:-}" = "--check" ] && CHECK=1
@@ -45,7 +45,7 @@ TMP="$(mktemp -d)"
 [ "${KEEP_TMP:-0}" = 1 ] || trap 'rm -rf "$TMP"' EXIT
 if [ "${FROM_BRANCH:-0}" = 1 ]; then
   if ! git rev-parse --verify -q "$REF" >/dev/null; then
-    git fetch -q origin mac-results:refs/remotes/origin/mac-results
+    git fetch -q origin refs/tags/archive/mac-results:refs/tags/archive/mac-results
   fi
   SHA="$(git rev-parse --short=12 "$REF")"
   SRC="mac-results commit: $SHA"

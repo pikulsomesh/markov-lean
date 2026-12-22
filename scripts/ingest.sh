@@ -18,6 +18,7 @@
 #   scripts/ingest.sh all              # every result whose branch exists, then results/ingest/SUMMARY.md
 #   scripts/ingest.sh test             # the whole chain on simulated inputs in a scratch copy; paper untouched
 #
+# A result branch that is gone is read from its tag archive/<branch, slashes as dashes> (scripts/archived_ref.sh).
 # Settings: PY (.venv/bin/python, else python3), BOOT (bootstrap draws, analysis default), NO_TEX=1 (report only,
 # paper/numbers untouched), PAPER (paper), KEEP_TMP=1.
 # The pilot steps and Claude labels come from data/pilot3 (cloud) or results/pilot3/judge (Mac); when neither is
@@ -33,18 +34,8 @@ boot=(); [ -n "${BOOT:-}" ] && boot=(--boot "$BOOT")
 notex=(); [ "${NO_TEX:-0}" = 1 ] && notex=(--no-tex)
 say() { printf '\n== %s\n' "$*"; }
 
-has_ref() { git ls-remote --exit-code --heads origin "$1" >/dev/null 2>&1; }
-
-# fetch <ref> <dest> <regex>: the files of <ref> whose path matches <regex>, extracted under <dest>; prints the sha
-fetch() {
-  local ref="$1" dest="$2" re="$3" files
-  git fetch --quiet --depth 1 origin "$ref" || { echo "cannot fetch $ref" >&2; return 1; }
-  mapfile -t files < <(git ls-tree -r --name-only FETCH_HEAD | grep -E "$re" || true)
-  [ ${#files[@]} -gt 0 ] || { echo "$ref has no files matching $re" >&2; return 1; }
-  mkdir -p "$dest"
-  git archive FETCH_HEAD -- "${files[@]}" | tar -x -C "$dest"
-  git rev-parse FETCH_HEAD
-}
+. scripts/archived_ref.sh   # remote_ref, fetch
+has_ref() { remote_ref "$1" >/dev/null; }
 
 need_pilot() {
   [ -f data/pilot3/sample_steps.parquet ] && return 0
@@ -55,7 +46,7 @@ need_pilot() {
 
 source_note() { mkdir -p "results/ingest/$1"; printf '%s\n' "${@:2}" > "results/ingest/$1/SOURCE.txt"; }
 
-numbers() { "$PY" -m markov_lean.ingest numbers "$1" --paper "$PAPER" "${notex[@]}" "${@:2}"; }
+numbers() { "$PY" -m markov_lean.ingest numbers "$1" --paper "$PAPER" ${notex[@]+"${notex[@]}"} "${@:2}"; }
 
 do_expert() { say "expert (first pass)"; numbers expert; }
 
@@ -70,29 +61,32 @@ do_one_goal() {
   need_pilot
   local slug; slug="$(basename "$src")"
   say "one-goal: calibration one-goal on $src"
-  "$PY" -m markov_lean.calibration one-goal --labels "$src/labels.parquet" --out "results/calibration/one_goal/$slug" "${boot[@]}" >/dev/null
+  "$PY" -m markov_lean.calibration one-goal --labels "$src/labels.parquet" --out "results/calibration/one_goal/$slug" ${boot[@]+"${boot[@]}"} >/dev/null
   say "expert rescored with the one-goal judge as a labeller"
   "$PY" -m markov_lean.calibration expert --labels results/calibration/expert/labels.csv --one-goal "$src/labels.parquet" \
-    --out results/calibration/expert "${boot[@]}" >/dev/null
+    --out results/calibration/expert ${boot[@]+"${boot[@]}"} >/dev/null
   [ -f "$src/SIMULATED" ] && { cp "$src/SIMULATED" "results/calibration/one_goal/$slug/"; cp "$src/SIMULATED" results/calibration/expert/; }
   source_note one-goal "branch one-goal-labels $sha" "labels $src/labels.parquet"
   numbers one-goal --src "results/calibration/one_goal/$slug"
   numbers expert
 }
 
+# the branch also holds a Nemotron run; the paper's names-hidden numbers are the Step judge's
+BARE_RUN=stepfun-ai_step-5-preview_goal
+
 do_one_goal_bare() {
   local src="${1:-}" sha="local"
   if [ -z "$src" ]; then
     has_ref one-goal-bare-labels || { echo "no one-goal-bare-labels branch yet (Actions: one-goal-run.yml)"; return 3; }
-    sha="$(fetch one-goal-bare-labels "$TMP/ogb" '^results/one_goal/[^/]+_goal/(labels\.parquet|sample\.json|summary\.json|nim_stats\.json)$')"
-    src="$(dirname "$(ls "$TMP"/ogb/results/one_goal/*_goal/labels.parquet | head -1)")"
+    sha="$(fetch one-goal-bare-labels "$TMP/ogb" "^results/one_goal/$BARE_RUN/(labels\.parquet|sample\.json|summary\.json|nim_stats\.json)\$")"
+    src="$TMP/ogb/results/one_goal/$BARE_RUN"
   fi
   [ -f "$src/labels.parquet" ] && [ -f "$src/sample.json" ] || { echo "no labels.parquet and sample.json in $src" >&2; return 1; }
   need_pilot
   local slug; slug="$(basename "$src")"
   case "$slug" in *_goal) ;; *) slug="${slug}_goal" ;; esac
   say "one-goal-bare: calibration one-goal on $src"
-  "$PY" -m markov_lean.calibration one-goal --labels "$src/labels.parquet" --out "results/calibration/one_goal/$slug" "${boot[@]}" >/dev/null
+  "$PY" -m markov_lean.calibration one-goal --labels "$src/labels.parquet" --out "results/calibration/one_goal/$slug" ${boot[@]+"${boot[@]}"} >/dev/null
   [ -f "$src/SIMULATED" ] && cp "$src/SIMULATED" "results/calibration/one_goal/$slug/"
   source_note one-goal-bare "branch one-goal-bare-labels $sha" "labels $src/labels.parquet"
   numbers one-goal-bare --src "results/calibration/one_goal/$slug"
@@ -101,14 +95,18 @@ do_one_goal_bare() {
 do_goal_pass() {
   local csv="${1:-}" sha="local"
   if [ -z "$csv" ]; then
-    has_ref expert-labels-goal || { echo "no expert-labels-goal branch yet (Mac: scripts/expert_labels.sh goal-push)"; return 3; }
-    sha="$(fetch expert-labels-goal "$TMP/gp" '^data/expert/goal_only/labels\.csv$')"
-    csv="$TMP/gp/data/expert/goal_only/labels.csv"
+    if has_ref expert-labels-goal; then
+      sha="$(fetch expert-labels-goal "$TMP/gp" '^data/expert/goal_only/labels\.csv$')"
+      csv="$TMP/gp/data/expert/goal_only/labels.csv"
+    else   # the branch was deleted; its labels.csv (commit 258617f) is on main, byte for byte
+      sha=258617f1e945155957fbd106235829c502eeed4f
+      csv=results/calibration/goal_only/labels.csv
+    fi
   fi
   [ -f "$csv" ] || { echo "no $csv" >&2; return 1; }
   say "goal-pass: goal_pass on $csv"
-  "$PY" -m markov_lean.goal_pass --goal-labels "$csv" --labels results/calibration/expert/labels.csv "${boot[@]}" >/dev/null
-  [ "$csv" -ef data/expert/goal_only/labels.csv ] || cp "$csv" results/calibration/goal_only/labels.csv
+  "$PY" -m markov_lean.goal_pass --goal-labels "$csv" --labels results/calibration/expert/labels.csv ${boot[@]+"${boot[@]}"} >/dev/null
+  [ "$csv" -ef data/expert/goal_only/labels.csv ] || [ "$csv" -ef results/calibration/goal_only/labels.csv ] || cp "$csv" results/calibration/goal_only/labels.csv
   [ -f "$(dirname "$csv")/SIMULATED" ] && cp "$(dirname "$csv")/SIMULATED" results/calibration/goal_only/
   source_note goal-pass "branch expert-labels-goal $sha" "labels $csv"
   numbers goal-pass
@@ -165,7 +163,7 @@ run_test() {
   git worktree add --quiet --detach "$wt" HEAD
   trap "git worktree remove --force '$wt' 2>/dev/null; rm -rf '$TMP'" EXIT
   cp -r src/markov_lean/. "$wt/src/markov_lean/" 2>/dev/null || true
-  cp scripts/ingest.sh "$wt/scripts/ingest.sh"
+  cp scripts/ingest.sh scripts/archived_ref.sh "$wt/scripts/"
   for p in data/pilot3 results/pilot3/judge; do [ -e "$p" ] && mkdir -p "$wt/$(dirname "$p")" && cp -rL "$p" "$wt/$p"; done
   (
     cd "$wt"
@@ -174,11 +172,8 @@ run_test() {
     "$PY" -m markov_lean.ingest simulate goal-pass --out "$sim/gp" --fraction "${FRACTION:-0.6}"
     bash scripts/ingest.sh one-goal "$sim/og/stepfun-ai_step-5-preview"
     bash scripts/ingest.sh goal-pass "$sim/gp/labels.csv"
-    if git ls-remote --exit-code --heads origin mac-results >/dev/null 2>&1; then
-      mkdir -p "$sim/acsrc"
-      git fetch --quiet --depth 1 origin mac-results
-      git ls-tree -r --name-only FETCH_HEAD | grep -E '^results/ai_vs_human_nim/[^/]+/analysis_mixed/' \
-        | xargs git archive FETCH_HEAD -- | tar -x -C "$sim/acsrc"
+    if has_ref mac-results; then
+      fetch mac-results "$sim/acsrc" '^results/ai_vs_human_nim/[^/]+/analysis_mixed/' >/dev/null
       "$PY" -m markov_lean.ingest simulate ai-cases --src "$sim/acsrc" --out "$sim/ac"
       bash scripts/ingest.sh ai-cases mac-results "$sim/ac"
     fi

@@ -40,14 +40,18 @@ scripts/ingest.sh one-goal            # from branch one-goal-labels (or: scripts
 scripts/ingest.sh goal-pass           # from branch expert-labels-goal (or: scripts/ingest.sh goal-pass labels.csv)
 scripts/ingest.sh ai-cases            # case-labels, mac-results, claude/math-inc-results (later refs win)
 scripts/ingest.sh expert              # first expert pass as committed
-scripts/ingest.sh all                 # every result whose branch exists, then SUMMARY.md
+scripts/ingest.sh all                 # every result whose branch or tag exists, then SUMMARY.md
 scripts/ingest.sh test                # the whole chain on simulated inputs in a scratch worktree (about 40 s)
 NO_TEX=1 scripts/ingest.sh all        # reports only; paper/numbers untouched
 ```
 
 Settings: `PY` (Python, default `.venv/bin/python`), `BOOT` (bootstrap draws), `NO_TEX=1`, `PAPER`, `KEEP_TMP=1`.
 When neither `data/pilot3` nor `results/pilot3/judge` is present, the pilot steps and Claude labels are read
-from the `mac-results` branch (never committed).
+from `mac-results` (never committed).
+
+The result branches were deleted on 2026-12-22. The script reads a branch while it exists on GitHub and otherwise its
+tag `archive/<branch, slashes as dashes>` (`scripts/archived_ref.sh`). `expert-labels-goal` has no tag: its labels are
+`results/calibration/goal_only/labels.csv` on main, which `goal-pass` then reads.
 
 The workflow `docs/archive/workflows/ingest.yml` runs the same command on GitHub when the Mac pushes
 `one-goal-labels` or `expert-labels-goal` (only once this file is on main, since those branches start from

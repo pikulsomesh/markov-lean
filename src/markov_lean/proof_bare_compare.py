@@ -20,7 +20,7 @@ labelled (``annotation_matrix.pair``): step agreement, Cohen's kappa, macro-F1, 
 and ratio, and the switch-prevalence difference.  All intervals are 95% percentile bootstraps over proofs.
 
 Label tables: the proof views' ``results/one_goal/<model>_proof[_bare]/labels.parquet``, read from the results
-branches (``origin/proof-view-labels``, ``origin/proof-bare-labels``) with ``git show`` when not on disk; the batched
+refs (tag ``archive/proof-view-labels``, branch ``origin/proof-bare-labels``) with ``git show`` when not on disk; the batched
 and one-goal labels from ``data/repro/error_persistence/step_one_goal_bare_labels.parquet``.  Steps and goal texts:
 ``data/repro/pilot_steps.parquet`` and ``pilot_judge_labels.parquet``.  Without ``--final``, and while the bare run
 is incomplete, every output is marked PARTIAL.  Outputs in ``--out``: ``summary.json``, ``REPORT.md``,
@@ -46,7 +46,7 @@ from . import annotation_matrix as AM
 DEFAULT_MODEL = "stepfun-ai/step-5-preview"
 DEFAULT_OUT = "results/proof_bare_compare"
 NH_LABELS = AM.REPRO / "error_persistence" / "step_one_goal_bare_labels.parquet"
-BRANCHES = {"proof_view": "origin/proof-view-labels", "proof_bare": "origin/proof-bare-labels"}
+BRANCHES = {"proof_view": "archive/proof-view-labels", "proof_bare": "origin/proof-bare-labels"}
 RUN_FILES = ("labels.parquet", "sample.json", "summary.json", "progress.jsonl")
 VIEWS = ("proof_bare", "proof_view", "batched", "one_goal")
 NAMES = {"proof_bare": "whole proof, tactics and names hidden", "proof_view": "whole proof, one step per call",
@@ -289,8 +289,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--bare", help="run folder of --view proof_bare (default: results/one_goal/<model>_proof_bare, "
                                    "else the proof-bare-labels branch)")
     ap.add_argument("--proof-view", help="run folder of --view proof (default: results/one_goal/<model>_proof, else "
-                                         "the committed copy data/repro/step_proof_view, else the proof-view-labels "
-                                         "branch)")
+                                         "the committed copy data/repro/step_proof_view, else the tag "
+                                         "archive/proof-view-labels)")
     ap.add_argument("--nh-labels", default=str(NH_LABELS), help="batched and one-goal labels of the same proofs")
     a = ap.parse_args(argv)
     repro_pv = AM.REPRO / "step_proof_view"

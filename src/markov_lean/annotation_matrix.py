@@ -37,7 +37,7 @@ loader that returns ``proof_id, step, area``.  Five parts:
    consensus, nested parents dropped, proofs of 8 or more tactics): per-project prevalence, raw ratio and
    ``rho_wp``, and the pooled values over the research projects (and over every project, Mathlib included)
    with each research project dropped in turn.  The project label tables come from ``data/repro/case_labels``
-   (copied from the case-labels branch), else read-only from the ``mac-results`` branch (``git show``) when
+   (copied from the case-labels branch), else read-only from the tag ``archive/mac-results`` (``git show``) when
    ``--cases-root`` is not given.
 5. **Goal-only classifier.**  The classifier of ``context_pull.add_classifier`` (``context_free.crossfit``:
    linear SVM on TF-IDF of the goal's Lean tokens, trained on the consensus labels) cross-fitted by Mathlib
@@ -701,7 +701,7 @@ CASE_FILES = {
 
 
 def extract_cases(repo: str | Path, ref: str, dest: Path, log=print) -> dict:
-    """Copy the projects' label and step tables out of ``ref`` with ``git show`` (read-only; the branch is
+    """Copy the projects' label and step tables out of ``ref`` with ``git show`` (read-only; the ref is
     not checked out or changed).  Returns ``{project: list of missing files}``."""
     missing = {}
     for proj, files in CASE_FILES.items():
@@ -1171,7 +1171,7 @@ def readings(S: dict, tabs: dict) -> list[str]:
 def report(S: dict, tabs: dict) -> str:
     L = ["# Annotation matrix: label sets, judges, families, projects and the goal-only classifier", "",
          "No API call; every number is recomputed from label tables in the repository (and, for the research",
-         "projects, from the `mac-results` branch read with `git show`).  95% intervals are percentile",
+         "projects, from the `archive/mac-results` tag read with `git show`).  95% intervals are percentile",
          f"bootstraps over proofs ({S['n_boot']} draws, seed {S['seed']}; gold problems in part 3).", "",
          "Command:", "", "```", S["command"], "```", "",
          "Contexts: " + "; ".join(f"**{k}** {v}" for k, v in CONTEXTS.items()) + ".", ""]
@@ -1497,7 +1497,7 @@ def default_paths() -> dict:
             "expert_design": "data/expert",
             "gold_predictions": "results/judge_families/analysis/predictions_shared.csv",
             "projects_csv": "results/robustness/projects_compare/projects.csv",
-            "cases_root": default_cases_root(), "cases_git": ".", "cases_ref": "origin/mac-results"}
+            "cases_root": default_cases_root(), "cases_git": ".", "cases_ref": "archive/mac-results"}
 
 
 def check_projects(pt: pd.DataFrame, path: str | Path) -> str:
@@ -1610,7 +1610,7 @@ def main(argv: list[str] | None = None) -> int:
                                          "data/repro/case_labels/results, else read them from --cases-ref with git show)")
     ap.add_argument("--cases-git", default=".", help="repository to read --cases-ref from")
     ap.add_argument("--cases-ref", default=None, help="read the project tables from this ref with git show "
-                                                       "(default origin/mac-results when data/repro has no copy)")
+                                                       "(default archive/mac-results when data/repro has no copy)")
     ap.add_argument("--add", action="append", default=[],
                     help="one more label set: KEY=PATH::JUDGE_ID::DISPLAY::CONTEXT[::UNIVERSE]")
     ap.add_argument("--n-jobs", type=int, default=4)
@@ -1633,7 +1633,7 @@ def main(argv: list[str] | None = None) -> int:
     if bad:
         raise SystemExit(f"unknown parts {sorted(bad)}")
     cases_root = a.cases_root or (None if a.cases_ref else default_cases_root())
-    paths = {"cases_root": cases_root, "cases_git": a.cases_git, "cases_ref": a.cases_ref or "origin/mac-results"}
+    paths = {"cases_root": cases_root, "cases_git": a.cases_git, "cases_ref": a.cases_ref or "archive/mac-results"}
     args = argv if argv is not None else sys.argv[1:]
     cmd = "PYTHONPATH=src python -m markov_lean.annotation_matrix " + " ".join(args)
     run(a.out, a.n_boot, a.seed, parts, paths, a.n_jobs, command=cmd.strip())

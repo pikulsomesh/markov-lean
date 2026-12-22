@@ -3,7 +3,7 @@
 # upload to anonymous.4open.science). The work is done by scripts/anon_export.py; read its docstring.
 #
 #   bash scripts/anon_export.sh                                   # HEAD -> dist/code-anon.zip
-#   bash scripts/anon_export.sh --results-ref origin/mac-results  # also that ref's results/, scrubbed
+#   bash scripts/anon_export.sh --results-ref archive/mac-results  # also that ref's results/, scrubbed
 #   REF=v0.1 OUT=dist/code.zip bash scripts/anon_export.sh
 #   ANON_STRINGS="Full Name,username" bash scripts/anon_export.sh # more identity strings to scrub
 #   KEEP=1 bash scripts/anon_export.sh                            # keep the unpacked tree (printed)
