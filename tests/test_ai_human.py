@@ -94,4 +94,6 @@ def test_load_and_cli_on_fixture(tmp_path, cfg):
 
 
 def test_cli_no_cases(tmp_path):
-    assert H.main(["--cases", str(tmp_path), "--out", str(tmp_path / "o"), "--paper", ""]) == 2
+    # configs/ai_human.yaml points pfr at results/pfr, which holds saved labels: point it at the empty folder too
+    assert H.main(["--cases", str(tmp_path), "--case-dir", f"pfr={tmp_path / 'pfr'}",
+                   "--out", str(tmp_path / "o"), "--paper", ""]) == 2
